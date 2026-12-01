@@ -1,0 +1,43 @@
+/* Test home (khalid 2026-12-01: "old design, only update the copywriting").
+   Only glue for the extra lines the new copy adds to the live sections; every look comes from the live styles. */
+.x-block { padding-inline: var(--gutter, 1.25rem); margin-top: 2rem; display: grid; gap: 1.1rem; justify-items: center; }
+.x-block > * { margin: 0; }
+.x-block .body-lg { max-width: 42rem; }
+.x-pre { color: var(--text) !important; }
+.x-chips { justify-content: center; max-width: 52rem; }
+.x-chips .chip { cursor: default; }
+.x-chips .chip:active { transform: none; }
+.x-lines { display: grid; gap: 0.8rem; width: 100%; max-width: 40rem; }
+.x-lines .loop-q { margin: 0; font-size: clamp(1.15rem, 2vw, 1.5rem); padding: 1.1rem 1.4rem; }
+.x-rows { width: 100%; max-width: 44rem; margin: 0; padding: 1.4rem 1.6rem; border-radius: 22px; text-align: start; display: grid; gap: 0; }
+.x-rows > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--line); }
+.x-rows > div:first-of-type { border-top: 0; }
+.x-rows dt { color: var(--aqua); font-weight: 500; }
+.x-rows dd { margin: 0; color: var(--text-2); line-height: 1.75; }
+.x-note { margin: 0 0 0.4rem; font-size: var(--fs-sm, 0.9rem); color: var(--muted); }
+.x-quote { margin-top: 0.8rem !important; max-width: 40rem; }
+.x-go { margin-top: 0.6rem !important; }
+.x-hint { margin-top: 1.2rem; }
+.problem .x-ln { display: block; }
+.problem .x-ln + .x-ln { color: var(--text); }
+.problem .problem-line + .problem-line { margin-top: 1rem; }
+.x-pick { margin-top: 1.6rem; }
+.x-give { margin-top: 0.4rem !important; padding-top: 0.8rem; border-top: 1px solid rgba(95, 227, 210, 0.16); font-size: 0.95rem; }
+.x-give b { display: block; color: var(--aqua); font-weight: 500; margin-bottom: 0.2rem; }
+/* Five-card rows: the live approach grid holds three; with more, cards wrap centred. */
+.approach.x-many .ap-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.approach.x-many .ap-grid > li { flex: 0 1 calc((100% - 2.2rem) / 3); }
+.human.x-three .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.services-band.x-odd .sv-grid > li:last-child { grid-column: 1 / -1; }
+@media (max-width: 860px) {
+  .approach.x-many .ap-grid > li { flex-basis: 100%; }
+  .human.x-three .pillars { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .x-rows { padding: 1.1rem 1.2rem; }
+  .x-rows > div { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+.x-block { text-align: center; }
+@media (min-width: 1100px) { .why.x-five .why-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 700px) and (max-width: 1099px) { .why.x-five .why-grid > li:last-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .services-band.x-odd .sv-grid { grid-template-columns: 1fr; } }

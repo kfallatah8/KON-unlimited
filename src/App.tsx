@@ -26,7 +26,8 @@ import { ChapterRail, CountUp, useCardLight, useHeaderAutoHide } from './compone
 // The WebGL stage is its own chunk: copy and layout never wait for it.
 const GemField = lazy(() => import('./three/GemField'))
 import { CloudSky } from './components/CloudSky'
-import { HVHero, HVResult, HVJourney, HVContext, HVInvest, HVInvestors, HVWay, HVProcess, HVPartner, HVFields, HVCoal, HVWork, HVPrinciples, HVFounder, HVClose, HV_INTERLUDE, HV_OFFER } from './components/HiddenValue'
+import { HV_INTERLUDE, HV_OFFER } from './components/HiddenValue'
+import { hv, type Extra } from './content/hvCopy'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -241,15 +242,39 @@ function HeroAsk({ asks }: { asks: { who: string; q: string }[] }) {
         <span className="ha-who">{a.who}</span>
         <span className="ha-q"><Hl text={a.q} /></span>
       </p>
-      <ol className="ha-dots" aria-hidden="true">{asks.map((x, j) => <li key={x.who} className={j === i ? 'is-on' : ''} />)}</ol>
-      <ul className="sr-only">{asks.map((x) => <li key={x.who}>{x.who}: {x.q}</li>)}</ul>
+      <ol className="ha-dots" aria-hidden="true">{asks.map((x, j) => <li key={j} className={j === i ? 'is-on' : ''} />)}</ol>
+      <ul className="sr-only">{asks.map((x, j) => <li key={j}>{x.who}: {x.q}</li>)}</ul>
     </div>
   )
 }
 
-function Hero({ ready }: { ready: boolean }) {
+/** Extra lines a section carries when the new copy holds more than its own fields (test home). */
+function ExtraBlock({ x }: { x?: Extra }) {
+  if (!x) return null
+  return (
+    <div className="x-block narrow center">
+      {x.paras?.map((t) => <p key={t} className="body-lg" data-reveal><Rich text={t} /></p>)}
+      {x.pre && <p className="body-lg x-pre" data-reveal><Rich text={x.pre} /></p>}
+      {x.chips && <div className="path-chips x-chips" data-reveal>{x.chips.map((t) => <span key={t} className="chip">{t}</span>)}</div>}
+      {x.lines && <div className="x-lines">{x.lines.map((t) => <p key={t} className="loop-q" data-reveal>{t}</p>)}</div>}
+      {x.rows && (
+        <dl className="x-rows glass" data-reveal>
+          {x.rowsNote && <p className="x-note">{x.rowsNote}</p>}
+          {x.rows.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+      )}
+      {x.after?.map((t) => <p key={t} className="body-lg" data-reveal><Rich text={t} /></p>)}
+      {x.quote && <p className="loop-tail x-quote" data-reveal><Rich text={x.quote} /></p>}
+      {x.go && <p className="x-go" data-reveal><a href={x.go.href} className="btn btn-ghost"><span>{x.go.label}</span></a></p>}
+    </div>
+  )
+}
+
+type HeroCopy = Pick<ReturnType<typeof useContent>['hero'], 'eyebrow' | 'statement' | 'asks' | 'lede' | 'primary' | 'secondary' | 'micro' | 'proof' | 'scroll'>
+
+function Hero({ ready, d }: { ready: boolean; d?: HeroCopy }) {
   const c = useContent()
-  const h = c.hero
+  const h: HeroCopy = d ?? c.hero
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
@@ -261,32 +286,44 @@ function Hero({ ready }: { ready: boolean }) {
         <p className="hero-lede hero-fade"><Rich text={h.lede} /></p>
         <div className="hero-ctas hero-fade">
           <MagneticButton href="#start">{h.primary}</MagneticButton>
-          <MagneticButton href="#work" variant="ghost">{h.secondary}</MagneticButton>
+          {h.secondary && <MagneticButton href="#work" variant="ghost">{h.secondary}</MagneticButton>}
         </div>
-        <p className="hero-micro hero-fade">{h.micro}</p>
+        {h.micro && <p className="hero-micro hero-fade">{h.micro}</p>}
       </div>
-      <ul className="proof hero-fade" aria-label="KON">
-        {h.proof.map((p) => (
-          <li key={p.l}><b dir="ltr"><CountUp value={p.n} play={ready} /></b><span>{p.l}</span><small>{p.s}</small></li>
-        ))}
-      </ul>
+      {h.proof.length > 0 && (
+        <ul className="proof hero-fade" aria-label="KON">
+          {h.proof.map((p) => (
+            <li key={p.l}><b dir="ltr"><CountUp value={p.n} play={ready} /></b><span>{p.l}</span><small>{p.s}</small></li>
+          ))}
+        </ul>
+      )}
       <a href="#problem" className="scroll-cue"><b className="breath-ring" aria-hidden="true" /><span>{h.scroll}</span><i aria-hidden="true" /></a>
     </section>
   )
 }
 
-function Problem() {
-  const p = useContent().problem
+type StatementCopy = { id: string; eyebrow?: string; title: string | string[]; lede?: string; top?: Extra; lines: string[]; closing: string; hint: string; bottom?: Extra; paths?: ReturnType<typeof useContent>['problem']['paths'] }
+
+function Problem({ d }: { d?: StatementCopy }) {
+  const c = useContent()
+  const p: StatementCopy = d ?? { id: 'problem', ...c.problem }
+  const paths = p.paths ?? []
   const lang = useStore((s) => s.lang)
+  const tid = `${p.id}-title`
   return (
-    <section id="problem" className="band problem" aria-labelledby="problem-title">
+    <section id={p.id} className="band problem" aria-labelledby={tid}>
       <div className="wrap narrow center">
-        <SplitReveal as="h2" id="problem-title" className="display" text={p.title} />
-        {p.lines.map((l) => <p key={l} className="problem-line" data-reveal>{l}</p>)}
-        <p className="problem-close" data-reveal>{p.closing}</p>
+        {p.eyebrow && <p className="eyebrow centered" data-reveal>{p.eyebrow}</p>}
+        <SplitReveal as="h2" id={tid} className="display" text={p.title} />
+        {p.lede && <p className="body-lg" data-reveal><Rich text={p.lede} /></p>}
       </div>
-      <div className="wrap paths">
-        {p.paths.map((path) => (
+      <ExtraBlock x={p.top} />
+      <div className="wrap narrow center">
+        {p.lines.map((l) => <p key={l} className="problem-line" data-reveal>{l.split('\n').map((x, i) => <span key={i} className="x-ln">{x}</span>)}</p>)}
+        {p.closing && <p className="problem-close" data-reveal><Rich text={p.closing} /></p>}
+      </div>
+      {paths.length > 0 && <div className="wrap paths">
+        {paths.map((path) => (
           <div key={path.persona} className="path glass" data-reveal>
             <button type="button" className="path-head" onClick={() => startOnboarding({ persona: path.persona })}>
               <Icon id={path.persona === 'founder' ? 'seed' : path.persona === 'investor' ? 'compass' : 'company'} className="icon path-gem" /><span>{path.label}</span><i aria-hidden="true">{lang === 'ar' ? '←' : '→'}</i>
@@ -298,48 +335,65 @@ function Problem() {
             </div>
           </div>
         ))}
-      </div>
-      <div className="wrap center investor-line" data-reveal>
-        <p className="hint">{p.hint}</p>
-      </div>
+      </div>}
+      {p.hint && (
+        <div className={`wrap center ${d ? 'narrow x-hint' : 'investor-line'}`} data-reveal>
+          <p className={d ? 'body-lg' : 'hint'}>{p.hint}</p>
+        </div>
+      )}
+      <ExtraBlock x={p.bottom} />
     </section>
   )
 }
 
-function Loops() {
-  const l = useContent().loops
+type LoopsCopy = Omit<ReturnType<typeof useContent>['loops'], 'groups'> & { groups: { persona: import('./content/site').Persona; label: string; qs: string[] }[]; top?: Extra; bottom?: Extra; id?: string }
+
+function Loops({ d }: { d?: LoopsCopy }) {
+  const c = useContent()
+  const l: LoopsCopy = d ?? c.loops
   const [tab, setTab] = useState(0)
   const g = l.groups[tab]
+  const id = l.id ?? 'loops'
   return (
-    <section id="loops" className="band loops" aria-labelledby="loops-title">
+    <section id={id} className="band loops" aria-labelledby={`${id}-title`}>
       <div className="wrap narrow center">
         <p className="eyebrow" data-reveal>{l.eyebrow}</p>
-        <SplitReveal as="h2" id="loops-title" className="display" text={l.title} />
+        <SplitReveal as="h2" id={`${id}-title`} className="display" text={l.title} />
+      </div>
+      <ExtraBlock x={l.top} />
+      <div className="wrap narrow center">
         <p className="loops-pick" data-reveal>{l.pick}</p>
         <div className="seg-tabs" role="tablist" aria-label={l.pick} data-reveal>
           {l.groups.map((x, i) => (
-            <button key={x.persona} type="button" role="tab" id={`lt-${x.persona}`} aria-selected={i === tab} aria-controls="loops-panel" className={i === tab ? 'is-on' : ''} onClick={() => setTab(i)}>
+            <button key={x.label} type="button" role="tab" id={`lt-${id}-${i}`} aria-selected={i === tab} aria-controls={`${id}-panel`} className={i === tab ? 'is-on' : ''} onClick={() => setTab(i)}>
               {x.label}
             </button>
           ))}
         </div>
-        <div id="loops-panel" role="tabpanel" aria-labelledby={`lt-${g.persona}`} className="loops-panel" key={g.persona}>
+        <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`lt-${id}-${tab}`} className="loops-panel" key={tab}>
           {g.qs.map((q) => <p key={q} className="loop-q">{q}</p>)}
         </div>
         <p className="loop-tail" data-reveal><Rich text={l.tail} /></p>
-        <button type="button" className="btn btn-ghost" data-reveal onClick={() => startOnboarding({ persona: g.persona })}><span>{l.cta}</span></button>
+        {l.cta && <button type="button" className="btn btn-ghost" data-reveal onClick={() => startOnboarding({ persona: g.persona })}><span>{l.cta}</span></button>}
       </div>
+      <ExtraBlock x={l.bottom} />
     </section>
   )
 }
 
-function Who() {
-  const w = useContent().who
+type WhoCopy = { id?: string; eyebrow: string; title: string | string[]; lede?: string; pick?: string; giveLabel?: string; cta: string; groups: { icon: IconId; persona: import('./content/site').Persona; title: string; line: string; body: string; give?: string }[] }
+
+function Who({ d }: { d?: WhoCopy }) {
+  const c = useContent()
+  const w: WhoCopy = d ?? c.who
+  const id = w.id ?? 'who'
   return (
-    <section id="who" className="band who" aria-labelledby="who-title">
+    <section id={id} className="band who" aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <p className="eyebrow" data-reveal>{w.eyebrow}</p>
-        <SplitReveal as="h2" id="who-title" className="display" text={w.title} />
+        <SplitReveal as="h2" id={`${id}-title`} className="display" text={w.title} />
+        {w.lede && <p className="body-lg" data-reveal><Rich text={w.lede} /></p>}
+        {w.pick && <p className="loops-pick x-pick" data-reveal>{w.pick}</p>}
         <div className="who-grid">
           {w.groups.map((g, i) => (
             <article key={g.title} className="who-card glass" data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
@@ -347,7 +401,8 @@ function Who() {
               <h3><Hl text={g.title} /></h3>
               <p className="who-line">{g.line}</p>
               <p><Rich text={g.body} /></p>
-              <button type="button" className="link-btn" onClick={() => startOnboarding({ persona: g.persona })}>{w.cta} <span className="arr" aria-hidden="true">←</span></button>
+              {g.give && <p className="x-give"><b>{w.giveLabel}</b>{g.give}</p>}
+              {w.cta && <button type="button" className="link-btn" onClick={() => startOnboarding({ persona: g.persona })}>{w.cta} <span className="arr" aria-hidden="true">←</span></button>}
             </article>
           ))}
         </div>
@@ -421,16 +476,18 @@ function Commit() {
   )
 }
 
-function Approach() {
+type ApproachCopy = { id?: string; eyebrow: string; title: string | string[]; pillars: { icon: IconId; title: string; body: string; idea?: string }[]; bottom?: Extra }
+
+function Approach({ d }: { d?: ApproachCopy }) {
   const c = useContent()
-  const a = c.approach
-  const m = c.commit
+  const a: ApproachCopy = d ?? c.approach
+  const id = a.id ?? 'approach'
   return (
-    <section id="approach" className="band approach" aria-labelledby="approach-title">
+    <section id={id} className={`band approach${a.pillars.length > 3 ? ' x-many' : ''}`} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <div className="narrow center sec-head">
           <p className="eyebrow centered" data-reveal>{a.eyebrow}</p>
-          <SplitReveal as="h2" id="approach-title" className="display" text={a.title} />
+          <SplitReveal as="h2" id={`${id}-title`} className="display" text={a.title} />
         </div>
         <ol className="ap-grid">
           {a.pillars.map((p, i) => (
@@ -439,11 +496,12 @@ function Approach() {
               <Icon id={p.icon} className="icon icon-lg" />
               <h3><Hl text={p.title} /></h3>
               <p><Rich text={p.body} /></p>
-              {'idea' in p && p.idea && <p className="ap-idea"><span aria-hidden="true">“</span>{p.idea}</p>}
+              {p.idea && <p className="ap-idea"><span aria-hidden="true">“</span>{p.idea}</p>}
             </li>
           ))}
         </ol>
       </div>
+      <ExtraBlock x={a.bottom} />
     </section>
   )
 }
@@ -451,26 +509,32 @@ function Approach() {
 const SV_ICONS: IconId[] = ['scan', 'compass', 'flow', 'mask', 'web', 'ai']
 const FR_ICONS: IconId[] = ['calc', 'session', 'care']
 
-function Services() {
-  const v = useContent().services
+type ServicesCopy = { id?: string; eyebrow: string; title: string | string[]; icons?: IconId[]; items: { title: string; body: string }[]; bottom?: Extra }
+
+function Services({ d }: { d?: ServicesCopy }) {
+  const c = useContent()
+  const v: ServicesCopy = d ?? c.services
+  const id = v.id ?? 'services'
+  const icons = v.icons ?? SV_ICONS
   return (
-    <section id="services" className="band services-band" aria-labelledby="services-title">
+    <section id={id} className={`band services-band${v.items.length % 3 === 1 ? ' x-odd' : ''}`} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <div className="narrow center sec-head">
           <p className="eyebrow centered" data-reveal>{v.eyebrow}</p>
-          <SplitReveal as="h2" id="services-title" className="display" text={v.title} />
+          <SplitReveal as="h2" id={`${id}-title`} className="display" text={v.title} />
         </div>
         <ol className="sv-grid">
           {v.items.map((it, i) => (
             <li key={it.title} className="sv-card" data-reveal style={{ transitionDelay: `${(i % 3) * 70}ms` }}>
               <span className="sv-num" dir="ltr">{pad(i + 1)}</span>
-              <Icon id={SV_ICONS[i] ?? 'spark'} className="icon sv-icon" />
+              <Icon id={icons[i] ?? 'spark'} className="icon sv-icon" />
               <h3><Hl text={it.title} /></h3>
               <p>{it.body}</p>
             </li>
           ))}
         </ol>
       </div>
+      <ExtraBlock x={v.bottom} />
     </section>
   )
 }
@@ -574,13 +638,18 @@ function More() {
   )
 }
 
-function Why() {
-  const w = useContent().why
+type WhyCopy = { id?: string; eyebrow: string; title: string | string[]; lede?: string; items: { icon: IconId; title: string; body: string }[]; bottom?: Extra }
+
+function Why({ d }: { d?: WhyCopy }) {
+  const c = useContent()
+  const w: WhyCopy = d ?? c.why
+  const id = w.id ?? 'why'
   return (
-    <section id="why" className="band why" aria-labelledby="why-title">
+    <section id={id} className={`band why${w.items.length === 5 ? " x-five" : ""}`} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <p className="eyebrow" data-reveal>{w.eyebrow}</p>
-        <SplitReveal as="h2" id="why-title" className="display" text={w.title} />
+        <SplitReveal as="h2" id={`${id}-title`} className="display" text={w.title} />
+        {w.lede && <p className="body-lg" data-reveal><Rich text={w.lede} /></p>}
         <ul className="why-grid">
           {w.items.map((it, i) => (
             <li key={it.title} className="why-item" data-reveal style={{ transitionDelay: `${(i % 2) * 80}ms` }}>
@@ -593,20 +662,28 @@ function Why() {
           ))}
         </ul>
       </div>
+      <ExtraBlock x={w.bottom} />
     </section>
   )
 }
 
-function Human() {
-  const h = useContent().human
+type HumanCopy = { id?: string; eyebrow: string; title: string | string[]; lede: string; top?: Extra; pillars: { icon: IconId; title: string; body: string }[]; bottom?: Extra }
+
+function Human({ d }: { d?: HumanCopy }) {
+  const c = useContent()
+  const h: HumanCopy = d ?? c.human
+  const id = h.id ?? 'human'
   return (
-    <section className="band human" aria-labelledby="human-title">
+    <section id={d ? id : undefined} className={`band human${h.pillars.length === 3 ? ' x-three' : ''}`} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <div className="narrow center sec-head">
           <p className="eyebrow" data-reveal>{h.eyebrow}</p>
-          <SplitReveal as="h2" id="human-title" className="display" text={h.title} />
-          <p className="body-lg" data-reveal><Rich text={h.lede} /></p>
+          <SplitReveal as="h2" id={`${id}-title`} className="display" text={h.title} />
+          {h.lede && <p className="body-lg" data-reveal><Rich text={h.lede} /></p>}
         </div>
+      </div>
+      <ExtraBlock x={h.top} />
+      <div className="wrap">
         <div className="pillars">
           {h.pillars.map((p, i) => (
             <article key={p.title} className="pillar glass" data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
@@ -619,6 +696,7 @@ function Human() {
           ))}
         </div>
       </div>
+      <ExtraBlock x={h.bottom} />
     </section>
   )
 }
@@ -651,11 +729,11 @@ function Offer() {
 function CaseCard({ it, mark, big }: { it: CaseItem; mark: string; big?: boolean }) {
   return (
     <article className={`case glass${big ? ' case-big' : ''}`} data-reveal>
-      <p className="case-meta"><span>{it.sector}</span><span>{it.tag}</span></p>
+      <p className="case-meta"><span>{it.sector}</span>{it.tag && <span>{it.tag}</span>}</p>
       {it.metric && (
         <p className="case-metric"><b dir="ltr">{it.metric}</b><span>{it.metricLabel}</span></p>
       )}
-      <h3>{it.title}</h3>
+      <h3 dir={/^[A-Za-z]/.test(it.title) ? 'ltr' : undefined}>{it.title}</h3>
       <p>{it.body}</p>
       {it.extra && (
         // Keep the signed figure in one LTR run so "+511.11%" never flips its sign in Arabic.
@@ -666,8 +744,26 @@ function CaseCard({ it, mark, big }: { it: CaseItem; mark: string; big?: boolean
   )
 }
 
-function Work({ full }: { full?: boolean }) {
-  const w = useContent().work
+type WorkCopy = { eyebrow: string; title: string; lede: string; featured: CaseItem[]; all: string }
+
+function Work({ full, d }: { full?: boolean; d?: WorkCopy }) {
+  const c = useContent()
+  const w = c.work
+  if (d) {
+    return (
+      <section id="work" className="band work" aria-labelledby="work-title">
+        <div className="wrap">
+          <p className="eyebrow" data-reveal>{d.eyebrow}</p>
+          <SplitReveal as="h2" id="work-title" className="display" text={d.title} />
+          <p className="body-lg" data-reveal>{d.lede}</p>
+          <div className="case-grid">
+            {d.featured.map((it) => <CaseCard key={it.title} it={it} mark={w.confirmMark} big />)}
+          </div>
+          <p className="work-all" data-reveal><a href="#/work" className="btn btn-ghost"><span>{d.all}</span></a></p>
+        </div>
+      </section>
+    )
+  }
   if (!full) {
     return (
       <section id="work" className="band work" aria-labelledby="work-title">
@@ -744,8 +840,11 @@ function Support() {
   )
 }
 
-function Founder() {
-  const f = useContent().founder
+type FounderCopy = { eyebrow: string; paragraphs: string[]; punch: string; cta: string }
+
+function Founder({ d }: { d?: FounderCopy }) {
+  const c = useContent()
+  const f: FounderCopy = d ?? c.founder
   const [intro, roles, ...rest] = f.paragraphs
   // "أنا خالد، منذ…" / "I’m Khalid. Since…": the name stands alone on the first line, no comma
   const cut = intro.search(/[،,.]\s/)
@@ -1114,23 +1213,24 @@ export default function App() {
         ) : (
           lang === 'ar' ? (
           <>
-            <HVHero />
-            <HVResult />
-            <HVJourney />
-            <HVContext />
-            <HVInvest />
-            <HVInvestors />
-            <HVWay />
-            <HVProcess />
-            <HVPartner />
-            <HVFields />
+            <Hero ready={ready} d={hv.hero} />
+            <Problem d={hv.result} />
+            <Loops d={hv.journey} />
+            <Human d={hv.context} />
+            <Problem d={hv.invest} />
+            <Who d={hv.investors} />
+            <Approach d={hv.scout} />
+            <Approach d={hv.way} />
+            <Why d={hv.process} />
+            <Problem d={hv.partner} />
+            <Services d={hv.fields} />
             <Interlude />
-            <HVCoal />
-            <HVWork />
+            <Human d={hv.coal} />
+            <Work d={hv.work} />
             <QuickTools />
-            <HVPrinciples />
-            <HVFounder />
-            <HVClose />
+            <Problem d={hv.principles} />
+            <Founder d={hv.founder} />
+            <Problem d={hv.close} />
             <Finale fallback={!webgl} />
             <Start />
           </>
