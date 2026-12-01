@@ -240,3 +240,23 @@ main .hv-close h2.display.hv-h { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem) 
 .hv-h .line + .line .wi { background: linear-gradient(180deg, #e6fffb 5%, #a8f5ea 55%, #4fd6c4) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
 @media (min-width: 1000px) { main .hv:not(.hv-wide) h2.display.hv-h { font-size: clamp(2.1rem, 1rem + 2.3vw, 3.15rem) !important; } }
 @media (max-width: 600px) { .hv-fig text { font-size: 21px; } }
+
+/* 04b investors */
+.hv-tabs.hv-tabs-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 640px) { .hv-tabs.hv-tabs-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; } }
+.hv-mandate-give { display: grid; gap: 0.35rem; font-size: var(--hv-lg); line-height: 1.85; color: var(--text); max-width: 40em; }
+.hv-mandate-give b { font-size: 0.9rem; font-weight: 500; color: var(--teal-hi); }
+.hv-pre.hv-pre-first { margin: 0 0 var(--hv-s3) !important; display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.hv-pre small { font-size: 0.82rem; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 99px; padding: 0.1rem 0.7rem; }
+.hv-scout span { display: grid; gap: 0.3rem; font-family: var(--body) !important; font-size: 1rem !important; line-height: 1.85 !important; color: var(--muted) !important; }
+.hv-scout strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); color: #fff; }
+.hv-scout li:nth-child(4) strong { color: var(--aqua); }
+.hv-file { margin: 0; padding: clamp(1.2rem, 2.6vw, 2rem); display: grid; }
+.hv-file div { display: grid; gap: 0.25rem; padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
+.hv-file div:first-child { padding-top: 0; }
+.hv-file div:last-child { border-bottom: 0; padding-bottom: 0; }
+@media (min-width: 640px) { .hv-file div { grid-template-columns: 6rem minmax(0, 1fr); gap: 1.2rem; align-items: baseline; } }
+.hv-file dt { font-size: 0.92rem; color: var(--teal-hi); font-weight: 500; }
+.hv-file dd { margin: 0; font-size: 1.02rem; line-height: 1.8; color: var(--text); }
+.hv-file div:nth-child(4) dd { color: var(--aqua); }
+.hv-go.hv-go-lg { justify-self: start; font-size: 1.1rem; margin-top: var(--hv-s3); }

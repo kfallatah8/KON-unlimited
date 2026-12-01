@@ -66,6 +66,7 @@ const ar = {
   nav: [
     { href: '#approach', label: 'طريقتنا' },
     { href: '#fields', label: 'مجالاتنا' },
+    { href: '#investors', label: 'للمستثمرين' },
     { href: '#work', label: 'أعمالنا' },
     { href: '#tools', label: 'أدواتنا' },
     { href: '#founder', label: 'عن كُن' },
