@@ -26,6 +26,7 @@ import { ChapterRail, CountUp, useCardLight, useHeaderAutoHide } from './compone
 // The WebGL stage is its own chunk: copy and layout never wait for it.
 const GemField = lazy(() => import('./three/GemField'))
 import { CloudSky } from './components/CloudSky'
+import { HVHero, HVResult, HVJourney, HVContext, HVInvest, HVWay, HVProcess, HVPartner, HVFields, HVCoal, HVWork, HVPrinciples, HVFounder, HVClose, HV_INTERLUDE, HV_OFFER } from './components/HiddenValue'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -378,7 +379,7 @@ const INTERLUDE = {
 
 function Interlude() {
   const lang = useStore((s) => s.lang)
-  const t = INTERLUDE[lang]
+  const t = lang === 'ar' ? HV_INTERLUDE : INTERLUDE[lang]
   return (
     <section id="interlude" className="interlude" aria-label={t.within.label}>
       <div className="interlude-sticky">
@@ -486,7 +487,7 @@ function QuickTools() {
     <section id="tools" className="band quick" aria-labelledby="quick-title">
       <div className="wrap">
         <div className="narrow center sec-head">
-          <p className="eyebrow centered" data-reveal>{q.eyebrow}</p>
+          <p className="eyebrow centered" data-reveal><span className="eyebrow-text">{q.eyebrow}</span></p>
           <SplitReveal as="h2" id="quick-title" className="display" text={q.title} />
           <p className="body-lg" data-reveal><Rich text={q.lede} /></p>
         </div>
@@ -772,7 +773,8 @@ function Founder() {
 }
 function Start() {
   const c = useContent()
-  const o = c.offer
+  const lang = useStore((x) => x.lang)
+  const o = lang === 'ar' ? { ...c.offer, ...HV_OFFER } : c.offer
   const s = c.support
   return (
     <section id="start" className="band start" aria-labelledby="offer-title">
@@ -844,11 +846,13 @@ function Finale({ fallback }: { fallback: boolean }) {
 function Footer() {
   const c = useContent()
   const f = c.footer
+  const lang = useStore((x) => x.lang)
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <KonGlass />
+          {lang === 'ar' && <p className="hv-foot"><b>كُن لحلول الأعمال</b><span>نكتشف الإمكانات، ونطوّر الفرص، ونبني قيمة تستمر</span></p>}
           <p className="footer-slogan">
             {(() => { const i = f.slogan.lastIndexOf('…'); return i < 0 ? f.slogan : (<>
               <span className="fs-line">{f.slogan.slice(0, i)}</span>
@@ -1108,6 +1112,28 @@ export default function App() {
         {route && ['solutions', 'talent', 'work'].includes(route) ? (
           <Page key={route} route={route} />
         ) : (
+          lang === 'ar' ? (
+          <>
+            <HVHero />
+            <HVResult />
+            <HVJourney />
+            <HVContext />
+            <HVInvest />
+            <HVWay />
+            <HVProcess />
+            <HVPartner />
+            <HVFields />
+            <Interlude />
+            <HVCoal />
+            <HVWork />
+            <QuickTools />
+            <HVPrinciples />
+            <HVFounder />
+            <HVClose />
+            <Finale fallback={!webgl} />
+            <Start />
+          </>
+          ) : (
           <>
             <Hero ready={ready} />
             <Problem />
@@ -1121,6 +1147,7 @@ export default function App() {
             <Finale fallback={!webgl} />
             <Start />
           </>
+          )
         )}
       </main>
       <Footer />
