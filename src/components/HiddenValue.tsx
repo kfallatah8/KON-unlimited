@@ -79,14 +79,16 @@ export function HVResult() {
     ['أو فيه فرصة استثمارية', 'بس الخيارات كثيرة والصورة ناقصة'],
   ]
   return (
-    <Chapter id="result" label="النتيجة" title={['اللي ظاهر قدامك نتيجة', 'وراها تفاصيل صنعتها']}>
+    <Chapter id="result" wide label="النتيجة" title={['اللي ظاهر قدامك نتيجة', 'وراها تفاصيل صنعتها']}>
       <ul className="hv-surface">
         {rows.map(([a, b]) => (
           <li key={a} data-reveal><span className="hv-s-top">{a}</span><span className="hv-s-under">{b}</span></li>
         ))}
       </ul>
+      <div className="hv-two">
       <p className="hv-text-lg" data-reveal>في هذي الحالات، ما يكفي نعرف إيش صار. نحتاج نفهم <K>إيش اللي أدى له، وإيش نقدر نغيّر</K>.</p>
-      <p className="hv-text" data-reveal>أحيانًا تكون الفرصة في خطوة صغيرة داخل مسار طويل. وأحيانًا تحتاج نرجع للسوق أو نموذج العمل أو طريقة التشغيل.</p>
+      <p className="hv-text-lg hv-soft" data-reveal>أحيانًا تكون الفرصة في خطوة صغيرة داخل مسار طويل. وأحيانًا تحتاج نرجع للسوق أو نموذج العمل أو طريقة التشغيل.</p>
+      </div>
     </Chapter>
   )
 }
@@ -138,17 +140,21 @@ export function HVJourney() {
 export function HVContext() {
   const kinds: [string, string][] = [['solid', 'شيء توضحه البيانات'], ['ring', 'احتمال يحتاج إلى اختبار'], ['dash', 'معلومة ناقصة لازم تتوفر'], ['turn', 'قرار ممكن يتغير بناءً على النتيجة']]
   return (
-    <Chapter id="read" label="قراءة الصورة" title={['كل رقم له سياق']}>
+    <Chapter id="read" wide label="قراءة الصورة" title={['كل رقم له سياق']}>
       <dl className="hv-rows" data-reveal>
         <div><dt>في الشركة</dt><dd>ممكن نقرأ بيانات الحملات والمبيعات والتكاليف والإيرادات وأداء الفريق.</dd></div>
         <div><dt>في العقار</dt><dd>ممكن نقرأ الموقع والطلب والإشغال والاستخدامات والتشغيل.</dd></div>
         <div><dt>في الاستثمار</dt><dd>ممكن نقارن العائد المتوقع بالتكلفة والمخاطر والبدائل والتوقيت.</dd></div>
       </dl>
+      <div className="hv-two">
+      <div className="hv-stack">
       <p className="hv-text-lg" data-reveal>نراجع المعلومات المرتبطة بالسؤال، ونربطها بالسوق والعميل وطريقة العمل. بعدها نفرق بين:</p>
+      <p className="hv-text" data-reveal>ما نحتاج كل البيانات. نحتاج المعلومات اللي تساعدنا نشوف القرار بوضوح. ونركز على مؤشرات العمل؛ <K>ما نطلب بيانات شخصية ما لها داعي</K>.</p>
+      </div>
       <ul className="hv-kinds" data-reveal>
         {kinds.map(([k, t]) => <li key={k}><i className={`hv-k hv-k-${k}`} aria-hidden="true" /><span>{t}</span></li>)}
       </ul>
-      <p className="hv-text" data-reveal>ما نحتاج كل البيانات. نحتاج المعلومات اللي تساعدنا نشوف القرار بوضوح. ونركز على مؤشرات العمل؛ <K>ما نطلب بيانات شخصية ما لها داعي</K>.</p>
+      </div>
     </Chapter>
   )
 }
@@ -158,13 +164,19 @@ const QS = ['هل فيه طلب واضح؟', 'هل الاستخدام يناسب
 
 export function HVInvest() {
   return (
-    <Chapter id="invest" label="فرصة الاستثمار" title={['مو كل فرصة مناسبة', 'لمجرد إنها متاحة']} lead="قدام المستثمر أكثر من خيار. وكل خيار له سوقه وتكلفته ومخاطره وطريقة تشغيله.">
-      <p className="hv-text" data-reveal>كُن تساعد على دراسة الفرص، ومقارنة البدائل، وفهم أفضل استخدام للأصل. وننظر إلى احتياج السوق، وحالة الموقع، والتوقيت، والأنظمة، وطريقة تحقيق العائد.</p>
+    <Chapter id="invest" wide label="فرصة الاستثمار" title={['مو كل فرصة مناسبة', 'لمجرد إنها متاحة']} lead="قدام المستثمر أكثر من خيار. وكل خيار له سوقه وتكلفته ومخاطره وطريقة تشغيله.">
+      <div className="hv-two">
+      <div className="hv-stack">
+      <p className="hv-text-lg" data-reveal>كُن تساعد على دراسة الفرص، ومقارنة البدائل، وفهم أفضل استخدام للأصل. وننظر إلى احتياج السوق، وحالة الموقع، والتوقيت، والأنظمة، وطريقة تحقيق العائد.</p>
+      <Quote>الفرصة الجيدة مو أعلى رقم في أفضل احتمال. هي خيار <K>مفهوم، ومناسب للتوقيت، وقابل للتنفيذ</K></Quote>
+      </div>
+      <div className="hv-stack">
       <p className="hv-pre" data-reveal>ما نوقف عند: <b>«كم ممكن يطلع؟»</b> نسأل كمان:</p>
       <ol className="hv-index" data-reveal>
         {QS.map((q, k) => <li key={q}><b>{pad(k + 1)}</b><span>{q}</span></li>)}
       </ol>
-      <Quote>الفرصة الجيدة مو أعلى رقم في أفضل احتمال. هي خيار <K>مفهوم، ومناسب للتوقيت، وقابل للتنفيذ</K></Quote>
+      </div>
+      </div>
     </Chapter>
   )
 }
@@ -227,7 +239,7 @@ export function HVInvestors() {
       </div>
       <div className="hv-two">
         <p className="hv-text-lg" data-reveal>نحسب على الحالة المحافظة، مو على أفضل احتمال. <K>نوعد بالواقعي، ونشتغل على الأفضل</K>. وما نعرض فرصة ما اقتنعنا فيها احنا قبلك.</p>
-        <p className="hv-text" data-reveal>وإذا عندك صفقات من مصادرك، نقدر نكون عينك الثانية: فحص الفرصة، وقراءة المخاطر، وخطة تشغيل ترفع العائد وتحافظ عليه.</p>
+        <p className="hv-text-lg hv-soft" data-reveal>وإذا عندك صفقات من مصادرك، نقدر نكون عينك الثانية: فحص الفرصة، وقراءة المخاطر، وخطة تشغيل ترفع العائد وتحافظ عليه.</p>
       </div>
       <Quote>ما نجيب لك فرصة ونطلب منك تثق. نجيبها <K>وأسئلتك عليها مجاوب عنها قبل ما تسألها</K></Quote>
       <a href="#start" className="hv-go hv-go-lg" data-reveal>{HV_CTA} <span aria-hidden="true">←</span></a>
@@ -311,12 +323,16 @@ function MeasureFig() {
 
 export function HVPartner() {
   return (
-    <Chapter id="partner" label="شراكة نتيجتها قابلة للقياس" title={['نتفق على القياس', 'قبل ما يبدأ الشغل']} lead={<>في بعض الحالات، ممكن يكون جزء من الأتعاب مرتبطًا <K>بتحسن فعلي في الأداء أو الربح الإضافي</K>.</>}>
+    <Chapter id="partner" wide label="شراكة نتيجتها قابلة للقياس" title={['نتفق على القياس', 'قبل ما يبدأ الشغل']} lead={<>في بعض الحالات، ممكن يكون جزء من الأتعاب مرتبطًا <K>بتحسن فعلي في الأداء أو الربح الإضافي</K>.</>}>
+      <div className="hv-two hv-two-fig">
       <div className="glass hv-figbox" data-reveal><MeasureFig /></div>
+      <div className="hv-stack">
       <p className="hv-pre" data-reveal>قبل التنفيذ، نتفق على:</p>
       <ol className="hv-chips" data-reveal>{['خط البداية', 'المؤشر', 'النتيجة المقصودة', 'طريقة حسابها', 'مسؤولية كل طرف'].map((x, k) => <li key={x}><b>{k + 1}</b>{x}</li>)}</ol>
       <p className="hv-text" data-reveal>وإذا كان فيه مقابل على الربح الإضافي، نتفق على طريقة احتسابه بعد تحققه، وعلى الحد اللي يبدأ بعده. ما يُحسب المقابل على توقع أو رقم ما نقدر نربطه بالشغل المتفق عليه.</p>
       <p className="hv-text" data-reveal>هذا النموذج يناسب الحالات اللي فيها بيانات واضحة، وقدرة على تطبيق التغيير، وإمكانية لقياس أثره. وإذا ما توفرت هذي الشروط، نحدد طريقة تعاون مختلفة.</p>
+      </div>
+      </div>
       <Quote>الشراكة الواضحة تعرف من البداية <K>إيش يقاس، وكيف، ومتى</K></Quote>
     </Chapter>
   )
@@ -366,7 +382,9 @@ export const HV_INTERLUDE = {
 /* 09 */
 export function HVCoal() {
   return (
-    <Chapter id="coal" label="الفحم والألماس" title={['مو كل قيمة تبان', 'من شكلها الأول']} lead="نحب صورة الفحم والألماس، لأنها تذكرنا إن المظهر ما يحكي كل شيء عن الإمكان.">
+    <Chapter id="coal" wide label="الفحم والألماس" title={['مو كل قيمة تبان', 'من شكلها الأول']} lead="نحب صورة الفحم والألماس، لأنها تذكرنا إن المظهر ما يحكي كل شيء عن الإمكان.">
+      <div className="hv-two">
+      <div className="hv-stack">
       <p className="hv-text-lg" data-reveal>بس الضغط لحاله ما يصنع ألماس، ومو كل تحدٍّ يتحول لفرصة من نفسه.</p>
       <p className="hv-text" data-reveal>اللي يفرق هو إننا نفهم <K>إيش بين أيدينا</K>، وإيش الظروف اللي تأثر عليه، وإيش ممكن يتغير عشان تظهر قيمته.</p>
       <dl className="hv-rows hv-rows-tight" data-reveal>
@@ -374,10 +392,14 @@ export function HVCoal() {
         <div><dt>وفي استثمار</dt><dd>يمكن تكون في أصل ينتظر استخدامًا أنسب.</dd></div>
         <div><dt>وفي مشروع</dt><dd>يمكن تكون في فكرة تحتاج نموذجًا أقرب للسوق.</dd></div>
       </dl>
+      </div>
+      <div className="hv-stack">
       <p className="hv-pre" data-reveal>ما نشوف التحدي شيء لازم نتحمله وخلاص. نشوفه سؤال يستحق الفهم:</p>
       <ol className="hv-index hv-index-big" data-reveal>
         {['إيش اللي يستنزف القيمة؟', 'إيش الإمكان اللي ما أخذ فرصته؟', 'وإيش الخطوة اللي ممكن تغيّر النتيجة؟'].map((q, k) => <li key={q}><b>{pad(k + 1)}</b><span>{q}</span></li>)}
       </ol>
+      </div>
+      </div>
     </Chapter>
   )
 }
@@ -416,11 +438,15 @@ const CHECKS = ['هل العمل سليم ومسموح؟', 'هل العائد ي
 
 export function HVPrinciples() {
   return (
-    <Chapter id="principles" label="مبادئنا" title={['القيمة اللي تستمر', 'لازم تكون واضحة لأكثر من طرف']} lead="في كُن، ننظر إلى أثر القرار على المستثمر، والمالك، والمشغّل، والعميل، والفريق، والمجتمع.">
+    <Chapter id="principles" wide label="مبادئنا" title={['القيمة اللي تستمر', 'لازم تكون واضحة لأكثر من طرف']} lead="في كُن، ننظر إلى أثر القرار على المستثمر، والمالك، والمشغّل، والعميل، والفريق، والمجتمع.">
       <ul className="hv-parties" data-reveal aria-label="الأطراف">{PARTIES.map((p) => <li key={p}>{p}</li>)}</ul>
+      <div className="hv-two">
+      <div className="hv-stack">
       <p className="hv-pre" data-reveal>ونسأل:</p>
       <ul className="hv-checks" data-reveal>{CHECKS.map((c) => <li key={c}><Icon id="check" className="icon" /><span>{c}</span></li>)}</ul>
+      </div>
       <Quote>النمو اللي يضغط الإنسان، أو يعرّض المشروع لهشاشة أكبر، <K>مو النمو اللي نبحث عنه</K></Quote>
+      </div>
     </Chapter>
   )
 }

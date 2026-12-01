@@ -1,55 +1,60 @@
-/* Test home «مو كل قيمة تبان من أول نظرة» (2026-12-01), round 2.
-   One editorial system for all chapters, on top of the KON Glass stage (gems, clouds, glass).
-   Type scale (≈1.333): label 0.95 · body 1.06 · body-lg 1.22 · lead 1.42 · quote 2.1 · h2 4.4 · h1 6.2 (rem, desktop)
-   Spacing (8pt): 0.5 · 1 · 1.5 · 2.5 · 4 · 6.5 · 10.5 rem. Chapter = label → headline → lead → content */
+/* Test home «مو كل قيمة تبان من أول نظرة» (2026-12-01), round 4: premium polish pass.
+   One reading axis (the right edge, RTL). Every chapter: label → headline (+ lead beside it on desktop) → body.
+   Body fills the width as one or two columns, so nothing sits next to an empty strip.
+   Type scale (desktop rem): label 1 · body 1.0625 · body-lg 1.2 · item 1.45 · lead 1.4 · quote 2 · h2 4 · h1 6.2
+   Spacing (8pt): s1 .5 · s2 1 · s3 1.5 · s4 2.5 · s5 4 · s6 6 rem. Section padding 7.5 → 10 rem. */
 .hv {
-  --hv-s1: 0.5rem; --hv-s2: 1rem; --hv-s3: 1.5rem; --hv-s4: 2.5rem; --hv-s5: 4rem; --hv-s6: 6.5rem;
-  --hv-h: clamp(2.2rem, 1.15rem + 3.9vw, 4.4rem);
-  --hv-lead: clamp(1.16rem, 1rem + 0.6vw, 1.42rem);
-  --hv-lg: clamp(1.08rem, 1rem + 0.3vw, 1.22rem);
+  --hv-s1: 0.5rem; --hv-s2: 1rem; --hv-s3: 1.5rem; --hv-s4: 2.5rem; --hv-s5: 4rem; --hv-s6: 6rem;
+  --hv-h: clamp(2.15rem, 1.25rem + 3vw, 4rem);
+  --hv-lead: clamp(1.14rem, 1rem + 0.45vw, 1.4rem);
+  --hv-lg: clamp(1.1rem, 1.02rem + 0.25vw, 1.2rem);
+  --hv-item: clamp(1.18rem, 1rem + 0.6vw, 1.45rem);
   --hv-body: 1.0625rem;
-  --hv-quote: clamp(1.45rem, 1.05rem + 1.5vw, 2.1rem);
-  padding-block: clamp(5.5rem, 4rem + 7vw, 10.5rem) !important;
+  --hv-quote: clamp(1.4rem, 1.05rem + 1.2vw, 2rem);
+  --hv-gap: clamp(2rem, 1.4rem + 1.6vw, 3rem);
+  padding-block: clamp(5rem, 3.6rem + 5.2vw, 10rem) !important;
   text-align: start;
 }
-.hv .wrap { max-width: 82rem; }
+.hv .wrap { max-width: 80rem; }
 .hv p { margin: 0; }
 
 /* chapter label: number (site counter) + name, start-aligned */
-.hv .eyebrow { justify-content: flex-start !important; gap: 0.9rem; margin: 0 0 var(--hv-s3); color: var(--muted) !important; }
+.hv .eyebrow { justify-content: flex-start !important; gap: 0.85rem; margin: 0 0 var(--hv-s3) !important; color: var(--muted) !important; }
 .hv .eyebrow::after { display: none !important; }
-.hv .eyebrow-text { text-align: start; color: var(--text-2); font-size: 1rem !important; font-weight: 500; }
-.hv .eyebrow::before { font-family: 'IBM Plex Sans', var(--body) !important; font-size: 0.95rem !important; font-weight: 600; color: var(--teal-hi) !important; padding-inline-end: 0.9rem !important; border-inline-end: 1px solid rgba(95, 227, 210, 0.4) !important; }
+.hv .eyebrow-text { text-align: start; color: var(--text-2); font-size: 1rem !important; font-weight: 500; letter-spacing: 0; }
+.hv .eyebrow::before { font-family: 'IBM Plex Sans', var(--body) !important; font-size: 0.92rem !important; font-weight: 600; color: var(--teal-hi) !important; padding-inline-end: 0.85rem !important; border-inline-end: 1px solid rgba(95, 227, 210, 0.4) !important; }
 
 /* headline: big, tight, second line in aqua */
-main .hv h2.display.hv-h { font-size: var(--hv-h) !important; line-height: 1.24 !important; font-weight: 500 !important; color: #fff; text-align: start; letter-spacing: -0.01em; margin: 0; max-width: 100%; text-wrap: balance; }
+main .hv h2.display.hv-h { font-size: var(--hv-h) !important; line-height: 1.22 !important; font-weight: 500 !important; color: #fff; text-align: start; letter-spacing: -0.012em; margin: 0; max-width: 100%; text-wrap: balance; }
 .hv-h .line { display: block; }
 .hv-h .line + .line { color: var(--aqua); }
-.hv-lead { font-family: var(--display); font-size: var(--hv-lead) !important; line-height: 1.75 !important; color: var(--text); font-weight: 400; max-width: 30em; margin-top: var(--hv-s4) !important; text-wrap: pretty; }
-.hv-text-lg { font-size: var(--hv-lg) !important; line-height: 1.9 !important; color: var(--text); font-weight: 400; max-width: 36em; }
-.hv-text { font-size: var(--hv-body) !important; line-height: 1.95 !important; color: var(--muted); max-width: 38em; }
-.hv-pre { font-size: var(--hv-lg); color: var(--text-2); margin-top: var(--hv-s5) !important; }
+.hv-lead { font-family: var(--display); font-size: var(--hv-lead) !important; line-height: 1.8 !important; color: var(--text); font-weight: 400; max-width: 32em; margin-top: var(--hv-s3) !important; text-wrap: pretty; }
+.hv-text-lg { font-size: var(--hv-lg) !important; line-height: 1.95 !important; color: var(--text); font-weight: 400; max-width: 34em; text-wrap: pretty; }
+.hv-text { font-size: var(--hv-body) !important; line-height: 2 !important; color: var(--text-2); max-width: 36em; text-wrap: pretty; }
+.hv-pre { font-family: var(--display); font-size: var(--hv-lg); color: var(--text-2); margin: 0 !important; }
 .hv-pre b { font-weight: 500; color: #fff; }
-.hv .kw { color: var(--aqua); font-weight: inherit; }
-.hv-narrow { margin-top: var(--hv-s4) !important; }
-.hv-quote { font-family: var(--display); font-size: var(--hv-quote); line-height: 1.55; color: #fff; font-weight: 400; max-width: 24em; margin-top: var(--hv-s5) !important; padding-top: var(--hv-s4); border-top: 1px solid var(--line-strong); text-wrap: balance; }
+/* key phrases: one calm colour shift, no underline (it read as a link) */
+.hv .kw, .hv .hlx.kw { color: var(--aqua) !important; -webkit-text-fill-color: var(--aqua) !important; font-weight: 500 !important; background: none !important; text-decoration: none !important; text-shadow: none !important; padding: 0 !important; }
+.hv-quote .kw, .hv-quote .hlx.kw, .hv-h .kw { font-weight: inherit !important; }
+.hv-quote { font-family: var(--display); font-size: var(--hv-quote); line-height: 1.6; color: #fff; font-weight: 400; max-width: 26em; margin: 0 !important; padding-top: var(--hv-s4); border-top: 1px solid var(--line-strong); text-wrap: balance; }
+.hv-body > .hv-quote { margin-top: var(--hv-s2) !important; }
 
-/* layout: pinned heading (5/12) + content (7/12); wide chapters stack */
-.hv-ch { display: grid; gap: var(--hv-s5); }
-.hv-body { display: grid; gap: var(--hv-s3); align-content: start; min-width: 0; }
-.hv-body > * { min-width: 0; }
+/* chapter layout: head (headline | lead) then a full-width body */
+.hv-ch { display: grid; gap: clamp(2.5rem, 1.8rem + 2.4vw, 4.5rem); }
+.hv-body { display: grid; gap: var(--hv-gap); align-content: start; min-width: 0; }
+.hv-body > *, .hv-stack > * { min-width: 0; }
+.hv-stack { display: grid; gap: var(--hv-s4); align-content: start; }
 @media (min-width: 1000px) {
-  .hv:not(.hv-wide) .hv-ch { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(4rem, 8vw, 9rem); }
-  .hv:not(.hv-wide) .hv-head { position: sticky; top: 7.5rem; align-self: start; }
-  main .hv:not(.hv-wide) h2.display.hv-h { font-size: clamp(2.2rem, 1rem + 3vw, 3.7rem) !important; }
-  .hv.hv-wide .hv-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(4rem, 8vw, 9rem); align-items: end; }
-  .hv.hv-wide .hv-head .eyebrow { grid-column: 1 / -1; }
-  .hv.hv-wide .hv-head .hv-lead { margin-top: 0 !important; padding-bottom: 0.6rem; }
-  main .hv.hv-wide h2.display.hv-h { max-width: 100%; }
+  .hv-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(4rem, 7vw, 8rem); align-items: end; }
+  .hv-head .eyebrow { grid-column: 1 / -1; }
+  .hv-head:not(:has(.hv-lead)) .hv-h { grid-column: 1 / -1; }
+  .hv-head .hv-lead { margin-top: 0 !important; padding-bottom: 0.5rem; }
 }
-.hv.hv-wide .hv-body { gap: var(--hv-s4); }
-.hv-two { display: grid; gap: var(--hv-s4); margin-top: var(--hv-s4); }
-@media (min-width: 900px) { .hv-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: clamp(3rem, 6vw, 7rem); } .hv-two .hv-quote { margin-top: 0 !important; } }
+.hv-two { display: grid; gap: var(--hv-gap); }
+@media (min-width: 900px) {
+  .hv-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: clamp(3rem, 6vw, 7rem); }
+  .hv-two.hv-two-fig { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+}
 
 /* hero */
 .hv-hero .hero-copy { max-width: 62rem; }
@@ -229,16 +234,15 @@ main .hv-close h2.display.hv-h { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem) 
 
 /* phones: gutters, rhythm, and room for the floating button */
 @media (max-width: 700px) {
-  .hv { padding-block: 4.5rem !important; }
-  .hv-ch { gap: 2.5rem; }
-  .hv-quote { margin-top: 2.5rem !important; padding-top: 1.6rem; }
-  .hv-pre { margin-top: 2.5rem !important; }
-  main .hv h2.display.hv-h { font-size: clamp(2rem, 1.2rem + 4.4vw, 2.6rem) !important; max-width: none; }
+  .hv { padding-block: 4.5rem !important; --hv-gap: 2rem; }
+  .hv-ch { gap: 2.25rem; }
+  .hv-stack { gap: 1.75rem; }
+  .hv-quote { padding-top: 1.6rem; }
+  main .hv h2.display.hv-h { font-size: clamp(1.9rem, 1.1rem + 3.6vw, 2.45rem) !important; line-height: 1.28 !important; max-width: none; }
   .dock-cta { min-height: 48px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .hv-rot-l, .hv-sb-q { animation: none; } }
 .hv-h .line + .line .wi { background: linear-gradient(180deg, #e6fffb 5%, #a8f5ea 55%, #4fd6c4) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
-@media (min-width: 1000px) { main .hv:not(.hv-wide) h2.display.hv-h { font-size: clamp(2.1rem, 1rem + 2.3vw, 3.15rem) !important; } }
 @media (max-width: 600px) { .hv-fig text { font-size: 21px; } }
 
 /* 04b investors */
@@ -260,3 +264,91 @@ main .hv-close h2.display.hv-h { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem) 
 .hv-file dd { margin: 0; font-size: 1.02rem; line-height: 1.8; color: var(--text); }
 .hv-file div:nth-child(4) dd { color: var(--aqua); }
 .hv-go.hv-go-lg { justify-self: start; font-size: 1.1rem; margin-top: var(--hv-s3); }
+
+/* ── round 4 composition ───────────────────────────────────────── */
+/* 01: four surface/under pairs read as one row on wide screens */
+@media (min-width: 900px) {
+  .hv-surface { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); margin: 0; border-top: 0; }
+  .hv-surface li { border-top: 1px solid var(--line-strong); border-bottom: 0; padding-block: 1.5rem 1.75rem; align-content: start; }
+}
+@media (min-width: 1200px) { .hv-surface { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hv-surface { margin-bottom: 0; }
+.hv-s-top { font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem); }
+.hv-s-under { font-size: var(--hv-body); line-height: 1.7; }
+
+/* 03: the three readings side by side */
+.hv-rows { margin: 0; }
+@media (min-width: 900px) {
+  #read .hv-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); border-top: 0; }
+  #read .hv-rows div { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; border-top: 1px solid var(--line-strong); border-bottom: 0; padding-block: 1.5rem 0; }
+}
+.hv-rows dt { font-size: var(--hv-item); line-height: 1.4; }
+.hv-rows dd { font-size: var(--hv-body); line-height: 1.9; color: var(--text-2); }
+.hv-kinds { margin: 0; }
+.hv-kinds li { font-size: var(--hv-body); }
+
+/* 04 / 09 index lists sit in half a column on desktop */
+.hv-index li { padding-block: 1.05rem; }
+.hv-index span { font-size: var(--hv-item); }
+.hv-index-big span { font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.7rem); }
+
+/* 05 / 06 / 08 item heads share one size */
+.hv-lenses h3, .hv-proc h3 { font-size: var(--hv-item); }
+.hv-fields h3 { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.7rem); }
+.hv-lenses p, .hv-proc p, .hv-fields p { color: var(--text-2); }
+
+/* 07 */
+.hv-chips li { font-size: var(--hv-body); }
+
+/* 06 closing line */
+.hv-narrow { margin: 0 !important; }
+
+/* 12: six parties as one line on wide screens */
+@media (min-width: 900px) { .hv-parties { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.hv-checks li { font-size: var(--hv-body); line-height: 1.8; }
+
+/* 10 work tags and foot */
+.hv-work article > p:last-child { color: var(--text-2); }
+
+/* 13 founder + 14 closing spacing on the same rhythm */
+.hv-founder .hv-fd { gap: var(--hv-gap); }
+.hv-close-grid { margin-top: var(--hv-gap); padding-top: var(--hv-gap); }
+
+/* investors: tab labels stay on one line where they can */
+.hv-tabs button { font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem); line-height: 1.45; }
+.hv-pre.hv-pre-first { margin: 0 0 var(--hv-s3) !important; }
+
+/* hero: two lines on every phone, calmer stack */
+@media (max-width: 700px) {
+  .hv-hero .hero-statement { font-size: clamp(2.2rem, 1.2rem + 5.4vw, 2.75rem) !important; line-height: 1.22 !important; }
+  .hv-kick { font-size: 0.9rem; gap: 0.3rem 0.7rem; }
+  .hv-rot { min-height: 5.4rem; }
+  .hv-rot-l { font-size: 1.28rem; }
+  .hv-hero-lede { font-size: 1.05rem; line-height: 1.9; }
+}
+/* small phones (≤380): tighter gutters and type */
+@media (max-width: 380px) {
+  .hv { --hv-gap: 1.75rem; }
+  main .hv h2.display.hv-h { font-size: 1.8rem !important; }
+  .hv-hero .hero-statement { font-size: 2.05rem !important; }
+  .hv-tabs button { font-size: 0.95rem; }
+  .hv-parties li { font-size: 1rem; padding-inline: 0.5rem; }
+}
+/* tablets: two-up where it reads well */
+@media (min-width: 761px) and (max-width: 999px) {
+  .hv-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.5rem; }
+  .hv-flow::before { display: none; }
+}
+/* very wide screens: keep line length and proportions */
+@media (min-width: 1700px) { .hv .wrap { max-width: 84rem; } }
+
+/* readability: a soft reading veil between the floating gems and the text, and nothing faint */
+.hv .wrap { position: relative; isolation: isolate; }
+.hv .wrap::before { content: ''; position: absolute; inset: -4rem -3rem; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(2, 17, 19, 0.78), rgba(2, 17, 19, 0.5) 55%, rgba(2, 17, 19, 0) 82%); }
+@media (max-width: 700px) { .hv .wrap::before { inset: -2rem -1rem; background: rgba(2, 17, 19, 0.55); filter: blur(24px); } }
+.hv-text-lg.hv-soft { color: var(--text-2); }
+.hv-scout span, .hv-file dd, .hv-mandate-give { color: var(--text) !important; }
+.hv-sb-k, .hv-rot-k { color: var(--text-2); }
+/* wide screens: body type grows with the headline so the proportion holds */
+@media (min-width: 1600px) { .hv { --hv-body: 1.15rem; --hv-lg: 1.32rem; --hv-lead: 1.5rem; --hv-item: 1.6rem; } }
