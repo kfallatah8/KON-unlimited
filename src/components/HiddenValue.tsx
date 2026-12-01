@@ -1,8 +1,11 @@
 // Test home: khalid's «مو كل قيمة تبان من أول نظرة» copy (2026-12-01) set in the KON Glass design.
 // Arabic only; the English site keeps the current home.
-import { useEffect, useState } from 'react'
+// Round 2 (khalid: layout, hierarchy and spacing were weak): one editorial system for every chapter.
+//   Chapter = label (number from the site-wide .band counter) → headline → one lead line → supporting text.
+//   Desktop: the heading column (5/12) stays pinned while the content column (7/12) scrolls; wide
+//   chapters stack the heading over a full-width piece. Cards only where something is interactive.
+import { useEffect, useState, type ReactNode } from 'react'
 import { SplitReveal } from './SplitReveal'
-import { Rich } from './Rich'
 import { MagneticButton } from './MagneticButton'
 import { Icon } from './Icons'
 import type { IconId } from '../content/site'
@@ -18,10 +21,25 @@ const ROT = [
   'فكرة تستنى نموذج عمل يناسب السوق',
 ]
 
-// The chapter number comes from the site-wide .band counter (01–14 in this order).
-function Eyebrow({ t, center }: { n: string; t: string; center?: boolean }) {
-  return <p className={`eyebrow${center ? ' centered' : ''}`} data-reveal><span className="eyebrow-text">{t}</span></p>
+const pad = (n: number) => String(n).padStart(2, '0')
+
+function Chapter({ id, label, title, lead, wide, children }: { id: string; label: string; title: string[]; lead?: ReactNode; wide?: boolean; children: ReactNode }) {
+  return (
+    <section id={id} className={`band hv${wide ? ' hv-wide' : ''}`} aria-labelledby={`${id}-t`}>
+      <div className="wrap hv-ch">
+        <header className="hv-head">
+          <p className="eyebrow" data-reveal><span className="eyebrow-text">{label}</span></p>
+          <SplitReveal as="h2" id={`${id}-t`} className="display hv-h" text={title} />
+          {lead && <p className="hv-lead" data-reveal>{lead}</p>}
+        </header>
+        <div className="hv-body">{children}</div>
+      </div>
+    </section>
+  )
 }
+
+const K = ({ children }: { children: ReactNode }) => <strong className="kw">{children}</strong>
+const Quote = ({ children }: { children: ReactNode }) => <p className="hv-quote" data-reveal>{children}</p>
 
 export function HVHero() {
   const [i, setI] = useState(0)
@@ -34,19 +52,17 @@ export function HVHero() {
     <section id="top" className="hero hv-hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="hv-brand hero-fade">كُن لحلول الأعمال</p>
-        <p className="eyebrow hero-fade"><span className="eyebrow-text">تطوير أعمال · استثمار · تشغيل · ابتكار</span></p>
+        <p className="hv-kick hero-fade">تطوير أعمال<i />استثمار<i />تشغيل<i />ابتكار</p>
         <h1 id="hero-title" className="hero-title hero-statement">
           {['مو كل قيمة', 'تبان من أول نظرة'].map((l, k) => <span key={l} className="hs-line" style={{ transitionDelay: `${0.15 + k * 0.22}s` }}>{l}</span>)}
         </h1>
-        <div className="hero-ask hero-fade hv-maybe">
-          <p className="ha-stage" key={i} aria-hidden="true">
-            <span className="ha-who">يمكن تكون في</span>
-            <span className="ha-q">{ROT[i]}</span>
-          </p>
-          <ol className="ha-dots" aria-hidden="true">{ROT.map((x, j) => <li key={x} className={j === i ? 'is-on' : ''} />)}</ol>
-          <ul className="sr-only">{ROT.map((x) => <li key={x}>يمكن تكون في {x}</li>)}</ul>
+        <div className="hv-rot hero-fade">
+          <span className="hv-rot-k">يمكن تكون في</span>
+          <span className="hv-rot-l" key={i} aria-hidden="true">{ROT[i]}</span>
+          <span className="sr-only">{ROT.map((x) => `يمكن تكون في ${x}`).join('، ')}</span>
+          <span className="hv-rot-bar" aria-hidden="true">{ROT.map((x, j) => <b key={x} className={j === i ? 'is-on' : ''} />)}</span>
         </div>
-        <p className="hero-lede hero-fade">كُن تقرأ الأرقام مع <strong className="kw">الناس والسوق والتشغيل والتوقيت</strong>. عشان تتضح الإمكانات، ويصير القرار مبنيًا على صورة كاملة.</p>
+        <p className="hv-hero-lede hero-fade">كُن تقرأ الأرقام مع الناس والسوق والتشغيل والتوقيت. عشان تتضح الإمكانات، ويصير القرار مبنيًا على صورة كاملة.</p>
         <div className="hero-ctas hero-fade"><MagneticButton href="#start">{HV_CTA}</MagneticButton></div>
       </div>
       <a href="#result" className="scroll-cue"><b className="breath-ring" aria-hidden="true" /><span>انزل</span><i aria-hidden="true" /></a>
@@ -54,6 +70,7 @@ export function HVHero() {
   )
 }
 
+/* 01 */
 export function HVResult() {
   const rows = [
     ['المبيعات زادت', 'بس الربح ما تحرك'],
@@ -62,24 +79,19 @@ export function HVResult() {
     ['أو فيه فرصة استثمارية', 'بس الخيارات كثيرة والصورة ناقصة'],
   ]
   return (
-    <section id="result" className="band hv" aria-labelledby="hv1">
-      <div className="wrap hv-split">
-        <div>
-          <Eyebrow n="01" t="النتيجة" />
-          <SplitReveal as="h2" id="hv1" className="display" text={['اللي ظاهر قدامك نتيجة', 'وراها تفاصيل صنعتها']} />
-        </div>
-        <div>
-          <div className="hv-gaps glass" data-reveal>
-            {rows.map(([a, b]) => <p key={a}><span>{a}،</span><em>{b}</em></p>)}
-          </div>
-          <p className="body-lg" data-reveal>في هذي الحالات، ما يكفي نعرف إيش صار. نحتاج نفهم <strong className="kw">إيش اللي أدى له، وإيش نقدر نغيّر</strong>.</p>
-          <p className="body-lg hv-mute" data-reveal>أحيانًا تكون الفرصة في خطوة صغيرة داخل مسار طويل. وأحيانًا تحتاج نرجع للسوق أو نموذج العمل أو طريقة التشغيل.</p>
-        </div>
-      </div>
-    </section>
+    <Chapter id="result" label="النتيجة" title={['اللي ظاهر قدامك نتيجة', 'وراها تفاصيل صنعتها']}>
+      <ul className="hv-surface">
+        {rows.map(([a, b]) => (
+          <li key={a} data-reveal><span className="hv-s-top">{a}</span><span className="hv-s-under">{b}</span></li>
+        ))}
+      </ul>
+      <p className="hv-text-lg" data-reveal>في هذي الحالات، ما يكفي نعرف إيش صار. نحتاج نفهم <K>إيش اللي أدى له، وإيش نقدر نغيّر</K>.</p>
+      <p className="hv-text" data-reveal>أحيانًا تكون الفرصة في خطوة صغيرة داخل مسار طويل. وأحيانًا تحتاج نرجع للسوق أو نموذج العمل أو طريقة التشغيل.</p>
+    </Chapter>
   )
 }
 
+/* 02 */
 const STAGES = [
   ['الإعلان', 'هل رسالته واضحة؟ وهل وصل للشخص المناسب؟'],
   ['الطلب', 'كم واحد ترك بياناته؟ وكم واحد منهم مهتم فعلًا؟'],
@@ -87,93 +99,77 @@ const STAGES = [
   ['العرض', 'هل انعرض عليه العقار أو الخدمة المناسبة له؟'],
   ['المتابعة', 'إذا ما قرر، هل عرف الفريق السبب؟ وهل رجع له في الوقت المناسب؟'],
 ]
+const FLOW = ['يطلع الإعلان', 'يوصل للعميل', 'يترك بياناته', 'يتواصل معاه فريق المبيعات', 'ينعرض عليه خيار', 'وبعدها يقرر']
 
 export function HVJourney() {
   const [cut, setCut] = useState(2)
   return (
-    <section id="journey" className="band hv" aria-labelledby="hv2">
-      <div className="wrap">
-        <div className="narrow center sec-head">
-          <Eyebrow n="02" t="من أول خطوة إلى النتيجة" center />
-          <SplitReveal as="h2" id="hv2" className="display" text="العميل ما يختفي فجأة" />
-          <p className="body-lg" data-reveal>خلّينا ناخذ شركة عقارية تستثمر في التسويق.</p>
-        </div>
-        <ol className="hv-steps" data-reveal>
-          {['يطلع الإعلان', 'يوصل للعميل', 'يترك بياناته', 'يتواصل معاه فريق المبيعات', 'ينعرض عليه خيار', 'وبعدها يقرر'].map((s) => <li key={s}>{s}</li>)}
-        </ol>
-        <p className="hv-note center" data-reveal>كل مرحلة تأثر على اللي بعدها، اضغط على أي مرحلة وشوف وين ممكن يوقف المسار</p>
-        <div className="hv-route" data-reveal>
-          {STAGES.map(([t, q], k) => (
-            <button key={t} type="button" className={`hv-stage glass${k === cut ? ' is-cut' : ''}${k > cut ? ' is-after' : ''}`} onClick={() => setCut(k)} aria-pressed={k === cut}>
-              <span className="hv-sn" dir="ltr">{k + 1}</span>
-              <b>{t}</b>
-              <span>{q}</span>
-              <i>هنا ممكن يوقف المسار</i>
+    <Chapter id="journey" wide label="من أول خطوة إلى النتيجة" title={['العميل ما يختفي فجأة']} lead="خلّينا ناخذ شركة عقارية تستثمر في التسويق.">
+      <ol className="hv-flow" data-reveal>
+        {FLOW.map((s, k) => <li key={s}><b>{pad(k + 1)}</b><span>{s}</span></li>)}
+      </ol>
+      <div className="hv-stagebox glass" data-reveal>
+        <p className="hv-sb-k">كل مرحلة تأثر على اللي بعدها. اختر المرحلة اللي تتوقع إن المسار يوقف عندها:</p>
+        <div className="hv-tabs" role="tablist" aria-label="مراحل الرحلة">
+          {STAGES.map(([t], k) => (
+            <button key={t} type="button" role="tab" aria-selected={k === cut} className={`${k === cut ? 'is-on' : ''}${k > cut ? ' is-after' : ''}`} onClick={() => setCut(k)}>
+              <i aria-hidden="true" /><span>{t}</span>
             </button>
           ))}
         </div>
-        <div className="hv-split hv-mt">
-          <p className="body-lg" data-reveal>لو قيّمنا الحملة بعدد الطلبات بس، ما حنعرف فين تنقطع الرحلة. لكن لما نربط الإعلان بالطلب والتواصل والعرض والبيع، <strong className="kw">يبدأ السبب يبان</strong>.</p>
-          <ul className="hv-maybes" data-reveal>
-            <li>يمكن المشكلة في الاستهداف</li><li>يمكن في طريقة التواصل</li><li>ويمكن في أكثر من مرحلة مع بعض</li>
-          </ul>
+        <div className="hv-sb-q" role="tabpanel" key={cut}>
+          <span className="hv-sb-n">{STAGES[cut][0]}</span>
+          <p>{STAGES[cut][1]}</p>
+          <span className="hv-sb-flag">{cut < 4 ? `هنا ممكن يوقف المسار، وكل اللي بعده يتأثر (${4 - cut} ${4 - cut === 1 ? 'مرحلة' : 'مراحل'})` : 'هنا ممكن يوقف المسار قبل القرار مباشرة'}</span>
         </div>
-        <p className="hv-punch" data-reveal>قبل ما تزيد الصرف، اعرف <strong className="kw">فين يوقف المسار</strong></p>
       </div>
-    </section>
+      <div className="hv-two">
+        <p className="hv-text-lg" data-reveal>لو قيّمنا الحملة بعدد الطلبات بس، ما حنعرف فين تنقطع الرحلة. لكن لما نربط الإعلان بالطلب والتواصل والعرض والبيع، <K>يبدأ السبب يبان</K>.</p>
+        <ul className="hv-maybe" data-reveal>
+          <li>يمكن المشكلة في الاستهداف</li><li>يمكن في طريقة التواصل</li><li>ويمكن في أكثر من مرحلة مع بعض</li>
+        </ul>
+      </div>
+      <Quote>قبل ما تزيد الصرف، اعرف <K>فين يوقف المسار</K></Quote>
+    </Chapter>
   )
 }
 
+/* 03 */
 export function HVContext() {
   const kinds: [string, string][] = [['solid', 'شيء توضحه البيانات'], ['ring', 'احتمال يحتاج إلى اختبار'], ['dash', 'معلومة ناقصة لازم تتوفر'], ['turn', 'قرار ممكن يتغير بناءً على النتيجة']]
   return (
-    <section id="read" className="band hv" aria-labelledby="hv3">
-      <div className="wrap hv-split">
-        <div>
-          <Eyebrow n="03" t="قراءة الصورة" />
-          <SplitReveal as="h2" id="hv3" className="display" text="كل رقم له سياق" />
-          <dl className="hv-ctx" data-reveal>
-            <div><dt>في الشركة</dt><dd>ممكن نقرأ بيانات الحملات والمبيعات والتكاليف والإيرادات وأداء الفريق.</dd></div>
-            <div><dt>في العقار</dt><dd>ممكن نقرأ الموقع والطلب والإشغال والاستخدامات والتشغيل.</dd></div>
-            <div><dt>في الاستثمار</dt><dd>ممكن نقارن العائد المتوقع بالتكلفة والمخاطر والبدائل والتوقيت.</dd></div>
-          </dl>
-        </div>
-        <div>
-          <p className="body-lg" data-reveal>نراجع المعلومات المرتبطة بالسؤال، ونربطها بالسوق والعميل وطريقة العمل. بعدها نفرق بين:</p>
-          <ul className="hv-kinds">
-            {kinds.map(([k, t]) => <li key={k} className="glass" data-reveal><i className={`hv-k hv-k-${k}`} aria-hidden="true" />{t}</li>)}
-          </ul>
-          <p className="body-lg hv-mute" data-reveal>ما نحتاج كل البيانات. نحتاج المعلومات اللي تساعدنا نشوف القرار بوضوح. ونركز على مؤشرات العمل؛ <strong className="kw">ما نطلب بيانات شخصية ما لها داعي</strong>.</p>
-        </div>
-      </div>
-    </section>
+    <Chapter id="read" label="قراءة الصورة" title={['كل رقم له سياق']}>
+      <dl className="hv-rows" data-reveal>
+        <div><dt>في الشركة</dt><dd>ممكن نقرأ بيانات الحملات والمبيعات والتكاليف والإيرادات وأداء الفريق.</dd></div>
+        <div><dt>في العقار</dt><dd>ممكن نقرأ الموقع والطلب والإشغال والاستخدامات والتشغيل.</dd></div>
+        <div><dt>في الاستثمار</dt><dd>ممكن نقارن العائد المتوقع بالتكلفة والمخاطر والبدائل والتوقيت.</dd></div>
+      </dl>
+      <p className="hv-text-lg" data-reveal>نراجع المعلومات المرتبطة بالسؤال، ونربطها بالسوق والعميل وطريقة العمل. بعدها نفرق بين:</p>
+      <ul className="hv-kinds" data-reveal>
+        {kinds.map(([k, t]) => <li key={k}><i className={`hv-k hv-k-${k}`} aria-hidden="true" /><span>{t}</span></li>)}
+      </ul>
+      <p className="hv-text" data-reveal>ما نحتاج كل البيانات. نحتاج المعلومات اللي تساعدنا نشوف القرار بوضوح. ونركز على مؤشرات العمل؛ <K>ما نطلب بيانات شخصية ما لها داعي</K>.</p>
+    </Chapter>
   )
 }
 
+/* 04 */
 const QS = ['هل فيه طلب واضح؟', 'هل الاستخدام يناسب الموقع والناس؟', 'هل العائد يستاهل التكلفة والمخاطر؟', 'إيش يصير لو قل الطلب أو زادت التكاليف؟', 'هل فيه طريقة تشغيل واقعية وخطة خروج واضحة؟']
 
 export function HVInvest() {
   return (
-    <section id="invest" className="band hv" aria-labelledby="hv4">
-      <div className="wrap hv-split">
-        <div>
-          <Eyebrow n="04" t="فرصة الاستثمار" />
-          <SplitReveal as="h2" id="hv4" className="display" text={['مو كل فرصة مناسبة', 'لمجرد إنها متاحة']} />
-          <p className="body-lg" data-reveal>قدام المستثمر أكثر من خيار. وكل خيار له سوقه وتكلفته ومخاطره وطريقة تشغيله.</p>
-          <p className="body-lg hv-mute" data-reveal>كُن تساعد على دراسة الفرص، ومقارنة البدائل، وفهم أفضل استخدام للأصل. وننظر إلى احتياج السوق، وحالة الموقع، والتوقيت، والأنظمة، وطريقة تحقيق العائد.</p>
-        </div>
-        <div>
-          <div className="hv-qbox glass" data-reveal>
-            <p className="hv-qhead">ما نوقف عند: «كم ممكن يطلع؟»<br /><span>نسأل كمان:</span></p>
-            <ul className="hv-qs">{QS.map((q) => <li key={q}>{q}</li>)}</ul>
-          </div>
-          <p className="hv-punch" data-reveal>الفرصة الجيدة مو أعلى رقم في أفضل احتمال. هي خيار <strong className="kw">مفهوم، ومناسب للتوقيت، وقابل للتنفيذ</strong></p>
-        </div>
-      </div>
-    </section>
+    <Chapter id="invest" label="فرصة الاستثمار" title={['مو كل فرصة مناسبة', 'لمجرد إنها متاحة']} lead="قدام المستثمر أكثر من خيار. وكل خيار له سوقه وتكلفته ومخاطره وطريقة تشغيله.">
+      <p className="hv-text" data-reveal>كُن تساعد على دراسة الفرص، ومقارنة البدائل، وفهم أفضل استخدام للأصل. وننظر إلى احتياج السوق، وحالة الموقع، والتوقيت، والأنظمة، وطريقة تحقيق العائد.</p>
+      <p className="hv-pre" data-reveal>ما نوقف عند: <b>«كم ممكن يطلع؟»</b> نسأل كمان:</p>
+      <ol className="hv-index" data-reveal>
+        {QS.map((q, k) => <li key={q}><b>{pad(k + 1)}</b><span>{q}</span></li>)}
+      </ol>
+      <Quote>الفرصة الجيدة مو أعلى رقم في أفضل احتمال. هي خيار <K>مفهوم، ومناسب للتوقيت، وقابل للتنفيذ</K></Quote>
+    </Chapter>
   )
 }
 
+/* 05 */
 const LENSES: [string, string, IconId][] = [
   ['الإنسان', 'إيش يحتاج العميل؟ وإيش يساعد الموظف يقدم أفضل ما عنده؟', 'mask'],
   ['الرقم', 'فين يتغير الأداء؟ وإيش المؤشر اللي يوضح الفرق؟', 'calc'],
@@ -184,30 +180,21 @@ const LENSES: [string, string, IconId][] = [
 
 export function HVWay() {
   return (
-    <section id="approach" className="band hv" aria-labelledby="hv5">
-      <div className="wrap">
-        <div className="narrow center sec-head">
-          <Eyebrow n="05" t="طريقة كُن" center />
-          <SplitReveal as="h2" id="hv5" className="display" text={['نقرأ الإنسان والرقم والسوق', 'في نفس الوقت']} />
-        </div>
-        <ol className="hv-lenses">
-          {LENSES.map(([t, b, ic], k) => (
-            <li key={t} className="glass" data-reveal style={{ transitionDelay: `${k * 80}ms` }}>
-              <Icon id={ic} className="icon icon-lg" />
-              <h3>{t}</h3>
-              <p>{b}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="narrow center hv-mt">
-          <p className="body-lg" data-reveal>بعدها نرتب الخيارات بحسب قيمتها وتكلفتها ومخاطرها وقدرة الفريق على تنفيذها.</p>
-          <p className="hv-punch center" data-reveal>مو المهم نطلع بتوصيات أكثر. المهم نعرف <strong className="kw">أي قرار يستاهل يتحول إلى عمل</strong></p>
-        </div>
+    <Chapter id="approach" wide label="طريقة كُن" title={['نقرأ الإنسان والرقم والسوق', 'في نفس الوقت']}>
+      <ol className="hv-lenses" data-reveal>
+        {LENSES.map(([t, b, ic]) => (
+          <li key={t}><Icon id={ic} className="icon" /><h3>{t}</h3><p>{b}</p></li>
+        ))}
+      </ol>
+      <div className="hv-two">
+        <p className="hv-text-lg" data-reveal>بعدها نرتب الخيارات بحسب قيمتها وتكلفتها ومخاطرها وقدرة الفريق على تنفيذها.</p>
+        <Quote>مو المهم نطلع بتوصيات أكثر. المهم نعرف <K>أي قرار يستاهل يتحول إلى عمل</K></Quote>
       </div>
-    </section>
+    </Chapter>
   )
 }
 
+/* 06 */
 const STEPS = [
   ['نفهم الهدف', 'إيش النتيجة اللي تهمك؟ وإيش القرار اللي تحتاج تحسمه؟'],
   ['نراجع الوضع', 'نقرأ المعلومات والسوق والعميل والتشغيل، بحسب طبيعة الحالة.'],
@@ -218,70 +205,58 @@ const STEPS = [
 
 export function HVProcess() {
   return (
-    <section id="process" className="band hv" aria-labelledby="hv6">
-      <div className="wrap">
-        <div className="narrow center sec-head">
-          <Eyebrow n="06" t="من الإمكان إلى أثر" center />
-          <SplitReveal as="h2" id="hv6" className="display" text={['نفهم، نختار', 'ونشتغل على اللي يستاهل']} />
-        </div>
-        <ol className="hv-proc" data-reveal>
-          {STEPS.map(([t, b], k) => <li key={t}><span dir="ltr">{k + 1}</span><h3>{t}</h3><p>{b}</p></li>)}
-        </ol>
-        <p className="body-lg center hv-mute hv-mt" data-reveal style={{ marginInline: 'auto' }}>بعض الأعمال تبدأ بدراسة واضحة. وبعضها يحتاج تطويرًا مستمرًا أو تشغيلًا أو حلًا رقميًا. شكل التعاون يتحدد من طبيعة المسألة.</p>
-      </div>
-    </section>
+    <Chapter id="process" wide label="من الإمكان إلى أثر" title={['نفهم، نختار', 'ونشتغل على اللي يستاهل']}>
+      <ol className="hv-proc" data-reveal>
+        {STEPS.map(([t, b], k) => <li key={t}><b>{pad(k + 1)}</b><h3>{t}</h3><p>{b}</p></li>)}
+      </ol>
+      <p className="hv-text hv-narrow" data-reveal>بعض الأعمال تبدأ بدراسة واضحة. وبعضها يحتاج تطويرًا مستمرًا أو تشغيلًا أو حلًا رقميًا. <K>شكل التعاون يتحدد من طبيعة المسألة</K>.</p>
+    </Chapter>
   )
 }
 
+/* 07 */
 function MeasureFig() {
-  // Concept only, no numbers: time runs right to left (RTL), line climbs after the start.
-  const X = (v: number) => 470 - v * 440
-  const Y = (v: number) => 230 - v * 200
-  const act: [number, number][] = [[0, .3], [.12, .31], [.24, .29], [.36, .3], [.5, .36], [.62, .45], [.74, .56], [.86, .63], [1, .7]]
+  // Concept only, no numbers: time runs right to left (RTL), the line climbs after the start.
+  const X = (v: number) => 480 - v * 450
+  const Y = (v: number) => 236 - v * 210
+  const act: [number, number][] = [[0, .3], [.12, .31], [.24, .29], [.36, .3], [.5, .35], [.62, .45], [.74, .56], [.86, .64], [1, .74]]
   const d = act.map(([x, y], k) => `${k ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('')
   const thr = .42
-  const area = `M${X(.55)} ${Y(thr)} ` + act.filter(([x]) => x >= .55).map(([x, y]) => `L${X(x).toFixed(1)} ${Y(Math.max(thr, y)).toFixed(1)}`).join(' ') + ` L${X(1)} ${Y(thr)} Z`
+  const area = `M${X(.58)} ${Y(thr)} ` + act.filter(([x]) => x >= .62).map(([x, y]) => `L${X(x).toFixed(1)} ${Y(Math.max(thr, y)).toFixed(1)}`).join(' ') + ` L${X(1)} ${Y(thr)} Z`
   return (
-    <svg viewBox="0 0 500 270" className="hv-fig" role="img" aria-label="خط البداية، والحد المتفق عليه، والربح الإضافي بعد التنفيذ">
+    <svg viewBox="0 0 500 280" className="hv-fig" role="img" aria-label="خط البداية، والحد المتفق عليه، والربح الإضافي بعد التنفيذ">
+      <defs><linearGradient id="hvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a8f5ea" stopOpacity=".38" /><stop offset="1" stopColor="#a8f5ea" stopOpacity=".04" /></linearGradient></defs>
       <line x1={X(0)} x2={X(1)} y1={Y(0)} y2={Y(0)} stroke="rgba(168,245,234,.18)" />
-      <line x1={X(.5)} x2={X(.5)} y1="18" y2={Y(0)} stroke="rgba(168,245,234,.35)" strokeDasharray="3 5" />
-      <text x={X(.5) - 6} y="28" textAnchor="start" fill="#a1bbb6">بداية التنفيذ</text>
-      <path d={area} fill="rgba(168,245,234,.16)" />
+      <line x1={X(.5)} x2={X(.5)} y1="14" y2={Y(0)} stroke="rgba(168,245,234,.35)" strokeDasharray="3 5" />
+      <text x={X(.5) - 8} y="24" textAnchor="start" fill="#a1bbb6">بداية التنفيذ</text>
+      <path d={area} fill="url(#hvg)" />
       <line x1={X(0)} x2={X(1)} y1={Y(.3)} y2={Y(.3)} stroke="#a1bbb6" strokeWidth="1.5" />
       <line x1={X(.5)} x2={X(1)} y1={Y(thr)} y2={Y(thr)} stroke="#5fe3d2" strokeWidth="1.5" strokeDasharray="6 5" />
-      <path d={d} fill="none" stroke="#a8f5ea" strokeWidth="2.5" strokeLinejoin="round" />
-      <circle cx={X(1)} cy={Y(.7)} r="5" fill="#a8f5ea" />
-      <text x={X(0)} y={Y(.3) + 22} fill="#a1bbb6" textAnchor="start">خط البداية</text>
-      <text x={X(1)} y={Y(thr) + 22} fill="#5fe3d2" textAnchor="end">الحد المتفق عليه</text>
-      <text x={X(.86)} y={Y(.56) + 4} fill="#eaf4f1" textAnchor="middle">الربح الإضافي</text>
-      <text x={X(.25)} y={Y(0) + 24} fill="#a1bbb6" textAnchor="middle">قبل</text>
-      <text x={X(.78)} y={Y(0) + 24} fill="#a1bbb6" textAnchor="middle">بعد</text>
+      <path d={d} fill="none" stroke="#a8f5ea" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={X(1)} cy={Y(.74)} r="6" fill="#a8f5ea" />
+      <text x={X(0)} y={Y(.3) + 24} fill="#a1bbb6" textAnchor="start">خط البداية</text>
+      <text x={X(1)} y={Y(thr) + 24} fill="#5fe3d2" textAnchor="end">الحد المتفق عليه</text>
+      <text x={X(.8)} y={Y(.455)} fill="#ffffff" textAnchor="middle" fontWeight="600">الربح الإضافي</text>
+      <text x={X(.25)} y={Y(0) + 26} fill="#a1bbb6" textAnchor="middle">قبل</text>
+      <text x={X(.75)} y={Y(0) + 26} fill="#a1bbb6" textAnchor="middle">بعد</text>
     </svg>
   )
 }
 
 export function HVPartner() {
   return (
-    <section id="partner" className="band hv" aria-labelledby="hv7">
-      <div className="wrap hv-split">
-        <div>
-          <Eyebrow n="07" t="شراكة نتيجتها قابلة للقياس" />
-          <SplitReveal as="h2" id="hv7" className="display" text={['نتفق على القياس', 'قبل ما يبدأ الشغل']} />
-          <p className="body-lg" data-reveal>في بعض الحالات، ممكن يكون جزء من الأتعاب مرتبطًا <strong className="kw">بتحسن فعلي في الأداء أو الربح الإضافي</strong>.</p>
-          <p className="body-lg hv-mute" data-reveal>قبل التنفيذ، نتفق على:</p>
-          <ul className="hv-chips" data-reveal>{['خط البداية', 'المؤشر', 'النتيجة المقصودة', 'طريقة حسابها', 'مسؤولية كل طرف'].map((x) => <li key={x}>{x}</li>)}</ul>
-          <p className="body-lg hv-mute" data-reveal>وإذا كان فيه مقابل على الربح الإضافي، نتفق على طريقة احتسابه بعد تحققه، وعلى الحد اللي يبدأ بعده. ما يُحسب المقابل على توقع أو رقم ما نقدر نربطه بالشغل المتفق عليه.</p>
-          <p className="body-lg hv-mute" data-reveal>هذا النموذج يناسب الحالات اللي فيها بيانات واضحة، وقدرة على تطبيق التغيير، وإمكانية لقياس أثره. وإذا ما توفرت هذي الشروط، نحدد طريقة تعاون مختلفة.</p>
-        </div>
-        <div>
-          <div className="glass hv-figbox" data-reveal><MeasureFig /></div>
-          <p className="hv-punch" data-reveal>الشراكة الواضحة تعرف من البداية <strong className="kw">إيش يقاس، وكيف، ومتى</strong></p>
-        </div>
-      </div>
-    </section>
+    <Chapter id="partner" label="شراكة نتيجتها قابلة للقياس" title={['نتفق على القياس', 'قبل ما يبدأ الشغل']} lead={<>في بعض الحالات، ممكن يكون جزء من الأتعاب مرتبطًا <K>بتحسن فعلي في الأداء أو الربح الإضافي</K>.</>}>
+      <div className="glass hv-figbox" data-reveal><MeasureFig /></div>
+      <p className="hv-pre" data-reveal>قبل التنفيذ، نتفق على:</p>
+      <ol className="hv-chips" data-reveal>{['خط البداية', 'المؤشر', 'النتيجة المقصودة', 'طريقة حسابها', 'مسؤولية كل طرف'].map((x, k) => <li key={x}><b>{k + 1}</b>{x}</li>)}</ol>
+      <p className="hv-text" data-reveal>وإذا كان فيه مقابل على الربح الإضافي، نتفق على طريقة احتسابه بعد تحققه، وعلى الحد اللي يبدأ بعده. ما يُحسب المقابل على توقع أو رقم ما نقدر نربطه بالشغل المتفق عليه.</p>
+      <p className="hv-text" data-reveal>هذا النموذج يناسب الحالات اللي فيها بيانات واضحة، وقدرة على تطبيق التغيير، وإمكانية لقياس أثره. وإذا ما توفرت هذي الشروط، نحدد طريقة تعاون مختلفة.</p>
+      <Quote>الشراكة الواضحة تعرف من البداية <K>إيش يقاس، وكيف، ومتى</K></Quote>
+    </Chapter>
   )
 }
 
+/* 08 */
 const FIELDS: [string, string, IconId][] = [
   ['تطوير أداء الشركات', 'نراجع المبيعات والتكاليف والعمليات وتجربة العميل، ونحدد فرص التحسين ومؤشرات متابعتها.', 'scan'],
   ['تطوير مستمر للشركة', 'تعمل كُن كفريق تطوير خارجي يساعد على ترتيب الأولويات ومتابعة المبادرات وتحسين مؤشرات الأداء، ضمن اشتراك ونطاق متفق عليه.', 'flow'],
@@ -289,32 +264,27 @@ const FIELDS: [string, string, IconId][] = [
   ['الاستثمار والعقار', 'ندرس السوق والفرص والجدوى ونسب الإشغال وبدائل استخدام الأصول، ونبني صورة تساعد على مقارنة الخيارات.', 'house'],
   ['تطوير المشاريع ونماذج العمل', 'نساعد على فهم العميل والسوق، وبناء نموذج عمل، وتحديد إيش يحتاج المشروع قبل التوسع أو التشغيل.', 'compass'],
   ['الحلول الرقمية والتشغيلية', 'نطور مواقع وأنظمة وأدوات وأتمتة، أو نحسن طريقة العمل، لما تكون هي الاستجابة المناسبة للاحتياج.', 'web'],
+  ['استقطاب المواهب والكفاءات', 'نفهم الدور والفجوة داخل الفريق، ونستقطب كفاءات تناسب احتياجك وتكمل فريقك. نراعي المهارات وطبيعة العمل وكيف يتكامل الموظف مع بقية الفريق.', 'talent'],
 ]
 
 export function HVFields() {
   return (
-    <section id="fields" className="band hv" aria-labelledby="hv8">
-      <div className="wrap">
-        <div className="narrow center sec-head">
-          <Eyebrow n="08" t="مجالات كُن" center />
-          <SplitReveal as="h2" id="hv8" className="display" text={['حلول مختلفة', 'تجمعها قراءة واحدة للصورة']} />
-        </div>
-        <div className="hv-fields">
-          {FIELDS.map(([t, b, ic], k) => (
-            <article key={t} className="glass" data-reveal style={{ transitionDelay: `${(k % 3) * 80}ms` }}>
-              <Icon id={ic} className="icon icon-lg" /><h3>{t}</h3><p>{b}</p>
-            </article>
-          ))}
-          <article className="glass hv-wide" data-reveal>
-            <Icon id="talent" className="icon icon-lg" />
-            <h3>استقطاب المواهب والكفاءات</h3>
-            <p>نفهم الدور والفجوة داخل الفريق، ونستقطب كفاءات تناسب احتياجك وتكمل فريقك. نراعي المهارات وطبيعة العمل وكيف يتكامل الموظف مع بقية الفريق.</p>
-            <a href="#/talent" className="link-btn">المواهب <span aria-hidden="true">←</span></a>
-          </article>
-        </div>
-        <p className="hv-punch center" data-reveal>كُن ما تبدأ من خدمة جاهزة وتحاول تناسبها على الجميع. <strong className="kw">تبدأ من الحالة، وبعدها يتحدد الحل</strong></p>
-      </div>
-    </section>
+    <Chapter id="fields" wide label="مجالات كُن" title={['حلول مختلفة', 'تجمعها قراءة واحدة للصورة']}>
+      <ol className="hv-fields">
+        {FIELDS.map(([t, b, ic], k) => {
+          const talent = ic === 'talent'
+          return (
+            <li key={t} id={talent ? 'talent-field' : undefined} data-reveal>
+              <b>{pad(k + 1)}</b>
+              <h3><Icon id={ic} className="icon" />{t}</h3>
+              <p>{b}</p>
+              {talent && <a href="#/talent" className="hv-go" aria-label="صفحة المواهب">المواهب <span aria-hidden="true">←</span></a>}
+            </li>
+          )
+        })}
+      </ol>
+      <Quote>كُن ما تبدأ من خدمة جاهزة وتحاول تناسبها على الجميع. <K>تبدأ من الحالة، وبعدها يتحدد الحل</K></Quote>
+    </Chapter>
   )
 }
 
@@ -327,35 +297,26 @@ export const HV_INTERLUDE = {
   within: { lead: 'عشان تظهر', key: 'قيمته', label: 'الفحم والألماس' },
 }
 
+/* 09 */
 export function HVCoal() {
   return (
-    <section id="coal" className="band hv" aria-labelledby="hv9">
-      <div className="wrap hv-split">
-        <div>
-          <Eyebrow n="09" t="الفحم والألماس" />
-          <SplitReveal as="h2" id="hv9" className="display" text={['مو كل قيمة تبان', 'من شكلها الأول']} />
-          <p className="body-lg" data-reveal>نحب صورة الفحم والألماس، لأنها تذكرنا إن المظهر ما يحكي كل شيء عن الإمكان.</p>
-          <p className="body-lg hv-mute" data-reveal>بس الضغط لحاله ما يصنع ألماس، ومو كل تحدٍّ يتحول لفرصة من نفسه.</p>
-          <p className="body-lg hv-mute" data-reveal>اللي يفرق هو إننا نفهم <strong className="kw">إيش بين أيدينا</strong>، وإيش الظروف اللي تأثر عليه، وإيش ممكن يتغير عشان تظهر قيمته.</p>
-        </div>
-        <div>
-          <ul className="hv-where">
-            <li className="glass" data-reveal><b>في شركة،</b> يمكن تكون القيمة في فريق يحتاج طريقة شغل تساعده.</li>
-            <li className="glass" data-reveal><b>وفي استثمار،</b> يمكن تكون في أصل ينتظر استخدامًا أنسب.</li>
-            <li className="glass" data-reveal><b>وفي مشروع،</b> يمكن تكون في فكرة تحتاج نموذجًا أقرب للسوق.</li>
-          </ul>
-          <p className="body-lg" data-reveal>ما نشوف التحدي شيء لازم نتحمله وخلاص. نشوفه سؤال يستحق الفهم:</p>
-          <ol className="hv-three" data-reveal>
-            <li>إيش اللي يستنزف القيمة؟</li>
-            <li>إيش الإمكان اللي ما أخذ فرصته؟</li>
-            <li>وإيش الخطوة اللي ممكن تغيّر النتيجة؟</li>
-          </ol>
-        </div>
-      </div>
-    </section>
+    <Chapter id="coal" label="الفحم والألماس" title={['مو كل قيمة تبان', 'من شكلها الأول']} lead="نحب صورة الفحم والألماس، لأنها تذكرنا إن المظهر ما يحكي كل شيء عن الإمكان.">
+      <p className="hv-text-lg" data-reveal>بس الضغط لحاله ما يصنع ألماس، ومو كل تحدٍّ يتحول لفرصة من نفسه.</p>
+      <p className="hv-text" data-reveal>اللي يفرق هو إننا نفهم <K>إيش بين أيدينا</K>، وإيش الظروف اللي تأثر عليه، وإيش ممكن يتغير عشان تظهر قيمته.</p>
+      <dl className="hv-rows hv-rows-tight" data-reveal>
+        <div><dt>في شركة</dt><dd>يمكن تكون القيمة في فريق يحتاج طريقة شغل تساعده.</dd></div>
+        <div><dt>وفي استثمار</dt><dd>يمكن تكون في أصل ينتظر استخدامًا أنسب.</dd></div>
+        <div><dt>وفي مشروع</dt><dd>يمكن تكون في فكرة تحتاج نموذجًا أقرب للسوق.</dd></div>
+      </dl>
+      <p className="hv-pre" data-reveal>ما نشوف التحدي شيء لازم نتحمله وخلاص. نشوفه سؤال يستحق الفهم:</p>
+      <ol className="hv-index hv-index-big" data-reveal>
+        {['إيش اللي يستنزف القيمة؟', 'إيش الإمكان اللي ما أخذ فرصته؟', 'وإيش الخطوة اللي ممكن تغيّر النتيجة؟'].map((q, k) => <li key={q}><b>{pad(k + 1)}</b><span>{q}</span></li>)}
+      </ol>
+    </Chapter>
   )
 }
 
+/* 10 */
 const WORK = [
   { n: 'Telkomsel', en: true, tag: 'خبرة مهنية', b: 'تطوير أعمال وبناء استراتيجية دخول السوق السعودي لشركة الاتصالات الإندونيسية.' },
   { n: 'Games Club', en: true, tag: 'منجز', b: 'تطوير جوانب من التشغيل وتجربة الضيف، شملت القائمة والتدريب وإجراءات العمل والشراكات.' },
@@ -365,86 +326,82 @@ const WORK = [
 
 export function HVWork() {
   return (
-    <section id="work" className="band hv" aria-labelledby="hv10">
-      <div className="wrap">
-        <div className="narrow center sec-head">
-          <Eyebrow n="10" t="من أعمال كُن" center />
-          <SplitReveal as="h2" id="hv10" className="display" text="كل مشروع بدأ بسؤال مختلف" />
-        </div>
-        <div className="hv-work">
-          {WORK.map((w) => (
-            <article key={w.n} className="case glass" data-reveal>
-              <p className="case-meta"><span>{w.tag}</span></p>
-              <h3 dir={w.en ? 'ltr' : undefined} className={w.en ? 'hv-en' : undefined}>{w.n}</h3>
-              <p>{w.b}</p>
-            </article>
-          ))}
-        </div>
-        <p className="body-lg center hv-mute hv-mt" data-reveal style={{ marginInline: 'auto' }}>كل مشروع يُعرض بسياقه: نقطة البداية، والعمل اللي تم، والنتيجة، والفترة اللي تحققت فيها.</p>
-        <p className="center" data-reveal><a href="#/work" className="link-btn">كل الأعمال <span aria-hidden="true">←</span></a></p>
+    <Chapter id="work" wide label="من أعمال كُن" title={['كل مشروع بدأ بسؤال مختلف']}>
+      <div className="hv-work">
+        {WORK.map((w, k) => (
+          <article key={w.n} className="glass" data-reveal>
+            <p className="hv-w-top"><b>{pad(k + 1)}</b><span>{w.tag}</span></p>
+            <h3 dir={w.en ? 'ltr' : undefined} className={w.en ? 'hv-en' : undefined}>{w.n}</h3>
+            <p>{w.b}</p>
+          </article>
+        ))}
       </div>
-    </section>
+      <div className="hv-work-foot" data-reveal>
+        <p className="hv-text">كل مشروع يُعرض بسياقه: نقطة البداية، والعمل اللي تم، والنتيجة، والفترة اللي تحققت فيها.</p>
+        <a href="#/work" className="hv-go">كل الأعمال <span aria-hidden="true">←</span></a>
+      </div>
+    </Chapter>
   )
 }
 
+/* 12 */
 const PARTIES = ['المستثمر', 'المالك', 'المشغّل', 'العميل', 'الفريق', 'المجتمع']
 const CHECKS = ['هل العمل سليم ومسموح؟', 'هل العائد يناسب مستوى المخاطرة؟', 'هل يصمد لو قل الطلب أو زادت التكاليف؟', 'هل فيه خطة تشغيل وخروج؟', 'هل ينسجم مع السوق والتوقيت؟', 'وهل يساعد الشركة تصير أقوى وأقل اعتمادًا على شخص واحد؟']
 
 export function HVPrinciples() {
   return (
-    <section id="principles" className="band hv" aria-labelledby="hv12">
-      <div className="wrap hv-split">
-        <div>
-          <Eyebrow n="12" t="مبادئنا" />
-          <SplitReveal as="h2" id="hv12" className="display" text={['القيمة اللي تستمر', 'لازم تكون واضحة لأكثر من طرف']} />
-          <p className="body-lg" data-reveal>في كُن، ننظر إلى أثر القرار على:</p>
-          <ul className="hv-chips hv-parties" data-reveal>{PARTIES.map((p) => <li key={p}>{p}</li>)}</ul>
-        </div>
-        <div>
-          <p className="body-lg" data-reveal>ونسأل:</p>
-          <ul className="hv-checks glass" data-reveal>{CHECKS.map((c) => <li key={c}><Icon id="check" className="icon li-check" />{c}</li>)}</ul>
-          <p className="hv-punch" data-reveal>النمو اللي يضغط الإنسان، أو يعرّض المشروع لهشاشة أكبر، <strong className="kw">مو النمو اللي نبحث عنه</strong></p>
-        </div>
-      </div>
-    </section>
+    <Chapter id="principles" label="مبادئنا" title={['القيمة اللي تستمر', 'لازم تكون واضحة لأكثر من طرف']} lead="في كُن، ننظر إلى أثر القرار على المستثمر، والمالك، والمشغّل، والعميل، والفريق، والمجتمع.">
+      <ul className="hv-parties" data-reveal aria-label="الأطراف">{PARTIES.map((p) => <li key={p}>{p}</li>)}</ul>
+      <p className="hv-pre" data-reveal>ونسأل:</p>
+      <ul className="hv-checks" data-reveal>{CHECKS.map((c) => <li key={c}><Icon id="check" className="icon" /><span>{c}</span></li>)}</ul>
+      <Quote>النمو اللي يضغط الإنسان، أو يعرّض المشروع لهشاشة أكبر، <K>مو النمو اللي نبحث عنه</K></Quote>
+    </Chapter>
   )
 }
 
+/* 13 */
 export function HVFounder() {
   return (
-    <section id="founder" className="band founder" aria-labelledby="hv13">
+    <section id="founder" className="band hv hv-founder" aria-labelledby="hv13">
       <div className="wrap">
-        <div className="fd-card" data-reveal>
-          <p className="eyebrow centered"><span className="eyebrow-text">عن كُن</span></p>
-          <h2 id="hv13" className="display hv-fd-title">نؤمن إن كل إنسان ومشروع عنده إمكانات تستحق تُفهم</h2>
-          <p className="fd-name">أنا خالد</p>
-          <p className="fd-intro">جمعت تجربتي بين الاهتمام بطريقة تفكير الناس، وريادة الأعمال، وتطوير الأعمال، والعمل على مشاريع في مجالات مختلفة.</p>
-          <p className="fd-intro">من هذي التجارب بدأت كُن: <strong className="kw">نرفع الوعي، ونبني علاقات حقيقية، ونساعد الناس والمشاريع يطلقوا إمكاناتهم</strong>.</p>
-          <div className="hv-belief">
-            <p>نؤمن إن المشكلة ممكن تكون بداية حل</p>
-            <p>وإن الأفكار تحتاج اختبارًا</p>
-            <p>وإن القيمة ما تثبت بالكلام؛ <strong className="kw">تظهر في أثر العمل</strong></p>
+        <div className="hv-fd glass" data-reveal>
+          <p className="eyebrow"><span className="eyebrow-text">عن كُن</span></p>
+          <h2 id="hv13" className="hv-fd-belief">نؤمن إن كل إنسان ومشروع عنده <em>إمكانات تستحق تُفهم</em></h2>
+          <div className="hv-fd-grid">
+            <p className="hv-fd-name">أنا خالد</p>
+            <div>
+              <p className="hv-text-lg">جمعت تجربتي بين الاهتمام بطريقة تفكير الناس، وريادة الأعمال، وتطوير الأعمال، والعمل على مشاريع في مجالات مختلفة.</p>
+              <p className="hv-text-lg">من هذي التجارب بدأت كُن: <K>نرفع الوعي، ونبني علاقات حقيقية، ونساعد الناس والمشاريع يطلقوا إمكاناتهم</K>.</p>
+            </div>
           </div>
+          <ul className="hv-creed">
+            <li>نؤمن إن المشكلة ممكن تكون بداية حل</li>
+            <li>وإن الأفكار تحتاج اختبارًا</li>
+            <li>وإن القيمة ما تثبت بالكلام؛ <K>تظهر في أثر العمل</K></li>
+          </ul>
         </div>
       </div>
     </section>
   )
 }
 
+/* 14 */
 export function HVClose() {
   return (
-    <section id="closing" className="band hv" aria-labelledby="hv14">
-      <div className="wrap narrow center">
-        <Eyebrow n="14" t="الخاتمة" center />
-        <SplitReveal as="h2" id="hv14" className="display" text="يمكن كنت تشوف النتيجة وبس" />
-        <p className="body-lg center" data-reveal style={{ marginInline: 'auto' }}>لكن وراها إنسان، وسوق، وتوقيت، وطريقة تشغيل، وقرارات تتصل ببعض.</p>
-        <p className="body-lg center hv-mute" data-reveal style={{ marginInline: 'auto' }}>ولما تنقري الصورة كاملة، ممكن يبان إن الإمكان كان موجودًا من البداية؛ <Rich text="اللي احتاج يتغير هو **طريقة النظر، أو طريقة العمل**" />.</p>
+    <section id="closing" className="band hv hv-close" aria-labelledby="hv14">
+      <div className="wrap">
+        <p className="eyebrow" data-reveal><span className="eyebrow-text">الخاتمة</span></p>
+        <SplitReveal as="h2" id="hv14" className="display hv-h" text={['يمكن كنت تشوف', 'النتيجة وبس']} />
+        <div className="hv-close-grid">
+          <p className="hv-lead" data-reveal>لكن وراها إنسان، وسوق، وتوقيت، وطريقة تشغيل، وقرارات تتصل ببعض.</p>
+          <p className="hv-text-lg" data-reveal>ولما تنقري الصورة كاملة، ممكن يبان إن الإمكان كان موجودًا من البداية؛ اللي احتاج يتغير هو <K>طريقة النظر، أو طريقة العمل</K>.</p>
+        </div>
       </div>
     </section>
   )
 }
 
-/** Short intake criteria shown on the start card. */
+/** Intake criteria shown on the start card. */
 export const HV_OFFER = {
   eyebrow: 'الدراسة الأولية',
   title: HV_CTA,
