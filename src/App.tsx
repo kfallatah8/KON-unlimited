@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContent } from './content/useContent'
@@ -26,7 +26,7 @@ import { ChapterRail, CountUp, useCardLight, useHeaderAutoHide } from './compone
 // The WebGL stage is its own chunk: copy and layout never wait for it.
 const GemField = lazy(() => import('./three/GemField'))
 import { CloudSky } from './components/CloudSky'
-import { HVHero, HVResult, HVJourney, HVInvest, HVInvestors, HVWay, HVProcess, HVPartner, HVFields, HVWork, HVPrinciples, HVFounder, HVClose, HV_INTERLUDE, HV_OFFER } from './components/HiddenValue'
+import { HVHero, HVResult, HVJourney, HVInvest, HVInvestors, HVWay, HVProcess, HVPartner, HVFields, HVWork, HVPrinciples, HVFounder, HVClose, Fold, HV_INTERLUDE, HV_OFFER } from './components/HiddenValue'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -491,6 +491,7 @@ function QuickTools() {
           <SplitReveal as="h2" id="quick-title" className="display" text={q.title} />
           <p className="body-lg" data-reveal><Rich text={q.lede} /></p>
         </div>
+        <MaybeFold on={lang === 'ar'}>
         <p className="qt-step" data-reveal><i>1</i>{lang === 'ar' ? 'اختر سؤالك' : 'Pick a question'}</p>
         <div className="qt-picks" role="tablist" aria-label={q.eyebrow} data-reveal>
           {q.items.map((it) => (
@@ -512,10 +513,13 @@ function QuickTools() {
             <a href="#/solutions" className="link-btn">{q.all} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a>
           </div>
         </div>
+        </MaybeFold>
       </div>
     </section>
   )
 }
+
+const MaybeFold = ({ on, children }: { on: boolean; children: ReactNode }) => on ? <Fold label="جرّب الحاسبة">{children}</Fold> : <>{children}</>
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function Freebies() {
@@ -1123,7 +1127,6 @@ export default function App() {
             <HVProcess />
             <HVPartner />
             <HVFields />
-            <Interlude />
             <HVWork />
             <QuickTools />
             <HVPrinciples />

@@ -390,3 +390,28 @@ main .hv-close h2.display.hv-h { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem) 
 .hv-hero-lede { max-width: 38rem; text-wrap: balance; }
 /* Four result pairs read as one row: same headline size, no lone wrapped line. */
 @media (min-width: 1000px) { .hv-s-top { font-size: clamp(1.3rem, 0.9rem + 0.9vw, 1.7rem); text-wrap: balance; } }
+
+/* Folds (khalid 2026-12-03): headline + one line visible, details on tap */
+.hv-fold { margin-top: 0.4rem; }
+.hv-fold-btn {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  min-height: 48px; padding: 0.7rem 1.3rem;
+  border: 1px solid rgba(168, 245, 234, 0.28); border-radius: 999px;
+  background: rgba(168, 245, 234, 0.06); color: var(--text, #fff);
+  font: 500 1rem/1.2 var(--body); cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+.hv-fold-btn:hover { background: rgba(168, 245, 234, 0.12); border-color: rgba(168, 245, 234, 0.5); }
+.hv-fold-btn:focus-visible { outline: 2px solid var(--teal-hi); outline-offset: 3px; }
+.hv-fold-btn i { width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--teal-hi); border-bottom: 2px solid var(--teal-hi); transform: translateY(-2px) rotate(45deg); transition: transform 0.3s; }
+.hv-fold.is-open .hv-fold-btn i { transform: translateY(2px) rotate(-135deg); }
+.hv-fold-body { margin-top: clamp(1.4rem, 3vw, 2.2rem); animation: hvFoldIn 0.45s ease both; }
+.hv-fold-body[hidden] { display: none; }
+@keyframes hvFoldIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hv-fold-body { animation: none; } }
+/* folded chapters are short: tighten their vertical rhythm */
+.band.hv-folded { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.band.hv-folded .hv-head { margin-bottom: clamp(1rem, 2vw, 1.4rem); }
+.quick .hv-fold { text-align: center; }
+.quick .hv-fold-body { text-align: start; }
+.hv-fd .hv-fold { margin-top: 1.4rem; }

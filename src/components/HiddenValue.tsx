@@ -4,7 +4,7 @@
 //   Chapter = label (number from the site-wide .band counter) → headline → one lead line → supporting text.
 //   Desktop: the heading column (5/12) stays pinned while the content column (7/12) scrolls; wide
 //   chapters stack the heading over a full-width piece. Cards only where something is interactive.
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { SplitReveal } from './SplitReveal'
 import { MagneticButton } from './MagneticButton'
 import { Icon } from './Icons'
@@ -23,16 +23,33 @@ const ROT = [
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-function Chapter({ id, label, title, lead, wide, children }: { id: string; label: string; title: string[]; lead?: ReactNode; wide?: boolean; children: ReactNode }) {
+/** Collapsible detail (khalid 2026-12-03: page too long; headline + one line visible, details on tap). */
+export function Fold({ label = 'التفاصيل', children }: { label?: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const body = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (open) body.current?.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-in'))
+  }, [open])
   return (
-    <section id={id} className={`band hv${wide ? ' hv-wide' : ''}`} aria-labelledby={`${id}-t`}>
+    <div className={`hv-fold${open ? ' is-open' : ''}`}>
+      <button type="button" className="hv-fold-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span>{open ? 'إخفاء' : label}</span><i aria-hidden="true" />
+      </button>
+      <div className="hv-fold-body" ref={body} hidden={!open}>{children}</div>
+    </div>
+  )
+}
+
+function Chapter({ id, label, title, lead, wide, fold, children }: { id: string; label: string; title: string[]; lead?: ReactNode; wide?: boolean; fold?: string; children: ReactNode }) {
+  return (
+    <section id={id} className={`band hv${wide ? ' hv-wide' : ''}${fold ? ' hv-folded' : ''}`} aria-labelledby={`${id}-t`}>
       <div className="wrap hv-ch">
         <header className="hv-head">
           <p className="eyebrow" data-reveal><span className="eyebrow-text">{label}</span></p>
           <SplitReveal as="h2" id={`${id}-t`} className="display hv-h" text={title} />
           {lead && <p className="hv-lead" data-reveal>{lead}</p>}
         </header>
-        <div className="hv-body">{children}</div>
+        <div className="hv-body">{fold ? <Fold label={fold}>{children}</Fold> : children}</div>
       </div>
     </section>
   )
@@ -151,7 +168,7 @@ const QS = ['فيه طلب واضح؟', 'الاستخدام يناسب المو�
 
 export function HVInvest() {
   return (
-    <Chapter id="invest" wide label="فرصة الاستثمار" title={['مو كل فرصة مناسبة', 'لمجرد إنها متاحة']} lead="كل خيار له سوقه وتكلفته ومخاطره">
+    <Chapter id="invest" wide fold="ليش نختار بعناية" label="فرصة الاستثمار" title={['مو كل فرصة مناسبة', 'لمجرد إنها متاحة']} lead="كل خيار له سوقه وتكلفته ومخاطره">
       <div className="hv-two">
       <div className="hv-stack">
       <Quote>الفرصة الجيدة مو أعلى رقم. هي <K>المفهومة، في وقتها، والقابلة للتنفيذ</K></Quote>
@@ -193,7 +210,7 @@ export function HVInvestors() {
   const [m, setM] = useState(0)
   const cur = MANDATES[m]
   return (
-    <Chapter id="investors" wide label="للمستثمرين وصناديق الاستثمار" title={['نكتشف الفرصة', 'قبل ما تنعرض على الكل']} lead="نلاقي الأصول والفجوات اللي ما انتبه لها أحد، ونوصلها للمستثمر المناسب">
+    <Chapter id="investors" wide fold="كيف نشتغل مع المستثمر" label="للمستثمرين وصناديق الاستثمار" title={['نكتشف الفرصة', 'قبل ما تنعرض على الكل']} lead="نلاقي الأصول والفجوات اللي ما انتبه لها أحد، ونوصلها للمستثمر المناسب">
       <div className="hv-stagebox glass" data-reveal>
         <p className="hv-sb-k">إيش اللي يهمك كمستثمر؟</p>
         <div className="hv-tabs hv-tabs-4" role="tablist" aria-label="نوع المستثمر">
@@ -240,15 +257,12 @@ const LENSES: [string, string, IconId][] = [
 
 export function HVWay() {
   return (
-    <Chapter id="approach" wide label="طريقة كُن" title={['نقرأ الإنسان والرقم والسوق', 'في نفس الوقت']}>
+    <Chapter id="approach" wide fold="العدسات اللي نقرأ فيها" label="طريقة كُن" title={['نقرأ الإنسان والرقم والسوق', 'في نفس الوقت']} lead={<>مو المهم توصيات أكثر. المهم <K>القرار اللي يستاهل يتحول لعمل</K></>}>
       <ol className="hv-lenses" data-reveal>
         {LENSES.map(([t, b, ic]) => (
           <li key={t}><Icon id={ic} className="icon" /><h3>{t}</h3><p>{b}</p></li>
         ))}
       </ol>
-      <div className="hv-two">
-        <Quote>مو المهم توصيات أكثر. المهم <K>القرار اللي يستاهل يتحول لعمل</K></Quote>
-      </div>
     </Chapter>
   )
 }
@@ -264,7 +278,7 @@ const STEPS = [
 
 export function HVProcess() {
   return (
-    <Chapter id="process" wide label="من الإمكان إلى الأثر" title={['نفهم، نختار', 'ونشتغل على اللي يستاهل']}>
+    <Chapter id="process" wide fold="خطوات الشغل" label="من الإمكان إلى الأثر" title={['نفهم، نختار', 'ونشتغل على اللي يستاهل']}>
       <ol className="hv-proc" data-reveal>
         {STEPS.map(([t, b], k) => <li key={t}><b>{pad(k + 1)}</b><h3>{t}</h3><p>{b}</p></li>)}
       </ol>
@@ -303,7 +317,7 @@ function MeasureFig() {
 
 export function HVPartner() {
   return (
-    <Chapter id="partner" wide label="شراكة نتيجتها قابلة للقياس" title={['نتفق على القياس', 'قبل ما يبدأ الشغل']} lead={<>أحيانًا يرتبط جزء من أتعابنا <K>بالربح الإضافي الفعلي</K>.</>}>
+    <Chapter id="partner" wide fold="كيف نقيس" label="شراكة نتيجتها قابلة للقياس" title={['نتفق على القياس', 'قبل ما يبدأ الشغل']} lead={<>أحيانًا يرتبط جزء من أتعابنا <K>بالربح الإضافي الفعلي</K>.</>}>
       <div className="hv-two hv-two-fig">
       <div className="glass hv-figbox" data-reveal><MeasureFig /></div>
       <div className="hv-stack">
@@ -329,7 +343,7 @@ const FIELDS: [string, string, IconId][] = [
 
 export function HVFields() {
   return (
-    <Chapter id="fields" wide label="مجالات كُن" title={['حلول مختلفة', 'تجمعها قراءة واحدة للصورة']}>
+    <Chapter id="fields" wide fold="شوف المجالات" label="مجالات كُن" title={['حلول مختلفة', 'تجمعها قراءة واحدة للصورة']}>
       <ol className="hv-fields">
         {FIELDS.map(([t, b, ic], k) => {
           const talent = ic === 'talent'
@@ -391,7 +405,7 @@ const WORK = [
 
 export function HVWork() {
   return (
-    <Chapter id="work" wide label="من أعمال كُن" title={['كل مشروع بدأ بسؤال مختلف']}>
+    <Chapter id="work" wide fold="شوف الأعمال" label="من أعمال كُن" title={['كل مشروع بدأ بسؤال مختلف']}>
       <div className="hv-work">
         {WORK.map((w, k) => (
           <article key={w.n} className="glass" data-reveal>
@@ -414,7 +428,7 @@ const CHECKS = ['نظامي وسليم؟', 'العائد يناسب المخاط
 
 export function HVPrinciples() {
   return (
-    <Chapter id="principles" wide label="مبادئنا" title={['القيمة اللي تستمر', 'لازم تكون واضحة لأكثر من طرف']} lead="نشوف أثر القرار على كل الأطراف">
+    <Chapter id="principles" wide fold="أسئلتنا قبل أي قرار" label="مبادئنا" title={['القيمة اللي تستمر', 'لازم تكون واضحة لأكثر من طرف']} lead="نشوف أثر القرار على كل الأطراف">
       <ul className="hv-parties" data-reveal aria-label="الأطراف">{PARTIES.map((p) => <li key={p}>{p}</li>)}</ul>
       <div className="hv-two">
       <div className="hv-stack">
@@ -435,6 +449,7 @@ export function HVFounder() {
         <div className="hv-fd glass" data-reveal>
           <p className="eyebrow"><span className="eyebrow-text">عن كُن</span></p>
           <h2 id="hv13" className="hv-fd-belief">نؤمن إن كل إنسان ومشروع عنده <em>إمكانات تستحق تنفهم</em></h2>
+          <Fold label="مين ورا كُن">
           <div className="hv-fd-grid">
             <p className="hv-fd-name">أنا خالد</p>
             <div>
@@ -447,6 +462,7 @@ export function HVFounder() {
             <li>وإن الأفكار تحتاج اختبارًا</li>
             <li>وإن القيمة ما تثبت بالكلام، <K>تظهر في أثر العمل</K></li>
           </ul>
+          </Fold>
         </div>
       </div>
     </section>
