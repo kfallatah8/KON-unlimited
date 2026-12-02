@@ -27,7 +27,9 @@ import { ChapterRail, CountUp, useCardLight, useHeaderAutoHide } from './compone
 const GemField = lazy(() => import('./three/GemField'))
 import { CloudSky } from './components/CloudSky'
 import { HV_INTERLUDE, HV_OFFER } from './components/HiddenValue'
-import { hv, type Extra } from './content/hvCopy'
+import { type Extra } from './content/hvCopy'
+import { kp } from './content/plugsCopy'
+import { PlugBoard } from './components/PlugBoard'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -483,7 +485,7 @@ function Approach({ d }: { d?: ApproachCopy }) {
   const a: ApproachCopy = d ?? c.approach
   const id = a.id ?? 'approach'
   return (
-    <section id={id} className={`band approach${a.pillars.length > 3 ? ' x-many' : ''}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className={`band approach${a.pillars.length > 3 ? ' x-many' : ''}${a.pillars.length === 4 ? ' x-four' : ''}`} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <div className="narrow center sec-head">
           <p className="eyebrow centered" data-reveal>{a.eyebrow}</p>
@@ -951,7 +953,7 @@ function Footer() {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <KonGlass />
-          {lang === 'ar' && <p className="hv-foot"><b>كُن لحلول الأعمال</b><span>نكتشف الإمكانات، ونطوّر الفرص، ونبني قيمة تستمر</span></p>}
+          {lang === 'ar' && <p className="hv-foot"><b>كُن لحلول الأعمال</b><span>نشبك الفرصة بالمال والناس، ونشغّلها لين تصير قيمة</span></p>}
           <p className="footer-slogan">
             {(() => { const i = f.slogan.lastIndexOf('…'); return i < 0 ? f.slogan : (<>
               <span className="fs-line">{f.slogan.slice(0, i)}</span>
@@ -1213,24 +1215,20 @@ export default function App() {
         ) : (
           lang === 'ar' ? (
           <>
-            <Hero ready={ready} d={hv.hero} />
-            <Problem d={hv.result} />
-            <Loops d={hv.journey} />
-            <Human d={hv.context} />
-            <Problem d={hv.invest} />
-            <Who d={hv.investors} />
-            <Approach d={hv.scout} />
-            <Approach d={hv.way} />
-            <Why d={hv.process} />
-            <Problem d={hv.partner} />
-            <Services d={hv.fields} />
+            <Hero ready={ready} d={kp.hero} />
+            <Problem d={kp.gap} />
+            <PlugBoard />
+            <Who d={kp.investors} />
+            <Approach d={kp.scout} />
+            <Approach d={kp.talent} />
+            <Approach d={kp.results} />
+            <Why d={kp.operate} />
+            <Services d={kp.fields} />
             <Interlude />
-            <Human d={hv.coal} />
-            <Work d={hv.work} />
-            <QuickTools />
-            <Problem d={hv.principles} />
-            <Founder d={hv.founder} />
-            <Problem d={hv.close} />
+            <Work d={kp.work} />
+            <Problem d={kp.principles} />
+            <Founder d={kp.founder} />
+            <Problem d={kp.close} />
             <Finale fallback={!webgl} />
             <Start />
           </>

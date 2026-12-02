@@ -60,17 +60,16 @@ export const contact = {
 const ar = {
   meta: {
     switchTo: 'EN', switchLabel: 'Switch to English', menu: 'القائمة', close: 'إغلاق', skip: 'تخطَّ إلى المحتوى',
-    title: 'كُن لحلول الأعمال · مو كل قيمة تبان من أول نظرة',
+    title: 'كُن · نشبك الفرصة بالمال والناس',
     home: 'الرئيسية',
   },
   nav: [
-    { href: '#approach', label: 'طريقتنا' },
-    { href: '#fields', label: 'مجالاتنا' },
+    { href: '#plugs', label: 'كُن تشبك' },
     { href: '#investors', label: 'للمستثمرين' },
+    { href: '#talent', label: 'للمواهب' },
+    { href: '#results', label: 'للشركات' },
     { href: '#work', label: 'أعمالنا' },
-    { href: '#tools', label: 'أدواتنا' },
     { href: '#founder', label: 'عن كُن' },
-    { href: '#/talent', label: 'المواهب' },
   ],
   headerCta: 'قدّم ملفك للدراسة الأولية',
 
@@ -560,7 +559,7 @@ const ar = {
   },
 
   finale: {
-    line: 'مو كل قيمة تبان من أول نظرة',
+    line: 'كُن تشبك',
     line2: 'تراجع كُن الحالات اللي تتوفر فيها معلومات كافية، ومسألة واضحة، واستعداد للعمل على التغيير وقياس أثره',
     cta: 'قدّم ملفك للدراسة الأولية',
   },

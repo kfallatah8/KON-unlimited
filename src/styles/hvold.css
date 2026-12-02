@@ -37,7 +37,10 @@
   .x-rows { padding: 1.1rem 1.2rem; }
   .x-rows > div { grid-template-columns: 1fr; gap: 0.2rem; }
 }
-.x-block { text-align: center; }
+.x-block { text-align: center; margin-inline: auto; }
+/* four-step rows: one line of four on wide screens, two by two below */
+@media (min-width: 1100px) { .approach.x-four .ap-grid > li { flex-basis: calc((100% - 3.3rem) / 4); } }
+@media (min-width: 861px) and (max-width: 1099px) { .approach.x-four .ap-grid > li { flex-basis: calc((100% - 1.1rem) / 2); } }
 @media (min-width: 1100px) { .why.x-five .why-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (min-width: 700px) and (max-width: 1099px) { .why.x-five .why-grid > li:last-child { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .services-band.x-odd .sv-grid { grid-template-columns: 1fr; } }

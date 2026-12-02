@@ -1,0 +1,102 @@
+/* «كُن تشبك» test home (2026-12-02): the plug board. Uses the live tokens only. */
+.plugs .seg-tabs { margin-top: 0.4rem; }
+.pb-grid {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 4rem); align-items: center;
+  margin-top: clamp(2rem, 5vw, 3.6rem); text-align: start;
+}
+
+/* The board */
+.pb-map { position: relative; aspect-ratio: 1; width: 100%; max-width: 40rem; margin-inline: auto; }
+.pb-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pb-orbit { fill: none; stroke: var(--line); stroke-width: 0.25; stroke-dasharray: 0.6 1.4; }
+.pb-glow { transform-origin: 50% 50%; animation: pbBreathe 4.8s ease-in-out infinite; }
+.pb-base { fill: none; stroke: rgba(143, 240, 226, 0.1); stroke-width: 0.35; transition: stroke 0.6s var(--ease); }
+.pb-flow {
+  fill: none; stroke: var(--teal-hi); stroke-width: 0.55; stroke-linecap: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0;
+  filter: drop-shadow(0 0 1.2px rgba(95, 227, 210, 0.9));
+  transition: stroke-dashoffset 1.1s var(--ease), opacity 0.4s;
+}
+.pb-cable.is-on .pb-flow, .pb-cable.is-you .pb-flow { stroke-dashoffset: 0; opacity: 1; }
+.pb-cable.is-you .pb-flow { stroke: var(--aqua); stroke-width: 0.75; }
+.pb-cable.is-on .pb-base, .pb-cable.is-you .pb-base { stroke: rgba(95, 227, 210, 0.28); }
+/* a spark travelling each live wire toward KON */
+.pb-spark { fill: none; stroke: #fff; stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 6 200; stroke-dashoffset: 6; opacity: 0; filter: drop-shadow(0 0 1.5px #a8f5ea); }
+.pb-cable.is-on .pb-spark, .pb-cable.is-you .pb-spark { opacity: 1; animation: pbSpark 2.4s cubic-bezier(.5,0,.5,1) 1s infinite; }
+@keyframes pbSpark { from { stroke-dashoffset: 6; } to { stroke-dashoffset: -100; } }
+@keyframes pbBreathe { 0%, 100% { transform: scale(0.92); opacity: 0.75; } 50% { transform: scale(1.08); opacity: 1; } }
+
+.pb-core {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: clamp(5.2rem, 17%, 7.4rem); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; align-content: center; gap: 0.1rem;
+  background: radial-gradient(circle at 50% 35%, rgba(18, 165, 150, 0.4), rgba(2, 20, 22, 0.92) 70%);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 0 0 6px rgba(95, 227, 210, 0.05), 0 20px 60px -20px rgba(95, 227, 210, 0.6);
+}
+.pb-core span { font-family: var(--display); font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 500; color: var(--text); line-height: 1; }
+.pb-mark { width: 1.3rem; height: 1.3rem; color: var(--teal-hi); }
+
+.pb-node { position: absolute; width: 0; height: 0; transition: opacity 0.5s var(--ease); opacity: 0.5; }
+.pb-dot {
+  position: absolute; left: 0; top: 0; translate: -50% -50%;
+  width: 0.95rem; height: 0.95rem; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: var(--ink-2);
+  transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease), scale 0.5s var(--ease);
+}
+/* labels sit outward from the ring, so no wire ever crosses a word */
+.pb-label { position: absolute; left: 0; translate: -50% 0; width: clamp(7rem, 24vw, 11rem); display: grid; justify-items: center; text-align: center; gap: 0.1rem; }
+.pb-node.is-up .pb-label { bottom: 0.95rem; }
+.pb-node.is-down .pb-label { top: 0.95rem; }
+.pb-node b { font-family: var(--display); font-weight: 400; font-size: clamp(1rem, 1.7vw, 1.3rem); color: var(--text); line-height: 1.3; }
+.pb-node small { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.pb-node.is-on, .pb-node.is-you { opacity: 1; }
+.pb-node.is-on .pb-dot { background: var(--teal); box-shadow: 0 0 0 5px rgba(18, 165, 150, 0.18), 0 0 18px rgba(95, 227, 210, 0.7); }
+.pb-node.is-you .pb-dot { background: var(--aqua); scale: 1.25; box-shadow: 0 0 0 7px rgba(168, 245, 234, 0.16), 0 0 26px rgba(168, 245, 234, 0.9); }
+.pb-node.is-you b { color: var(--aqua); font-weight: 500; }
+
+/* The panel */
+.pb-panel { padding: clamp(1.5rem, 3vw, 2.4rem); border-radius: 26px; display: grid; gap: 0.35rem; animation: pbIn 0.6s var(--ease) both; }
+@keyframes pbIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pb-k { font-size: 0.85rem; color: var(--gold); font-weight: 500; margin-top: 1rem !important; }
+.pb-k:first-child { margin-top: 0 !important; }
+.pb-you { font-family: var(--display); font-size: clamp(1.3rem, 2.2vw, 1.7rem); color: var(--text); line-height: 1.4; }
+.pb-you span { color: var(--aqua); }
+.pb-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-block: 0.25rem 0.4rem; }
+.pb-chips .chip { cursor: default; }
+.pb-give { color: var(--text-2); font-size: clamp(1.02rem, 1.25vw, 1.12rem); line-height: 1.85; }
+.pb-result {
+  font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.4; color: var(--text);
+  padding-bottom: 0.6rem; border-bottom: 1px solid var(--line);
+}
+.pb-go { justify-self: start; margin-top: 0.3rem; }
+
+/* The equation */
+.pb-eq {
+  margin: clamp(2.4rem, 6vw, 4.4rem) auto 0; max-width: 60rem;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.35rem 0.7rem;
+  font-family: var(--display); font-size: clamp(1.15rem, 2.4vw, 1.9rem); color: var(--text-2); line-height: 1.5;
+}
+.pb-eq em { font-style: normal; color: var(--teal-hi); margin-inline-end: 0.7rem; opacity: 0.8; }
+.pb-eq strong { font-weight: 500; color: var(--aqua); text-shadow: 0 0 26px rgba(95, 227, 210, 0.55); }
+
+@media (max-width: 900px) {
+  .pb-grid { grid-template-columns: 1fr; }
+  .pb-map { max-width: 34rem; }
+}
+@media (max-width: 560px) {
+  .pb-map { width: calc(100% + 1rem); margin-inline: -0.5rem; }
+  .pb-label { width: 5.8rem; }
+  .plugs .seg-tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 26px; }
+  .pb-node small { display: none; }
+  .pb-node b { font-size: 0.98rem; }
+  .pb-dot { width: 0.8rem; height: 0.8rem; }
+  .pb-node.is-up .pb-label { bottom: 0.8rem; }
+  .pb-node.is-down .pb-label { top: 0.8rem; }
+  .pb-eq em { margin-inline-end: 0.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-glow, .pb-spark, .pb-panel { animation: none !important; }
+  .pb-spark { display: none; }
+}
