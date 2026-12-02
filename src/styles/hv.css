@@ -379,3 +379,14 @@ main .hv-close h2.display.hv-h { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem) 
   .hv-tabs button { font-size: 1rem; }
   .qt-k { font-size: 0.95rem !important; }
 }
+
+/* ── Shorter copy + spacing pass (2026-12-03, khalid: more air in the hero lines; fix spacing) ── */
+.hv-hero .hero-statement { line-height: 1.42 !important; }
+.hv-hero .hero-statement .hs-line + .hs-line { margin-top: 0.1em; }
+@media (max-width: 700px) { .hv-hero .hero-statement { line-height: 1.5 !important; } }
+/* Lead sits on the headline's last line, not floating mid-height. */
+@media (min-width: 1000px) { .hv-head { align-items: end; } .hv-head .hv-lead { padding-bottom: 0.9rem; } }
+.hv-text-lg.hv-narrow, .hv-text.hv-narrow { max-width: 38em; }
+.hv-hero-lede { max-width: 38rem; text-wrap: balance; }
+/* Four result pairs read as one row: same headline size, no lone wrapped line. */
+@media (min-width: 1000px) { .hv-s-top { font-size: clamp(1.3rem, 0.9rem + 0.9vw, 1.7rem); text-wrap: balance; } }
