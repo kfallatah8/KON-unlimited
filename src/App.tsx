@@ -26,7 +26,7 @@ import { ChapterRail, CountUp, useCardLight, useHeaderAutoHide } from './compone
 // The WebGL stage is its own chunk: copy and layout never wait for it.
 const GemField = lazy(() => import('./three/GemField'))
 import { CloudSky } from './components/CloudSky'
-import { HVHero, HVResult, HVJourney, HVContext, HVInvest, HVInvestors, HVWay, HVProcess, HVPartner, HVFields, HVCoal, HVWork, HVPrinciples, HVFounder, HVClose, HV_INTERLUDE, HV_OFFER } from './components/HiddenValue'
+import { HVHero, HVResult, HVJourney, HVInvest, HVInvestors, HVWay, HVProcess, HVPartner, HVFields, HVWork, HVPrinciples, HVFounder, HVClose, HV_INTERLUDE, HV_OFFER } from './components/HiddenValue'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -1117,7 +1117,6 @@ export default function App() {
             <HVHero />
             <HVResult />
             <HVJourney />
-            <HVContext />
             <HVInvest />
             <HVInvestors />
             <HVWay />
@@ -1125,7 +1124,6 @@ export default function App() {
             <HVPartner />
             <HVFields />
             <Interlude />
-            <HVCoal />
             <HVWork />
             <QuickTools />
             <HVPrinciples />
