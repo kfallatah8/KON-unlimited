@@ -352,3 +352,30 @@ main .hv-close h2.display.hv-h { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem) 
 .hv-sb-k, .hv-rot-k { color: var(--text-2); }
 /* wide screens: body type grows with the headline so the proportion holds */
 @media (min-width: 1600px) { .hv { --hv-body: 1.15rem; --hv-lg: 1.32rem; --hv-lead: 1.5rem; --hv-item: 1.6rem; } }
+
+/* ── Design-guide pass (2026-12-02) ─────────────────────────────────────────
+   1 Hero: one kicker, clearly below the headline. The brand line is the kicker (primary colour, small),
+     the four fields sit under it in the neutral grey, then real space before the title.
+   2 No reading text under 1rem: labels, tab prompts, tags and small notes all move up to 1rem+.
+   3 Contrast: stages after the chosen one stayed at 35% opacity (about 2.3:1, below AA). They now use
+     the muted grey at full opacity (about 9:1) and keep the dashed line, so the state is not colour alone.
+   4 Colour roles: aqua stays for the few things that should pull the eye (key phrases, active state,
+     numbers); supporting labels go to the tinted greys so aqua remains the minority. */
+.hv-brand { color: var(--teal-hi); font-family: var(--body); font-size: clamp(1rem, 0.95rem + 0.25vw, 1.12rem); letter-spacing: 0.02em; margin-bottom: 0.7rem; }
+.hv-kick { color: var(--text-2); font-size: 1rem; font-weight: 400; margin-bottom: clamp(1.8rem, 4vw, 2.8rem); }
+.hv-kick i { background: rgba(211, 228, 224, 0.4); }
+.hv-rot-k, .hv-sb-k { font-size: 1rem; }
+.hv-sb-n { font-size: 1rem; }
+.hv-sb-flag { font-size: 1rem; color: var(--text-2); border-color: var(--line-strong); }
+.hv-tabs button.is-after { opacity: 1; color: var(--muted); }
+.hv-mandate-give b { font-size: 1rem; }
+.hv-file dt { font-size: 1rem; color: var(--text-2); }
+.hv-pre small { font-size: 0.9rem; }
+.hv-w-top b, .hv-w-top span { font-size: 1rem; }
+.hv-w-top span { color: var(--text-2); border-color: var(--line-strong); }
+.qt-k, .link-btn, .offer-meta, .ob-lede { font-size: 1rem !important; }
+@media (max-width: 700px) {
+  .hv-kick { font-size: 0.95rem; }
+  .hv-tabs button { font-size: 1rem; }
+  .qt-k { font-size: 0.95rem !important; }
+}
