@@ -121,3 +121,73 @@
   .cz-line { font-size: 1.1rem; }
   .cz-detail { font-size: 1rem; }
 }
+
+/* ================= round 3: the journey as collapsible stations ================= */
+.band.cz-journey { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.cz-list { max-width: calc(62rem + 2 * var(--gutter)); }
+.cz-list-head { text-align: center; margin-bottom: clamp(1.6rem, 4vw, 2.6rem); }
+.cz-list-title { font-size: clamp(1.75rem, 3.6vw, 3rem); margin: 0 auto 0.8rem; max-width: 40rem; }
+.cz-list-hint { margin: 0 auto; max-width: 32rem; font-size: 1.02rem; line-height: 1.8; color: var(--muted); }
+.cz-all { margin-top: 1.1rem; min-height: 44px; padding: 0.5rem 1.2rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--teal-hi); font: inherit; font-size: 0.95rem; cursor: pointer; transition: background 0.3s, border-color 0.3s; }
+.cz-all:hover { background: rgba(168, 245, 234, 0.08); border-color: var(--teal-hi); }
+
+.cz-st { border-top: 1px solid var(--line-strong); scroll-margin-top: 72px; }
+.cz-st:last-of-type { border-bottom: 1px solid var(--line-strong); }
+.cz-st-h { margin: 0; font: inherit; }
+.cz-st-btn { position: relative; width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(0.9rem, 2.4vw, 1.8rem); padding: clamp(1.2rem, 2.6vw, 1.9rem) clamp(0.2rem, 1.5vw, 1.2rem); border: 0; background: transparent; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.cz-st-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 16px; background: radial-gradient(120% 140% at 85% 50%, rgba(95, 227, 210, 0.10), transparent 60%); opacity: 0; transition: opacity 0.4s; }
+.cz-st-btn:hover::before, .cz-st.is-open .cz-st-btn::before { opacity: 1; }
+.cz-st-btn:focus-visible { outline: 2px solid var(--teal-hi); outline-offset: -2px; border-radius: 16px; }
+.cz-st-n { align-self: start; margin-top: 0.35rem; font-family: var(--mono); font-size: clamp(0.85rem, 1.2vw, 1rem); color: var(--teal-hi); }
+.cz-st-txt { display: grid; gap: 0.3rem; min-width: 0; }
+.cz-st-k { font-size: 0.9rem; color: var(--teal-hi); letter-spacing: 0.02em; }
+.cz-st-t { font-family: var(--display); font-weight: 400; font-size: clamp(1.35rem, 3vw, 2.25rem); line-height: 1.35; color: var(--text); }
+.cz-st-line { font-size: clamp(0.98rem, 1.4vw, 1.12rem); line-height: 1.7; color: var(--muted); transition: color 0.3s; }
+.cz-st.is-open .cz-st-line { color: var(--text-2); }
+.cz-st-ico { position: relative; width: 44px; height: 44px; flex: none; border: 1px solid var(--line-strong); border-radius: 50%; transition: background 0.35s, border-color 0.35s, transform 0.5s var(--ease); }
+.cz-st-ico i { position: absolute; top: 50%; left: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 2px; background: var(--teal-hi); transition: transform 0.45s var(--ease), background 0.3s; }
+.cz-st-ico i + i { transform: rotate(90deg); }
+.cz-st-btn:hover .cz-st-ico { border-color: var(--teal-hi); }
+.cz-st.is-open .cz-st-ico { background: linear-gradient(135deg, var(--aqua), var(--teal-hi)); border-color: transparent; transform: rotate(180deg); }
+.cz-st.is-open .cz-st-ico i { background: var(--ink); }
+.cz-st.is-open .cz-st-ico i + i { transform: rotate(0deg); }
+
+/* smooth open/close without measuring heights */
+.cz-st-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease); }
+.cz-st.is-open .cz-st-body { grid-template-rows: 1fr; }
+.cz-st-inner { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.35s; }
+.cz-st.is-open .cz-st-inner { opacity: 1; transition: opacity 0.5s 0.12s; padding-bottom: clamp(1.8rem, 4vw, 3rem); }
+@media (prefers-reduced-motion: reduce) { .cz-st-body, .cz-st-inner, .cz-st-ico, .cz-st-ico i { transition: none; } }
+
+/* station bodies */
+.cz-lede { margin: 0 auto 1.4rem; max-width: 40rem; text-align: center; font-size: 1.05rem; line-height: 1.8; color: var(--text-2); }
+.cz-more { margin: 1.2rem 0 0; text-align: center; }
+.cz-pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+.cz-pillars li { display: grid; justify-items: center; align-content: start; gap: 0.55rem; padding: 1.6rem 1.3rem; border-radius: 20px; text-align: center; }
+.cz-pillars h3 { margin: 0.2rem 0 0; font-size: 1.25rem; }
+.cz-q { margin: 0; font-size: 1.04rem; line-height: 1.7; color: var(--aqua); }
+.cz-b { margin: 0; font-size: 0.97rem; line-height: 1.85; color: var(--muted); }
+.cz-b strong { color: var(--text-2); font-weight: 500; }
+.cz-svs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.cz-sv { display: block; padding: 1.3rem 1.3rem 1.2rem; }
+.cz-sv-ico { width: 30px; height: 30px; color: var(--teal-hi); }
+.cz-sv h3 { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.6rem 0 0.35rem; }
+.cz-sv h3 span { font-family: var(--mono); font-size: 0.78rem; color: var(--teal-hi); }
+.cz-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem 1.2rem; margin-top: clamp(1.4rem, 3vw, 2rem); padding: 1.1rem 1.3rem; border: 1px dashed rgba(95, 227, 210, 0.35); border-radius: 18px; text-align: center; }
+.cz-next p { margin: 0; font-size: 1.05rem; color: var(--text); }
+.cz-tool { max-width: none; margin-top: 1rem; }
+.cz-picks { max-width: none; }
+.cz-fd { max-width: 44rem; margin: 0 auto; }
+.cz-fd p { margin: 0 0 0.7rem; }
+.cz-fd-lead { font-size: 1.1rem; line-height: 1.85; color: var(--text-2); }
+.cz-fd-roles { color: var(--aqua); }
+.cz-fd-p { font-size: 1rem; line-height: 1.9; color: var(--muted); }
+@media (max-width: 760px) {
+  .cz-pillars, .cz-svs { grid-template-columns: 1fr; }
+  .cz-st-ico { width: 38px; height: 38px; }
+  .cz-st-btn { gap: 0.8rem; }
+  .cz-next .btn { width: 100%; justify-content: center; }
+}
+@media (min-width: 761px) and (max-width: 1023px) { .cz-svs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cz-st { background: linear-gradient(90deg, rgba(1, 13, 15, 0.35), rgba(1, 13, 15, 0.72) 60%); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cz-list-head { position: relative; }
