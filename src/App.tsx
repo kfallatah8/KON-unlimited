@@ -26,6 +26,7 @@ import { ChapterRail, CountUp, useCardLight, useHeaderAutoHide } from './compone
 // The WebGL stage is its own chunk: copy and layout never wait for it.
 const GemField = lazy(() => import('./three/GemField'))
 import { CloudSky } from './components/CloudSky'
+import { ConciseHome } from './components/Concise'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -1107,6 +1108,12 @@ export default function App() {
       <main id="main">
         {route && ['solutions', 'talent', 'work'].includes(route) ? (
           <Page key={route} route={route} />
+        ) : lang === 'ar' ? (
+          <ConciseHome
+            hero={<Hero ready={ready} />}
+            problem={<Problem />}
+            tail={<><Finale fallback={!webgl} /><Start /></>}
+          />
         ) : (
           <>
             <Hero ready={ready} />
