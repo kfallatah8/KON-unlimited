@@ -1,13 +1,11 @@
-// Owner check: GET /api/health?code=TEAM_CODE runs a real save + read of shared data and opens the playbook bundle.
+// Owner check: GET /api/health runs a real save + read of shared data and opens the playbook bundle.
 import { put, get } from '@vercel/blob'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { codeOk } from './_auth.js'
 export default async function handler(req, res) {
   const out = { ok: false }
   res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store')
-  if (!codeOk(new URL(req.url, 'http://x').searchParams.get('code'))) { res.statusCode = 401; return res.end('{"error":"code"}') }
   try {
     const stamp = String(Date.now())
     await put('team-db/health.json', JSON.stringify({ stamp }), { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true })
