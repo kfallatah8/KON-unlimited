@@ -415,3 +415,33 @@ main .hv-close h2.display.hv-h { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem) 
 .quick .hv-fold { text-align: center; }
 .quick .hv-fold-body { text-align: start; }
 .hv-fd .hv-fold { margin-top: 1.4rem; }
+
+/* Alignment (khalid 2026-12-03: align all the text): every Arabic line of the test home starts on the right,
+   the reading edge of RTL. Centred stays only inside buttons and the footer. */
+.hv-hero .hero-copy { justify-items: start; text-align: start; }
+.hv-hero .hero-copy > * { justify-self: start; text-align: start; }
+.hv-hero .hero-statement, .hv-hero .hero-title, .hv-hero .hs-line { text-align: start; }
+.hv-hero .hv-rot, .hv-hero .hv-hero-lede, .hv-hero .hv-kick, .hv-hero .hv-brand { text-align: start; justify-content: flex-start; }
+.hv-hero .hero-ctas { justify-content: flex-start; }
+#tools.quick .sec-head, #tools.quick .sec-head * { text-align: start; }
+#tools.quick .sec-head .eyebrow.centered { justify-content: flex-start; }
+#tools.quick .sec-head { margin-inline: 0; }
+.quick .hv-fold { text-align: start; }
+#start .eyebrow, #start .eyebrow-text { text-align: start; }
+.finale-line, .finale-line2 { text-align: start; }
+.hv-foot { text-align: start; }
+.hv-hero .hero-copy > .hv-rot, .hv-hero .hero-copy > .hv-hero-lede, .hv-hero .hero-copy > .hv-kick, .hv-hero .hero-copy > .hv-brand, .hv-hero .hero-copy > .hero-ctas { justify-self: start; width: auto; max-width: 100%; }
+.hv-hero .hv-rot { display: grid; justify-items: start; }
+.hv-hero .hv-rot-bar { justify-content: flex-start; }
+.hv-hero .hv-kick { justify-content: flex-start; }
+.hv-hero .hero-copy { justify-content: start; }
+.hv-hero .hv-rot, .hv-hero .hv-hero-lede, .hv-hero .hero-ctas { width: 100%; max-width: 100%; }
+.hv-hero .hv-rot-l { display: block; width: 100%; }
+.hv-hero .hv-rot, .hv-hero .hv-hero-lede, .hv-hero .hero-ctas, .hv-hero .hv-kick, .hv-hero .hv-brand { margin-inline: 0; margin-inline-end: 0; }
+.hv-hero .hv-rot { margin-top: clamp(1.8rem, 3.5vw, 2.6rem); }
+/* one reading column: heading, then its line, on every width (no split head) */
+@media (min-width: 1000px) {
+  .hv-head { display: block; }
+  .hv-head .hv-lead { padding-bottom: 0; margin-top: var(--hv-s3) !important; }
+  .hv-head .eyebrow { display: flex; }
+}
