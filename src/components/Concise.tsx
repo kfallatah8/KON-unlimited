@@ -1,11 +1,10 @@
 // «الصفحة المختصرة» test home (AR only): the same live story, cut to one highlight per chapter.
-// Skimmers read the headline + gist + the short strip; deep readers open «اقرأ أكثر» per chapter,
-// or switch the whole page to «القصة كاملة» from the reading switch under the opening.
-import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+// Nothing is hidden: skimmers read the big lines (headline + gist) and get the whole story;
+// deep readers find the detail right beside them, as a grid on desktop and a swipe row on phones.
+import { useRef, useState, type ReactNode } from 'react'
 import { useContent } from '../content/useContent'
 import type { CaseItem } from '../content/site'
 import { startOnboarding } from '../state/store'
-import { Icon } from './Icons'
 import { SplitReveal, Hl } from './SplitReveal'
 import { Rich } from './Rich'
 import { Tool } from './Tools'
@@ -66,37 +65,7 @@ const CZ = {
   },
 }
 
-/* ---------- reading mode: one switch opens or closes every chapter ---------- */
-const Mode = createContext<{ all: boolean; epoch: number }>({ all: false, epoch: 0 })
-
-function Fold({ label, name, children, open: openProp, onToggle }: { label: string; name: string; children: ReactNode; open?: boolean; onToggle?: (o: boolean) => void }) {
-  const mode = useContext(Mode)
-  const [own, setOwn] = useState(false)
-  const open = openProp ?? own
-  const id = useId()
-  const body = useRef<HTMLDivElement>(null)
-  const set = (o: boolean) => { if (onToggle) onToggle(o); else setOwn(o) }
-  // the page-wide switch wins whenever it is flipped
-  useEffect(() => { if (mode.epoch) set(mode.all) }, [mode.all, mode.epoch]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (open) body.current?.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-in'))
-  }, [open])
-  return (
-    <div className={`cz-fold${open ? ' is-open' : ''}`}>
-      <button type="button" className="cz-fold-btn" aria-expanded={open} aria-controls={id} onClick={() => {
-        const next = !open
-        set(next)
-        track('concise_fold_toggled', { chapter: name, open: next })
-        // when closing a long chapter, keep the reader where the chapter starts
-        if (!next) body.current?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }}>
-        <span>{open ? CZ.less : label}</span><i aria-hidden="true" />
-      </button>
-      <div className="cz-fold-body" id={id} ref={body} hidden={!open}>{children}</div>
-    </div>
-  )
-}
-
+/* ---------- two-layer read: the big lines tell the whole story, the detail sits beside them ---------- */
 function Chapter({ id, eyebrow, title, gist, children }: { id: string; eyebrow: string; title: string; gist: string; children: ReactNode }) {
   return (
     <section id={id} className="band cz" aria-labelledby={`${id}-title`}>
@@ -112,20 +81,12 @@ function Chapter({ id, eyebrow, title, gist, children }: { id: string; eyebrow: 
   )
 }
 
-function ReadingSwitch({ all, set }: { all: boolean; set: (v: boolean) => void }) {
+/** Detail row: a grid on desktop, a swipe row on phones, so nothing hides and the page stays short. */
+function Swipe({ label, className = '', children }: { label: string; className?: string; children: ReactNode }) {
   return (
-    <div className="wrap cz-switch-wrap">
-      <div className="cz-switch" role="group" aria-label={CZ.mode.q} data-reveal>
-        <p className="cz-switch-q">{CZ.mode.q}</p>
-        <div className="cz-seg">
-          <button type="button" aria-pressed={!all} className={!all ? 'is-on' : ''} onClick={() => set(false)}>
-            <b>{CZ.mode.short}</b><small>{CZ.mode.shortHint}</small>
-          </button>
-          <button type="button" aria-pressed={all} className={all ? 'is-on' : ''} onClick={() => set(true)}>
-            <b>{CZ.mode.full}</b><small>{CZ.mode.fullHint}</small>
-          </button>
-        </div>
-      </div>
+    <div className="cz-swipe-wrap">
+      <div className={`cz-swipe ${className}`} role="region" aria-label={label} tabIndex={0}>{children}</div>
+      <p className="cz-swipe-hint" aria-hidden="true">اسحب للمزيد ←</p>
     </div>
   )
 }
@@ -135,27 +96,17 @@ function CzApproach() {
   return (
     <Chapter id="approach" eyebrow={a.eyebrow} title={a.title} gist={CZ.approach.gist}>
       <ol className="cz-rows">
-        {CZ.approach.rows.map((r, i) => (
-          <li key={r.k} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
+        {a.pillars.map((p, i) => (
+          <li key={p.title} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
             <span className="cz-n" dir="ltr">{pad(i + 1)}</span>
-            <b>{r.k}</b>
-            <span className="cz-line">{r.line}</span>
+            <div>
+              <b>{CZ.approach.rows[i]?.k ?? p.title}</b>
+              <span className="cz-line">{CZ.approach.rows[i]?.line}</span>
+              <span className="cz-detail"><Rich text={p.body} /></span>
+            </div>
           </li>
         ))}
       </ol>
-      <Fold label={CZ.approach.fold} name="approach">
-        <ol className="ap-grid">
-          {a.pillars.map((p, i) => (
-            <li key={p.title} className="ap-card glass" data-reveal>
-              <span className="ap-num" dir="ltr">{pad(i + 1)}</span>
-              <Icon id={p.icon} className="icon icon-lg" />
-              <h3><Hl text={p.title} /></h3>
-              <p><Rich text={p.body} /></p>
-            </li>
-          ))}
-        </ol>
-        <p className="cz-foot">{a.foot}</p>
-      </Fold>
     </Chapter>
   )
 }
@@ -190,17 +141,10 @@ function CzWork() {
   const w = useContent().work
   return (
     <Chapter id="work" eyebrow={w.eyebrow} title={w.title} gist={CZ.work.gist}>
-      <ul className="cz-strip" aria-label={w.eyebrow}>
-        {CZ.work.strip.map((m, i) => (
-          <li key={m.s} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
-            <b dir="ltr">{m.n}</b><span>{m.l}</span><small>{m.s}</small>
-          </li>
-        ))}
-      </ul>
-      <Fold label={CZ.work.fold} name="work">
-        <div className="case-grid">{w.featured.map((it) => <Case key={it.title} it={it} />)}</div>
-        <p className="cz-foot"><a href="#/work" className="btn btn-ghost"><span>{w.all}</span></a></p>
-      </Fold>
+      <Swipe label={w.eyebrow} className="cz-cases">
+        {w.featured.map((it) => <Case key={it.title} it={it} />)}
+      </Swipe>
+      <p className="cz-foot"><a href="#/work" className="link-btn">{w.all} <span aria-hidden="true">←</span></a></p>
     </Chapter>
   )
 }
@@ -209,59 +153,43 @@ function CzServices() {
   const v = useContent().services
   return (
     <Chapter id="services" eyebrow={v.eyebrow} title={v.title} gist={CZ.services.gist}>
-      <ol className="cz-chips">
+      <Swipe label={v.eyebrow} className="cz-svs">
         {v.items.map((it, i) => (
-          <li key={it.title} data-reveal style={{ transitionDelay: `${i * 50}ms` }}><span dir="ltr">{pad(i + 1)}</span>{it.title}</li>
+          <article key={it.title} className="cz-sv" data-reveal>
+            <span className="cz-n" dir="ltr">{pad(i + 1)}</span>
+            <h3>{it.title}</h3>
+            <p>{it.body}</p>
+          </article>
         ))}
-      </ol>
-      <Fold label={CZ.services.fold} name="services">
-        <ol className="sv-grid">
-          {v.items.map((it, i) => (
-            <li key={it.title} className="sv-card" data-reveal>
-              <span className="sv-num" dir="ltr">{pad(i + 1)}</span>
-              <h3><Hl text={it.title} /></h3>
-              <p>{it.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Fold>
+      </Swipe>
     </Chapter>
   )
 }
 
 function CzTools() {
   const q = useContent().quick
-  const mode = useContext(Mode)
   const [id, setId] = useState<ToolId>(q.items[0].id as ToolId)
-  const [open, setOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
-  useEffect(() => { if (mode.epoch) setOpen(mode.all) }, [mode.all, mode.epoch])
   return (
     <Chapter id="tools" eyebrow={q.eyebrow} title={q.title} gist={CZ.tools.gist}>
-      <p className="cz-pick-hint" data-reveal>{CZ.tools.pick}</p>
-      <div className="qt-picks cz-picks" role="group" aria-label={q.eyebrow} data-reveal>
+      <div className="qt-picks cz-picks" role="tablist" aria-label={q.eyebrow} data-reveal>
         {q.items.map((it) => (
-          <button key={it.id} type="button" aria-pressed={open && id === it.id} className={`qt-pick${open && id === it.id ? ' is-on' : ''}`} onClick={() => {
+          <button key={it.id} type="button" role="tab" aria-selected={id === it.id} className={`qt-pick${id === it.id ? ' is-on' : ''}`} onClick={() => {
             setId(it.id as ToolId)
-            setOpen(true)
             track('concise_tool_opened', { tool: it.id })
-            requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
+            if (window.innerWidth < 760) requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
           }}>
             <span className="qt-dot" aria-hidden="true" />
             <span className="qt-txt"><span className="qt-k">{it.k}</span><b>{it.q}</b></span>
           </button>
         ))}
       </div>
-      <div ref={panel}>
-        <Fold label="افتح الحاسبة" name="tools" open={open} onToggle={setOpen}>
-          <div className="qt-panel glass">
-            <Tool key={id} id={id} lang="ar" report={() => {}} />
-            <div className="qt-foot">
-              <button type="button" className="btn btn-primary" onClick={() => startOnboarding({ persona: 'business' })}><span>{q.cta}</span></button>
-              <a href="#/solutions" className="link-btn">{q.all} <span aria-hidden="true">←</span></a>
-            </div>
-          </div>
-        </Fold>
+      <div className="qt-panel glass cz-tool" role="tabpanel" ref={panel}>
+        <Tool key={id} id={id} lang="ar" report={() => {}} />
+        <div className="qt-foot">
+          <button type="button" className="btn btn-primary" onClick={() => startOnboarding({ persona: 'business' })}><span>{q.cta}</span></button>
+          <a href="#/solutions" className="link-btn">{q.all} <span aria-hidden="true">←</span></a>
+        </div>
       </div>
     </Chapter>
   )
@@ -269,20 +197,22 @@ function CzTools() {
 
 function CzFounder() {
   const f = useContent().founder
+  const [intro, roles, ...rest] = f.paragraphs
+  const cut = intro.search(/[،,.]\s/)
+  const since = cut > 0 ? intro.slice(cut + 2) : intro
   return (
     <section id="founder" className="band cz cz-founder" aria-labelledby="founder-title">
       <div className="wrap">
-        <div className="fd-card" data-reveal>
+        <div className="fd-card cz-fd" data-reveal>
           <p className="eyebrow centered" id="founder-title">{f.eyebrow}</p>
           <p className="fd-name">أنا خالد</p>
-          <p className="cz-gist"><Rich text={CZ.founder.gist} /></p>
+          <div className="cz-fd-body">
+            <p className="cz-fd-lead"><Rich text={since} /></p>
+            <p className="cz-fd-roles">{roles}</p>
+            {rest.map((p) => <p key={p}><Rich text={p} /></p>)}
+          </div>
           <span className="fd-rule" aria-hidden="true" />
           <p className="founder-punch"><Hl text={f.punch} /></p>
-          <Fold label={CZ.founder.fold} name="founder">
-            <div className="fd-body cz-fd-body">
-              {f.paragraphs.map((p) => <p key={p}><Rich text={p} /></p>)}
-            </div>
-          </Fold>
           <MagneticButton href="#start">{f.cta}</MagneticButton>
         </div>
       </div>
@@ -299,6 +229,7 @@ function CzTalent() {
           <a key={it.side} href={it.href} className="cz-duo-link glass" data-reveal onClick={() => { (window as unknown as { __konTalentSide?: string }).__konTalentSide = it.side }}>
             <span className="more-k">{it.k}</span>
             <b>{it.title}</b>
+            <span className="cz-detail"><Rich text={it.body} /></span>
             <span className="cz-duo-cta">{it.cta} <i aria-hidden="true">←</i></span>
           </a>
         ))}
@@ -308,16 +239,10 @@ function CzTalent() {
 }
 
 export function ConciseHome({ hero, problem, tail }: { hero: ReactNode; problem: ReactNode; tail: ReactNode }) {
-  const [mode, setMode] = useState({ all: false, epoch: 0 })
-  const set = (all: boolean) => {
-    setMode((m) => ({ all, epoch: m.epoch + 1 }))
-    track('concise_mode_set', { mode: all ? 'full' : 'short' })
-  }
   return (
-    <Mode.Provider value={mode}>
+    <>
       {hero}
       {problem}
-      <ReadingSwitch all={mode.all} set={set} />
       <CzApproach />
       <CzCreed />
       <CzWork />
@@ -326,6 +251,6 @@ export function ConciseHome({ hero, problem, tail }: { hero: ReactNode; problem:
       <CzFounder />
       <CzTalent />
       {tail}
-    </Mode.Provider>
+    </>
   )
 }
