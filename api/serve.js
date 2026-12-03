@@ -22,7 +22,7 @@ main{width:100%;max-width:380px}small{color:var(--teal);font-weight:700;letter-s
 input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;text-align:center;letter-spacing:.08em}
 button{width:100%;margin-top:10px;font:inherit;font-weight:700;font-size:18px;min-height:52px;border:0;border-radius:12px;background:var(--teal);color:light-dark(#fff,#010d0f);cursor:pointer}.e{color:#c0392b;margin-top:10px}</style></head>
 <body><main><small>KON · كُن</small><h1>دليل فريق كُن</h1><p>اكتب كود الفريق اللي وصلك من الإدارة. تدخله مرة وحدة على كل جهاز.</p>
-<form method="post" action="/api/login"><input name="code" autocomplete="off" autocapitalize="characters" required aria-label="كود الفريق" placeholder="KON-0000-0000"><button>ادخل</button></form>
+<form method="post" action="/api/login"><input name="code" autocomplete="off" autocapitalize="characters" required aria-label="كود الفريق" inputmode="text" placeholder="••••••••"><button>ادخل</button></form>
 ${e ? '<p class="e" role="alert">الكود غلط. تأكد منه واكتبه مرة ثانية.</p>' : ''}</main></body></html>`
 export default function handler(req, res) {
   const u = new URL(req.url, 'http://x')
