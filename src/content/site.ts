@@ -65,8 +65,8 @@ const ar = {
   },
   nav: [
     { href: '#approach', label: 'طريقتنا' },
-    { href: '#work', label: 'أعمالنا' },
-    { href: '#services', label: 'خدماتنا' },
+    { href: '#proof', label: 'نتائجنا' },
+    { href: '#services', label: 'كيف نشتغل' },
     { href: '#tools', label: 'احسبها بنفسك' },
     { href: '#founder', label: 'المؤسس' },
     { href: '#/talent', label: 'المواهب' },
