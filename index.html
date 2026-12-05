@@ -1753,6 +1753,18 @@ function loadSample(i){
   msg('#aiMsg', 'مثال جاهز: الأسماء والمقياس مأخوذة من المخطط. جرّب «تجوّل»، أو ارفع مخططك.');
 }
 function setThumb(src){ const t = $('#thumb'); t.style.backgroundImage = 'url("'+src+'")'; t.innerHTML = ''; }
+/* dark plans (CAD screenshots: white lines on black/navy) are turned into dark lines on white, which both readers expect */
+function normalizePlan(img){
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = Math.min(1, 300/Math.max(w,h)), c0 = document.createElement('canvas'); c0.width = Math.max(1, Math.round(w*k)); c0.height = Math.max(1, Math.round(h*k));
+  const x0 = c0.getContext('2d', {willReadFrequently:true}); x0.drawImage(img, 0, 0, c0.width, c0.height); const d0 = x0.getImageData(0, 0, c0.width, c0.height).data, L = [];
+  for (let i=0;i<d0.length;i+=4) L.push(0.299*d0[i] + 0.587*d0[i+1] + 0.114*d0[i+2]); L.sort((a,b)=>a-b);
+  if (L[L.length>>1] >= 110) return img;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(img, 0, 0); const id = x.getImageData(0, 0, w, h), d = id.data;
+  // invert, then stretch so the background becomes pure white and the brightest lines become near black
+  const bg = L[L.length>>1], top = Math.max(bg + 40, L[Math.floor(L.length*0.995)]), span = top - bg;
+  for (let i=0;i<d.length;i+=4){ const l = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2], t = clamp((l - bg - 6)/(span - 6), 0, 1); d[i] = d[i+1] = d[i+2] = Math.round(255*(1 - Math.pow(t, 0.8))); d[i+3] = 255; }
+  x.putImageData(id, 0, 0); S.inverted = true; return c;
+}
 /* PDF: render the first page as a sharp image (pdf.js is loaded only when needed) */
 function loadScript(src){ return new Promise((res, rej)=>{ const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 async function pdfToImage(file){
@@ -1771,12 +1783,12 @@ async function loadImageFile(file){
     catch(e){ console.warn(e); msg('#aiMsg', 'تعذّر فتح الـ PDF. خذ لقطة شاشة للمخطط وارفعها كصورة.', 'warn'); }
     return; }
   if (!file || !/^image\//.test(file.type)){ msg('#aiMsg', 'الملف ليس صورة ولا PDF. ارفع صورة المخطط (PNG أو JPG) أو ملف PDF.', 'warn'); return; }
-  const img = new Image(); img.onload = ()=>{ const wasSample = S.sample >= 0; setThumb(img.src); S.img = img; S.sample = -1; S.id = null; S.labels = []; if (wasSample || !S.plan){ S.title = ''; $('#title').value = ''; } $('#link').hidden = true;
+  const img0 = new Image(); img0.onload = ()=>{ const img = normalizePlan(img0); const wasSample = S.sample >= 0; setThumb(img.src || img.toDataURL('image/jpeg', .85)); S.img = img; S.sample = -1; S.id = null; S.labels = []; if (wasSample || !S.plan){ S.title = ''; $('#title').value = ''; } $('#link').hidden = true;
     try { runRead(false); estimateScale(); newModel();
       if (caps.sample) aiRead(true);
       else msg('#aiMsg', S.rooms.length ? 'قراءة آلية أولية جاهزة. القراءة الدقيقة بالذكاء الاصطناعي تعمل داخل Claude؛ هنا سمِّ الغرف وصحّح من «تحرير».' : 'لم تُفصل غرف من هذه الصورة. صحّح من «تحرير».', S.rooms.length ? '' : 'warn'); }
     catch(e){ console.error(e); msg('#aiMsg', 'تعذّرت قراءة الصورة. جرّب صورة أوضح أو لقطة شاشة للمخطط فقط.', 'warn'); } };
-  img.onerror = ()=>msg('#aiMsg', 'تعذّر فتح الصورة.', 'warn'); img.src = URL.createObjectURL(file);
+  img0.onerror = ()=>msg('#aiMsg', 'تعذّر فتح الصورة.', 'warn'); img0.src = URL.createObjectURL(file);
 }
 
 /* ===================== save, share, export ===================== */
@@ -1948,7 +1960,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 const AIK = {busy:false, last:null};
 const RULE = 44; // ruler margin (px) around the plan in the image sent to Claude
 /* the plan image Claude sees: high resolution, with a blue 0-100 ruler grid so coordinates are precise */
-async function aiImage(maxBytes){
+async function aiImage(maxBytes, prev){
   const src = (S.R && S.R.src) || S.img, sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height;
   let side = 1500, blob = null;
   for (let tries = 0; tries < 4; tries++){
@@ -1961,15 +1973,24 @@ async function aiImage(maxBytes){
       x.beginPath(); x.moveTo(gx, M - 8); x.lineTo(gx, M + ph + 8); x.stroke(); x.beginPath(); x.moveTo(M - 8, gy); x.lineTo(M + pw + 8, gy); x.stroke();
       if (major){ x.fillStyle = '#0a6cff'; x.fillText(v, gx, M/2 - 2); x.fillText(v, gx, M + ph + M/2 + 2); x.fillText(v, M/2 - 2, gy); x.fillText(v, M + pw + M/2 + 2, gy); } }
     x.setLineDash([]);
+    if (prev && Array.isArray(prev.rooms)){ // draw the first reading so Claude can check it against the plan
+      x.lineWidth = 2.5; x.font = 'bold 16px Arial, sans-serif';
+      prev.rooms.forEach((r,i)=>(r && Array.isArray(r.rects) ? r.rects : []).forEach(q=>{ if (!Array.isArray(q) || q.length!==4) return;
+        const X = v => M + pw*v/100, Y = v => M + ph*v/100; x.strokeStyle = 'rgba(230,20,40,.9)'; x.strokeRect(X(q[0]), Y(q[1]), X(q[2])-X(q[0]), Y(q[3])-Y(q[1]));
+        x.fillStyle = 'rgba(230,20,40,.95)'; const tx = X(q[0])+14, ty = Y(q[1])+13; x.beginPath(); x.arc(tx, ty, 11, 0, 7); x.fill(); x.fillStyle = '#fff'; x.fillText(String(i+1), tx, ty+1); }));
+      (Array.isArray(prev.doors) ? prev.doors : []).forEach(d=>{ if (!d || typeof d.x!=='number') return; x.fillStyle = 'rgba(0,170,80,.95)'; x.beginPath(); x.arc(M + pw*d.x/100, M + ph*d.y/100, 6, 0, 7); x.fill(); });
+    }
     blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.9));
     if (!maxBytes || blob.size <= maxBytes) break; side = Math.round(side*0.8);
   }
   return blob;
 }
+const AI_CHECK = 'Below is your FIRST reading of this floor plan, drawn on the image in RED (numbered rectangles = rooms in the same order as the JSON, green dots = doors). Compare every red rectangle with the real walls of the plan: move or resize any edge that is not exactly on a wall centre line, split or merge rooms that are wrong, add any room or door that is missing, remove anything outside the building, and fix names, types and printed sizes. Then return the COMPLETE corrected JSON in exactly the same format (all rooms, doors and windows, not only the changes). JSON only.\n\nFirst reading:\n';
 const AI_PROMPT = [
   'You are a senior architect turning a floor plan image into a 3D model. Saudi / Gulf plans are common; labels may be Arabic or English; the plan may be coloured, furnished or a marketing brochure.',
   'The image has a BLUE RULER around it: x goes from 0 (left edge of the plan picture) to 100 (right edge), y from 0 (top) to 100 (bottom). Solid blue lines every 10, dashed every 5. Give every coordinate on this 0-100 scale with one decimal, reading it off the rulers as precisely as you can.',
-  'If the image holds more than one floor plan, read only the largest one and count the others in other_plans. Ignore furniture, hatching, dimension lines, text boxes, gardens, parking and anything outside the building.',
+  'Dimensions may use Arabic-Indic digits and a comma as the decimal mark (٣,١٥ = 3.15 m, ٤,٠٠ = 4.00 m). Small boxes marked سطح / منور (1-2 m, often with an X) are light shafts: list them with type other. A large hatched سطح area is a roof terrace: type balcony.',
+    'If the image holds more than one floor plan, read only the largest one and count the others in other_plans. Ignore furniture, hatching, dimension lines, text boxes, gardens, parking and anything outside the building.',
   '',
   'Return JSON only, in this shape:',
   '{"rooms":[{"name_ar":"المجلس","type":"majlis","rects":[[12.5,10.0,40.2,35.5]],"dims_m":[4.2,3.6]}],',
@@ -1995,15 +2016,17 @@ async function aiRead(auto){
   let lim = null; try { lim = await caps.sample.limits(); } catch(e){}
   if (lim && lim.images === false){ msg('#aiMsg', 'قراءة الصور بـ Claude غير متاحة في هذا الحساب الآن. القراءة الآلية جاهزة؛ صحّح من «تحرير».', 'warn'); return; }
   const maxB = lim && (lim.maxImageBytes || lim.imageMaxBytes || lim.maxBytes) || 3.6e6;
-  AIK.busy = true; const btn = $('#aiRead'); btn.disabled = true; document.body.classList.add('reading');
-  const t0 = Date.now(), tick = setInterval(()=>msg('#aiMsg', 'Claude يقرأ المخطط: الغرف والجدران والأبواب والنوافذ والمقاسات… ' + Math.round((Date.now()-t0)/1000) + ' ث'), 1000);
+  AIK.busy = true; AIK.stage = 1; const btn = $('#aiRead'); btn.disabled = true; document.body.classList.add('reading');
+  const t0 = Date.now(), tick = setInterval(()=>msg('#aiMsg', (AIK.stage===2 ? 'مراجعة ثانية: Claude يطابق قراءته مع جدران المخطط ويصحّحها… ' : 'Claude يقرأ المخطط: الغرف والجدران والأبواب والنوافذ والمقاسات… ') + Math.round((Date.now()-t0)/1000) + ' ث'), 1000);
   msg('#aiMsg', 'Claude يقرأ المخطط: الغرف والجدران والأبواب والنوافذ والمقاسات…');
   try {
-    const blob = await aiImage(maxB);
-    let out;
-    try { out = await caps.sample.json(AI_PROMPT, {images:[blob], modelTier:'complex'}); }
-    catch(e){ if (e && (e.code==='not_granted' || e.code==='rate_limited')) throw e; out = await caps.sample.json(AI_PROMPT, {images:[blob], modelTier:'default'}); }
-    AIK.last = out;
+    const ask = async (prompt, img) => { try { return await caps.sample.json(prompt, {images:[img], modelTier:'complex'}); }
+      catch(e){ if (e && (e.code==='not_granted' || e.code==='rate_limited')) throw e; return await caps.sample.json(prompt, {images:[img], modelTier:'default'}); } };
+    let out = await ask(AI_PROMPT, await aiImage(maxB));
+    if (!(out && Array.isArray(out.rooms) && out.rooms.length)) throw {code:'empty'};
+    AIK.stage = 2; // second look: Claude checks its own reading drawn over the plan and corrects it
+    try { const out2 = await ask(AI_CHECK + JSON.stringify(out) + '\n\n' + AI_PROMPT, await aiImage(maxB, out)); if (out2 && Array.isArray(out2.rooms) && out2.rooms.length >= Math.max(1, out.rooms.length*0.6)) out = out2; } catch(e){ if (e && e.code==='not_granted') throw e; }
+    AIK.stage = 0; AIK.last = out;
     const res = applyAI(out);
     msg('#aiMsg', res.note, res.ok ? 'ok' : 'warn');
   } catch(e){ console.warn(e);
@@ -2086,6 +2109,10 @@ function aiPlan(A){
     const px = [Math.max(a,b), Math.min(a,b)], dm = [Math.max(...r.dims), Math.min(...r.dims)], r1 = dm[0]/px[0], r2 = dm[1]/px[1];
     if (Math.max(r1,r2)/Math.min(r1,r2) < 1.3) ratios.push(r1, r2); });
   let cellPx = 0; for (let j=0;j<ny;j++) for (let i=0;i<nx;i++) if (own[j*nx+i] >= 0) cellPx += (xs[i+1]-xs[i])*(ys[j+1]-ys[j]);
+  // printed sizes are usually clear inside sizes, rects are on wall centre lines: take ~0.2 m of wall off and re-measure
+  const net = c0 => { const rr = []; A.rooms.forEach(r=>{ if (!r.dims || r.rects.length !== 1) return; const q = r.rects[0], wt = 0.2/c0, a = q[2]-q[0]-wt, b = q[3]-q[1]-wt; if (a < 8 || b < 8) return;
+      const px = [Math.max(a,b), Math.min(a,b)], dm = [Math.max(...r.dims), Math.min(...r.dims)], r1 = dm[0]/px[0], r2 = dm[1]/px[1]; if (Math.max(r1,r2)/Math.min(r1,r2) < 1.3) rr.push(r1, r2); }); rr.sort((p,q)=>p-q); return rr; };
+  if (ratios.length >= 4){ ratios.sort((p,q)=>p-q); let c1 = ratios[ratios.length>>1]; for (let it=0; it<2; it++){ const rr = net(c1); if (rr.length >= 4) c1 = rr[rr.length>>1]; } ratios.length = 0; net(c1).forEach(v=>ratios.push(v)); if (!ratios.length) ratios.push(c1); }
   if (ratios.length >= 4){ ratios.sort((p,q)=>p-q); cs = ratios[ratios.length>>1]; scaleSrc = 'المقياس من ' + (ratios.length/2) + ' أبعاد مكتوبة على المخطط قرأها Claude (±4%).'; }
   else if (A.total && cellPx > 0){ cs = Math.sqrt(A.total*0.97/cellPx); scaleSrc = 'المقياس من المساحة المكتوبة على المخطط (' + A.total + ' م²).'; }
   else if (ratios.length >= 2){ ratios.sort((p,q)=>p-q); cs = ratios[ratios.length>>1]; scaleSrc = 'المقياس من بُعد مكتوب واحد قرأه Claude (±10%). ثبّته بالمساحة.'; }
