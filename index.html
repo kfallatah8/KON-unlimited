@@ -436,6 +436,11 @@ body:not(.client) .ctop{display:none}
 
 .views button svg,.dock button i{flex:none}
 @media(max-width:600px){body:not(.client) .tb .dock,body:not(.client) .tb .sep{display:none}}
+/* AI read in progress */
+body.reading #aiRead{position:relative;overflow:hidden;opacity:.85;cursor:progress}
+body.reading #aiRead::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-100%);animation:aiSweep 1.4s ease-in-out infinite}
+@keyframes aiSweep{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){body.reading #aiRead::after{animation:none}}
 
 </style>
 </head><body class="client">
@@ -484,14 +489,14 @@ body:not(.client) .ctop{display:none}
   <aside class="panel studio-only" id="panel">
     <section class="step" id="st1">
       <h3><b>1</b>ارفع المخطط</h3>
-      <label class="drop" id="drop"><input type="file" id="file" accept="image/*" hidden><span class="th" id="thumb"><svg width="26" height="26"><use href="#i-up"/></svg></span><span><strong>اسحب صورة المخطط هنا أو اضغط</strong><small>صورة من موقع المطوّر أو واتساب أو لقطة من PDF. اللصق يعمل أيضاً.</small></span></label>
+      <label class="drop" id="drop"><input type="file" id="file" accept="image/*,application/pdf,.pdf" hidden><span class="th" id="thumb"><svg width="26" height="26"><use href="#i-up"/></svg></span><span><strong>اسحب صورة المخطط هنا أو اضغط</strong><small>صورة أو PDF من المطوّر أو واتساب. اللصق يعمل أيضاً. Claude يقرأ الغرف والأبواب والمقاسات تلقائياً.</small></span></label>
       <div class="samples"><span>أو جرّب:</span><button class="btn" data-sample="0">شقة</button><button class="btn" data-sample="1">دور فيلا</button></div>
       <div class="two"><label class="field">اسم المشروع / الوحدة<input type="text" id="title" value="" placeholder="مثال: نموذج A · 3 غرف"></label><label class="field">الجهة<input type="text" id="client" placeholder="اسم المطوّر"></label></div>
     </section>
     <section class="step" id="st2">
       <h3><b>2</b>راجِع القراءة<em id="stMsWrap"><span id="stMs">0</span> ث</em></h3>
       <div class="qual" id="qual"><i></i><span id="qualT">ارفع مخططاً للبدء.</span></div>
-      <button class="btn pri wide" id="aiRead" style="margin-top:10px"><svg><use href="#i-spark"/></svg>اقرأ الأسماء والمقاسات بالذكاء الاصطناعي</button>
+      <button class="btn pri wide" id="aiRead" style="margin-top:10px"><svg><use href="#i-spark"/></svg>اقرأ المخطط بالذكاء الاصطناعي</button>
       <p class="msg" id="aiMsg"></p>
       <ul class="chk" id="chk"></ul>
       <div class="stat"><div><b id="stRooms">0</b><span>غرف</span></div><div><b id="stArea">0</b><span>م² داخلي</span></div><div><b id="stWalls">0</b><span>جدار</span></div></div>
@@ -1369,7 +1374,7 @@ function setScaleTo(target, src, kind){ const A = totalArea(); if (!(A>0)) retur
 /* rooms from the vector plan, plus names from labels */
 function recompute(){
   if (!S.plan) return;
-  const G = ENG.rooms(S.plan, S.W, S.H, {T:S.T, close:S.close});
+  const G = ENG.rooms(S.plan, S.W, S.H, {T:S.T, close:S.plan.ai ? 0.8 : S.close});
   const k = G.k, gw = G.gw, gh = G.gh, N = gw*gh, cellA = (S.cs/k)**2, minN = Math.max(6, 0.9/cellA);
   const map = new Int32Array(G.cells.length).fill(-1), keep = [];
   G.cells.forEach(c=>{ if (c.n >= minN && c.maxx > c.minx && c.maxy > c.miny){ map[c.id] = keep.length; keep.push(c); } });
@@ -1748,79 +1753,44 @@ function loadSample(i){
   msg('#aiMsg', 'مثال جاهز: الأسماء والمقياس مأخوذة من المخطط. جرّب «تجوّل»، أو ارفع مخططك.');
 }
 function setThumb(src){ const t = $('#thumb'); t.style.backgroundImage = 'url("'+src+'")'; t.innerHTML = ''; }
-function loadImageFile(file){
-  if (!file || !/^image\//.test(file.type)){ msg('#aiMsg', 'الملف ليس صورة. صدّر صفحة المخطط من PDF كصورة PNG ثم ارفعها.', 'warn'); return; }
+/* PDF: render the first page as a sharp image (pdf.js is loaded only when needed) */
+function loadScript(src){ return new Promise((res, rej)=>{ const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function pdfToImage(file){
+  const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  if (!window.pdfjsLib) await loadScript(base + 'pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+  const doc = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise, page = await doc.getPage(1), v0 = page.getViewport({scale:1});
+  const sc = Math.min(4, 2400/Math.max(v0.width, v0.height)), v = page.getViewport({scale:sc}), c = document.createElement('canvas'); c.width = Math.round(v.width); c.height = Math.round(v.height);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await page.render({canvasContext:x, viewport:v}).promise;
+  return {blob: await new Promise(r=>c.toBlob(r, 'image/png')), pages: doc.numPages};
+}
+async function loadImageFile(file){
+  if (file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name||''))){
+    msg('#aiMsg', 'يحوّل صفحة الـ PDF إلى صورة…');
+    try { const r = await pdfToImage(file); const f = new File([r.blob], 'plan.png', {type:'image/png'}); loadImageFile(f); if (r.pages > 1) S.pdfNote = 'قُرئت الصفحة الأولى من الـ PDF. لغيرها خذ لقطة شاشة للصفحة وارفعها.'; }
+    catch(e){ console.warn(e); msg('#aiMsg', 'تعذّر فتح الـ PDF. خذ لقطة شاشة للمخطط وارفعها كصورة.', 'warn'); }
+    return; }
+  if (!file || !/^image\//.test(file.type)){ msg('#aiMsg', 'الملف ليس صورة ولا PDF. ارفع صورة المخطط (PNG أو JPG) أو ملف PDF.', 'warn'); return; }
   const img = new Image(); img.onload = ()=>{ const wasSample = S.sample >= 0; setThumb(img.src); S.img = img; S.sample = -1; S.id = null; S.labels = []; if (wasSample || !S.plan){ S.title = ''; $('#title').value = ''; } $('#link').hidden = true;
-    try { runRead(false); estimateScale(); newModel(); msg('#aiMsg', S.rooms.length ? 'قُرئ المخطط تلقائياً. اضغط «اقرأ الأسماء والمقاسات» لتسمية الغرف وتثبيت المقياس.' : 'لم تُفصل غرف من هذه الصورة. جرّب «اقرأ بالذكاء الاصطناعي» أو «تحرير».', S.rooms.length ? '' : 'warn'); }
+    try { runRead(false); estimateScale(); newModel();
+      if (caps.sample) aiRead(true);
+      else msg('#aiMsg', S.rooms.length ? 'قراءة آلية أولية جاهزة. القراءة الدقيقة بالذكاء الاصطناعي تعمل داخل Claude؛ هنا سمِّ الغرف وصحّح من «تحرير».' : 'لم تُفصل غرف من هذه الصورة. صحّح من «تحرير».', S.rooms.length ? '' : 'warn'); }
     catch(e){ console.error(e); msg('#aiMsg', 'تعذّرت قراءة الصورة. جرّب صورة أوضح أو لقطة شاشة للمخطط فقط.', 'warn'); } };
   img.onerror = ()=>msg('#aiMsg', 'تعذّر فتح الصورة.', 'warn'); img.src = URL.createObjectURL(file);
-}
-
-/* ===================== AI read (names, dimensions, scale) ===================== */
-async function aiRead(){
-  if (!caps.sample){ msg('#aiMsg', 'القراءة بالذكاء الاصطناعي تعمل حين تُفتح الأداة داخل Claude. سمِّ الغرف من القائمة أو من «تحرير».', 'warn'); return; }
-  if (!S.R){ msg('#aiMsg', 'ارفع مخططاً أولاً.', 'warn'); return; }
-  const btn = $('#aiRead'); btn.disabled = true; msg('#aiMsg', 'Claude يقرأ المخطط… (15 إلى 60 ثانية)');
-  try {
-    const src = S.R.canvas, sc = Math.min(1, 1568/Math.max(src.width, src.height)), c = document.createElement('canvas'); c.width = Math.round(src.width*sc); c.height = Math.round(src.height*sc);
-    const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,c.width,c.height); cx.drawImage(src, 0, 0, c.width, c.height);
-    const blob = await new Promise(res=>c.toBlob(res, 'image/png'));
-    const k = S.grid.k, f = v => +clamp(v,0,1).toFixed(3);
-    const list = S.rooms.map(r=>({id:r.id, centre:[f(r.px/S.W), f(r.py/S.H)], box:[f((r.gx0-1)/k/S.W), f((r.gy0-1)/k/S.H), f(r.gx1/k/S.W), f(r.gy1/k/S.H)]}));
-    const prompt = 'You are reading an architectural floor plan image (Saudi or Gulf home; labels may be Arabic or English).\n'
-      + 'A computer-vision step found these closed regions. Coordinates are fractions of the image size, x from the LEFT, y from the TOP; box = [left, top, right, bottom].\n' + JSON.stringify(list) + '\n\n'
-      + 'List EVERY room or space you can see on the plan (including bathrooms, corridors, balconies, stairs), whether or not it matches a region.\n'
-      + 'For each: the region id it matches (or null), its printed label in short Arabic (translate English labels), a type, the label position, the room bounding box, and its printed dimensions in metres if written (e.g. "4.20 x 3.60", "420x360" cm, or feet-inches converted to metres; null if not printed).\n'
-      + 'Also give the total area in m2 if printed anywhere, else null.\n'
-      + 'Answer with JSON only: {"rooms":[{"id":0,"name_ar":"المجلس","type":"living|majlis|dining|kitchen|master|bedroom|bath|maid|laundry|corridor|balcony|store|other","label_xy":[0.31,0.22],"box":[0.1,0.1,0.4,0.35],"dims_m":[4.2,3.6]}],"total_m2":165}';
-    const out = await caps.sample.json(prompt, {images:[blob], modelTier:'default'});
-    const rs = (out && Array.isArray(out.rooms)) ? out.rooms.filter(a=>a && typeof a==='object') : [];
-    if (!rs.length) throw {code:'empty'};
-    const okXY = v => Array.isArray(v) && v.length===2 && v.every(n=>typeof n==='number' && n>=0 && n<=1);
-    const okBox = v => Array.isArray(v) && v.length===4 && v.every(n=>typeof n==='number' && n>=0 && n<=1) && v[2]>v[0] && v[3]>v[1];
-    const before = S.rooms.length;
-    // fallback: the local read missed most rooms -> build walls from Claude's boxes
-    let rebuilt = false;
-    if (rs.length >= 3 && before < rs.length*0.5){ const boxes = rs.filter(a=>okBox(a.box)).map(a=>a.box); if (boxes.length >= 3){ planFromBoxes(boxes); rebuilt = true; } }
-    const labels = [];
-    rs.forEach(a=>{ const t = TYPES[a.type] ? a.type : 'other', name = String(a.name_ar||'').trim().slice(0,40) || TYPES[t][0];
-      let x, y; if (okXY(a.label_xy)){ x = a.label_xy[0]*S.W; y = a.label_xy[1]*S.H; } else if (okBox(a.box)){ x = (a.box[0]+a.box[2])/2*S.W; y = (a.box[1]+a.box[3])/2*S.H; } else if (!rebuilt && S.rooms[a.id]){ x = S.rooms[a.id].px; y = S.rooms[a.id].py; } else return;
-      labels.push({x, y, name, type:t, dims:Array.isArray(a.dims_m) && a.dims_m.length===2 && a.dims_m.every(n=>typeof n==='number' && n>0.6 && n<40) ? a.dims_m : null}); });
-    S.labels = labels; recompute();
-    // scale from printed dimensions of near-rectangular rooms
-    const ratios = [];
-    for (const r of S.rooms){ if (r.lab < 0) continue; const L = S.labels[r.lab]; if (!L.dims || r.fill < 0.72) continue; const rc = maxRect(r); if (!rc) continue;
-      const k = S.grid.k, a = (rc.x1-rc.x0+1)/k, b = (rc.y1-rc.y0+1)/k, px = [Math.max(a,b), Math.min(a,b)], dm = [Math.max(...L.dims), Math.min(...L.dims)];
-      const r1 = dm[0]/px[0], r2 = dm[1]/px[1]; if (Math.max(r1,r2)/Math.min(r1,r2) < 1.25) ratios.push(r1, r2); }
-    let note = 'قرأ Claude ' + labels.length + ' مساحة' + (rebuilt ? '، وبُنيت الجدران من قراءته لأن القراءة الآلية كانت ناقصة. أضف الأبواب من «تحرير».' : '.');
-    if (ratios.length >= 4){ ratios.sort((p,q)=>p-q); const med = ratios[ratios.length>>1]; S.cs = med; S.scaleKind = 'ai'; S.scaleSrc = 'المقياس من ' + (ratios.length/2) + ' أبعاد مكتوبة على المخطط قرأها Claude (±4%).'; note += ' ثُبّت المقياس من الأبعاد المكتوبة.'; recompute(); }
-    else if (out.total_m2 > 15 && out.total_m2 < 5000){ S.scaleKind = 'ai'; const A = totalArea(); if (A>0){ S.cs *= Math.sqrt(out.total_m2*0.9/A); recompute(); } S.scaleSrc = 'المقياس من المساحة المكتوبة على المخطط (' + out.total_m2 + ' م²، الداخلي ≈ 90% منها).'; note += ' ثُبّت المقياس من المساحة المكتوبة.'; }
-    else note += ' لم تُكتب أبعاد كافية على المخطط: اكتب المساحة من الإعلان لتثبيت المقياس.';
-    S.sel = -1; afterRead(true); fitView(); msg('#aiMsg', note + ' راجع القائمة قبل الإرسال.', 'ok');
-  } catch(e){ console.warn(e); msg('#aiMsg', e && e.code==='not_granted' ? 'لم يُسمح باستخدام Claude في هذه الصفحة. سمِّ الغرف يدوياً.' : e && e.code==='rate_limited' ? 'ضغط على الخدمة الآن. جرّب بعد دقيقة.' : 'تعذّرت القراءة الآن (' + (e && e.code || 'خطأ') + '). جرّب مرة أخرى أو سمِّ يدوياً.', 'warn'); }
-  btn.disabled = false;
-}
-function planFromBoxes(boxes){
-  const t = Math.max(3, S.T), walls = [];
-  for (const b of boxes){ const x0 = b[0]*S.W, y0 = b[1]*S.H, x1 = b[2]*S.W, y1 = b[3]*S.H; walls.push({x1:x0,y1:y0,x2:x1,y2:y0,t},{x1:x0,y1:y1,x2:x1,y2:y1,t},{x1:x0,y1:y0,x2:x0,y2:y1,t},{x1:x1,y1:y0,x2:x1,y2:y1,t}); }
-  const plan = {walls: walls.map((w,i)=>ENG.norm({...w, id:i})), openings:[]};
-  try { ENG.tidy(plan, S.R); } catch(e){}
-  plan.walls.forEach((w,i)=>{ if (w.id===undefined) w.id = i; });
-  S.plan = plan;
 }
 
 /* ===================== save, share, export ===================== */
 const r1 = v => Math.round(v*10)/10;
 function modelData(){
   return {v:3, title:S.title, client:S.client, wa:S.wa, W:S.W, H:S.H, T:S.T, cs:S.cs, style:S.style, lt:S.light, sx:S.sx?1:0, cut:S.cut, wallH:S.wallH, furn:S.furn, close:S.close, sk:S.scaleKind, ss:S.scaleSrc,
-    walls:S.plan.walls.map(w=>[w.id, r1(w.x1), r1(w.y1), r1(w.x2), r1(w.y2), r1(w.t)]), openings:S.plan.openings.map(o=>[o.wall, r1(o.a), r1(o.b), o.kind[0]]),
+    ag:S.plan.ai?1:0, walls:S.plan.walls.map(w=>[w.id, r1(w.x1), r1(w.y1), r1(w.x2), r1(w.y2), r1(w.t)]), openings:S.plan.openings.map(o=>[o.wall, r1(o.a), r1(o.b), o.kind[0]]),
     labels:S.labels.map(L=>[r1(L.x), r1(L.y), L.name, L.type, L.hidden?1:0]), created:new Date().toISOString()};
 }
 function loadModel(m){
   if (!m || m.v !== 3 || !Array.isArray(m.walls)) throw new Error('old model');
   S.W = m.W; S.H = m.H; S.T = m.T || 8; S.cs = m.cs; S.style = STYLES[m.style] ? m.style : 'modern'; S.cut = m.cut || 1.6; S.wallH = m.wallH || 3; S.furn = m.furn !== false; S.close = m.close || 4; S.light = m.lt==='eve' ? 'eve' : 'day'; S.sx = m.sx !== 0;
   S.title = m.title || ''; S.client = m.client || ''; S.wa = m.wa || ''; S.scaleKind = m.sk || 'saved'; S.scaleSrc = m.ss || 'محفوظ'; S.R = null; S.img = null; S.ms = 0;
-  S.plan = {walls:m.walls.map(a=>({id:a[0], x1:a[1], y1:a[2], x2:a[3], y2:a[4], t:a[5]})), openings:(m.openings||[]).map((a,i)=>({id:i, wall:a[0], a:a[1], b:a[2], kind:a[3]==='d'?'door':a[3]==='w'?'window':'open'}))};
+  S.plan = {ai:m.ag?1:0, walls:m.walls.map(a=>({id:a[0], x1:a[1], y1:a[2], x2:a[3], y2:a[4], t:a[5]})), openings:(m.openings||[]).map((a,i)=>({id:i, wall:a[0], a:a[1], b:a[2], kind:a[3]==='d'?'door':a[3]==='w'?'window':'open'}))};
   S.labels = (m.labels||[]).map(a=>({x:a[0], y:a[1], name:String(a[2]||''), type:TYPES[a[3]]?a[3]:'other', hidden:!!a[4]}));
   $('#title').value = S.title; $('#client').value = S.client; $('#wa').value = S.wa; $('#cut').value = S.cut; $('#cutO').textContent = S.cut.toFixed(1)+' م'; $('#wallH').value = S.wallH; $('#wallHO').textContent = S.wallH.toFixed(1)+' م'; $('#furn').checked = S.furn; $('#sx').checked = S.sx;
   recompute(); renderStyles(); newModel();
@@ -1934,7 +1904,7 @@ function wire(){
   $('#showPlan').addEventListener('change', updPlan);
   $('#areaGo').addEventListener('click', ()=>{ const a = +$('#area').value; if (a >= 10) setScaleTo(a*0.9, 'المقياس من المساحة التي كتبتها (' + a + ' م² إجمالي، الداخلي ≈ 90%).', 'area'); else msg('#aiMsg', 'اكتب المساحة بالمتر المربع.', 'warn'); });
   $('#measureGo').addEventListener('click', ()=>{ if (!S.plan) return; ED.tool = 'measure'; setMode('edit'); });
-  $('#aiRead').addEventListener('click', aiRead);
+  $('#aiRead').addEventListener('click', ()=>aiRead(false));
   $('#cut').addEventListener('input', e=>{ S.cut = +e.target.value; $('#cutO').textContent = S.cut.toFixed(1)+' م'; setCut(); });
   $('#wallH').addEventListener('input', e=>{ $('#wallHO').textContent = (+e.target.value).toFixed(1)+' م'; }); $('#wallH').addEventListener('change', e=>{ S.wallH = +e.target.value; build(); });
   $('#furn').addEventListener('change', e=>{ S.furn = e.target.checked; build(); });
@@ -1973,6 +1943,265 @@ document.addEventListener('DOMContentLoaded', ()=>{
     $('#studio').hidden = off; const o = $('#offer'); if (o) o.hidden = !off; if (!off) setTimeout(resize, 30); scrollTo(0,0); }));
   boot();
 });
+
+/* ===================== AI read v5: Claude sees the plan, gives rooms as rectangles; geometry is snapped to the drawn lines ===================== */
+const AIK = {busy:false, last:null};
+const RULE = 44; // ruler margin (px) around the plan in the image sent to Claude
+/* the plan image Claude sees: high resolution, with a blue 0-100 ruler grid so coordinates are precise */
+async function aiImage(maxBytes){
+  const src = (S.R && S.R.src) || S.img, sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height;
+  let side = 1500, blob = null;
+  for (let tries = 0; tries < 4; tries++){
+    const sc = side/Math.max(sw, sh), pw = Math.round(sw*sc), ph = Math.round(sh*sc), M = RULE;
+    const c = document.createElement('canvas'); c.width = pw + 2*M; c.height = ph + 2*M; const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(src, M, M, pw, ph);
+    x.font = 'bold 15px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    for (let v = 0; v <= 100; v += 5){ const major = v % 10 === 0, gx = M + pw*v/100, gy = M + ph*v/100;
+      x.strokeStyle = major ? 'rgba(0,120,255,.42)' : 'rgba(0,120,255,.2)'; x.lineWidth = 1; x.setLineDash(major ? [] : [3,4]);
+      x.beginPath(); x.moveTo(gx, M - 8); x.lineTo(gx, M + ph + 8); x.stroke(); x.beginPath(); x.moveTo(M - 8, gy); x.lineTo(M + pw + 8, gy); x.stroke();
+      if (major){ x.fillStyle = '#0a6cff'; x.fillText(v, gx, M/2 - 2); x.fillText(v, gx, M + ph + M/2 + 2); x.fillText(v, M/2 - 2, gy); x.fillText(v, M + pw + M/2 + 2, gy); } }
+    x.setLineDash([]);
+    blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.9));
+    if (!maxBytes || blob.size <= maxBytes) break; side = Math.round(side*0.8);
+  }
+  return blob;
+}
+const AI_PROMPT = [
+  'You are a senior architect turning a floor plan image into a 3D model. Saudi / Gulf plans are common; labels may be Arabic or English; the plan may be coloured, furnished or a marketing brochure.',
+  'The image has a BLUE RULER around it: x goes from 0 (left edge of the plan picture) to 100 (right edge), y from 0 (top) to 100 (bottom). Solid blue lines every 10, dashed every 5. Give every coordinate on this 0-100 scale with one decimal, reading it off the rulers as precisely as you can.',
+  'If the image holds more than one floor plan, read only the largest one and count the others in other_plans. Ignore furniture, hatching, dimension lines, text boxes, gardens, parking and anything outside the building.',
+  '',
+  'Return JSON only, in this shape:',
+  '{"rooms":[{"name_ar":"المجلس","type":"majlis","rects":[[12.5,10.0,40.2,35.5]],"dims_m":[4.2,3.6]}],',
+  ' "doors":[{"x":40.2,"y":20.0,"w_m":0.9,"kind":"door"}],',
+  ' "windows":[{"x":25.0,"y":10.0,"w_m":1.5}],',
+  ' "total_m2":165,"est_m2":null,"other_plans":0,"confidence":0.8}',
+  '',
+  'Rules:',
+  '- rooms: EVERY enclosed space of the building: majlis, living, dining, kitchen, bedrooms, bathrooms/WC, maid room, laundry, store/closet, corridor, hall/entrance lobby, stairs, balcony/terrace. Missing a space leaves a hole in the model.',
+  '- rects: [left, top, right, bottom], measured on the CENTRE LINE of the walls around the room, so two rooms that share a wall use exactly the same coordinate for it. Rooms must not overlap. Together they should cover the whole building footprint with no gaps. An L-shaped or irregular room is 2 or 3 rectangles.',
+  '- type: one of living, majlis, dining, kitchen, master, bedroom, bath, maid, laundry, corridor, balcony, store, other (use corridor for halls, lobbies and stairs).',
+  '- name_ar: the printed label in short Arabic (translate English labels; e.g. Reception = الاستقبال, Master Bedroom = النوم الرئيسية, WC = دورة مياه).',
+  '- dims_m: the room size printed on the plan, in metres, [size along x, size along y]. Convert cm, mm and feet-inches (12\'6" = 3.81). null if not printed.',
+  '- doors: the centre of EVERY door or opening, placed on the wall line it sits in. kind: "door", "entrance" (main door of the unit) or "open" (a wide opening with no door, e.g. a kitchen or dining area open to the living room, or an arch). w_m: its width in metres (typical 0.8-1.0, entrance 1.0-1.4).',
+  '- windows: the centre of every window on an outside wall, with w_m its width in metres.',
+  '- total_m2: the total area if printed anywhere, else null. est_m2: if no room size and no total area is printed, your best estimate of the internal area from door widths (~0.9 m), beds (~2 m long) and other furniture; else null. confidence: 0-1, how sure you are of the geometry.'
+].join('\n');
+
+async function aiRead(auto){
+  if (AIK.busy) return;
+  if (!caps.sample){ if (!auto) msg('#aiMsg', 'القراءة بالذكاء الاصطناعي تعمل حين تُفتح الأداة داخل Claude. سمِّ الغرف من القائمة أو من «تحرير».', 'warn'); return; }
+  if (!S.R){ msg('#aiMsg', 'ارفع مخططاً أولاً.', 'warn'); return; }
+  let lim = null; try { lim = await caps.sample.limits(); } catch(e){}
+  if (lim && lim.images === false){ msg('#aiMsg', 'قراءة الصور بـ Claude غير متاحة في هذا الحساب الآن. القراءة الآلية جاهزة؛ صحّح من «تحرير».', 'warn'); return; }
+  const maxB = lim && (lim.maxImageBytes || lim.imageMaxBytes || lim.maxBytes) || 3.6e6;
+  AIK.busy = true; const btn = $('#aiRead'); btn.disabled = true; document.body.classList.add('reading');
+  const t0 = Date.now(), tick = setInterval(()=>msg('#aiMsg', 'Claude يقرأ المخطط: الغرف والجدران والأبواب والنوافذ والمقاسات… ' + Math.round((Date.now()-t0)/1000) + ' ث'), 1000);
+  msg('#aiMsg', 'Claude يقرأ المخطط: الغرف والجدران والأبواب والنوافذ والمقاسات…');
+  try {
+    const blob = await aiImage(maxB);
+    let out;
+    try { out = await caps.sample.json(AI_PROMPT, {images:[blob], modelTier:'complex'}); }
+    catch(e){ if (e && (e.code==='not_granted' || e.code==='rate_limited')) throw e; out = await caps.sample.json(AI_PROMPT, {images:[blob], modelTier:'default'}); }
+    AIK.last = out;
+    const res = applyAI(out);
+    msg('#aiMsg', res.note, res.ok ? 'ok' : 'warn');
+  } catch(e){ console.warn(e);
+    msg('#aiMsg', e && e.code==='not_granted' ? 'لم يُسمح باستخدام Claude في هذه الصفحة. القراءة الآلية جاهزة؛ سمِّ الغرف وصحّح من «تحرير».' : e && e.code==='rate_limited' ? 'ضغط على الخدمة الآن. اضغط «اقرأ المخطط بالذكاء الاصطناعي» بعد دقيقة.' : 'تعذّرت القراءة الآن (' + (e && e.code || 'خطأ') + '). اضغط «اقرأ المخطط بالذكاء الاصطناعي» مرة أخرى.', 'warn'); }
+  clearInterval(tick); AIK.busy = false; btn.disabled = false; document.body.classList.remove('reading');
+}
+
+/* ---------- parse Claude's answer into rooms in image px ---------- */
+function aiParse(out){
+  const W = S.W, H = S.H, num = v => typeof v === 'number' && isFinite(v);
+  // accept 0-100 (asked) and, defensively, 0-1 fractions
+  const all = []; (out && out.rooms || []).forEach(r=>(r && r.rects || []).forEach(q=>{ if (Array.isArray(q)) q.forEach(v=>all.push(v)); }));
+  const frac = all.length && all.every(v=>num(v) && v <= 1.0001);
+  const P = v => clamp(frac ? v*100 : v, 0, 100)/100;
+  const rooms = [];
+  (out && Array.isArray(out.rooms) ? out.rooms : []).forEach(r=>{
+    if (!r || typeof r !== 'object') return; const rects = [];
+    (Array.isArray(r.rects) ? r.rects : Array.isArray(r.box) ? [r.box] : []).forEach(q=>{
+      if (!Array.isArray(q) || q.length !== 4 || !q.every(num)) return;
+      let x0 = P(q[0])*W, y0 = P(q[1])*H, x1 = P(q[2])*W, y1 = P(q[3])*H; if (x1 < x0) [x0,x1] = [x1,x0]; if (y1 < y0) [y0,y1] = [y1,y0];
+      if (x1-x0 < W*0.008 || y1-y0 < H*0.008) return; rects.push([x0,y0,x1,y1]); });
+    if (!rects.length) return;
+    const type = TYPES[r.type] ? r.type : 'other', name = String(r.name_ar || '').trim().slice(0,40) || TYPES[type][0];
+    const dims = Array.isArray(r.dims_m) && r.dims_m.length === 2 && r.dims_m.every(n=>num(n) && n > 0.6 && n < 40) ? r.dims_m : null;
+    rooms.push({name, type, rects, dims, area:rects.reduce((a,q)=>a+(q[2]-q[0])*(q[3]-q[1]),0)});
+  });
+  const pts = (arr, ext) => (Array.isArray(arr) ? arr : []).filter(d=>d && num(d.x) && num(d.y)).map(d=>({x:P(frac?d.x:d.x)*W, y:P(d.y)*H, w:num(d.w_m) && d.w_m > 0.4 && d.w_m < 6 ? d.w_m : null, kind:ext ? 'window' : (d.kind==='open' ? 'open' : d.kind==='entrance' ? 'entrance' : 'door')}));
+  return {rooms, doors:pts(out && out.doors), windows:pts(out && out.windows, true), total:num(out && out.total_m2) && out.total_m2 > 15 && out.total_m2 < 5000 ? out.total_m2 : null, est:num(out && out.est_m2) && out.est_m2 > 15 && out.est_m2 < 3000 ? out.est_m2 : null, others:out && out.other_plans|0, conf:num(out && out.confidence) ? out.confidence : null};
+}
+
+/* ---------- snap one rectangle edge onto the drawn wall line nearby ---------- */
+function wallEvidence(){
+  const R = S.R, N = R.W*R.H, ev = new Float32Array(N);
+  for (let i=0;i<N;i++) ev[i] = R.wall && R.wall[i] ? 1 : R.lum[i] < 110 ? 0.75 : R.lum[i] < 170 ? 0.35 : 0;
+  return ev;
+}
+function snapEdge(ev, vertical, c, lo, hi){
+  const R = S.R, W = R.W, H = R.H, rad = Math.max(4, Math.round(0.028*Math.max(W,H))), pad = (hi-lo)*0.12, a0 = Math.round(lo+pad), a1 = Math.round(hi-pad);
+  if (a1 - a0 < 4) return {c, s:0};
+  const step = Math.max(1, Math.round((a1-a0)/90)), sc = [];
+  for (let d=-rad; d<=rad; d++){ const p = Math.round(c+d); let s = 0, n = 0;
+    for (let a=a0; a<=a1; a+=step){ let m = 0; for (const o of [-1,0,1]){ const x = vertical ? p+o : a, y = vertical ? a : p+o; if (x<0||y<0||x>=W||y>=H) continue; const v = ev[y*W+x]; if (v > m) m = v; } s += m; n++; }
+    sc.push(n ? s/n : 0); }
+  let bi = rad, best = -1; sc.forEach((s,i)=>{ const v = s - 0.18*Math.abs(i-rad)/rad; if (v > best){ best = v; bi = i; } });
+  const top = sc[bi]; if (top < 0.42) return {c, s:top};
+  let l = bi, r = bi; while (l > 0 && sc[l-1] >= top*0.88) l--; while (r < sc.length-1 && sc[r+1] >= top*0.88) r++;
+  return {c: c + ((l+r)/2 - rad), s:top};
+}
+
+/* ---------- rooms -> watertight vector plan ---------- */
+function aiPlan(A){
+  const W = S.W, H = S.H, M = Math.max(W,H), ev = wallEvidence();
+  // 1) snap every rect edge to drawn walls
+  A.rooms.forEach(r=>r.rects.forEach(q=>{
+    const L = snapEdge(ev, true, q[0], q[1], q[3]), Rr = snapEdge(ev, true, q[2], q[1], q[3]), T = snapEdge(ev, false, q[1], q[0], q[2]), B = snapEdge(ev, false, q[3], q[0], q[2]);
+    if (Rr.c - L.c > W*0.01) { q[0] = L.c; q[2] = Rr.c; } if (B.c - T.c > H*0.01) { q[1] = T.c; q[3] = B.c; } }));
+  // 2) cluster coordinates so shared walls coincide
+  const tol = Math.max(S.T*1.3, 0.013*M);
+  const cluster = idx => { const v = []; A.rooms.forEach(r=>r.rects.forEach(q=>idx.forEach(k=>v.push({q, k, val:q[k]})))); v.sort((a,b)=>a.val-b.val);
+    const out = []; let g = [];
+    const flush = () => { if (!g.length) return; const m = g.reduce((s,e)=>s+e.val,0)/g.length; g.forEach(e=>e.q[e.k] = m); out.push(m); g = []; };
+    v.forEach(e=>{ if (g.length && e.val - g[0].val > tol) flush(); g.push(e); }); flush(); return out; };
+  const xs = cluster([0,2]), ys = cluster([1,3]);
+  // 3) coarse grid, each cell owned by the smallest room covering its centre
+  const nx = xs.length-1, ny = ys.length-1, own = new Int32Array(Math.max(0,nx*ny)).fill(-1);
+  const order = A.rooms.map((r,i)=>i).sort((a,b)=>A.rooms[b].area - A.rooms[a].area);
+  for (const ri of order) for (const q of A.rooms[ri].rects) for (let j=0;j<ny;j++){ const cy = (ys[j]+ys[j+1])/2; if (cy < q[1] || cy > q[3]) continue;
+      for (let i=0;i<nx;i++){ const cx = (xs[i]+xs[i+1])/2; if (cx >= q[0] && cx <= q[2]) own[j*nx+i] = ri; } }
+  // fill thin unowned slivers (imprecise reads) from the neighbour sharing the longest edge
+  for (let pass=0; pass<3; pass++) for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const id = j*nx+i; if (own[id] >= 0) continue; const cw = xs[i+1]-xs[i], ch = ys[j+1]-ys[j];
+      if (Math.min(cw, ch) > tol*2.2 && cw*ch > (0.05*M)**2) continue;
+      const cand = [[i-1,j,ch],[i+1,j,ch],[i,j-1,cw],[i,j+1,cw]].filter(([a,b])=>a>=0&&b>=0&&a<nx&&b<ny&&own[b*nx+a]>=0).sort((p,q)=>q[2]-p[2]);
+      // only fill if it is enclosed on 2+ sides (a sliver between rooms, not the outside)
+      if (cand.length >= 2) own[id] = own[cand[0][1]*nx+cand[0][0]]; }
+  const at = (i,j) => i<0||j<0||i>=nx||j>=ny ? -1 : own[j*nx+i];
+  // 4) scale (metres per px): printed room sizes first, then printed total area
+  let cs = 0, scaleSrc = '', kind = 'ai';
+  const ratios = [];
+  A.rooms.forEach(r=>{ if (!r.dims || r.rects.length !== 1) return; const q = r.rects[0], a = q[2]-q[0], b = q[3]-q[1]; if (a < 8 || b < 8) return;
+    const px = [Math.max(a,b), Math.min(a,b)], dm = [Math.max(...r.dims), Math.min(...r.dims)], r1 = dm[0]/px[0], r2 = dm[1]/px[1];
+    if (Math.max(r1,r2)/Math.min(r1,r2) < 1.3) ratios.push(r1, r2); });
+  let cellPx = 0; for (let j=0;j<ny;j++) for (let i=0;i<nx;i++) if (own[j*nx+i] >= 0) cellPx += (xs[i+1]-xs[i])*(ys[j+1]-ys[j]);
+  if (ratios.length >= 4){ ratios.sort((p,q)=>p-q); cs = ratios[ratios.length>>1]; scaleSrc = 'المقياس من ' + (ratios.length/2) + ' أبعاد مكتوبة على المخطط قرأها Claude (±4%).'; }
+  else if (A.total && cellPx > 0){ cs = Math.sqrt(A.total*0.97/cellPx); scaleSrc = 'المقياس من المساحة المكتوبة على المخطط (' + A.total + ' م²).'; }
+  else if (ratios.length >= 2){ ratios.sort((p,q)=>p-q); cs = ratios[ratios.length>>1]; scaleSrc = 'المقياس من بُعد مكتوب واحد قرأه Claude (±10%). ثبّته بالمساحة.'; }
+  else if (A.est && cellPx > 0){ cs = Math.sqrt(A.est/cellPx); kind = 'guess'; scaleSrc = 'تقدير Claude من الأبواب والأثاث (≈' + Math.round(A.est) + ' م²، ±15%): لم تُكتب أبعاد على المخطط. اكتب المساحة من الإعلان لتثبيته.'; }
+  else { cs = 0; kind = 'guess'; scaleSrc = 'تقدير تقريبي: لم تُكتب أبعاد على المخطط. اكتب المساحة من الإعلان لتثبيت المقياس.'; }
+  if (!cs){ // assume a typical unit when nothing is printed: average room ~ 14 m2
+    const rc = A.rooms.filter(r=>r.type!=='corridor' && r.type!=='store').length || 1; cs = Math.sqrt(Math.max(60, Math.min(450, rc*14))/Math.max(1,cellPx)); }
+  // 5) walls along every boundary between different owners
+  const tI = clamp(S.T*cs >= 0.1 && S.T*cs <= 0.4 ? S.T : 0.18/cs, 0.1/cs, 0.3/cs), tE = Math.max(tI*1.35, 0.26/cs);
+  const segs = []; // {v:boolean, c, lo, hi, a, b}
+  for (let i=0;i<=nx;i++) for (let j=0;j<ny;j++){ const a = at(i-1,j), b = at(i,j); if (a !== b) segs.push({v:true, c:xs[i], lo:ys[j], hi:ys[j+1], a, b}); }
+  for (let j=0;j<=ny;j++) for (let i=0;i<nx;i++){ const a = at(i,j-1), b = at(i,j); if (a !== b) segs.push({v:false, c:ys[j], lo:xs[i], hi:xs[i+1], a, b}); }
+  // merge collinear touching pieces of the same kind (exterior vs interior) into one wall, keeping per-pair spans
+  const walls = [], key = s => (s.v?'v':'h') + s.c.toFixed(2) + ((s.a<0||s.b<0)?'e':'i');
+  const groups = new Map(); segs.forEach(s=>{ const k = key(s); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); });
+  for (const g of groups.values()){ g.sort((p,q)=>p.lo-q.lo); let cur = null;
+    const flush = () => { if (!cur) return; const ext = cur.spans.some(s=>s.a<0||s.b<0), t = ext ? tE : tI;
+      const w = cur.v ? {x1:cur.c, y1:cur.lo, x2:cur.c, y2:cur.hi, t} : {x1:cur.lo, y1:cur.c, x2:cur.hi, y2:cur.c, t}; w.id = walls.length; w.ext = ext; w.spans = cur.spans; walls.push(w); cur = null; };
+    for (const s of g){ if (cur && s.lo - cur.hi > 0.5){ flush(); } if (!cur) cur = {v:s.v, c:s.c, lo:s.lo, hi:s.hi, spans:[]}; cur.hi = Math.max(cur.hi, s.hi);
+      const last = cur.spans[cur.spans.length-1]; if (last && last.a===s.a && last.b===s.b && s.lo - last.hi < 0.5) last.hi = s.hi; else cur.spans.push({a:s.a, b:s.b, lo:s.lo, hi:s.hi}); }
+    flush(); }
+  // 6) openings
+  const openings = [], used = new Map(); // wall id -> [[lo,hi]]
+  const occupied = (w, lo, hi) => (used.get(w.id)||[]).some(([a,b])=>Math.min(b,hi) - Math.max(a,lo) > -0.15/cs);
+  const addOpen = (w, sp, centre, width, kind) => {
+    const base = ENG.isV(w) ? w.y1 : w.x1, margin = Math.max(tI*0.7, 0.12/cs), lo0 = sp.lo + margin, hi0 = sp.hi - margin; if (hi0 - lo0 < 0.55/cs) return false;
+    let wd = Math.min(width, hi0 - lo0), c = clamp(centre, lo0 + wd/2, hi0 - wd/2), lo = c - wd/2, hi = c + wd/2;
+    if (occupied(w, lo, hi)) return false; if (!used.has(w.id)) used.set(w.id, []); used.get(w.id).push([lo, hi]);
+    openings.push({id:openings.length, wall:w.id, a:lo-base, b:hi-base, kind, pair:[sp.a, sp.b]}); return true; };
+  const nearest = (p, extOnly) => { let best = null, bd = Math.max(0.035*M, tE*3);
+    for (const w of walls){ if (extOnly && !w.ext) continue; const v = ENG.isV(w), d = Math.abs(v ? p.x - w.x1 : p.y - w.y1), along = v ? p.y : p.x;
+      for (const sp of w.spans){ if (extOnly && sp.a >= 0 && sp.b >= 0) continue; const out = along < sp.lo ? sp.lo - along : along > sp.hi ? along - sp.hi : 0; const dd = d + out*1.5; if (dd < bd){ bd = dd; best = {w, sp, along}; } } }
+    return best; };
+  const links = new Set(), lk = (a,b) => a < b ? a+':'+b : b+':'+a;
+  A.doors.forEach(d=>{ const n = nearest(d, false); if (!n) return; const isExt = n.sp.a < 0 || n.sp.b < 0;
+    let wm = d.w || (d.kind==='entrance' || isExt ? 1.1 : d.kind==='open' ? 2.2 : 0.9); let kind = d.kind==='open' ? 'open' : 'door';
+    if (kind==='open'){ const span = (n.sp.hi - n.sp.lo)*cs; wm = Math.max(wm, Math.min(span*0.8, span - 0.4)); }
+    if (addOpen(n.w, n.sp, n.along, wm/cs, kind) && n.sp.a >= 0 && n.sp.b >= 0) links.add(lk(n.sp.a, n.sp.b)); });
+  // every room must be reachable: add doors on the best shared wall until it is
+  const RN = A.rooms.length, hub = t => ({corridor:3, living:2.5, majlis:1.5, dining:1.5}[t] || 0);
+  const pairSpans = []; walls.forEach(w=>w.spans.forEach(sp=>{ if (sp.a >= 0 && sp.b >= 0 && (sp.hi-sp.lo)*cs >= 0.9) pairSpans.push({w, sp}); }));
+  const present = new Set(); for (let i=0;i<nx*ny;i++) if (own[i] >= 0) present.add(own[i]);
+  let start = -1; { const ent = openings.find(o=>o.kind==='door' && (o.pair[0] < 0 || o.pair[1] < 0)); if (ent) start = Math.max(ent.pair[0], ent.pair[1]); }
+  if (start < 0){ let best = -1; present.forEach(i=>{ const r = A.rooms[i], s = hub(r.type)*1e6 + r.area; if (s > best){ best = s; start = i; } }); }
+  for (let guard=0; guard<RN*2 && start >= 0; guard++){
+    const seen = new Set([start]), q = [start]; while (q.length){ const a = q.shift(); links.forEach(k=>{ const [p,r] = k.split(':').map(Number); const o = p===a ? r : r===a ? p : null; if (o!==null && !seen.has(o)){ seen.add(o); q.push(o); } }); }
+    const miss = [...present].filter(i=>!seen.has(i)); if (!miss.length) break;
+    let best = null, bs = -1;
+    for (const ps of pairSpans){ const {a, b} = ps.sp, ia = seen.has(a), ib = seen.has(b); if (ia === ib) continue; const inner = ia ? A.rooms[a] : A.rooms[b], outer = ia ? A.rooms[b] : A.rooms[a];
+      let s = (ps.sp.hi - ps.sp.lo)*cs + hub(inner.type)*2; if (outer.type==='bath' && (inner.type==='master' || inner.type==='bedroom')) s += 3; if (outer.type==='balcony' && inner.type!=='corridor') s += 1.5; if (s > bs){ bs = s; best = ps; } }
+    if (!best) break; const sp = best.sp, len = sp.hi - sp.lo, c = sp.lo + Math.min(len/2, Math.max(tI*0.7 + 0.12/cs, 0.12/cs) + 0.55/cs);
+    if (!addOpen(best.w, sp, (A.rooms[sp.a].type==='balcony' || A.rooms[sp.b].type==='balcony') ? sp.lo + len/2 : c, 0.9/cs, 'door')) { pairSpans.splice(pairSpans.indexOf(best),1); continue; }
+    links.add(lk(sp.a, sp.b)); }
+  // entrance door if Claude gave none
+  if (!openings.some(o=>o.pair[0] < 0 || o.pair[1] < 0) || !openings.some(o=>o.kind==='door' && (o.pair[0]<0||o.pair[1]<0))){
+    let best = null, bs = -1; walls.forEach(w=>w.spans.forEach(sp=>{ if (sp.a >= 0 && sp.b >= 0) return; const r = A.rooms[Math.max(sp.a, sp.b)]; const s = hub(r.type) + (sp.hi-sp.lo)*cs*0.1 + (r.type==='bath'||r.type==='balcony'?-9:0); if (s > bs){ bs = s; best = {w, sp}; } }));
+    if (best) addOpen(best.w, best.sp, (best.sp.lo+best.sp.hi)/2, 1.1/cs, 'door'); }
+  // windows from Claude, then sensible defaults for rooms that should have one
+  A.windows.forEach(d=>{ const n = nearest(d, true); if (n) addOpen(n.w, n.sp, n.along, (d.w || 1.4)/cs, 'window'); });
+  const wantWin = {living:1.8, majlis:1.8, dining:1.4, kitchen:1.2, master:1.6, bedroom:1.4, maid:0.9, bath:0.6, laundry:0.6, other:1.2};
+  const hasWin = new Set(); openings.forEach(o=>{ if (o.kind==='window') o.pair.forEach(p=>hasWin.add(p)); });
+  present.forEach(ri=>{ const r = A.rooms[ri];
+    const ext = []; walls.forEach(w=>w.spans.forEach(sp=>{ if ((sp.a===ri && sp.b<0) || (sp.b===ri && sp.a<0)) ext.push({w, sp, len:sp.hi-sp.lo}); })); if (!ext.length) return; ext.sort((p,q)=>q.len-p.len);
+    if (r.type==='balcony'){ ext.forEach(e=>addOpen(e.w, e.sp, (e.sp.lo+e.sp.hi)/2, e.len - 0.3/cs, 'window')); return; }
+    if (hasWin.has(ri) || !wantWin[r.type]) return; const e = ext[0]; if (e.len*cs < 1.2) return;
+    addOpen(e.w, e.sp, (e.sp.lo+e.sp.hi)/2, Math.min(wantWin[r.type], e.len*cs*0.55)/cs, 'window'); });
+  // 7) labels at the centre of each room's largest owned cell block
+  const labels = [];
+  present.forEach(ri=>{ let best = null, ba = 0; for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ if (own[j*nx+i] !== ri) continue; const a = (xs[i+1]-xs[i])*(ys[j+1]-ys[j]); if (a > ba){ ba = a; best = [(xs[i]+xs[i+1])/2, (ys[j]+ys[j+1])/2]; } }
+    const r = A.rooms[ri]; if (best) labels.push({x:best[0], y:best[1], name:r.name, type:r.type, dims:r.dims}); });
+  const plan = {ai:1, walls:walls.map(w=>({id:w.id, x1:w.x1, y1:w.y1, x2:w.x2, y2:w.y2, t:w.t})), openings:openings.map((o,i)=>({id:i, wall:o.wall, a:Math.max(0,o.a), b:o.b, kind:o.kind}))};
+  return {plan, labels, cs, scaleSrc, kind, own, xs, ys, nx, ny, tI, rooms:present.size};
+}
+
+/* ---------- how well does the automatic (local) read agree with Claude's rooms? ---------- */
+function cvAgreement(G){
+  const C = S.grid; if (!C || !S.rooms.length) return 0;
+  const {own, xs, ys, nx, ny} = G, n = 110, cnt = new Map(), na = new Map(), nc = new Map();
+  const ix = v => { let lo = 0, hi = xs.length-2; if (v < xs[0] || v > xs[xs.length-1]) return -1; while (lo < hi){ const m = (lo+hi+1)>>1; if (xs[m] <= v) lo = m; else hi = m-1; } return lo; };
+  const iy = v => { let lo = 0, hi = ys.length-2; if (v < ys[0] || v > ys[ys.length-1]) return -1; while (lo < hi){ const m = (lo+hi+1)>>1; if (ys[m] <= v) lo = m; else hi = m-1; } return lo; };
+  for (let b=0;b<n;b++) for (let a=0;a<n;a++){ const x = (a+0.5)/n*S.W, y = (b+0.5)/n*S.H, i = ix(x), j = iy(y), ai = i<0||j<0 ? -1 : own[j*nx+i];
+    const gx = Math.floor(x*C.k+1), gy = Math.floor(y*C.k+1), ci = C.lab[gy*C.gw+gx]; const c = ci >= 0 ? ci : -1;
+    if (ai >= 0) na.set(ai, (na.get(ai)||0)+1); if (c >= 0) nc.set(c, (nc.get(c)||0)+1); if (ai >= 0 && c >= 0){ const k = ai+':'+c; cnt.set(k, (cnt.get(k)||0)+1); } }
+  let tot = 0, acc = 0, worst = 1;
+  na.forEach((nA, ai)=>{ let best = 0, bc = -1; cnt.forEach((v,k)=>{ const [p,c] = k.split(':').map(Number); if (p===ai && v > best){ best = v; bc = c; } });
+    const iou = bc < 0 ? 0 : best/(nA + nc.get(bc) - best); tot += nA; acc += nA*iou; if (nA > n*n*0.012) worst = Math.min(worst, iou); });
+  const score = tot ? acc/tot : 0; return worst < 0.45 ? Math.min(score, 0.6) : score;
+}
+
+/* rooms you cannot walk into from the largest room (walls block, doors and openings pass) */
+function unreachable(){
+  const G = S.grid, wm = S.walkGrid, N = G.gw*G.gh, rs = S.rooms.filter(r=>!r.hidden); if (!rs.length) return [];
+  const cell = r => Math.round(r.py*G.k+1)*G.gw + Math.round(r.px*G.k+1), seen = new Uint8Array(N), big = rs.slice().sort((a,b)=>b.area-a.area)[0], q = [cell(big)]; seen[q[0]] = 1;
+  while (q.length){ const i = q.pop(); for (const j of [i-1, i+1, i-G.gw, i+G.gw]){ if (j<0 || j>=N || seen[j] || wm[j]) continue; seen[j] = 1; q.push(j); } }
+  return rs.filter(r=>!seen[cell(r)]);
+}
+/* ---------- put it together ---------- */
+function applyAI(out){
+  const A = aiParse(out);
+  if (A.rooms.length < 1) return {ok:false, note:'لم يجد Claude غرفاً واضحة في الصورة. ارفع صورة المخطط فقط (بدون صفحة الإعلان كاملة) أو صحّح من «تحرير».'};
+  const G = aiPlan(A), agree = cvAgreement(G), cvRooms = S.rooms.length, keepCV = agree >= 0.8 && cvRooms <= G.rooms*1.25 && S.plan.openings.some(o=>o.kind==='door');
+  const useAI = () => { S.T = G.tI; S.plan = G.plan; S.labels = G.labels; S.cs = G.cs; S.scaleKind = G.kind; S.scaleSrc = G.scaleSrc; recompute(); S.readPath = 'ai'; };
+  if (keepCV){ // the local read matches Claude's rooms closely: keep its precise walls, use Claude's names and scale, unless a room cannot be walked into
+    const keep = {plan:S.plan, T:S.T}; S.labels = G.labels; S.cs = G.cs; S.scaleKind = G.kind; S.scaleSrc = G.scaleSrc; recompute(); S.readPath = 'cv';
+    if (unreachable().length || S.rooms.length !== G.rooms) useAI();
+  } else useAI();
+  // fine-tune scale to the printed total (net interior is ~92-95% of the advertised gross)
+  if (A.total && !/أبعاد/.test(S.scaleSrc)){ const Aa = totalArea(); if (Aa > 0){ S.cs *= Math.sqrt(A.total*0.93/Aa); recompute(); } }
+  S.sel = -1; afterRead(true); fitView();
+  const n = S.rooms.filter(r=>!r.hidden).length, d = S.plan.openings.filter(o=>o.kind!=='window').length, w = S.plan.openings.filter(o=>o.kind==='window').length;
+  let note = 'جاهز: ' + n + ' مساحة، ' + d + ' باب وفتحة، ' + w + ' نافذة، بأسماء المخطط. ' + S.scaleSrc;
+  if (S.pdfNote){ note += ' ' + S.pdfNote; S.pdfNote = ''; }
+  if (A.others > 0) note += ' في الصورة أكثر من مخطط: قُرئ الأكبر فقط. ارفع كل دور كصورة مستقلة.';
+  if (A.conf !== null && A.conf < 0.5) note += ' الصورة غير واضحة: راجع الجدران من «تحرير».';
+  return {ok:true, note: note + ' راجع القائمة قبل الإرسال.'};
+}
 
 }
 </script>
