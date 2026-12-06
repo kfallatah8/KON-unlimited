@@ -22,8 +22,12 @@ async function gen(model, token, image, prompt, size){
 
 module.exports = async (req, res) => {
   cors(res); if (req.method === 'OPTIONS') return res.status(204).end();
-  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-  const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  let b;
+  if (req.method === 'GET' && req.query.test){ // temporary self-test: renders a bundled sample view
+    const host = 'https://' + req.headers.host, ir = await fetch(host + '/t/' + (req.query.test === 'top' ? 'top' : 'master') + '.jpg');
+    b = { pass: req.query.pass, image: 'data:image/jpeg;base64,' + Buffer.from(await ir.arrayBuffer()).toString('base64'), prompt: require('./_prompts.js')[req.query.test === 'top' ? 'top' : 'room'], model: req.query.model, size: req.query.size };
+  } else if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  else b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   if (!process.env.RENDER_PASS || b.pass !== process.env.RENDER_PASS) return res.status(401).json({ error: 'pass' });
   if (typeof b.image !== 'string' || !/^data:image\/(jpeg|png|webp);base64,/.test(b.image) || b.image.length > 4e6) return res.status(400).json({ error: 'image' });
   if (typeof b.prompt !== 'string' || b.prompt.length < 20 || b.prompt.length > 4000) return res.status(400).json({ error: 'prompt' });
