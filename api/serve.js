@@ -12,7 +12,7 @@ function files() {
   FILES = JSON.parse(Buffer.concat([d.update(Buffer.from(b.data, 'base64')), d.final()]).toString('utf8'))
   return FILES
 }
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8' }
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', pdf: 'application/pdf', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }
 export default function handler(req, res) {
   const u = new URL(req.url, 'http://x')
   let p = (u.searchParams.get('p') || '').replace(/^\/+/, '')
@@ -23,5 +23,11 @@ export default function handler(req, res) {
   const f = files()[p]
   if (f == null) { res.statusCode = 404; return res.end('Not found') }
   res.setHeader('Content-Type', TYPES[p.split('.').pop()] || 'text/plain; charset=utf-8')
+  // Downloads are stored as "b64:<file name>|<base64>" (contract library Word and PDF files)
+  if (f.startsWith('b64:')) {
+    const i = f.indexOf('|')
+    res.setHeader('Content-Disposition', "attachment; filename*=UTF-8''" + encodeURIComponent(f.slice(4, i)))
+    return res.end(Buffer.from(f.slice(i + 1), 'base64'))
+  }
   res.end(f)
 }
