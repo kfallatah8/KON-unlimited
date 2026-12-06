@@ -518,7 +518,8 @@ body.capturing #labels,body.capturing #ring{visibility:hidden}
 .rout{display:grid;gap:8px;border-top:1px solid #14181f14;padding-top:10px}
 .rout b{font-size:13.5px}
 .rout .sa{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.rout .sa .btn{justify-content:center;font-size:12.5px;padding-inline:6px;min-height:38px}
+.rout .sa .btn{justify-content:center;font-size:12.5px;padding-inline:6px;min-height:38px;white-space:nowrap;text-decoration:none}
+.rout .sa .btn:not(.wa){color:var(--ink-s)}
 @media (max-width:760px){
   .rpan{inset-inline:10px;width:auto;top:auto;bottom:10px;max-height:58svh;border-radius:20px 20px 18px 18px}
   body.render-mode .bstack{bottom:calc(58svh + 20px)}
@@ -2495,7 +2496,7 @@ async function callRender(pass, image, prompt, aspect){
   const j = await r.json().catch(()=>({}));
   if (r.ok && j.url) return j.url;
   const d = JSON.stringify(j.detail||'');
-  const e = new Error(r.status===401 ? 'رمز الاستوديو غير صحيح.' : /customer_verification|credit card|payment/i.test(d) ? 'خدمة الصور تحتاج تفعيل الدفع في حساب Vercel.' : r.status===413 ? 'الصورة أكبر من المسموح.' : 'تعذّر صنع الصورة. جرّب مرة أخرى.');
+  const e = new Error(r.status===401 ? 'رمز الاستوديو غير صحيح.' : /customer_verification|credit card|payment|Free tier|AI Gateway Credit/i.test(d) ? 'خدمة الصور تحتاج رصيد AI في حساب Vercel.' : r.status===413 ? 'الصورة أكبر من المسموح.' : 'تعذّر صنع الصورة. جرّب مرة أخرى.');
   e.code = r.status; throw e;
 }
 
@@ -2541,7 +2542,7 @@ function renderPanel(){
     + '<div class="rlh"><b>المناظر</b><button class="lnkb" id="rAll">تحديد الكل</button></div><div class="rl" id="rList"></div>'
     + '<p class="rnote" id="rNote"></p><button class="btn pri big wide" id="rGo"><svg><use href="#i-spark"/></svg><span>اصنع الصور</span></button><p class="msg" id="rMsg" role="status"></p>'
     + '<div class="rout" id="rOut" hidden><b>رابط العميل مع الصور</b><div class="lnk"><input type="text" id="rLink" readonly aria-label="رابط العميل"><button class="btn" id="rCopy"><svg><use href="#i-copy"/></svg><span>نسخ</span></button></div>'
-    + '<div class="sa"><a class="btn wa" id="rWA" target="_blank" rel="noopener"><svg><use href="#i-share"/></svg>أرسل بواتساب</a><button class="btn" id="rGal"><svg><use href="#i-cam"/></svg>المعرض</button><a class="btn" id="rOpen" target="_blank" rel="noopener"><svg><use href="#i-full"/></svg>كما يراه العميل</a></div></div></div>';
+    + '<div class="sa"><a class="btn wa" id="rWA" target="_blank" rel="noopener"><svg><use href="#i-share"/></svg>واتساب</a><button class="btn" id="rGal"><svg><use href="#i-cam"/></svg>المعرض</button><a class="btn" id="rOpen" target="_blank" rel="noopener"><svg><use href="#i-full"/></svg>معاينة</a></div></div></div>';
   $('.stage').appendChild(p);
   RP.pass = lsGet('kon-render-pass'); $('#rPass').value = RP.pass;
   $('#rPass').addEventListener('input', e=>{ RP.pass = e.target.value.trim(); lsSet('kon-render-pass', RP.pass); });
