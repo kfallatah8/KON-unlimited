@@ -557,6 +557,218 @@ body.capturing #labels,body.capturing #ring{visibility:hidden}
 @media (max-width:760px){.gnav{display:none}.gimg{padding:0}.gimg img{border-radius:0;max-width:100%}}
 @media (prefers-reduced-motion:reduce){.gal,.spin{animation:none}}
 
+/* ---- v9: projects, batch upload, accuracy check, delivery kit, client unit browser ---- */
+/* studio: batch queue */
+.batch{margin-top:12px;border:1px solid var(--line);background:var(--rail);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.bqh{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+.bqbar{height:6px;border-radius:6px;background:var(--chip);overflow:hidden}
+.bqbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.batch .hint{margin:0}
+.bqlist{display:grid;gap:4px;max-height:200px;overflow:auto;scrollbar-width:thin}
+.bq{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;padding:5px 8px;border-radius:8px;background:var(--card)}
+.bq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bq small{flex:none;color:var(--muted);font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.bq.st-run small{color:var(--acc);font-weight:600}
+.bq.st-run small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:kpulse 1s ease-in-out infinite}
+.bq.st-ok small{color:var(--ok);font-weight:600}
+.bq.st-bad small{color:var(--warn);font-weight:600}
+@keyframes kpulse{50%{opacity:.25;transform:scale(.7)}}
+
+/* studio: dimension check + verify gate */
+.dimchk{margin-top:12px;display:grid;gap:4px}
+.dimchk>b{font-size:13px;font-weight:600;margin-bottom:2px}
+.dc{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:8px;align-items:center;padding:5px 8px;border-radius:9px;background:var(--rail);cursor:pointer;font-size:13px;transition:background .15s}
+.dc:hover{background:var(--chip)}
+.dc i{grid-row:span 2;font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.dc span{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dc small{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.dc.ok i{background:var(--ok)}
+.dc.mid i{background:#d98a00}
+.dc.bad i{background:#e5484d}
+.verify{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--rail);cursor:pointer;transition:border-color .2s,background .2s}
+.verify input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--ok);flex:none}
+.verify b{display:block;font-size:13.5px;font-weight:600}
+.verify small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.verify:has(input:checked){border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.verify.nudge{border-color:var(--acc);animation:knudge .45s ease 2}
+@keyframes knudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.kitbtn{margin-top:10px;text-decoration:none;justify-content:flex-start!important;text-align:start;padding:10px 13px}
+.kitbtn span{display:grid;line-height:1.3}
+.kitbtn b{font-weight:600;font-size:14px}
+.kitbtn small{font-size:12px;color:var(--muted)}
+a.btn{text-decoration:none;color:inherit;cursor:pointer}
+a.btn.pri{color:#fff}
+
+/* studio: step 5 project */
+.proj .pjbar{display:flex;gap:8px}
+.proj select,.pju select,.pjq select{border:1px solid var(--line);background:var(--rail);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--ink);min-height:40px;width:100%}
+.pjbar select{flex:1}
+.pjh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 8px}
+.pjh b{font-size:14px;font-weight:600}
+.pjh small{font-weight:400;color:var(--muted);font-size:12.5px}
+.pjh .btn{min-height:36px;font-size:13px;padding:6px 11px}
+.pjtypes{display:grid;gap:6px}
+.pjt{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card);display:grid;gap:4px;transition:border-color .2s,box-shadow .2s}
+.pjt.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 22%,transparent)}
+.pjt.unrev{border-style:dashed;border-color:color-mix(in srgb,var(--warn) 60%,transparent)}
+.pjt.unrev small{color:var(--warn)}
+.pjt1{display:grid;grid-template-columns:30px minmax(0,1fr) auto 30px;gap:6px;align-items:center}
+.pjk{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700}
+.pjt.unrev .pjk{background:var(--warn)}
+.pjt1 input{border:1px solid transparent;background:transparent;border-radius:8px;padding:5px 7px;font-size:14.5px;font-weight:600;color:var(--ink);width:100%}
+.pjt1 input:hover{border-color:var(--line)}
+.pjt1 input:focus{border-color:var(--acc);outline:0;background:var(--rail)}
+.pjt1 .btn{min-height:32px;padding:4px 10px;font-size:12.5px}
+.pjt>small{color:var(--muted);font-size:12px;padding-inline-start:36px}
+.x{width:30px;height:30px;border-radius:9px;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;display:grid;place-items:center;transition:.15s;flex:none}
+.x:hover{background:color-mix(in srgb,#e5484d 12%,transparent);color:#e5484d}
+.x.armed{background:#e5484d;color:#fff;font-size:11px;font-weight:600;width:auto;padding:0 8px}
+.pjquick{margin-bottom:8px;border-radius:12px;background:var(--rail);padding:8px 10px 10px;border:1px solid var(--line)}
+.pjquick>small{font-size:12px;color:var(--muted);font-weight:500}
+.pjq{display:grid;grid-template-columns:1fr 1fr .7fr;gap:6px;margin-top:4px}
+.pjq input{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 9px;font-size:16px;color:var(--ink);width:100%;min-height:40px}
+.pjq select{background:var(--card)}
+.pjq #pjQT{grid-column:span 1}
+.pjq #pjQP{grid-column:span 1}
+.pjq .btn{justify-content:center}
+.pjunits{display:grid;gap:5px;max-height:420px;overflow:auto;scrollbar-width:thin;margin-bottom:12px;padding-inline-end:2px}
+.pju{display:grid;grid-template-columns:62px 54px minmax(0,1fr) 30px;grid-template-areas:"no fl ty x" "st st pr pr";gap:5px;padding:6px 6px 6px 8px;border-radius:11px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--sc,#16a34a)}
+.pju.st-a{--sc:#16a34a}.pju.st-r{--sc:#d98a00}.pju.st-s{--sc:#9aa3ad}
+.pju input,.pju select{border:1px solid var(--line);background:var(--rail);border-radius:8px;padding:5px 8px;font-size:16px;color:var(--ink);width:100%;min-height:36px}
+.pju select{font-size:13.5px;padding:4px 6px}
+.pju .no{grid-area:no;font-weight:700;font-variant-numeric:tabular-nums}
+.pju .fl{grid-area:fl}
+.pju .ty{grid-area:ty}
+.pju .st{grid-area:st;color:var(--sc);font-weight:600}
+.pju .pr{grid-area:pr;font-variant-numeric:tabular-nums}
+.pju .x{grid-area:x;width:30px;height:36px}
+.pju .x.armed{width:auto}
+.pju input:focus,.pju select:focus,.pjq input:focus{border-color:var(--acc);outline:0;background:var(--card)}
+#pjKit{text-decoration:none;justify-content:center}
+
+/* viewer: project sheet (desktop side panel, phone bottom sheet) */
+body.pj .chips,body.pj #cRooms{transition:opacity .3s}
+body.pj-list .bstack,body.pj-list .sinfo,body.pj-list #labels,body.pj-list .pad,body.pj-list #cRooms,body.pj-list .cact,body.pj-list .hint3d{display:none!important}
+body.pj-list .ctop .cid{display:none}
+body.pj-list #cAll{display:none}
+.pjs{position:absolute;z-index:9;top:max(84px,calc(env(safe-area-inset-top) + 76px));bottom:max(14px,env(safe-area-inset-bottom));inset-inline-start:max(14px,env(safe-area-inset-right));width:min(400px,calc(100% - 28px));display:flex;flex-direction:column;padding:16px 14px 10px;border-radius:22px;overflow:hidden;animation:kslide .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes kslide{from{opacity:0;transform:translateX(24px)}}
+.pjgrab{display:none}
+.pjs header{padding:0 4px 10px}
+.pjs header small{display:block;color:var(--acc);font-weight:600;font-size:12.5px}
+.pjs h1{margin:2px 0 2px;font-size:22px;line-height:1.2;letter-spacing:-.015em;font-weight:700}
+.pjstat{margin:0;color:#4b5562;font-size:13.5px;font-variant-numeric:tabular-nums}
+.pjf{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;flex:none}
+.pjf::-webkit-scrollbar{display:none}
+.pjf .chip{display:inline-flex;align-items:center;cursor:pointer;box-shadow:none;background:#ffffffb3}
+.pjf .chip small{font-size:11.5px;color:#8b929b;font-variant-numeric:tabular-nums}
+.pjf .chip[aria-pressed=true]{background:var(--ink-s);color:#fff;border-color:transparent}
+.pjf .chip[aria-pressed=true] small{color:#ffffffa8}
+.pjl{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;grid-auto-rows:max-content;padding:2px;scrollbar-width:thin;overscroll-behavior:contain}
+.uc{--sc:#16a34a;display:grid;gap:2px;text-align:start;border:1px solid #14181f12;background:#fff;border-radius:16px;padding:11px 12px 12px;color:var(--ink-s);cursor:pointer;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s;animation:kcard .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 35ms)}
+@keyframes kcard{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.uc::before{content:"";position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--sc)}
+.uc:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px #14181f66;border-color:color-mix(in srgb,var(--sc) 40%,transparent)}
+.uc:active{transform:scale(.98)}
+.uc.st-r{--sc:#d98a00}
+.uc.st-s{--sc:#9aa3ad;background:#f6f7f8}
+.uc.st-s .u1 b,.uc.st-s .u4{color:#8b929b}
+.uc.st-s .u4{text-decoration:line-through;text-decoration-thickness:1px}
+.u1{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.u1 b{font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u1 em{font-style:normal;font-size:11px;font-weight:600;color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent);padding:2px 8px;border-radius:999px;flex:none}
+.u2{font-size:12.5px;color:#4b5562;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u3{font-size:12px;color:#8b929b;font-variant-numeric:tabular-nums}
+.u4{font-size:14.5px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.uc.ty{grid-column:1/-1;padding:16px;background:linear-gradient(150deg,#fff,#fbf7f5)}
+.uc.ty::before{background:var(--acc)}
+.uc.ty .u1 b{font-size:18px}
+.uc.ty .u4{color:var(--acc);font-size:13.5px;font-weight:600}
+.pjempty{grid-column:1/-1;text-align:center;color:#6b7480;font-size:14px;padding:28px 12px;margin:0;border:1.5px dashed #14181f1f;border-radius:16px}
+.pjs .fine{margin:8px 4px 0;font-size:11px;line-height:1.5;color:#8b929b;flex:none}
+#pjs[hidden]{display:none}
+
+/* viewer: unit status pill in the title card */
+.cu{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12.5px;justify-self:start;--sc:#16a34a}
+.cu.st-r{--sc:#d98a00}.cu.st-s{--sc:#9aa3ad}
+.cu i{width:8px;height:8px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 22%,transparent)}
+.cu em{font-style:normal;font-weight:600;color:var(--sc)}
+.cu b{font-weight:700;font-variant-numeric:tabular-nums;font-size:13.5px}
+#cAll svg{width:20px;height:20px}
+body.pj .ctop{transition:opacity .3s}
+
+/* viewer: delivery kit (?kit) */
+body.kit .cact,body.kit #splash,body.kit .ctop .cbtns{display:none!important}
+.kpan{width:380px}
+.kshort{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.kq canvas{width:118px;height:118px;border-radius:12px;background:#fff;padding:6px;border:1px solid #14181f14;image-rendering:pixelated;display:block}
+.kshort.noqr{grid-template-columns:1fr}
+.kshort.noqr .kq{display:none}
+.kl{display:grid;gap:6px}
+.kl>b,.kpdf>b,.knamed>b{font-size:13.5px;font-weight:600}
+.kpan .lnk{display:flex;gap:6px}
+.kpan .lnk input{flex:1;border:1px solid #14181f26;background:#fff;border-radius:10px;padding:8px 10px;font-size:13px;direction:ltr;color:var(--ink-s);min-width:0}
+.kpan .btn{background:#fff;color:var(--ink-s);border-color:#14181f1f;text-decoration:none}
+.kpan .btn.pri{background:linear-gradient(180deg,var(--acc2),var(--acc));color:#fff;border-color:transparent}
+.kpan .btn.wa{background:#1faa59;color:#fff;border-color:transparent}
+.kpan .sa{display:flex;gap:6px;flex-wrap:wrap}
+.kpan .sa .btn{min-height:36px;padding:5px 11px;font-size:13px}
+.kpan .msg{margin:0;font-size:12.5px;min-height:0}
+.kpan .msg:empty{display:none}
+.kpdf,.knamed,.kunits{display:grid;gap:8px;padding-top:12px;border-top:1px solid #14181f12}
+.kbtns{display:grid;gap:6px}
+.kb{justify-content:flex-start;text-align:start;padding:9px 12px}
+.kb span{display:grid;line-height:1.3}
+.kb b{font-size:14px;font-weight:600}
+.kb small{font-size:11.5px;color:#6b7480}
+.knamed .hint{margin:0;font-size:12px;color:#4b5562}
+.krow{display:grid;grid-template-columns:auto minmax(0,1fr) 120px;gap:6px;align-items:center;direction:ltr}
+.kpre{font-size:13px;color:#6b7480;font-weight:600}
+.krow input{border:1px solid #14181f26;background:#fff;border-radius:10px;padding:8px 10px;font-size:14px;color:var(--ink-s);min-width:0;width:100%}
+.krow input:focus,.kpan .lnk input:focus{border-color:var(--acc);outline:0}
+.ku{padding:5px 5px 5px 10px}
+.kn{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:13.5px}
+.kn i{width:8px;height:8px;border-radius:50%;background:var(--sc,#16a34a);flex:none}
+.ku.st-r{--sc:#d98a00}.ku.st-s{--sc:#9aa3ad}
+.kn b{font-variant-numeric:tabular-nums}
+.kn small{color:#8b929b;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.sm{min-height:32px;padding:4px 9px;font-size:12.5px;gap:5px}
+.btn.sm svg{width:15px;height:15px}
+.btn.busy{pointer-events:none;opacity:.75;position:relative}
+.btn.busy svg{animation:kspin 1s linear infinite}
+@keyframes kspin{to{transform:rotate(360deg)}}
+.kpan details.adv{border-top:1px solid #14181f12}
+.kpan details.adv summary{color:var(--ink-s)}
+body.packing .stage::after{content:"يجهّز الكتيّب…";position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#ebe9e4e6;color:var(--ink-s);font-weight:600;font-size:15px;backdrop-filter:blur(6px)}
+
+/* viewer: AR deep link + error state */
+#cAR.pulse{animation:kring 1.6s ease-out 4}
+@keyframes kring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent),var(--gsh)}100%{box-shadow:0 0 0 18px transparent,var(--gsh)}}
+.empty.err::before{display:none}
+.empty.err{color:#4b5562}
+
+/* phone */
+@media(max-width:760px){
+  .pjs{inset-inline:0;bottom:0;top:auto;width:auto;height:min(64svh,560px);border-radius:24px 24px 0 0;padding:6px 12px max(10px,env(safe-area-inset-bottom));animation:kup .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes kup{from{opacity:0;transform:translateY(40px)}}
+  .pjgrab{display:block;width:40px;height:5px;border-radius:5px;background:#14181f26;margin:2px auto 10px;flex:none}
+  .pjs h1{font-size:19px}
+  .pjl{grid-template-columns:1fr 1fr;gap:7px}
+  .uc{padding:10px 10px 11px;border-radius:14px}
+  .u1 b{font-size:18px}
+  .kpan{inset-inline:8px;width:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom));max-height:72svh}
+  .krow{grid-template-columns:auto minmax(0,1fr);}
+  .krow #kPass{grid-column:1/-1}
+  .kq canvas{width:96px;height:96px}
+  .pjq{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){.pjl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.uc,.pjs,.verify.nudge,#cAR.pulse,.bq.st-run small::before{animation:none!important}.uc:hover{transform:none}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pjk{background:#e9eff6;color:#0a121d}}
+:root[data-theme=dark] .pjk{background:#e9eff6;color:#0a121d}
+body:has(.empty.err:not([hidden])) :is(.ctop,.bstack,#splash,.water){display:none!important}
+.empty.err{font-size:16px;line-height:1.7;padding:0 28px;text-align:center}
+
 </style>
 </head><body class="client">
 <script>window.KON_VIEWER=1</script>
@@ -577,6 +789,7 @@ body.capturing #labels,body.capturing #ring{visibility:hidden}
   <symbol id="i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
 </svg>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -604,7 +817,8 @@ body.capturing #labels,body.capturing #ring{visibility:hidden}
   <aside class="panel studio-only" id="panel">
     <section class="step" id="st1">
       <h3><b>1</b>ارفع المخطط</h3>
-      <label class="drop" id="drop"><input type="file" id="file" accept="image/*,application/pdf,.pdf" hidden><span class="th" id="thumb"><svg width="26" height="26"><use href="#i-up"/></svg></span><span><strong>اسحب صورة المخطط هنا أو اضغط</strong><small>صورة أو PDF من المطوّر أو واتساب. اللصق يعمل أيضاً. Claude يقرأ الغرف والأبواب والمقاسات تلقائياً.</small></span></label>
+      <label class="drop" id="drop"><input type="file" id="file" accept="image/*,application/pdf,.pdf" multiple hidden><span class="th" id="thumb"><svg width="26" height="26"><use href="#i-up"/></svg></span><span><strong>اسحب صورة المخطط هنا أو اضغط</strong><small>صورة أو PDF من المطوّر أو واتساب، أو عدة مخططات مرة واحدة. اللصق يعمل أيضاً. Claude يقرأ الغرف والأبواب والمقاسات تلقائياً.</small></span></label>
+      <div class="batch" id="batch" hidden><div class="bqh"><b id="bqHead"></b><button class="lnkb" id="batchStop" hidden>إيقاف</button></div><div class="bqbar"><i id="bqBar"></i></div><p class="hint" id="bqEta"></p><div class="bqlist" id="bqList"></div></div>
       <div class="samples"><span>أو جرّب:</span><button class="btn" data-sample="0">شقة</button><button class="btn" data-sample="1">دور فيلا</button></div>
       <div class="two"><label class="field">اسم المشروع / الوحدة<input type="text" id="title" value="" placeholder="مثال: نموذج A · 3 غرف"></label><label class="field">الجهة<input type="text" id="client" placeholder="اسم المطوّر"></label></div>
     </section>
@@ -614,6 +828,7 @@ body.capturing #labels,body.capturing #ring{visibility:hidden}
       <button class="btn pri wide" id="aiRead" style="margin-top:10px"><svg><use href="#i-spark"/></svg>اقرأ المخطط بالذكاء الاصطناعي</button>
       <p class="msg" id="aiMsg"></p>
       <ul class="chk" id="chk"></ul>
+      <div class="dimchk" id="dimChk" hidden></div>
       <div class="stat"><div><b id="stRooms">0</b><span>غرف</span></div><div><b id="stArea">0</b><span>م² داخلي</span></div><div><b id="stWalls">0</b><span>جدار</span></div></div>
       <details class="adv" id="roomsBox" open><summary>الغرف وأسماؤها</summary>
         <p class="hint" style="margin-top:6px">الاسم والنوع يحددان الأثاث والأرضية. جدار ناقص أو باب؟ اضغط «تحرير» فوق النموذج.</p>
@@ -624,6 +839,7 @@ body.capturing #labels,body.capturing #ring{visibility:hidden}
         <div class="row"><label class="field" style="flex:1;margin-top:0">المساحة الصحيحة من الإعلان (م²)<input type="number" id="area" min="10" max="3000" step="1" placeholder="مثال: 185"></label><button class="btn" id="areaGo" style="align-self:end">اعتمد</button></div>
         <div class="row"><button class="btn" id="measureGo"><svg><use href="#i-ruler"/></svg>قِس جداراً معروف الطول</button></div>
       </details>
+      <label class="verify" id="verifyBox"><input type="checkbox" id="okCheck"><span><b>راجعت القراءة مقابل المخطط الأصلي</b><small>عدد الغرف وأسماؤها، الأبواب، والمساحة الإجمالية. المطلوب قبل إرسال أي رابط.</small></span></label>
       <details class="adv"><summary>ضبط القراءة</summary>
         <div class="sl"><span>حساسية الخط</span><input type="range" id="sens" min="-50" max="50" value="0"><output id="sensO">0</output></div>
         <div class="sl"><span>فصل الغرف</span><input type="range" id="close" min="2" max="7" step="0.5" value="4"><output id="closeO">4</output></div>
@@ -640,7 +856,7 @@ body.capturing #labels,body.capturing #ring{visibility:hidden}
         <div class="sl"><span>ارتفاع السقف</span><input type="range" id="wallH" min="2.7" max="4" step="0.1" value="3.0"><output id="wallHO">3.0 م</output></div>
         <div class="toggles"><label class="tg"><input type="checkbox" id="furn" checked> أثاث مقترح</label><label class="tg"><input type="checkbox" id="hq" checked> جودة عالية</label></div>
       </details>
-      <div class="rcard">
+      <div class="rcard" id="rcard" hidden>
         <div class="rct"><span class="rci"><svg><use href="#i-cam"/></svg></span><div><b>صور واقعية بجودة التصوير</b><p>الذكاء الاصطناعي يحوّل المنظر العلوي وكل غرفة لصورة واقعية بنفس المخطط، وتُضاف لرابط العميل كمعرض صور.</p></div></div>
         <a class="btn pri wide" id="toRender" target="_blank" rel="noopener"><svg><use href="#i-spark"/></svg>اصنع صوراً واقعية</a>
       </div>
@@ -655,12 +871,27 @@ body.capturing #labels,body.capturing #ring{visibility:hidden}
         <div class="sa"><a class="btn wa" id="waShare" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>أرسل بواتساب</a><a class="btn" id="openLink" target="_blank" rel="noopener"><svg><use href="#i-full"/></svg>افتحه كما يراه</a></div>
         <div class="qr"><canvas id="qr" width="10" height="10"></canvas><p class="hint">يفتح بملء الشاشة على الجوال والكمبيوتر، بلا تسجيل ولا تطبيق. العميل يقدر يرسله لعملائه بزر المشاركة. النموذج محفوظ داخل الرابط نفسه، فأي تعديل يحتاج رابطاً جديداً.</p></div>
       </div>
+      <a class="btn wide kitbtn" id="mkKit" target="_blank" rel="noopener"><svg><use href="#i-page"/></svg><span><b>رابط قصير + كتيّب PDF</b><small>يفتح صفحة التسليم في نافذة جديدة</small></span></a>
       <p class="msg" id="exMsg"></p>
       <details class="adv"><summary>ملفات وحفظ</summary>
         <div class="exg"><button class="btn" id="save"><svg><use href="#i-link"/></svg>حفظ للفريق</button><button class="btn" id="exClient"><svg><use href="#i-page"/></svg>صفحة HTML</button><button class="btn" id="exAR"><svg><use href="#i-ar"/></svg>صفحة AR</button><button class="btn" id="exGLB"><svg><use href="#i-cube"/></svg>ملف GLB</button></div>
         <div class="out" id="link" hidden></div>
         <div class="saved" id="savedList"></div>
       </details>
+    </section>
+    <section class="step proj" id="st5">
+      <h3><b>5</b>مشروع أو مطوّر بعدة مخططات</h3>
+      <p class="hint" style="margin-top:-4px">لكل مطوّر: أضف كل مخطط كنموذج (أو ارفعها كلها مرة واحدة في الخطوة 1)، ثم الوحدات بأرقامها وأسعارها وحالتها. يخرج رابط ثابت باسم المطوّر، ورابط وكتيّب لكل وحدة.</p>
+      <div class="pjbar"><select id="pjSel" aria-label="المشروع"></select><button class="btn" id="pjNew">جديد</button></div>
+      <div class="two"><label class="field">اسم المشروع أو المطوّر<input type="text" id="pjName" placeholder="مثال: أبراج الروّاد"></label><label class="field">المدينة / الحي<input type="text" id="pjCity" placeholder="جدة · الشاطئ"></label></div>
+      <div class="pjh"><b>النماذج</b><button class="btn" id="pjAddType"><svg><use href="#i-cube"/></svg>أضف المخطط الحالي</button></div>
+      <div class="pjtypes" id="pjTypes"></div>
+      <div class="pjh"><b>الوحدات <small id="pjCount"></small></b></div>
+      <div class="pjquick" id="pjQuick" hidden><small>إضافة سريعة</small><div class="pjq"><input id="pjQA" placeholder="من 101" aria-label="من رقم"><input id="pjQB" placeholder="إلى 110" aria-label="إلى رقم"><input id="pjQF" placeholder="الدور" aria-label="الدور"><select id="pjQT" aria-label="النموذج"></select><input id="pjQP" inputmode="numeric" placeholder="السعر ر.س" aria-label="السعر"><button class="btn pri" id="pjQGo">أضف</button></div></div>
+      <div class="pjunits" id="pjUnits"></div>
+      <a class="btn pri wide big" id="pjKit" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg>رابط المشروع والكتيّب</a>
+      <p class="msg" id="pjMsg" role="status"></p>
+      <details class="adv"><summary>استيراد من رابط سابق</summary><div class="lnk" style="margin-top:8px"><input type="text" id="pjImport" placeholder="الصق الرابط الكامل لمشروع أو وحدة" dir="ltr"><button class="btn" id="pjImportGo">افتح</button></div></details>
     </section>
   </aside>
   <section class="stage splash-ready">
@@ -712,7 +943,7 @@ body.capturing #labels,body.capturing #ring{visibility:hidden}
         <h1 id="spTitle">نموذج الشقة</h1>
         <p id="spFacts"></p>
         <div class="sb"><button class="btn pri big" id="spTour"><svg><use href="#i-play"/></svg>ابدأ الجولة</button><button class="btn big" id="spFree">استكشف بنفسك</button></div>
-        <p class="fine">تصوّر فني ثلاثي الأبعاد للتوضيح. المساحات تقريبية حسب المخطط، والأثاث والتشطيبات مقترحة.</p>
+        <p class="fine">تصوّر فني ثلاثي الأبعاد للتوضيح. المساحات تقريبية حسب المخطط، والأثاث والتشطيبات مقترحة. تحقّق من المخطط المعتمد والمقاسات النهائية مع المطوّر.</p>
       </div>
     </div>
     <div class="toast" id="toast" hidden></div>
@@ -1059,7 +1290,7 @@ function applyLight(){ if (!R) return; const L = LIGHT[S.light]||LIGHT.day, walk
   R.toneMappingExposure = (walkM ? L.expWalk : L.exp) * (STYLES[S.style].expK || 1); ground.material.opacity = L.shadow; bulb.intensity = walkM ? L.bulb : 0;
   if (M){ for (const k of ['wall','wallOut']) M[k].envMapIntensity = .55*L.env; M.lamp.color.set(S.light==='eve' ? '#ffe2b0' : '#fff6e0'); }
   if (pools) pools.visible = S.light==='eve'; updSun(); const st = $('.stage'); if (st) st.classList.toggle('eve', S.light==='eve'); }
-function resize(){ if (!R) return; const host=$('#view'), W=host.clientWidth||1, H=host.clientHeight||1; R.setSize(W,H,false); cam.aspect=W/H; cam.updateProjectionMatrix(); if (ED.on) edResize(); }
+function resize(){ if (!R) return; const host=$('#view'), W=host.clientWidth||1, H=host.clientHeight||1; R.setSize(W,H,false); cam.aspect=W/H; if (typeof pjFrame==='function') pjFrame(W,H); else cam.clearViewOffset(); cam.updateProjectionMatrix(); if (ED.on) edResize(); }
 
 /* ---------- materials & procedural textures ---------- */
 function mkMats(){
@@ -1599,7 +1830,7 @@ function recompute(){
   S.labels.forEach((L,li)=>{ const gx = Math.floor(L.x*k+1), gy = Math.floor(L.y*k+1); if (gx<0||gy<0||gx>=gw||gy>=gh) return; let id = G.lab[gy*gw+gx];
     if (id < 0){ // label sits on a wall line: look around a little
       let best = -1, bd = 1e9; const rr = Math.max(2, Math.round(S.T*k*1.5)); for (let dy=-rr;dy<=rr;dy++) for (let dx=-rr;dx<=rr;dx++){ const x=gx+dx, y=gy+dy; if (x<0||y<0||x>=gw||y>=gh) continue; const v = G.lab[y*gw+x]; if (v>=0 && dx*dx+dy*dy<bd){ bd = dx*dx+dy*dy; best = v; } } id = best; }
-    const r = rooms[id]; if (!r || r.named) return; r.named = true; r.lab = li; r.name = String(L.name||'').slice(0,40) || TYPES[L.type||'other'][0]; r.type = TYPES[L.type] ? L.type : 'other'; r.hidden = !!L.hidden; });
+    const r = rooms[id]; if (!r || r.named) return; r.named = true; r.lab = li; r.pd = Array.isArray(L.dims) ? L.dims : null; r.name = String(L.name||'').slice(0,40) || TYPES[L.type||'other'][0]; r.type = TYPES[L.type] ? L.type : 'other'; r.hidden = !!L.hidden; });
   guessNames(rooms);
   rooms.forEach(r=>{ r.color = TYPES[r.type][2]; });
   S.walkGrid = walkMask(G);
@@ -1645,14 +1876,28 @@ function afterRead(rebuild){
     [doors >= 2, 'الأبواب (' + doors + ') والنوافذ (' + wins + ')'],
     [S.scaleKind && S.scaleKind !== 'guess', 'المقياس مؤكد' + (S.scaleKind==='guess' ? ': اكتب المساحة أو قِس جداراً' : '')],
     [rs.length && named >= Math.ceil(rs.length*0.6), 'الأسماء مراجعة' + (named ? ' (' + named + '/' + rs.length + ')' : ': اضغط «اقرأ الأسماء»')]];
-  const ok = checks.filter(c=>c[0]).length;
-  const q = $('#qual'); q.className = 'qual ' + (ok>=5 ? 'good' : ok>=3 ? 'mid' : 'bad');
-  $('#qualT').textContent = ok>=5 ? 'جاهز للإرسال بعد نظرة أخيرة.' : ok>=3 ? 'قراءة جيدة. أكمل البنود الناقصة قبل الإرسال.' : 'القراءة تحتاج تدخّلاً: استخدم «تحرير» لإكمال الجدران، أو جرّب صورة أوضح.';
+  const dc = dimCheck(); if (dc.n) checks.push([dc.good === dc.n, 'المقاسات تطابق المكتوب على المخطط (' + dc.good + '/' + dc.n + ')']);
+  const ok = checks.filter(c=>c[0]).length, need = checks.length;
+  const q = $('#qual'); q.className = 'qual ' + (ok>=need ? 'good' : ok>=need-2 ? 'mid' : 'bad');
+  $('#qualT').textContent = ok>=need ? 'جاهز للإرسال بعد نظرة أخيرة.' : ok>=need-2 ? 'قراءة جيدة. أكمل البنود الناقصة قبل الإرسال.' : 'القراءة تحتاج تدخّلاً: استخدم «تحرير» لإكمال الجدران، أو جرّب صورة أوضح.';
   const ul = $('#chk'); ul.innerHTML = ''; checks.forEach(([good, t])=>{ const li = document.createElement('li'); li.className = good ? 'ok' : ''; li.textContent = t; ul.appendChild(li); });
   if (S.sel >= S.rooms.length) S.sel = -1;
   renderRooms(); updInfo();
   if (rebuild !== false && R){ build(); }
 }
+function roomDims(r){ const rc = maxRect(r), k = S.grid.k; if (!rc) return [r.bw, r.bh]; const a = (rc.x1-rc.x0+1)/k*S.cs, b = (rc.y1-rc.y0+1)/k*S.cs; return [Math.max(a,b), Math.min(a,b)]; }
+function dimCheck(){ const host = $('#dimChk'), rows = []; let good = 0;
+  S.rooms.filter(r=>!r.hidden && r.pd && r.pd.length === 2).forEach(r=>{ const p = [Math.max(...r.pd), Math.min(...r.pd)], m = roomDims(r), dev = Math.max(Math.abs(m[0]-p[0])/p[0], Math.abs(m[1]-p[1])/p[1]);
+    const lv = dev <= 0.1 ? 'ok' : dev <= 0.2 ? 'mid' : 'bad'; if (lv === 'ok') good++; rows.push([r, p, m, lv, dev]); });
+  if (host){ host.textContent = ''; host.hidden = !rows.length && !S.aiTotal;
+    if (rows.length || S.aiTotal){ const h = document.createElement('b'); h.textContent = 'مطابقة المقاسات مع المخطط'; host.appendChild(h); }
+    rows.sort((a,b)=>b[4]-a[4]).slice(0, 10).forEach(([r, p, m, lv])=>{ const d = document.createElement('div'); d.className = 'dc ' + lv; const n = document.createElement('span'); n.textContent = r.name;
+      const v = document.createElement('small'); v.textContent = 'المخطط ' + p[0].toFixed(2) + '×' + p[1].toFixed(2) + ' · المجسّم ' + m[0].toFixed(2) + '×' + m[1].toFixed(2); v.dir = 'rtl';
+      const i = document.createElement('i'); i.textContent = lv === 'ok' ? '✓' : lv === 'mid' ? '≈' : '!'; d.append(i, n, v); d.addEventListener('click', ()=>{ select(r.id); focusRoom(r); }); host.appendChild(d); });
+    if (S.aiTotal){ const A = totalArea(), d = document.createElement('div'), r0 = A / S.aiTotal; d.className = 'dc ' + (r0 > 0.8 && r0 < 1.02 ? 'ok' : r0 > 0.7 && r0 < 1.1 ? 'mid' : 'bad');
+      d.innerHTML = '<i></i><span></span><small></small>'; d.querySelector('i').textContent = r0 > 0.8 && r0 < 1.02 ? '✓' : '≈'; d.querySelector('span').textContent = 'المساحة الإجمالية'; d.querySelector('small').textContent = 'المكتوبة ' + Math.round(S.aiTotal) + ' م² · الداخلية في المجسّم ' + Math.round(A) + ' م² (الصافي عادة 88–95%)'; host.appendChild(d); }
+    if (rows.length){ const p = document.createElement('p'); p.className = 'hint'; p.textContent = '✓ ضمن 10% · ≈ ضمن 20% · ! راجعها. اضغط الغرفة لتراها، وصحّح بـ«تحرير» أو بالمقياس.'; host.appendChild(p); } }
+  return {n:rows.length, good}; }
 function updInfo(){ $('#sTitle').textContent = S.title || 'نموذج الشقة'; $('#sClient').textContent = S.client ? 'لـ ' + S.client : 'تصوّر فني'; $('#sArea').textContent = Math.round(totalArea()); $('#sRooms').textContent = S.rooms.filter(r=>!r.hidden && r.type!=='corridor').length; }
 function newModel(){ S.sel = -1; pill(); ED.U = []; ED.Rd = []; if (ED.on) edClose(); afterRead(true); if (!R) return; if (S.mode==='walk'){ setMode('orbit'); } fitView(true); grow(); }
 
@@ -1961,7 +2206,7 @@ function drawSample(sp){
   return {canvas:c, labels, mpp:1/sp.ppm};
 }
 function loadSample(i){
-  const sp = SAMPLES[i], d = drawSample(sp); S.renders = []; S.sample = i; S.id = null; S.img = d.canvas; setThumb(d.canvas.toDataURL('image/png'));
+  const sp = SAMPLES[i], d = drawSample(sp); S.renders = []; S.aiTotal = 0; S.verified = false; if ($('#okCheck')) $('#okCheck').checked = false; if (typeof PJ !== 'undefined') PJ.editing = null; S.sample = i; S.id = null; S.img = d.canvas; setThumb(d.canvas.toDataURL('image/png'));
   S.title = sp.title; $('#title').value = S.title; S.client = ''; $('#client').value = ''; S.labels = [];
   runRead(true); const sc = S.R.sc || 1; S.labels = d.labels.map(L=>({...L, x:L.x*sc, y:L.y*sc})); S.cs = d.mpp/sc; S.scaleKind = 'sample'; S.scaleSrc = 'مثال مرسوم بمقياس معروف.';
   recompute(); newModel(); $('#link').hidden = true;
@@ -1994,16 +2239,18 @@ async function pdfToImage(file){
 async function loadImageFile(file){
   if (file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name||''))){
     msg('#aiMsg', 'يحوّل صفحة الـ PDF إلى صورة…');
-    try { const r = await pdfToImage(file); const f = new File([r.blob], 'plan.png', {type:'image/png'}); loadImageFile(f); if (r.pages > 1) S.pdfNote = 'قُرئت الصفحة الأولى من الـ PDF. لغيرها خذ لقطة شاشة للصفحة وارفعها.'; }
-    catch(e){ console.warn(e); msg('#aiMsg', 'تعذّر فتح الـ PDF. خذ لقطة شاشة للمخطط وارفعها كصورة.', 'warn'); }
-    return; }
-  if (!file || !/^image\//.test(file.type)){ msg('#aiMsg', 'الملف ليس صورة ولا PDF. ارفع صورة المخطط (PNG أو JPG) أو ملف PDF.', 'warn'); return; }
-  const img0 = new Image(); img0.onload = ()=>{ const img = normalizePlan(img0); const wasSample = S.sample >= 0; setThumb(img.src || img.toDataURL('image/jpeg', .85)); S.img = img; S.sample = -1; S.id = null; S.labels = []; S.renders = []; if (wasSample || !S.plan){ S.title = ''; $('#title').value = ''; } $('#link').hidden = true;
+    try { const r = await pdfToImage(file); const f = new File([r.blob], 'plan.png', {type:'image/png'}); const done = loadImageFile(f); if (r.pages > 1) S.pdfNote = 'قُرئت الصفحة الأولى من الـ PDF. لغيرها خذ لقطة شاشة للصفحة وارفعها.';
+      return await done; }
+    catch(e){ console.warn(e); msg('#aiMsg', 'تعذّر فتح الـ PDF. خذ لقطة شاشة للمخطط وارفعها كصورة.', 'warn'); return false; } }
+  if (!file || !/^image\//.test(file.type)){ msg('#aiMsg', 'الملف ليس صورة ولا PDF. ارفع صورة المخطط (PNG أو JPG) أو ملف PDF.', 'warn'); return false; }
+  if (!window.KON_VIEWER && typeof PJ !== 'undefined') PJ.editing = null; S.verified = false; const ok = $('#okCheck'); if (ok) ok.checked = false;
+  return new Promise(resolve=>{
+  const img0 = new Image(); img0.onload = ()=>{ const img = normalizePlan(img0); const wasSample = S.sample >= 0; setThumb(img.src || img.toDataURL('image/jpeg', .85)); S.img = img; S.sample = -1; S.id = null; S.labels = []; S.renders = []; S.aiTotal = 0; if (wasSample || !S.plan){ S.title = ''; $('#title').value = ''; } $('#link').hidden = true;
     try { runRead(false); estimateScale(); newModel();
-      if (caps.sample) aiRead(true);
-      else msg('#aiMsg', S.rooms.length ? 'قراءة آلية أولية جاهزة. القراءة الدقيقة بالذكاء الاصطناعي تعمل داخل Claude؛ هنا سمِّ الغرف وصحّح من «تحرير».' : 'لم تُفصل غرف من هذه الصورة. صحّح من «تحرير».', S.rooms.length ? '' : 'warn'); }
-    catch(e){ console.error(e); msg('#aiMsg', 'تعذّرت قراءة الصورة. جرّب صورة أوضح أو لقطة شاشة للمخطط فقط.', 'warn'); } };
-  img0.onerror = ()=>msg('#aiMsg', 'تعذّر فتح الصورة.', 'warn'); img0.src = URL.createObjectURL(file);
+      if (caps.sample){ aiRead(true).then(()=>resolve(true), ()=>resolve(true)); return; }
+      else msg('#aiMsg', S.rooms.length ? 'قراءة آلية أولية جاهزة. القراءة الدقيقة بالذكاء الاصطناعي تعمل داخل Claude؛ هنا سمِّ الغرف وصحّح من «تحرير».' : 'لم تُفصل غرف من هذه الصورة. صحّح من «تحرير».', S.rooms.length ? '' : 'warn'); resolve(true); }
+    catch(e){ console.error(e); msg('#aiMsg', 'تعذّرت قراءة الصورة. جرّب صورة أوضح أو لقطة شاشة للمخطط فقط.', 'warn'); resolve(false); } };
+  img0.onerror = ()=>{ msg('#aiMsg', 'تعذّر فتح الصورة.', 'warn'); resolve(false); }; img0.src = URL.createObjectURL(file); });
 }
 
 /* ===================== save, share, export ===================== */
@@ -2059,7 +2306,7 @@ function clientLink(){ return VIEWER + '#d=' + packModel(); }
 function drawQR(url){ const c = $('#qr'), box = c.parentElement; try { const q = qrcode(0, 'L'); q.addData(url); q.make(); const n = q.getModuleCount(), cell = Math.max(2, Math.floor(224/n)); c.width = c.height = n*cell; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.fillStyle = '#14181f';
     for (let r=0;r<n;r++) for (let k=0;k<n;k++) if (q.isDark(r,k)) x.fillRect(k*cell, r*cell, cell, cell); c.hidden = false; } catch(e){ c.hidden = true; } box.classList.toggle('noqr', c.hidden); }
 function shareText(url){ return (S.client ? S.client + ' · ' : '') + (S.title ? '«' + S.title + '»' : 'الوحدة') + '\nتجوّل فيها ثلاثي الأبعاد قبل البناء، من الجوال أو الكمبيوتر:\n' + url; }
-function makeLink(quiet){ if (!S.plan) return; if (!window.fflate){ msg('#exMsg', 'تعذّر تحميل أداة الرابط. أعد فتح الصفحة.', 'warn'); return; }
+function makeLink(quiet){ if (!S.plan) return; if (!quiet && !S.verified){ needVerify('#exMsg'); return; } if (!window.fflate){ msg('#exMsg', 'تعذّر تحميل أداة الرابط. أعد فتح الصفحة.', 'warn'); return; }
   const url = clientLink(); $('#shareBox').hidden = false; $('#linkOut').value = url; $('#openLink').href = url; $('#waShare').href = 'https://wa.me/?text=' + encodeURIComponent(shareText(url));
   if (window.qrcode) drawQR(url); if (!quiet) msg('#exMsg', 'الرابط جاهز. افتحه أولاً لترى ما سيراه العميل، ثم أرسله.', 'ok'); }
 let linkT = 0; function refreshLink(){ if ($('#shareBox').hidden) return; clearTimeout(linkT); linkT = setTimeout(()=>makeLink(true), 400); }
@@ -2094,20 +2341,21 @@ function clientMode(demo){
 }
 function closeSplash(){ $('#splash').hidden = true; $('.stage').classList.remove('splash'); }
 async function prepAR(){
-  if (window.claude) return;
-  const s = document.createElement('script'); s.type = 'module'; s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(s);
-  try { await customElements.whenDefined('model-viewer'); const buf = await glb(true); mv = document.createElement('model-viewer'); mv.setAttribute('ar',''); mv.setAttribute('ar-modes','webxr scene-viewer quick-look'); mv.setAttribute('ar-scale','auto'); mv.setAttribute('ar-placement','floor');
-    mv.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0'; mv.src = URL.createObjectURL(new Blob([buf],{type:'model/gltf-binary'})); document.body.appendChild(mv);
-    mv.addEventListener('load', ()=>{ if (mv.canActivateAR) $('#cAR').hidden = false; }); } catch(e){}
+  if (window.claude) return; const my = (prepAR.n = (prepAR.n||0) + 1);
+  if (!prepAR.s){ prepAR.s = document.createElement('script'); prepAR.s.type = 'module'; prepAR.s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(prepAR.s); }
+  try { await customElements.whenDefined('model-viewer'); await new Promise(r=>setTimeout(r, 400)); if (my !== prepAR.n) return; const buf = await glb(true); if (my !== prepAR.n) return;
+    if (!mv){ mv = document.createElement('model-viewer'); mv.setAttribute('ar',''); mv.setAttribute('ar-modes','webxr scene-viewer quick-look'); mv.setAttribute('ar-scale','auto'); mv.setAttribute('ar-placement','floor');
+      mv.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0'; document.body.appendChild(mv); mv.addEventListener('load', ()=>{ if (mv.canActivateAR) $('#cAR').hidden = false; }); }
+    if (mv.src && mv.src.startsWith('blob:')) URL.revokeObjectURL(mv.src); mv.src = URL.createObjectURL(new Blob([buf],{type:'model/gltf-binary'})); } catch(e){}
 }
 
 /* ===================== wiring & boot ===================== */
 function wire(){
   const drop = $('#drop'), file = $('#file');
-  file.addEventListener('change', ()=>{ loadImageFile(file.files[0]); file.value = ''; });
+  file.addEventListener('change', ()=>{ const fs = [...file.files]; file.value = ''; if (fs.length > 1) batchAdd(fs); else if (fs[0]) loadImageFile(fs[0]); });
   ['dragenter','dragover'].forEach(t=>drop.addEventListener(t, e=>{ e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave','drop'].forEach(t=>drop.addEventListener(t, e=>{ e.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', e=>loadImageFile(e.dataTransfer.files[0]));
+  drop.addEventListener('drop', e=>{ const fs = [...e.dataTransfer.files]; if (fs.length > 1) batchAdd(fs); else if (fs[0]) loadImageFile(fs[0]); });
   addEventListener('paste', e=>{ if (document.body.classList.contains('client')) return; const it = [...((e.clipboardData||{}).items||[])].find(i=>i.type.startsWith('image/')); if (it) loadImageFile(it.getAsFile()); });
   document.querySelectorAll('[data-sample]').forEach(b=>b.addEventListener('click', ()=>loadSample(+b.dataset.sample)));
   $('#title').addEventListener('input', e=>{ S.title = e.target.value; updInfo(); refreshLink(); });
@@ -2144,14 +2392,26 @@ function wire(){
   $('#cAR').addEventListener('click', ()=>{ if (mv) mv.activateAR(); });
   edBind();
 }
+async function viewerBoot(){
+  const fail = t => { $('#empty').textContent = t; $('#empty').classList.add('err'); };
+  const hm = (location.hash||'').match(/^#([dp])=([\w-]+)/), unit = ((location.hash||'').match(/[#&]u=([^&]+)/)||[])[1], pm = location.pathname.match(/^\/(?:s\/([\w-]{8,16})|([a-z0-9][a-z0-9-]{0,38}[a-z0-9]))\/?$/);
+  addEventListener('hashchange', ()=>{ if (/^#[dp]=/.test(location.hash)) location.reload(); });
+  let k, d;
+  if (hm){ k = hm[1]; d = hm[2]; }
+  else if (pm){ $('#empty').textContent = 'جارٍ فتح النموذج…'; try { const j = await readShort(pm[1] || ''); k = j.k; d = j.d; } catch(e){ try { if (!pm[2]) throw e; const r = await fetch('/api/s?n=' + pm[2]); if (!r.ok) throw e; const j = await r.json(); k = j.k; d = j.d; } catch(e2){ fail('هذا الرابط غير موجود أو انتهى. اطلب الرابط مرة أخرى من المرسل.'); return; } } }
+  if (!k){ loadSample(1); S.title = 'دور فيلا · نموذج تجريبي'; S.client = 'كُن'; S.wa = ''; clientMode(true); if (renderMode()) renderPanel(); requestAnimationFrame(()=>document.body.classList.add('ready')); return; }
+  try {
+    if (k === 'p'){ const P = cleanProject(unpackObj(d)); projectView(P, unit ? decodeURIComponent(unit) : null); if (kitMode()){ document.body.classList.remove('pj-list'); $('#pjs').hidden = true; ctl.autoRotate = false; kitPanel('p', d); } }
+    else { loadModel(unpackModel(d)); clientMode(); prepAR(); if (renderMode()) renderPanel(); else if (kitMode()) kitPanel('d', d); }
+    arHint();
+  } catch(e){ console.error('kon link ' + (e && e.stack)); fail('الرابط ناقص أو تالف. اطلب الرابط مرة أخرى من المرسل.'); }
+  requestAnimationFrame(()=>document.body.classList.add('ready'));
+}
 async function boot(){
   if (!window.THREE || !THREE.OrbitControls || !THREE.RoundedBoxGeometry){ $('#empty').textContent = 'تعذّر تحميل محرك العرض ثلاثي الأبعاد. تأكد من الاتصال ثم أعد فتح الصفحة.'; return; }
-  wire(); renderStyles(); init3d(); bindRenderBtn();
+  wire(); renderStyles(); init3d(); bindRenderBtn(); projectStudioInit();
   if (MODEL_IN){ try { loadModel(MODEL_IN); clientMode(); prepAR(); } catch(e){ $('#empty').textContent = 'تعذّر فتح النموذج.'; } return; }
-  if (window.KON_VIEWER){ addEventListener('hashchange', ()=>location.reload()); const h = (location.hash||'').match(/^#d=([\w-]+)/);
-    if (h){ try { loadModel(unpackModel(h[1])); clientMode(); prepAR(); if (renderMode()) renderPanel(); } catch(e){ console.error('kon link ' + (e && e.stack)); $('#empty').textContent = 'الرابط ناقص أو تالف. اطلب الرابط مرة أخرى من المرسل.'; } }
-    else { loadSample(1); S.title = 'دور فيلا · نموذج تجريبي'; S.client = 'كُن'; S.wa = ''; clientMode(true); if (renderMode()) renderPanel(); }
-    requestAnimationFrame(()=>document.body.classList.add('ready')); return; }
+  if (window.KON_VIEWER){ viewerBoot(); return; }
   const hash = (location.hash||'').slice(1), want = /^m-[a-z0-9]+$/.test(hash);
   if (!want) loadSample(0);
   if (window.claude){
@@ -2427,7 +2687,7 @@ function unreachable(){
 function applyAI(out){
   const A = aiParse(out);
   if (A.rooms.length < 1) return {ok:false, note:'لم يجد Claude غرفاً واضحة في الصورة. ارفع صورة المخطط فقط (بدون صفحة الإعلان كاملة) أو صحّح من «تحرير».'};
-  const G = aiPlan(A), agree = cvAgreement(G), cvRooms = S.rooms.length, keepCV = agree >= 0.8 && cvRooms <= G.rooms*1.25 && S.plan.openings.some(o=>o.kind==='door');
+  S.aiTotal = +A.total || 0; const G = aiPlan(A), agree = cvAgreement(G), cvRooms = S.rooms.length, keepCV = agree >= 0.8 && cvRooms <= G.rooms*1.25 && S.plan.openings.some(o=>o.kind==='door');
   const useAI = () => { S.T = G.tI; S.plan = G.plan; S.labels = G.labels; S.cs = G.cs; S.scaleKind = G.kind; S.scaleSrc = G.scaleSrc; recompute(); S.readPath = 'ai'; };
   if (keepCV){ // the local read matches Claude's rooms closely: keep its precise walls, use Claude's names and scale, unless a room cannot be walked into
     const keep = {plan:S.plan, T:S.T}; S.labels = G.labels; S.cs = G.cs; S.scaleKind = G.kind; S.scaleSrc = G.scaleSrc; recompute(); S.readPath = 'cv';
@@ -2470,7 +2730,7 @@ const frames = n => new Promise(res=>{ const f = ()=>--n<=0 ? res() : requestAni
 const wait = ms => new Promise(r=>setTimeout(r, ms));
 async function captureView(v){
   stopTour(); const [w,h] = ASPECT[v.aspect] || ASPECT['16:9'];
-  R.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); document.body.classList.add('capturing');
+  R.setSize(w, h, false); cam.aspect = w/h; cam.clearViewOffset(); cam.updateProjectionMatrix(); document.body.classList.add('capturing');
   try {
     if (v.kind==='top'){ if (S.mode!=='top') setMode('top'); else fitView(); await wait(1500); }
     else { const r = S.rooms[v.id]; if (S.mode!=='walk'){ S.sel = r.id; setMode('walk'); } enterRoom(r); cam.fov = 64; cam.updateProjectionMatrix(); await frames(4); await wait(250); }
@@ -2592,9 +2852,403 @@ function outLink(){ if (!S.renders.length) return; const url = clientLink(); $('
   $('#rWA').href = 'https://wa.me/?text=' + encodeURIComponent(shareText(url) + '\nومعها صور واقعية للغرف.'); if (!RP.busy) $('#rOut').scrollIntoView({block:'nearest', behavior:'smooth'}); }
 
 /* ---------- studio button ---------- */
-function bindRenderBtn(){ const a = $('#toRender'); if (!a) return; const upd = ()=>{ if (S.plan && window.fflate) a.href = renderURL(); };
+function bindRenderBtn(){ const a = $('#toRender'); if (!a) return; let on = false; try { on = localStorage.getItem('kon-renders') === '1'; } catch(e){} const card = $('#rcard'); if (card) card.hidden = !on; if (!on) return; const upd = ()=>{ if (S.plan && window.fflate) a.href = renderURL(); };
   ['pointerdown','focus','mouseenter','touchstart'].forEach(ev=>a.addEventListener(ev, upd, {passive:true}));
   a.addEventListener('click', e=>{ upd(); if (!a.href){ e.preventDefault(); msg('#exMsg','ارفع المخطط أولاً.','warn'); } }); }
+
+/* ===================== sales pack: branded A4 PDF pages drawn on canvas (Arabic shaping by the browser), no libraries ===================== */
+const PG = {W:1654, H:2339, M:104}; // A4 at 200 dpi
+const DISCLAIMER = 'تصوّر فني للتوضيح. المساحات والمقاسات تقريبية ومأخوذة من المخطط، والأثاث والتشطيبات مقترحة. يُرجى التحقق من المخطط المعتمد والمقاسات النهائية مع المهندس أو المطوّر قبل أي قرار.';
+const nf = n => Math.round(+n||0).toLocaleString('en-US');
+const bedsOf = rs => rs.filter(r=>!r.hidden && (r.type==='master'||r.type==='bedroom')).length;
+const bathsOf = rs => rs.filter(r=>!r.hidden && r.type==='bath').length;
+function modelStats(){ const vis = S.rooms.filter(r=>!r.hidden); return {a:Math.round(totalArea()), b:bedsOf(vis), w:bathsOf(vis)}; }
+async function packFonts(){ if (!document.fonts) return; try { await Promise.race([Promise.all(['400','500','600','700'].map(w=>document.fonts.load(w + ' 40px "IBM Plex Sans Arabic"', 'مرحبا 123'))), wait(4000)]); } catch(e){} }
+const FF = w => w + ' {s}px "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif';
+function font(x, w, s){ x.font = FF(w).replace('{s}', s); }
+
+/* capture the live 3D at a fixed size: 'orbit' hero or 'top' plan with room label points */
+async function shot(kind, w, h){
+  stopTour(); const was = S.mode; growT = 1; setCut(); highlight(-1,'sel'); highlight(-1,'hov');
+  R.setSize(w, h, false); cam.aspect = w/h; cam.clearViewOffset(); cam.updateProjectionMatrix(); document.body.classList.add('capturing');
+  try {
+    if (S.mode !== kind) setMode(kind); fitView(); if (tw){ cam.position.copy(tw.p1); ctl.target.copy(tw.t1); tw = null; ctl.update(); }
+    highlight(-1,'sel'); await frames(3); R.render(scene, cam);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(R.domElement, 0, 0, w, h);
+    const pts = []; if (kind === 'top') S.rooms.forEach(r=>{ if (r.hidden || r.area < 2.2) return; const v = new THREE.Vector3(r.ax, 0.05, r.az).project(cam); pts.push({x:(v.x+1)/2, y:(1-v.y)/2, n:r.name, a:r.area, c:r.color, t:r.type}); });
+    return {c, pts};
+  } finally { document.body.classList.remove('capturing'); resize(); if (was !== kind && was !== 'edit') setMode(was); }
+}
+function rr(x, X, Y, W, H, r){ x.beginPath(); x.moveTo(X+r, Y); x.arcTo(X+W, Y, X+W, Y+H, r); x.arcTo(X+W, Y+H, X, Y+H, r); x.arcTo(X, Y+H, X, Y, r); x.arcTo(X, Y, X+W, Y, r); x.closePath(); }
+function cover(x, img, X, Y, W, H, rad){ const s = Math.max(W/img.width, H/img.height), w = img.width*s, h = img.height*s; x.save(); rr(x, X, Y, W, H, rad||0); x.clip(); x.drawImage(img, X+(W-w)/2, Y+(H-h)/2, w, h); x.restore(); }
+function contain(x, img, X, Y, W, H){ const s = Math.min(W/img.width, H/img.height), w = img.width*s, h = img.height*s; x.drawImage(img, X+(W-w)/2, Y+(H-h)/2, w, h); return {x:X+(W-w)/2, y:Y+(H-h)/2, s}; }
+function txt(x, t, X, Y, w, s, col, align, maxW){ font(x, w, s); x.fillStyle = col || '#14181f'; x.textAlign = align || 'right'; x.direction = 'rtl'; let str = String(t);
+  if (maxW) while (x.measureText(str).width > maxW && str.length > 2) str = str.slice(0, -2) + '…'; x.fillText(str, X, Y); return x.measureText(str).width; }
+function wrap(x, t, X, Y, maxW, lh, w, s, col){ font(x, w, s); x.fillStyle = col; x.textAlign = 'right'; x.direction = 'rtl'; const words = String(t).split(' '); let line = '', y = Y;
+  for (const wd of words){ const tt = line ? line + ' ' + wd : wd; if (x.measureText(tt).width > maxW && line){ x.fillText(line, X, y); line = wd; y += lh; } else line = tt; } if (line) x.fillText(line, X, y); return y; }
+function qrDraw(x, url, X, Y, size){ try { const q = qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(), m = size/(n+4); x.fillStyle = '#fff'; x.fillRect(X, Y, size, size); x.fillStyle = '#14181f';
+    for (let r=0;r<n;r++) for (let k=0;k<n;k++) if (q.isDark(r,k)) x.fillRect(Math.floor(X+(k+2)*m), Math.floor(Y+(r+2)*m), Math.ceil(m), Math.ceil(m)); return true; } catch(e){ return false; } }
+function logo(x, X, Y, s){ x.save(); x.translate(X, Y); x.scale(s/34, s/34); rr(x, 0, 0, 34, 34, 10); x.fillStyle = '#14181f'; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 1.6; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(17,7.5); x.lineTo(26,12.5); x.lineTo(26,22.1); x.lineTo(17,27); x.lineTo(8,22.1); x.lineTo(8,12.5); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(8,12.5); x.lineTo(17,17.4); x.lineTo(26,12.5); x.moveTo(17,17.4); x.lineTo(17,27); x.stroke();
+  x.beginPath(); x.moveTo(17,17.4); x.lineTo(26,12.5); x.lineTo(26,22.1); x.lineTo(17,27); x.closePath(); x.fillStyle = '#ff6b4a'; x.fill(); x.restore(); }
+function newPage(){ const c = document.createElement('canvas'); c.width = PG.W; c.height = PG.H; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, PG.W, PG.H); x.links = []; c.x = x; return c; }
+function header(x, dev, right2){ const M = PG.M, R0 = PG.W - M;
+  x.fillStyle = '#ff5f3d'; x.fillRect(0, 0, PG.W, 10);
+  txt(x, dev || 'تصوّر فني', R0, M + 30, '700', 34, '#ff5f3d', 'right', 900);
+  if (right2) txt(x, right2, R0, M + 74, '500', 26, '#6b7380', 'right', 900);
+  logo(x, M, M - 6, 56); font(x, '600', 24); x.textAlign = 'left'; x.direction = 'ltr'; x.fillStyle = '#14181f'; x.fillText('KON 3D', M + 70, M + 20); font(x, '400', 20); x.fillStyle = '#8b929b'; x.fillText('مُجسِّم كُن', M + 70, M + 46); }
+function footer(x, page, total){ const M = PG.M, y = PG.H - 128; x.fillStyle = '#eceae6'; x.fillRect(M, y - 34, PG.W - 2*M, 2);
+  wrap(x, DISCLAIMER, PG.W - M, y + 6, PG.W - 2*M - 260, 34, '400', 22, '#6b7380');
+  font(x, '400', 21); x.fillStyle = '#9aa1a9'; x.textAlign = 'left'; x.direction = 'ltr'; x.fillText(new Date().toISOString().slice(0,10) + (total > 1 ? '   ·   ' + page + ' / ' + total : ''), M, y + 6); }
+function statusPill(x, st, X, Y, big){ const s = ST[st] || ST.a, h = big ? 54 : 40, fs = big ? 26 : 21; font(x, '600', fs); const w = x.measureText(s[0]).width + (big ? 64 : 48);
+  rr(x, X - w, Y, w, h, h/2); x.fillStyle = s[1] + '1f'; x.fill(); x.beginPath(); x.arc(X - w + (big?24:18), Y + h/2, big?8:6, 0, 7); x.fillStyle = s[1]; x.fill(); txt(x, s[0], X - (big?20:16), Y + h/2 + fs*0.36, '600', fs, s[1] === '#9aa3ad' ? '#5b636d' : s[1]); return w; }
+function facts(x, items, Y){ const M = PG.M, n = items.length, g = 18, w = (PG.W - 2*M - g*(n-1))/n;
+  items.forEach((it,i)=>{ const X = PG.W - M - i*(w+g) - w; rr(x, X, Y, w, 150, 22); x.fillStyle = '#f5f4f1'; x.fill();
+    txt(x, it[1], X + w - 26, Y + 56, '500', 23, '#6b7380', 'right', w - 40); let fs = 46; font(x, '700', fs); while (x.measureText(it[0]).width > w - 44 && fs > 24){ fs -= 2; font(x, '700', fs); } txt(x, it[0], X + w - 26, Y + 118, '700', fs, '#14181f', 'right', w - 40); }); }
+function planBlock(x, top, X, Y, W, H){ rr(x, X, Y, W, H, 24); x.fillStyle = '#0f2340'; x.fill(); x.save(); rr(x, X, Y, W, H, 24); x.clip(); const b = contain(x, top.c, X + 10, Y + 10, W - 20, H - 20);
+  const placed = []; top.pts.sort((a,b)=>b.a-a.a).forEach(p=>{ const px = b.x + p.x*top.c.width*b.s, py = b.y + p.y*top.c.height*b.s; font(x, '600', 20); const t1 = p.n, t2 = p.a.toFixed(1) + ' م²';
+    const w = Math.max(x.measureText(t1).width, 70) + 26, h = 56; const bx = px - w/2, by = py - h/2; if (placed.some(q=>bx < q[2] && bx+w > q[0] && by < q[3] && by+h > q[1])) return; placed.push([bx-4, by-4, bx+w+4, by+h+4]);
+    rr(x, bx, by, w, h, 14); x.fillStyle = 'rgba(255,255,255,.92)'; x.fill(); txt(x, t1, px, by + 24, '600', 19, '#14181f', 'center', w - 12); txt(x, t2, px, by + 47, '500', 17, '#6b7380', 'center'); });
+  x.restore(); }
+function roomsTable(x, X, Y, W, maxH){ const rows = S.rooms.filter(r=>!r.hidden && r.area >= 1.5).sort((a,b)=>b.area-a.area); let y = Y;
+  txt(x, 'المساحات', X + W, y + 30, '700', 30, '#14181f'); y += 60; const lh = Math.max(40, Math.min(50, Math.floor((maxH - 70)/Math.max(1, rows.length + 1)))), max = Math.floor((maxH - 70)/lh);
+  rows.slice(0, max).forEach((r,i)=>{ if (i % 2 === 0){ rr(x, X, y, W, lh, 12); x.fillStyle = '#f7f6f3'; x.fill(); }
+    x.beginPath(); x.arc(X + W - 20, y + lh/2, 7, 0, 7); x.fillStyle = r.color; x.fill();
+    txt(x, r.name, X + W - 40, y + 33, '500', 23, '#14181f', 'right', W*0.5); const rc = maxRect(r), k = S.grid.k; let d = '';
+    if (rc){ const a = (rc.x1-rc.x0+1)/k*S.cs, b = (rc.y1-rc.y0+1)/k*S.cs; d = Math.max(a,b).toFixed(1) + '×' + Math.min(a,b).toFixed(1); }
+    font(x, '400', 21); x.fillStyle = '#6b7380'; x.textAlign = 'left'; x.direction = 'ltr'; x.fillText(d, X + 150, y + 33); font(x, '600', 22); x.fillStyle = '#14181f'; x.fillText(r.area.toFixed(1) + ' m²', X + 16, y + 33); y += lh; });
+  if (rows.length > max){ txt(x, '+ ' + (rows.length - max) + ' مساحات أصغر', X + W, y + 34, '400', 21, '#8b929b'); y += 46; }
+  font(x, '600', 24); x.fillStyle = '#14181f'; txt(x, 'المجموع الداخلي التقريبي', X + W, y + 46, '600', 23, '#14181f'); x.textAlign = 'left'; x.direction = 'ltr'; font(x, '700', 25); x.fillText(nf(totalArea()) + ' m²', X + 16, y + 46); }
+function qrRow(x, Y, links, contact){ const M = PG.M, s = 200; let X = PG.W - M;
+  links.forEach(([url, t1, t2])=>{ if (!url) return; rr(x, X - 560, Y, 560, s + 20, 24); x.fillStyle = '#f5f4f1'; x.fill(); qrDraw(x, url, X - s - 10, Y + 10, s); x.links.push([X - s - 10, Y + 10, s, s, url]);
+    txt(x, t1, X - s - 30, Y + 70, '700', 27, '#14181f', 'right', 280); wrap(x, t2, X - s - 30, Y + 112, 280, 32, '400', 21, '#6b7380'); X -= 580; });
+  if (contact){ txt(x, 'للحجز والاستفسار', X, Y + 70, '500', 23, '#6b7380', 'right'); font(x, '700', 34); x.fillStyle = '#14181f'; x.textAlign = 'right'; x.direction = 'ltr'; x.fillText(contact, X, Y + 120); x.direction = 'rtl'; } }
+
+/* one page for one unit (or one type when unit is null) of the model that is loaded now */
+async function unitPage(o){ // o: {dev, title, sub, unit:{no,fl,pr,st}|null, typeLine, availLine, url, arUrl, wa, hero, top}
+  const c = newPage(), x = c.x, M = PG.M, W = PG.W - 2*M;
+  header(x, o.dev, o.sub);
+  txt(x, o.title, PG.W - M, M + 190, '700', 70, '#14181f', 'right', W - 300);
+  if (o.typeLine) txt(x, o.typeLine, PG.W - M, M + 250, '500', 30, '#4b5562', 'right', W);
+  const hy = M + 290, hh = 700; cover(x, o.hero.c, M, hy, W, hh, 28);
+  if (o.unit) statusPill(x, o.unit.st, PG.W - M - 26, hy + 26, true);
+  const st = modelStats(), it = [[nf(st.a) + ' م²', 'المساحة التقريبية'], [String(st.b), 'غرف النوم'], [String(st.w), 'دورات المياه']];
+  if (o.unit){ it.push([o.unit.fl === '' || o.unit.fl == null ? '—' : String(o.unit.fl), 'الدور']); it.push([o.unit.pr ? nf(o.unit.pr) + ' ر.س' : 'عند الطلب', 'السعر']); }
+  else if (o.availLine) it.push([o.availLine[0], o.availLine[1]]);
+  facts(x, it, hy + hh + 30);
+  const by = hy + hh + 210, bh = 600, pw = Math.round(W*0.6);
+  planBlock(x, o.top, PG.W - M - pw, by, pw, bh); roomsTable(x, M, by, W - pw - 40, bh);
+  qrRow(x, by + bh + 30, [[o.url, 'جولة ثلاثية الأبعاد', 'امسح بكاميرا الجوال وتجوّل داخل الوحدة.'], [o.arUrl, 'الواقع المعزز', 'ضع المجسّم على طاولتك أو أرضك من الجوال.']], o.wa);
+  footer(x, o.page, o.pages); return c; }
+async function coverPage(P, hero, url, stats){ const c = newPage(), x = c.x, M = PG.M, W = PG.W - 2*M;
+  header(x, P.dev, P.city);
+  cover(x, hero.c, M, M + 130, W, 1100, 32);
+  txt(x, P.name || 'المشروع', PG.W - M, M + 1340, '700', 88, '#14181f', 'right', W);
+  txt(x, [P.dev, P.city].filter(Boolean).join(' · '), PG.W - M, M + 1410, '500', 34, '#4b5562', 'right', W);
+  facts(x, [[String(stats.n), 'عدد الوحدات'], [String(stats.av), 'متاحة الآن'], [String(P.types.length), P.types.length === 1 ? 'نموذج' : 'نماذج'], [stats.min ? nf(stats.min) + ' ر.س' : 'عند الطلب', 'الأسعار تبدأ من']], M + 1470);
+  qrRow(x, M + 1700, [[url, 'المشروع كاملاً', 'كل الوحدات وأسعارها وحالتها، وجولة ثلاثية الأبعاد لكل نموذج.']], fmtWa(P.wa));
+  footer(x, 1, 1); return c; }
+function listPages(P, url){ const rows = sortUnits(P.units), per = 26, pages = [], M = PG.M, W = PG.W - 2*M;
+  for (let i = 0; i < Math.max(1, rows.length); i += per){ const c = newPage(), x = c.x; header(x, P.dev, P.name); txt(x, 'قائمة الوحدات والأسعار', PG.W - M, M + 190, '700', 60, '#14181f');
+    txt(x, 'الحالة بتاريخ ' + new Date().toISOString().slice(0,10) + ' وقد تتغير. الرابط يعرض أحدث نسخة أرسلها المطوّر.', PG.W - M, M + 245, '400', 24, '#6b7380');
+    const cols = [['الوحدة', 0], ['الدور', 170], ['النموذج', 300], ['المساحة', 640], ['الغرف', 820], ['السعر', 960], ['الحالة', 1240]]; let y = M + 300;
+    rr(x, M, y, W, 62, 14); x.fillStyle = '#14181f'; x.fill(); cols.forEach(([t, o])=>txt(x, t, PG.W - M - 24 - o, y + 41, '600', 23, '#fff'));
+    y += 70; rows.slice(i, i + per).forEach((u, j)=>{ const t = P.types.find(t=>t.k===u[2]) || {}, s = t.s || {};
+      if (j % 2){ rr(x, M, y, W, 60, 12); x.fillStyle = '#f7f6f3'; x.fill(); } const R0 = PG.W - M - 24, cy = y + 40, dim = u[4]==='s' ? '#9aa1a9' : '#14181f';
+      txt(x, u[0], R0, cy, '700', 25, dim); txt(x, u[1] === '' ? '—' : u[1], R0 - 170, cy, '500', 24, dim); txt(x, t.n || u[2], R0 - 300, cy, '500', 24, dim, 'right', 320);
+      txt(x, s.a ? nf(s.a) + ' م²' : '—', R0 - 640, cy, '500', 24, dim); txt(x, s.b != null ? String(s.b) : '—', R0 - 820, cy, '500', 24, dim); txt(x, u[3] ? nf(u[3]) : 'عند الطلب', R0 - 960, cy, '600', 24, dim);
+      statusPill(x, u[4], R0 - 1240, y + 10, false); y += 60; });
+    if (!rows.length) txt(x, 'لا وحدات بعد.', PG.W - M, y + 40, '400', 26, '#6b7380');
+    const qy = PG.H - 470; qrRow(x, qy, [[url, 'افتح المشروع', 'الأسعار والحالة والجولة ثلاثية الأبعاد.']], fmtWa(P.wa));
+    footer(x, 0, 0); pages.push(c); }
+  return pages; }
+
+/* hand-written PDF: one full-page JPEG per page, plus clickable links over the QR codes */
+function pdfDoc(canvases, title){
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0; const add = v => { const b = typeof v === 'string' ? enc.encode(v) : v; parts.push(b); len += b.length; };
+  const pw = 595.28, ph = 841.89, kx = pw/PG.W, ky = ph/PG.H, esc2 = s => String(s).replace(/[\\()]/g, m=>'\\'+m).replace(/[^\x20-\x7e]/g, '');
+  const imgs = canvases.map(c=>{ const d = atob(c.toDataURL('image/jpeg', 0.86).split(',')[1]), u = new Uint8Array(d.length); for (let i=0;i<d.length;i++) u[i] = d.charCodeAt(i); return u; });
+  const n = canvases.length, per = 4, N = 4 + n*per; const obj = (i, f) => { offs[i] = len; add(i + ' 0 obj\n'); f(); add('\nendobj\n'); };
+  add('%PDF-1.4\n'); add(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  obj(1, ()=>add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, ()=>add('<< /Type /Pages /Kids [' + canvases.map((c,k)=>(4 + k*per) + ' 0 R').join(' ') + '] /Count ' + n + ' >>'));
+  obj(3, ()=>add('<< /Title (' + esc2(title || 'KON 3D') + ') /Producer (KON 3D) /Creator (KON 3D) >>'));
+  canvases.forEach((c, k)=>{ const P = 4 + k*per, C = P + 1, I = P + 2, A = P + 3;
+    obj(P, ()=>add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] /Resources << /XObject << /Im0 ' + I + ' 0 R >> >> /Contents ' + C + ' 0 R /Annots ' + A + ' 0 R >>'));
+    const cs = 'q ' + pw + ' 0 0 ' + ph + ' 0 0 cm /Im0 Do Q'; obj(C, ()=>add('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream'));
+    obj(I, ()=>{ add('<< /Type /XObject /Subtype /Image /Width ' + PG.W + ' /Height ' + PG.H + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + imgs[k].length + ' >>\nstream\n'); add(imgs[k]); add('\nendstream'); });
+    obj(A, ()=>add('[' + (c.x.links || []).filter(l=>/^https:\/\/[\x21-\x7e]+$/.test(l[4])).map(([X,Y,W,H,u])=>'<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [' + (X*kx).toFixed(1) + ' ' + (ph-(Y+H)*ky).toFixed(1) + ' ' + ((X+W)*kx).toFixed(1) + ' ' + (ph-Y*ky).toFixed(1) + '] /A << /S /URI /URI (' + esc2(u) + ') >> >>').join(' ') + ']'));
+  });
+  const xref = len; add('xref\n0 ' + N + '\n0000000000 65535 f \n'); for (let i=1;i<N;i++) add(String(offs[i]).padStart(10, '0') + ' 00000 n \n');
+  add('trailer\n<< /Size ' + N + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new Blob(parts, {type:'application/pdf'});
+}
+function download(blob, name){ const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 60000); }
+const fileName = s => (String(s||'kon-3d').replace(/[\\/:*?"<>|#%]+/g, ' ').replace(/\s+/g, '-').slice(0, 60) || 'kon-3d') + '.pdf';
+
+/* ===================== multi-unit projects, short links, delivery kit ===================== */
+// A project = the developer's unit types (one 3D model each) + the units (number, floor, type, price, status).
+// The whole project travels inside its link (#p=, deflate+base64url) or behind a short link (/s/<id>), so there is no database to run.
+const ST = {a:['متاحة','#16a34a'], r:['محجوزة','#d98a00'], s:['مباعة','#9aa3ad']};
+const fmtWa = w => { const d = String(w||'').replace(/\D/g,''); return d.length >= 9 ? '+' + d : ''; };
+function packObj(o){ return b64u(fflate.deflateSync(fflate.strToU8(JSON.stringify(o)), {level:9})); }
+function unpackObj(t){ return JSON.parse(fflate.strFromU8(fflate.inflateSync(unb64u(t)))); }
+const unitKey = u => String(u[0]);
+function sortUnits(us){ return us.slice().sort((a,b)=>(parseFloat(a[1])||0)-(parseFloat(b[1])||0) || String(a[0]).localeCompare(String(b[0]), 'en', {numeric:true})); }
+function cleanProject(p){ // never trust a link: rebuild every field with safe types
+  if (!p || p.v !== 1 || !Array.isArray(p.types)) throw new Error('bad project');
+  const s = (v, n) => String(v == null ? '' : v).slice(0, n);
+  const types = p.types.filter(t=>t && t.m && t.m.v === 3 && Array.isArray(t.m.walls)).slice(0, 150).map((t,i)=>({k:s(t.k,12) || String.fromCharCode(65+i), n:s(t.n,40) || 'نموذج', m:t.m, s:t.s && typeof t.s === 'object' ? {a:+t.s.a||0, b:+t.s.b||0, w:+t.s.w||0} : null}));
+  if (!types.length) throw new Error('no types');
+  const units = (Array.isArray(p.units) ? p.units : []).slice(0, 1500).filter(Array.isArray).map(u=>[s(u[0],12), s(u[1],6), types.some(t=>t.k===u[2]) ? String(u[2]) : types[0].k, Math.max(0, Math.round(+u[3]||0)), ST[u[4]] ? u[4] : 'a']).filter(u=>u[0]);
+  return {v:1, id:s(p.id,24) || rid(), name:s(p.name,80), dev:s(p.dev,60), city:s(p.city,60), wa:s(p.wa,20).replace(/[^\d+]/g,''), types, units};
+}
+function projStats(P){ const av = P.units.filter(u=>u[4]==='a'), pr = av.map(u=>u[3]).filter(Boolean); return {n:P.units.length, av:av.length, min:pr.length ? Math.min(...pr) : 0}; }
+
+/* ---------- short links (viewer only: same-origin call to /api/s) ---------- */
+async function shortLink(k, d){
+  const r = await fetch('/api/s', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({k, d})});
+  const j = await r.json().catch(()=>({})); if (!r.ok || !j.id) throw new Error('short ' + r.status); return location.origin + '/s/' + j.id;
+}
+async function readShort(id){ const r = await fetch('/api/s?id=' + encodeURIComponent(id)); if (!r.ok) throw new Error('missing'); return r.json(); }
+
+/* ===================== STUDIO: project editor ===================== */
+const PJ = {cur:null, list:{}, editing:null};
+function pjLoadAll(){ try { PJ.list = JSON.parse(localStorage.getItem('kon-projects') || '{}') || {}; } catch(e){ PJ.list = {}; } }
+let pjT = 0;
+function pjSave(){ const P = PJ.cur; if (!P) return; P.t = Date.now(); PJ.list[P.id] = P; clearTimeout(pjT);
+  pjT = setTimeout(()=>{ try { localStorage.setItem('kon-projects', JSON.stringify(PJ.list)); } catch(e){} if (caps.db) caps.db.doc('projects/' + P.id).set(JSON.parse(JSON.stringify(P))).catch(()=>{}); }, 500); pjRenderSel(); }
+function pjSync(){ // keep the type being edited in step with the 3D model on screen
+  const P = PJ.cur; if (!P || !PJ.editing || !S.plan) return; const t = P.types.find(t=>t.k===PJ.editing); if (!t) return;
+  const m = modelData(); delete m.created; delete m.pr; t.m = m; t.s = modelStats(); if (S.verified) t.rv = 1; pjSave(); pjRenderTypes(); }
+function pjForLink(){ const P = PJ.cur; pjSync(); P.dev = S.client || P.dev; P.wa = S.wa || P.wa; return {v:1, id:P.id, name:P.name, dev:P.dev, city:P.city, wa:P.wa, types:P.types.map(t=>({k:t.k, n:t.n, m:t.m, s:t.s})), units:P.units}; }
+function pjSet(P){ PJ.cur = P; PJ.editing = null; $('#pjName').value = P.name || ''; $('#pjCity').value = P.city || ''; pjRenderSel(); pjRenderTypes(); pjRenderUnits(); }
+function pjRenderSel(){ const sel = $('#pjSel'); if (!sel) return; sel.innerHTML = ''; const ps = Object.values(PJ.list).sort((a,b)=>(b.t||0)-(a.t||0));
+  if (PJ.cur && !PJ.list[PJ.cur.id]) ps.unshift(PJ.cur); ps.forEach(p=>{ const o = document.createElement('option'); o.value = p.id; o.textContent = (p.name || 'مشروع بدون اسم') + ' · ' + p.units.length + ' وحدة'; sel.appendChild(o); }); if (PJ.cur) sel.value = PJ.cur.id; }
+function pjRenderTypes(){ const host = $('#pjTypes'); if (!host) return; host.innerHTML = ''; const P = PJ.cur;
+  if (!P.types.length){ host.innerHTML = '<p class="hint">لا نماذج بعد. ارفع مخطط النموذج الأول، راجعه، ثم اضغط «أضف المخطط الحالي كنموذج». كرّر لكل نموذج.</p>'; return; }
+  P.types.forEach(t=>{ const d = document.createElement('div'); d.className = 'pjt' + (PJ.editing===t.k ? ' on' : '');
+    const k = document.createElement('b'); k.className = 'pjk'; k.textContent = t.k; if (t.rv === 0){ d.classList.add('unrev'); k.title = 'لم يُراجع'; } const inp = document.createElement('input'); inp.type = 'text'; inp.value = t.n; inp.setAttribute('aria-label', 'اسم النموذج');
+    inp.addEventListener('change', ()=>{ t.n = inp.value.trim() || 'نموذج ' + t.k; pjSave(); pjRenderUnits(); });
+    const meta = document.createElement('small'); const s = t.s || {}; meta.textContent = (s.a ? s.a + ' م² · ' : '') + (s.b != null ? s.b + ' نوم · ' + s.w + ' حمام · ' : '') + P.units.filter(u=>u[2]===t.k).length + ' وحدة' + (t.rv === 0 ? ' · لم يُراجع' : '') + (PJ.editing===t.k ? ' · تعدّله الآن' : '');
+    const open = document.createElement('button'); open.className = 'btn'; open.textContent = PJ.editing===t.k ? 'مفتوح' : 'افتح'; open.disabled = PJ.editing===t.k;
+    open.addEventListener('click', ()=>{ pjSync(); try { loadModel(t.m); S.img = null; PJ.editing = t.k; S.verified = t.rv !== 0; $('#okCheck').checked = S.verified; pjRenderTypes(); msg('#pjMsg', 'فتحت «' + t.n + '». أي تعديل تعمله الآن يُحفظ في هذا النموذج.', 'ok'); } catch(e){ msg('#pjMsg', 'تعذّر فتح النموذج.', 'warn'); } });
+    const del = document.createElement('button'); del.className = 'x'; del.textContent = '×'; del.setAttribute('aria-label', 'حذف النموذج ' + t.n);
+    del.addEventListener('click', ()=>{ const n = P.units.filter(u=>u[2]===t.k).length; if (n && !confirmBox(del, 'احذف مع ' + n + ' وحدة؟')) return; P.types = P.types.filter(x=>x!==t); P.units = P.units.filter(u=>u[2]!==t.k); if (PJ.editing===t.k) PJ.editing = null; pjSave(); pjRenderTypes(); pjRenderUnits(); });
+    const top = document.createElement('div'); top.className = 'pjt1'; top.append(k, inp, open, del); d.append(top, meta); host.appendChild(d); }); }
+function confirmBox(btn, t){ // two-tap confirm without browser dialogs
+  if (btn.dataset.armed){ delete btn.dataset.armed; btn.textContent = '×'; btn.classList.remove('armed'); return true; }
+  btn.dataset.armed = 1; btn.classList.add('armed'); btn.textContent = t; setTimeout(()=>{ if (btn.dataset.armed){ delete btn.dataset.armed; btn.textContent = '×'; btn.classList.remove('armed'); } }, 3500); return false; }
+function typeOpts(sel){ return PJ.cur.types.map(t=>'<option value="' + esc(t.k) + '"' + (t.k===sel ? ' selected' : '') + '>' + esc(t.k + ' · ' + t.n) + '</option>').join(''); }
+function stOpts(sel){ return Object.entries(ST).map(([k,v])=>'<option value="' + k + '"' + (k===sel ? ' selected' : '') + '>' + v[0] + '</option>').join(''); }
+function pjRenderUnits(){ const host = $('#pjUnits'); if (!host) return; const P = PJ.cur; host.innerHTML = '';
+  $('#pjCount').textContent = P.units.length ? '(' + P.units.length + ' · متاحة ' + P.units.filter(u=>u[4]==='a').length + ')' : '';
+  $('#pjQT').innerHTML = typeOpts($('#pjQT').value); $('#pjQuick').hidden = !P.types.length;
+  if (!P.units.length){ host.innerHTML = P.types.length ? '<p class="hint">أضف الوحدات دفعة واحدة من «إضافة سريعة» فوق، ثم عدّل السعر والحالة لكل وحدة.</p>' : ''; return; }
+  sortUnits(P.units).forEach(u=>{ const row = document.createElement('div'); row.className = 'pju st-' + u[4];
+    row.innerHTML = '<input class="no" aria-label="رقم الوحدة"><input class="fl" aria-label="الدور" placeholder="الدور"><select class="ty" aria-label="النموذج">' + typeOpts(u[2]) + '</select><select class="st" aria-label="الحالة">' + stOpts(u[4]) + '</select><input class="pr" inputmode="numeric" aria-label="السعر بالريال" placeholder="السعر (ر.س)"><button class="x" aria-label="حذف الوحدة">×</button>';
+    const [no, fl, ty, st, pr, x] = row.children; no.value = u[0]; fl.value = u[1]; pr.value = u[3] ? nf(u[3]) : '';
+    no.addEventListener('change', ()=>{ const v = no.value.trim().slice(0,12); if (!v || P.units.some(o=>o!==u && o[0]===v)){ no.value = u[0]; msg('#pjMsg', v ? 'رقم الوحدة مكرر.' : 'رقم الوحدة مطلوب.', 'warn'); return; } u[0] = v; pjSave(); });
+    fl.addEventListener('change', ()=>{ u[1] = fl.value.trim().slice(0,6); pjSave(); });
+    ty.addEventListener('change', ()=>{ u[2] = ty.value; pjSave(); pjRenderTypes(); });
+    st.addEventListener('change', ()=>{ u[4] = st.value; row.className = 'pju st-' + u[4]; pjSave(); $('#pjCount').textContent = '(' + P.units.length + ' · متاحة ' + P.units.filter(u=>u[4]==='a').length + ')'; });
+    pr.addEventListener('change', ()=>{ const v = Math.round(+String(pr.value).replace(/[^\d.]/g,'') || 0); u[3] = v; pr.value = v ? nf(v) : ''; pjSave(); });
+    x.addEventListener('click', ()=>{ if (!confirmBox(x, 'احذف')) return; P.units = P.units.filter(o=>o!==u); pjSave(); pjRenderUnits(); pjRenderTypes(); });
+    host.appendChild(row); }); }
+function pjQuickAdd(){ const P = PJ.cur, a = $('#pjQA').value.trim(), b = $('#pjQB').value.trim() || a, fl = $('#pjQF').value.trim(), k = $('#pjQT').value, pr = Math.round(+String($('#pjQP').value).replace(/[^\d.]/g,'') || 0);
+  if (!k){ msg('#pjMsg', 'أضف نموذجاً أولاً.', 'warn'); return; } if (!a){ msg('#pjMsg', 'اكتب رقم الوحدة الأولى.', 'warn'); $('#pjQA').focus(); return; }
+  let list = []; const na = parseInt(a, 10), nb = parseInt(b, 10), pre = a.replace(/\d+$/, '');
+  if (/\d+$/.test(a) && /\d+$/.test(b) && nb >= na && nb - na < 400){ const w = a.match(/\d+$/)[0].length; for (let i = na; i <= nb; i++) list.push(pre + String(i).padStart(w, '0')); } else list = [a];
+  let added = 0, dup = 0; list.forEach(no=>{ if (P.units.some(u=>u[0]===no)){ dup++; return; } P.units.push([no, fl, k, pr, 'a']); added++; });
+  pjSave(); pjRenderUnits(); pjRenderTypes(); msg('#pjMsg', 'أُضيفت ' + added + ' وحدة' + (dup ? ' · تخطّيت ' + dup + ' مكررة' : '') + '.', added ? 'ok' : 'warn'); $('#pjQA').value = ''; $('#pjQB').value = ''; }
+function pjAddType(){ if (!S.plan){ msg('#pjMsg', 'ارفع مخطط النموذج أولاً.', 'warn'); return; }
+  if (!S.verified){ needVerify('#pjMsg'); return; }
+  const P = PJ.cur, used = new Set(P.types.map(t=>t.k)); let k = ''; for (let i=0;i<26;i++){ const c = String.fromCharCode(65+i); if (!used.has(c)){ k = c; break; } } if (!k){ pjAddTypeAuto(S.title || 'نموذج'); PJ.cur.types[PJ.cur.types.length-1].rv = 1; pjSave(); pjRenderTypes(); return; }
+  const m = modelData(); delete m.created; delete m.pr; P.types.push({k, n:(S.title && !/^نموذج الشقة$/.test(S.title) ? S.title : 'نموذج ' + k).slice(0,40), m, s:modelStats(), rv:1}); PJ.editing = k;
+  if (!P.name && S.title) { P.name = ''; } pjSave(); pjRenderTypes(); pjRenderUnits(); msg('#pjMsg', 'أُضيف «نموذج ' + k + '». ارفع المخطط التالي وأضفه، أو أضف الوحدات.', 'ok'); }
+function needVerify(where){ msg(where, 'قبل الإرسال: راجع الغرف والمساحات مقابل المخطط الأصلي، ثم علّم «راجعت القراءة» في الخطوة 2.', 'warn'); const c = $('#okCheck'); if (c){ c.closest('.verify').classList.add('nudge'); c.closest('.verify').scrollIntoView({block:'center', behavior:RM?'auto':'smooth'}); setTimeout(()=>c.closest('.verify').classList.remove('nudge'), 1600); } }
+function pjImport(){ const v = $('#pjImport').value.trim(); let m;
+  try {
+    if ((m = v.match(/#p=([\w-]+)/))){ const P = cleanProject(unpackObj(m[1])); PJ.list[P.id] = P; pjSet(P); pjSave(); msg('#pjMsg', 'فُتح المشروع «' + (P.name||'') + '» للتعديل. عدّل ثم أرسل الرابط الجديد.', 'ok'); }
+    else if ((m = v.match(/#d=([\w-]+)/))){ loadModel(unpackModel(m[1])); S.img = null; PJ.editing = null; msg('#pjMsg', 'فُتحت الوحدة في الأداة للتعديل.', 'ok'); }
+    else if (/\/s\/[\w-]+/.test(v)){ msg('#pjMsg', 'الروابط القصيرة تُفتح للتعديل من «الرابط الكامل» في صفحة التسليم. الصق الرابط الكامل هنا.', 'warn'); return; }
+    else { msg('#pjMsg', 'الصق رابطاً من مُجسِّم كُن.', 'warn'); return; }
+    $('#pjImport').value = '';
+  } catch(e){ msg('#pjMsg', 'الرابط ناقص أو تالف.', 'warn'); } }
+function kitHref(kind){ if (!S.plan || !window.fflate) return ''; if (kind === 'p'){ if (!PJ.cur || !PJ.cur.types.length) return ''; return VIEWER + '?kit#p=' + packObj(pjForLink()); } return VIEWER + '?kit#d=' + packModel(); }
+function bindKitLink(sel, kind, where){ const a = $(sel); if (!a) return; const upd = ()=>{ const h = kitHref(kind); if (h) a.href = h; else a.removeAttribute('href'); };
+  ['pointerdown','focus','mouseenter','touchstart'].forEach(ev=>a.addEventListener(ev, upd, {passive:true}));
+  a.addEventListener('click', e=>{ upd(); if (!S.verified && kind === 'd'){ e.preventDefault(); needVerify(where); return; }
+    if (!a.getAttribute('href')){ e.preventDefault(); msg(where, kind==='p' ? 'أضف نموذجاً واحداً على الأقل ووحداته.' : 'ارفع المخطط أولاً.', 'warn'); return; }
+    if (kind==='p'){ const un = PJ.cur.types.filter(t=>t.rv===0).length; if (un && !a.dataset.ok){ e.preventDefault(); a.dataset.ok = 1; setTimeout(()=>delete a.dataset.ok, 6000); msg(where, un + (un===1 ? ' نموذج لم يُراجع' : ' نماذج لم تُراجع') + ' بعد. افتح كل واحد وراجعه، أو اضغط مرة ثانية للمتابعة على مسؤوليتك.', 'warn'); }
+      else if (!PJ.cur.units.length) msg(where, 'لا وحدات في المشروع: الرابط سيعرض النماذج فقط (صفحة مطوّر). أضف وحدات لعرض الأسعار والحالة.', 'ok'); } }); }
+function projectStudioInit(){ if (window.KON_VIEWER || !$('#pjSel')) return; pjLoadAll(); const ps = Object.values(PJ.list).sort((a,b)=>(b.t||0)-(a.t||0)); pjSet(ps[0] || {v:1, id:rid(), name:'', dev:'', city:'', wa:'', types:[], units:[]});
+  $('#pjSel').addEventListener('change', e=>{ pjSync(); const P = PJ.list[e.target.value]; if (P) pjSet(P); });
+  $('#pjNew').addEventListener('click', ()=>{ pjSync(); pjSet({v:1, id:rid(), name:'', dev:'', city:'', wa:'', types:[], units:[]}); $('#pjName').focus(); msg('#pjMsg', 'مشروع جديد. اكتب اسمه ثم أضف النماذج.', 'ok'); });
+  $('#pjName').addEventListener('input', e=>{ PJ.cur.name = e.target.value.slice(0,80); pjSave(); });
+  $('#pjCity').addEventListener('input', e=>{ PJ.cur.city = e.target.value.slice(0,60); pjSave(); });
+  $('#pjAddType').addEventListener('click', pjAddType); $('#pjQGo').addEventListener('click', pjQuickAdd);
+  $('#pjQP').addEventListener('keydown', e=>{ if (e.key==='Enter') pjQuickAdd(); });
+  $('#pjImportGo').addEventListener('click', pjImport);
+  $('#batchStop').addEventListener('click', ()=>{ BQ.running = false; BQ.items.forEach(i=>{ if (i.st==='q') i.st = 'bad'; }); batchRender(); });
+  $('#okCheck').addEventListener('change', e=>{ S.verified = e.target.checked; if (S.verified) pjSync(); });
+  bindKitLink('#pjKit', 'p', '#pjMsg'); bindKitLink('#mkKit', 'd', '#exMsg');
+  if (window.claude) claude.use('db').then(db=>{ if (!db) return; db.collection('projects').get().then(q=>{ (q.docs||[]).forEach(d=>{ const p = d.data(); if (p && p.v===1 && (!PJ.list[p.id] || (PJ.list[p.id].t||0) < (p.t||0))) PJ.list[p.id] = p; }); if (!PJ.cur.types.length){ const ps2 = Object.values(PJ.list).sort((a,b)=>(b.t||0)-(a.t||0)); if (ps2[0]) pjSet(ps2[0]); } else pjRenderSel(); }).catch(()=>{}); });
+}
+
+/* ===================== VIEWER: project browsing ===================== */
+const VP = {P:null, unit:null, type:null, filter:'all', base:''};
+function typeOf(k){ return VP.P.types.find(t=>t.k===k) || VP.P.types[0]; }
+function loadType(t){ if (VP.type === t.k) return; const m = Object.assign({}, t.m, {title:VP.P.name, client:VP.P.dev, wa:VP.P.wa}); loadModel(m); VP.type = t.k; if (!packing) prepAR(); }
+function projectView(P, unitNo, base){
+  VP.P = P; VP.base = base || location.href.split('#')[0]; loadType(P.types[0]); clientMode(); closeSplash(); document.body.classList.add('pj');
+  const ab = document.createElement('button'); ab.className = 'ib glass'; ab.id = 'cAll'; ab.title = 'كل الوحدات'; ab.setAttribute('aria-label', 'كل الوحدات'); ab.innerHTML = '<svg><use href="#i-grid"/></svg>'; ab.addEventListener('click', openList); $('.cbtns').prepend(ab);
+  buildSheet(); const u = unitNo && P.units.find(u=>u[0]===unitNo); if (u) openUnit(u, true); else openList(); }
+function buildSheet(){ const P = VP.P, s = projStats(P), el = document.createElement('aside'); el.className = 'pjs glass'; el.id = 'pjs'; el.setAttribute('aria-label', 'وحدات المشروع');
+  el.innerHTML = '<div class="pjgrab" aria-hidden="true"></div><header><small></small><h1></h1><p class="pjstat"></p></header><div class="pjf" role="toolbar" aria-label="تصفية الوحدات"></div><div class="pjl" id="pjl"></div><p class="fine">تصوّر فني للتوضيح. المساحات تقريبية، والأسعار والحالة كما أرسلها المطوّر بتاريخ الرابط. تحقّق من المخطط المعتمد مع المطوّر.</p>';
+  el.querySelector('small').textContent = [P.dev, P.city].filter(Boolean).join(' · ') || 'تصوّر فني';
+  el.querySelector('h1').textContent = P.name || 'المشروع';
+  el.querySelector('.pjstat').textContent = s.n + ' وحدة · ' + s.av + ' متاحة' + (s.min ? ' · تبدأ من ' + nf(s.min) + ' ر.س' : '');
+  if (!P.units.length) el.querySelector('.pjstat').textContent = P.types.length + (P.types.length === 1 ? ' نموذج' : P.types.length === 2 ? ' نموذجان' : P.types.length <= 10 ? ' نماذج' : ' نموذجاً') + ' · جولة ثلاثية الأبعاد لكل مخطط';
+  const f = el.querySelector('.pjf'), chips = !P.units.length ? [] : [['all', 'الكل', P.units.length], ['a', 'المتاحة', s.av]].concat(P.types.length > 1 ? P.types.map(t=>['t:' + t.k, t.n, P.units.filter(u=>u[2]===t.k).length]) : []);
+  chips.forEach(([k, t, n])=>{ const b = document.createElement('button'); b.className = 'chip'; b.dataset.f = k; b.setAttribute('aria-pressed', k===VP.filter); const a = document.createElement('b'); a.textContent = t; const c = document.createElement('small'); c.textContent = n; b.append(a, c);
+    b.addEventListener('click', ()=>{ VP.filter = k; f.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===b)); renderCards(); }); f.appendChild(b); });
+  $('.stage').appendChild(el); renderCards(); }
+function renderTypeCards(host){ VP.P.types.forEach((t,i)=>{ const s = t.s || {}, b = document.createElement('button'); b.className = 'uc ty'; b.style.setProperty('--i', Math.min(i, 14));
+    b.innerHTML = '<span class="u1"><b></b></span><span class="u3"></span><span class="u4">جولة ثلاثية الأبعاد ←</span>'; b.querySelector('b').textContent = t.n;
+    b.querySelector('.u3').textContent = [s.a ? nf(s.a) + ' م²' : '', s.b ? s.b + ' نوم' : '', s.w ? s.w + ' حمام' : ''].filter(Boolean).join(' · ');
+    b.addEventListener('click', ()=>openType(t)); host.appendChild(b); }); }
+function openType(t){ fade(()=>{ VP.unit = null; VP.tview = t.k; loadType(t); document.body.classList.remove('pj-list'); $('#pjs').hidden = true; ctl.autoRotate = false; setUnitHead(); setTimeout(()=>{ resize(); fitView(true); grow(); }, 30); }); }
+function renderCards(){ const host = $('#pjl'), P = VP.P; host.textContent = ''; const f = VP.filter;
+  if (!P.units.length){ renderTypeCards(host); return; }
+  const list = sortUnits(P.units).filter(u=>f==='all' || (f==='a' ? u[4]==='a' : 't:' + u[2] === f));
+  if (!list.length){ const p = document.createElement('p'); p.className = 'pjempty'; p.textContent = f==='a' ? 'لا وحدات متاحة الآن. تواصل مع المطوّر للقائمة القادمة.' : 'لا وحدات هنا.'; host.appendChild(p); return; }
+  list.forEach((u,i)=>{ const t = typeOf(u[2]), s = t.s || {}, b = document.createElement('button'); b.className = 'uc st-' + u[4]; b.style.setProperty('--i', Math.min(i, 14));
+    b.setAttribute('aria-label', 'الوحدة ' + u[0] + ' · ' + ST[u[4]][0]);
+    b.innerHTML = '<span class="u1"><b></b><em></em></span><span class="u2"></span><span class="u3"></span><span class="u4"></span>';
+    b.querySelector('b').textContent = u[0]; const em = b.querySelector('em'); em.textContent = ST[u[4]][0];
+    b.querySelector('.u2').textContent = (u[1] !== '' ? 'الدور ' + u[1] + ' · ' : '') + t.n;
+    b.querySelector('.u3').textContent = [s.a ? nf(s.a) + ' م²' : '', s.b ? s.b + ' نوم' : '', s.w ? s.w + ' حمام' : ''].filter(Boolean).join(' · ');
+    b.querySelector('.u4').textContent = u[4]==='s' ? 'مباعة' : u[3] ? nf(u[3]) + ' ر.س' : 'السعر عند الطلب';
+    b.addEventListener('click', ()=>openUnit(u)); host.appendChild(b); }); }
+function openList(){ stopTour(); VP.unit = null; VP.tview = null; document.body.classList.add('pj-list'); $('#pjs').hidden = false; if (S.mode !== 'orbit') setMode('orbit'); ctl.autoRotate = !RM; ctl.autoRotateSpeed = 0.6; deselect();
+  history.replaceState(null, '', location.href.replace(/&u=[^&]*/, '').replace(/#u=[^&]*/, '#')); setUnitHead(); setTimeout(resize, 30); }
+function openUnit(u, first){ const go = ()=>{ VP.unit = u; loadType(typeOf(u[2])); document.body.classList.remove('pj-list'); $('#pjs').hidden = true; ctl.autoRotate = false; setUnitHead(); setTimeout(()=>{ resize(); fitView(true); grow(); }, 30);
+    const h = location.href.replace(/[&#]u=[^&]*/, ''); history.replaceState(null, '', /#./.test(h) ? h + '&u=' + encodeURIComponent(u[0]) : h.replace(/#$/, '') + '#u=' + encodeURIComponent(u[0]));
+    if (u[4]==='s'){ const sim = VP.P.units.filter(o=>o[2]===u[2] && o[4]==='a').slice(0,3).map(o=>o[0]); hud('هذه الوحدة مباعة' + (sim.length ? ' · مشابهة متاحة: ' + sim.join('، ') : ''), 6000); }
+    else if (first) hud('اسحب للتدوير · المس غرفة · أو «تجوّل» لتمشي داخلها', 5000); };
+  if (first) go(); else fade(go); }
+/* list mode: keep the model in the free part of the screen (left of the side panel, or above the phone sheet) */
+function pjFrame(W, H){ const el = $('#pjs'); if (!el || el.hidden || packing || !document.body.classList.contains('pj-list')){ cam.clearViewOffset(); return; }
+  const r = el.getBoundingClientRect(), v = $('#view').getBoundingClientRect(), phone = r.width > W*0.8;
+  const vw = phone ? W : Math.max(W*0.3, r.left - v.left), vh = phone ? Math.max(H*0.25, r.top - v.top) : H, z = Math.min(phone ? 2 : 2.4, Math.max(1, phone ? H/vh*0.68 : W/vw*0.8));
+  cam.setViewOffset(W/z, H/z, W/(2*z) - vw/2, H/(2*z) - vh/2 - (phone ? 6 : 0), W, H); }
+function setUnitHead(){ const P = VP.P, u = VP.unit, t = u ? typeOf(u[2]) : VP.tview && !document.body.classList.contains('pj-list') ? typeOf(VP.tview) : P.types[0], s = t.s || {}, tv = !u && VP.tview && !document.body.classList.contains('pj-list');
+  $('#cDev').textContent = [P.dev, P.name].filter(Boolean).join(' · ') || 'تصوّر فني';
+  $('#cTitle').textContent = u ? 'الوحدة ' + u[0] : tv ? t.n : (P.name || 'المشروع');
+  $('#cFacts').textContent = tv ? [s.a ? nf(s.a) + ' م²' : '', s.b ? s.b + ' نوم' : '', s.w ? s.w + ' حمام' : ''].filter(Boolean).join(' · ') : u ? [t.n, u[1] !== '' ? 'الدور ' + u[1] : '', s.a ? nf(s.a) + ' م²' : '', s.b ? s.b + ' نوم' : ''].filter(Boolean).join(' · ') : '';
+  let pill = $('#cUnit'); if (!pill){ pill = document.createElement('span'); pill.id = 'cUnit'; pill.className = 'cu'; $('.cid').appendChild(pill); }
+  pill.hidden = !u; if (u){ pill.className = 'cu st-' + u[4]; pill.innerHTML = '<i></i><em></em><b></b>'; pill.querySelector('em').textContent = ST[u[4]][0]; pill.querySelector('b').textContent = u[4]==='s' ? '' : u[3] ? nf(u[3]) + ' ر.س' : 'السعر عند الطلب'; }
+  const wa = String(P.wa||'').replace(/\D/g,''), a = $('#cWA'); if (wa.length >= 9){ a.hidden = false; a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('السلام عليكم، ' + (u ? 'أرغب بمعلومات عن الوحدة ' + u[0] + (u[4]==='s' ? ' (أو وحدة مشابهة متاحة)' : '') : 'أرغب بمعلومات عن الوحدات المتاحة') + ' في مشروع «' + (P.name||'') + '».\n' + location.href); a.querySelector('span').textContent = u ? (u[4]==='a' ? 'احجز أو اسأل' : 'اسأل عن مشابهة') : 'اسأل عن المشروع'; }
+  document.title = (u ? 'الوحدة ' + u[0] + ' · ' : '') + (P.name || 'المشروع') + ' · تصوّر فني'; }
+
+/* ===================== VIEWER: delivery kit (?kit) ===================== */
+const DKIT = {short:'', long:'', k:'d', d:'', P:null};
+function kitMode(){ return !!window.KON_VIEWER && /(^|[?&])kit\b/.test(location.search); }
+async function kitPanel(k, d){
+  DKIT.k = k; DKIT.d = d; DKIT.P = k === 'p' ? VP.P : null; DKIT.long = VIEWER + '#' + k + '=' + d; closeSplash(); document.body.classList.add('kit');
+  const P = DKIT.P, name = P ? (P.name || 'المشروع') : (S.title || 'الوحدة'), p = document.createElement('aside'); p.className = 'rpan kpan glass'; p.id = 'kpan';
+  p.innerHTML = '<div class="rh"><small>صفحة التسليم · لك فقط</small><h2></h2><p>رابط قصير يفتح على أي جوال، وكتيّب PDF جاهز للطباعة والواتساب. العميل لا يرى هذه اللوحة.</p><button class="rmin" id="kMin" aria-label="تصغير اللوحة" aria-expanded="true">⌄</button></div>'
+    + '<div class="rbody"><div class="kshort"><div class="kq"><canvas id="kQR" width="10" height="10" aria-label="QR"></canvas></div><div class="kl"><b>الرابط للعميل</b><div class="lnk"><input type="text" id="kLink" readonly aria-label="الرابط القصير" value="جارٍ التجهيز…"><button class="btn" id="kCopy"><svg><use href="#i-copy"/></svg><span>نسخ</span></button></div>'
+    + '<div class="sa"><a class="btn wa" id="kWA" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>واتساب</a><a class="btn" id="kOpen" target="_blank" rel="noopener"><svg><use href="#i-full"/></svg>معاينة</a><button class="btn" id="kQRdl"><svg><use href="#i-page"/></svg>QR</button></div></div></div>'
+    + '<p class="msg" id="kMsg" role="status"></p><div class="kpdf"><b>الكتيّب PDF</b><div class="kbtns" id="kBtns"></div></div>'
+    + '<div class="knamed"><b>رابط باسم المطوّر</b><p class="hint">رابط ثابت مثل <span dir="ltr">kon-3d.vercel.app/al-ruwad</span>. تقدر تحدّثه لاحقاً (أسعار، حالة، نماذج جديدة) والرابط نفسه لا يتغير.</p><div class="krow"><span class="kpre" dir="ltr">/</span><input type="text" id="kSlug" dir="ltr" placeholder="developer-name" autocomplete="off" spellcheck="false" aria-label="اسم الرابط بالإنجليزي"><input type="password" id="kPass" placeholder="رمز الاستوديو" autocomplete="off" aria-label="رمز الاستوديو"></div><button class="btn pri wide" id="kPub"><span>انشر الرابط الثابت</span></button></div>'
+    + (P ? '<div class="kunits"><div class="rlh"><b>رابط وكتيّب لكل وحدة</b><small>' + P.units.length + ' وحدة</small></div><div class="rl" id="kUnits"></div></div>' : '')
+    + '<details class="adv"><summary>الرابط الكامل (نسخة احتياطية للتعديل لاحقاً)</summary><p class="hint">يحمل النموذج كاملاً بدون أي خادم. الصقه في الأداة في «استيراد من رابط سابق» لتعديل المشروع.</p><div class="lnk"><input type="text" id="kLong" readonly aria-label="الرابط الكامل"><button class="btn" id="kCopyL"><svg><use href="#i-copy"/></svg><span>نسخ</span></button></div></details></div>';
+  p.querySelector('h2').textContent = name; $('.stage').appendChild(p); $('#kLong').value = DKIT.long;
+  $('#kMin').addEventListener('click', ()=>{ const c = p.classList.toggle('min'); $('#kMin').setAttribute('aria-expanded', !c); });
+  $('#kCopy').addEventListener('click', ()=>copyText($('#kLink').value, $('#kCopy'))); $('#kCopyL').addEventListener('click', ()=>copyText(DKIT.long, $('#kCopyL')));
+  $('#kLink').addEventListener('focus', e=>e.target.select());
+  $('#kQRdl').addEventListener('click', ()=>{ const c = document.createElement('canvas'), url = DKIT.short || DKIT.long; c.width = c.height = 1200; const x = c.getContext('2d'); if (!qrDraw(x, url, 0, 0, 1200)) return; c.toBlob(b=>download(b, fileName(name).replace(/\.pdf$/, '-qr.png')), 'image/png'); });
+  const btns = $('#kBtns'), add = (t, sub, fn)=>{ const b = document.createElement('button'); b.className = 'btn kb'; b.innerHTML = '<svg><use href="#i-page"/></svg><span><b></b><small></small></span>'; b.querySelector('b').textContent = t; b.querySelector('small').textContent = sub; b.addEventListener('click', ()=>runPack(b, fn)); btns.appendChild(b); };
+  if (P){ add('كتيّب المشروع', 'غلاف + صفحة لكل نموذج + قائمة الأسعار', packProject); add('قائمة الأسعار', 'صفحة أو أكثر بكل الوحدات وحالتها', packList); }
+  else add('كتيّب الوحدة', 'صفحة A4 بالصور والمساحات وQR', packSingle);
+  if (P) renderKitUnits();
+  try { $('#kPass').value = localStorage.getItem('kon-pass') || ''; } catch(e){}
+  $('#kSlug').value = slugify((P && P.dev) || S.client || '') || ''; $('#kSlug').addEventListener('input', e=>{ e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-{2,}/g, '-').slice(0, 40); });
+  $('#kPub').addEventListener('click', publishNamed);
+  setKitLink(DKIT.long, true);
+  try { DKIT.short = await shortLink(k, d); setKitLink(DKIT.short); msg('#kMsg', 'الرابط القصير جاهز ولا ينتهي. أي تعديل لاحق يعطي رابطاً جديداً.', 'ok'); }
+  catch(e){ msg('#kMsg', 'تعذّر إنشاء الرابط القصير الآن، فاستخدمنا الرابط الكامل. يعمل بنفس الطريقة لكنه أطول.', 'warn'); }
+  if (P) renderKitUnits(); }
+function setKitLink(url, pending){ $('#kLink').value = pending ? 'جارٍ التجهيز…' : url; $('#kOpen').href = url; const P = DKIT.P;
+  $('#kWA').href = 'https://wa.me/?text=' + encodeURIComponent((P ? '«' + (P.name||'المشروع') + '» · كل الوحدات بأسعارها وجولة ثلاثية الأبعاد:\n' : shareText('').trim() + '\n') + url);
+  const c = $('#kQR'); if (pending || url.length > 1800){ c.hidden = true; return; } c.hidden = false; c.width = c.height = 360; const x = c.getContext('2d'); x.clearRect(0,0,360,360); qrDraw(x, url, 0, 0, 360); }
+function slugify(t){ return String(t||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); }
+async function publishNamed(){ const slug = $('#kSlug').value.replace(/^-+|-+$/g, ''), pass = $('#kPass').value.trim(), b = $('#kPub');
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(slug)){ msg('#kMsg', 'اكتب اسم الرابط بحروف إنجليزية صغيرة وأرقام وشرطة فقط، مثل al-ruwad.', 'warn'); $('#kSlug').focus(); return; }
+  if (!pass){ msg('#kMsg', 'اكتب رمز الاستوديو.', 'warn'); $('#kPass').focus(); return; }
+  try { localStorage.setItem('kon-pass', pass); } catch(e){}
+  b.disabled = true; b.querySelector('span').textContent = 'جارٍ النشر…';
+  try { const r = await fetch('/api/s', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({k:DKIT.k, d:DKIT.d, slug, pass})}), j = await r.json().catch(()=>({}));
+    if (r.status === 401) throw new Error('رمز الاستوديو غير صحيح.'); if (r.status === 400 && j.error === 'slug') throw new Error('هذا الاسم محجوز. اختر اسماً آخر.'); if (!r.ok) throw new Error('تعذّر النشر الآن. أعد المحاولة.');
+    DKIT.short = location.origin + '/' + slug; setKitLink(DKIT.short); if (DKIT.P) renderKitUnits(); msg('#kMsg', 'نُشر: ' + DKIT.short.replace(/^https:\/\//, '') + ' · النشر مرة ثانية بنفس الاسم يحدّث الرابط نفسه.', 'ok'); }
+  catch(e){ msg('#kMsg', e.message, 'warn'); } finally { b.disabled = false; b.querySelector('span').textContent = 'انشر الرابط الثابت'; } }
+const unitUrl = no => (DKIT.short || DKIT.long) + (DKIT.short ? '#u=' : '&u=') + encodeURIComponent(no);
+function renderKitUnits(){ const host = $('#kUnits'); if (!host) return; host.textContent = '';
+  sortUnits(DKIT.P.units).forEach(u=>{ const row = document.createElement('div'); row.className = 'rv ku st-' + u[4];
+    row.innerHTML = '<span class="kn"><i></i><b></b><small></small></span><button class="btn sm kc"><svg><use href="#i-copy"/></svg><span>الرابط</span></button><button class="btn sm kp"><svg><use href="#i-page"/></svg><span>PDF</span></button>';
+    row.querySelector('b').textContent = u[0]; row.querySelector('small').textContent = typeOf(u[2]).n + ' · ' + ST[u[4]][0] + (u[3] && u[4]!=='s' ? ' · ' + nf(u[3]) : '');
+    row.querySelector('.kc').addEventListener('click', e=>copyText(unitUrl(u[0]), e.currentTarget));
+    row.querySelector('.kp').addEventListener('click', e=>runPack(e.currentTarget, ()=>packUnit(u)));
+    host.appendChild(row); }); }
+let packing = false;
+async function runPack(btn, fn){ if (packing) return; packing = true; document.body.classList.add('packing'); btn.classList.add('busy'); const keepT = VP.type, keepU = VP.unit;
+  try { await packFonts(); const r = await fn(); download(r.blob, r.name); msg('#kMsg', 'نزل الملف: ' + r.name + ' (' + r.pages + (r.pages === 1 ? ' صفحة' : ' صفحات') + ').', 'ok'); }
+  catch(e){ console.error(e); msg('#kMsg', 'تعذّر تجهيز الملف. أعد المحاولة، وإن تكرر افتحه من الكمبيوتر.', 'warn'); }
+  finally { if (DKIT.P && keepT && keepT !== VP.type) loadType(typeOf(keepT)); VP.unit = keepU; packing = false; document.body.classList.remove('packing'); btn.classList.remove('busy'); setMode('orbit'); } }
+const progress = t => msg('#kMsg', t, '');
+async function captures(){ const hero = await shot('orbit', 1600, 1000), top = await shot('top', 1400, 1100); return {hero, top}; }
+async function packSingle(){ progress('جارٍ تصوير المجسّم…'); const {hero, top} = await captures(), url = DKIT.short || DKIT.long, u = S.unit || null;
+  const c = await unitPage({dev:S.client, sub:'', title:S.title || 'نموذج الوحدة', typeLine:'', unit:u, url, arUrl:url + (DKIT.short ? '#ar=1' : '&ar=1'), wa:fmtWa(S.wa), hero, top, page:1, pages:1});
+  return {blob:pdfDoc([c], S.title), name:fileName(S.title || 'kon-3d'), pages:1}; }
+async function typeShots(t){ loadType(t); await frames(2); return captures(); }
+async function packUnit(u){ const P = DKIT.P, t = typeOf(u[2]); progress('جارٍ تصوير الوحدة ' + u[0] + '…'); const sh = await typeShots(t), url = unitUrl(u[0]);
+  const c = await unitPage({dev:P.dev, sub:[P.name, P.city].filter(Boolean).join(' · '), title:'الوحدة ' + u[0], typeLine:t.n + (u[1] !== '' ? ' · الدور ' + u[1] : ''), unit:{no:u[0], fl:u[1], pr:u[3], st:u[4]}, url, arUrl:url + '&ar=1', wa:fmtWa(P.wa), hero:sh.hero, top:sh.top, page:1, pages:1});
+  return {blob:pdfDoc([c], P.name + ' ' + u[0]), name:fileName((P.name || 'project') + '-' + u[0]), pages:1}; }
+async function packProject(){ const P = DKIT.P, url = DKIT.short || DKIT.long, pages = [], st = projStats(P);
+  for (const [i, t] of P.types.entries()){ progress('جارٍ تصوير ' + t.n + ' (' + (i+1) + ' من ' + P.types.length + ')…'); const sh = await typeShots(t);
+    if (i === 0) pages.push(await coverPage(P, sh.hero, url, st));
+    const us = P.units.filter(u=>u[2]===t.k), av = us.filter(u=>u[4]==='a'), pr = av.map(u=>u[3]).filter(Boolean);
+    pages.push(await unitPage({dev:P.dev, sub:[P.name, P.city].filter(Boolean).join(' · '), title:t.n, typeLine:us.length + ' وحدة · ' + av.length + ' متاحة' + (pr.length ? ' · تبدأ من ' + nf(Math.min(...pr)) + ' ر.س' : ''), unit:null, availLine:[String(av.length) + ' / ' + us.length, 'المتاحة'], url, arUrl:'', wa:fmtWa(P.wa), hero:sh.hero, top:sh.top})); }
+  progress('جارٍ تجهيز قائمة الأسعار…'); listPages(P, url).forEach(c=>pages.push(c));
+  return {blob:pdfDoc(pages, P.name), name:fileName((P.name || 'project') + '-kit'), pages:pages.length}; }
+async function packList(){ const P = DKIT.P, pages = listPages(P, DKIT.short || DKIT.long); return {blob:pdfDoc(pages, P.name), name:fileName((P.name || 'project') + '-prices'), pages:pages.length}; }
+
+/* AR deep link (#ar=1 / &ar=1): point the client straight at the AR button */
+function arHint(){ if (!/[#&]ar=1/.test(location.hash)) return; closeSplash(); const t0 = Date.now(), tick = ()=>{ const b = $('#cAR');
+  if (b && !b.hidden){ b.classList.add('pulse'); hud('اضغط «شاهدها في مكانك» لتضع المجسّم أمامك', 8000); return; }
+  if (Date.now() - t0 > 9000){ hud(matchMedia('(pointer:fine)').matches ? 'الواقع المعزز يعمل من الجوال: امسح الرمز بكاميرا الجوال.' : 'جوالك لا يدعم الواقع المعزز. تقدر تتجوّل ثلاثي الأبعاد هنا.', 7000); return; } setTimeout(tick, 400); }; tick(); }
+
+/* ===================== STUDIO: batch upload (many plans, one by one, each saved as a type for review) ===================== */
+const BQ = {items:[], running:false};
+function batchAdd(files){ if (window.KON_VIEWER) return; const ok = files.filter(f=>/^image\//.test(f.type) || /\.pdf$/i.test(f.name||'') || f.type==='application/pdf');
+  if (!ok.length){ msg('#aiMsg', 'لم أجد صوراً أو ملفات PDF بين الملفات.', 'warn'); return; }
+  if (!PJ.cur) return; ok.slice(0, 200).forEach(f=>BQ.items.push({f, name:f.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_]+/g, ' ').trim().slice(0, 40) || 'مخطط', st:'q'}));
+  $('#batch').hidden = false; batchRender(); $('#batch').scrollIntoView({block:'nearest', behavior:RM?'auto':'smooth'}); if (!BQ.running) batchRun(); }
+function batchRender(){ const host = $('#bqList'); host.textContent = ''; const n = BQ.items.length, d = BQ.items.filter(i=>i.st==='ok' || i.st==='bad').length;
+  $('#bqHead').textContent = 'رفع متعدد · ' + d + ' من ' + n + (BQ.running ? '' : ' · انتهى'); $('#bqBar').style.width = (n ? d/n*100 : 0) + '%';
+  const left = BQ.items.filter(i=>i.st==='q').length; $('#bqEta').textContent = BQ.running && left ? 'المتبقي تقريباً ' + Math.max(1, Math.round((left + 1)*(caps.sample ? 0.75 : 0.1))) + ' دقيقة. تقدر تراجع النماذج الجاهزة أثناء ذلك.' : 'كل مخطط صار نموذجاً في المشروع «' + (PJ.cur.name || 'بدون اسم') + '». افتح كل نموذج وراجعه ثم علّم «راجعت».';
+  BQ.items.forEach(it=>{ const r = document.createElement('div'); r.className = 'bq st-' + it.st; const n1 = document.createElement('span'); n1.textContent = it.name; const s1 = document.createElement('small');
+    s1.textContent = {q:'بالدور', run:'يقرأ…', ok:'جاهز للمراجعة', bad:'تعذّر: ارفعه منفرداً'}[it.st]; r.append(n1, s1); host.appendChild(r); }); }
+async function batchRun(){ BQ.running = true; $('#batchStop').hidden = false;
+  try { while (BQ.running){ const it = BQ.items.find(i=>i.st==='q'); if (!it) break; it.st = 'run'; batchRender();
+    let ok = false; try { ok = await loadImageFile(it.f); } catch(e){ ok = false; }
+    if (ok && S.plan && S.rooms.filter(r=>!r.hidden).length >= 2){ if (!S.title){ S.title = it.name; $('#title').value = it.name; } pjAddTypeAuto(it.name); it.st = 'ok'; } else it.st = 'bad';
+    batchRender(); await wait(300); } }
+  finally { BQ.running = false; $('#batchStop').hidden = true; batchRender(); msg('#pjMsg', 'انتهى الرفع المتعدد. راجع النماذج المعلّمة «لم يُراجع» قبل الإرسال.', 'ok'); } }
+function pjAddTypeAuto(name){ const P = PJ.cur, used = new Set(P.types.map(t=>t.k)); let k = ''; for (let i=0;i<26*27;i++){ const c = i < 26 ? String.fromCharCode(65+i) : String.fromCharCode(65+Math.floor(i/26)-1) + String.fromCharCode(65+i%26); if (!used.has(c)){ k = c; break; } }
+  const m = modelData(); delete m.created; delete m.pr; P.types.push({k, n:name.slice(0,40), m, s:modelStats(), rv:0}); PJ.editing = k; pjSave(); pjRenderTypes(); pjRenderUnits(); }
 
 }
 </script>
