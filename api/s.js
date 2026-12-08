@@ -16,12 +16,6 @@ function valid(k, d){
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Access-Control-Allow-Headers', 'content-type');
   if (req.method === 'OPTIONS') return res.status(204).end();
-  if (req.method === 'GET' && req.query.selftest === '1'){ // TEMP storage check, removed right after
-    const out = {}; try { const d = zlib.deflateRawSync(Buffer.from(JSON.stringify({v:3, walls:[[0,0,1,0]]}))).toString('base64url'); out.valid = valid('d', d);
-      const id = crypto.createHash('sha256').update('d:' + d).digest('base64url').slice(0, 10); try { await head('s/' + id + '.txt'); out.existed = true; } catch (e) { await put('s/' + id + '.txt', 'd:' + d, { access: 'public', contentType: 'text/plain; charset=utf-8', addRandomSuffix: false }); } out.id = id;
-      const h = await head('s/' + id + '.txt'); out.read = (await (await fetch(h.url, {cache:'no-store'})).text()) === 'd:' + d;
-      for (const v of ['a', 'b']) await put('n/zz-check.txt', v, { access: 'public', contentType: 'text/plain; charset=utf-8', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60 }); out.overwrite = true;
-      out.envset = !!(process.env.KON_PASS || process.env.RENDER_PASS); } catch (e) { out.err = String(e.message); } return res.status(200).json(out); }
   if (req.method === 'GET'){
     const id = String(req.query.id || ''), n = String(req.query.n || '').toLowerCase();
     if (!ID.test(id) && !SLUG.test(n)) return res.status(400).json({ error: 'id' });
