@@ -1867,19 +1867,29 @@ function navPath(a, b, r){ const n = navBuild(); if (!n) return null; const s = 
 /* line of sight with clearance r */
 function navLOS(p, q, r){ const d = Math.hypot(q[0]-p[0], q[1]-p[1]), n = Math.max(2, Math.ceil(d/0.05)); for (let i=0;i<=n;i++){ const t = i/n; if (clrAt(p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t) < r) return false; } return true; }
 /* string-pull, then a centripetal Catmull-Rom curve sampled every ~8 cm */
-function navSmooth(pts, r){ if (!pts || pts.length < 2) return pts; const key = [pts[0]]; let i = 0;
+function navSmooth(pts, r, keyed){ if (!pts || pts.length < 2) return pts; const key = keyed ? pts.slice() : [pts[0]]; let i = keyed ? pts.length : 0;
   while (i < pts.length-1){ let j = pts.length-1; while (j > i+1 && !navLOS(pts[i], pts[j], r)) j--; key.push(pts[j]); i = j; }
   // keep corners round: add points 0.35 m before and after each inner key point
   const ctrl = [key[0]]; for (let k=1;k<key.length-1;k++){ const a = key[k-1], b = key[k], c = key[k+1], la = Math.hypot(b[0]-a[0],b[1]-a[1]), lc = Math.hypot(c[0]-b[0],c[1]-b[1]), u = Math.min(0.45, la*0.4), v = Math.min(0.45, lc*0.4);
     ctrl.push([b[0]+(a[0]-b[0])/la*u, b[1]+(a[1]-b[1])/la*u], b, [b[0]+(c[0]-b[0])/lc*v, b[1]+(c[1]-b[1])/lc*v]); } ctrl.push(key[key.length-1]);
   const out = [], P = k=>ctrl[Math.max(0, Math.min(ctrl.length-1, k))];
-  for (let k=0;k<ctrl.length-1;k++){ const p0 = P(k-1), p1 = P(k), p2 = P(k+1), p3 = P(k+2), L = Math.hypot(p2[0]-p1[0], p2[1]-p1[1]), n = Math.max(1, Math.ceil(L/0.08));
+  const kidx = []; for (let k=0;k<ctrl.length-1;k++){ kidx[k] = out.length; const p0 = P(k-1), p1 = P(k), p2 = P(k+1), p3 = P(k+2), L = Math.hypot(p2[0]-p1[0], p2[1]-p1[1]), n = Math.max(1, Math.ceil(L/0.08));
     for (let s=0;s<n;s++){ const t = s/n, t2 = t*t, t3 = t2*t, f = (a,b,c,d)=>0.5*((2*b) + (-a+c)*t + (2*a-5*b+4*c-d)*t2 + (-a+3*b-3*c+d)*t3); const q = [f(p0[0],p1[0],p2[0],p3[0]), f(p0[1],p1[1],p2[1],p3[1])];
       out.push(clrAt(q[0],q[1]) >= r*0.7 ? q : [p1[0]+(p2[0]-p1[0])*t, p1[1]+(p2[1]-p1[1])*t]); } }
-  out.push(ctrl[ctrl.length-1]); const acc = [0]; for (let k=1;k<out.length;k++) acc.push(acc[k-1] + Math.hypot(out[k][0]-out[k-1][0], out[k][1]-out[k-1][1])); out.len = acc[acc.length-1]; out.acc = acc; return out; }
+  out.push(ctrl[ctrl.length-1]); const acc = [0]; for (let k=1;k<out.length;k++) acc.push(acc[k-1] + Math.hypot(out[k][0]-out[k-1][0], out[k][1]-out[k-1][1])); out.len = acc[acc.length-1]; out.acc = acc; kidx[ctrl.length-1] = out.length-1; out.keyAt = j=>{ const c = j<=0 ? 0 : (j>=key.length-1 ? ctrl.length-1 : 3*j-1); return acc[Math.min(acc.length-1, kidx[c])]; }; return out; }
+function navCurve(segs, r){ const key = []; for (const pts of segs){ if (!pts || !pts.length) continue; let i = 0; const ks = [pts[0]];
+    while (i < pts.length-1){ let j = pts.length-1; while (j > i+1 && !navLOS(pts[i], pts[j], r)) j--; ks.push(pts[j]); i = j; }
+    for (const q of ks){ const l = key[key.length-1]; if (!l || Math.hypot(q[0]-l[0], q[1]-l[1]) > 0.12) key.push(q); } if (pts.mark) pts.mark.k = key.length-1; }
+  return key.length < 2 ? null : navSmooth(key, r, true); }
 function pathAt(P, d){ const acc = P.acc; d = Math.max(0, Math.min(P.len, d)); let lo = 0, hi = acc.length-1; while (lo < hi-1){ const m = (lo+hi)>>1; if (acc[m] <= d) lo = m; else hi = m; }
   const t = acc[hi]-acc[lo] > 1e-6 ? (d-acc[lo])/(acc[hi]-acc[lo]) : 0; return [P[lo][0]+(P[hi][0]-P[lo][0])*t, P[lo][1]+(P[hi][1]-P[lo][1])*t]; }
 /* the best standing spot in a room: far from walls and furniture, so a slow turn shows the whole room */
+/* where to push in to: open floor deep enough to frame the room, in a straight line from the step-in point */
+function heroOf(r){ let best = null, ba = 0; for (const f of FURN){ const w = f[2]-f[0], d = f[3]-f[1], cx = (f[0]+f[2])/2, cz = (f[1]+f[3])/2; if (Math.min(w,d) < 0.75 || cellAt(cx, cz) !== r.id) continue; if (w*d > ba){ ba = w*d; best = [cx, cz]; } } return best; }
+function pushSpot(r, I, hero){ const n = navBuild(); if (!n || !r) return null; const G = S.grid, want = Math.max(0.9, Math.min(2.3, Math.sqrt(r.area)*0.5)), cand = [];
+  for (let y=0; y<n.gh; y+=2) for (let x=0; x<n.gw; x+=2){ const i = y*n.gw+x; if (G.lab[i] !== r.id || n.clr[i] < 0.32) continue; const q = toW(x, y), d = Math.hypot(q[0]-I[0], q[1]-I[1]);
+    const hd = hero ? Math.hypot(q[0]-hero[0], q[1]-hero[1]) : 9; cand.push([Math.min(d, want) - 0.6*Math.max(0, d-want) + 0.5*Math.min(0.8, n.clr[i]) + 0.25*Math.min(0.6, n.wall[i]) - 1.2*Math.max(0, 1.9-hd), q]); }
+  cand.sort((a,b)=>b[0]-a[0]); for (let j=0; j<Math.min(40, cand.length); j++) if (navLOS(I, cand[j][1], 0.26)) return cand[j][1]; return cand.length ? cand[0][1] : null; }
 function roomSpot(r){ const n = navBuild(); if (!n || !r) return null; const G = S.grid; let best = -1, bi = -1;
   for (let i=0;i<n.gw*n.gh;i++){ if (G.lab[i] !== r.id) continue; const c = n.clr[i]; if (c > best){ best = c; bi = i; } }
   if (bi < 0 || best < 0.22) return [r.cx, r.cz]; return toW(bi%n.gw, (bi/n.gw)|0); }
@@ -1924,20 +1934,43 @@ function walkTo(X,Z){ const P = navSmooth(navPath([cam.position.x, cam.position.
 /* ---------- cinematic tour: fly down to the front door, walk in, glide through every room, slow look around each ---------- */
 const tour = {on:false};
 const TOUR_SKIP = {corridor:1, store:1, other:1};
+/* rooms joined by a door or opening */
+function roomAdj(){ const adj = {}; const link = (a,b)=>{ (adj[a] = adj[a] || new Set()).add(b); (adj[b] = adj[b] || new Set()).add(a); };
+  for (const p of PIECES){ if (!p.open || p.open.kind==='window') continue; const a = (p.a0+p.a1)/2, mx = p.X0+p.ux*a, mz = p.Z0+p.uz*a, nx = -p.uz, nz = p.ux;
+    const r1 = cellAt(mx+nx*0.4, mz+nz*0.4), r2 = cellAt(mx-nx*0.4, mz-nz*0.4); if (r1 >= 0 && r2 >= 0 && r1 !== r2) link(r1, r2); } return adj; }
+/* the order a sales agent walks a home: reception rooms, kitchen side, guest toilet, then bedrooms (each with its own bathroom), master last */
+function tourOrder(ent){ const rs = S.rooms.filter(r=>!r.hidden && r.area >= 2.2 && !TOUR_SKIP[r.type]), adj = roomAdj(), isBed = r=>r.type==='bedroom'||r.type==='master';
+  const ensuite = new Map(); for (const r of rs) if (r.type==='bath' || r.type==='laundry'){ const host = [...(adj[r.id]||[])].map(i=>S.rooms[i]).find(h=>h && isBed(h)); if (host && r.type==='bath') ensuite.set(r.id, host.id); }
+  const balc = new Map(); for (const r of rs) if (r.type==='balcony'){ const host = [...(adj[r.id]||[])].map(i=>S.rooms[i]).find(h=>h && !TOUR_SKIP[h.type] && h.type!=='balcony'); if (host) balc.set(r.id, host.id); }
+  const attached = id=>[...ensuite].filter(([b,h])=>h===id).map(([b])=>S.rooms[b]).concat([...balc].filter(([b,h])=>h===id).map(([b])=>S.rooms[b]));
+  const pub = rs.filter(r=>['majlis','living','dining'].includes(r.type)), kit = rs.filter(r=>['kitchen','laundry','maid'].includes(r.type) && !ensuite.has(r.id));
+  const wc = rs.filter(r=>r.type==='bath' && !ensuite.has(r.id)), beds = rs.filter(isBed), master = beds.filter(r=>r.type==='master'), sec = beds.filter(r=>r.type!=='master');
+  const used = new Set([...pub, ...kit, ...wc, ...beds].map(r=>r.id).concat([...ensuite.keys()], [...balc.keys()])), rest = rs.filter(r=>!used.has(r.id));
+  return {groups:[pub, kit, wc, sec, master, rest], attached, first: ent ? ent.room : -1}; }
+/* one continuous glide: for each room step ~1 m inside, push in slowly towards the room, turn once and walk on */
 function tourPlan(){
-  navBuild(); const ent = entrance(), rs = S.rooms.filter(r=>!r.hidden && r.area >= 2.2 && !TOUR_SKIP[r.type]);
-  const start = ent ? ent.inn : roomSpot(S.rooms[pickStart()]); if (!start) return null;
-  const legs = []; let cur = start, left = rs.slice(), guard = 0;
-  // the first room is the one the door opens into (or the living room), then always the nearest unvisited room by walking distance
-  while (left.length && guard++ < 20){ let best = null;
-    for (const r of left){ const spot = roomSpot(r), P = navPath(cur, spot, 0.3) || navPath(cur, spot, 0.24); if (!P) continue; const d = P.length*NAV.cm + (r.type==='bath' ? 2.5 : 0) - (legs.length===0 && ent && r.id===ent.room ? 99 : 0);
-      if (!best || d < best.d) best = {r, spot, P, d}; }
-    if (!best) break; left.splice(left.indexOf(best.r), 1); const P = navSmooth(best.P, 0.27); if (!P) continue;
-    // stop a little inside the room, like a visitor stepping in, so the slow look-around shows the whole room
-    let dIn = P.len; for (let k=0;k<P.length;k++) if (cellAt(P[k][0], P[k][1]) === best.r.id){ dIn = P.acc[k]; break; }
-    const small = best.r.area < 7, stop = Math.min(P.len, dIn + (small ? 0.45 : Math.max(0.8, Math.min(1.8, Math.sqrt(best.r.area)*0.38))));
-    P.stop = Math.max(0.3, stop); legs.push({r:best.r, P, spot:best.spot}); cur = pathAt(P, P.stop); }
-  return {ent, legs}; }
+  navBuild(); const ent = entrance(); const start = ent ? ent.out : roomSpot(S.rooms[pickStart()]); if (!start) return null;
+  const O = tourOrder(ent), segs = [], visits = []; let cur = ent ? ent.inn : start; if (ent) segs.push(navPath(start, ent.inn, 0.24) || [start, ent.inn]);
+  const visit = r=>{ const spot = roomSpot(r); const A = navPath(cur, spot, 0.3) || navPath(cur, spot, 0.24) || navPath(cur, spot, 0.2) || navPath(cur, spot, 0.1); if (!A || A.length < 2) return false;
+    const small = r.area < 6.5; let k = A.findIndex(q=>cellAt(q[0],q[1])===r.id); if (k < 0) k = A.length-1;
+    const along = (from, m)=>{ let d = 0, j = from; while (j < A.length-1 && d < m){ d += Math.hypot(A[j+1][0]-A[j][0], A[j+1][1]-A[j][1]); j++; } return j; };
+    const hero = heroOf(r), iI = small ? k : along(k, 0.6), I = A[iI], D = small ? A[along(k, 0.3)] : (pushSpot(r, I, hero) || A[A.length-1]);
+    const sa = A.slice(0, iI+1), mI = {}, mD = {}; if (sa.length < 2) sa.unshift(cur); sa.mark = mI; segs.push(sa);
+    const sb = navLOS(I, D, 0.24) ? [I, D] : (navPath(I, D, 0.24) || [I, D]); sb.mark = mD; segs.push(sb);
+    // look at the room's main piece (bed, sofa, dining table) framed with the room centre, never at a wardrobe door
+    let F = hero ? [hero[0]*0.65 + r.cx*0.35, hero[1]*0.65 + r.cz*0.35] : [r.cx, r.cz]; const fd = Math.hypot(F[0]-D[0], F[1]-D[1]);
+    if (fd < 0.8){ const dd = [D[0]-I[0], D[1]-I[1]], m = Math.hypot(dd[0], dd[1]) || 1; F = [D[0]+dd[0]/m*1.5, D[1]+dd[1]/m*1.5]; }
+    visits.push({r, I, D, F, small, mI, mD}); cur = D; return true; };
+  const nn = list=>{ const left = list.slice(); while (left.length){ let best = null;
+      for (const r of left){ const sp = roomSpot(r), P = navPath(cur, sp, 0.3) || navPath(cur, sp, 0.24) || navPath(cur, sp, 0.2) || navPath(cur, sp, 0.1); if (!P) continue; const d = P.length*NAV.cm - (r.id===O.first && !visits.length ? 99 : 0); if (!best || d < best.d) best = {r, d}; }
+      if (!best) break; left.splice(left.indexOf(best.r), 1); if (visit(best.r)) for (const a of O.attached(best.r.id)) visit(a); } };
+  for (const g of O.groups) nn(g);
+  if (!visits.length) return null;
+  const P = navCurve(segs, 0.27); if (!P || P.len < 0.5) return null;
+  // each visit's step-in and deepest points are keys of the curve, so their distances are exact
+  for (const v of visits){ if (v.mD.k === undefined) v.mD.k = v.mI.k; v.dI = P.keyAt(v.mI.k); v.dD = Math.max(v.dI, P.keyAt(v.mD.k)); let kD = P.acc.findIndex(a=>a >= v.dD), kX = P.length-1; if (kD < 0) kD = P.length-1;
+    for (let k=kD; k<P.length; k++) if (cellAt(P[k][0],P[k][1]) !== v.r.id){ kX = k; break; } v.dX = Math.max(P.acc[kX], v.dD + 0.6); }
+  return {ent, P, visits, legs:visits.map(v=>({r:v.r, P:{len:v.dX-v.dI}}))}; }
 function tourCap(t, sub){ let c = $('#tourCap'); if (!c){ c = document.createElement('div'); c.id = 'tourCap'; c.innerHTML = '<b></b><small></small><i><u></u></i>'; $('#view').parentNode.appendChild(c); }
   if (t === null){ c.classList.remove('on'); return; } c.querySelector('b').textContent = t; c.querySelector('small').textContent = sub || ''; c.classList.add('on'); }
 function tourProg(f){ const u = document.querySelector('#tourCap u'); if (u) u.style.transform = 'scaleX(' + Math.max(0, Math.min(1, f)).toFixed(3) + ')'; }
@@ -1948,10 +1981,10 @@ function startTour(){
   hud('جولة تلقائية · المس الشاشة لتتجوّل بنفسك', 3500);
   if (S.mode === 'walk') setMode('orbit');
   // segment 1: aerial approach to the front door (walls still cut), then step inside
-  const ent = plan.ent, first = plan.legs[0].P[0], lookTo = ent ? ent.door : first;
+  const ent = plan.ent, first = plan.P[0], lookTo = ent ? ent.door : first;
   const outP = ent ? ent.out : first, p1 = new THREE.Vector3(outP[0], 1.6, outP[1]);
   const yaw1 = ent ? Math.atan2(-(ent.door[0]-outP[0]), -(ent.door[1]-outP[1])) : walk.yaw;
-  tour.total = plan.legs.reduce((a,l)=>a + l.P.len/0.55 + 9, 0) + 6; tour.done = 0;
+  tour.done = 0;
   tour.seg = {kind:'fly', t0:performance.now(), d:RM ? 1 : 6500, p0:cam.position.clone(), q0:cam.quaternion.clone(), p1, yaw1, ent};
   tourCap('أهلاً بك', (S.title || 'نموذج الشقة') + ' · تصوّر فني'); }
 function stopTour(){ if (!tour.on) return; tour.on = false; tour.seg = null; $('.stage').classList.remove('touring'); tourCap(null);
@@ -1959,9 +1992,6 @@ function stopTour(){ if (!tour.on) return; tour.on = false; tour.seg = null; $('
   else { ctl.enabled = true; const d = new THREE.Vector3(); cam.getWorldDirection(d); ctl.target.copy(cam.position).addScaledVector(d, 6); ctl.update(); }
   document.querySelectorAll('.views button[data-v=tour]').forEach(b=>{ b.setAttribute('aria-pressed', false); b.querySelector('span').textContent = 'جولة'; b.querySelector('use').setAttribute('href','#i-play'); }); }
 const _q = new THREE.Quaternion(), _e = new THREE.Euler(0,0,0,'YXZ');
-function tourNext(now){ tour.i++; const L = tour.plan.legs[tour.i];
-  if (!L){ tour.seg = {kind:'out', t0:now, d:RM ? 1 : 900}; tourCap(null); return; }
-  tour.seg = {kind:'move', t0:now, L, d0:0}; tourCap(L.r.name, L.r.area.toFixed(0) + ' م²' + (L.r.dw ? ' · ' + L.r.dw.toFixed(1) + '×' + L.r.dh.toFixed(1) + ' م' : '')); }
 function stepTour(now, dt){ if (!tour.on || !tour.seg) return false; const g = tour.seg;
   if (g.kind === 'fly'){ const t = Math.min(1, (now-g.t0)/g.d), e = smooth5(t);
     // bezier: swing up and around to a high spot in front of the door, then descend to eye level, always framing the door
@@ -1972,26 +2002,35 @@ function stepTour(now, dt){ if (!tour.on || !tour.seg) return false; const g = t
     const m = new THREE.Matrix4().lookAt(p, g.look, new THREE.Vector3(0,1,0)); _q.setFromRotationMatrix(m);
     _e.set(-0.04, g.yaw1, 0); const qf = new THREE.Quaternion().setFromEuler(_e); _q.slerp(qf, smooth5(Math.max(0, (t-0.75)/0.25)));
     cam.quaternion.copy(g.q0).slerp(_q, smooth5(Math.min(1, t*2.2)));
-    tour.done = t*6; tourProg(tour.done/tour.total);
+    tourProg(t*0.05);
     if (t >= 1){ walk.yaw = g.yaw1; walk.pitch = -0.04; fade(()=>{ setMode('walk'); cam.position.set(g.p1.x, 1.58, g.p1.z); cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
-        const L0 = tour.plan.legs[0], st = g.ent ? navSmooth(navPath([g.p1.x, g.p1.z], L0.P[0], 0.22), 0.22) : null; // step in through the door
-        if (st && st.len > 0.2){ tour.seg = {kind:'move', t0:performance.now(), L:{P:st, r:S.rooms[g.ent.room], enter:true}, d0:0}; } else tourNext(performance.now()); }); tour.seg = {kind:'wait'}; }
+        walk.v = 0; walk.w = 0; tour.seg = {kind:'glide', d:0, v:0, yv:0, vi:-1}; tourCap(null); }); tour.seg = {kind:'wait'}; }
     return true; }
   if (g.kind === 'wait') return true;
-  if (g.kind === 'move'){ const P = g.L.P, v = 0.55, END = P.stop || P.len; // metres per second, eased at both ends
-    const ramp = Math.min(1, g.d0/0.7, (END - g.d0)/0.9 + 0.25); g.d0 = Math.min(END, g.d0 + dt*v*Math.max(0.28, ramp));
-    const p = pathAt(P, g.d0), ahead = pathAt(P, Math.min(P.len, g.d0 + 1.4)); cam.position.set(p[0], 1.58, p[1]);
-    let tx = ahead[0]-p[0], tz = ahead[1]-p[1]; if (END - g.d0 < 1.6 && !g.L.enter){ const c = [g.L.r.cx, g.L.r.cz], w = 1 - (END - g.d0)/1.6; tx = tx*(1-w) + (c[0]-p[0])*w; tz = tz*(1-w) + (c[1]-p[1])*w; }
-    if (Math.hypot(tx,tz) > 0.05) walk.yaw += angDiff(walk.yaw, Math.atan2(-tx, -tz))*Math.min(1, dt*1.6);
-    walk.pitch += (-0.06 - walk.pitch)*Math.min(1, dt*2); cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
+  if (g.kind === 'glide'){ const T = tour.plan, P = T.P, V = T.visits;
+    // how much this point belongs to a room visit (1 = inside, looking into the room), and which visit
+    let w = 0, vi = -1; for (let i=0;i<V.length;i++){ const v = V[i]; let x = 0;
+      if (g.d < v.dI - 1.3 || g.d > v.dX + 0.2) continue;
+      if (g.d < v.dI) x = smooth5((g.d - (v.dI-1.3))/1.3); else if (g.d <= v.dD) x = 1; else x = 1 - smooth5(Math.min(1, (g.d - v.dD)/Math.max(0.6, v.dX - v.dD)));
+      if (x > w || (vi < 0 && x >= 0)){ w = x; vi = i; } }
+    const v = vi >= 0 ? V[vi] : null;
+    // speed: a calm walk between rooms, slower inside, softest at the deepest point where the camera turns
+    let tv = 0.72 - 0.34*w; if (v){ const k = Math.abs(g.d - v.dD); tv *= 0.3 + 0.7*smooth5(Math.min(1, k/0.9)); }
+    tv *= Math.min(1, 0.25 + g.d/1.2) * Math.min(1, 0.2 + (P.len - g.d)/1.4); if (RM) tv *= 3;
+    g.v += (tv - g.v)*Math.min(1, dt*1.4); g.d = Math.min(P.len, g.d + g.v*dt);
+    const p = pathAt(P, g.d), ah = pathAt(P, Math.min(P.len, g.d + 2.4)); cam.position.set(p[0], 1.58, p[1]);
+    let ty = walk.yaw; const tx = ah[0]-p[0], tz = ah[1]-p[1]; if (Math.hypot(tx,tz) > 0.15) ty = Math.atan2(-tx, -tz);
+    if (v && w > 0){ const fy = Math.atan2(-(v.F[0]-p[0]), -(v.F[1]-p[1])); ty = ty + angDiff(ty, fy)*w; }
+    // critically damped turn with a gentle speed limit: never a snap, never a wobble
+    const K = 2.4, acc = K*angDiff(walk.yaw, ty) - 2*Math.sqrt(K)*g.yv; g.yv = Math.max(-0.55, Math.min(0.55, g.yv + acc*dt)); walk.yaw += g.yv*dt;
+    walk.pitch += ((v && w > 0.5 ? -0.09 : -0.06) - walk.pitch)*Math.min(1, dt*1.2); cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
     const L = cellAt(p[0], p[1]); if (L>=0 && L!==S.sel){ select(L,true); moveBulb(S.rooms[L]); }
-    tour.done += dt; tourProg(tour.done/tour.total);
-    if (g.d0 >= END - 1e-3){ if (g.L.enter) tourNext(now); else { const c = [g.L.r.cx - p[0], g.L.r.cz - p[1]], base = Math.hypot(c[0],c[1]) > 0.6 ? Math.atan2(-c[0], -c[1]) : walk.yaw;
-      tour.seg = {kind:'look', t0:now, y0:walk.yaw, base, d:RM ? 1500 : (g.L.r.area < 7 ? 6000 : 8000), A:g.L.r.area < 7 ? 0.7 : 0.95}; } }
+    if ((!v || w < 0.04) && g.cap){ g.cap = false; tourCap(null); }
+    if (v && vi !== g.vi && w > 0.3){ g.vi = vi; g.cap = true; tourCap(v.r.name, v.r.area.toFixed(0) + ' م²' + (v.r.dw ? ' · ' + v.r.dw.toFixed(1) + '×' + v.r.dh.toFixed(1) + ' م' : '')); }
+    tourProg(0.05 + 0.95*g.d/P.len);
+    if (g.d >= P.len - 1e-3){ tour.seg = {kind:'hold', t0:now}; }
     return true; }
-  if (g.kind === 'look'){ const t = Math.min(1, (now-g.t0)/g.d), settle = smooth5(Math.min(1, t*5)); // turn to face the room, then sweep left, right and back
-    walk.yaw = g.y0 + angDiff(g.y0, g.base)*settle + g.A*Math.sin(2*Math.PI*smooth5(t))*Math.min(1, t*4); walk.pitch = -0.06 - Math.sin(Math.PI*t)*0.05; cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
-    tour.done += dt; tourProg(tour.done/tour.total); if (t >= 1) tourNext(now); return true; }
+  if (g.kind === 'hold'){ walk.yaw += (g.yv = (g.yv||0)*0.96)*dt; cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ'); if (now - g.t0 > (RM ? 300 : 2600)){ tourCap(null); tour.seg = {kind:'out'}; } return true; }
   if (g.kind === 'out'){ stopTour(); fade(()=>setMode('orbit')); return true; }
   return false; }
 function fade(fn){ const f = $('#fade'); if (RM || !f){ fn(); return; } f.classList.add('on'); setTimeout(()=>{ fn(); f.classList.remove('on'); }, 300); }
@@ -2638,7 +2677,7 @@ async function boot(){
         db.doc('models/'+hash.slice(2)).get().then(d=>{ clearTimeout(t); if (!d.exists){ $('#empty').textContent = 'هذا النموذج غير موجود.'; loadSample(0); return; } S.id = hash.slice(2); loadModel(d.data()); clientMode(); }).catch(()=>{ clearTimeout(t); $('#empty').textContent = 'تعذّر فتح النموذج.'; loadSample(0); }); } });
   } else if (want) loadSample(0);
 }
-window.__kon = {tourState:()=>({legs:tour.plan && tour.plan.legs.map(l=>l.r.name+' '+l.P.len.toFixed(1)), ent:!!(tour.plan && tour.plan.ent)}), tourNow:()=>({on:tour.on, kind:tour.seg && tour.seg.kind, mode:S.mode, room:S.sel>=0 && S.rooms[S.sel] ? S.rooms[S.sel].name : '', clr:+clrAt(cam.position.x, cam.position.z, true).toFixed(2), x:+cam.position.x.toFixed(2), z:+cam.position.z.toFixed(2)}), S, ED, build, renderStyles, dbg:()=>({M, scene, R, FURN, cam, blocked}), clientLink, unpackModel, startTour, stopTour, setLight, makeLink, setMode, select, recompute, newModel, loadSample, clientHTML, arHTML, glb, modelData, loadModel, aiRead, caps, focusRoom:id=>focusRoom(S.rooms[id]), enterRoom:id=>enterRoom(S.rooms[id]), setScaleTo};
+window.__kon = {tourState:()=>({len:tour.plan && +tour.plan.P.len.toFixed(1), legs:tour.plan && tour.plan.visits.map(v=>v.r.name+' I'+v.dI.toFixed(1)+' D'+v.dD.toFixed(1)+' X'+v.dX.toFixed(1)+' k'+v.mI.k+'/'+v.mD.k), ent:!!(tour.plan && tour.plan.ent)}), tourNow:()=>({on:tour.on, kind:tour.seg && tour.seg.kind, mode:S.mode, room:S.sel>=0 && S.rooms[S.sel] ? S.rooms[S.sel].name : '', clr:+clrAt(cam.position.x, cam.position.z, true).toFixed(2), yaw:+walk.yaw.toFixed(3), cap:(document.querySelector('#tourCap.on b')||{}).textContent||'', x:+cam.position.x.toFixed(2), z:+cam.position.z.toFixed(2)}), S, ED, build, renderStyles, dbg:()=>({M, scene, R, FURN, cam, blocked}), clientLink, unpackModel, startTour, stopTour, setLight, makeLink, setMode, select, recompute, newModel, loadSample, clientHTML, arHTML, glb, modelData, loadModel, aiRead, caps, focusRoom:id=>focusRoom(S.rooms[id]), enterRoom:id=>enterRoom(S.rooms[id]), setScaleTo};
 document.addEventListener('DOMContentLoaded', ()=>{
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click', ()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected', x===b)); const off = b.dataset.tab==='offer';
     if (off){ if (ED.on) setMode('orbit'); try { R.render(scene,cam); const sh = $('#shot'); if (sh) sh.style.backgroundImage = 'url("' + R.domElement.toDataURL('image/jpeg',.88) + '")'; } catch(e){} }
