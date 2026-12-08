@@ -768,6 +768,8 @@ body.packing .stage::after{content:"يجهّز الكتيّب…";position:absol
 :root[data-theme=dark] .pjk{background:#e9eff6;color:#0a121d}
 body:has(.empty.err:not([hidden])) :is(.ctop,.bstack,#splash,.water){display:none!important}
 .empty.err{font-size:16px;line-height:1.7;padding:0 28px;text-align:center}
+body.ai-fail #aiMsg,body.ai-off #aiMsg{background:color-mix(in srgb,#e5484d 10%,var(--card));border:1px solid color-mix(in srgb,#e5484d 45%,transparent);color:var(--ink);border-radius:10px;padding:9px 11px;font-weight:500}
+body.ai-fail #aiRead{animation:knudge .45s ease 2}
 
 </style>
 </head><body class="client">
@@ -1231,6 +1233,9 @@ const TYPES = {
 };
 /* formal / living / bed = floor kind for majlis+dining, living+corridors, bedrooms */
 const STYLES = {
+  warm:{ar:'واقعي دافئ',en:'warm realistic developer-brochure look, honey oak plank floors, white Carrara marble bathrooms, cream walls, beige linen sofas, light built-in wardrobes, grey-beige bedding, light rugs, indoor plants',wall:'#f4efe7',wallOut:'#f1ebe2',door:'#ebe3d6',fabric:'#d6cab6',fabric2:'#e9e0d2',wood:['#a8794f','#956841'],dark:'#3b2f26',rug:'#ddd2bf',cap:'#f6f2ec',tile:'#ebe7e0',marble:'#f3f1ed',formal:'gplank',living:'gplank',bed:'gplank',
+    plank:['#a3744c','#9d6f48','#a8794f','#996b45','#a07149','#a67750'],grain:'92,58,30',dtile:'#e6e2db',carpet:'#d9cfbf',accent:'#b08d62',duvet:'#c8bfb2',bg:'#e4dccd',lin:true,expK:.86,ns:'round',
+    fl:{kitchen:'gplank',store:'gplank',balcony:'stone',maid:'gplank',bath:'marble',laundry:'marble'}},
   grey:{ar:'رمادي عصري',en:'cool grey contemporary, grey-washed oak plank floors, large light stone tiles, charcoal bathroom tiles, blue-grey bedding, walnut slatted panels, teal accents',wall:'#efefed',wallOut:'#efefed',door:'#e4e4e1',fabric:'#7d878e',fabric2:'#c3c6c8',wood:['#6e4a30','#5f3f28'],dark:'#26292d',rug:'#8c9093',cap:'#6d7178',tile:'#c3c4c2',marble:'#cdcac4',formal:'carpet',living:'stone',bed:'gplank',
     plank:['#aeb2b5','#9b9fa3','#bcbfc1','#8d9195','#a5a9ac'],dtile:'#3d4044',carpet:'#a19f99',accent:'#3f8a80',duvet:'#76838c',bg:'#1e3a64',lin:true,expK:.86,slat:true,ns:'round',sect:true,
     fl:{kitchen:'tile',store:'tile',balcony:'stone',maid:'gplank',bath:'dtile',laundry:'dtile'}},
@@ -1240,8 +1245,8 @@ const STYLES = {
   minimal:{ar:'مينيمال داكن',en:'dark minimal, micro-cement floors, charcoal and stone tones, black metal, linear lighting',wall:'#dcdbd7',wallOut:'#dcdbd7',door:'#2b2d30',fabric:'#3a3f45',fabric2:'#8f949a',wood:['#8a857d','#7d7871'],dark:'#1b1d20',rug:'#a7abb0',cap:'#111417',tile:'#9d9a94',marble:'#b8b5af',formal:'marble',living:'tile',bed:'oak'}
 };
 const S = {img:null, R:null, W:0, H:0, T:8, cs:0.03, scaleKind:'', scaleSrc:'', plan:null, labels:[], grid:null, rooms:[], walkGrid:null,
-  style:'grey', cut:1.6, wallH:3.0, furn:true, hq:true, mode:'orbit', sel:-1, title:'', client:'', wa:'', id:null, sens:0, close:4, hollow:false, ms:0, sample:-1, light:'day', sx:true};
-const caps = {db:null, dl:null, sample:null};
+  style:'warm', cut:1.6, wallH:3.0, furn:true, hq:true, mode:'orbit', sel:-1, title:'', client:'', wa:'', id:null, sens:0, close:4, hollow:false, ms:0, sample:-1, light:'day', sx:true};
+const caps = {db:null, dl:null, sample:undefined};
 
 /* ===================== 3D ===================== */
 let R, scene, cam, ctl, sun, hemi, ground, bulb, model=null, pools=null, planMesh=null, floors=[], capsMesh=null, ceilG=null, hiMesh=null, hoverMesh=null, tw=null, growT=1;
@@ -1347,9 +1352,9 @@ function floorTex2(kind, st, x, N, rnd, shade){
   if (kind==='gplank'){ // grey-washed oak, 0.2 m x ~1.2 m planks, 1 tile = 2.4 m
     const cols = 12, pw = N/cols, pal = st.plank || [st.wood[0], st.wood[1]];
     for (let i=0;i<cols;i++){ let y0 = -rnd()*N*0.5; while (y0 < N){ const L = N*(0.3+rnd()*0.28); const base = pal[Math.floor(rnd()*pal.length)]; x.fillStyle = shade(base, 0.95+rnd()*0.1); x.fillRect(i*pw, y0, pw, L);
-        for (let k=0;k<26;k++){ const d = rnd()<.5; x.strokeStyle = d ? 'rgba(70,74,80,'+(0.04+rnd()*0.1)+')' : 'rgba(255,255,255,'+(0.06+rnd()*0.12)+')'; x.lineWidth = 0.5+rnd()*1.6; const gx = i*pw+2+rnd()*(pw-4); x.beginPath(); x.moveTo(gx,y0); x.bezierCurveTo(gx+rnd()*8-4,y0+L*.33,gx+rnd()*8-4,y0+L*.66,gx+rnd()*6-3,y0+L); x.stroke(); }
-        if (rnd()<.35){ x.fillStyle='rgba(80,84,90,.18)'; x.beginPath(); x.ellipse(i*pw+pw*(.25+rnd()*.5), y0+L*rnd(), 2+rnd()*4, 5+rnd()*9, 0, 0, 7); x.fill(); }
-        x.fillStyle='rgba(60,64,70,.35)'; x.fillRect(i*pw,y0,pw,1.6); y0 += L; } x.fillStyle='rgba(60,64,70,.3)'; x.fillRect(i*pw,0,1.4,N); } return true; }
+        for (let k=0;k<26;k++){ const d = rnd()<.5; x.strokeStyle = d ? 'rgba('+(st.grain||'70,74,80')+','+(0.04+rnd()*0.1)+')' : 'rgba(255,255,255,'+(0.06+rnd()*0.12)+')'; x.lineWidth = 0.5+rnd()*1.6; const gx = i*pw+2+rnd()*(pw-4); x.beginPath(); x.moveTo(gx,y0); x.bezierCurveTo(gx+rnd()*8-4,y0+L*.33,gx+rnd()*8-4,y0+L*.66,gx+rnd()*6-3,y0+L); x.stroke(); }
+        if (rnd()<.35){ x.fillStyle='rgba('+(st.grain||'80,84,90')+',.18)'; x.beginPath(); x.ellipse(i*pw+pw*(.25+rnd()*.5), y0+L*rnd(), 2+rnd()*4, 5+rnd()*9, 0, 0, 7); x.fill(); }
+        x.fillStyle='rgba('+(st.grain||'60,64,70')+',.35)'; x.fillRect(i*pw,y0,pw,1.6); y0 += L; } x.fillStyle='rgba('+(st.grain||'60,64,70')+',.3)'; x.fillRect(i*pw,0,1.4,N); } return true; }
   if (kind==='stone' || kind==='dtile'){ // 0.6 m tiles, 1 tile = 2.4 m -> 4x4
     const base = kind==='stone' ? st.marble : (st.dtile || '#4a4d52'), n = 4, s = N/n; x.fillStyle = base; x.fillRect(0,0,N,N);
     for (let i=0;i<n;i++) for (let j=0;j<n;j++){ x.save(); x.beginPath(); x.rect(i*s,j*s,s,s); x.clip(); x.fillStyle = shade(base, 0.96+rnd()*0.07); x.fillRect(i*s,j*s,s,s);
@@ -1674,11 +1679,11 @@ function stepTween(now){ if (!tw) return; const kk = ease(Math.min(1,(now-tw.s)/
 function fitView(instant){
   if (!cam || !S.plan) return; const s = planSpan(); const k = cam.aspect<1 ? 1.02/Math.max(.45,cam.aspect) : 1.15;
   const from = cam.fov !== 42; cam.fov = 42; cam.updateProjectionMatrix();
-  let c = s.c, p = S.mode==='top' ? new THREE.Vector3(c[0], s.r*2.5*k, c[1]+0.001) : new THREE.Vector3(c[0]-s.r*.62*k, s.r*1.55*k, c[1]+s.r*1.6*k);
+  let c = s.c, p = S.mode==='top' ? new THREE.Vector3(c[0], s.r*2.5*k, c[1]+0.001) : new THREE.Vector3(c[0]-s.r*.5*k, s.r*1.9*k, c[1]+s.r*1.3*k);
   if (cam.aspect < 1 && s.w){ // portrait phones: frame by the plan's real width and depth so the model fills the screen
     const vf = cam.fov*Math.PI/360, hf = Math.atan(Math.tan(vf)*cam.aspect), top = S.mode==='top';
     const dist = Math.max((s.w/2)/Math.tan(hf), (s.d/2)*(top?1:0.62)/Math.tan(vf)) * (top ? 1.25 : 1.5) + (top ? 0 : s.r*0.3);
-    const dir = top ? new THREE.Vector3(0,1,0.0005) : new THREE.Vector3(-0.62,1.55,1.6).normalize(); p = new THREE.Vector3(c[0],0,c[1]).addScaledVector(dir, dist); }
+    const dir = top ? new THREE.Vector3(0,1,0.0005) : new THREE.Vector3(-0.5,1.9,1.3).normalize(); p = new THREE.Vector3(c[0],0,c[1]).addScaledVector(dir, dist); }
   const tg = new THREE.Vector3(c[0],0,c[1]);
   if (instant || from){ const st = p.clone().sub(tg).multiplyScalar(instant ? 1.35 : 1).add(tg); cam.position.copy(st); ctl.target.copy(tg); ctl.update(); }
   tweenTo(p, tg, instant ? 1400 : 900);
@@ -1808,6 +1813,8 @@ function estimateScale(){
   S.scaleKind = 'guess'; S.scaleSrc = src;
 }
 function totalArea(){ return S.rooms.filter(r=>!r.hidden).reduce((a,r)=>a+r.area,0); }
+/* the area shown to clients: the developer's printed unit area when the plan has one, else the model's interior area */
+function unitArea(){ return S.aiTotal > 0 ? S.aiTotal : totalArea(); }
 function setScaleTo(target, src, kind){ const A = totalArea(); if (!(A>0)) return; S.cs *= Math.sqrt(target/A); S.scaleKind = kind||'area'; S.scaleSrc = src; recompute(); afterRead(true); }
 
 /* rooms from the vector plan, plus names from labels */
@@ -1876,7 +1883,7 @@ function afterRead(rebuild){
     [doors >= 2, 'الأبواب (' + doors + ') والنوافذ (' + wins + ')'],
     [S.scaleKind && S.scaleKind !== 'guess', 'المقياس مؤكد' + (S.scaleKind==='guess' ? ': اكتب المساحة أو قِس جداراً' : '')],
     [rs.length && named >= Math.ceil(rs.length*0.6), 'الأسماء مراجعة' + (named ? ' (' + named + '/' + rs.length + ')' : ': اضغط «اقرأ الأسماء»')]];
-  const dc = dimCheck(); if (dc.n) checks.push([dc.good === dc.n, 'المقاسات تطابق المكتوب على المخطط (' + dc.good + '/' + dc.n + ')']);
+  const dc = dimCheck(); if (dc.n) checks.push([dc.good >= Math.ceil(dc.n*0.75), 'المقاسات تطابق المكتوب على المخطط (' + dc.good + '/' + dc.n + ')']);
   const ok = checks.filter(c=>c[0]).length, need = checks.length;
   const q = $('#qual'); q.className = 'qual ' + (ok>=need ? 'good' : ok>=need-2 ? 'mid' : 'bad');
   $('#qualT').textContent = ok>=need ? 'جاهز للإرسال بعد نظرة أخيرة.' : ok>=need-2 ? 'قراءة جيدة. أكمل البنود الناقصة قبل الإرسال.' : 'القراءة تحتاج تدخّلاً: استخدم «تحرير» لإكمال الجدران، أو جرّب صورة أوضح.';
@@ -1888,7 +1895,7 @@ function afterRead(rebuild){
 function roomDims(r){ const rc = maxRect(r), k = S.grid.k; if (!rc) return [r.bw, r.bh]; const a = (rc.x1-rc.x0+1)/k*S.cs, b = (rc.y1-rc.y0+1)/k*S.cs; return [Math.max(a,b), Math.min(a,b)]; }
 function dimCheck(){ const host = $('#dimChk'), rows = []; let good = 0;
   S.rooms.filter(r=>!r.hidden && r.pd && r.pd.length === 2).forEach(r=>{ const p = [Math.max(...r.pd), Math.min(...r.pd)], m = roomDims(r), dev = Math.max(Math.abs(m[0]-p[0])/p[0], Math.abs(m[1]-p[1])/p[1]);
-    const lv = dev <= 0.1 ? 'ok' : dev <= 0.2 ? 'mid' : 'bad'; if (lv === 'ok') good++; rows.push([r, p, m, lv, dev]); });
+    const lv = dev <= 0.1 ? 'ok' : dev <= 0.2 ? 'mid' : 'bad'; if (lv !== 'bad') good++; rows.push([r, p, m, lv, dev]); });
   if (host){ host.textContent = ''; host.hidden = !rows.length && !S.aiTotal;
     if (rows.length || S.aiTotal){ const h = document.createElement('b'); h.textContent = 'مطابقة المقاسات مع المخطط'; host.appendChild(h); }
     rows.sort((a,b)=>b[4]-a[4]).slice(0, 10).forEach(([r, p, m, lv])=>{ const d = document.createElement('div'); d.className = 'dc ' + lv; const n = document.createElement('span'); n.textContent = r.name;
@@ -1898,7 +1905,7 @@ function dimCheck(){ const host = $('#dimChk'), rows = []; let good = 0;
       d.innerHTML = '<i></i><span></span><small></small>'; d.querySelector('i').textContent = r0 > 0.8 && r0 < 1.02 ? '✓' : '≈'; d.querySelector('span').textContent = 'المساحة الإجمالية'; d.querySelector('small').textContent = 'المكتوبة ' + Math.round(S.aiTotal) + ' م² · الداخلية في المجسّم ' + Math.round(A) + ' م² (الصافي عادة 88–95%)'; host.appendChild(d); }
     if (rows.length){ const p = document.createElement('p'); p.className = 'hint'; p.textContent = '✓ ضمن 10% · ≈ ضمن 20% · ! راجعها. اضغط الغرفة لتراها، وصحّح بـ«تحرير» أو بالمقياس.'; host.appendChild(p); } }
   return {n:rows.length, good}; }
-function updInfo(){ $('#sTitle').textContent = S.title || 'نموذج الشقة'; $('#sClient').textContent = S.client ? 'لـ ' + S.client : 'تصوّر فني'; $('#sArea').textContent = Math.round(totalArea()); $('#sRooms').textContent = S.rooms.filter(r=>!r.hidden && r.type!=='corridor').length; }
+function updInfo(){ $('#sTitle').textContent = S.title || 'نموذج الشقة'; $('#sClient').textContent = S.client ? 'لـ ' + S.client : 'تصوّر فني'; $('#sArea').textContent = Math.round(unitArea()); $('#sRooms').textContent = S.rooms.filter(r=>!r.hidden && r.type!=='corridor').length; }
 function newModel(){ S.sel = -1; pill(); ED.U = []; ED.Rd = []; if (ED.on) edClose(); afterRead(true); if (!R) return; if (S.mode==='walk'){ setMode('orbit'); } fitView(true); grow(); }
 
 /* label editing keeps names attached to positions so re-reads keep them */
@@ -2247,7 +2254,8 @@ async function loadImageFile(file){
   return new Promise(resolve=>{
   const img0 = new Image(); img0.onload = ()=>{ const img = normalizePlan(img0); const wasSample = S.sample >= 0; setThumb(img.src || img.toDataURL('image/jpeg', .85)); S.img = img; S.sample = -1; S.id = null; S.labels = []; S.renders = []; S.aiTotal = 0; if (wasSample || !S.plan){ S.title = ''; $('#title').value = ''; } $('#link').hidden = true;
     try { runRead(false); estimateScale(); newModel();
-      if (caps.sample){ aiRead(true).then(()=>resolve(true), ()=>resolve(true)); return; }
+      if (caps.ready && caps.sample === undefined){ msg('#aiMsg', 'يتصل بـ Claude…'); Promise.resolve(caps.ready).catch(()=>{}).then(()=>{ if (caps.sample) aiRead(true).then(ok=>resolve(!!ok), ()=>resolve(false)); else resolve(true); }); return; }
+      if (caps.sample){ aiRead(true).then(ok=>resolve(!!ok), ()=>resolve(false)); return; }
       else msg('#aiMsg', S.rooms.length ? 'قراءة آلية أولية جاهزة. القراءة الدقيقة بالذكاء الاصطناعي تعمل داخل Claude؛ هنا سمِّ الغرف وصحّح من «تحرير».' : 'لم تُفصل غرف من هذه الصورة. صحّح من «تحرير».', S.rooms.length ? '' : 'warn'); resolve(true); }
     catch(e){ console.error(e); msg('#aiMsg', 'تعذّرت قراءة الصورة. جرّب صورة أوضح أو لقطة شاشة للمخطط فقط.', 'warn'); resolve(false); } };
   img0.onerror = ()=>{ msg('#aiMsg', 'تعذّر فتح الصورة.', 'warn'); resolve(false); }; img0.src = URL.createObjectURL(file); });
@@ -2256,14 +2264,14 @@ async function loadImageFile(file){
 /* ===================== save, share, export ===================== */
 const r1 = v => Math.round(v*10)/10;
 function modelData(){
-  return {v:3, title:S.title, client:S.client, wa:S.wa, W:S.W, H:S.H, T:S.T, cs:S.cs, style:S.style, lt:S.light, sx:S.sx?1:0, cut:S.cut, wallH:S.wallH, furn:S.furn, close:S.close, sk:S.scaleKind, ss:S.scaleSrc,
+  return {v:3, title:S.title, client:S.client, wa:S.wa, W:S.W, H:S.H, T:S.T, cs:S.cs, style:S.style, lt:S.light, sx:S.sx?1:0, cut:S.cut, wallH:S.wallH, furn:S.furn, close:S.close, sk:S.scaleKind, ss:S.scaleSrc, ta:S.aiTotal > 0 ? Math.round(S.aiTotal*10)/10 : undefined,
     ag:S.plan.ai?1:0, walls:S.plan.walls.map(w=>[w.id, r1(w.x1), r1(w.y1), r1(w.x2), r1(w.y2), r1(w.t)]), openings:S.plan.openings.map(o=>[o.wall, r1(o.a), r1(o.b), o.kind[0]]),
     labels:S.labels.map(L=>[r1(L.x), r1(L.y), L.name, L.type, L.hidden?1:0]), pr:packRenders(), created:new Date().toISOString()};
 }
 function loadModel(m){
   if (!m || m.v !== 3 || !Array.isArray(m.walls)) throw new Error('old model');
   S.W = m.W; S.H = m.H; S.T = m.T || 8; S.cs = m.cs; S.style = STYLES[m.style] ? m.style : 'modern'; S.cut = m.cut || 1.6; S.wallH = m.wallH || 3; S.furn = m.furn !== false; S.close = m.close || 4; S.light = m.lt==='eve' ? 'eve' : 'day'; S.sx = m.sx !== 0;
-  S.title = m.title || ''; S.client = m.client || ''; S.wa = m.wa || ''; S.scaleKind = m.sk || 'saved'; S.scaleSrc = m.ss || 'محفوظ'; S.R = null; S.img = null; S.ms = 0;
+  S.title = m.title || ''; S.client = m.client || ''; S.wa = m.wa || ''; S.scaleKind = m.sk || 'saved'; S.scaleSrc = m.ss || 'محفوظ'; S.aiTotal = +m.ta > 0 ? +m.ta : 0; S.R = null; S.img = null; S.ms = 0;
   S.plan = {ai:m.ag?1:0, walls:m.walls.map(a=>({id:a[0], x1:a[1], y1:a[2], x2:a[3], y2:a[4], t:a[5]})), openings:(m.openings||[]).map((a,i)=>({id:i, wall:a[0], a:a[1], b:a[2], kind:a[3]==='d'?'door':a[3]==='w'?'window':'open'}))};
   S.labels = (m.labels||[]).map(a=>({x:a[0], y:a[1], name:String(a[2]||''), type:TYPES[a[3]]?a[3]:'other', hidden:!!a[4]}));
   S.renders = unpackRenders(m.pr);
@@ -2328,7 +2336,7 @@ async function arHTML(){ const buf = await glb(true), t = esc(S.title||'نموذ
 let mv = null;
 function clientMode(demo){
   document.body.classList.add('client'); const t = S.title || 'نموذج الشقة', dev = S.client ? S.client + ' · تصوّر فني' : 'تصوّر فني';
-  const vis = S.rooms.filter(r=>!r.hidden), A = Math.round(totalArea()), bed = vis.filter(r=>r.type==='master'||r.type==='bedroom').length, bath = vis.filter(r=>r.type==='bath').length;
+  const vis = S.rooms.filter(r=>!r.hidden), A = Math.round(unitArea()), bed = vis.filter(r=>r.type==='master'||r.type==='bedroom').length, bath = vis.filter(r=>r.type==='bath').length;
   $('#cTitle').textContent = t; $('#cDev').textContent = dev; $('#cfArea').textContent = A; $('#cfBed').textContent = bed; $('#cfBath').textContent = bath;
   const nb = n=>n===1?'غرفة نوم واحدة':n===2?'غرفتا نوم':n+' غرف نوم', nt = n=>n===1?'دورة مياه واحدة':n===2?'دورتا مياه':n+' دورات مياه';
   $('#cFacts').textContent = A + ' م² · ' + nb(bed) + ' · ' + nt(bath);
@@ -2378,7 +2386,7 @@ function wire(){
   $('#hollow').addEventListener('change', e=>{ S.hollow = e.target.checked; reread(); });
   $('#close').addEventListener('input', e=>{ $('#closeO').textContent = e.target.value; }); $('#close').addEventListener('change', e=>{ S.close = +e.target.value; recompute(); newModel(); });
   $('#showPlan').addEventListener('change', updPlan);
-  $('#areaGo').addEventListener('click', ()=>{ const a = +$('#area').value; if (a >= 10) setScaleTo(a*0.9, 'المقياس من المساحة التي كتبتها (' + a + ' م² إجمالي، الداخلي ≈ 90%).', 'area'); else msg('#aiMsg', 'اكتب المساحة بالمتر المربع.', 'warn'); });
+  $('#areaGo').addEventListener('click', ()=>{ const a = +$('#area').value; if (a >= 10) S.aiTotal = a; if (a >= 10) setScaleTo(a*0.9, 'المقياس من المساحة التي كتبتها (' + a + ' م² إجمالي، الداخلي ≈ 90%).', 'area'); else msg('#aiMsg', 'اكتب المساحة بالمتر المربع.', 'warn'); });
   $('#measureGo').addEventListener('click', ()=>{ if (!S.plan) return; ED.tool = 'measure'; setMode('edit'); });
   $('#aiRead').addEventListener('click', ()=>aiRead(false));
   $('#cut').addEventListener('input', e=>{ S.cut = +e.target.value; $('#cutO').textContent = S.cut.toFixed(1)+' م'; setCut(); });
@@ -2416,7 +2424,7 @@ async function boot(){
   if (!want) loadSample(0);
   if (window.claude){
     claude.use('downloads').then(d=>{ caps.dl = d; });
-    claude.use('sample').then(s=>{ caps.sample = s; if (!s){ $('#aiRead').disabled = true; $('#aiRead').title = 'متاح داخل Claude فقط'; } });
+    caps.ready = claude.use('sample').then(s=>{ caps.sample = s; if (!s){ $('#aiRead').disabled = true; $('#aiRead').title = 'متاح داخل Claude فقط'; document.body.classList.add('ai-off'); msg('#aiMsg', 'قراءة Claude غير متاحة في هذه النافذة، فالمخططات ستُقرأ آلياً بدقة أقل. افتح الأداة من claude.ai في متصفح الكمبيوتر أو الجوال.', 'warn'); } });
     claude.use('db').then(db=>{ caps.db = db; if (!db){ if (want) loadSample(0); return; } watchSaved();
       if (want){ const t = setTimeout(()=>{ $('#empty').textContent = 'تعذّر فتح النموذج.'; }, 10000);
         db.doc('models/'+hash.slice(2)).get().then(d=>{ clearTimeout(t); if (!d.exists){ $('#empty').textContent = 'هذا النموذج غير موجود.'; loadSample(0); return; } S.id = hash.slice(2); loadModel(d.data()); clientMode(); }).catch(()=>{ clearTimeout(t); $('#empty').textContent = 'تعذّر فتح النموذج.'; loadSample(0); }); } });
@@ -2434,13 +2442,14 @@ document.addEventListener('DOMContentLoaded', ()=>{
 const AIK = {busy:false, last:null};
 const RULE = 44; // ruler margin (px) around the plan in the image sent to Claude
 /* the plan image Claude sees: high resolution, with a blue 0-100 ruler grid so coordinates are precise */
-async function aiImage(maxBytes, prev){
-  const src = (S.R && S.R.src) || S.img, sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height;
+async function aiImage(maxBytes, prev, crop){
+  const src = (S.R && S.R.src) || S.img, fw = src.naturalWidth || src.width, fh = src.naturalHeight || src.height;
+  const cx0 = crop ? crop[0]/100*fw : 0, cy0 = crop ? crop[1]/100*fh : 0, sw = crop ? (crop[2]-crop[0])/100*fw : fw, sh = crop ? (crop[3]-crop[1])/100*fh : fh;
   let side = 1500, blob = null;
   for (let tries = 0; tries < 4; tries++){
     const sc = side/Math.max(sw, sh), pw = Math.round(sw*sc), ph = Math.round(sh*sc), M = RULE;
     const c = document.createElement('canvas'); c.width = pw + 2*M; c.height = ph + 2*M; const x = c.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(src, M, M, pw, ph);
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(src, cx0, cy0, sw, sh, M, M, pw, ph);
     x.font = 'bold 15px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
     for (let v = 0; v <= 100; v += 5){ const major = v % 10 === 0, gx = M + pw*v/100, gy = M + ph*v/100;
       x.strokeStyle = major ? 'rgba(0,120,255,.42)' : 'rgba(0,120,255,.2)'; x.lineWidth = 1; x.setLineDash(major ? [] : [3,4]);
@@ -2459,12 +2468,42 @@ async function aiImage(maxBytes, prev){
   }
   return blob;
 }
+/* ---------- coordinate helpers: everything is kept on the full picture's 0-100 scale ---------- */
+const aiNum = v => typeof v === 'number' && isFinite(v);
+function aiNorm(out){ if (!out || !Array.isArray(out.rooms)) return out; const all = []; out.rooms.forEach(r=>(r && Array.isArray(r.rects) ? r.rects : []).forEach(q=>Array.isArray(q) && q.forEach(v=>all.push(v))));
+  if (!(all.length && all.every(v=>aiNum(v) && v <= 1.0001))) return out; const m = v => aiNum(v) ? v*100 : v;
+  out.rooms.forEach(r=>{ if (r && Array.isArray(r.rects)) r.rects = r.rects.map(q=>Array.isArray(q) ? q.map(m) : q); });
+  ['doors','windows'].forEach(k=>(Array.isArray(out[k]) ? out[k] : []).forEach(d=>{ if (d){ d.x = m(d.x); d.y = m(d.y); } })); return out; }
+function aiMap(out, fx, fy){ const o = JSON.parse(JSON.stringify(out || {}));
+  (Array.isArray(o.rooms) ? o.rooms : []).forEach(r=>{ if (r && Array.isArray(r.rects)) r.rects = r.rects.map(q=>Array.isArray(q) && q.length===4 && q.every(aiNum) ? [fx(q[0]), fy(q[1]), fx(q[2]), fy(q[3])].map(v=>Math.round(v*10)/10) : q); });
+  ['doors','windows'].forEach(k=>(Array.isArray(o[k]) ? o[k] : []).forEach(d=>{ if (d && aiNum(d.x) && aiNum(d.y)){ d.x = Math.round(fx(d.x)*10)/10; d.y = Math.round(fy(d.y)*10)/10; } })); return o; }
+/* the building's box (0-100) from a reading, padded; null when the building already fills the picture */
+function aiBox(out){ let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  (out && out.rooms || []).forEach(r=>(r && r.rects || []).forEach(q=>{ if (!Array.isArray(q) || q.length !== 4 || !q.every(aiNum)) return; x0 = Math.min(x0, q[0], q[2]); x1 = Math.max(x1, q[0], q[2]); y0 = Math.min(y0, q[1], q[3]); y1 = Math.max(y1, q[1], q[3]); }));
+  if (!(x1 > x0 && y1 > y0)) return null; const px = Math.max(3, (x1-x0)*0.06), py = Math.max(3, (y1-y0)*0.06);
+  const b = [Math.max(0, x0-px), Math.max(0, y0-py), Math.min(100, x1+px), Math.min(100, y1+py)];
+  return (b[2]-b[0]) > 86 && (b[3]-b[1]) > 86 ? null : b; }
+const toCrop = (out, b) => aiMap(out, v=>(v-b[0])/(b[2]-b[0])*100, v=>(v-b[1])/(b[3]-b[1])*100);
+const fromCrop = (out, b) => aiMap(out, v=>b[0] + v/100*(b[2]-b[0]), v=>b[1] + v/100*(b[3]-b[1]));
+/* rooms whose drawn size disagrees with the size printed on the plan (full-picture 0-100 coordinates) */
+function aiMismatch(out){ const W = S.W, H = S.H, rs = [];
+  (out && out.rooms || []).forEach((r,i)=>{ if (!r || !Array.isArray(r.rects) || r.rects.length !== 1 || !Array.isArray(r.dims_m) || r.dims_m.length !== 2 || !r.dims_m.every(v=>aiNum(v) && v > 0.6 && v < 40)) return;
+    const q = r.rects[0]; if (!Array.isArray(q) || q.length !== 4 || !q.every(aiNum)) return; const a = Math.abs(q[2]-q[0])/100*W, b = Math.abs(q[3]-q[1])/100*H; if (a < 4 || b < 4) return; rs.push({i, r, a, b}); });
+  if (rs.length < 3) return {list:[], n:rs.length};
+  const ratios = []; rs.forEach(o=>{ ratios.push(o.r.dims_m[0]/o.a, o.r.dims_m[1]/o.b); }); ratios.sort((p,q)=>p-q); const cs = ratios[ratios.length>>1];
+  const list = []; rs.forEach(o=>{ const mx = o.a*cs, my = o.b*cs, ex = o.r.dims_m[0], ey = o.r.dims_m[1], d = Math.max(Math.abs(mx-ex)/ex, Math.abs(my-ey)/ey);
+    const swapped = Math.max(Math.abs(mx-ey)/ey, Math.abs(my-ex)/ex) < 0.12 && d > 0.2;
+    if (d > 0.16) list.push('- room ' + (o.i+1) + ' "' + (o.r.name_ar||'') + '": your rectangle is ' + mx.toFixed(2) + ' x ' + my.toFixed(2) + ' m but the plan prints ' + ex + ' x ' + ey + ' m' + (swapped ? ' (did you swap x and y in dims_m?)' : '') + '.'); });
+  return {list, n:rs.length}; }
+const AI_FIX = 'Your reading was checked against the sizes printed on the plan. These rooms do not match (sizes computed from the scale of all your other rooms). Look at the plan again: fix the wall positions of these rooms (or their dims_m if you misread the numbers), keep everything that was right, and return the COMPLETE corrected JSON in the same format. JSON only.\n\n';
+const ZOOM_NOTE = '\n\nNOTE: this picture is ZOOMED on the building: the blue rulers now run 0-100 across this zoomed picture. Give every coordinate on these rulers.';
 const AI_CHECK = 'Below is your FIRST reading of this floor plan, drawn on the image in RED (numbered rectangles = rooms in the same order as the JSON, green dots = doors). Compare every red rectangle with the real walls of the plan: move or resize any edge that is not exactly on a wall centre line, split or merge rooms that are wrong, add any room or door that is missing, remove anything outside the building, and fix names, types and printed sizes. Then return the COMPLETE corrected JSON in exactly the same format (all rooms, doors and windows, not only the changes). JSON only.\n\nFirst reading:\n';
 const AI_PROMPT = [
   'You are a senior architect turning a floor plan image into a 3D model. Saudi / Gulf plans are common; labels may be Arabic or English; the plan may be coloured, furnished or a marketing brochure.',
   'The image has a BLUE RULER around it: x goes from 0 (left edge of the plan picture) to 100 (right edge), y from 0 (top) to 100 (bottom). Solid blue lines every 10, dashed every 5. Give every coordinate on this 0-100 scale with one decimal, reading it off the rulers as precisely as you can.',
   'Dimensions may use Arabic-Indic digits and a comma as the decimal mark (٣,١٥ = 3.15 m, ٤,٠٠ = 4.00 m). Small boxes marked سطح / منور (1-2 m, often with an X) are light shafts: list them with type other. A large hatched سطح area is a roof terrace: type balcony.',
     'If the image holds more than one floor plan, read only the largest one and count the others in other_plans. Ignore furniture, hatching, dimension lines, text boxes, gardens, parking and anything outside the building.',
+  'Developer brochures: the page may also hold a header (unit type, number of rooms, "مساحة الوحدة 81 م²"), feature icons, a price and contact details. Read rooms ONLY from the plan drawing, but take total_m2 from the printed unit area. On a realistic 3D-rendered plan the walls are the light (white / cream) bands between rooms; wood floors, rugs, beds, sofas, counters and shadows are NOT walls. Built-in wardrobes belong to the room they open into (a walk-in closet with its own door is a store). A triangle or arrow outside the outer wall marks the main entrance. Glued numbers such as "4.302.0" mean 4.30 and 2.0.',
   '',
   'Return JSON only, in this shape:',
   '{"rooms":[{"name_ar":"المجلس","type":"majlis","rects":[[12.5,10.0,40.2,35.5]],"dims_m":[4.2,3.6]}],',
@@ -2477,7 +2516,7 @@ const AI_PROMPT = [
   '- rects: [left, top, right, bottom], measured on the CENTRE LINE of the walls around the room, so two rooms that share a wall use exactly the same coordinate for it. Rooms must not overlap. Together they should cover the whole building footprint with no gaps. An L-shaped or irregular room is 2 or 3 rectangles.',
   '- type: one of living, majlis, dining, kitchen, master, bedroom, bath, maid, laundry, corridor, balcony, store, other (use corridor for halls, lobbies and stairs).',
   '- name_ar: the printed label in short Arabic (translate English labels; e.g. Reception = الاستقبال, Master Bedroom = النوم الرئيسية, WC = دورة مياه).',
-  '- dims_m: the room size printed on the plan, in metres, [size along x, size along y]. Convert cm, mm and feet-inches (12\'6" = 3.81). null if not printed.',
+  '- dims_m: the room size printed on the plan, in metres, [size along x, size along y]. Convert cm, mm and feet-inches (12\'6" = 3.81). Only when the printed number spans that room from wall to wall; if it measures only part of the room (e.g. the sitting area of a larger hall) or only one side is printed, give null.',
   '- doors: the centre of EVERY door or opening, placed on the wall line it sits in. kind: "door", "entrance" (main door of the unit) or "open" (a wide opening with no door, e.g. a kitchen or dining area open to the living room, or an arch). w_m: its width in metres (typical 0.8-1.0, entrance 1.0-1.4).',
   '- windows: the centre of every window on an outside wall, with w_m its width in metres.',
   '- total_m2: the total area if printed anywhere, else null. est_m2: if no room size and no total area is printed, your best estimate of the internal area from door widths (~0.9 m), beds (~2 m long) and other furniture; else null. confidence: 0-1, how sure you are of the geometry.'
@@ -2490,22 +2529,29 @@ async function aiRead(auto){
   let lim = null; try { lim = await caps.sample.limits(); } catch(e){}
   if (lim && lim.images === false){ msg('#aiMsg', 'قراءة الصور بـ Claude غير متاحة في هذا الحساب الآن. القراءة الآلية جاهزة؛ صحّح من «تحرير».', 'warn'); return; }
   const maxB = lim && (lim.maxImageBytes || lim.imageMaxBytes || lim.maxBytes) || 3.6e6;
-  AIK.busy = true; AIK.stage = 1; const btn = $('#aiRead'); btn.disabled = true; document.body.classList.add('reading');
-  const t0 = Date.now(), tick = setInterval(()=>msg('#aiMsg', (AIK.stage===2 ? 'مراجعة ثانية: Claude يطابق قراءته مع جدران المخطط ويصحّحها… ' : 'Claude يقرأ المخطط: الغرف والجدران والأبواب والنوافذ والمقاسات… ') + Math.round((Date.now()-t0)/1000) + ' ث'), 1000);
+  let ok = false; S.aiOK = false; AIK.busy = true; AIK.stage = 1; const btn = $('#aiRead'); btn.disabled = true; document.body.classList.add('reading');
+  const t0 = Date.now(), tick = setInterval(()=>msg('#aiMsg', (AIK.stage===3 ? 'مراجعة ثالثة: Claude يطابق المقاسات المكتوبة على المخطط… ' : AIK.stage===2 ? 'مراجعة ثانية: Claude يكبّر المبنى ويطابق قراءته مع الجدران… ' : 'Claude يقرأ المخطط: الغرف والجدران والأبواب والنوافذ والمقاسات… ') + Math.round((Date.now()-t0)/1000) + ' ث'), 1000);
   msg('#aiMsg', 'Claude يقرأ المخطط: الغرف والجدران والأبواب والنوافذ والمقاسات…');
   try {
     const ask = async (prompt, img) => { try { return await caps.sample.json(prompt, {images:[img], modelTier:'complex'}); }
       catch(e){ if (e && (e.code==='not_granted' || e.code==='rate_limited')) throw e; return await caps.sample.json(prompt, {images:[img], modelTier:'default'}); } };
-    let out = await ask(AI_PROMPT, await aiImage(maxB));
+    let out = aiNorm(await ask(AI_PROMPT, await aiImage(maxB)));
     if (!(out && Array.isArray(out.rooms) && out.rooms.length)) throw {code:'empty'};
-    AIK.stage = 2; // second look: Claude checks its own reading drawn over the plan and corrects it
-    try { const out2 = await ask(AI_CHECK + JSON.stringify(out) + '\n\n' + AI_PROMPT, await aiImage(maxB, out)); if (out2 && Array.isArray(out2.rooms) && out2.rooms.length >= Math.max(1, out.rooms.length*0.6)) out = out2; } catch(e){ if (e && e.code==='not_granted') throw e; }
-    AIK.stage = 0; AIK.last = out;
+    // second look, zoomed on the building: Claude checks its own reading drawn over the plan and corrects it
+    AIK.stage = 2; const box = aiBox(out), good = o => o && Array.isArray(o.rooms) && o.rooms.length >= Math.max(1, out.rooms.length*0.6);
+    try { const prev = box ? toCrop(out, box) : out, z = aiNorm(await ask(AI_CHECK + JSON.stringify(prev) + '\n\n' + AI_PROMPT + (box ? ZOOM_NOTE : ''), await aiImage(maxB, prev, box)));
+      if (good(z)) out = box ? fromCrop(z, box) : z; } catch(e){ if (e && e.code==='not_granted') throw e; }
+    // third look only when the printed sizes disagree with the drawing
+    const mm = aiMismatch(out);
+    if (mm.list.length && mm.list.length >= Math.max(1, mm.n*0.2)){ AIK.stage = 3;
+      try { const b2 = aiBox(out), prev = b2 ? toCrop(out, b2) : out, z = aiNorm(await ask(AI_FIX + mm.list.join('\n') + '\n\nCurrent reading:\n' + JSON.stringify(prev) + '\n\n' + AI_PROMPT + (b2 ? ZOOM_NOTE : ''), await aiImage(maxB, prev, b2)));
+        if (good(z)){ const cand = b2 ? fromCrop(z, b2) : z; if (aiMismatch(cand).list.length <= mm.list.length) out = cand; } } catch(e){ if (e && e.code==='not_granted') throw e; } }
+    AIK.stage = 0; AIK.last = out; S.aiOK = true;
     const res = applyAI(out);
-    msg('#aiMsg', res.note, res.ok ? 'ok' : 'warn');
+    msg('#aiMsg', res.note, res.ok ? 'ok' : 'warn'); ok = true;
   } catch(e){ console.warn(e);
-    msg('#aiMsg', e && e.code==='not_granted' ? 'لم يُسمح باستخدام Claude في هذه الصفحة. القراءة الآلية جاهزة؛ سمِّ الغرف وصحّح من «تحرير».' : e && e.code==='rate_limited' ? 'ضغط على الخدمة الآن. اضغط «اقرأ المخطط بالذكاء الاصطناعي» بعد دقيقة.' : 'تعذّرت القراءة الآن (' + (e && e.code || 'خطأ') + '). اضغط «اقرأ المخطط بالذكاء الاصطناعي» مرة أخرى.', 'warn'); }
-  clearInterval(tick); AIK.busy = false; btn.disabled = false; document.body.classList.remove('reading');
+    msg('#aiMsg', e && e.code==='not_granted' ? 'لم يُسمح باستخدام Claude في هذه الصفحة، فما يظهر قراءة آلية تقريبية وليست دقيقة. اسمح بالوصول من أذونات الأداة ثم اضغط «اقرأ المخطط بالذكاء الاصطناعي».' : e && e.code==='rate_limited' ? 'ضغط على الخدمة الآن. اضغط «اقرأ المخطط بالذكاء الاصطناعي» بعد دقيقة.' : 'تعذّرت قراءة Claude الآن (' + (e && e.code || 'خطأ') + '). ما يظهر قراءة آلية تقريبية وليست دقيقة. اضغط «اقرأ المخطط بالذكاء الاصطناعي» مرة أخرى.', 'warn'); }
+  clearInterval(tick); AIK.busy = false; btn.disabled = false; document.body.classList.remove('reading'); document.body.classList.toggle('ai-fail', !ok); return ok;
 }
 
 /* ---------- parse Claude's answer into rooms in image px ---------- */
@@ -2550,11 +2596,17 @@ function snapEdge(ev, vertical, c, lo, hi){
   return {c: c + ((l+r)/2 - rad), s:top};
 }
 
+/* a realistic rendered / photographed brochure plan (wood floors, furniture, shadows) rather than a line drawing:
+   inside the rooms most pixels are mid-tones. Line drawings are mostly white with thin dark lines. */
+function isRendered(A){ const R = S.R; if (!R || !R.lum) return false; let n = 0, mid = 0;
+  A.rooms.forEach(r=>r.rects.forEach(q=>{ const sx = Math.max(1, (q[2]-q[0])/24), sy = Math.max(1, (q[3]-q[1])/24);
+    for (let y = q[1]+sy; y < q[3]-sy*0.5; y += sy) for (let x = q[0]+sx; x < q[2]-sx*0.5; x += sx){ const i = Math.round(y)*R.W + Math.round(x), l = R.lum[i]; if (l === undefined) continue; n++; if (l > 70 && l < 200) mid++; } }));
+  S.rendered = n > 50 && mid/n > 0.35; return S.rendered; }
 /* ---------- rooms -> watertight vector plan ---------- */
 function aiPlan(A){
-  const W = S.W, H = S.H, M = Math.max(W,H), ev = wallEvidence();
-  // 1) snap every rect edge to drawn walls
-  A.rooms.forEach(r=>r.rects.forEach(q=>{
+  const W = S.W, H = S.H, M = Math.max(W,H), ev = wallEvidence(), rendered = isRendered(A);
+  // 1) snap every rect edge to drawn walls (not on realistic 3D renders: wood floors, furniture and shadows look like walls there)
+  if (!rendered) A.rooms.forEach(r=>r.rects.forEach(q=>{
     const L = snapEdge(ev, true, q[0], q[1], q[3]), Rr = snapEdge(ev, true, q[2], q[1], q[3]), T = snapEdge(ev, false, q[1], q[0], q[2]), B = snapEdge(ev, false, q[3], q[0], q[2]);
     if (Rr.c - L.c > W*0.01) { q[0] = L.c; q[2] = Rr.c; } if (B.c - T.c > H*0.01) { q[1] = T.c; q[3] = B.c; } }));
   // 2) cluster coordinates so shared walls coincide
@@ -2587,7 +2639,9 @@ function aiPlan(A){
   const net = c0 => { const rr = []; A.rooms.forEach(r=>{ if (!r.dims || r.rects.length !== 1) return; const q = r.rects[0], wt = 0.2/c0, a = q[2]-q[0]-wt, b = q[3]-q[1]-wt; if (a < 8 || b < 8) return;
       const px = [Math.max(a,b), Math.min(a,b)], dm = [Math.max(...r.dims), Math.min(...r.dims)], r1 = dm[0]/px[0], r2 = dm[1]/px[1]; if (Math.max(r1,r2)/Math.min(r1,r2) < 1.3) rr.push(r1, r2); }); rr.sort((p,q)=>p-q); return rr; };
   if (ratios.length >= 4){ ratios.sort((p,q)=>p-q); let c1 = ratios[ratios.length>>1]; for (let it=0; it<2; it++){ const rr = net(c1); if (rr.length >= 4) c1 = rr[rr.length>>1]; } ratios.length = 0; net(c1).forEach(v=>ratios.push(v)); if (!ratios.length) ratios.push(c1); }
-  if (ratios.length >= 4){ ratios.sort((p,q)=>p-q); cs = ratios[ratios.length>>1]; scaleSrc = 'المقياس من ' + (ratios.length/2) + ' أبعاد مكتوبة على المخطط قرأها Claude (±4%).'; }
+  if (ratios.length >= 4){ ratios.sort((p,q)=>p-q); cs = ratios[ratios.length>>1]; scaleSrc = 'المقياس من ' + (ratios.length/2) + ' أبعاد مكتوبة على المخطط قرأها Claude (±4%).';
+    // brochures often print rounded or partial room sizes: when they disagree with the printed total area by more than 8%, the total wins (it is the number the unit is sold by)
+    if (A.total && cellPx > 0){ const k = A.total*0.97/(cellPx*cs*cs); if (k < 0.85 || k > 1.17){ cs = Math.sqrt(A.total*0.97/cellPx); scaleSrc = 'المقياس من المساحة المعلنة (' + A.total + ' م²): الأبعاد المكتوبة على هذا المخطط تقريبية ولا تتطابق مع المساحة.'; } } }
   else if (A.total && cellPx > 0){ cs = Math.sqrt(A.total*0.97/cellPx); scaleSrc = 'المقياس من المساحة المكتوبة على المخطط (' + A.total + ' م²).'; }
   else if (ratios.length >= 2){ ratios.sort((p,q)=>p-q); cs = ratios[ratios.length>>1]; scaleSrc = 'المقياس من بُعد مكتوب واحد قرأه Claude (±10%). ثبّته بالمساحة.'; }
   else if (A.est && cellPx > 0){ cs = Math.sqrt(A.est/cellPx); kind = 'guess'; scaleSrc = 'تقدير Claude من الأبواب والأثاث (≈' + Math.round(A.est) + ' م²، ±15%): لم تُكتب أبعاد على المخطط. اكتب المساحة من الإعلان لتثبيته.'; }
@@ -2694,7 +2748,7 @@ function applyAI(out){
     if (unreachable().length || S.rooms.length !== G.rooms) useAI();
   } else useAI();
   // fine-tune scale to the printed total (net interior is ~92-95% of the advertised gross)
-  if (A.total && !/أبعاد/.test(S.scaleSrc)){ const Aa = totalArea(); if (Aa > 0){ S.cs *= Math.sqrt(A.total*0.93/Aa); recompute(); } }
+  if (A.total && (!/أبعاد/.test(S.scaleSrc) || /المعلنة/.test(S.scaleSrc))){ const Aa = totalArea(); if (Aa > 0){ S.cs *= Math.sqrt(A.total*0.93/Aa); recompute(); } }
   S.sel = -1; afterRead(true); fitView();
   const n = S.rooms.filter(r=>!r.hidden).length, d = S.plan.openings.filter(o=>o.kind!=='window').length, w = S.plan.openings.filter(o=>o.kind==='window').length;
   let note = 'جاهز: ' + n + ' مساحة، ' + d + ' باب وفتحة، ' + w + ' نافذة، بأسماء المخطط. ' + S.scaleSrc;
@@ -2862,7 +2916,7 @@ const DISCLAIMER = 'تصوّر فني للتوضيح. المساحات والم�
 const nf = n => Math.round(+n||0).toLocaleString('en-US');
 const bedsOf = rs => rs.filter(r=>!r.hidden && (r.type==='master'||r.type==='bedroom')).length;
 const bathsOf = rs => rs.filter(r=>!r.hidden && r.type==='bath').length;
-function modelStats(){ const vis = S.rooms.filter(r=>!r.hidden); return {a:Math.round(totalArea()), b:bedsOf(vis), w:bathsOf(vis)}; }
+function modelStats(){ const vis = S.rooms.filter(r=>!r.hidden); return {a:Math.round(unitArea()), b:bedsOf(vis), w:bathsOf(vis)}; }
 async function packFonts(){ if (!document.fonts) return; try { await Promise.race([Promise.all(['400','500','600','700'].map(w=>document.fonts.load(w + ' 40px "IBM Plex Sans Arabic"', 'مرحبا 123'))), wait(4000)]); } catch(e){} }
 const FF = w => w + ' {s}px "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif';
 function font(x, w, s){ x.font = FF(w).replace('{s}', s); }
