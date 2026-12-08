@@ -770,6 +770,45 @@ body:has(.empty.err:not([hidden])) :is(.ctop,.bstack,#splash,.water){display:non
 .empty.err{font-size:16px;line-height:1.7;padding:0 28px;text-align:center}
 body.ai-fail #aiMsg,body.ai-off #aiMsg{background:color-mix(in srgb,#e5484d 10%,var(--card));border:1px solid color-mix(in srgb,#e5484d 45%,transparent);color:var(--ink);border-radius:10px;padding:9px 11px;font-weight:500}
 body.ai-fail #aiRead{animation:knudge .45s ease 2}
+/* v11: analog joystick for walking on touch screens */
+.pad{direction:ltr;display:block;position:absolute;top:auto;transform:none;inset-inline-end:auto;left:22px;bottom:150px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.18),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px rgba(20,24,31,.18),inset 0 0 0 8px rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);touch-action:none;z-index:7;opacity:.92;transition:opacity .2s}
+.pad[hidden]{display:none}
+.pad::before,.pad::after{content:'';position:absolute;left:50%;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;transform:translateX(-50%);opacity:.55}
+.pad::before{top:10px;border-bottom:7px solid #fff}.pad::after{bottom:10px;border-top:7px solid #fff}
+.pad i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:linear-gradient(180deg,#fff,#eef0f3);box-shadow:0 6px 16px rgba(20,24,31,.28),0 0 0 1px rgba(20,24,31,.06);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.pad.on i{transition:none}.pad.on{opacity:1}
+@media(pointer:fine){.pad{display:none!important}}
+/* v11: cinematic tour caption + progress */
+#tourCap{position:absolute;left:50%;top:84px;transform:translate(-50%,-8px);z-index:8;min-width:200px;max-width:min(84vw,420px);padding:12px 20px 14px;border-radius:18px;background:rgba(20,24,31,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s ease,transform .6s ease}
+#tourCap.on{opacity:1;transform:translate(-50%,0)}
+#tourCap b{display:block;font-size:20px;font-weight:600;letter-spacing:.2px}
+#tourCap small{display:block;font-size:13px;opacity:.82;margin-top:2px}
+#tourCap i{display:block;height:2px;margin-top:10px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+#tourCap u{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .3s linear}
+.stage.touring .card,.stage.touring #cRooms,.stage.touring .pad{opacity:0;pointer-events:none;transition:opacity .4s}
+#fade{transition:opacity .3s ease}
+.stage.touring #pill,.stage.touring .pill,body:has(.stage.touring) #cRooms{opacity:0!important;pointer-events:none!important;transition:opacity .4s}
+/* v11: brochure facts (studio) and features/price on the client splash */
+.facts{margin-top:10px;padding:12px 14px;border:1px solid var(--line,#e6e3dd);border-radius:14px;background:var(--card,#fff);display:grid;gap:6px}
+.facts>b{font-size:13px;font-weight:600}
+.facts .fr{display:flex;justify-content:space-between;gap:8px;font-size:13px}.facts .fr span{color:var(--mut,#6b7380)}.facts .fr em{font-style:normal;font-weight:600}
+.facts .ft,.spfeat{display:flex;flex-wrap:wrap;gap:6px}
+.facts .ft i,.spfeat i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink,#14181f) 6%,transparent)}
+.facts .fp{display:flex;align-items:center;gap:8px;font-size:13px}.facts .fp input[type=number]{width:120px;padding:6px 8px;border:1px solid var(--line,#e6e3dd);border-radius:9px;font:inherit}
+.facts .fp .tg{margin-inline-start:auto;display:flex;align-items:center;gap:4px;color:var(--mut,#6b7380)}
+.spfeat{justify-content:center;margin:2px 0 14px}.spfeat .sppr{flex-basis:100%;text-align:center;font-size:22px;font-weight:700;margin-bottom:4px}
+
+/* v11 premium touring chrome */
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .8s;background:radial-gradient(120% 90% at 50% 48%,transparent 55%,rgba(30,22,14,.28) 100%)}
+.stage.walking::after,.stage.touring::after{opacity:1}
+.stage.touring .cid,.stage.touring .cbtns,.stage.touring .hint3d{opacity:0!important;pointer-events:none;transition:opacity .5s}
+.stage.touring .tb .views button:not([data-v=tour]),.stage.touring .tb .sep,.stage.touring .tb .dock,.stage.touring .tb #lightBtn{display:none}
+.stage.touring .tb{padding:6px;border-radius:999px}
+.stage.touring #tourCap{top:calc(18px + env(safe-area-inset-top))}
+#tourCap{background:linear-gradient(180deg,rgba(18,14,10,.55),rgba(18,14,10,.38))!important;border:1px solid rgba(255,255,255,.14)}
+#tourCap b{font-size:22px!important;letter-spacing:.3px}
+body.packing .stage::after{opacity:1!important;pointer-events:auto}
+.stage.touring #labels{opacity:0!important;transition:opacity .6s}
 
 </style>
 </head><body class="client">
@@ -829,6 +868,7 @@ body.ai-fail #aiRead{animation:knudge .45s ease 2}
       <div class="qual" id="qual"><i></i><span id="qualT">ارفع مخططاً للبدء.</span></div>
       <button class="btn pri wide" id="aiRead" style="margin-top:10px"><svg><use href="#i-spark"/></svg>اقرأ المخطط بالذكاء الاصطناعي</button>
       <p class="msg" id="aiMsg"></p>
+      <div class="facts" id="facts" hidden></div>
       <ul class="chk" id="chk"></ul>
       <div class="dimchk" id="dimChk" hidden></div>
       <div class="stat"><div><b id="stRooms">0</b><span>غرف</span></div><div><b id="stArea">0</b><span>م² داخلي</span></div><div><b id="stWalls">0</b><span>جدار</span></div></div>
@@ -924,7 +964,7 @@ body.ai-fail #aiRead{animation:knudge .45s ease 2}
     <div class="hint3d" id="hud">اسحب للتدوير · كبّر بإصبعين · اضغط غرفة</div>
     <div class="ring" id="ring" hidden></div>
     <div class="empty" id="empty">جارٍ تجهيز المجسّم…</div>
-    <div class="pad" id="pad" hidden><span></span><button data-k="f" aria-label="للأمام">▲</button><span></span><button data-k="l" aria-label="يسار">◀</button><button data-k="b" aria-label="للخلف">▼</button><button data-k="r" aria-label="يمين">▶</button></div>
+    <div class="pad" id="pad" hidden role="application" aria-label="عصا التحكم: اسحب للأعلى للمشي ولليمين واليسار للالتفات"><i></i></div>
 
     <div class="bstack">
       <div class="pill glass" id="pill" hidden><i id="pDot"></i><b id="pName"></b><span id="pMeta"></span><button class="btn" id="pGo"></button><button class="x" id="pX" aria-label="إغلاق">×</button></div>
@@ -1233,7 +1273,7 @@ const TYPES = {
 };
 /* formal / living / bed = floor kind for majlis+dining, living+corridors, bedrooms */
 const STYLES = {
-  warm:{ar:'واقعي دافئ',en:'warm realistic developer-brochure look, honey oak plank floors, white Carrara marble bathrooms, cream walls, beige linen sofas, light built-in wardrobes, grey-beige bedding, light rugs, indoor plants',wall:'#f4efe7',wallOut:'#f1ebe2',door:'#ebe3d6',fabric:'#d6cab6',fabric2:'#e9e0d2',wood:['#a8794f','#956841'],dark:'#3b2f26',rug:'#ddd2bf',cap:'#f6f2ec',tile:'#ebe7e0',marble:'#f3f1ed',formal:'gplank',living:'gplank',bed:'gplank',
+  warm:{ar:'واقعي دافئ',en:'warm realistic developer-brochure look, honey oak plank floors, white Carrara marble bathrooms, cream walls, beige linen sofas, light built-in wardrobes, grey-beige bedding, light rugs, indoor plants',wall:'#efe7da',wallOut:'#f1ebe2',door:'#ebe3d6',fabric:'#d6cab6',fabric2:'#e9e0d2',wood:['#a8794f','#956841'],dark:'#3b2f26',rug:'#ddd2bf',cap:'#f6f2ec',tile:'#ebe7e0',marble:'#f3f1ed',formal:'gplank',living:'gplank',bed:'gplank',
     plank:['#a3744c','#9d6f48','#a8794f','#996b45','#a07149','#a67750'],grain:'92,58,30',dtile:'#e6e2db',carpet:'#d9cfbf',accent:'#b08d62',duvet:'#c8bfb2',bg:'#e4dccd',lin:true,expK:.86,ns:'round',
     fl:{kitchen:'gplank',store:'gplank',balcony:'stone',maid:'gplank',bath:'marble',laundry:'marble'}},
   grey:{ar:'رمادي عصري',en:'cool grey contemporary, grey-washed oak plank floors, large light stone tiles, charcoal bathroom tiles, blue-grey bedding, walnut slatted panels, teal accents',wall:'#efefed',wallOut:'#efefed',door:'#e4e4e1',fabric:'#7d878e',fabric2:'#c3c6c8',wood:['#6e4a30','#5f3f28'],dark:'#26292d',rug:'#8c9093',cap:'#6d7178',tile:'#c3c4c2',marble:'#cdcac4',formal:'carpet',living:'stone',bed:'gplank',
@@ -1275,7 +1315,7 @@ function init3d(){
   new ResizeObserver(resize).observe(host); resize(); bindView(); loop();
 }
 const LIGHT = {
-  day:{bg:'#ebe9e4', sun:'#fff3e0', sunI:1.3, sky:'#ffffff', gnd:'#b8b0a3', hemi:.4, hemiWalk:.3, exp:.92, expWalk:.74, shadow:.16, env:1, bulb:.22},
+  day:{bg:'#ebe9e4', sun:'#fff3e0', sunI:1.3, sky:'#ffffff', gnd:'#b8b0a3', hemi:.4, hemiWalk:.3, exp:.92, expWalk:.66, shadow:.16, env:1, bulb:.45},
   eve:{bg:'#1c2029', sun:'#ffb36b', sunI:.32, sky:'#5d6f91', gnd:'#2b241e', hemi:.16, hemiWalk:.12, exp:1.05, expWalk:.9, shadow:.38, env:.35, bulb:1.1}};
 function plasterTex(){ if (texCache.plaster) return texCache.plaster; const N=512, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'); x.fillStyle='#ffffff'; x.fillRect(0,0,N,N);
   let sd=11; const r=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -1295,7 +1335,7 @@ function applyLight(){ if (!R) return; const L = LIGHT[S.light]||LIGHT.day, walk
   R.toneMappingExposure = (walkM ? L.expWalk : L.exp) * (STYLES[S.style].expK || 1); ground.material.opacity = L.shadow; bulb.intensity = walkM ? L.bulb : 0;
   if (M){ for (const k of ['wall','wallOut']) M[k].envMapIntensity = .55*L.env; M.lamp.color.set(S.light==='eve' ? '#ffe2b0' : '#fff6e0'); }
   if (pools) pools.visible = S.light==='eve'; updSun(); const st = $('.stage'); if (st) st.classList.toggle('eve', S.light==='eve'); }
-function resize(){ if (!R) return; const host=$('#view'), W=host.clientWidth||1, H=host.clientHeight||1; R.setSize(W,H,false); cam.aspect=W/H; if (typeof pjFrame==='function') pjFrame(W,H); else cam.clearViewOffset(); cam.updateProjectionMatrix(); if (ED.on) edResize(); }
+function resize(){ if (!R) return; const host=$('#view'), W=host.clientWidth||1, H=host.clientHeight||1; R.setSize(W,H,false); cam.aspect=W/H; if (S.mode==='walk') walkFov(true); if (typeof pjFrame==='function') pjFrame(W,H); else cam.clearViewOffset(); cam.updateProjectionMatrix(); if (ED.on) edResize(); }
 
 /* ---------- materials & procedural textures ---------- */
 function mkMats(){
@@ -1456,7 +1496,7 @@ let PIECES = [];
 function build(){
   if (!R || !S.plan || !S.grid) return; mkMats();
   if (model){ scene.remove(model); model.traverse(o=>{ if (o.geometry) o.geometry.dispose(); }); }
-  model = new THREE.Group(); floors = []; FURN = []; LEAVES = []; hiMesh = null; hoverMesh = null; capsMesh = null;
+  buildVer++; model = new THREE.Group(); floors = []; FURN = []; LEAVES = []; hiMesh = null; hoverMesh = null; capsMesh = null;
   PIECES = wallPieces();
   const wb = GB();
   for (const p of PIECES){ if (p.open) continue; wallBox(wb, p.X0,p.Z0, p.ux,p.uz, p.a0,p.a1, p.t, p.y0,p.y1); }
@@ -1502,7 +1542,7 @@ function build(){
     ceilG = new THREE.Group(); const cm = new THREE.Mesh(toGeo(b), M.ceil); cm.position.y = S.wallH; ceilG.add(cm);
     const pts = []; for (const r of S.rooms){ if (r.hidden || r.area < 2) continue; const nx = Math.max(1, Math.round(r.bw/1.8)), nz = Math.max(1, Math.round(r.bh/1.8)); for (let i=0;i<nx;i++) for (let j=0;j<nz;j++){ const X = r.cx - r.bw/2 + r.bw*(i+.5)/nx, Z = r.cz - r.bh/2 + r.bh*(j+.5)/nz; if (cellAt(X,Z)===r.id) pts.push([X,Z]); } }
     const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06,0.06,0.01,16), M.lamp, Math.max(1,pts.length)); const mx = new THREE.Matrix4(); pts.forEach((p,i)=>{ mx.makeTranslation(p[0], S.wallH-0.006, p[1]); im.setMatrixAt(i,mx); }); im.count = pts.length; ceilG.add(im);
-    ceilG.visible = S.mode==='walk'; model.add(ceilG);
+    ceilG.visible = S.mode==='walk'; model.add(ceilG); aoStrips();
     pools = new THREE.Group(); const pm = new THREE.MeshBasicMaterial({map:poolTex(), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending});
     for (const [X,Z] of pts){ const q = new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1), pm); q.rotation.x = -Math.PI/2; q.position.set(X,0.03,Z); q.renderOrder = 4; pools.add(q); }
     pools.visible = S.light==='eve'; model.add(pools); }
@@ -1530,7 +1570,7 @@ function buildCaps(){
   capsMesh = new THREE.Mesh(toGeo(b), M.cap); model.add(capsMesh);
 }
 function setCut(){ if (!model) return; const walk = S.mode==='walk'; clip.constant = walk ? 99 : Math.max(0.02, S.cut*easeOut(growT)); buildCaps(); if (ceilG) ceilG.visible = walk;
-  const L = LIGHT[S.light]||LIGHT.day; hemi.intensity = walk ? L.hemiWalk : L.hemi; bulb.intensity = walk ? L.bulb : 0; R.toneMappingExposure = walk ? L.expWalk : L.exp; }
+  const L = LIGHT[S.light]||LIGHT.day; hemi.intensity = walk ? L.hemiWalk : L.hemi; bulb.intensity = walk ? L.bulb : 0; R.toneMappingExposure = (walk ? L.expWalk : L.exp) * (STYLES[S.style].expK || 1); }
 function size(){ return Math.max(S.W,S.H)*S.cs; }
 function updSun(){ const s = size(); if (S.light==='eve') sun.position.set(-s*.9, s*.38, s*.55); else sun.position.set(s*.45, s*1.1, s*.35); sun.target.position.set(0,0,0); const c=sun.shadow.camera; c.left=-s*.75; c.right=s*.75; c.top=s*.75; c.bottom=-s*.75; c.near=.1; c.far=s*3; c.updateProjectionMatrix();
   ground.scale.set(s*6,s*6,1); scene.fog.near = s*2.4; scene.fog.far = s*7; }
@@ -1692,7 +1732,7 @@ function planSpan(){ let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9; for (const r of S.rooms)
   if (x0>x1){ const s = size()/2; return {c:[0,0], r:s}; } return {c:[(x0+x1)/2,(z0+z1)/2], r:Math.max(x1-x0, z1-z0)/2 + 0.6, w:x1-x0+1.2, d:z1-z0+1.2}; }
 function focusRoom(r){ if (!r || S.mode==='walk') return; const d = Math.max(6, Math.sqrt(r.area)*2.5);
   const p = S.mode==='top' ? new THREE.Vector3(r.cx, d*1.5, r.cz+0.001) : new THREE.Vector3(r.cx - d*.35, d*1.05, r.cz + d*.95); tweenTo(p, new THREE.Vector3(r.cx,0,r.cz), 850); }
-const walk = {yaw:0,pitch:-.05,keys:{},pad:{},drag:null,goal:null};
+const walk = {yaw:0,pitch:-.05,keys:{},joy:{x:0,y:0},drag:null,path:null,v:0,w:0};
 function hud(t, ms){ const h = $('#hud'); h.textContent = t; h.classList.remove('off'); clearTimeout(hud.t); if (ms) hud.t = setTimeout(()=>h.classList.add('off'), ms); }
 function setMode(m){
   if (!S.plan) return;
@@ -1700,28 +1740,13 @@ function setMode(m){
   if (m==='edit'){ stopTour(); edOpen(); return; } if (ED.on) edClose();
   const was = S.mode; S.mode = m; document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===m || (b.dataset.v==='tour' && tour.on)));
   $('#pad').hidden = m!=='walk'; ctl.enabled = m!=='walk'; setCut(); $('#ring').hidden = true; $('.stage').classList.toggle('walking', m==='walk'); ctl.autoRotate = false;
-  if (m==='walk'){ const r = S.rooms[S.sel>=0?S.sel:pickStart()]; if (was!=='walk') enterRoom(r); if (!tour.on) hud(matchMedia('(pointer:fine)').matches ? 'اضغط على الأرض لتمشي إليها · اسحب للالتفات · أو استخدم الأسهم' : 'المس الأرض لتمشي إليها · اسحب للالتفات', 5000); highlight(-1,'sel'); }
+  if (m==='walk'){ walkFov(); const r = S.rooms[S.sel>=0?S.sel:pickStart()]; walk.path = null; walk.v = walk.w = 0; if (was!=='walk' && !tour.on) enterRoom(r); if (!tour.on) hud(matchMedia('(pointer:fine)').matches ? 'اضغط على الأرض لتمشي إليها · اسحب للالتفات · أو الأسهم' : 'المس الأرض لتمشي إليها · عصا التحكم للمشي · اسحب للالتفات', 5000); highlight(-1,'sel'); }
   else { hud(matchMedia('(pointer:fine)').matches ? 'اسحب للتدوير · العجلة للتكبير · اضغط غرفة' : 'اسحب للتدوير · كبّر بإصبعين · المس غرفة', 6000); fitView(); if (S.sel>=0) highlight(S.sel,'sel'); }
   pill(); applyLight();
 }
-/* ---------- guided tour: orbit, then each main room ---------- */
-const tour = {on:false};
-const TOUR_ORDER = ['living','majlis','dining','kitchen','master','bedroom','balcony','bath'];
-function tourList(){ const seen = {}; return S.rooms.filter(r=>!r.hidden && r.area>=3 && TOUR_ORDER.includes(r.type)).sort((a,b)=>TOUR_ORDER.indexOf(a.type)-TOUR_ORDER.indexOf(b.type) || b.area-a.area).filter(r=>{ seen[r.type]=(seen[r.type]||0)+1; return r.type==='bedroom' ? seen[r.type]<=2 : seen[r.type]<=1; }).slice(0,7); }
-function fade(fn){ const f = $('#fade'); if (RM || !f){ fn(); return; } f.classList.add('on'); setTimeout(()=>{ fn(); f.classList.remove('on'); }, 280); }
-function startTour(){ if (!S.plan) return; const list = tourList(); if (!list.length) return; tour.on = true; tour.list = list; tour.i = -1; tour.t0 = performance.now(); tour.phase = 'orbit';
-  if (S.mode!=='orbit') setMode('orbit'); else fitView(); ctl.autoRotate = true; ctl.autoRotateSpeed = RM ? 0 : 1.1; $('.stage').classList.add('touring');
-  document.querySelectorAll('.views button[data-v=tour]').forEach(b=>{ b.setAttribute('aria-pressed', true); b.querySelector('span').textContent = 'إيقاف'; b.querySelector('use').setAttribute('href','#i-stop'); }); hud('جولة تلقائية · المس الشاشة للتحكم بنفسك', 4000); }
-function stopTour(){ if (!tour.on) return; tour.on = false; ctl.autoRotate = false; $('.stage').classList.remove('touring');
-  document.querySelectorAll('.views button[data-v=tour]').forEach(b=>{ b.setAttribute('aria-pressed', false); b.querySelector('span').textContent = 'جولة'; b.querySelector('use').setAttribute('href','#i-play'); }); }
-function stepTour(now){ if (!tour.on) return; const t = now - tour.t0;
-  if (tour.phase==='orbit' && t > 5200 || tour.phase==='room' && t > 5600){ tour.i++; tour.t0 = now;
-    if (tour.i >= tour.list.length){ stopTour(); fade(()=>{ setMode('orbit'); }); return; }
-    const r = tour.list[tour.i]; tour.phase = 'room'; fade(()=>{ if (S.mode!=='walk'){ S.sel = r.id; setMode('walk'); } enterRoom(r); tour.yaw = walk.yaw; }); return; }
-  if (tour.phase==='room' && tour.yaw!==undefined) walk.yaw = tour.yaw + Math.sin(Math.min(1, t/5600)*Math.PI*2 - Math.PI/2)*0.55 + 0.55; }
 function pickStart(){ const r = S.rooms.filter(r=>!r.hidden).sort((a,b)=>b.area-a.area)[0]; return r ? r.id : 0; }
 function enterRoom(r){
-  if (!r) return; tw = null; walk.goal = null; cam.fov = 72; cam.updateProjectionMatrix();
+  if (!r) return; tw = null; walkFov();
   // stand near the room edge looking across its longest dimension
   const alongX = r.bw >= r.bh; let X = r.cx, Z = r.cz; const off = (alongX ? r.bw : r.bh)*0.32;
   const tryP = alongX ? [[r.cx-off,r.cz],[r.cx+off,r.cz]] : [[r.cx,r.cz-off],[r.cx,r.cz+off]];
@@ -1747,22 +1772,10 @@ let FURN = []; // furniture footprints [x0,z0,x1,z1] so the walk camera does not
 function footprint(grp){ grp.updateMatrixWorld(true); const bb = new THREE.Box3(); grp.traverse(o=>{ if (!o.isMesh || o.userData.contact || o.material===M.glass) return; bb.setFromObject(o); if (bb.max.y - bb.min.y < 0.06 || bb.min.y > 1.1) return; FURN.push([bb.min.x-0.06, bb.min.z-0.06, bb.max.x+0.06, bb.max.z+0.06]); }); }
 function inFurn(X,Z){ for (const f of FURN) if (X>f[0] && X<f[2] && Z>f[1] && Z<f[3]) return true; return false; }
 function blocked(X,Z,wallsOnly){ const p = 0.2; for (const [a,b] of [[0,0],[p,0],[-p,0],[0,p],[0,-p]]){ if (walkCell(X+a,Z+b)) return true; if (!wallsOnly && inFurn(X+a,Z+b)) return true; } return false; }
-function stepWalk(dt){
-  const k = walk.keys, p = walk.pad; const turn = (k.ArrowLeft||k.a||p.l?1:0) - (k.ArrowRight||k.d||p.r?1:0); let mv = (k.ArrowUp||k.w||p.f?1:0) - (k.ArrowDown||k.s||p.b?1:0);
-  walk.yaw += turn*1.6*dt;
-  let dx = 0, dz = 0;
-  if (mv){ walk.goal = null; const sp = 1.6*dt*mv; dx = -Math.sin(walk.yaw)*sp; dz = -Math.cos(walk.yaw)*sp; }
-  else if (walk.goal){ const gx = walk.goal[0]-cam.position.x, gz = walk.goal[1]-cam.position.z, d = Math.hypot(gx,gz); if (d < 0.05){ walk.goal = null; } else { const sp = Math.min(d, 2.2*dt*Math.min(1, d+0.3)); dx = gx/d*sp; dz = gz/d*sp; const ty = Math.atan2(-gx,-gz); let dy = ty - walk.yaw; while (dy>Math.PI) dy-=2*Math.PI; while (dy<-Math.PI) dy+=2*Math.PI; walk.yaw += dy*Math.min(1, dt*3); } }
-  if (dx || dz){ const nx = cam.position.x + dx, nz = cam.position.z + dz; let moved = false; const stuck = blocked(cam.position.x, cam.position.z); // never trap the camera
-    if (stuck ? !blocked(nx,nz,true) : false){ cam.position.x = nx; cam.position.z = nz; moved = true; }
-    else if (!blocked(nx,cam.position.z)){ cam.position.x = nx; moved = true; } if (!blocked(cam.position.x,nz)){ cam.position.z = nz; moved = true; } if (!moved) walk.goal = null;
-    const L = cellAt(cam.position.x,cam.position.z); if (L>=0 && L!==S.sel){ select(L,true); moveBulb(S.rooms[L]); } }
-  cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
-}
 function loop(){ requestAnimationFrame(loop); const now = performance.now(), dt = Math.min(.05,(now-clock.t)/1000); clock.t = now;
   if (ED.on) return;
   if (growT<1){ growT = Math.min(1, growT + dt/1.1); setCut(); }
-  stepTour(now); if (S.mode==='walk') stepWalk(dt); else { stepTween(now); ctl.update(); } updLabels(); R.render(scene,cam); }
+  if (!stepTour(now, dt)){ if (S.mode==='walk') stepWalk(dt); else { stepTween(now); ctl.update(); } } updLabels(); R.render(scene,cam); }
 function grow(){ if (RM || S.mode==='walk'){ growT = 1; setCut(); return; } growT = 0; setCut(); }
 function bindView(){
   const el = R.domElement; let down = null, hovId = -1;
@@ -1778,12 +1791,17 @@ function bindView(){
     const id = h ? h.object.userData.room : -1; if (id!==hovId){ hovId = id; highlight(id===S.sel?-1:id,'hov'); $('#view').classList.toggle('hov', id>=0); } });
   el.addEventListener('pointerup', e=>{ walk.drag = null; if (!down) return; const moved = Math.hypot(e.clientX-down.x, e.clientY-down.y); down = null; if (moved>6) return;
     const h = hit(e); if (!h) return;
-    if (S.mode==='walk'){ walk.goal = [h.point.x, h.point.z]; return; }
+    if (S.mode==='walk'){ walkTo(h.point.x, h.point.z); return; }
     select(h.object.userData.room); focusRoom(S.rooms[S.sel]); });
   addEventListener('keydown', e=>{ if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return; if (!ED.on && e.key!=='Tab') stopTour(); if (ED.on){ edKey(e); return; } if (S.mode==='walk'){ walk.keys[e.key]=1; if (e.key.startsWith('Arrow')) e.preventDefault(); } if (e.key==='Escape'){ if (S.mode==='walk') setMode('orbit'); else if (S.sel>=0) deselect(); } });
   addEventListener('keyup', e=>{ walk.keys[e.key]=0; });
-  document.querySelectorAll('#pad button').forEach(b=>{ const k=b.dataset.k; b.addEventListener('pointerdown',e=>{ e.preventDefault(); stopTour(); walk.pad[k]=1; }); ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>{ walk.pad[k]=0; })); });
-  document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{ if (b.dataset.v!=='tour') stopTour(); fade(()=>setMode(b.dataset.v)); }));
+  { const pad = $('#pad'), knob = pad && pad.querySelector('i'); let pid = null, c0 = null; // analog joystick: up/down walks, left/right turns
+    const set = e=>{ const R0 = 46, dx = e.clientX - c0[0], dy = e.clientY - c0[1], d = Math.hypot(dx,dy), k = d > R0 ? R0/d : 1; walk.joy.x = dx*k/R0; walk.joy.y = dy*k/R0; knob.style.transform = 'translate(' + (dx*k).toFixed(1) + 'px,' + (dy*k).toFixed(1) + 'px)'; };
+    const end = ()=>{ pid = null; walk.joy.x = walk.joy.y = 0; if (knob) knob.style.transform = ''; pad.classList.remove('on'); };
+    if (pad){ pad.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); stopTour(); walk.path = null; pid = e.pointerId; pad.setPointerCapture(pid); const rc = pad.getBoundingClientRect(); c0 = [rc.left + rc.width/2, rc.top + rc.height/2]; pad.classList.add('on'); set(e); });
+      pad.addEventListener('pointermove', e=>{ if (e.pointerId === pid) set(e); }); ['pointerup','pointercancel','lostpointercapture'].forEach(t=>pad.addEventListener(t, e=>{ if (e.pointerId === pid) end(); }));
+      addEventListener('blur', end); document.addEventListener('visibilitychange', end); } }
+  document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{ if (b.dataset.v==='tour'){ setMode('tour'); return; } stopTour(); fade(()=>setMode(b.dataset.v)); }));
 }
 function glb(forAR){ return new Promise((res,rej)=>{ const ex = new THREE.GLTFExporter(); const keepCut = clip.constant, keepMode = S.mode;
   // AR: dollhouse with walls at 1.4 m; bake by rebuilding geometry without clipping
@@ -1794,6 +1812,191 @@ function glb(forAR){ return new Promise((res,rej)=>{ const ex = new THREE.GLTFEx
     const wp = new THREE.Vector3(); o.getWorldPosition(wp); if (wp.y > H) return; const c = o.clone(); c.applyMatrix4(o.parent.matrixWorld.clone().multiply(new THREE.Matrix4().copy(o.matrix).invert())); c.matrix.copy(o.matrixWorld); c.matrix.decompose(c.position,c.quaternion,c.scale);
     if (c.material && c.material.clippingPlanes){ c.material = c.material.clone(); c.material.clippingPlanes = null; c.material.aoMap = null; } g.add(c); });
   ex.parse(g, r=>res(r), e=>rej(e), {binary:true}); }); }
+
+/* soft contact shadow where floors and ceilings meet the walls (cheap ambient occlusion: gives the rooms depth) */
+function aoTex(){ if (texCache.ao) return texCache.ao; const c = document.createElement('canvas'); c.width = 64; c.height = 4; const x = c.getContext('2d'), g = x.createLinearGradient(0,0,64,0);
+  g.addColorStop(0,'#fff'); g.addColorStop(0.25,'#8c8c8c'); g.addColorStop(0.6,'#292929'); g.addColorStop(1,'#000'); x.fillStyle = g; x.fillRect(0,0,64,4);
+  const t = new THREE.CanvasTexture(c); texCache.ao = t; return t; }
+function aoStrips(){ const fb = GB(), cb = GB(), W0 = 0.42;
+  for (const p of PIECES){ if (p.open || p.y0 > 0.01 || p.a1 - p.a0 < 0.12) continue; const nx = -p.uz, nz = p.ux, mid = (p.a0+p.a1)/2;
+    for (const sg of [1,-1]){ const ox = nx*sg, oz = nz*sg, h = p.t/2 + 0.012, cxm = p.X0 + p.ux*mid + ox*(h+0.2), czm = p.Z0 + p.uz*mid + oz*(h+0.2); if (cellAt(cxm, czm) < 0) continue;
+      const A = [p.X0+p.ux*p.a0+ox*h, p.Z0+p.uz*p.a0+oz*h], B = [p.X0+p.ux*p.a1+ox*h, p.Z0+p.uz*p.a1+oz*h], C = [B[0]+ox*W0, B[1]+oz*W0], D = [A[0]+ox*W0, A[1]+oz*W0];
+      const up = sg > 0 ? [[0,0],[0,0],[1,0],[1,0]] : [[0,0],[0,0],[1,0],[1,0]];
+      quad(fb, [A[0],0.006,A[1]], [B[0],0.006,B[1]], [C[0],0.006,C[1]], [D[0],0.006,D[1]], [0,1,0], up);
+      quad(cb, [A[0],S.wallH-0.004,A[1]], [D[0],S.wallH-0.004,D[1]], [C[0],S.wallH-0.004,C[1]], [B[0],S.wallH-0.004,B[1]], [0,-1,0], [[0,0],[1,0],[1,0],[0,0]]); } }
+  const mk = (b, op) => { const m = new THREE.Mesh(toGeo(b), new THREE.MeshBasicMaterial({color:0x2a2018, alphaMap:aoTex(), transparent:true, opacity:op, depthWrite:false, side:THREE.DoubleSide, clippingPlanes:[clip], polygonOffset:true, polygonOffsetFactor:-3})); m.renderOrder = 2; m.userData.contact = true; return m; };
+  if (fb.p.length) model.add(mk(fb, 0.30)); if (cb.p.length && ceilG){ ceilG.add(mk(cb, 0.22)); } }
+
+/* ===================== navigation: clearance field, A* paths, smooth walking, cinematic tour ===================== */
+const NAV = {ver:-1};
+let buildVer = 0;
+/* clearance (metres to the nearest wall, outside or furniture) on the walk grid */
+function navBuild(){
+  if (NAV.ver === buildVer && NAV.clr) return NAV; const G = S.grid, wk = S.walkGrid; if (!G || !wk) return null;
+  const gw = G.gw, gh = G.gh, N = gw*gh, cm = S.cs/G.k, obs = new Uint8Array(N), furn = new Uint8Array(N);
+  for (let i=0;i<N;i++) obs[i] = wk[i] ? 1 : 0;
+  for (const f of FURN){ const a = toG(f[0]+0.04, f[1]+0.04), b = toG(f[2]-0.04, f[3]-0.04);
+    for (let y=Math.max(0,Math.floor(a[1])); y<=Math.min(gh-1,Math.ceil(b[1])); y++) for (let x=Math.max(0,Math.floor(a[0])); x<=Math.min(gw-1,Math.ceil(b[0])); x++){ const i = y*gw+x; if (!obs[i]) furn[i] = 1; } }
+  const dist = src => { const d = new Float32Array(N), INF = 1e9, D1 = 1, D2 = Math.SQRT2; for (let i=0;i<N;i++) d[i] = src(i) ? 0 : INF;
+    for (let y=0;y<gh;y++) for (let x=0;x<gw;x++){ const i = y*gw+x; let v = d[i]; if (!v) continue;
+      if (x>0) v = Math.min(v, d[i-1]+D1); if (y>0){ v = Math.min(v, d[i-gw]+D1); if (x>0) v = Math.min(v, d[i-gw-1]+D2); if (x<gw-1) v = Math.min(v, d[i-gw+1]+D2); } d[i] = v; }
+    for (let y=gh-1;y>=0;y--) for (let x=gw-1;x>=0;x--){ const i = y*gw+x; let v = d[i]; if (!v) continue;
+      if (x<gw-1) v = Math.min(v, d[i+1]+D1); if (y<gh-1){ v = Math.min(v, d[i+gw]+D1); if (x<gw-1) v = Math.min(v, d[i+gw+1]+D2); if (x>0) v = Math.min(v, d[i+gw-1]+D2); } d[i] = v; }
+    for (let i=0;i<N;i++) d[i] *= cm; return d; };
+  NAV.wall = dist(i=>obs[i]); NAV.clr = dist(i=>obs[i] || furn[i]); NAV.gw = gw; NAV.gh = gh; NAV.cm = cm; NAV.ver = buildVer; return NAV;
+}
+function toG(X,Z){ const G = S.grid; return [(X/S.cs + S.W/2)*G.k + 1, (Z/S.cs + S.H/2)*G.k + 1]; }
+function toW(gx,gy){ const G = S.grid; return [((gx+0.5-1)/G.k - S.W/2)*S.cs, ((gy+0.5-1)/G.k - S.H/2)*S.cs]; }
+function clrAt(X,Z,wallsOnly){ const n = navBuild(); if (!n) return 9; const g = toG(X,Z), x = Math.floor(g[0]), y = Math.floor(g[1]); if (x<0||y<0||x>=n.gw||y>=n.gh) return 0; return (wallsOnly ? n.wall : n.clr)[y*n.gw+x]; }
+/* nearest cell with at least r clearance */
+function navSnap(X,Z,r){ const n = navBuild(); if (!n) return null; const g = toG(X,Z), sx = Math.floor(g[0]), sy = Math.floor(g[1]);
+  for (let rad=0; rad<Math.max(n.gw,n.gh); rad++){ let best = null, bd = 1e9;
+    for (let y=sy-rad;y<=sy+rad;y++) for (let x=sx-rad;x<=sx+rad;x++){ if (Math.max(Math.abs(x-sx),Math.abs(y-sy)) !== rad || x<0||y<0||x>=n.gw||y>=n.gh) continue; if (n.clr[y*n.gw+x] >= r){ const d = Math.hypot(x-sx,y-sy); if (d < bd){ bd = d; best = [x,y]; } } }
+    if (best) return best; if (rad*n.cm > 3) return null; } return null; }
+/* A* on the grid, keeping r metres from walls and furniture, preferring the middle of corridors and doors */
+function navPath(a, b, r){ const n = navBuild(); if (!n) return null; const s = navSnap(a[0],a[1],r), e = navSnap(b[0],b[1],r); if (!s || !e) return null;
+  const gw = n.gw, N = gw*n.gh, g = new Float32Array(N).fill(Infinity), from = new Int32Array(N).fill(-1), closed = new Uint8Array(N), si = s[1]*gw+s[0], ei = e[1]*gw+e[0];
+  const heap = [], push = (i,f)=>{ heap.push([f,i]); let c = heap.length-1; while (c>0){ const p = (c-1)>>1; if (heap[p][0] <= heap[c][0]) break; [heap[p],heap[c]] = [heap[c],heap[p]]; c = p; } };
+  const pop = ()=>{ const top = heap[0], last = heap.pop(); if (heap.length){ heap[0] = last; let c = 0; for(;;){ const l = c*2+1, rr = l+1; let m = c; if (l<heap.length && heap[l][0]<heap[m][0]) m = l; if (rr<heap.length && heap[rr][0]<heap[m][0]) m = rr; if (m===c) break; [heap[m],heap[c]] = [heap[c],heap[m]]; c = m; } } return top; };
+  const ex = e[0], ey = e[1], h = i=>Math.hypot(i%gw-ex, ((i/gw)|0)-ey), soft = 0.75;
+  g[si] = 0; push(si, h(si)); let found = false, iter = 0;
+  while (heap.length && iter++ < 400000){ const [, i] = pop(); if (closed[i]) continue; closed[i] = 1; if (i === ei){ found = true; break; } const x = i%gw, y = (i/gw)|0;
+    for (let dy=-1; dy<=1; dy++) for (let dx=-1; dx<=1; dx++){ if (!dx && !dy) continue; const nx = x+dx, ny = y+dy; if (nx<0||ny<0||nx>=gw||ny>=n.gh) continue; const j = ny*gw+nx; if (closed[j]) continue; const c = n.clr[j]; if (c < r) continue;
+      const cost = (dx && dy ? Math.SQRT2 : 1)*(1 + 4*Math.max(0, soft - c)/soft), ng = g[i] + cost; if (ng < g[j]){ g[j] = ng; from[j] = i; push(j, ng + h(j)); } } }
+  if (!found) return null; const pts = []; for (let i=ei; i>=0; i=from[i]){ pts.push(toW(i%gw, (i/gw)|0)); if (i===si) break; } pts.reverse(); return pts; }
+/* line of sight with clearance r */
+function navLOS(p, q, r){ const d = Math.hypot(q[0]-p[0], q[1]-p[1]), n = Math.max(2, Math.ceil(d/0.05)); for (let i=0;i<=n;i++){ const t = i/n; if (clrAt(p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t) < r) return false; } return true; }
+/* string-pull, then a centripetal Catmull-Rom curve sampled every ~8 cm */
+function navSmooth(pts, r){ if (!pts || pts.length < 2) return pts; const key = [pts[0]]; let i = 0;
+  while (i < pts.length-1){ let j = pts.length-1; while (j > i+1 && !navLOS(pts[i], pts[j], r)) j--; key.push(pts[j]); i = j; }
+  // keep corners round: add points 0.35 m before and after each inner key point
+  const ctrl = [key[0]]; for (let k=1;k<key.length-1;k++){ const a = key[k-1], b = key[k], c = key[k+1], la = Math.hypot(b[0]-a[0],b[1]-a[1]), lc = Math.hypot(c[0]-b[0],c[1]-b[1]), u = Math.min(0.45, la*0.4), v = Math.min(0.45, lc*0.4);
+    ctrl.push([b[0]+(a[0]-b[0])/la*u, b[1]+(a[1]-b[1])/la*u], b, [b[0]+(c[0]-b[0])/lc*v, b[1]+(c[1]-b[1])/lc*v]); } ctrl.push(key[key.length-1]);
+  const out = [], P = k=>ctrl[Math.max(0, Math.min(ctrl.length-1, k))];
+  for (let k=0;k<ctrl.length-1;k++){ const p0 = P(k-1), p1 = P(k), p2 = P(k+1), p3 = P(k+2), L = Math.hypot(p2[0]-p1[0], p2[1]-p1[1]), n = Math.max(1, Math.ceil(L/0.08));
+    for (let s=0;s<n;s++){ const t = s/n, t2 = t*t, t3 = t2*t, f = (a,b,c,d)=>0.5*((2*b) + (-a+c)*t + (2*a-5*b+4*c-d)*t2 + (-a+3*b-3*c+d)*t3); const q = [f(p0[0],p1[0],p2[0],p3[0]), f(p0[1],p1[1],p2[1],p3[1])];
+      out.push(clrAt(q[0],q[1]) >= r*0.7 ? q : [p1[0]+(p2[0]-p1[0])*t, p1[1]+(p2[1]-p1[1])*t]); } }
+  out.push(ctrl[ctrl.length-1]); const acc = [0]; for (let k=1;k<out.length;k++) acc.push(acc[k-1] + Math.hypot(out[k][0]-out[k-1][0], out[k][1]-out[k-1][1])); out.len = acc[acc.length-1]; out.acc = acc; return out; }
+function pathAt(P, d){ const acc = P.acc; d = Math.max(0, Math.min(P.len, d)); let lo = 0, hi = acc.length-1; while (lo < hi-1){ const m = (lo+hi)>>1; if (acc[m] <= d) lo = m; else hi = m; }
+  const t = acc[hi]-acc[lo] > 1e-6 ? (d-acc[lo])/(acc[hi]-acc[lo]) : 0; return [P[lo][0]+(P[hi][0]-P[lo][0])*t, P[lo][1]+(P[hi][1]-P[lo][1])*t]; }
+/* the best standing spot in a room: far from walls and furniture, so a slow turn shows the whole room */
+function roomSpot(r){ const n = navBuild(); if (!n || !r) return null; const G = S.grid; let best = -1, bi = -1;
+  for (let i=0;i<n.gw*n.gh;i++){ if (G.lab[i] !== r.id) continue; const c = n.clr[i]; if (c > best){ best = c; bi = i; } }
+  if (bi < 0 || best < 0.22) return [r.cx, r.cz]; return toW(bi%n.gw, (bi/n.gw)|0); }
+/* the unit's main door: a door on an outside wall, with points just outside and just inside */
+function entrance(){ let best = null;
+  for (const p of PIECES){ if (!p.open || p.open.kind==='window') continue; const a = (p.a0+p.a1)/2, mx = p.X0+p.ux*a, mz = p.Z0+p.uz*a, nx = -p.uz, nz = p.ux;
+    for (const sg of [1,-1]){ const out = cellAt(mx+nx*sg*0.7, mz+nz*sg*0.7), inn = cellAt(mx-nx*sg*0.7, mz-nz*sg*0.7); if (out >= 0 || inn < 0) continue; const r = S.rooms[inn]; if (!r || r.hidden) continue;
+      const score = (p.open.kind==='door' ? 10 : 0) + ({corridor:4, living:3, majlis:3}[r.type]||0) + (p.a1-p.a0);
+      if (!best || score > best.score) best = {score, door:[mx,mz], out:[mx+nx*sg*2.6, mz+nz*sg*2.6], inn:[mx-nx*sg*1.1, mz-nz*sg*1.1], dir:[-nx*sg, -nz*sg], room:inn}; } }
+  return best; }
+const angDiff = (a,b)=>{ let d = b-a; while (d>Math.PI) d -= 2*Math.PI; while (d<-Math.PI) d += 2*Math.PI; return d; };
+const smooth5 = t=>t*t*t*(t*(t*6-15)+10);
+
+/* ---------- walking: analog joystick / keys, smooth velocity, slides along walls, tap to go with a real path ---------- */
+const WALK_R = 0.24;
+function stepWalk(dt){
+  const k = walk.keys, j = walk.joy || {x:0, y:0};
+  const kTurn = (k.ArrowLeft||k.a?1:0) - (k.ArrowRight||k.d?1:0), kMove = (k.ArrowUp||k.w?1:0) - (k.ArrowDown||k.s?1:0);
+  const jy = Math.abs(j.y) < 0.12 ? 0 : -j.y, jx = Math.abs(j.x) < 0.12 ? 0 : -j.x;
+  let tMove = kMove || Math.sign(jy)*Math.pow(Math.abs(jy), 1.4), tTurn = kTurn || Math.sign(jx)*Math.pow(Math.abs(jx), 1.6);
+  if (tMove || tTurn) walk.path = null;
+  // follow a tapped path
+  if (walk.path){ const P = walk.path; walk.pd = Math.min(P.len, (walk.pd||0) + dt*Math.min(1.25, 0.35 + (P.len - walk.pd)*0.8, 0.3 + walk.pd*1.5));
+    const p = pathAt(P, walk.pd), la = pathAt(P, Math.min(P.len, walk.pd + 0.9)); cam.position.x = p[0]; cam.position.z = p[1];
+    if (P.len - walk.pd > 0.25){ const ty = Math.atan2(-(la[0]-p[0]), -(la[1]-p[1])); walk.yaw += angDiff(walk.yaw, ty)*Math.min(1, dt*2.6); }
+    if (walk.pd >= P.len - 1e-3) walk.path = null; walk.v = 0; }
+  else {
+    walk.v = (walk.v||0) + (tMove*1.35 - (walk.v||0))*Math.min(1, dt*(tMove ? 4 : 7)); walk.w = (walk.w||0) + (tTurn*1.25 - (walk.w||0))*Math.min(1, dt*6);
+    walk.yaw += walk.w*dt; const sp = walk.v*dt;
+    if (Math.abs(sp) > 1e-5){ let dx = -Math.sin(walk.yaw)*sp, dz = -Math.cos(walk.yaw)*sp; const x = cam.position.x, z = cam.position.z, here = clrAt(x,z);
+      const ok = (X,Z)=>{ const c = clrAt(X,Z); return c >= WALK_R || c > here + 1e-4; }; // never trapped: moving away from an obstacle is always allowed
+      if (!ok(x+dx, z+dz)){ // slide: remove the part of the step that goes into the obstacle (gradient of the clearance field)
+        const e = 0.06, gx = clrAt(x+e,z) - clrAt(x-e,z), gz = clrAt(x,z+e) - clrAt(x,z-e), gl = Math.hypot(gx,gz);
+        if (gl > 1e-6){ const nx = gx/gl, nz = gz/gl, dn = dx*nx + dz*nz; if (dn < 0){ dx -= dn*nx; dz -= dn*nz; } }
+        if (!ok(x+dx, z+dz)){ if (ok(x+dx, z)) dz = 0; else if (ok(x, z+dz)) dx = 0; else { dx = dz = 0; walk.v *= 0.5; } } }
+      cam.position.x += dx; cam.position.z += dz; } }
+  const L = cellAt(cam.position.x, cam.position.z); if (L>=0 && L!==S.sel){ select(L,true); moveBulb(S.rooms[L]); }
+  cam.position.y = 1.58; cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
+}
+function walkTo(X,Z){ const P = navSmooth(navPath([cam.position.x, cam.position.z], [X,Z], WALK_R), WALK_R*0.95); if (P && P.len > 0.05){ walk.path = P; walk.pd = 0; } }
+
+/* ---------- cinematic tour: fly down to the front door, walk in, glide through every room, slow look around each ---------- */
+const tour = {on:false};
+const TOUR_SKIP = {corridor:1, store:1, other:1};
+function tourPlan(){
+  navBuild(); const ent = entrance(), rs = S.rooms.filter(r=>!r.hidden && r.area >= 2.2 && !TOUR_SKIP[r.type]);
+  const start = ent ? ent.inn : roomSpot(S.rooms[pickStart()]); if (!start) return null;
+  const legs = []; let cur = start, left = rs.slice(), guard = 0;
+  // the first room is the one the door opens into (or the living room), then always the nearest unvisited room by walking distance
+  while (left.length && guard++ < 20){ let best = null;
+    for (const r of left){ const spot = roomSpot(r), P = navPath(cur, spot, 0.3) || navPath(cur, spot, 0.24); if (!P) continue; const d = P.length*NAV.cm + (r.type==='bath' ? 2.5 : 0) - (legs.length===0 && ent && r.id===ent.room ? 99 : 0);
+      if (!best || d < best.d) best = {r, spot, P, d}; }
+    if (!best) break; left.splice(left.indexOf(best.r), 1); const P = navSmooth(best.P, 0.27); if (!P) continue;
+    // stop a little inside the room, like a visitor stepping in, so the slow look-around shows the whole room
+    let dIn = P.len; for (let k=0;k<P.length;k++) if (cellAt(P[k][0], P[k][1]) === best.r.id){ dIn = P.acc[k]; break; }
+    const small = best.r.area < 7, stop = Math.min(P.len, dIn + (small ? 0.45 : Math.max(0.8, Math.min(1.8, Math.sqrt(best.r.area)*0.38))));
+    P.stop = Math.max(0.3, stop); legs.push({r:best.r, P, spot:best.spot}); cur = pathAt(P, P.stop); }
+  return {ent, legs}; }
+function tourCap(t, sub){ let c = $('#tourCap'); if (!c){ c = document.createElement('div'); c.id = 'tourCap'; c.innerHTML = '<b></b><small></small><i><u></u></i>'; $('#view').parentNode.appendChild(c); }
+  if (t === null){ c.classList.remove('on'); return; } c.querySelector('b').textContent = t; c.querySelector('small').textContent = sub || ''; c.classList.add('on'); }
+function tourProg(f){ const u = document.querySelector('#tourCap u'); if (u) u.style.transform = 'scaleX(' + Math.max(0, Math.min(1, f)).toFixed(3) + ')'; }
+function startTour(){
+  if (!S.plan) return; if (ED.on) edClose(); const plan = tourPlan(); if (!plan || !plan.legs.length) return;
+  tour.on = true; tour.plan = plan; tour.i = -1; tour.seg = null; $('.stage').classList.add('touring'); walk.path = null;
+  document.querySelectorAll('.views button[data-v=tour]').forEach(b=>{ b.setAttribute('aria-pressed', true); b.querySelector('span').textContent = 'إيقاف'; b.querySelector('use').setAttribute('href','#i-stop'); });
+  hud('جولة تلقائية · المس الشاشة لتتجوّل بنفسك', 3500);
+  if (S.mode === 'walk') setMode('orbit');
+  // segment 1: aerial approach to the front door (walls still cut), then step inside
+  const ent = plan.ent, first = plan.legs[0].P[0], lookTo = ent ? ent.door : first;
+  const outP = ent ? ent.out : first, p1 = new THREE.Vector3(outP[0], 1.6, outP[1]);
+  const yaw1 = ent ? Math.atan2(-(ent.door[0]-outP[0]), -(ent.door[1]-outP[1])) : walk.yaw;
+  tour.total = plan.legs.reduce((a,l)=>a + l.P.len/0.55 + 9, 0) + 6; tour.done = 0;
+  tour.seg = {kind:'fly', t0:performance.now(), d:RM ? 1 : 6500, p0:cam.position.clone(), q0:cam.quaternion.clone(), p1, yaw1, ent};
+  tourCap('أهلاً بك', (S.title || 'نموذج الشقة') + ' · تصوّر فني'); }
+function stopTour(){ if (!tour.on) return; tour.on = false; tour.seg = null; $('.stage').classList.remove('touring'); tourCap(null);
+  if (S.mode === 'walk'){ walk.v = 0; walk.w = 0; walk.pitch = Math.max(-0.3, Math.min(0.3, walk.pitch)); }
+  else { ctl.enabled = true; const d = new THREE.Vector3(); cam.getWorldDirection(d); ctl.target.copy(cam.position).addScaledVector(d, 6); ctl.update(); }
+  document.querySelectorAll('.views button[data-v=tour]').forEach(b=>{ b.setAttribute('aria-pressed', false); b.querySelector('span').textContent = 'جولة'; b.querySelector('use').setAttribute('href','#i-play'); }); }
+const _q = new THREE.Quaternion(), _e = new THREE.Euler(0,0,0,'YXZ');
+function tourNext(now){ tour.i++; const L = tour.plan.legs[tour.i];
+  if (!L){ tour.seg = {kind:'out', t0:now, d:RM ? 1 : 900}; tourCap(null); return; }
+  tour.seg = {kind:'move', t0:now, L, d0:0}; tourCap(L.r.name, L.r.area.toFixed(0) + ' م²' + (L.r.dw ? ' · ' + L.r.dw.toFixed(1) + '×' + L.r.dh.toFixed(1) + ' م' : '')); }
+function stepTour(now, dt){ if (!tour.on || !tour.seg) return false; const g = tour.seg;
+  if (g.kind === 'fly'){ const t = Math.min(1, (now-g.t0)/g.d), e = smooth5(t);
+    // bezier: swing up and around to a high spot in front of the door, then descend to eye level, always framing the door
+    if (!g.C){ const dx = g.p1.x-(g.ent?g.ent.door[0]:g.p1.x), dz = g.p1.z-(g.ent?g.ent.door[1]:g.p1.z), n = Math.hypot(dx,dz)||1;
+      g.C = new THREE.Vector3(g.p1.x + dx/n*5, Math.max(6, g.p0.y*0.8), g.p1.z + dz/n*5);
+      g.look = g.ent ? new THREE.Vector3(g.ent.door[0], 1.25, g.ent.door[1]) : new THREE.Vector3(g.p1.x - Math.sin(g.yaw1), 1.4, g.p1.z - Math.cos(g.yaw1)); }
+    const u = 1-e, p = g.p0.clone().multiplyScalar(u*u).addScaledVector(g.C, 2*u*e).addScaledVector(g.p1, e*e); cam.position.copy(p);
+    const m = new THREE.Matrix4().lookAt(p, g.look, new THREE.Vector3(0,1,0)); _q.setFromRotationMatrix(m);
+    _e.set(-0.04, g.yaw1, 0); const qf = new THREE.Quaternion().setFromEuler(_e); _q.slerp(qf, smooth5(Math.max(0, (t-0.75)/0.25)));
+    cam.quaternion.copy(g.q0).slerp(_q, smooth5(Math.min(1, t*2.2)));
+    tour.done = t*6; tourProg(tour.done/tour.total);
+    if (t >= 1){ walk.yaw = g.yaw1; walk.pitch = -0.04; fade(()=>{ setMode('walk'); cam.position.set(g.p1.x, 1.58, g.p1.z); cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
+        const L0 = tour.plan.legs[0], st = g.ent ? navSmooth(navPath([g.p1.x, g.p1.z], L0.P[0], 0.22), 0.22) : null; // step in through the door
+        if (st && st.len > 0.2){ tour.seg = {kind:'move', t0:performance.now(), L:{P:st, r:S.rooms[g.ent.room], enter:true}, d0:0}; } else tourNext(performance.now()); }); tour.seg = {kind:'wait'}; }
+    return true; }
+  if (g.kind === 'wait') return true;
+  if (g.kind === 'move'){ const P = g.L.P, v = 0.55, END = P.stop || P.len; // metres per second, eased at both ends
+    const ramp = Math.min(1, g.d0/0.7, (END - g.d0)/0.9 + 0.25); g.d0 = Math.min(END, g.d0 + dt*v*Math.max(0.28, ramp));
+    const p = pathAt(P, g.d0), ahead = pathAt(P, Math.min(P.len, g.d0 + 1.4)); cam.position.set(p[0], 1.58, p[1]);
+    let tx = ahead[0]-p[0], tz = ahead[1]-p[1]; if (END - g.d0 < 1.6 && !g.L.enter){ const c = [g.L.r.cx, g.L.r.cz], w = 1 - (END - g.d0)/1.6; tx = tx*(1-w) + (c[0]-p[0])*w; tz = tz*(1-w) + (c[1]-p[1])*w; }
+    if (Math.hypot(tx,tz) > 0.05) walk.yaw += angDiff(walk.yaw, Math.atan2(-tx, -tz))*Math.min(1, dt*1.6);
+    walk.pitch += (-0.06 - walk.pitch)*Math.min(1, dt*2); cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
+    const L = cellAt(p[0], p[1]); if (L>=0 && L!==S.sel){ select(L,true); moveBulb(S.rooms[L]); }
+    tour.done += dt; tourProg(tour.done/tour.total);
+    if (g.d0 >= END - 1e-3){ if (g.L.enter) tourNext(now); else { const c = [g.L.r.cx - p[0], g.L.r.cz - p[1]], base = Math.hypot(c[0],c[1]) > 0.6 ? Math.atan2(-c[0], -c[1]) : walk.yaw;
+      tour.seg = {kind:'look', t0:now, y0:walk.yaw, base, d:RM ? 1500 : (g.L.r.area < 7 ? 6000 : 8000), A:g.L.r.area < 7 ? 0.7 : 0.95}; } }
+    return true; }
+  if (g.kind === 'look'){ const t = Math.min(1, (now-g.t0)/g.d), settle = smooth5(Math.min(1, t*5)); // turn to face the room, then sweep left, right and back
+    walk.yaw = g.y0 + angDiff(g.y0, g.base)*settle + g.A*Math.sin(2*Math.PI*smooth5(t))*Math.min(1, t*4); walk.pitch = -0.06 - Math.sin(Math.PI*t)*0.05; cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
+    tour.done += dt; tourProg(tour.done/tour.total); if (t >= 1) tourNext(now); return true; }
+  if (g.kind === 'out'){ stopTour(); fade(()=>setMode('orbit')); return true; }
+  return false; }
+function fade(fn){ const f = $('#fade'); if (RM || !f){ fn(); return; } f.classList.add('on'); setTimeout(()=>{ fn(); f.classList.remove('on'); }, 300); }
+/* eye-level field of view: about 75 degrees across on landscape screens; on portrait phones widen it so a room still fits */
+function walkFov(noUpd){ const a = cam.aspect || 1, h = 75*Math.PI/180; cam.fov = Math.max(62, Math.min(104, 2*Math.atan(Math.tan(h/2)/a)*180/Math.PI)); if (!noUpd) cam.updateProjectionMatrix(); }
 
 /* ===================== reading pipeline ===================== */
 function msg(el, text, cls){ const m = $(el); if (!m) return; m.textContent = text; m.className = 'msg' + (cls?' '+cls:''); }
@@ -1962,7 +2165,7 @@ function select(id, quiet){
 }
 function renderClientRooms(){ const host = $('#cRooms'); if (!host) return; host.innerHTML = '';
   S.rooms.filter(r=>!r.hidden && r.type!=='corridor' && r.area>=1.5).sort((a,b)=>b.area-a.area).forEach(r=>{ const b = document.createElement('button'); b.className='chip'; b.dataset.id=r.id; b.setAttribute('aria-pressed', r.id===S.sel); const i = document.createElement('i'); i.style.cssText = 'width:8px;height:8px;border-radius:50%;background:'+r.color; const n = document.createElement('b'); n.textContent = r.name; const a = document.createElement('small'); a.textContent = r.area.toFixed(0) + ' م²'; b.append(i, n, a);
-    b.addEventListener('click', ()=>{ stopTour(); if (S.mode==='walk') fade(()=>enterRoom(r)); else { select(r.id); focusRoom(r); } }); host.appendChild(b); }); }
+    b.addEventListener('click', ()=>{ stopTour(); if (S.mode==='walk'){ const sp = roomSpot(r); if (sp) walkTo(sp[0], sp[1]); else fade(()=>enterRoom(r)); } else { select(r.id); focusRoom(r); } }); host.appendChild(b); }); }
 function writePrompt(){ if (!$('#prompt')) return;
   const r = S.rooms[S.sel]; if (!r) return; const st = STYLES[S.style];
   const wins = PIECES.filter(p=>p.open && p.open.kind==='window').filter(p=>{ const a=(p.a0+p.a1)/2, X=p.X0+p.ux*a, Z=p.Z0+p.uz*a; return [[0.35,0],[-0.35,0],[0,0.35],[0,-0.35]].some(([dx,dz])=>cellAt(X+dx,Z+dz)===r.id); }).length;
@@ -2252,7 +2455,7 @@ async function loadImageFile(file){
   if (!file || !/^image\//.test(file.type)){ msg('#aiMsg', 'الملف ليس صورة ولا PDF. ارفع صورة المخطط (PNG أو JPG) أو ملف PDF.', 'warn'); return false; }
   if (!window.KON_VIEWER && typeof PJ !== 'undefined') PJ.editing = null; S.verified = false; const ok = $('#okCheck'); if (ok) ok.checked = false;
   return new Promise(resolve=>{
-  const img0 = new Image(); img0.onload = ()=>{ const img = normalizePlan(img0); const wasSample = S.sample >= 0; setThumb(img.src || img.toDataURL('image/jpeg', .85)); S.img = img; S.sample = -1; S.id = null; S.labels = []; S.renders = []; S.aiTotal = 0; if (wasSample || !S.plan){ S.title = ''; $('#title').value = ''; } $('#link').hidden = true;
+  const img0 = new Image(); img0.onload = ()=>{ const img = normalizePlan(img0); const wasSample = S.sample >= 0; setThumb(img.src || img.toDataURL('image/jpeg', .85)); S.img = img; S.sample = -1; S.id = null; S.labels = []; S.renders = []; S.aiTotal = 0; S.facts = null; if (typeof renderFacts==='function') renderFacts(); if (wasSample || !S.plan){ S.title = ''; $('#title').value = ''; } $('#link').hidden = true;
     try { runRead(false); estimateScale(); newModel();
       if (caps.ready && caps.sample === undefined){ msg('#aiMsg', 'يتصل بـ Claude…'); Promise.resolve(caps.ready).catch(()=>{}).then(()=>{ if (caps.sample) aiRead(true).then(ok=>resolve(!!ok), ()=>resolve(false)); else resolve(true); }); return; }
       if (caps.sample){ aiRead(true).then(ok=>resolve(!!ok), ()=>resolve(false)); return; }
@@ -2264,14 +2467,14 @@ async function loadImageFile(file){
 /* ===================== save, share, export ===================== */
 const r1 = v => Math.round(v*10)/10;
 function modelData(){
-  return {v:3, title:S.title, client:S.client, wa:S.wa, W:S.W, H:S.H, T:S.T, cs:S.cs, style:S.style, lt:S.light, sx:S.sx?1:0, cut:S.cut, wallH:S.wallH, furn:S.furn, close:S.close, sk:S.scaleKind, ss:S.scaleSrc, ta:S.aiTotal > 0 ? Math.round(S.aiTotal*10)/10 : undefined,
+  return {v:3, title:S.title, client:S.client, wa:S.wa, W:S.W, H:S.H, T:S.T, cs:S.cs, style:S.style, lt:S.light, sx:S.sx?1:0, cut:S.cut, wallH:S.wallH, furn:S.furn, close:S.close, sk:S.scaleKind, ss:S.scaleSrc, ta:S.aiTotal > 0 ? Math.round(S.aiTotal*10)/10 : undefined, fx:S.facts ? {u:S.facts.unit, f:S.facts.feat, p:S.facts.showPrice ? S.facts.price : undefined} : undefined,
     ag:S.plan.ai?1:0, walls:S.plan.walls.map(w=>[w.id, r1(w.x1), r1(w.y1), r1(w.x2), r1(w.y2), r1(w.t)]), openings:S.plan.openings.map(o=>[o.wall, r1(o.a), r1(o.b), o.kind[0]]),
     labels:S.labels.map(L=>[r1(L.x), r1(L.y), L.name, L.type, L.hidden?1:0]), pr:packRenders(), created:new Date().toISOString()};
 }
 function loadModel(m){
   if (!m || m.v !== 3 || !Array.isArray(m.walls)) throw new Error('old model');
   S.W = m.W; S.H = m.H; S.T = m.T || 8; S.cs = m.cs; S.style = STYLES[m.style] ? m.style : 'modern'; S.cut = m.cut || 1.6; S.wallH = m.wallH || 3; S.furn = m.furn !== false; S.close = m.close || 4; S.light = m.lt==='eve' ? 'eve' : 'day'; S.sx = m.sx !== 0;
-  S.title = m.title || ''; S.client = m.client || ''; S.wa = m.wa || ''; S.scaleKind = m.sk || 'saved'; S.scaleSrc = m.ss || 'محفوظ'; S.aiTotal = +m.ta > 0 ? +m.ta : 0; S.R = null; S.img = null; S.ms = 0;
+  S.title = m.title || ''; S.client = m.client || ''; S.wa = m.wa || ''; S.scaleKind = m.sk || 'saved'; S.scaleSrc = m.ss || 'محفوظ'; S.aiTotal = +m.ta > 0 ? +m.ta : 0; S.facts = m.fx && typeof m.fx === 'object' ? {unit:String(m.fx.u||'').slice(0,80), feat:(Array.isArray(m.fx.f) ? m.fx.f : []).map(x=>String(x).slice(0,40)).slice(0,12), price:+m.fx.p > 0 ? +m.fx.p : null, showPrice:+m.fx.p > 0} : null; S.R = null; S.img = null; S.ms = 0;
   S.plan = {ai:m.ag?1:0, walls:m.walls.map(a=>({id:a[0], x1:a[1], y1:a[2], x2:a[3], y2:a[4], t:a[5]})), openings:(m.openings||[]).map((a,i)=>({id:i, wall:a[0], a:a[1], b:a[2], kind:a[3]==='d'?'door':a[3]==='w'?'window':'open'}))};
   S.labels = (m.labels||[]).map(a=>({x:a[0], y:a[1], name:String(a[2]||''), type:TYPES[a[3]]?a[3]:'other', hidden:!!a[4]}));
   S.renders = unpackRenders(m.pr);
@@ -2340,7 +2543,12 @@ function clientMode(demo){
   $('#cTitle').textContent = t; $('#cDev').textContent = dev; $('#cfArea').textContent = A; $('#cfBed').textContent = bed; $('#cfBath').textContent = bath;
   const nb = n=>n===1?'غرفة نوم واحدة':n===2?'غرفتا نوم':n+' غرف نوم', nt = n=>n===1?'دورة مياه واحدة':n===2?'دورتا مياه':n+' دورات مياه';
   $('#cFacts').textContent = A + ' م² · ' + nb(bed) + ' · ' + nt(bath);
-  $('#spTitle').textContent = t; $('#spDev').textContent = dev; $('#spFacts').textContent = A + ' م² تقريباً · ' + nb(bed) + ' · ' + nt(bath) + (demo ? ' · نموذج تجريبي' : '');
+  { const fx = S.facts, price = fx && fx.showPrice && fx.price ? Number(fx.price).toLocaleString('en-US') + ' ر.س' : '';
+    if (price) $('#cFacts').textContent += ' · ' + price;
+    let fe = $('#spFeat'); if (!fe){ fe = document.createElement('div'); fe.id = 'spFeat'; fe.className = 'spfeat'; $('#spFacts').after(fe); } fe.textContent = '';
+    if (price){ const b = document.createElement('b'); b.className = 'sppr'; b.textContent = price; fe.appendChild(b); }
+    (fx && fx.feat || []).slice(0, 8).forEach(t=>{ const i = document.createElement('i'); i.textContent = t; fe.appendChild(i); }); fe.hidden = !fe.childNodes.length; }
+  $('#spTitle').textContent = t; $('#spDev').textContent = dev; $('#spFacts').textContent = A + (S.aiTotal > 0 ? ' م² · ' : ' م² تقريباً · ') + nb(bed) + ' · ' + nt(bath) + (demo ? ' · نموذج تجريبي' : '');
   const wa = String(S.wa||'').replace(/\D/g,''); if (wa.length >= 9){ const a = $('#cWA'); a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('السلام عليكم، شاهدت نموذج «' + t + '» ثلاثي الأبعاد وأرغب بمعرفة التفاصيل.'); a.hidden = false; }
   if (!S.sx){ $('#styles').hidden = true; document.querySelector('.tb .sep').hidden = true; }
   if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) $('#cFull').hidden = true;
@@ -2430,7 +2638,7 @@ async function boot(){
         db.doc('models/'+hash.slice(2)).get().then(d=>{ clearTimeout(t); if (!d.exists){ $('#empty').textContent = 'هذا النموذج غير موجود.'; loadSample(0); return; } S.id = hash.slice(2); loadModel(d.data()); clientMode(); }).catch(()=>{ clearTimeout(t); $('#empty').textContent = 'تعذّر فتح النموذج.'; loadSample(0); }); } });
   } else if (want) loadSample(0);
 }
-window.__kon = {S, ED, build, renderStyles, dbg:()=>({M, scene, R, FURN, cam, blocked}), clientLink, unpackModel, startTour, stopTour, setLight, makeLink, setMode, select, recompute, newModel, loadSample, clientHTML, arHTML, glb, modelData, loadModel, aiRead, caps, focusRoom:id=>focusRoom(S.rooms[id]), enterRoom:id=>enterRoom(S.rooms[id]), setScaleTo};
+window.__kon = {tourState:()=>({legs:tour.plan && tour.plan.legs.map(l=>l.r.name+' '+l.P.len.toFixed(1)), ent:!!(tour.plan && tour.plan.ent)}), tourNow:()=>({on:tour.on, kind:tour.seg && tour.seg.kind, mode:S.mode, room:S.sel>=0 && S.rooms[S.sel] ? S.rooms[S.sel].name : '', clr:+clrAt(cam.position.x, cam.position.z, true).toFixed(2), x:+cam.position.x.toFixed(2), z:+cam.position.z.toFixed(2)}), S, ED, build, renderStyles, dbg:()=>({M, scene, R, FURN, cam, blocked}), clientLink, unpackModel, startTour, stopTour, setLight, makeLink, setMode, select, recompute, newModel, loadSample, clientHTML, arHTML, glb, modelData, loadModel, aiRead, caps, focusRoom:id=>focusRoom(S.rooms[id]), enterRoom:id=>enterRoom(S.rooms[id]), setScaleTo};
 document.addEventListener('DOMContentLoaded', ()=>{
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click', ()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected', x===b)); const off = b.dataset.tab==='offer';
     if (off){ if (ED.on) setMode('orbit'); try { R.render(scene,cam); const sh = $('#shot'); if (sh) sh.style.backgroundImage = 'url("' + R.domElement.toDataURL('image/jpeg',.88) + '")'; } catch(e){} }
@@ -2509,7 +2717,8 @@ const AI_PROMPT = [
   '{"rooms":[{"name_ar":"المجلس","type":"majlis","rects":[[12.5,10.0,40.2,35.5]],"dims_m":[4.2,3.6]}],',
   ' "doors":[{"x":40.2,"y":20.0,"w_m":0.9,"kind":"door"}],',
   ' "windows":[{"x":25.0,"y":10.0,"w_m":1.5}],',
-  ' "total_m2":165,"est_m2":null,"other_plans":0,"confidence":0.8}',
+  ' "total_m2":165,"est_m2":null,"other_plans":0,"confidence":0.8,',
+  ' "facts":{"unit":"نموذج D داخلية","developer":"DEAL","area_m2":81,"bedrooms":2,"bathrooms":2,"features":["صالة معيشة","مطبخ","دخول ذكي","تكييف سبليت","خزانات مستقلة","موقف خاص"],"price_sar":285000}}',
   '',
   'Rules:',
   '- rooms: EVERY enclosed space of the building: majlis, living, dining, kitchen, bedrooms, bathrooms/WC, maid room, laundry, store/closet, corridor, hall/entrance lobby, stairs, balcony/terrace. Missing a space leaves a hole in the model.',
@@ -2519,6 +2728,7 @@ const AI_PROMPT = [
   '- dims_m: the room size printed on the plan, in metres, [size along x, size along y]. Convert cm, mm and feet-inches (12\'6" = 3.81). Only when the printed number spans that room from wall to wall; if it measures only part of the room (e.g. the sitting area of a larger hall) or only one side is printed, give null.',
   '- doors: the centre of EVERY door or opening, placed on the wall line it sits in. kind: "door", "entrance" (main door of the unit) or "open" (a wide opening with no door, e.g. a kitchen or dining area open to the living room, or an arch). w_m: its width in metres (typical 0.8-1.0, entrance 1.0-1.4).',
   '- windows: the centre of every window on an outside wall, with w_m its width in metres.',
+  '- facts: everything printed on the page about the unit, copied exactly (Arabic as printed): unit name/type, developer or brand, advertised area, number of bedrooms and bathrooms, the feature list, and the price in SAR as a number. Use null (or []) for anything not printed. Never guess a price.',
   '- total_m2: the total area if printed anywhere, else null. est_m2: if no room size and no total area is printed, your best estimate of the internal area from door widths (~0.9 m), beds (~2 m long) and other furniture; else null. confidence: 0-1, how sure you are of the geometry.'
 ].join('\n');
 
@@ -2537,6 +2747,7 @@ async function aiRead(auto){
       catch(e){ if (e && (e.code==='not_granted' || e.code==='rate_limited')) throw e; return await caps.sample.json(prompt, {images:[img], modelTier:'default'}); } };
     let out = aiNorm(await ask(AI_PROMPT, await aiImage(maxB)));
     if (!(out && Array.isArray(out.rooms) && out.rooms.length)) throw {code:'empty'};
+    const facts0 = out.facts;
     // second look, zoomed on the building: Claude checks its own reading drawn over the plan and corrects it
     AIK.stage = 2; const box = aiBox(out), good = o => o && Array.isArray(o.rooms) && o.rooms.length >= Math.max(1, out.rooms.length*0.6);
     try { const prev = box ? toCrop(out, box) : out, z = aiNorm(await ask(AI_CHECK + JSON.stringify(prev) + '\n\n' + AI_PROMPT + (box ? ZOOM_NOTE : ''), await aiImage(maxB, prev, box)));
@@ -2546,7 +2757,7 @@ async function aiRead(auto){
     if (mm.list.length && mm.list.length >= Math.max(1, mm.n*0.2)){ AIK.stage = 3;
       try { const b2 = aiBox(out), prev = b2 ? toCrop(out, b2) : out, z = aiNorm(await ask(AI_FIX + mm.list.join('\n') + '\n\nCurrent reading:\n' + JSON.stringify(prev) + '\n\n' + AI_PROMPT + (b2 ? ZOOM_NOTE : ''), await aiImage(maxB, prev, b2)));
         if (good(z)){ const cand = b2 ? fromCrop(z, b2) : z; if (aiMismatch(cand).list.length <= mm.list.length) out = cand; } } catch(e){ if (e && e.code==='not_granted') throw e; } }
-    AIK.stage = 0; AIK.last = out; S.aiOK = true;
+    AIK.stage = 0; if (!out.facts && facts0) out.facts = facts0; if (!aiNum(out.total_m2) && facts0 && aiNum(facts0.area_m2)) out.total_m2 = facts0.area_m2; AIK.last = out; S.aiOK = true;
     const res = applyAI(out);
     msg('#aiMsg', res.note, res.ok ? 'ok' : 'warn'); ok = true;
   } catch(e){ console.warn(e);
@@ -2741,7 +2952,7 @@ function unreachable(){
 function applyAI(out){
   const A = aiParse(out);
   if (A.rooms.length < 1) return {ok:false, note:'لم يجد Claude غرفاً واضحة في الصورة. ارفع صورة المخطط فقط (بدون صفحة الإعلان كاملة) أو صحّح من «تحرير».'};
-  S.aiTotal = +A.total || 0; const G = aiPlan(A), agree = cvAgreement(G), cvRooms = S.rooms.length, keepCV = agree >= 0.8 && cvRooms <= G.rooms*1.25 && S.plan.openings.some(o=>o.kind==='door');
+  S.aiTotal = +A.total || 0; applyFacts(out && out.facts); const G = aiPlan(A), agree = cvAgreement(G), cvRooms = S.rooms.length, keepCV = agree >= 0.8 && cvRooms <= G.rooms*1.25 && S.plan.openings.some(o=>o.kind==='door');
   const useAI = () => { S.T = G.tI; S.plan = G.plan; S.labels = G.labels; S.cs = G.cs; S.scaleKind = G.kind; S.scaleSrc = G.scaleSrc; recompute(); S.readPath = 'ai'; };
   if (keepCV){ // the local read matches Claude's rooms closely: keep its precise walls, use Claude's names and scale, unless a room cannot be walked into
     const keep = {plan:S.plan, T:S.T}; S.labels = G.labels; S.cs = G.cs; S.scaleKind = G.kind; S.scaleSrc = G.scaleSrc; recompute(); S.readPath = 'cv';
@@ -2757,6 +2968,22 @@ function applyAI(out){
   if (A.conf !== null && A.conf < 0.5) note += ' الصورة غير واضحة: راجع الجدران من «تحرير».';
   return {ok:true, note: note + ' راجع القائمة قبل الإرسال.'};
 }
+
+/* brochure facts (unit name, developer, area, rooms, features, price) -> the unit's details; the operator confirms them in step 2 */
+function applyFacts(f){ if (!f || typeof f !== 'object') { S.facts = null; renderFacts(); return; } const str = v => typeof v === 'string' ? v.trim().slice(0, 80) : '', n = v => aiNum(v) && v > 0 ? v : null;
+  S.facts = {unit:str(f.unit), dev:str(f.developer), area:n(f.area_m2), bed:n(f.bedrooms), bath:n(f.bathrooms), feat:(Array.isArray(f.features) ? f.features : []).map(str).filter(Boolean).slice(0, 12), price:n(f.price_sar), showPrice:false};
+  if (!S.title && S.facts.unit){ S.title = S.facts.unit; $('#title').value = S.title; }
+  if (!S.client && S.facts.dev){ S.client = S.facts.dev; $('#client').value = S.client; }
+  renderFacts(); }
+function renderFacts(){ const host = $('#facts'); if (!host) return; const f = S.facts; host.hidden = !f; if (!f) return; host.textContent = '';
+  const h = document.createElement('b'); h.textContent = 'بيانات النشرة كما قرأها Claude'; host.appendChild(h);
+  const row = (label, val) => { if (val === null || val === '' || val === undefined) return; const d = document.createElement('div'); d.className = 'fr'; const a = document.createElement('span'); a.textContent = label; const v = document.createElement('em'); v.textContent = val; d.append(a, v); host.appendChild(d); };
+  row('الوحدة', f.unit); row('المطوّر', f.dev); row('المساحة المعلنة', f.area ? f.area + ' م²' : null); row('غرف النوم', f.bed); row('دورات المياه', f.bath);
+  if (f.feat.length){ const d = document.createElement('div'); d.className = 'ft'; f.feat.forEach(t=>{ const c = document.createElement('i'); c.textContent = t; d.appendChild(c); }); host.appendChild(d); }
+  const pr = document.createElement('label'); pr.className = 'fp'; pr.innerHTML = '<span>السعر</span><input type="number" inputmode="numeric" min="0" step="1000"><small>ر.س</small><span class="tg"><input type="checkbox"> يظهر للعميل</span>';
+  const pi = pr.querySelector('input[type=number]'), pc = pr.querySelector('input[type=checkbox]'); pi.value = f.price || ''; pc.checked = !!f.showPrice;
+  pi.addEventListener('input', ()=>{ f.price = +pi.value > 0 ? +pi.value : null; refreshLink(); }); pc.addEventListener('change', ()=>{ f.showPrice = pc.checked; refreshLink(); }); host.appendChild(pr);
+  const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'تُعرض المميزات في رابط العميل. السعر لا يظهر إلا إذا فعّلت «يظهر للعميل».'; host.appendChild(p); }
 
 /* ===================== «صور واقعية»: AI photo-quality renders of the live 3D views ===================== */
 // The live 3D model stays the base layer. Each chosen view (one overhead + the main rooms) is captured from the
