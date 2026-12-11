@@ -8,10 +8,12 @@ export const config = { maxDuration: 300 }
 export default async function handler(req, res) {
   if (!signedIn(req)) return send(res, 401, { code: 'not_granted', message: 'sign in' })
   const tk = auth(req)
-  if (req.method === 'GET') return send(res, 200, { ok: !!tk, images: true, maxImageBytes: 2400000 })
+  // AI_ENABLED=1 is set once the Vercel team has AI Gateway credit (the free tier cannot call Claude models).
+  const on = !!tk && process.env.AI_ENABLED === '1'
+  if (req.method === 'GET') return send(res, 200, { ok: on, images: true, maxImageBytes: 2400000 })
   if (req.method !== 'POST') return send(res, 405, { error: 'method' })
   if (!sameOrigin(req)) return send(res, 403, { code: 'not_granted' })
-  if (!tk) return send(res, 503, { code: 'not_granted', message: 'AI is not set up on this site' })
+  if (!on) return send(res, 503, { code: 'not_granted', message: 'AI is not set up on this site' })
   let q
   try { q = await body(req, 4400000) } catch (e) { return send(res, 413, { code: 'too_large', message: 'image too large' }) }
   const msgs = (Array.isArray(q.input) ? q.input : [{ role: 'user', content: String(q.input || '') }])
