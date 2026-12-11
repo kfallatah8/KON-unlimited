@@ -3,6 +3,10 @@
 // Daily safety copy: the first change of each document each day (KSA date) keeps its previous version under backup/.
 import { put, get, list, del } from '@vercel/blob'
 import { signedIn, sameOrigin, send, body } from './_auth.js'
+// Public pages (open without the team code) may only do what is listed here: read some collections, add one doc per visitor id to others.
+const PUBLIC = { junior: { read: ['votes'], write: ['votes', 'booking', 'orders', 'party'] } }
+const VID = /^u[a-z0-9]{6,40}$/
+const CACHE = new Map()
 const ENV = process.env.VERCEL_ENV === 'production' ? 'prod' : 'preview'
 const SEG = /^[\w؀-ۿ.@-]{1,120}$/
 const NS = /^[a-z0-9-]{1,40}$/
@@ -38,19 +42,36 @@ async function readCollection(ns, s) {
 }
 export default async function handler(req, res) {
   try {
-    if (!signedIn(req)) return send(res, 401, { error: 'signin' })
+    const team = signedIn(req)
     if (req.method === 'GET') {
       const u = new URL(req.url, 'http://x'), ns = u.searchParams.get('ns'), s = parts(ns, u.searchParams.get('path'))
       if (!s) return send(res, 400, { error: 'path' })
+      if (!team) {
+        const pub = PUBLIC[ns]
+        if (!pub || s.length !== 1 || !pub.read.includes(s[0])) return send(res, 401, { error: 'signin' })
+        const ck = ns + '/' + s[0], hit = CACHE.get(ck)
+        let docs
+        if (hit && Date.now() - hit.t < 30000) docs = hit.docs
+        else { docs = await readCollection(ns, s); CACHE.set(ck, { t: Date.now(), docs }) }
+        res.setHeader('Content-Type', 'application/json; charset=utf-8')
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60')
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+        return res.end(JSON.stringify({ docs }))
+      }
       if (s.length % 2 === 1) return send(res, 200, { docs: await readCollection(ns, s) })
       const v = await readBlob(key(ns, s))
       return send(res, 200, v ? { exists: true, data: v.data, t: v.t } : { exists: false })
     }
     if (req.method === 'POST') {
       if (!sameOrigin(req)) return send(res, 403, { error: 'origin' })
-      const { ns, path, op, data } = await body(req, 4000000)
+      const { ns, path, op, data } = await body(req, team ? 4000000 : 8000)
       const s = parts(ns, path)
       if (!s || s.length % 2) return send(res, 400, { error: 'path' })
+      if (!team) {
+        const pub = PUBLIC[ns]
+        if (!pub || s.length !== 2 || !pub.write.includes(s[0]) || !VID.test(s[1]) || op !== 'set') return send(res, 401, { error: 'signin' })
+        CACHE.delete(ns + '/' + s[0])
+      }
       const k = key(ns, s)
       const prev = await readBlob(k)
       if (prev) { try { await put(`backup/${ENV}/${day()}/${k}`, JSON.stringify(prev), { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: false }) } catch {} }

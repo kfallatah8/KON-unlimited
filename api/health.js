@@ -1,18 +1,18 @@
 // Owner check, no sign-in needed and nothing private in the answer: can the site decrypt its pages, write+read shared data, and reach Claude?
-import crypto from 'node:crypto'
-import fs from 'node:fs'
-import path from 'node:path'
 import { put, get, del } from '@vercel/blob'
 import { send } from './_auth.js'
+import { open } from './serve.js'
 export const config = { maxDuration: 60 }
 export default async function handler(req, res) {
   const out = { bundle: false, data: false, ai: false, team_code_set: !!process.env.TEAM_CODE }
   try {
-    const b = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'bundle.enc'), 'utf8'))
-    const d = crypto.createDecipheriv('aes-256-gcm', Buffer.from(process.env.HUB_KEY, 'hex'), Buffer.from(b.iv, 'base64'))
-    d.setAuthTag(Buffer.from(b.tag, 'base64'))
-    const files = JSON.parse(Buffer.concat([d.update(Buffer.from(b.data, 'base64')), d.final()]).toString('utf8'))
-    out.bundle = true; out.pages = Object.keys(JSON.parse(files['_manifest.json']).pages).length
+    const core = open('core'), man = JSON.parse(core['_manifest.json']).pages
+    out.pages = Object.keys(man).length
+    const ids = Object.values(man).map(p => p.f).filter(Boolean)
+    let okn = 0
+    const full = new URL(req.url, 'http://x').searchParams.has('full')
+    for (const f of full ? ids : ids.slice(0, 1)) { try { open(f); okn++ } catch {} }
+    out.bundle = okn === (full ? ids.length : 1); if (full) out.pages_ok = okn + 1
   } catch (e) { out.bundle_error = String(e.message).slice(0, 80) }
   try {
     const k = 'health/' + Date.now() + '.json'

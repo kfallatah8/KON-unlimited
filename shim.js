@@ -2,7 +2,7 @@
    db -> /api/db (shared team data, per page), sample -> /api/sample (Claude via Vercel AI Gateway), downloads -> browser download.
    Anything else (connectors, rooms...) resolves null, exactly like an artifact opened where a capability is not available. */
 (function () {
-  const H = window.KON_HUB || {}, NS = H.ns || 'site', TEAM = !!H.team
+  const H = window.KON_HUB || {}, NS = H.ns || 'site', TEAM = !!H.team, PUB = !!H.pubdb
   const later = v => new Promise(r => setTimeout(() => r(v), 0))
   const clone = v => v == null ? v : JSON.parse(JSON.stringify(v))
   const err = (code, message) => Object.assign(new Error(message || code), { code })
@@ -62,7 +62,7 @@
     subs.add(s)
     const tick = () => pull().then(() => s.fire(), e => onErr && onErr(e))
     tick()
-    const t = setInterval(() => { if (!document.hidden) tick() }, 15000)
+    const t = setInterval(() => { if (!document.hidden) tick() }, TEAM ? 15000 : 60000)
     const vis = () => { if (!document.hidden) tick() }
     document.addEventListener('visibilitychange', vis)
     return () => { alive = false; subs.delete(s); clearInterval(t); document.removeEventListener('visibilitychange', vis) }
@@ -136,7 +136,7 @@
     let v = null
     if (name === 'downloads') v = later(downloads)
     else if (name === 'user') v = later(user)
-    else if (name === 'db') v = later(TEAM ? db : null)
+    else if (name === 'db') v = later(TEAM || PUB ? db : null)
     else if (name === 'sample') v = TEAM ? fetch('/api/sample', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.ok) return null; LIM = { images: true, maxImageBytes: j.maxImageBytes }; return sample }).catch(() => null) : later(null)
     else v = later(null)
     return (memo[name] = v)
