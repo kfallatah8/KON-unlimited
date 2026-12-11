@@ -1,0 +1,23 @@
+{
+  "git": { "deploymentEnabled": false },
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "functions": {
+    "api/serve.js": { "includeFiles": "bundle.enc", "memory": 1024 },
+    "api/sample.js": { "maxDuration": 300 }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/:path*" },
+    { "source": "/", "destination": "/api/serve?p=home" },
+    { "source": "/:path*", "destination": "/api/serve?p=:path*" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "same-origin" }
+    ] }
+  ]
+}
