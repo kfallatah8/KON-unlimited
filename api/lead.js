@@ -1,6 +1,7 @@
 // POST /api/lead: a visitor finished a flow (diagnosis, talent, company, solution request) or booked.
 // Saves the lead durably, then alerts khalid. The visitor's flow never waits on it.
 import { clean, notify, store } from './_lib/leads.js'
+import { toCrm } from './_lib/crm.js'
 
 const ALLOWED = /^(https:\/\/([a-z0-9-]+\.)*(kon-unlimited\.com|kon\.sa)|https:\/\/konunlimited[a-z0-9-]*\.vercel\.app|http:\/\/localhost(:\d+)?)$/
 
@@ -29,7 +30,10 @@ export default async function handler(req, res) {
     rec = { id: `nostore-${Date.now()}`, at: new Date().toISOString(), ...lead }
     console.error('KON_LEAD_FALLBACK', JSON.stringify(rec))
   }
-  const sent = await notify(rec)
+  // Into the team CRM: real leads from the live site, plus the self-test on test links (never visitor tests on previews).
+  const toTeam = process.env.VERCEL_ENV === 'production' || lead.page === 'selftest'
+  const [sent, crm] = await Promise.all([notify(rec), toTeam ? toCrm(rec) : Promise.resolve({ status: 'skipped' })])
+  sent.crm = crm && crm.status
   console.info('KON_LEAD', rec.id, rec.kind, JSON.stringify(sent)) // no personal data in this line
   return res.status(200).json({ ok: true, id: rec.id, ...(process.env.VERCEL_ENV !== 'production' ? { sent } : {}) })
 }
