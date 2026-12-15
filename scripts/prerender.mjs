@@ -1,4 +1,4 @@
-// Renders the hero to static HTML and puts it inside #root of dist/index.html, so the headline
+// Renders the «الكشف» hero to static HTML and puts it inside #root of dist/index.html, so the headline
 // shows from the HTML itself (fast LCP) before the JavaScript has downloaded. React then
 // replaces it with the same markup. Arabic only (the default); English visitors get the shell
 // hidden by a tiny inline script and see the app as before.
@@ -12,9 +12,9 @@ await build({
     contents: `
       import { renderToStaticMarkup } from 'react-dom/server'
       import { createElement } from 'react'
-      import { HeroView } from './src/components/HeroView'
-      import { content } from './src/content/site'
-      export const html = renderToStaticMarkup(createElement(HeroView, { h: content.ar.hero, lang: 'ar' }))
+      import { RevealHeroView } from './src/components/RevealHero'
+      import { reveal } from './src/content/reveal'
+      export const html = renderToStaticMarkup(createElement(RevealHeroView, { r: reveal.ar.hero }))
     `,
     resolveDir: process.cwd(),
     loader: 'tsx',

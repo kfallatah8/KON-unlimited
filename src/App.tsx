@@ -20,6 +20,8 @@ const Tool = lazy(() => import('./components/Tools').then((m) => ({ default: m.T
 import type { ToolId } from './content/solutions'
 import { Rich } from './components/Rich'
 import { HeroView, HeroWhy } from './components/HeroView'
+import { RevealHeroView } from './components/RevealHero'
+import { RevealFinale, RevealFounder, RevealLens, RevealMethod, RevealProof, RevealServices, RevealWork, useRv } from './components/RevealHome'
 import { KonMark } from './components/KonMark'
 import { SafeBoundary } from './components/SafeBoundary'
 import { posthogLogger } from './lib/posthog'
@@ -235,7 +237,24 @@ function Hero() {
   return <HeroView h={c.hero} lang={lang} />
 }
 
-function Lens({ ready }: { ready: boolean }) {
+function RevealHero() {
+  return <RevealHeroView r={useRv().hero} />
+}
+
+/** The stone's renderer: a 9 KB module, fetched once the first screen has painted. */
+function useDiamond(on: boolean, opts: { reduced: boolean; touch: boolean; high: boolean }) {
+  useEffect(() => {
+    if (!on) return
+    let stop: (() => void) | undefined
+    let cancelled = false
+    import('./components/Diamond').then((m) => { if (!cancelled) stop = m.startDiamond(opts) }).catch(() => {})
+    return () => { cancelled = true; stop?.() }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [on])
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function Lens({ ready }: { ready: boolean }) {
   const c = useContent()
   const [ref, seen] = useSeen<HTMLDivElement>()
   return <div ref={ref}><HeroWhy h={c.hero} numbers={(n) => <CountUp value={n} play={ready && seen} />} /></div>
@@ -1097,24 +1116,27 @@ export default function App() {
   }, [caps.tier])
 
   const webgl = caps.tier !== 'none'
+  const home = !(route && ['solutions', 'talent', 'work'].includes(route))
   const stageOn = useAfterPaint(caps.touch ? 1800 : 900)
+  const gemOn = useAfterPaint(caps.touch ? 700 : 250)
+  useDiamond(webgl && gemOn, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high' })
   const staged = useStaged()
   return (
-    <div className={`app${ready ? ' is-ready' : ''}`}>
+    <div className={`app${ready ? ' is-ready' : ''}${home ? ' rv-home' : ''}`}>
       <a href="#main" className="skip">{c.meta.skip}</a>
       <SmoothScroll enabled={!caps.reducedMotion && !caps.touch} />
       <Cursor />
       <div className="stage" aria-hidden="true">
         <div className="stage-glow" />
         <div className="stage-dream"><i /><i /></div>
-        {webgl && stageOn && (
+        {webgl && stageOn && !home && (
           <SafeBoundary>
             <Suspense fallback={null}>
               <GemField tier={caps.tier} reduced={caps.reducedMotion} />
             </Suspense>
           </SafeBoundary>
         )}
-        {stageOn && <CloudSky tier={caps.tier} reduced={caps.reducedMotion} />}
+        {stageOn && !home && <CloudSky tier={caps.tier} reduced={caps.reducedMotion} />}
         <div className="stage-flash" />
         <div className="stage-burst" />
         <div className="stage-veil" />
@@ -1124,23 +1146,21 @@ export default function App() {
       <ChapterRail />
       <div className="grain" aria-hidden="true" />
       <main id="main">
-        {route && ['solutions', 'talent', 'work'].includes(route) ? (
+        {!home ? (
           <Page key={route} route={route} />
         ) : (
           <>
-            <Hero />
-            <Lens ready={ready} />
-            <Problem />
+            <RevealHero />
+            <RevealProof />
+            <RevealLens />
             {staged && (
               <>
-                <Approach />
-                <Interlude />
-                <Work />
-                <Services />
+                <RevealWork />
+                <RevealMethod />
+                <RevealServices />
                 <QuickTools />
-                <Founder />
-                <More />
-                <Finale fallback={!webgl} />
+                <RevealFounder />
+                <RevealFinale />
                 <Start />
               </>
             )}

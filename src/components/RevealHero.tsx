@@ -1,0 +1,97 @@
+// «الكشف» first screen: a kicker, khalid's line as the headline, one sentence, one action, and the
+// stone. Nothing else. No browser-only imports, so scripts/prerender.mjs can render it to static
+// HTML and the headline paints before any JavaScript arrives.
+import { useEffect, useRef, useState } from 'react'
+import type { RevealCopy } from '../content/reveal'
+import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
+
+/** Static drawing of the stone as coal (3/4 view, like the live one). Shows until the live stone
+ *  has drawn its first frame, and stays as the art on devices without WebGL. */
+export function GemPoster() {
+  const cx = 100, gy = 96, rx = 78, ry = 15
+  const ty = 72, trx = 46, tryy = 9
+  const apex = { x: 100, y: 164 }
+  const pts = (n: number, r1: number, r2: number, y: number, from = 0, to = Math.PI) =>
+    Array.from({ length: n + 1 }, (_, i) => {
+      const a = from + ((to - from) * i) / n
+      return [cx + Math.cos(a) * r1, y + Math.sin(a) * r2] as const
+    })
+  const front = pts(8, rx, ry, gy)
+  const tfront = pts(8, trx, tryy, ty)
+  const f = (n: number) => n.toFixed(1)
+  const facets = [
+    ...front.map(([x, y]) => `M${f(x)} ${f(y)}L${apex.x} ${apex.y}`),
+    ...front.map(([x, y], i) => `M${f(x)} ${f(y)}L${f(tfront[i][0])} ${f(tfront[i][1])}`),
+  ].join('')
+  return (
+    <svg className="gem-poster" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gp-coal" x1="0" y1="0" x2="0.6" y2="1">
+          <stop offset="0" stopColor="#1a2426" />
+          <stop offset="0.55" stopColor="#0a1012" />
+          <stop offset="1" stopColor="#030607" />
+        </linearGradient>
+        <radialGradient id="gp-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#5fe3d2" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#5fe3d2" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="100" cy="104" rx="96" ry="80" fill="url(#gp-glow)" />
+      <path
+        d={`M${cx - rx} ${gy}L${cx - trx} ${ty}A${trx} ${tryy} 0 0 1 ${cx + trx} ${ty}L${cx + rx} ${gy}L${apex.x} ${apex.y}Z`}
+        fill="url(#gp-coal)"
+      />
+      <ellipse cx={cx} cy={ty} rx={trx} ry={tryy} fill="#10181a" stroke="#a8f5ea" strokeOpacity="0.14" strokeWidth="0.6" />
+      <path d={facets} fill="none" stroke="#a8f5ea" strokeOpacity="0.13" strokeWidth="0.6" />
+      <path className="gem-seam" d="M50 92c12 4 18 14 32 14s22-10 34-6 14 12 30 12M84 112c6 12 9 24 15 38M134 106c-5 12-12 22-16 36" fill="none" stroke="#5fe3d2" strokeWidth="1.1" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function GemSlot({ mode, label }: { mode: GemMode; label: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => (ref.current ? addSlot({ el: ref.current, mode }) : undefined), [mode])
+  return (
+    <div ref={ref} className={`gem-slot gem-${mode}`} role="img" aria-label={label}>
+      <GemPoster />
+    </div>
+  )
+}
+
+function Hint({ r }: { r: RevealCopy['hero'] }) {
+  const [txt, setTxt] = useState(r.hintPointer)
+  const [done, setDone] = useState(false)
+  useEffect(() => {
+    const touch = matchMedia('(pointer: coarse)').matches
+    setTxt(gem.revealed ? r.hintDone : touch ? r.hintTouch : r.hintPointer)
+    setDone(gem.revealed)
+    return onRevealed(() => { setTxt(r.hintDone); setDone(true) })
+  }, [r])
+  return <p className={`rv-hint${done ? ' is-done' : ''}`} aria-live="polite"><i aria-hidden="true" />{txt}</p>
+}
+
+export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
+  return (
+    <section id="top" className="rv-hero" aria-labelledby="hero-title">
+      <div className="rv-hero-in">
+        <div className="rv-hero-copy">
+          <p className="rv-kicker">{r.kicker}</p>
+          <h1 id="hero-title" className="rv-title">
+            <span className="rv-t1">{r.title[0]}</span>
+            <span className="rv-t2">{r.title[1]}</span>
+          </h1>
+          <p className="rv-sub">{r.sub}</p>
+          <div className="rv-act">
+            <a href="#start" className="btn btn-primary rv-cta"><span>{r.cta}</span></a>
+            <p className="rv-micro">{r.micro}</p>
+          </div>
+        </div>
+        <div className="rv-hero-gem">
+          <GemSlot mode="interactive" label={r.gemLabel} />
+          <Hint r={r} />
+        </div>
+      </div>
+      <a href="#lens" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
+    </section>
+  )
+}
