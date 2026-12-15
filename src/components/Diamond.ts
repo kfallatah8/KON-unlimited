@@ -170,7 +170,7 @@ vec3 shade(vec3 p, vec3 rd, vec3 n, out float a){
   float m = smoothstep(T+0.035, T-0.035, q);
   vec3 col = vec3(0.0);
   if (m < 0.999) col += coal(p, rd, n, seam)*(1.0-m);
-  if (m > 0.001) col += diamond(p, rd, n)*m;
+  if (m > 0.001) col += diamond(p, rd, n)*m*1.35;
   float edge = smoothstep(0.045, 0.0, abs(q-T))*step(0.001, uReveal)*(1.0-step(0.999, uReveal));
   col += vec3(0.5,1.0,0.92)*edge*1.1;
   a = 1.0;
@@ -224,6 +224,14 @@ export function startDiamond({ reduced, touch, high }: DiamondOpts): () => void 
   const ctx = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, depth: false, stencil: false, powerPreference: 'high-performance' })
   if (!ctx) return () => {}
   const gl: WebGLRenderingContext = ctx
+  // Software GL (SwiftShader, llvmpipe: no GPU, or lab tools like Lighthouse) would draw this on the
+  // CPU and freeze the page. There the drawn poster stays. ?gl=force overrides it for QA.
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info')
+  const renderer = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER))
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer) && new URLSearchParams(location.search).get('gl') !== 'force') {
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return () => {}
+  }
   const P = planes()
   const np = P.length / 4
   if (gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS) < np + 16) return () => {}
@@ -265,7 +273,7 @@ export function startDiamond({ reduced, touch, high }: DiamondOpts): () => void 
   const t0 = performance.now()
   let lastMove = 0
   let lastFrame = 0
-  let slow = 0, frames = 0
+  let slow = 0, frames = 0, lazy = false
   const visible = new Map<HTMLElement, number>()
   // QA: ?gp=pitch&gy=yaw&gr=reveal pin the stone for screenshots.
   const qa = new URLSearchParams(location.search)
@@ -287,7 +295,8 @@ export function startDiamond({ reduced, touch, high }: DiamondOpts): () => void 
       const v = visible.get(s.el) ?? 0
       if (v > ratio) { ratio = v; best = s }
     }
-    if (best !== active) {
+    // Nothing on screen: keep the canvas where it is and just stop drawing (frame() checks).
+    if (best && best !== active) {
       active?.el.classList.remove('gl-on')
       active = best
       if (active) {
@@ -332,13 +341,13 @@ export function startDiamond({ reduced, touch, high }: DiamondOpts): () => void 
       gem.nudge += Math.min(d, 80) * near
       if (!gem.how) gem.how = e.pointerType === 'touch' ? 'touch' : 'pointer'
       lastMove = performance.now()
-      if (reduced && !raf) raf = requestAnimationFrame(frame)
+      if ((reduced || lazy) && !raf) raf = requestAnimationFrame(frame)
     }
     lx = e.clientX
     ly = e.clientY
   }
   window.addEventListener('pointermove', onMove, { passive: true })
-  const onScroll = () => { if (reduced && active && !raf) raf = requestAnimationFrame(frame) }
+  const onScroll = () => { if ((reduced || lazy) && active && !raf) raf = requestAnimationFrame(frame) }
   window.addEventListener('scroll', onScroll, { passive: true })
 
   const onVis = () => { if (!document.hidden && active && !raf) raf = requestAnimationFrame(frame) }
@@ -360,15 +369,18 @@ export function startDiamond({ reduced, touch, high }: DiamondOpts): () => void 
 
   function frame(now: number) {
     raf = 0
-    if (!alive || !active || document.hidden) return
+    if (!alive || !active || document.hidden || !visible.get(active.el)) { lastFrame = 0; return }
     // Phones: 30 fps is plenty for a slowly turning stone, and half the battery.
     if (touch && now - lastFrame < 30) { raf = requestAnimationFrame(frame); return }
-    const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0.016
+    const gap = lastFrame ? now - lastFrame : 16
+    const dt = Math.min(0.1, gap / 1000)
     lastFrame = now
     const full = active.mode === 'full'
     const goal = full ? 1 : target(now)
     shown += (goal - shown) * (reduced ? 1 : Math.min(1, dt * 2.2))
-    if (!full && shown > 0.985 && !gem.revealed) {
+    // Once the closing stone has shone, the one in the hero stays a diamond too.
+    if (full && shown > 0.98 && gem.reveal < 1) { gem.reveal = 1; if (!gem.how) gem.how = 'finale' }
+    if (shown > 0.985 && !gem.revealed && (!full || gem.reveal >= 1)) {
       setRevealed()
       posthog.capture('home_gem_revealed', { how: gem.how || 'auto', seconds: Math.round((now - t0) / 1000) })
     }
@@ -396,14 +408,19 @@ export function startDiamond({ reduced, touch, high }: DiamondOpts): () => void 
     }
     // Adaptive resolution: if the GPU struggles, draw fewer pixels rather than drop frames.
     frames++
-    if (performance.now() - a > (touch ? 28 : 18)) slow++
+    if (performance.now() - a > (touch ? 28 : 18) || gap > (touch ? 70 : 45)) slow++
     if (frames >= 40) {
-      if (slow > 12 && quality > 0.55) { quality *= 0.82; size() }
+      if (slow > 12) {
+        if (quality > 0.55) { quality *= 0.82; size() }
+        // Still too heavy at the lowest resolution: stop the idle turning and draw only when the
+        // visitor moves, so the page itself never stutters.
+        else lazy = true
+      }
       frames = 0
       slow = 0
     }
     const settling = Math.abs(goal - shown) > 0.002 || Math.abs(tx - px) > 0.002 || Math.abs(ty - py) > 0.002 || now - lastMove < 600
-    if (!reduced || settling) raf = requestAnimationFrame(frame)
+    if ((!reduced && !lazy) || settling) raf = requestAnimationFrame(frame)
   }
 
   const onLost = (e: Event) => { e.preventDefault(); stop() }

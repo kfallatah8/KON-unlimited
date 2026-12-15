@@ -21,7 +21,7 @@ export const gem = {
   revealed: false,
   /** Pointer/finger movement the visitor gave the stone, in px. */
   nudge: 0,
-  how: '' as '' | 'pointer' | 'touch' | 'scroll' | 'auto',
+  how: '' as '' | 'pointer' | 'touch' | 'scroll' | 'auto' | 'finale',
 }
 
 export function addSlot(s: GemSlot) {
