@@ -6,18 +6,20 @@ import type { CaseItem } from './content/site'
 import { BOOKING_URL, contact, SHOW_SOLUTIONS, SHOW_TALENT, tourUrl, type IconId } from './content/site'
 const Talent = lazy(() => import('./components/Talent').then((m) => ({ default: m.Talent })))
 const Solutions = lazy(() => import('./components/Solutions').then((m) => ({ default: m.Solutions })))
-import { KonGlass } from './components/KonGlass'
+const KonGlass = lazy(() => import('./components/KonGlass').then((m) => ({ default: m.KonGlass })))
 import { detectCapabilities } from './lib/capabilities'
 import { motion, setLang, startOnboarding, useStore } from './state/store'
 import { Cursor } from './components/Cursor'
 import { Icon, GemMark } from './components/Icons'
 import { MagneticButton } from './components/MagneticButton'
-import { chipPain, Onboarding } from './components/Onboarding'
+import { chipPain } from './content/chips'
+const Onboarding = lazy(() => import('./components/Onboarding').then((m) => ({ default: m.Onboarding })))
 import { lenis, SmoothScroll } from './components/SmoothScroll'
 import { SplitReveal, Hl } from './components/SplitReveal'
-import { Tool } from './components/Tools'
+const Tool = lazy(() => import('./components/Tools').then((m) => ({ default: m.Tool })))
 import type { ToolId } from './content/solutions'
 import { Rich } from './components/Rich'
+import { HeroView, HeroWhy } from './components/HeroView'
 import { KonMark } from './components/KonMark'
 import { SafeBoundary } from './components/SafeBoundary'
 import { posthogLogger } from './lib/posthog'
@@ -227,51 +229,66 @@ function Rotator({ lines, ready }: { lines: string[]; ready: boolean }) {
 }
 
 // One provocation per ICP, cycling slowly: a question the visitor already asks themselves.
-function HeroAsk({ asks }: { asks: { who: string; q: string }[] }) {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    const t = setInterval(() => { if (!document.hidden) setI((x) => (x + 1) % asks.length) }, 4200)
-    return () => clearInterval(t)
-  }, [asks.length])
-  const a = asks[i % asks.length]
-  return (
-    <div className="hero-ask hero-fade">
-      <p className="ha-stage" key={i} aria-hidden="true">
-        <span className="ha-who">{a.who}</span>
-        <span className="ha-q"><Hl text={a.q} /></span>
-      </p>
-      <ol className="ha-dots" aria-hidden="true">{asks.map((x, j) => <li key={x.who} className={j === i ? 'is-on' : ''} />)}</ol>
-      <ul className="sr-only">{asks.map((x) => <li key={x.who}>{x.who}: {x.q}</li>)}</ul>
-    </div>
-  )
+function Hero() {
+  const c = useContent()
+  const lang = useStore((s) => s.lang)
+  return <HeroView h={c.hero} lang={lang} />
 }
 
-function Hero({ ready }: { ready: boolean }) {
+function Lens({ ready }: { ready: boolean }) {
   const c = useContent()
-  const h = c.hero
-  return (
-    <section id="top" className="hero" aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <p className="eyebrow hero-fade"><span className="eyebrow-text"><Rich text={h.eyebrow} /></span></p>
-        <h1 id="hero-title" className="hero-title hero-statement">
-          {h.statement.map((l, i) => <span key={l} className="hs-line" style={{ transitionDelay: `${0.15 + i * 0.22}s` }}>{l}</span>)}
-        </h1>
-        <HeroAsk asks={h.asks} />
-        <p className="hero-lede hero-fade"><Rich text={h.lede} /></p>
-        <div className="hero-ctas hero-fade">
-          <MagneticButton href="#start">{h.primary}</MagneticButton>
-          <MagneticButton href="#work" variant="ghost">{h.secondary}</MagneticButton>
-        </div>
-        <p className="hero-micro hero-fade">{h.micro}</p>
-      </div>
-      <ul className="proof hero-fade" aria-label="KON">
-        {h.proof.map((p) => (
-          <li key={p.l}><b dir="ltr"><CountUp value={p.n} play={ready} /></b><span>{p.l}</span><small>{p.s}</small></li>
-        ))}
-      </ul>
-      <a href="#problem" className="scroll-cue"><b className="breath-ring" aria-hidden="true" /><span>{h.scroll}</span><i aria-hidden="true" /></a>
-    </section>
-  )
+  const [ref, seen] = useSeen<HTMLDivElement>()
+  return <div ref={ref}><HeroWhy h={c.hero} numbers={(n) => <CountUp value={n} play={ready && seen} />} /></div>
+}
+
+/** Becomes true after the first screen has painted and the browser is idle (or the visitor acts),
+ *  so the 3D gems and the cloud shader never compete with the headline for the first seconds. */
+function useAfterPaint(minDelay: number) {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    let done = false
+    const go = () => { if (!done) { done = true; setOn(true) } }
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+    const later = () => window.setTimeout(() => (ric ? ric(go, { timeout: 1500 }) : go()), minDelay)
+    if (document.readyState === 'complete') later()
+    else window.addEventListener('load', later, { once: true })
+    const acts = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const
+    acts.forEach((ev) => window.addEventListener(ev, go, { once: true, passive: true }))
+    const cap = window.setTimeout(go, minDelay + 3500)
+    return () => { done = true; window.clearTimeout(cap); acts.forEach((ev) => window.removeEventListener(ev, go)) }
+  }, [minDelay])
+  return on
+}
+
+/** The first screen renders alone; the rest of the page mounts in the next idle moment (or at
+ *  the visitor's first tap/key/wheel), so the opening frame is one short task instead of one long one. */
+function useStaged() {
+  const [on, setOn] = useState(() => typeof location !== 'undefined' && /^#\//.test(location.hash))
+  useEffect(() => {
+    if (on) return
+    let done = false
+    const go = () => { if (!done) { done = true; setOn(true) } }
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+    const id = window.setTimeout(() => (ric ? ric(go, { timeout: 800 }) : go()), 60)
+    const acts = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const
+    acts.forEach((ev) => window.addEventListener(ev, go, { once: true, passive: true, capture: true }))
+    return () => { done = true; window.clearTimeout(id); acts.forEach((ev) => window.removeEventListener(ev, go, { capture: true })) }
+  }, [on])
+  return on
+}
+
+/** True once the element has come near the screen (stays true). */
+function useSeen<T extends Element>(): [React.RefObject<T | null>, boolean] {
+  const ref = useRef<T>(null)
+  const [seen, setSeen] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || seen) return
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect() } }, { rootMargin: '0px 0px -15% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [seen])
+  return [ref, seen]
 }
 
 function Problem() {
@@ -505,7 +522,7 @@ function QuickTools() {
         </div>
         <p className="qt-step" ref={panel}><i>2</i>{lang === 'ar' ? 'حط أرقامك، والنتيجة تتغيّر قدامك' : 'Put in your numbers, the answer updates as you type'}</p>
         <div className="qt-panel glass" role="tabpanel">
-          <Tool key={id} id={id} lang={lang} report={(x) => { summary.current = x }} />
+          <Suspense fallback={<div className="tool-wait" aria-busy="true" />}><Tool key={id} id={id} lang={lang} report={(x) => { summary.current = x }} /></Suspense>
           <div className="qt-foot">
             <button type="button" className="btn btn-primary" onClick={() => startOnboarding({ persona: 'business' })}><span>{q.cta}</span></button>
             <a href="#/solutions" className="link-btn">{q.all} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a>
@@ -788,7 +805,7 @@ function Start() {
             <p className="offer-meta">{o.value.replace(/[،.]\s*/g, ' · ')}</p>
           </div>
           <div className="start-flow" id="book">
-            <Onboarding />
+            <Suspense fallback={<div className="ob-wait" aria-busy="true" />}><Onboarding /></Suspense>
           </div>
         </div>
         <div className="support-strip" id="support" data-reveal>
@@ -848,7 +865,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <KonGlass />
+          <Suspense fallback={null}><KonGlass /></Suspense>
           <p className="footer-slogan">
             {(() => { const i = f.slogan.lastIndexOf('…'); return i < 0 ? f.slogan : (<>
               <span className="fs-line">{f.slogan.slice(0, i)}</span>
@@ -1080,6 +1097,8 @@ export default function App() {
   }, [caps.tier])
 
   const webgl = caps.tier !== 'none'
+  const stageOn = useAfterPaint(caps.touch ? 1800 : 900)
+  const staged = useStaged()
   return (
     <div className={`app${ready ? ' is-ready' : ''}`}>
       <a href="#main" className="skip">{c.meta.skip}</a>
@@ -1088,14 +1107,14 @@ export default function App() {
       <div className="stage" aria-hidden="true">
         <div className="stage-glow" />
         <div className="stage-dream"><i /><i /></div>
-        {webgl && (
+        {webgl && stageOn && (
           <SafeBoundary>
             <Suspense fallback={null}>
               <GemField tier={caps.tier} reduced={caps.reducedMotion} />
             </Suspense>
           </SafeBoundary>
         )}
-        <CloudSky tier={caps.tier} reduced={caps.reducedMotion} />
+        {stageOn && <CloudSky tier={caps.tier} reduced={caps.reducedMotion} />}
         <div className="stage-flash" />
         <div className="stage-burst" />
         <div className="stage-veil" />
@@ -1109,17 +1128,22 @@ export default function App() {
           <Page key={route} route={route} />
         ) : (
           <>
-            <Hero ready={ready} />
+            <Hero />
+            <Lens ready={ready} />
             <Problem />
-            <Approach />
-            <Interlude />
-            <Work />
-            <Services />
-            <QuickTools />
-            <Founder />
-            <More />
-            <Finale fallback={!webgl} />
-            <Start />
+            {staged && (
+              <>
+                <Approach />
+                <Interlude />
+                <Work />
+                <Services />
+                <QuickTools />
+                <Founder />
+                <More />
+                <Finale fallback={!webgl} />
+                <Start />
+              </>
+            )}
           </>
         )}
       </main>

@@ -6,7 +6,9 @@ import { viteSingleFile } from 'vite-plugin-singlefile'
 // `vite build --mode single` → one self-contained HTML file for previews.
 // Starts downloading the 3D chunk alongside the main bundle instead of after it has run,
 // so the gems are ready sooner after the page opens.
-const preload3d: Plugin = {
+// Was a modulepreload for the 3D chunk; removed 2026-12-15 so the gems no longer compete with the
+// first screen for bandwidth (they now load after paint, see useAfterPaint in App.tsx).
+export const preload3d: Plugin = {
   name: 'preload-3d',
   apply: 'build',
   transformIndexHtml: {
@@ -19,7 +21,7 @@ const preload3d: Plugin = {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), ...(mode === 'single' ? [viteSingleFile()] : [preload3d])],
+  plugins: [react(), ...(mode === 'single' ? [viteSingleFile()] : [])],
   base: './',
   build: {
     outDir: mode === 'single' ? 'dist-single' : 'dist',
