@@ -315,5 +315,6 @@ window.Planner = (() => {
       [!o.offplan, o.offplan ? 'البيع على الخارطة يحتاج ترخيص وافي وحساب ضمان' : 'البيع بعد اكتمال البنية لكل مرحلة (لا يحتاج وافي)'],
     ];
   }
-  return { render, leave, drawClick, drawFinish, drawCancel, run, S };
+  function useLand(pts, name) { let best = 0, bl = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; const l = Math.hypot((q[0] - p[0]) * 103000, (q[1] - p[1]) * 111320); if (l > bl) { bl = l; best = i; } }); S.custom = { id: 'custom', name, pts, rawPpm: S.o.rawPpm, note: 'من حدود أرضك في «أرضي»' }; S.landId = 'custom'; S.front = best; S.result = null; }
+  return { useLand, render, leave, drawClick, drawFinish, drawCancel, run, S };
 })();

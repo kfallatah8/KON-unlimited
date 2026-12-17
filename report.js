@@ -122,5 +122,61 @@ window.Report = (() => {
       <div class="r-foot"><span>أطلس كُن · KON Unlimited</span><span>صفحة 2 من 2</span></div></div>`;
     shell(inner, null, 'دراسة تقسيم الأرض'); track('plan_report');
   }
-  return { open, openPlan, close };
+
+  async function openSketch(S) {
+    const r = S.res; if (!r) return;
+    toast('نجهّز التقرير…');
+    const b = new maplibregl.LngLatBounds(); S.bound.forEach(p => b.extend(p));
+    A.map.fitBounds(b, { padding: 70, maxZoom: 19.5, pitch: 45, bearing: -20, duration: 0 });
+    await new Promise(res => setTimeout(res, 1400));
+    const img = await snap();
+    const link = Sketch.link(); const name = S.name || 'أرضي';
+    const g = (t, v) => `<div><span>${t}</span><b>${v}</b></div>`;
+    const st = r.edges.filter(e => e.street);
+    const svg = (() => { // plan sketch of the land with edge lengths
+      const O = r.center, MLA = 111320, MLO = MLA * Math.cos(O[1] * Math.PI / 180);
+      const xy = S.bound.map(([lo, la]) => [(lo - O[0]) * MLO, (la - O[1]) * MLA]); const xs = xy.map(p => p[0]), ys = xy.map(p => p[1]);
+      const W = 300, H = 230, pad = 34, k = Math.min((W - 2 * pad) / (Math.max(...xs) - Math.min(...xs) || 1), (H - 2 * pad) / (Math.max(...ys) - Math.min(...ys) || 1));
+      const tx = x => pad + (x - Math.min(...xs)) * k + ((W - 2 * pad) - (Math.max(...xs) - Math.min(...xs)) * k) / 2, ty = y => H - pad - (y - Math.min(...ys)) * k - ((H - 2 * pad) - (Math.max(...ys) - Math.min(...ys)) * k) / 2;
+      const ins = r.inset.map(([x, y]) => [x + (0), y]); // inset is in same local frame (centroid of bound)
+      const pts = a => a.map(([x, y]) => tx(x).toFixed(1) + ',' + ty(y).toFixed(1)).join(' ');
+      const lbl = r.edges.map(e => { const mx = (e.a[0] + e.b[0]) / 2 + e.out[0] * 3.5 / 1, my = (e.a[1] + e.b[1]) / 2 + e.out[1] * 3.5; return `<text x="${tx(mx)}" y="${ty(my)}" font-size="9.5" text-anchor="middle" fill="${e.street ? '#b4621c' : '#4d6467'}" font-weight="${e.street ? 600 : 400}">${e.L.toFixed(2)}م${e.street ? ' · ش' + e.w : ''}</text>`; }).join('');
+      return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;border:1px solid #d6e0df;border-radius:8px;background:#f6f8f7">
+        ${r.edges.filter(e => e.street).map(e => `<line x1="${tx(e.a[0])}" y1="${ty(e.a[1])}" x2="${tx(e.b[0])}" y2="${ty(e.b[1])}" stroke="#F2A65A" stroke-width="6" stroke-linecap="round" opacity=".55"/>`).join('')}
+        <polygon points="${pts(xy)}" fill="#e8f3f1" stroke="#0c1c1e" stroke-width="1.4"/><polygon points="${pts(ins)}" fill="none" stroke="#12A596" stroke-width="1.2" stroke-dasharray="4 3"/>
+        ${lbl}<g transform="translate(${W - 16},18)"><path d="M0 -10 L4 4 L0 1 L-4 4Z" fill="#0c1c1e"/><text y="14" font-size="8" text-anchor="middle" fill="#4d6467">N</text></g></svg>`;
+    })();
+    const inner = `<div class="pg">
+      <div class="r-head"><div><span class="r-tag">تقرير أرض · أطلس كُن</span><h1>${esc(name)}</h1>
+        <div class="k">${S.usage} · ${fmt(r.area)} م² · ${today()} · حدود مطابقة على صور الأقمار الصناعية</div></div>
+        <div class="r-qr"><img src="${qr(link)}" alt="رمز QR لرابط الأرض">افتح الأرض ثلاثية الأبعاد</div></div>
+      <div class="r-grid">${g('المساحة', fmt(r.area) + ' م²')}${g('المحيط', r.perim.toFixed(1) + ' م')}${g('الواجهة', r.facing)}${g('أعرض شارع', r.streetMax ? r.streetMax + ' م' : '—')}
+        ${g('المسطح الأرضي', fmt(r.fp) + ' م²')}${g('مسطح البناء التقديري', fmt(r.gfa) + ' م²')}${g('الإجمالي المطلوب', r.total ? money(r.total) + ' ر.س' : '—')}${g('سعر المتر', S.ppm ? fmt(S.ppm) + ' ر.س' : '—')}</div>
+      <div class="r-sec r-two"><div><h3>الأرض من فوق مع حجم البناء المسموح</h3>${img ? `<img class="r-map" src="${img}" alt="صورة ثلاثية الأبعاد للأرض">` : svg}</div>
+        <div><h3>الأضلاع والارتدادات</h3>${img ? svg : ''}<table class="r-tbl" style="margin-top:6px"><tr><th>الضلع</th><td>الطول</td><td>يطل على</td><td>الارتداد</td></tr>
+          ${r.edges.map(e => `<tr><th>${e.side}</th><td>${e.L.toFixed(2)} م</td><td>${e.street ? 'شارع ' + e.w + 'م' : 'جار'}</td><td>${e.sb} م</td></tr>`).join('')}</table></div></div>
+      <div class="r-foot"><span>أطلس كُن · KON Unlimited</span><span>صفحة 1 من 2</span></div></div>
+    <div class="pg">
+      <div class="r-sec r-two" style="margin-top:0"><div><h3>الإحداثيات (WGS84)</h3><table class="r-tbl">
+          <tr><th>المركز</th><td class="num">${r.center[1].toFixed(6)}, ${r.center[0].toFixed(6)}</td></tr><tr><th>بالدرجات</th><td class="num">${dms(r.center[1], 'N', 'S')} ${dms(r.center[0], 'E', 'W')}</td></tr>
+          ${S.bound.map((c, i) => `<tr><th>الركن ${i + 1}</th><td class="num">${c[1].toFixed(6)}, ${c[0].toFixed(6)}</td></tr>`).join('')}
+          <tr><th>خرائط قوقل</th><td><a href="https://www.google.com/maps/search/?api=1&query=${r.center[1]},${r.center[0]}" style="color:#0f8f82">فتح الموقع</a></td></tr></table></div>
+        <div><h3>الإحداثيات (UTM ${r.utm[0].zone}N)</h3><table class="r-tbl"><tr><th>الركن</th><td>شرقيات E</td><td>شماليات N</td></tr>
+          ${r.utm.map((u, i) => `<tr><th>${i + 1}</th><td class="num">${u.E.toFixed(2)}</td><td class="num">${u.N.toFixed(2)}</td></tr>`).join('')}</table>
+          <p class="r-note" style="margin-top:6px">قارنها بإحداثيات الصك أو كروكي المساحة. فرق أكثر من متر أو مترين يعني أن المطابقة تحتاج ضبطاً.</p></div></div>
+      <div class="r-sec r-two"><div><h3>إمكانية البناء (تقديرية)</h3><table class="r-tbl">
+          <tr><th>الاستخدام</th><td>${S.usage}</td></tr><tr><th>المساحة داخل الارتدادات</th><td>${fmt(r.insetArea)} م²</td></tr>
+          <tr><th>نسبة البناء</th><td>${Math.round(r.cov * 100)}%</td></tr><tr><th>المسطح الأرضي</th><td>${fmt(r.fp)} م²</td></tr><tr><th>الأدوار</th><td>${r.floorsTxt}</td></tr>
+          <tr><th>مسطح البناء الكلي</th><td>${fmt(r.gfa)} م²</td></tr><tr><th>تكلفة البناء التقديرية</th><td>${money(r.build)} ر.س</td></tr>
+          ${r.total ? `<tr><th>الأرض + البناء</th><td>${money(r.total + r.build)} ر.س</td></tr>` : ''}</table>
+          <p class="r-note" style="margin-top:6px">مرجع الارتدادات ونسبة البناء السكني: اشتراطات المباني السكنية (وزارة البلديات والإسكان 2024). التجاري والسكني التجاري حسب الكود العمراني للمدينة.</p></div>
+        <div><h3>القرب</h3><table class="r-tbl">${r.lm.length ? r.lm.map(l => `<tr><th>${l.n}</th><td>${l.km} كم (خط مستقيم)</td></tr>`).join('') : '<tr><td>لا توجد معالم رئيسية مسجلة ضمن 80 كم</td></tr>'}</table>
+          <h3 style="margin-top:10px">قبل البيع أو الشراء</h3><ul class="r-check">
+          <li>طابق الأركان مع الصك عبر ناجز وكروكي المساحة المعتمد.</li><li>تأكد من المخطط المعتمد ونظام البناء عبر بلدي.</li>
+          <li>ترخيص إعلان «فال» لكل إعلان، وعمولة الوساطة لا تتجاوز 2.5%.</li><li>فحص تربة ومكتب هندسي قبل التصميم.</li></ul></div></div>
+      <p class="r-note" style="margin-top:12px">تنبيه: الحدود رسمها المستخدم بمطابقة كروكي على صور أقمار صناعية عامة، والدقة تعتمد على دقة المطابقة ووضوح الصورة. هذا تقرير استرشادي وليس رفعاً مساحياً معتمداً ولا تقييماً عقارياً. للرفع المعتمد استعن بمكتب مساحة مرخص، وللتقييم بمقيّم معتمد من الهيئة السعودية للمقيّمين المعتمدين.</p>
+      <div class="r-foot"><span class="num" style="direction:ltr;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${link}</span><span>صفحة 2 من 2</span></div></div>`;
+    shell(inner, link, 'تقرير ' + name); track('sketch_report');
+  }
+  return { open, openPlan, openSketch, close };
 })();

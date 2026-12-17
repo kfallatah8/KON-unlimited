@@ -46,22 +46,24 @@ function initMap() {
   try { maplibregl.setRTLTextPlugin('vendor/mapbox-gl-rtl-text.js', true); } catch (e) { }
   const c = A.data.plan.center;
   const map = A.map = new maplibregl.Map({
-    container: 'map', center: [c[0] + 0.004, c[1] - 0.003], zoom: 14.6, pitch: 0, bearing: 0, maxPitch: 78,
+    container: 'map', center: [c[0] + 0.01, c[1] - 0.006], zoom: 12.4, pitch: 0, bearing: 0, maxPitch: 78,
     attributionControl: { compact: true }, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
     style: {
       version: 8,
       glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
       sources: {
         sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 17, attribution: 'صور: Esri, Maxar, Earthstar Geographics · أطلس كُن' },
+        'sat-hi': { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, minzoom: 16, maxzoom: 19 },
       },
       sky: { 'sky-color': '#0b2b31', 'horizon-color': '#0f3a3e', 'fog-color': '#06181b', 'sky-horizon-blend': .6, 'horizon-fog-blend': .7, 'fog-ground-blend': .55, 'atmosphere-blend': .6 },
       layers: [
         { id: 'bg', type: 'background', paint: { 'background-color': '#081d21' } },
-        { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': -0.35, 'raster-brightness-max': 0.68, 'raster-contrast': 0.08, 'raster-fade-duration': 200 } },
+        { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': -0.18, 'raster-brightness-max': 0.86, 'raster-contrast': 0.06, 'raster-fade-duration': 250 } },
+        { id: 'sat-hi', type: 'raster', source: 'sat-hi', minzoom: 16.5, layout: { visibility: 'none' }, paint: { 'raster-saturation': -0.1, 'raster-brightness-max': 0.95, 'raster-fade-duration': 150 } },
       ],
     },
   });
-  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-left');
+  map.on('rotate', () => { const ic = $('#northIc'); if (ic) ic.style.transform = `rotate(${-map.getBearing()}deg)`; });
   let ready = false;
   const setup = () => { if (ready) return; ready = true;
     const d = A.data;
@@ -75,8 +77,8 @@ function initMap() {
     map.addSource('pl', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addSource('draw', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
 
-    map.addLayer({ id: 'ground', type: 'fill', source: 'boundary', paint: { 'fill-color': '#0a1e22', 'fill-opacity': 0.62 } });
-    map.addLayer({ id: 'streets', type: 'fill', source: 'streets', paint: { 'fill-color': ['case', ['>=', ['get', 'w'], 30], '#2a3437', '#1f2a2d'], 'fill-opacity': 0.95 } });
+    map.addLayer({ id: 'ground', type: 'fill', source: 'boundary', paint: { 'fill-color': '#0a1e22', 'fill-opacity': 0.38 } });
+    map.addLayer({ id: 'streets', type: 'fill', source: 'streets', paint: { 'fill-color': ['case', ['>=', ['get', 'w'], 30], '#2f3a3d', '#263134'], 'fill-opacity': 0.9 } });
     map.addLayer({ id: 'streets-edge', type: 'line', source: 'streets', paint: { 'line-color': 'rgba(233,244,242,.18)', 'line-width': 0.6, 'line-dasharray': [3, 3] } });
     map.addLayer({ id: 'svc', type: 'fill-extrusion', source: 'services', paint: { 'fill-extrusion-color': ['match', ['get', 'type'], 'park', '#2f8a57', 'mosque', '#bfae80', 'school', '#4f7fb8', '#888'], 'fill-extrusion-height': ['match', ['get', 'type'], 'park', 0.5, 1.2], 'fill-extrusion-opacity': 0.92 } });
     // raw land + planner layers (below plots)
@@ -91,9 +93,9 @@ function initMap() {
     map.addLayer({ id: 'draw-pt', type: 'circle', source: 'draw', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': 5, 'circle-color': '#EAD9AE', 'circle-stroke-color': '#041215', 'circle-stroke-width': 2 } });
 
     map.addLayer({ id: 'plots', type: 'fill-extrusion', source: 'plots', paint: {
-      'fill-extrusion-color': colorExpr(), 'fill-extrusion-opacity': 0.93, 'fill-extrusion-vertical-gradient': true,
-      'fill-extrusion-height': ['case', ['boolean', ['feature-state', 'sel'], false], 3.2, ['boolean', ['feature-state', 'hover'], false], 1.6, ['boolean', ['feature-state', 'dim'], false], 0.15, 0.7] } });
-    map.addLayer({ id: 'plots-line', type: 'line', source: 'plots', paint: { 'line-color': 'rgba(233,244,242,.42)', 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 0.3, 18, 1.1] } });
+      'fill-extrusion-color': colorExpr(), 'fill-extrusion-opacity': 0.84, 'fill-extrusion-vertical-gradient': true,
+      'fill-extrusion-height': ['case', ['boolean', ['feature-state', 'sel'], false], 2.6, ['boolean', ['feature-state', 'hover'], false], 1.3, ['boolean', ['feature-state', 'dim'], false], 0.12, 0.45] } });
+    map.addLayer({ id: 'plots-line', type: 'line', source: 'plots', paint: { 'line-color': ['match', ['get', 'status'], 'available', 'rgba(168,245,234,.75)', 'reserved', 'rgba(234,217,174,.7)', 'rgba(233,244,242,.22)'], 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 0.3, 18, 1.2] } });
     map.addLayer({ id: 'sel-line', type: 'line', source: 'plots', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#5FE3D2', 'line-width': 3, 'line-blur': 0.5 } });
     map.addLayer({ id: 'env', type: 'fill-extrusion', source: 'env', filter: ['==', ['get', 'id'], ''], paint: {
       'fill-extrusion-color': ['case', ['>', ['get', 'b'], 0], '#EAD9AE', '#E9F4F2'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-opacity': 0.82 } });
@@ -101,15 +103,15 @@ function initMap() {
 
     addHtmlLabels();
     map.on('mousemove', 'plots', e => {
-      const f = e.features[0]; if (!f) return; map.getCanvas().style.cursor = 'pointer';
+      if (A.sketchMode) return; const f = e.features[0]; if (!f) return; map.getCanvas().style.cursor = 'pointer';
       if (A.hover !== f.id) { if (A.hover) map.setFeatureState({ source: 'plots', id: A.hover }, { hover: false }); A.hover = f.id; map.setFeatureState({ source: 'plots', id: f.id }, { hover: true }); }
       if (!IS_MOBILE()) { const p = A.byId[f.properties.id]; const t = $('#tip'); t.hidden = false; t.style.left = (e.originalEvent.clientX + 14) + 'px'; t.style.top = (e.originalEvent.clientY + 14) + 'px';
         t.innerHTML = `<b>قطعة ${p.id}</b> · ${STATUS[p.status]}<br>${N(fmt(p.area))} م² · ${N(money(p.total))} ر.س<br><span style="color:#9AB3B0">${p.facing} · شارع ${p.streetMax}م${p.corner ? ' · زاوية' : ''}</span>`; }
     });
     map.on('mouseleave', 'plots', () => { map.getCanvas().style.cursor = ''; $('#tip').hidden = true; if (A.hover) map.setFeatureState({ source: 'plots', id: A.hover }, { hover: false }); A.hover = null; });
-    map.on('click', 'plots', e => { if (A.drawing) return; const f = e.features[0]; if (f) select(f.properties.id, { fly: false }); });
-    map.on('click', e => { if (A.drawing) Planner.drawClick(e); });
-    map.on('dblclick', e => { if (A.drawing) { e.preventDefault(); Planner.drawFinish(); } });
+    map.on('click', 'plots', e => { if (A.drawing || A.sketchMode) return; const f = e.features[0]; if (f) select(f.properties.id, { fly: false }); });
+    map.on('click', e => { if (A.drawing) Planner.drawClick(e); else if (A.sketchMode) Sketch.mapClick(e); });
+    map.on('dblclick', e => { if (A.drawing) { e.preventDefault(); Planner.drawFinish(); } else if (A.sketchMode && Sketch.S.mode === 'bound') e.preventDefault(); });
     map.on('zoom', () => { const z = map.getZoom(); document.body.classList.toggle('far', z < 16.4); document.body.classList.toggle('vfar', z < 15.3); });
     ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.on(ev, () => stopSpin()));
     applyFilters(); refreshColors();
@@ -247,12 +249,15 @@ function route(first) {
   let m = h.match(/^#p=([\w-]+)/); if (m && A.byId[m[1]]) { select(m[1], { zoom: 17.6 }); return; }
   m = h.match(/^#r=([\w-]+)/); if (m && A.byId[m[1]]) { select(m[1], { zoom: 17.6 }); setTimeout(() => Report.open(m[1]), 1700); return; }
   if (/^#raw/.test(h)) { setTab('raw'); return; }
+  m = h.match(/^#k=([\w-]+)/); if (m) { Sketch.route(m[1]); return; }
+  if (/^#mine/.test(h)) { setTab('mine'); return; }
   if (first) intro();
 }
 function intro() {
   const c = A.data.plan.center;
-  setTimeout(() => A.map.flyTo({ center: c, zoom: 16.25, pitch: 62, bearing: -24, padding: padding(), duration: 3600, curve: 1.2, essential: true }), 500);
-  setTimeout(() => { if (!A.selected && !A.userMoved) startSpin(); }, 4300);
+  setTimeout(() => A.map.flyTo({ center: c, zoom: 15.6, pitch: 0, bearing: 0, padding: padding(), duration: 2200, curve: 1.1, essential: true }), 400);
+  setTimeout(() => { if (!A.userMoved && !A.selected) A.map.easeTo({ zoom: 16.3, pitch: 58, bearing: -22, padding: padding(), duration: 2600, easing: t => 1 - Math.pow(1 - t, 3) }); }, 2750);
+  setTimeout(() => { if (!A.selected && !A.userMoved) startSpin(); }, 5500);
 }
 function startSpin() { A.spin = true; $('[data-act=spin]').classList.add('on'); const step = () => { if (!A.spin) return; A.map.rotateTo((A.map.getBearing() + 0.06) % 360, { duration: 0 }); A.raf = requestAnimationFrame(step); }; step(); }
 function stopSpin() { A.userMoved = true; if (!A.spin) return; A.spin = false; cancelAnimationFrame(A.raf); $('[data-act=spin]').classList.remove('on'); }
@@ -264,13 +269,14 @@ function setSheet(s) { const p = $('#panel'); p.classList.remove('full', 'peek')
 function setTab(t) {
   stopSpin(); A.tab = t; if (t !== 'explore' && A.selected) { const p = A.byId[A.selected]; A.map.setFeatureState({ source: 'plots', id: p.fid }, { sel: false }); A.map.setFilter('sel-line', ['==', ['get', 'id'], '']); if (!A.build) A.map.setFilter('env', ['==', ['get', 'id'], '']); A.selected = null; }
   if (t !== 'raw' && window.Planner) Planner.leave();
+  if (t !== 'mine' && window.Sketch) Sketch.leave(); else if (t === 'mine' && window.Sketch) Sketch.enter();
   if (t === 'owner') { $$('[data-c]').forEach(b => b.classList.remove('on')); }
-  A.rawEnter = t === 'raw'; render(); A.rawEnter = false; track('tab', { t });
+  document.body.classList.toggle('mode-mine', t === 'mine'); A.rawEnter = t === 'raw'; render(); A.rawEnter = false; track('tab', { t });
 }
 function render() {
   $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === A.tab));
   if (A.selected && A.tab === 'explore') return renderDetail(A.byId[A.selected]);
-  ({ explore: renderExplore, match: renderMatch, owner: renderOwner, raw: () => Planner.render($('#panelBody'), A.rawEnter) })[A.tab]();
+  ({ explore: renderExplore, match: renderMatch, owner: renderOwner, raw: () => Planner.render($('#panelBody'), A.rawEnter), mine: () => Sketch.render() })[A.tab]();
 }
 
 function chipsHTML() {
@@ -587,6 +593,12 @@ function closeModal() { $('#modal').hidden = true; }
 /* ---------- UI bindings ---------- */
 function bindUI() {
   $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) smartSearch(e.target.value.trim()); });
+  const sg = $('#sugg');
+  $('#q').addEventListener('focus', () => { sg.hidden = false; });
+  $('#q').addEventListener('input', e => { sg.hidden = !!e.target.value; });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.search')) sg.hidden = true; });
+  sg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sg.hidden = true; if (b.dataset.q) { $('#q').value = b.dataset.q; smartSearch(b.dataset.q); } else { if (A.selected) deselect(); setTab(b.dataset.go); if (IS_MOBILE()) setSheet('half'); } });
+  $('#ctaSketch').onclick = () => { if (A.selected) deselect(); setTab('mine'); if (IS_MOBILE()) setSheet('full'); track('cta_sketch'); };
   $('#q').addEventListener('search', e => { if (!e.target.value) { resetFilters(); render(); } });
   $$('.roles button').forEach(b => b.onclick = () => { A.role = b.dataset.role; $$('.roles button').forEach(x => x.classList.toggle('on', x === b)); if (A.role === 'owner') { A.tab = 'owner'; if (A.selected) deselect(); } render(); toast({ buyer: 'وضع المشتري', marketer: 'وضع المسوّق: نص إعلان جاهز لكل قطعة', owner: 'وضع المالك: لوحة المبيعات والتوصيات' }[A.role]); track('role', { r: A.role }); });
   $$('.tabs button').forEach(b => b.onclick = () => { if (A.selected) deselect(); setTab(b.dataset.tab); if (IS_MOBILE() && A.sheet === 'peek') setSheet('half'); });
@@ -595,11 +607,15 @@ function bindUI() {
   $('#brandHome').onclick = e => { e.preventDefault(); deselect(); resetFilters(); A.tab = 'explore'; render(); A.map.flyTo({ center: A.data.plan.center, zoom: 16.2, pitch: 60, bearing: -24, padding: padding(), duration: 1400 }); };
   $('#mapTools').onclick = e => {
     const b = e.target.closest('button'); if (!b) return; const map = A.map; const a = b.dataset.act;
-    if (a === 'view3d') { map.easeTo({ pitch: 60, duration: 900 }); b.classList.add('on'); $('[data-act=top]').classList.remove('on'); }
-    if (a === 'top') { map.easeTo({ pitch: 0, bearing: 0, duration: 900 }); b.classList.add('on'); $('[data-act=view3d]').classList.remove('on'); }
-    if (a === 'sat') { A.sat = !A.sat; map.setLayoutProperty('sat', 'visibility', A.sat ? 'visible' : 'none'); b.classList.toggle('on', A.sat); }
+    const wasSpin = A.spin; stopSpin();
+    if (a === 'view3d') { map.easeTo({ pitch: 60, bearing: map.getBearing() || -20, duration: 900 }); b.classList.add('on'); $('[data-act=god]').classList.remove('on'); }
+    if (a === 'god') { const z = Math.max(map.getZoom(), 15.4); map.easeTo({ pitch: 0, bearing: 0, zoom: A.tab === 'mine' ? z : Math.min(z, 16.4), duration: 1100 }); b.classList.add('on'); $('[data-act=view3d]').classList.remove('on'); track('god_view'); }
+    if (a === 'north') map.easeTo({ bearing: 0, duration: 700 });
+    if (a === 'fit') map.flyTo({ center: A.data.plan.center, zoom: 16.2, pitch: 55, bearing: -22, padding: padding(), duration: 1400 });
+    if (a === 'zin') map.zoomIn(); if (a === 'zout') map.zoomOut();
+    if (a === 'sat') { A.sat = !A.sat; map.setLayoutProperty('sat', 'visibility', A.sat ? 'visible' : 'none'); if (A.tab === 'mine') map.setLayoutProperty('sat-hi', 'visibility', A.sat ? 'visible' : 'none'); b.classList.toggle('on', A.sat); }
     if (a === 'build') { A.build = !A.build; map.setFilter('env', A.build ? null : ['==', ['get', 'id'], A.selected || '']); b.classList.toggle('on', A.build); if (A.build) { map.easeTo({ pitch: 64, duration: 900 }); toast('هذا شكل المخطط لو بُنيت كل القطع حسب النظام'); } track('build_all'); }
-    if (a === 'spin') { if (A.spin) stopSpin(); else { A.userMoved = false; startSpin(); } }
+    if (a === 'spin' && !wasSpin) { A.userMoved = false; startSpin(); }
   };
   document.addEventListener('click', e => {
     const t = e.target;
