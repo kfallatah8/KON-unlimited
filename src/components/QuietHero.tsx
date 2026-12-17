@@ -20,6 +20,32 @@ export function Seal({ text, mark, className = '' }: { text: string; mark: strin
   )
 }
 
+/** Engraved corner piece for the certificate frame around the hero (top-left; the rest are mirrored). */
+function Corner({ at }: { at: 'tl' | 'tr' | 'bl' | 'br' }) {
+  return (
+    <span className={`qm-corner ${at}`} aria-hidden="true">
+      <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" strokeWidth="0.8">
+        <path d="M13 1v8M1 13h8" />
+        <path d="M13 9c0 2.2-1.8 4-4 4" />
+        <circle cx="13" cy="13" r="2.2" fill="currentColor" stroke="none" />
+        <path d="M17 13c4-6 9-7 16-7M13 17c-6 4-7 9-7 16" strokeWidth="0.6" />
+      </svg>
+    </span>
+  )
+}
+
+/** A small fleuron (rule, lozenge, rule) used above chapter heads. */
+export function Fleuron() {
+  return (
+    <svg className="qm-fleuron" viewBox="0 0 120 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+      <path d="M2 6h42M76 6h42" strokeWidth="0.6" />
+      <path d="M48 6h6M66 6h6" strokeWidth="0.8" />
+      <path d="M60 1.5 64.5 6 60 10.5 55.5 6Z" strokeWidth="0.8" />
+      <circle cx="60" cy="6" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
 /** The lamp: a soft circle of light that follows the pointer slowly (or drifts on its own on
  *  touch screens) and shows the engraving underneath clearly. Moves by transform only. */
 function useLamp(host: React.RefObject<HTMLElement | null>, inscription: string) {
@@ -114,6 +140,7 @@ export function QuietHeroView({ q, lang = 'ar' }: { q: QuietCopy; lang?: 'ar' | 
     <section id="top" ref={host} className="qm-hero" aria-labelledby="hero-title">
       <canvas className="qm-engrave" aria-hidden="true" />
       <div className="qm-lamp" aria-hidden="true"><canvas /></div>
+      <Corner at="tl" /><Corner at="tr" /><Corner at="bl" /><Corner at="br" />
       <div className="qm-hero-in">
         <Seal text={q.seal} mark={lang === 'ar' ? 'كُن' : 'K'} className="qs-hero" />
         <p className="qm-kicker"><span>{h.kicker}</span></p>

@@ -8,7 +8,7 @@ import { quiet } from '../content/quiet'
 import { useStore } from '../state/store'
 import { posthog } from '../lib/posthog'
 import { Rich } from './Rich'
-import { Seal } from './QuietHero'
+import { Fleuron, Seal } from './QuietHero'
 
 export function useQm() {
   return quiet[useStore((s) => s.lang)]
@@ -23,6 +23,7 @@ function mark(text: string, key: string) {
 function Head({ n, eyebrow, title, id, lede, children }: { n: string; eyebrow: string; title: string; id: string; lede?: string; children?: ReactNode }) {
   return (
     <header className="qm-head" data-reveal>
+      <Fleuron />
       <p className="qm-eyebrow"><span className="qm-n">{n}</span><span className="qm-rule" aria-hidden="true" />{eyebrow}</p>
       <h2 id={id} className="qm-h2">{title}</h2>
       {lede && <p className="qm-lede">{lede}</p>}
@@ -181,6 +182,7 @@ export function QuietFounder() {
   return (
     <section id="founder" className="band qm-sec qm-paper qm-founder" aria-labelledby="founder-title">
       <div className="wrap qm-letter">
+        <div data-reveal><Fleuron /></div>
         <p className="qm-eyebrow" id="founder-title" data-reveal><span className="qm-n">{r.n}</span><span className="qm-rule" aria-hidden="true" />{r.eyebrow}</p>
         <blockquote className="qm-punch" data-reveal><p>{f.punch}</p></blockquote>
         <div className="qm-letter-body" data-reveal>

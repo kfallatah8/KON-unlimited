@@ -1,7 +1,7 @@
 // «هدوء / Quiet» palette: the site was drawn in one teal world, with ~400 colour literals spread
 // across a dozen stylesheets. Instead of hand-editing every one, this build step moves each teal
 // colour to its old-money counterpart, keeping its lightness and alpha:
-//   teal-black backgrounds  → deep olive ink
+//   teal-black backgrounds  → deep hunter-green ink
 //   teal / aqua accents     → aged brass and champagne
 //   teal-white text         → warm ivory
 // Gold, reds, pure black and white are left alone. To go back to teal, set QUIET = false.
@@ -46,13 +46,13 @@ export function quietColor(r, g, b) {
   let H, S, L
   if (l < 0.17) {
     // backgrounds: near-black ink with a whisper of olive
-    H = 78; S = clamp(s * 0.22, 0, 0.16); L = l * 1.08
+    H = 148; S = clamp(s * 0.4, 0.12, 0.3); L = l * 1.12
   } else if (l > 0.84) {
     // reading text: warm ivory
     H = 42; S = clamp(s * 0.6, 0.26, 0.38); L = l
   } else if (l < 0.3) {
     // deep teal panels and hairlines: dark olive bronze
-    H = 62; S = clamp(s * 0.4, 0.1, 0.3); L = l * 0.95
+    H = 140; S = clamp(s * 0.35, 0.12, 0.28); L = l * 0.9
   } else {
     // accents: aged brass (bright accents lean champagne)
     H = 40; S = clamp(s * 0.5, 0.18, 0.42); L = l + (0.6 - l) * 0.25

@@ -8,20 +8,20 @@
    (scripts/palette.mjs), so every page, form and tool follows without hand edits. */
 
 html.qm {
-  --qm-night: #0b0c09;
-  --qm-night-2: #12130f;
-  --qm-ivory: #efe8d8;
-  --qm-ivory-2: #d8d0bd;
-  --qm-mute: #9e9785;
-  --qm-brass: #b39862;
-  --qm-brass-hi: #d3bf8f;
+  --qm-night: #0e1812;
+  --qm-night-2: #14211a;
+  --qm-ivory: #f0e6cf;
+  --qm-ivory-2: #dacfb6;
+  --qm-mute: #a39a80;
+  --qm-brass: #b8975a;
+  --qm-brass-hi: #d6bd86;
   --qm-hair: rgba(214, 196, 160, 0.13);
   --qm-hair-2: rgba(214, 196, 160, 0.26);
-  --qm-paper: #f0eadc;
+  --qm-paper: #f2eadb;
   --qm-paper-2: #e8e0cf;
-  --qm-paper-ink: #1d1d17;
-  --qm-paper-mute: #5e5949;
-  --qm-paper-brass: #7a5f2e;
+  --qm-paper-ink: #17241c;
+  --qm-paper-mute: #5a5a48;
+  --qm-paper-brass: #7d5e27;
   --qm-paper-hair: rgba(29, 29, 23, 0.14);
   --qm-engrave: #d6c3a0;
   --qm-slow: cubic-bezier(0.22, 0.61, 0.24, 1);
@@ -52,7 +52,7 @@ html.qm .hlx, html.qm .hlx.kw, html.qm .hlx.lux, html.qm .kw, html.qm .lux {
 
 /* ---------- header ---------- */
 html.qm .site-header { background: transparent; border-color: transparent !important; box-shadow: none !important; }
-html.qm .site-header.is-scrolled { background: rgba(11, 12, 9, 0.84) !important; backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); border-bottom: 1px solid var(--qm-hair) !important; }
+html.qm .site-header.is-scrolled { background: rgba(14, 24, 18, 0.86) !important; backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); border-bottom: 1px solid var(--qm-hair) !important; }
 html.qm .page-progress { background: var(--qm-brass) !important; opacity: 0.6; height: 1px; }
 html.qm .logo { font-family: var(--qm-serif) !important; font-weight: 400; font-size: 1.04rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--qm-ivory); }
 html.qm .logo b { font-weight: 500; letter-spacing: 0.3em; }
@@ -61,14 +61,13 @@ html.qm .nav-link:hover { color: var(--qm-ivory); }
 html.qm .nav-link::after { background: var(--qm-brass); }
 html.qm .header-cta {
   background: transparent !important; color: var(--qm-ivory) !important; box-shadow: none !important;
-  border: 1px solid var(--qm-hair-2) !important; border-radius: 0 !important; font-weight: 400;
+  border: 1px solid var(--qm-hair-2) !important; font-weight: 400;
   transition: border-color 0.9s var(--qm-slow), background 0.9s var(--qm-slow);
 }
 html.qm .header-cta:hover { border-color: var(--qm-brass) !important; background: rgba(179, 152, 98, 0.08) !important; }
-html.qm .lang-switch { border-radius: 0 !important; }
 
 /* ---------- buttons, everywhere: thin, square, slow ---------- */
-html.qm .btn { border-radius: 0 !important; letter-spacing: 0.02em; }
+html.qm .btn { letter-spacing: 0.02em; }
 html.qm .btn-primary {
   background: transparent !important; color: var(--qm-ivory) !important;
   box-shadow: 0 0 0 1px var(--qm-brass) inset !important;
@@ -138,7 +137,7 @@ html.qm .offer-shine { display: none !important; }
 }
 .qm-home .qm-hero::after { /* the room's corners stay dark */
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(130% 95% at 50% 45%, transparent 55%, rgba(5, 6, 4, 0.75) 100%);
+  background: radial-gradient(130% 95% at 50% 45%, transparent 55%, rgba(6, 12, 8, 0.78) 100%);
 }
 .qm-home .qm-engrave, .qm-home .qm-lamp { position: absolute; top: 0; left: 0; pointer-events: none; }
 .qm-home .qm-engrave { width: 100%; height: 100%; opacity: 0; transition: opacity 4s var(--qm-slow); }
@@ -294,9 +293,9 @@ html.is-ready .qm-t2, .app.is-ready .qm-t2 { animation: qmFocus 2.6s var(--qm-sl
 .qm-home .quick .display { font-family: var(--display); font-weight: 400; color: var(--qm-ivory); font-size: clamp(2.1rem, 1.35rem + 2.5vw, 3.7rem); line-height: 1.5; }
 :root[lang='en'] .qm-home .quick .display { font-weight: 300; line-height: 1.08; }
 .qm-home .quick .body-lg { color: var(--qm-mute); }
-.qm-home .qt-pick { border-radius: 0 !important; background: transparent !important; border-color: var(--qm-hair) !important; box-shadow: none !important; }
+.qm-home .qt-pick { background: transparent !important; border-color: var(--qm-hair) !important; box-shadow: none !important; }
 .qm-home .qt-pick.is-on { border-color: var(--qm-brass) !important; }
-.qm-home .qt-step i { border-radius: 0 !important; }
+.qm-home .qt-step i { border-radius: 8px !important; }
 
 /* ---------- 5 · founder, set as a letter ---------- */
 .qm-home .qm-letter { max-width: calc(42rem + 2 * var(--gutter)); text-align: center; }
@@ -336,7 +335,7 @@ html.qm .site-footer { background: var(--qm-night) !important; border-top: 1px s
 html.qm .footer-slogan { font-family: var(--qm-serif) !important; font-style: italic; font-weight: 300 !important; letter-spacing: 0.02em !important; font-size: 1.2rem !important; color: var(--qm-ivory-2); }
 
 /* ---------- phone dock ---------- */
-html.qm .dock-cta { border-radius: 0 !important; background: rgba(11, 12, 9, 0.9) !important; color: var(--qm-ivory) !important; border: 1px solid var(--qm-brass) !important; box-shadow: none !important; backdrop-filter: blur(10px); }
+html.qm .dock-cta { background: rgba(14, 24, 18, 0.92) !important; color: var(--qm-ivory) !important; border: 1px solid var(--qm-brass) !important; box-shadow: none !important; backdrop-filter: blur(10px); }
 html.qm .dock-gem { display: none !important; }
 html.qm .cursor, html.qm .cursor-dot, html.qm .cursor-ring { display: none !important; }
 
@@ -348,5 +347,83 @@ html.qm .cursor, html.qm .cursor-dot, html.qm .cursor-ring { display: none !impo
 
 .qm-home .qm-case-t, .qm-home .qm-case-n, .qm-home .qm-svc li { text-align: start; }
 .qm-home .qm-case-n > * { justify-self: start; }
-.qm-home .qt-panel *, .qm-home .start-card * { border-radius: 2px; }
-.qm-home .qt-panel .tl-btn, .qm-home .start-card .ob-dot, .qm-home .start-card [class*='radio'] { border-radius: 50%; }
+
+/* ================= Round 2 (2026-12-17): more old money, rounded buttons =================
+   khalid: "make it more old money and make all the buttons edge rounded corners".
+   - hunter-green night, antique gold, cream paper with green-black ink
+   - the hero framed like a share certificate (double gold rule, corner ornaments)
+   - chapter heads carry a fleuron; paper chapters sit inside a double-ruled border
+   - long reading text set in the Naskh (Amiri) like a printed book; oldstyle figures in English
+   - every button: soft rounded corners (14px), same everywhere */
+html.qm { --qm-radius: 14px; }
+
+/* buttons, all of them */
+html.qm .qm-btn, html.qm .btn, html.qm .header-cta, html.qm .dock-cta, html.qm .lang-switch,
+html.qm .qt-pick, html.qm .tl-btn, html.qm .ob-nav button, html.qm .start-card button, html.qm .qt-panel button,
+html.qm .page-view button, html.qm .page-view .btn, html.qm button.btn, html.qm a.btn {
+  border-radius: var(--qm-radius) !important;
+}
+html.qm .menu-btn, html.qm .qt-dot, html.qm .tl-toggle, html.qm [role='switch'] { border-radius: 999px !important; }
+html.qm .qm-btn { overflow: hidden; }
+html.qm .qm-tab { border-radius: 10px; }
+
+/* the hero, framed like a certificate */
+.qm-home .qm-hero::before {
+  content: ''; position: absolute; z-index: 2; pointer-events: none;
+  inset: calc(4.9rem + env(safe-area-inset-top)) clamp(10px, 2.2vw, 30px) clamp(10px, 2.2vw, 30px);
+  border: 1px solid rgba(214, 189, 134, 0.34);
+  outline: 1px solid rgba(214, 189, 134, 0.14); outline-offset: 5px;
+}
+.qm-home .qm-corner { position: absolute; z-index: 2; width: 34px; height: 34px; color: rgba(214, 189, 134, 0.6); pointer-events: none; }
+.qm-home .qm-corner svg { width: 100%; height: 100%; display: block; }
+.qm-home .qm-corner.tl { top: calc(4.9rem + env(safe-area-inset-top) - 13px); left: calc(clamp(10px, 2.2vw, 30px) - 13px); }
+.qm-home .qm-corner.tr { top: calc(4.9rem + env(safe-area-inset-top) - 13px); right: calc(clamp(10px, 2.2vw, 30px) - 13px); transform: scaleX(-1); }
+.qm-home .qm-corner.bl { bottom: calc(clamp(10px, 2.2vw, 30px) - 13px); left: calc(clamp(10px, 2.2vw, 30px) - 13px); transform: scaleY(-1); }
+.qm-home .qm-corner.br { bottom: calc(clamp(10px, 2.2vw, 30px) - 13px); right: calc(clamp(10px, 2.2vw, 30px) - 13px); transform: scale(-1, -1); }
+.qm-home .qm-whisper { bottom: calc(clamp(10px, 2.2vw, 30px) + 1.4rem + env(safe-area-inset-bottom)); }
+
+/* fleuron above every chapter head */
+.qm-home .qm-fleuron { display: block; width: 7.5rem; height: auto; margin: 0 auto 1.6rem; color: var(--qm-brass); opacity: 0.85; }
+
+/* reading text set like a printed book */
+.qm-home .qm-sub, .qm-home .qm-lede, .qm-home .qm-letter-body p, .qm-home .qm-case-b, .qm-home .qm-svc p, .qm-home .qm-step p:last-child, .qm-home .qm-see p, .qm-home .qm-promise-b {
+  font-family: 'Amiri', var(--body); font-weight: 400;
+}
+.qm-home .qm-sub { font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.42rem); line-height: 1.95; }
+.qm-home .qm-lede { font-size: clamp(1.14rem, 1.05rem + 0.3vw, 1.3rem); }
+.qm-home .qm-letter-body p { font-size: clamp(1.18rem, 1.1rem + 0.3vw, 1.32rem); line-height: 2.1; }
+.qm-home .qm-case-b, .qm-home .qm-svc p, .qm-home .qm-step p:last-child, .qm-home .qm-see p { font-size: 1.14rem; line-height: 1.95; }
+:root[lang='en'] .qm-home .qm-sub, :root[lang='en'] .qm-home .qm-lede, :root[lang='en'] .qm-home .qm-letter-body p, :root[lang='en'] .qm-home .qm-case-b,
+:root[lang='en'] .qm-home .qm-svc p, :root[lang='en'] .qm-home .qm-step p:last-child, :root[lang='en'] .qm-home .qm-see p, :root[lang='en'] .qm-home .qm-promise-b {
+  font-family: var(--qm-serif); font-size: 1.22rem; line-height: 1.6;
+}
+:root[lang='en'] .qm-home .qm-sub { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); }
+:root[lang='en'] .qm-home .qm-ledger-list b, :root[lang='en'] .qm-home .qm-case-n b { font-variant-numeric: oldstyle-nums; }
+.qm-home .qm-ledger-list b, .qm-home .qm-case-n b { font-variant-numeric: oldstyle-nums; }
+
+/* paper chapters: cream sheet inside a double rule */
+.qm-home .qm-paper { position: relative; }
+.qm-home .qm-paper::before {
+  content: ''; position: absolute; inset: clamp(10px, 2.2vw, 30px); pointer-events: none;
+  border: 1px solid rgba(23, 36, 28, 0.22); outline: 1px solid rgba(23, 36, 28, 0.1); outline-offset: 5px;
+}
+.qm-home .qm-paper .qm-fleuron { color: var(--qm-paper-brass); }
+
+/* ledger + sections: hairlines get a second, finer line (stationery rule) */
+.qm-home .qm-ledger { border-block: 3px double rgba(214, 189, 134, 0.22); }
+
+/* header: a fine double rule when it settles */
+html.qm .site-header.is-scrolled { border-bottom: 3px double rgba(214, 189, 134, 0.2) !important; }
+html.qm[lang='en'] .nav-link { font-family: var(--qm-serif); font-size: 1.05rem; letter-spacing: 0.04em; }
+
+/* tools + booking cards sit like inset panels, not glass */
+html.qm .glass, html.qm .start-card, html.qm .qt-panel { background: rgba(240, 230, 207, 0.03) !important; border-color: rgba(214, 189, 134, 0.2) !important; }
+
+@media (max-width: 600px) {
+  .qm-home .qm-hero::before { inset: calc(4.4rem + env(safe-area-inset-top)) 10px 10px; }
+  .qm-home .qm-corner { width: 26px; height: 26px; }
+  .qm-home .qm-corner.tl, .qm-home .qm-corner.tr { top: calc(4.4rem + env(safe-area-inset-top) - 10px); }
+  .qm-home .qm-corner.tl, .qm-home .qm-corner.bl { left: 0; }
+  .qm-home .qm-corner.tr, .qm-home .qm-corner.br { right: 0; }
+  .qm-home .qm-corner.bl, .qm-home .qm-corner.br { bottom: 0; }
+}
