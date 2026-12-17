@@ -460,7 +460,7 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
   let bucket = ''
   let finaleEl: HTMLElement | null = null
   if (fly) {
-    canvas.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:0;transform-origin:0 0;opacity:0;transition:opacity 1s'
+    canvas.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:0;transform-origin:0 0;opacity:0;transition:opacity 0.25s'
     const host = document.querySelector('.stage') ?? document.body
     host.appendChild(canvas)
   }
@@ -677,7 +677,11 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
       drawWhole(toWorld, marked ? 1 : 0)
     }
     if (P) {
-      canvas.style.opacity = '1'
+      // On narrow screens the text runs edge to edge: the stone dims while it travels between
+      // two stops, so it never fights a heading, and is whole again when it arrives.
+      const narrow = window.innerWidth < 900
+      const between = P.leg >= 0 && P.leg < getAnchors().length - 2 ? Math.sin(Math.PI * Math.min(1, Math.max(0, P.f))) : 0
+      canvas.style.opacity = narrow ? (1 - 0.7 * between).toFixed(3) : '1'
       finaleEl?.classList.toggle('is-whole', P.leg === getAnchors().length - 1 || P.f > 0.9 && P.leg === getAnchors().length - 2)
       const hero = listSlots().find((s) => s.mode === 'interactive')
       hero?.el.style.setProperty('--rv', shown.toFixed(3))
