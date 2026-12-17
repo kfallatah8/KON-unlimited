@@ -3,9 +3,9 @@
 // 8 pavilion mains, 8 lower girdles). Light is traced through it with up to 5 internal bounces,
 // total internal reflection at the diamond's real critical angle, and a restrained touch of fire.
 //
-// Launch look: a colourless stone in a dark photographic studio (warm key, neutral fill, strip
-// lights, a black surround so the facets read as contrast, the way a real diamond photographs).
-// It starts as coal with warm seams of light; the visitor's hand burns the coal away.
+// Launch look: a colourless stone photographed in a dark royal-teal studio (white key, teal fill,
+// strip lights, a near-black surround so the facets read as contrast).
+// It starts as coal with teal seams of light; the visitor's hand burns the coal away.
 //
 // Edition 'b' adds the journey: the stone leaves the first screen and travels down the page
 // (behind the text), breaks into nine pieces near the footer, and gathers again as the visitor
@@ -99,19 +99,19 @@ float noise(vec3 x){
 }
 float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a*noise(p); p *= 2.03; a *= 0.5; } return s; }
 
-// A dark photographic studio: warm key soft box, neutral fill, a ring of strip lights and two
+// A dark studio in KON's royal teal: white key soft box, teal fill and horizon, a ring of strip lights and two
 // small hard sources for the sparkle. Black everywhere else, so the facets read as contrast.
 vec3 env(vec3 d){
   float y = d.y;
-  vec3 c = mix(vec3(0.004,0.0037,0.0034), vec3(0.05,0.047,0.043), smoothstep(-0.5,0.95,y));
+  vec3 c = mix(vec3(0.002,0.011,0.013), vec3(0.018,0.09,0.085), smoothstep(-0.5,0.95,y));
   c += vec3(1.0,0.965,0.9)*3.6*smoothstep(0.86,0.93, dot(d, normalize(vec3(-0.35,0.8,0.48))));
-  c += vec3(0.9,0.94,1.0)*2.1*smoothstep(0.90,0.95, dot(d, normalize(vec3(0.75,0.35,0.55))));
-  c += vec3(0.95,0.93,0.88)*0.7*smoothstep(0.045,0.0, abs(y-0.12))*smoothstep(-0.3,0.4,d.z);
+  c += vec3(0.62,1.0,0.93)*2.1*smoothstep(0.90,0.95, dot(d, normalize(vec3(0.75,0.35,0.55))));
+  c += vec3(0.35,0.95,0.85)*0.8*smoothstep(0.045,0.0, abs(y-0.12))*smoothstep(-0.3,0.4,d.z);
   float a = atan(d.z, d.x);
   c += vec3(1.0,0.985,0.96)*1.8*smoothstep(0.93,1.0, cos(a*6.0 + uSpin*0.4))*smoothstep(-0.1,0.5,y)*smoothstep(0.95,0.4,y);
   c += vec3(1.0)*15.0*smoothstep(0.995,0.999, dot(d, normalize(vec3(0.2,0.9,-0.3))));
-  c += vec3(1.0,0.96,0.88)*10.0*smoothstep(0.996,0.9993, dot(d, normalize(vec3(-0.6,0.3,0.7))));
-  c += vec3(0.035,0.032,0.028)*smoothstep(-0.2,-0.9,y);
+  c += vec3(0.75,1.0,0.95)*10.0*smoothstep(0.996,0.9993, dot(d, normalize(vec3(-0.6,0.3,0.7))));
+  c += vec3(0.012,0.08,0.075)*smoothstep(-0.2,-0.9,y);
   c += vec3(0.95,0.95,0.97)*1.4*smoothstep(0.86,0.94, dot(d, normalize(vec3(0.15,-0.55,0.82))));
   c += vec3(1.0)*1.2*smoothstep(0.06,0.0, abs(d.x+0.82))*smoothstep(-0.7,0.2,d.y)*smoothstep(0.9,0.2,d.y);
   return c;
@@ -244,12 +244,12 @@ vec3 coal(vec3 p, vec3 rd, vec3 n, float seam){
   vec3 L = normalize(uRot*vec3(-0.35,0.8,0.48));
   vec3 L2 = normalize(uRot*vec3(0.75,0.35,0.55));
   float dif = max(dot(nb,L), 0.0);
-  vec3 col = vec3(0.034,0.032,0.03)*(0.3+0.9*dif) + vec3(0.03,0.03,0.032)*max(dot(nb,L2),0.0);
+  vec3 col = vec3(0.03,0.036,0.038)*(0.3+0.9*dif) + vec3(0.01,0.05,0.045)*max(dot(nb,L2),0.0);
   vec3 h = normalize(L - rd);
-  col += vec3(0.85,0.82,0.78)*(pow(max(dot(nb,h),0.0),40.0)*0.16 + pow(max(dot(n,h),0.0),260.0)*0.9);
+  col += vec3(0.7,0.85,0.85)*(pow(max(dot(nb,h),0.0),40.0)*0.16 + pow(max(dot(n,h),0.0),260.0)*0.9);
   float fr = pow(1.0-max(dot(-rd,n),0.0), 3.0);
-  col += vec3(0.16,0.14,0.11)*fr*0.5;
-  col += vec3(1.0,0.8,0.5)*seam*(0.7 + 0.3*sin(uTime*1.6 + p.y*6.0));
+  col += vec3(0.06,0.3,0.27)*fr*0.55;
+  col += vec3(0.22,1.0,0.86)*seam*(0.7 + 0.3*sin(uTime*1.6 + p.y*6.0));
   return col;
 }
 
@@ -264,7 +264,7 @@ vec3 shade(vec3 p, vec3 rd, vec3 n){
   if (m < 0.999) col += coal(p, rd, n, seam)*(1.0-m);
   if (m > 0.001) col += diamond(p, rd, n)*m*1.3;
   float edge = smoothstep(0.045, 0.0, abs(q-T))*step(0.001, uReveal)*(1.0-step(0.999, uReveal));
-  col += vec3(1.0,0.84,0.58)*edge*1.0;
+  col += vec3(0.5,1.0,0.92)*edge*1.1;
   return col;
 }
 
