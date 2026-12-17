@@ -3,7 +3,7 @@
 // no Arabic full stop at the end of display lines. Nothing here promises a feature KON doesn't
 // deliver; tools that exist are linked, everything else is a service KON builds and runs.
 
-export type DoorId = 'realestate' | 'investors' | 'companies' | 'founders' | 'salons' | 'law' | 'tools'
+export type DoorId = 'realestate' | 'investors' | 'companies' | 'people' | 'founders' | 'salons' | 'law' | 'tools'
 
 export interface Door {
   id: DoorId
@@ -23,6 +23,7 @@ export interface DoorPage {
   compare?: { k: string; title: string; us: string; them: string; rows: [string, string, string][]; note: string }
   extra?: { k: string; t: string; b: string; href: string; cta: string; note?: string }
   rules?: string[]
+  quote?: string // one closing thought, set large
   tools?: { sector: string; cta: string }
   cta: string
 }
@@ -47,6 +48,8 @@ export interface LaunchCopy {
   }
   founderRole: { k: string; t: string; s: string }
   pageCta: { t: string; b: string; go: string }
+  solK: string
+  solMore: { t: string; b: string; go: string }
   back: string
   toolsK: string
 }
@@ -71,6 +74,7 @@ const ar: LaunchCopy = {
     { id: 'realestate', n: 'العقار والتطوير', line: 'جدوى، أفضل استخدام، وأفضل نموذج عمل' },
     { id: 'investors', n: 'المستثمرون', line: 'فرص مدروسة قبل ما تنعرض على الكل' },
     { id: 'companies', n: 'الشركات', line: 'تشغيل أكفأ وربح أعلى من نفس الموارد' },
+    { id: 'people', n: 'تجربة الموظف', line: 'فريق مرتاح يصنع عميل يرجع' },
     { id: 'founders', n: 'روّاد الأعمال', line: 'من الفكرة لأول عميل يدفع' },
     { id: 'salons', n: 'الصالونات النسائية', line: 'موقعك، حجوزاتك، وعميلات يرجعون' },
     { id: 'law', n: 'مكاتب المحاماة', line: 'وقتك للقضايا، مو للمكالمات' },
@@ -82,11 +86,13 @@ const ar: LaunchCopy = {
       eyebrow: 'العقار والتطوير',
       title: ['كل أرض فيها قيمة', 'بس مو كل أحد يشوفها'],
       lede: 'نقرأ الأرض والسوق والتوقيت، ونطلّع لك أفضل استخدام وأفضل نموذج عمل قبل ما تصرف ريال',
-      gainsK: 'إيش تطلع به',
+      gainsK: 'حلولنا العقارية',
       gains: [
         { t: 'دراسة جدوى تقدر تقدّمها', b: 'أرقام واقعية محسوبة على الحالة المحافظة، تقدّمها لبنك أو شريك أو مستثمر وانت واثق' },
         { t: 'أفضل استخدام للأرض', b: 'سكني، تجاري، مختلط، ضيافة. نقارن الخيارات بالأرقام ونختار اللي يعطي أعلى قيمة بأقل مخاطرة' },
         { t: 'أفضل نموذج عمل', b: 'بيع، تأجير، تطوير ذاتي، أو شراكة. تعرف إيش تكسب وإيش تخاطر فيه في كل طريق' },
+        { t: 'تقسيم الأرض الخام', b: 'تبيعها خام، تمسكها، تطوّرها، أو تدخل بشراكة. كل طريق بأرقامه، مع اختبار ضغط وتدفق نقدي' },
+        { t: 'مشروعك مجسّم قبل ما ينبني', b: 'نحوّل المخطط لنموذج ثلاثي الأبعاد يتصفحه عميلك من جواله، ويقرّب قرار الشراء' },
         { t: 'بيع وتسويق المشروع', b: 'خبرة أكثر من 20 سنة في المبيعات والتسويق العقاري، من التموضع لين آخر وحدة' },
       ],
       stepsK: 'كيف نمشي',
@@ -112,7 +118,7 @@ const ar: LaunchCopy = {
       eyebrow: 'للمستثمرين وصناديق الاستثمار',
       title: ['نكتشف الفرصة', 'قبل ما تنعرض على الكل'],
       lede: 'نلاقي الأصول والفجوات اللي ما انتبه لها أحد، نصمم لها نموذج عمل بمؤشراتها، نثبت الطلب، ونوصلها للمستثمر المناسب',
-      gainsK: 'إيش يهمك كمستثمر؟',
+      gainsK: 'حلولنا للمستثمرين',
       gains: [
         { t: 'دخل ثابت ومخاطرة أقل', b: 'أصول عليها طلب مثبت أو عقود طويلة. الاستقرار قبل حجم العائد' },
         { t: 'نمو أعلى', b: 'نماذج عمل تسد فجوة واضحة، ومجرّبة قبل ما تكبر لأكثر من مدينة' },
@@ -135,7 +141,7 @@ const ar: LaunchCopy = {
       eyebrow: 'الشركات',
       title: ['نفس الفريق ونفس الموارد', 'بنتيجة مختلفة'],
       lede: 'نبدأ من احتياجك وأهدافك، ونشتغل على اللي يحرّك الأرقام فعلًا: الكفاءة، الربحية، تجربة العميل، والمخاطر',
-      gainsK: 'وين يبان الفرق',
+      gainsK: 'حلولنا للشركات',
       gains: [
         { t: 'مؤشرات أداء ترتفع', b: 'نربط كل تغيير بمؤشر واضح، ونتابعه لين يثبت' },
         { t: 'ربحية وعائد أعلى', b: 'نلاقي التسرّب في التفاصيل اليومية ونقفله، ونرفع العائد على كل ريال تصرفه' },
@@ -152,12 +158,35 @@ const ar: LaunchCopy = {
       tools: { sector: 'all', cta: 'أدوات لكل الأعمال' },
       cta: 'ابدأ بقراءة مجانية لشركتك',
     },
+    people: {
+      id: 'people',
+      eyebrow: 'تجربة الموظف واستقطاب المواهب',
+      title: ['الموظف المرتاح', 'هو أول تجربة عميل'],
+      lede: 'في الضيافة كثير من الفرق تشتغل تحت ضغط يستنزفها، والعميل يحس فيه قبل الإدارة. في كُن نعطي تجربة الموظف نفس أهمية تجربة العميل، لأن الموظف هو الأساس',
+      gainsK: 'حلولنا لتجربة الموظف',
+      gains: [
+        { t: 'استقطاب المواهب الصح', b: 'نحدد إيش يحتاج الدور فعلًا، ونوصلك بالشخص اللي يناسبه في المهارة والشخصية' },
+        { t: 'بداية تحسّسه إنه في مكانه', b: 'استقبال وتدريب ومتابعة في أول 90 يوم، عشان ما يترك بدري' },
+        { t: 'بيئة عمل ما تستنزف', b: 'نقرأ الورديات والجداول وضغط المواسم، ونرتبها بشكل يحمي الفريق والخدمة مع بعض' },
+        { t: 'قراءة نفسية للفريق', b: 'بخبرة أخصائي نفسي: نسمع الفريق، ونعرف إيش يرفع طاقته وإيش يطفيها' },
+        { t: 'ولاء أعلى ودوران أقل', b: 'نقيس الرضا والدوران والإنتاجية، ونتابعها لين تثبت' },
+      ],
+      stepsK: 'كيف نمشي',
+      steps: [
+        { t: 'نسمع الفريق', b: 'جلسات قصيرة وسرية مع الموظفين قبل الإدارة' },
+        { t: 'نقرأ البيئة', b: 'الورديات، الضغط، القيادة، والتدريب' },
+        { t: 'نصمم التجربة', b: 'من أول مقابلة لين آخر يوم في الخدمة' },
+        { t: 'نتابع المؤشرات', b: 'الرضا، الدوران، الإنتاجية، وتقييم العملاء' },
+      ],
+      quote: 'الموظف اللي يلقى اهتمام يبدع فعلًا، ويرفع إنتاجية الشركة ويعظّم ربحيتها ونموها واستدامتها',
+      cta: 'خلّنا نقرأ فريقك',
+    },
     founders: {
       id: 'founders',
       eyebrow: 'روّاد الأعمال',
       title: ['الفكرة حلوة', 'بس هل أحد بيدفع فيها؟'],
       lede: 'نختبر فكرتك في السوق قبل ما تصرف عليها، ونبني معك نموذج عمل يوصلك لأول عميل يدفع، وبعدها للمستثمر',
-      gainsK: 'إيش تطلع به',
+      gainsK: 'حلولنا لروّاد الأعمال',
       gains: [
         { t: 'فكرة مختبرة', b: 'نسأل السوق قبل ما نبني. توفّر وقتك وفلوسك على اللي ما له طلب' },
         { t: 'نموذج عمل يربح', b: 'مين يدفع، كم، وليش يرجع. محسوب قبل الإطلاق' },
@@ -173,7 +202,7 @@ const ar: LaunchCopy = {
       eyebrow: 'الصالونات النسائية',
       title: ['صالونك يستاهل موقع باسمه', 'مو صفحة بين المنافسين'],
       lede: 'نبني لصالونك موقعه الخاص بحجوزاته ودفعه وإدارة فريقه، ونشتغل معك على اللي بعده: عميلات يرجعون، ونمو مدروس',
-      gainsK: 'إيش يتغيّر عندك',
+      gainsK: 'حلولنا للصالونات',
       gains: [
         { t: 'حجوزات بدون رسائل', b: 'العميلة تحجز وتدفع من موقعك في أي وقت، والواتساب يرجع للكلام المهم' },
         { t: 'كراسي أقل فراغ', b: 'جدولة واضحة للفريق، والدفع وقت الحجز يخفّف الإلغاء في آخر لحظة' },
@@ -201,7 +230,7 @@ const ar: LaunchCopy = {
       eyebrow: 'مكاتب المحاماة',
       title: ['وقتك للقضايا', 'مو للمكالمات'],
       lede: 'نبني لمكتبك موقعه الخاص بحجز ودفع ومواعيد مرتبة، ونخلّي تحديثات القضايا توصل لعميلك بدون ما ترفع السماعة',
-      gainsK: 'إيش يتغيّر عندك',
+      gainsK: 'حلولنا لمكاتب المحاماة',
       gains: [
         { t: 'موقع باسم مكتبك', b: 'حضور رسمي يليق بالمكتب، ويوصّل العميل للخدمة الصح' },
         { t: 'حجز في أي ساعة', b: 'العميل يختار موعده ويدفعه بنفسه، وتنتهي رسائل الواتساب المتفرقة' },
@@ -254,6 +283,8 @@ const ar: LaunchCopy = {
     s: 'كأس آسيا 2027 · ضمن اللجنة المنظمة المحلية',
   },
   pageCta: { t: 'كل القراءة تبدأ بجلسة', b: '30 دقيقة، مجانًا، وبدون أي التزام', go: 'احجز جلستك' },
+  solK: 'حلول مختصة',
+  solMore: { t: 'وهذي بعض حلولنا، مو كلها', b: 'كل تحدي له حل. إذا ما لقيت تحديك هنا، نبتكر له حل خاص فيك', go: 'احكِ لنا تحديك' },
   back: 'الرئيسية',
   toolsK: 'الأدوات المرتبطة',
 }
@@ -278,6 +309,7 @@ const en: LaunchCopy = {
     { id: 'realestate', n: 'Real estate', line: 'Feasibility, best use and the best business model' },
     { id: 'investors', n: 'Investors', line: 'Studied opportunities before everyone sees them' },
     { id: 'companies', n: 'Companies', line: 'Leaner operations, more profit, same resources' },
+    { id: 'people', n: 'Employee experience', line: 'A cared-for team makes customers return' },
     { id: 'founders', n: 'Founders', line: 'From the idea to the first paying customer' },
     { id: 'salons', n: 'Women’s salons', line: 'Your own site, your bookings, clients who return' },
     { id: 'law', n: 'Law firms', line: 'Your time for cases, not for calls' },
@@ -289,11 +321,13 @@ const en: LaunchCopy = {
       eyebrow: 'Real estate and development',
       title: ['Every plot holds value', 'not everyone can see it'],
       lede: 'We read the land, the market and the timing, and find the best use and the best business model before you spend a riyal',
-      gainsK: 'What you walk away with',
+      gainsK: 'Our real estate solutions',
       gains: [
         { t: 'A feasibility study you can present', b: 'Realistic numbers on the conservative case, ready for a bank, a partner or an investor' },
         { t: 'The highest and best use', b: 'Residential, commercial, mixed use or hospitality. We compare them in numbers and pick the most value for the least risk' },
         { t: 'The best business model', b: 'Sell, lease, develop yourself or partner. You see what each path earns and what it risks' },
+        { t: 'Raw land subdivision', b: 'Sell it raw, hold it, develop it or partner. Every path in numbers, with a stress test and cash flow' },
+        { t: 'Your project in 3D before it is built', b: 'We turn the plan into a 3D model your buyer browses on a phone, which brings the decision closer' },
         { t: 'Sales and marketing', b: 'More than 20 years in real estate sales and marketing, from positioning to the last unit' },
       ],
       stepsK: 'How we go',
@@ -319,7 +353,7 @@ const en: LaunchCopy = {
       eyebrow: 'For investors and funds',
       title: ['We find the opportunity', 'before everyone sees it'],
       lede: 'We find the assets and gaps nobody noticed, design a business model with its KPIs, prove demand, and match it to the right investor',
-      gainsK: 'What matters to you?',
+      gainsK: 'Our solutions for investors',
       gains: [
         { t: 'Steady income, lower risk', b: 'Assets with proven demand or long contracts. Stability before size of return' },
         { t: 'Higher growth', b: 'Business models that fill a clear gap, tested before they scale to more cities' },
@@ -342,7 +376,7 @@ const en: LaunchCopy = {
       eyebrow: 'Companies',
       title: ['Same team, same resources', 'a different result'],
       lede: 'We start from your needs and goals and work on what actually moves the numbers: efficiency, profitability, customer experience and risk',
-      gainsK: 'Where it shows',
+      gainsK: 'Our solutions for companies',
       gains: [
         { t: 'KPIs that rise', b: 'Every change is tied to a clear KPI, and we follow it until it holds' },
         { t: 'Higher profit and return', b: 'We find the leaks in daily details and close them, and raise the return on every riyal you spend' },
@@ -359,12 +393,35 @@ const en: LaunchCopy = {
       tools: { sector: 'all', cta: 'Tools for every business' },
       cta: 'Start with a free reading of your company',
     },
+    people: {
+      id: 'people',
+      eyebrow: 'Employee experience and talent',
+      title: ['A cared-for employee', 'is your first customer experience'],
+      lede: 'In hospitality many teams work under pressure that wears them out, and guests feel it before management does. At KON we give employee experience the same weight as customer experience, because the employee is the foundation',
+      gainsK: 'Our employee experience solutions',
+      gains: [
+        { t: 'Hiring the right talent', b: 'We define what the role really needs and connect you with the person who fits it, in skill and in character' },
+        { t: 'A start that feels like belonging', b: 'Welcome, training and follow-up in the first 90 days, so good people don’t leave early' },
+        { t: 'Work that doesn’t drain', b: 'We read shifts, schedules and seasonal pressure, and rearrange them to protect the team and the service together' },
+        { t: 'A psychologist’s reading of the team', b: 'We listen to the team and learn what lifts its energy and what drains it' },
+        { t: 'More loyalty, less turnover', b: 'We measure satisfaction, turnover and productivity, and follow them until they hold' },
+      ],
+      stepsK: 'How we go',
+      steps: [
+        { t: 'Listen to the team', b: 'Short, confidential sessions with staff before management' },
+        { t: 'Read the environment', b: 'Shifts, pressure, leadership and training' },
+        { t: 'Design the experience', b: 'From the first interview to the last day of service' },
+        { t: 'Track the indicators', b: 'Satisfaction, turnover, productivity and guest ratings' },
+      ],
+      quote: 'An employee who is cared for truly creates, and lifts the company’s productivity, profit, growth and sustainability',
+      cta: 'Let us read your team',
+    },
     founders: {
       id: 'founders',
       eyebrow: 'Founders',
       title: ['It’s a beautiful idea', 'but will anyone pay for it?'],
       lede: 'We test your idea in the market before you spend on it, and build a business model with you that gets you to the first paying customer, then to investors',
-      gainsK: 'What you walk away with',
+      gainsK: 'Our solutions for founders',
       gains: [
         { t: 'A tested idea', b: 'We ask the market before we build, and save you time and money on what has no demand' },
         { t: 'A model that earns', b: 'Who pays, how much, and why they come back. Worked out before launch' },
@@ -380,7 +437,7 @@ const en: LaunchCopy = {
       eyebrow: 'Women’s salons',
       title: ['Your salon deserves its own site', 'not a page among competitors'],
       lede: 'We build your salon its own site with bookings, payments and team management, then work with you on what comes next: clients who return and growth that’s planned',
-      gainsK: 'What changes for you',
+      gainsK: 'Our solutions for salons',
       gains: [
         { t: 'Bookings without messages', b: 'Clients book and pay on your site at any hour, and WhatsApp goes back to what matters' },
         { t: 'Fewer empty chairs', b: 'Clear team scheduling, and paying at booking cuts last-minute cancellations' },
@@ -408,7 +465,7 @@ const en: LaunchCopy = {
       eyebrow: 'Law firms',
       title: ['Your time for cases', 'not for calls'],
       lede: 'We build your firm its own site with bookings, payments and orderly appointments, and get case updates to your client without you picking up the phone',
-      gainsK: 'What changes for you',
+      gainsK: 'Our solutions for law firms',
       gains: [
         { t: 'A site in your firm’s name', b: 'An official presence worthy of the firm, that takes each client to the right service' },
         { t: 'Booking at any hour', b: 'Clients choose and pay for their appointment themselves, and scattered WhatsApp threads end' },
@@ -461,6 +518,8 @@ const en: LaunchCopy = {
     s: 'AFC Asian Cup 2027 · Local Organising Committee',
   },
   pageCta: { t: 'Every reading starts with a session', b: '30 minutes, free, no commitment', go: 'Book your session' },
+  solK: 'Dedicated solutions',
+  solMore: { t: 'These are some of our solutions, not all of them', b: 'Every challenge has a solution. If yours isn’t here, we design one for it', go: 'Tell us your challenge' },
   back: 'Home',
   toolsK: 'Related tools',
 }

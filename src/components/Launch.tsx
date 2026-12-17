@@ -8,7 +8,7 @@ import { EDITION } from '../edition'
 const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Solutions })))
 
 const pad = (n: number) => String(n).padStart(2, '0')
-export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'founders', 'salons', 'law', 'tools']
+export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'people', 'founders', 'salons', 'law', 'tools']
 
 export function useLaunch() {
   return launch[useStore((s) => s.lang)]
@@ -26,6 +26,7 @@ function DoorMark({ id }: { id: DoorId }) {
     realestate: 'M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5',
     investors: 'M4 18l5-5 4 3 7-8M15 8h5v5',
     companies: 'M4 20h16M6 20V6h7v14M13 10h5v10M8.5 9h2M8.5 12h2M8.5 15h2',
+    people: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3.5 19c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5M16 10.5a2.5 2.5 0 100-5M17 13.6c2.1.5 3.5 2.4 3.5 4.9',
     founders: 'M12 3l2.5 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.8z',
     salons: 'M7 20c0-4 2-6 5-6s5 2 5 6M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM17.5 5.5l2-2',
     law: 'M12 4v16M5 20h14M6 8h12M6 8l-2.5 6h5zM18 8l-2.5 6h5z',
@@ -164,18 +165,27 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
       ) : (
         <>
           {p.gains.length > 0 && (
-            <section className="band lx-gains" aria-label={p.gainsK}>
+            <section className="band lx-sol" aria-labelledby="sol-title">
               <div className="wrap">
-                <p className="rv-eyebrow">{p.gainsK}</p>
-                <ul className="lx-gain-grid">
+                <header className="rv-head" data-reveal>
+                  <p className="rv-eyebrow">{l.solK}</p>
+                  <h2 id="sol-title" className="rv-h2">{p.gainsK}</h2>
+                </header>
+                <ol className="lx-sol-grid">
                   {p.gains.map((g, k) => (
-                    <li key={g.t} data-reveal style={{ transitionDelay: `${(k % 3) * 70}ms` }}>
-                      <span className="rv-svc-n" dir="ltr">{pad(k + 1)}</span>
+                    <li key={g.t} className="lx-sol-card" data-reveal style={{ transitionDelay: `${(k % 3) * 70}ms` }}>
+                      <span className="lx-sol-n" dir="ltr">{pad(k + 1)}</span>
                       <h3>{g.t}</h3>
                       <p>{g.b}</p>
                     </li>
                   ))}
-                </ul>
+                  <li className="lx-sol-card lx-sol-more" data-reveal>
+                    <span className="lx-sol-n" aria-hidden="true">+</span>
+                    <h3>{l.solMore.t}</h3>
+                    <p>{l.solMore.b}</p>
+                    <a href="#start" className="link-btn">{l.solMore.go} <span className="arr" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a>
+                  </li>
+                </ol>
               </div>
             </section>
           )}
@@ -219,6 +229,11 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
                 </ol>
                 {p.rules && <Rules list={p.rules} />}
               </div>
+            </section>
+          )}
+          {p.quote && (
+            <section className="band lx-quote">
+              <div className="wrap"><p className="lx-quote-t" data-reveal>{p.quote}</p></div>
             </section>
           )}
           {!p.steps && p.rules && (
