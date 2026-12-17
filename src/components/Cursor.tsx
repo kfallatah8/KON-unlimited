@@ -14,7 +14,9 @@ export function Cursor() {
     const ry = gsap.quickTo(r, 'y', { duration: 0.55, ease: 'power3.out' })
     const dx = gsap.quickTo(d, 'x', { duration: 0.12 })
     const dy = gsap.quickTo(d, 'y', { duration: 0.12 })
+    let seen = false
     const move = (e: PointerEvent) => {
+      if (!seen) { seen = true; gsap.set([r, d], { x: e.clientX, y: e.clientY }); document.documentElement.classList.add('cursor-seen') }
       rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY)
       const t = e.target as HTMLElement
       const hot = !!t.closest('a, button, select, input, label, [role="button"]')

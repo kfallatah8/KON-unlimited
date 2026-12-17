@@ -397,3 +397,76 @@ body { background: var(--abyss); }
 :root[lang='en'] .rv-founder-quote p.rv-eyebrow { font-style: normal; font-size: 0.74rem; }
 .lx-seal::first-letter { color: inherit; }
 .lx-seal { background: linear-gradient(180deg, #fff 30%, var(--lx-champ-hi)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* ---------- Round 5: the entrance ---------- */
+/* The drawn poster is only a fallback: it waits, and shows only if the live stone never starts. */
+.gem-poster { opacity: 0; animation: lxPoster 0.9s var(--ease) 2.8s forwards; }
+.gem-slot.gl-on .gem-poster { animation: none; opacity: 0; }
+@keyframes lxPoster { to { opacity: 1; } }
+.gem-canvas { transition: opacity 0.6s var(--ease); }
+/* A slow breathing glow behind the stone, calm even at rest. */
+.gem-slot::before { animation: lxBreathe 7s ease-in-out infinite; }
+@keyframes lxBreathe { 0%, 100% { opacity: 0.72; transform: scale(0.97); } 50% { opacity: 1; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) {
+  .gem-slot::before { animation: none; }
+  .gem-poster { animation-duration: 0.01s; }
+}
+
+/* ---------- Round 5: dedicated solutions on every solution page ---------- */
+.lx-sol .rv-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.lx-sol-grid {
+  list-style: none; margin: 0 auto; padding: 0; max-width: 72rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(0.9rem, 1.6vw, 1.25rem);
+}
+.lx-sol-card {
+  position: relative; flex: 0 1 calc((100% - 2 * clamp(0.9rem, 1.6vw, 1.25rem)) / 3); min-width: 0;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: clamp(1.6rem, 2.4vw, 2.1rem) clamp(1.3rem, 2vw, 1.8rem) clamp(1.7rem, 2.4vw, 2.2rem);
+  border-radius: 22px; border: 1px solid var(--lx-hair);
+  background: linear-gradient(180deg, rgba(168, 245, 234, 0.055), rgba(168, 245, 234, 0.012) 60%), rgba(4, 22, 24, 0.55);
+  box-shadow: inset 0 1px 0 rgba(234, 244, 241, 0.06);
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.lx-sol-card::before {
+  content: ''; position: absolute; inset-inline: 28%; top: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lx-champ), transparent); opacity: 0.55;
+}
+@media (hover: hover) { .lx-sol-card:hover { border-color: var(--lx-hair-2, rgba(168, 245, 234, 0.2)); transform: translateY(-2px); } }
+.lx-sol-n {
+  display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: 1px solid rgba(95, 227, 210, 0.35); color: var(--lx-champ-hi);
+  font-family: var(--body); font-size: 0.82rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
+  background: radial-gradient(closest-side, rgba(95, 227, 210, 0.14), transparent);
+}
+.lx-sol-card h3 {
+  margin: 1rem 0 0; font-family: var(--display); font-weight: 400; color: #fff; text-shadow: none;
+  font-size: var(--lx-h3, clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem)); line-height: 1.45;
+}
+:root[lang='en'] .lx-sol-card h3 { font-family: var(--body); font-weight: 500; font-size: 1.15rem; }
+.lx-sol-card p { margin: 0.55rem 0 0; color: var(--lx-mute); line-height: 1.85; max-width: 22rem; }
+.lx-sol-more { border-style: dashed; border-color: rgba(214, 192, 143, 0.35); background: rgba(214, 192, 143, 0.035); }
+.lx-sol-more::before { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.lx-sol-more .lx-sol-n { border-color: rgba(214, 192, 143, 0.45); color: var(--gold); font-size: 1.2rem; background: none; }
+.lx-sol-more h3 { color: var(--gold); }
+.lx-sol-more .link-btn { margin-top: auto; padding-top: 1.1rem; }
+@media (max-width: 1000px) { .lx-sol-card { flex-basis: calc((100% - clamp(0.9rem, 1.6vw, 1.25rem)) / 2); } }
+@media (max-width: 620px) { .lx-sol-card { flex-basis: 100%; } }
+
+.lx-quote { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.lx-quote-t {
+  margin: 0 auto; max-width: 46rem; text-align: center; font-family: var(--display); font-weight: 400;
+  font-size: var(--lx-h2, clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem)); line-height: 1.6; color: var(--lx-ivory); text-wrap: balance;
+}
+:root[lang='en'] .lx-quote-t { font-family: var(--body); font-weight: 300; }
+.lx-quote-t::before, .lx-quote-t::after { content: ''; display: block; width: 3rem; height: 1px; margin: 0 auto 1.4rem; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.lx-quote-t::after { margin: 1.4rem auto 0; }
+/* The cursor ring waits for the first move instead of sitting in the corner. */
+.has-cursor:not(.cursor-seen) .cursor-ring, .has-cursor:not(.cursor-seen) .cursor-dot { opacity: 0; }
+/* The «more» card is gold, and the closing thought reads as a line, not a headline. */
+.lx-sol-more h3, .lx-sol-more .lx-sol-n { color: #d6c08f; }
+.lx-quote-t { font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.85rem); max-width: 40rem; line-height: 1.75; }
+@media (max-width: 620px) {
+  .lx-sol-card { padding: 1.3rem 1.2rem 1.4rem; border-radius: 18px; }
+  .lx-sol-n { width: 2.2rem; height: 2.2rem; font-size: 0.75rem; }
+  .lx-sol-card h3 { margin-top: 0.75rem; }
+}

@@ -82,7 +82,7 @@ precision highp float;
 #define NC ${NC}
 #define NS ${NS}
 uniform vec2 uRes;
-uniform float uTime, uReveal, uSpin, uK, uShard, uFlaw;
+uniform float uTime, uReveal, uSpin, uK, uShard, uFlaw, uPour;
 uniform mat3 uRot, uEnv, uSRT;
 uniform vec3 uSO;
 uniform vec4 uP[NP];
@@ -110,6 +110,9 @@ vec3 env(vec3 d){
   float a = atan(d.z, d.x);
   c += vec3(1.0,0.985,0.96)*1.8*smoothstep(0.93,1.0, cos(a*6.0 + uSpin*0.4))*smoothstep(-0.1,0.5,y)*smoothstep(0.95,0.4,y);
   c += vec3(1.0)*15.0*smoothstep(0.995,0.999, dot(d, normalize(vec3(0.2,0.9,-0.3))));
+  // A slow soft box that circles the stone: the facets catch it one after another, even at rest.
+  vec3 sw = normalize(vec3(cos(uTime*0.32), 0.42, sin(uTime*0.32)));
+  c += vec3(0.9,1.0,0.98)*2.4*smoothstep(0.955,0.992, dot(d, sw));
   c += vec3(0.75,1.0,0.95)*10.0*smoothstep(0.996,0.9993, dot(d, normalize(vec3(-0.6,0.3,0.7))));
   c += vec3(0.012,0.08,0.075)*smoothstep(-0.2,-0.9,y);
   c += vec3(0.95,0.95,0.97)*1.4*smoothstep(0.86,0.94, dot(d, normalize(vec3(0.15,-0.55,0.82))));
@@ -263,8 +266,8 @@ vec3 shade(vec3 p, vec3 rd, vec3 n){
   vec3 col = vec3(0.0);
   if (m < 0.999) col += coal(p, rd, n, seam)*(1.0-m);
   if (m > 0.001) col += diamond(p, rd, n)*m*1.3;
-  float edge = smoothstep(0.045, 0.0, abs(q-T))*step(0.001, uReveal)*(1.0-step(0.999, uReveal));
-  col += vec3(0.5,1.0,0.92)*edge*1.1;
+  float edge = smoothstep(0.07, 0.0, abs(q-T))*step(0.001, uReveal)*(1.0-step(0.999, uReveal));
+  col += vec3(0.5,1.0,0.92)*edge*edge*0.9;
   return col;
 }
 
@@ -283,8 +286,19 @@ void main(){
     if (hitOuter(roO, rd, t, n)) { cov += 0.25; if (!hit) { hit = true; tBest = t; nBest = n; rdBest = rd; } }
   }
   if (!hit) { gl_FragColor = vec4(0.0); return; }
+  // The entrance: the stone fills from the bottom like poured water, with a soft lit surface.
+  float lip = 0.0;
+  if (uPour < 0.999) {
+    float lvl = mix(-1.25, 1.25, uPour) + (sin(uv.x*6.0 + uTime*3.1)*0.035 + sin(uv.x*13.0 - uTime*4.3)*0.015)*(1.0-uPour);
+    float d = lvl - uv.y;
+    float soft = 3.0/s;
+    cov *= smoothstep(-soft, soft, d);
+    if (cov <= 0.0) { gl_FragColor = vec4(0.0); return; }
+    lip = exp(-max(d, 0.0)*26.0)*(1.0-uPour);
+  }
   vec3 p = roO + rdBest*tBest;
   vec3 col = shade(p, rdBest, nBest);
+  col += vec3(0.45,1.0,0.9)*lip*1.4;
   if (uFlaw > 0.0 && !inShard()) {
     // Where the pieces met: a hairline crack on the surface, dark at its heart, lit at its lip.
     vec3 wn; float cell;
@@ -387,7 +401,7 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
   const U = (n: string) => gl.getUniformLocation(prog, n)
   const uRes = U('uRes'), uTime = U('uTime'), uReveal = U('uReveal'), uSpin = U('uSpin'), uRot = U('uRot'), uEnv = U('uEnv')
-  const uK = U('uK'), uShard = U('uShard'), uFlaw = U('uFlaw'), uSRT = U('uSRT'), uSO = U('uSO'), uC = U('uC')
+  const uPour = U('uPour'), uK = U('uK'), uShard = U('uShard'), uFlaw = U('uFlaw'), uSRT = U('uSRT'), uSO = U('uSO'), uC = U('uC')
   gl.uniform4fv(U('uP'), P)
   gl.uniform3fv(U('uS'), new Float32Array(SEEDS.flat()))
   gl.uniform4fv(uC, cuts(0))
@@ -404,6 +418,8 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
   let px = 0, py = 0, tx = 0, ty = 0
   const t0 = performance.now()
   let lastMove = 0
+  // A stage clock that only moves while frames are drawn, so a slow first frame never skips the pour.
+  let clock = 0
   let lastFrame = 0
   let slow = 0, frames = 0, lazy = false
   const visible = new Map<HTMLElement, number>()
@@ -538,13 +554,16 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
   if (fly) raf = requestAnimationFrame(frame)
 
   const target = (now: number) => {
-    const el = (now - t0) / 1000
+    void now
+    const el = clock
     const byHand = gem.nudge / (touch ? 1100 : 2600)
     const byScroll = Math.min(1, window.scrollY / (window.innerHeight * 0.75)) * 0.7
-    const auto = reduced ? 0.42 : Math.min(0.34, Math.max(0, (el - 1.6) / 9))
+    // After the pour, the coal turns to diamond on its own, slowly and evenly; the visitor's hand
+    // or the scroll only hurries it.
+    const auto = reduced ? 1 : ease(Math.min(1, Math.max(0, (el - 1.4) / 4.2)))
     const t = Math.min(1, Math.max(byHand, byScroll, auto))
     if (t > gem.reveal) {
-      if (byScroll >= t && !gem.how) gem.how = 'scroll'
+      if (byScroll >= t && byScroll > auto && !gem.how) gem.how = 'scroll'
       gem.reveal = t
     }
     return gem.reveal
@@ -629,6 +648,7 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
     const gap = lastFrame ? now - lastFrame : 16
     const dt = Math.min(0.1, gap / 1000)
     lastFrame = now
+    clock += Math.min(dt, 0.034)
     const full = !fly && active!.mode === 'full'
     let goal = full ? 1 : target(now)
     if (P && (P.leg >= 1 || (P.leg === 0 && P.f > 0.25))) goal = 1 // once it leaves the first screen it travels as a diamond
@@ -667,6 +687,8 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
       k = P.k
     }
     setCommon(time, toWorld, k, W, H)
+    const pour = reduced ? 1 : ease(Math.min(1, clock / 1.6))
+    gl.uniform1f(uPour, P && P.leg >= 1 ? 1 : pour)
     gl.uniform1f(uReveal, full ? 1 : shown)
     const scatter = P ? (Number.isNaN(pinS) ? P.scatter : pinS) : 0
     if (P && scatter > 0.004) drawPieces(toWorld, scatter, time, k, W, H)
