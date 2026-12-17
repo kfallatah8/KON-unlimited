@@ -146,6 +146,7 @@ window.UI = (() => {
   }
 
   function welcome() {
+    SS('onb', { seen: true });
     openModal(`<div class="wl"><div class="wl-mark"><svg viewBox="0 0 64 64" width="44" height="44"><path d="M8 42l24-13 24 13-24 13z" fill="#12A596"/><path d="M8 31l24-13 24 13-24 13z" fill="#5FE3D2" opacity=".85"/><path d="M8 20l24-13 24 13-24 13z" fill="#D6C08F"/></svg></div>
       <h2>أهلاً في أطلس كُن</h2><p class="sub">شوف المخططات والأراضي من فوق، بالأبعاد الثلاثة، وبالأرقام. وش يناسبك؟</p>
       <div class="dw-per wl-per">${PERSONAS.map(p => `<button data-guide="${p.id}"><i>${p.ic}</i><span><b>${p.t}</b><small>${p.s}</small></span></button>`).join('')}</div>
