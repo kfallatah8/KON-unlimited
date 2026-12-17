@@ -5,7 +5,7 @@
 //   teal / aqua accents     → aged brass and champagne
 //   teal-white text         → warm ivory
 // Gold, reds, pure black and white are left alone. To go back to teal, set QUIET = false.
-export const QUIET = true
+export const QUIET = false
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 
