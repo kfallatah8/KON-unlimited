@@ -52,7 +52,7 @@ function initMap() {
       version: 8,
       glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
       sources: {
-        sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 19, attribution: 'صور: Esri, Maxar, Earthstar Geographics · أطلس كُن' },
+        sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 17, attribution: 'صور: Esri, Maxar, Earthstar Geographics · أطلس كُن' },
       },
       sky: { 'sky-color': '#0b2b31', 'horizon-color': '#0f3a3e', 'fog-color': '#06181b', 'sky-horizon-blend': .6, 'horizon-fog-blend': .7, 'fog-ground-blend': .55, 'atmosphere-blend': .6 },
       layers: [
