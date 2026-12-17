@@ -394,6 +394,8 @@ window.Sketch = (() => {
         <a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${S.name || 'أرضي'}: ${fmt(r.area)} م²، ${r.facing}\n${link()}`)}">واتساب</a>
         <button class="btn o" id="skSave">احفظها في أراضيّ</button>
         <button class="btn o" id="sk3d">شوف البناء 3D</button>
+        <button class="btn o" id="skTime">أرضك عبر الزمن</button>
+        <button class="btn o" id="skFilm">فيديو لأرضك</button>
         <button class="btn g" id="skList">اعرضها للبيع في أطلس</button>
         ${r.area >= 5000 ? `<button class="btn o" id="skRaw" style="grid-column:1/-1">أرض كبيرة: قسّمها واحسب أفضل استثمار ←</button>` : ''}
       </div>`;
@@ -436,6 +438,9 @@ window.Sketch = (() => {
     on('skPpm', e => { S.ppm = +normDigits(e.target.value).replace(/[^\d.]/g, '') || 0; clearTimeout(S._pt); S._pt = setTimeout(() => { analyse(); const sc = $('#panelBody').scrollTop; render(); $('#panelBody').scrollTop = sc; const el = $('#skPpm'); el && (el.focus(), el.setSelectionRange(el.value.length, el.value.length)); }, 500); }, 'input');
     on('skEdit', () => { S.mode = 'bound'; S.res = null; map().doubleClickZoom.disable(); setBoundData(); render(); });
     on('skRep', () => Report.openSketch(S));
+    const ctr = () => { const n = S.bound.length; return [S.bound.reduce((a, p) => a + p[0], 0) / n, S.bound.reduce((a, p) => a + p[1], 0) / n]; };
+    on('skTime', () => { const c = ctr(); Eye.time(c[0], c[1], S.name || 'أرضك'); if (IS_MOBILE()) setSheet('peek'); });
+    on('skFilm', () => { const r = S.res, c = ctr(); const span = Math.sqrt(r.area); Eye.film({ center: c, zoom: Math.max(16.2, Math.min(18.6, 25.2 - Math.log2(span * 1.1))), title: S.name || 'أرضي', sub: 'أرض على الطبيعة · أطلس كُن', kicker: r.streetMax ? `على شارع ${r.streetMax}م` : '', stats: [`${fmt(r.area)} م²`, r.facing, `بناء ${fmt(r.gfa)} م²`], link: link(), file: 'land' }); });
     on('skShare', () => { const l = link(); if (navigator.share && IS_MOBILE()) navigator.share({ title: S.name || 'أرضي', url: l }).catch(() => { }); else copy(l, 'نسخنا رابط الأرض: يفتح عليها مباشرة مع كل التفاصيل'); track('sketch_share'); });
     on('skSave', saveLocal);
     on('sk3d', () => fitBound(62));

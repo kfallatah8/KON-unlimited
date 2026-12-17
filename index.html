@@ -24,6 +24,7 @@
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" autocomplete="off" placeholder="اسأل أطلس: أرض زاوية شمالية تحت 1.2 مليون قرب حديقة" aria-label="بحث ذكي">
+    <button class="mic" id="micBtn" type="button" title="اسأل بصوتك" aria-label="بحث صوتي" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     <span class="ai-chip" title="يفهم طلبك بالعربي ويحوّله إلى فلاتر">✦ ذكي</span>
     <div class="sugg glass" id="sugg" hidden>
       <div class="sugg-t">جرّب</div>
@@ -59,11 +60,14 @@
 <nav class="dock glass" id="mapTools" aria-label="أدوات العرض">
   <button data-act="god" title="عين الصقر: منظر علوي كامل"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>عين الصقر</span></button>
   <button data-act="view3d" class="on" title="منظور ثلاثي الأبعاد"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>3D</span></button>
+  <button data-act="globe" title="من الفضاء: شوف الموقع على الكرة الأرضية"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>من الفضاء</span></button>
   <button data-act="spin" title="جولة دائرية"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span>جولة</span></button>
   <button data-act="north" title="الشمال للأعلى"><svg viewBox="0 0 24 24" id="northIc"><path d="M12 3l5 16-5-3-5 3z"/></svg><span>الشمال</span></button>
   <i class="dock-sep"></i>
   <button data-act="sat" class="on" title="صور الأقمار الصناعية"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><span>قمر صناعي</span></button>
   <button data-act="build" title="تصوّر البناء المسموح على كل القطع"><svg viewBox="0 0 24 24"><path d="M4 21V9l5-3v15M9 21V4l7 3v14M16 21v-9l4 2v7M2 21h20"/></svg><span>البناء الكامل</span></button>
+  <button data-act="time" title="الأرض عبر الزمن: صور أرشيفية منذ 2014"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>عبر الزمن</span></button>
+  <button data-act="film" title="صوّر فيديو سينمائي للنشر"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>فيديو</span></button>
   <button data-act="fit" title="المخطط كاملاً"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>المخطط</span></button>
   <i class="dock-sep"></i>
   <button data-act="zin" title="تكبير"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -84,6 +88,8 @@
 <div class="tip" id="tip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="hud glass" id="hud" aria-live="off"><span class="hud-ll"></span><span class="hud-alt"></span><span class="hud-hd"></span><button id="hudShare" type="button" title="انسخ رابط هذا المنظر">رابط المنظر</button></div>
+<section class="timebar glass" id="timebar" hidden aria-label="الأرض عبر الزمن"></section>
 <section class="modal" id="modal" hidden><div class="modal-card glass" id="modalCard"></div></section>
 <section class="report-wrap" id="report" hidden></section>
 
@@ -95,5 +101,6 @@
 <script src="planner.js"></script>
 <script src="report.js"></script>
 <script src="sketch.js"></script>
+<script src="eye.js"></script>
 </body>
 </html>

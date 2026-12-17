@@ -44,9 +44,9 @@ async function boot() {
 
 function initMap() {
   try { maplibregl.setRTLTextPlugin('vendor/mapbox-gl-rtl-text.js', true); } catch (e) { }
-  const c = A.data.plan.center;
+  const c = A.data.plan.center; A.fromSpace = !location.hash || /^#v=/.test(location.hash);
   const map = A.map = new maplibregl.Map({
-    container: 'map', center: [c[0] + 0.01, c[1] - 0.006], zoom: 12.4, pitch: 0, bearing: 0, maxPitch: 78,
+    container: 'map', ...(A.fromSpace ? { center: [45.2, 22.5], zoom: 1.9 } : { center: [c[0] + 0.01, c[1] - 0.006], zoom: 12.4 }), pitch: 0, bearing: 0, maxPitch: 78,
     attributionControl: { compact: true }, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
     style: {
       version: 8,
@@ -55,6 +55,7 @@ function initMap() {
         sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 17, attribution: 'صور: Esri, Maxar, Earthstar Geographics · أطلس كُن' },
         'sat-hi': { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, minzoom: 16, maxzoom: 19 },
       },
+      projection: { type: 'globe' },
       sky: { 'sky-color': '#0b2b31', 'horizon-color': '#0f3a3e', 'fog-color': '#06181b', 'sky-horizon-blend': .6, 'horizon-fog-blend': .7, 'fog-ground-blend': .55, 'atmosphere-blend': .6 },
       layers: [
         { id: 'bg', type: 'background', paint: { 'background-color': '#081d21' } },
@@ -116,7 +117,7 @@ function initMap() {
     ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.on(ev, () => stopSpin()));
     applyFilters(); refreshColors();
     setTimeout(() => $('#loader').classList.add('done'), 300);
-    route(true);
+    Eye.init(); route(true);
   };
   map.on('style.load', setup); map.on('load', setup); if (map.isStyleLoaded()) setup();
   map.on('error', e => { const m = e && e.error && String(e.error.message || e.error); if (m && !/glyph|font|Failed to fetch|AJAXError|tile/i.test(m)) console.error('map:', m); });
@@ -251,13 +252,14 @@ function route(first) {
   if (/^#raw/.test(h)) { setTab('raw'); return; }
   m = h.match(/^#k=([\w-]+)/); if (m) { Sketch.route(m[1]); return; }
   if (/^#mine/.test(h)) { setTab('mine'); return; }
+  m = h.match(/^#v=(-?[\d.]+),(-?[\d.]+),([\d.]+),(-?\d+),(-?\d+)/); if (m) { Eye.dive({ center: [+m[1], +m[2]], zoom: +m[3], pitch: +m[4], bearing: +m[5] }, first && A.fromSpace ? 6000 : 2400); return; }
   if (first) intro();
 }
 function intro() {
-  const c = A.data.plan.center;
-  setTimeout(() => A.map.flyTo({ center: c, zoom: 15.6, pitch: 0, bearing: 0, padding: padding(), duration: 2200, curve: 1.1, essential: true }), 400);
-  setTimeout(() => { if (!A.userMoved && !A.selected) A.map.easeTo({ zoom: 16.3, pitch: 58, bearing: -22, padding: padding(), duration: 2600, easing: t => 1 - Math.pow(1 - t, 3) }); }, 2750);
-  setTimeout(() => { if (!A.selected && !A.userMoved) startSpin(); }, 5500);
+  const c = A.data.plan.center; const far = A.fromSpace; const d1 = far ? 6400 : 2200;
+  setTimeout(() => A.map.flyTo({ center: c, zoom: 15.6, pitch: 0, bearing: 0, padding: padding(), duration: d1, curve: far ? 1.6 : 1.1, essential: true }), far ? 700 : 400);
+  setTimeout(() => { if (!A.userMoved && !A.selected) A.map.easeTo({ zoom: 16.3, pitch: 58, bearing: -22, padding: padding(), duration: 2600, easing: t => 1 - Math.pow(1 - t, 3) }); }, d1 + (far ? 1000 : 550));
+  setTimeout(() => { if (!A.selected && !A.userMoved) startSpin(); }, d1 + (far ? 3800 : 3300));
 }
 function startSpin() { A.spin = true; $('[data-act=spin]').classList.add('on'); const step = () => { if (!A.spin) return; A.map.rotateTo((A.map.getBearing() + 0.06) % 360, { duration: 0 }); A.raf = requestAnimationFrame(step); }; step(); }
 function stopSpin() { A.userMoved = true; if (!A.spin) return; A.spin = false; cancelAnimationFrame(A.raf); $('[data-act=spin]').classList.remove('on'); }
@@ -436,6 +438,8 @@ function renderDetail(p) {
     <button class="btn p" id="repBtn">تقرير القطعة الكامل (PDF)</button>
     <button class="btn o" id="shareBtn">مشاركة الرابط</button>
     <a class="btn o" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`قطعة ${p.id} في ${A.data.plan.name}: ${fmt(p.area)} م²، ${p.facing}، ${fmt(p.total)} ر.س\n${linkFor(p.id)}`)}">واتساب</a>
+    <button class="btn o" id="timeBtn">الموقع عبر الزمن</button>
+    <button class="btn o" id="filmBtn">فيديو للقطعة</button>
     <button class="btn o" id="cmpBtn">${inCmp ? 'إزالة من المقارنة' : 'أضف للمقارنة'}</button>
     <button class="btn g" id="leadBtn">${p.status === 'available' ? 'اطلب معاينة أو حجز' : 'نبهني بقطع مشابهة'}</button>
   </div>
@@ -592,7 +596,7 @@ function closeModal() { $('#modal').hidden = true; }
 
 /* ---------- UI bindings ---------- */
 function bindUI() {
-  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) smartSearch(e.target.value.trim()); });
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) { $('#sugg').hidden = true; Eye.command(e.target.value.trim()); } });
   const sg = $('#sugg');
   $('#q').addEventListener('focus', () => { sg.hidden = false; });
   $('#q').addEventListener('input', e => { sg.hidden = !!e.target.value; });
@@ -616,6 +620,9 @@ function bindUI() {
     if (a === 'sat') { A.sat = !A.sat; map.setLayoutProperty('sat', 'visibility', A.sat ? 'visible' : 'none'); if (A.tab === 'mine') map.setLayoutProperty('sat-hi', 'visibility', A.sat ? 'visible' : 'none'); b.classList.toggle('on', A.sat); }
     if (a === 'build') { A.build = !A.build; map.setFilter('env', A.build ? null : ['==', ['get', 'id'], A.selected || '']); b.classList.toggle('on', A.build); if (A.build) { map.easeTo({ pitch: 64, duration: 900 }); toast('هذا شكل المخطط لو بُنيت كل القطع حسب النظام'); } track('build_all'); }
     if (a === 'spin' && !wasSpin) { A.userMoved = false; startSpin(); }
+    if (a === 'globe') Eye.space();
+    if (a === 'time') { if ($('#timebar').hidden) { const p = A.selected && A.byId[A.selected]; p ? Eye.time(p.lon, p.lat, `قطعة ${p.id}`) : Eye.time(); } else Eye.closeTime(); }
+    if (a === 'film') Eye.filmView();
   };
   document.addEventListener('click', e => {
     const t = e.target;
@@ -629,6 +636,11 @@ function bindUI() {
     if (t.id === 'repBtn') { Report.open(A.selected); return; }
     if (t.id === 'shareBtn') { const p = A.byId[A.selected]; if (navigator.share && IS_MOBILE()) navigator.share({ title: `قطعة ${p.id}`, url: linkFor(p.id) }).catch(() => { }); else copy(linkFor(p.id), 'نسخنا رابط القطعة، يفتح عليها مباشرة'); track('share', { id: p.id }); return; }
     if (t.id === 'cmpBtn') { toggleCompare(A.selected); return; }
+    if (t.id === 'timeBtn') { const p = A.byId[A.selected]; Eye.time(p.lon, p.lat, `قطعة ${p.id}`); if (IS_MOBILE()) setSheet('peek'); return; }
+    if (t.id === 'filmBtn') { Eye.filmPlot(A.byId[A.selected]); return; }
+    if (t.id === 'tbX') { Eye.closeTime(); return; }
+    if (t.id === 'tbPlay') { Eye.play(); return; }
+    const tb = t.closest('[data-tb]'); if (tb) { Eye.T.playing = false; Eye.showVersion(+tb.dataset.tb); return; }
     if (t.id === 'leadBtn') { leadForm(A.byId[A.selected]); return; }
     if (t.id === 'copyAd') { copy(adText(A.byId[A.selected]), 'نسخنا نص الإعلان'); track('copy_ad'); return; }
     const rm = t.closest('[data-rmc]'); if (rm) { toggleCompare(rm.dataset.rmc); return; }
@@ -640,7 +652,7 @@ function bindUI() {
     if (e.target.id === 'fArea') { const v = +e.target.value; A.f.minArea = v <= 600 ? 0 : v; e.target.nextElementSibling.innerHTML = N(fmt(v)) + ' م²'; clearTimeout(A._ft); A._ft = setTimeout(() => { applyFilters(true); updateListOnly(); }, 120); }
   });
   document.addEventListener('change', e => { if (e.target.id === 'sort') { A.sort = e.target.value; renderExplore(); } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#report').hidden) Report.close(); else if (!$('#modal').hidden) closeModal(); else if (A.drawing) Planner.drawCancel(); else deselect(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#report').hidden) Report.close(); else if (!$('#modal').hidden) closeModal(); else if (!$('#timebar').hidden) Eye.closeTime(); else if (A.drawing) Planner.drawCancel(); else deselect(); } });
   window.addEventListener('hashchange', () => route(false));
   refreshColors();
 }
