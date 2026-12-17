@@ -533,3 +533,58 @@ body { background: var(--abyss); }
 .lx-clouds i { opacity: 0.12; }
 .lx-clouds i + i { opacity: 0.065; }
 @media (max-width: 700px) { .lx-clouds i { opacity: 0.13; } .lx-clouds i + i { opacity: 0.07; } }
+
+/* ---------- Round 8: one type system ----------
+   Display: Readex Pro (headings, numbers, statements). Text: IBM Plex Sans Arabic at 400 for reading,
+   500 only for labels. Scale: label 0.98rem · small 0.9rem · body 1.06rem · lede 1.22rem ·
+   h3 1.45rem · statement 2.2rem · h2 3.4rem · h1 5rem (fluid). */
+:root {
+  --t-label: clamp(0.9rem, 0.86rem + 0.15vw, 0.98rem);
+  --t-small: clamp(0.86rem, 0.83rem + 0.1vw, 0.92rem);
+  --t-body: clamp(1rem, 0.96rem + 0.15vw, 1.08rem);
+  --t-lede: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+  --t-h3: clamp(1.22rem, 1.1rem + 0.45vw, 1.5rem);
+  --t-statement: clamp(1.6rem, 1.3rem + 1.1vw, 2.3rem);
+}
+html body main .rv-eyebrow, html body main p.rv-eyebrow, html body main .eyebrow {
+  font-family: var(--body); font-size: var(--t-label); font-weight: 500; line-height: 1.6;
+  color: var(--lx-champ); letter-spacing: 0.01em; gap: 0.75rem;
+}
+html body main .rv-eyebrow::before { width: 0.42rem; height: 0.42rem; }
+html body main .rv-eyebrow::after {
+  content: ''; width: 0.42rem; height: 0.42rem; transform: rotate(45deg); opacity: 0.55;
+  background: linear-gradient(135deg, #fff, var(--lx-champ)); box-shadow: 0 0 10px rgba(95, 227, 210, 0.5);
+}
+:root[lang='en'] html body main .rv-eyebrow, :root[lang='en'] body main .rv-eyebrow { font-size: 0.76rem; letter-spacing: 0.18em; }
+
+/* reading text */
+html body main p, html body main li { font-weight: 400; }
+html body main .rv-lede, html body main .rv-sub { font-size: var(--t-lede); font-weight: 400; line-height: 1.9; }
+html body main .rv-sub { color: #c9dcd8; }
+main .rv-case-b, main .rv-step p, main .rv-services p, main .lx-sol-card p, main .lx-gain-grid p,
+main .rv-promise-b, main .rv-after, main .lx-door-l, main .lx-mb { font-size: var(--t-body); line-height: 1.9; }
+main .lx-door-l, main .lx-mb, main .rv-case-tag, main .rv-case-x, main .offer-meta, main .ob-lede { font-size: var(--t-small); }
+main .lx-role, main .lx-purpose-k, main .rv-hint { font-size: var(--t-small); font-weight: 500; }
+
+/* headings */
+main h3, main .rv-step h3, :root[lang='ar'] main h3 { font-family: var(--display); font-weight: 400; font-size: var(--t-h3); line-height: 1.5; }
+:root[lang='en'] main h3 { font-family: var(--body); font-weight: 500; }
+main .lx-door b { font-size: var(--t-h3); font-weight: 400; }
+main .rv-step-k { font-weight: 300; }
+main .rv-promise-t, main .lx-seal, main .dedication { font-weight: 300; font-size: var(--t-statement); line-height: 1.55; }
+main .ss-title { font-weight: 400; font-size: var(--t-h3); }
+main .ss-body { font-size: var(--t-body); font-weight: 400; }
+html body main p.eyebrow { font-size: var(--t-label); }
+html body main .rv-step p.rv-step-k { font-size: clamp(2.6rem, 1.8rem + 2.4vw, 3.9rem); line-height: 1.2; font-weight: 300; }
+html body main h3 { font-weight: 400; }
+:root[lang='en'] body main h3 { font-weight: 500; }
+html body main p.ss-title { font-weight: 400; font-size: var(--t-h3); }
+html body main p.ss-body { font-weight: 400; font-size: var(--t-body); }
+html body main p.dedication { font-weight: 300; font-size: var(--t-statement); }
+html body main .rv-founder-quote p.rv-eyebrow { font-size: var(--t-label); }
+html body main .offer p.eyebrow, html body main p.eyebrow { font-size: var(--t-label); font-weight: 500; }
+/* Older rounds forced 500 everywhere with !important; the launch type system sets its own weights. */
+:root[lang='ar'] main h3, :root[lang='ar'] .ss-title { font-weight: 400 !important; }
+.ss-body { font-weight: 400 !important; }
+.dedication { font-weight: 300 !important; }
+html body main .offer .eyebrow, html body main .start-offer .eyebrow, html body main section#start p.eyebrow { font-size: var(--t-label) !important; font-weight: 500 !important; }
