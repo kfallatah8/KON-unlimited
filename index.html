@@ -6,12 +6,25 @@
 <title>أطلس كُن · خريطة المخططات والأراضي ثلاثية الأبعاد</title>
 <meta name="description" content="خريطة ثلاثية الأبعاد لكل قطعة في المخطط: المساحة والشارع والارتدادات ونسبة البناء والسعر، مع تقرير لكل قطعة ومطابقة للمشترين وتقسيم ذكي للأراضي الخام.">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أطلس كُن · شوف أرضك من فوق">
+<meta property="og:description" content="خريطة ثلاثية الأبعاد للمخططات والأراضي: الأسعار، الارتدادات، مسطح البناء، وتقرير لكل قطعة. ارفع كروكي أرضك وطابقه على الطبيعة.">
+<meta property="og:image" content="https://kon-atlas.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#06161A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041215'/%3E%3Cpath d='M14 40l18-10 18 10-18 10z' fill='%2312A596'/%3E%3Cpath d='M14 30l18-10 18 10-18 10z' fill='%235FE3D2' opacity='.85'/%3E%3Cpath d='M14 20l18-10 18 10-18 10z' fill='%23D6C08F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=202612172018">
+<link rel="stylesheet" href="style.css?v=202612172349">
 </head>
 <body>
 <div id="map" aria-label="خريطة المخطط ثلاثية الأبعاد"></div>
@@ -70,6 +83,7 @@
   <button data-act="sat" class="on" title="صور الأقمار الصناعية"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><span>قمر صناعي</span></button>
   <button data-act="build" title="تصوّر البناء المسموح على كل القطع"><svg viewBox="0 0 24 24"><path d="M4 21V9l5-3v15M9 21V4l7 3v14M16 21v-9l4 2v7M2 21h20"/></svg><span>البناء الكامل</span></button>
   <button data-act="time" title="الأرض عبر الزمن: صور أرشيفية منذ 2014"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>عبر الزمن</span></button>
+  <button data-act="measure" title="قياس المسافة والمساحة"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>قياس</span></button>
   <button data-act="film" title="صوّر فيديو سينمائي للنشر"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>فيديو</span></button>
   <button data-act="fit" title="المخطط كاملاً"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>المخطط</span></button>
   <i class="dock-sep"></i>
@@ -93,6 +107,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="hud glass" id="hud" aria-live="off"><span class="hud-ll"></span><span class="hud-alt"></span><span class="hud-hd"></span><button id="hudShare" type="button" title="انسخ رابط هذا المنظر">رابط المنظر</button></div>
+<div class="msbar glass" id="msbar" hidden aria-live="polite"></div>
 <section class="timebar glass" id="timebar" hidden aria-label="الأرض عبر الزمن"></section>
 <aside class="drawer glass" id="drawer" hidden aria-label="القائمة"></aside>
 <div class="scrim" id="scrim" hidden></div>
@@ -104,12 +119,12 @@
 
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="app.js?v=202612172018"></script>
-<script src="planner.js?v=202612172018"></script>
-<script src="report.js?v=202612172018"></script>
-<script src="sketch.js?v=202612172018"></script>
-<script src="real.js?v=202612172018"></script>
-<script src="ui.js?v=202612172018"></script>
-<script src="eye.js?v=202612172018"></script>
+<script src="app.js?v=202612172349"></script>
+<script src="planner.js?v=202612172349"></script>
+<script src="report.js?v=202612172349"></script>
+<script src="sketch.js?v=202612172349"></script>
+<script src="real.js?v=202612172349"></script>
+<script src="ui.js?v=202612172349"></script>
+<script src="eye.js?v=202612172349"></script>
 </body>
 </html>

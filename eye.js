@@ -267,6 +267,7 @@ window.Eye = (() => {
     const s = v.replace(/[أإآ]/g, 'ا');
     if (/فضاء|الكره الارضيه|الكرة الارضية|الكره|الكرة/.test(s)) { space(); return true; }
     if (/عبر الزمن|قديم|تاريخ الموقع|تطور/.test(s)) { time(null, null, 'منتصف الشاشة'); return true; }
+    if (/قياس|قس |مسافه|مسافة/.test(s)) { measure(); return true; }
     if (/كروكي/.test(s)) { if (A.selected) deselect(); setTab('mine'); return true; }
     if (/فيديو|صور فيديو|تصوير/.test(s)) { filmView(); return true; }
     const g = s.match(/^geo:\s*(-?\d+\.?\d*)\s*,\s*(-?\d+\.?\d*)/i); const ll = g ? [+g[2], +g[1]] : (window.Sketch && Sketch.parseLoc(v));
@@ -290,6 +291,44 @@ window.Eye = (() => {
       stats: [`${fmt(p.area)} م²`, p.facing, `${money(p.total)} ر.س`, `شارع ${p.streetMax}م`, p.corner ? 'زاوية' : ''].filter(Boolean), link: linkFor(p.id), file: 'plot-' + p.id });
   }
 
+  /* ================= Measure: distance + area ================= */
+  const M = { pts: [], marks: [] };
+  const hav = (a, b) => { const R = 6371008.8, r = Math.PI / 180, dLat = (b[1] - a[1]) * r, dLng = (b[0] - a[0]) * r; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  function areaOf(pts) { const lat0 = pts[0][1] * Math.PI / 180, kx = Math.cos(lat0) * 111320, ky = 110540; let s = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; s += a[0] * kx * b[1] * ky - b[0] * kx * a[1] * ky; } return Math.abs(s) / 2; }
+  const fmtM = d => d >= 1000 ? (d / 1000).toFixed(2) + ' كم' : d.toFixed(d < 100 ? 1 : 0) + ' م';
+  function measureDraw() {
+    const m = map(); const f = [];
+    if (M.pts.length >= 2) f.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: M.closed ? [...M.pts, M.pts[0]] : M.pts } });
+    if (M.closed) f.push({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[...M.pts, M.pts[0]]] } });
+    M.pts.forEach(p => f.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: p } }));
+    if (!m.getSource('ms')) {
+      m.addSource('ms', { type: 'geojson', data: { type: 'FeatureCollection', features: f } });
+      m.addLayer({ id: 'ms-fill', type: 'fill', source: 'ms', filter: ['==', '$type', 'Polygon'], paint: { 'fill-color': '#F2A65A', 'fill-opacity': .18 } });
+      m.addLayer({ id: 'ms-line', type: 'line', source: 'ms', filter: ['==', '$type', 'LineString'], paint: { 'line-color': '#F2A65A', 'line-width': 2.5, 'line-dasharray': [2, 1.2] } });
+      m.addLayer({ id: 'ms-pt', type: 'circle', source: 'ms', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': 5.5, 'circle-color': '#F2A65A', 'circle-stroke-color': '#06161A', 'circle-stroke-width': 2 } });
+    } else m.getSource('ms').setData({ type: 'FeatureCollection', features: f });
+    M.marks.forEach(x => x.remove()); M.marks = [];
+    const segs = M.closed ? M.pts.length : M.pts.length - 1;
+    for (let i = 0; i < segs; i++) { const a = M.pts[i], b = M.pts[(i + 1) % M.pts.length]; const d = document.createElement('div'); d.className = 'sk-len'; d.innerHTML = `<bdi>${fmtM(hav(a, b))}</bdi>`; M.marks.push(new maplibregl.Marker({ element: d }).setLngLat([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]).addTo(m)); }
+    let total = 0; for (let i = 0; i < M.pts.length - 1; i++) total += hav(M.pts[i], M.pts[i + 1]);
+    const el = $('#msbar'); if (!el) return; const ar = M.closed ? areaOf(M.pts) : 0;
+    el.innerHTML = `<div class="ms-v">${!M.pts.length ? '<span>المس الخريطة لوضع أول نقطة</span>' : M.closed ? `<span>المساحة</span><b><bdi>${Math.round(ar).toLocaleString('en-US')}</bdi> م²</b><span>المحيط <bdi>${fmtM(total + hav(M.pts[M.pts.length - 1], M.pts[0]))}</bdi></span>` : `<span>المسافة</span><b><bdi>${fmtM(total)}</bdi></b><span>${M.pts.length < 3 ? 'أضف نقاطاً أكثر' : 'اضغط «أغلق الشكل» لحساب المساحة'}</span>`}</div>
+      <div class="ms-a">${M.pts.length >= 3 && !M.closed ? '<button class="chip on" id="msClose">أغلق الشكل</button>' : ''}${M.pts.length ? '<button class="chip" id="msUndo">تراجع</button>' : ''}<button class="chip" id="msX">إنهاء</button></div>`;
+    const c = $('#msClose'); if (c) c.onclick = () => { M.closed = true; measureDraw(); };
+    const u = $('#msUndo'); if (u) u.onclick = () => { if (M.closed) M.closed = false; else M.pts.pop(); measureDraw(); };
+    $('#msX').onclick = measureEnd;
+  }
+  function measure() {
+    if (A.measuring) return measureEnd(); stopSpin(); if (A.selected) deselect();
+    A.measuring = true; M.pts = []; M.closed = false; document.body.classList.add('mode-measure'); $('#msbar').hidden = false; map().getCanvas().style.cursor = 'crosshair';
+    const b = $('[data-act=measure]'); b && b.classList.add('on'); if (IS_MOBILE()) setSheet('peek'); measureDraw(); track('measure');
+  }
+  function measureClick(e) { if (M.closed) return; M.pts.push([e.lngLat.lng, e.lngLat.lat]); measureDraw(); }
+  function measureEnd() {
+    A.measuring = false; M.pts = []; M.closed = false; M.marks.forEach(x => x.remove()); M.marks = []; document.body.classList.remove('mode-measure'); $('#msbar').hidden = true; map().getCanvas().style.cursor = '';
+    if (map().getSource('ms')) map().getSource('ms').setData({ type: 'FeatureCollection', features: [] }); const b = $('[data-act=measure]'); b && b.classList.remove('on');
+  }
+
   function init() { initHud(); initVoice(); }
-  return { init, space, dive, time, closeTime, play, showVersion, film: filmAsk, filmView, filmPlot, command, goto, viewLink, get T() { return T; } };
+  return { init, measure, measureClick, measureEnd, space, dive, time, closeTime, play, showVersion, film: filmAsk, filmView, filmPlot, command, goto, viewLink, get T() { return T; } };
 })();

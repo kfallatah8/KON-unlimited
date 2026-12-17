@@ -185,7 +185,7 @@ window.Planner = (() => {
     A.map.getSource('raw').setData({ type: 'FeatureCollection', features: fs });
     if (!A.map.getLayer('raw-front')) A.map.addLayer({ id: 'raw-front', type: 'line', source: 'raw', filter: ['==', ['get', 'front'], true], paint: { 'line-color': '#E0A36B', 'line-width': 6, 'line-opacity': 0.9 } }, 'pl-3d');
   }
-  function flyLand() { stopSpin(); const b = new maplibregl.LngLatBounds(); land().pts.forEach(p => b.extend(p)); const cam = A.map.cameraForBounds(b, { padding: IS_MOBILE() ? { top: 120, bottom: innerHeight * 0.48, left: 20, right: 20 } : { top: 90, bottom: 60, left: 80, right: 450 } }); if (!cam) return; A.map.flyTo({ center: cam.center, zoom: cam.zoom + 0.15, pitch: 52, bearing: -12, duration: 1500 }); }
+  function flyLand() { stopSpin(); flyBounds(land().pts, { pitch: 52, bearing: -12, duration: 1500 }); }
   function leave() { if (!A.map || !A.map.getSource('pl')) return; A.map.getSource('pl').setData({ type: 'FeatureCollection', features: [] }); A.map.getSource('raw').setData({ type: 'FeatureCollection', features: [] }); drawCancel(); }
 
   /* ---------- drawing ---------- */
@@ -256,7 +256,7 @@ window.Planner = (() => {
     const sellPct = R.sellA / R.gross * 100, svcPct = R.svcA / R.gross * 100, stPct = 100 - sellPct - svcPct;
     const best = F.best; const maxPV = Math.max(...F.list.map(s => s.pv));
     const avgMonthsFrozen = Math.round(C.wTime);
-    el.innerHTML = `<div class="sec"><div class="sec-t"><span>المقترح لأرض ${N(fmt(ha))} هكتار (${N(fmt(R.gross))} م²)</span><span>${N(S.result.ms)} ms</span></div>
+    el.innerHTML = `<div class="sec"><div class="sec-t"><span>المقترح لأرض ${N(fmt(ha))} هكتار (${N(fmt(R.gross))} م²)</span></div>
       <div class="kpis"><div class="kpi t"><b>${N(R.plots.length)}</b><span>قطعة (${N(nCom)} تجاري${nMix ? ' · ' + N(nMix) + ' سكني تجاري' : ''})</span></div>
       <div class="kpi"><b>${N(sellPct.toFixed(1) + '%')}</b><span>قابل للبيع</span></div><div class="kpi g"><b>${N(money(C.totalRev))}</b><span>إيراد البيع المتوقع</span></div>
       <div class="kpi"><b>${N((C.totalRev / C.landV).toFixed(2) + '×')}</b><span>مضاعف قيمة الأرض</span></div><div class="kpi"><b>${C.irr !== null ? N(Math.round(C.irr * 100) + '%') : '—'}</b><span>العائد الداخلي السنوي</span></div><div class="kpi"><b>${N(C.months)}</b><span>شهر حتى آخر قطعة</span></div></div>
