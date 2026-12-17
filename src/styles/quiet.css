@@ -427,3 +427,25 @@ html.qm .glass, html.qm .start-card, html.qm .qt-panel { background: rgba(240, 2
   .qm-home .qm-corner.tr, .qm-home .qm-corner.br { right: 0; }
   .qm-home .qm-corner.bl, .qm-home .qm-corner.br { bottom: 0; }
 }
+
+/* ---------- 2026-12-17 (khalid): no cream or white sections ----------
+   The "paper" chapters become a deep, royal emerald: rich, a little vibrant at the light, ink turns
+   to ivory and the brass brightens so it still reads like engraved gold on a jewel box. */
+html.qm {
+  --qm-paper: #0a4329;
+  --qm-paper-2: #062d1b;
+  --qm-paper-ink: #f3ead3;
+  --qm-paper-mute: #b9c8b3;
+  --qm-paper-brass: #dcc48f;
+  --qm-paper-hair: rgba(220, 196, 143, 0.22);
+  --qm-emerald: radial-gradient(ellipse 85% 65% at 78% -5%, rgba(26, 137, 87, 0.6) 0%, rgba(26, 137, 87, 0) 62%),
+    radial-gradient(ellipse 70% 80% at 8% 105%, rgba(4, 26, 16, 0.85), transparent 70%),
+    linear-gradient(180deg, #0d5434 0%, #0a4329 55%, #062d1b 100%);
+}
+.qm-home .qm-paper {
+  background: var(--qm-emerald);
+  --qm-ivory-2: #e3dcc6; --qm-brass-hi: #e6cf98; --qm-hair-2: rgba(220, 196, 143, 0.34);
+}
+.qm-home .qm-paper::before { border-color: rgba(220, 196, 143, 0.3); outline-color: rgba(220, 196, 143, 0.12); }
+.qm-home .qm-paper .btn-primary { color: var(--qm-paper-ink) !important; border-color: rgba(220, 196, 143, 0.5) !important; }
+.qm-home .qm-paper .btn-primary:hover { color: #062d1b !important; }

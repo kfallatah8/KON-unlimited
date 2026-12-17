@@ -42,7 +42,7 @@ function hslToRgb(h, s, l) {
 /** Maps one colour. Returns null when the colour is not part of the teal family. */
 export function quietColor(r, g, b) {
   const [h, s, l] = rgbToHsl(r, g, b)
-  if (h < 150 || h > 200 || s < 0.06) return null
+  if (h < 157 || h > 200 || s < 0.06) return null // below 157°: the emerald and hunter greens stay as written
   let H, S, L
   if (l < 0.17) {
     // backgrounds: near-black ink with a whisper of olive
