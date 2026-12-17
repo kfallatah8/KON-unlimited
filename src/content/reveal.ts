@@ -62,7 +62,7 @@ const ar: RevealCopy = {
   },
   proof: [
     { n: '+4,200', l: 'ساعة استشارية' },
-    { n: '11', l: 'قطاعًا' },
+    { n: '+11', l: 'قطاعًا' },
     { n: '14M', l: 'ريال إيرادات', s: 'Telkomsel' },
     { n: '+161%', l: 'نمو في 30 يومًا', s: 'Games Club' },
   ],
@@ -118,7 +118,7 @@ const en: RevealCopy = {
   },
   proof: [
     { n: '4,200+', l: 'advisory hours' },
-    { n: '11', l: 'sectors' },
+    { n: '11+', l: 'sectors' },
     { n: '14M', l: 'SAR revenue', s: 'Telkomsel' },
     { n: '+161%', l: 'growth in 30 days', s: 'Games Club' },
   ],
