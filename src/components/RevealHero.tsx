@@ -81,17 +81,13 @@ export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
             <span className="rv-t2">{r.title[1]}</span>
           </h1>
           <p className="rv-sub">{r.sub}</p>
-          <div className="rv-act">
-            <a href="#start" className="btn btn-primary rv-cta"><span>{r.cta}</span></a>
-            <p className="rv-micro">{r.micro}</p>
-          </div>
         </div>
         <div className="rv-hero-gem">
           <GemSlot mode="interactive" label={r.gemLabel} />
           <Hint r={r} />
         </div>
       </div>
-      <a href="#lens" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
+      <a href="#doors" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
     </section>
   )
 }

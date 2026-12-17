@@ -21,6 +21,9 @@ import type { ToolId } from './content/solutions'
 import { Rich } from './components/Rich'
 import { HeroView, HeroWhy } from './components/HeroView'
 import { RevealHeroView } from './components/RevealHero'
+import { DoorPage, DoorsMenu, RevealDoors, Team, useLaunch, DOOR_IDS } from './components/Launch'
+import { EDITION } from './edition'
+import type { DoorId } from './content/launch'
 import { RevealFinale, RevealFounder, RevealLens, RevealMethod, RevealProof, RevealServices, RevealWork, useRv } from './components/RevealHome'
 import { KonMark } from './components/KonMark'
 import { SafeBoundary } from './components/SafeBoundary'
@@ -35,6 +38,8 @@ import { CloudSky } from './components/CloudSky'
 gsap.registerPlugin(ScrollTrigger)
 
 const pad = (n: number) => String(n).padStart(2, '0')
+// The launch keeps inner pages as calm as the home page: no falling gems or clouds behind them.
+const LEGACY_STAGE = false as boolean
 
 /** Hash routes for the inner pages (#/solutions, #/talent, #/code, #/work). Any other hash is the
  *  homepage, and after switching back we land on the section it names. */
@@ -126,6 +131,7 @@ function LangSwitch() {
 
 function Header() {
   const c = useContent()
+  const L = useLaunch()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const bar = useRef<HTMLSpanElement>(null)
@@ -183,11 +189,11 @@ function Header() {
         <span dir="ltr"><b>KON</b> Unlimited</span>
       </a>
       <nav aria-label="Primary" className="nav-desktop">
-        {c.nav.map((n) => <a key={n.href} href={n.href} className="nav-link"><span>{n.label}</span></a>)}
+        <DoorsMenu />
+        {L.nav.map((n) => <a key={n.href} href={n.href} className="nav-link"><span>{n.label}</span></a>)}
       </nav>
       <div className="header-actions">
         <LangSwitch />
-        <a href="#start" className="header-cta">{c.headerCta}</a>
         <button type="button" className="menu-btn" aria-expanded={open} aria-controls="mobile-menu" onClick={() => (open ? close() : setOpen(true))}>
           <span className="sr-only">{open ? c.meta.close : c.meta.menu}</span>
           <i /><i />
@@ -195,12 +201,18 @@ function Header() {
       </div>
       <div id="mobile-menu" ref={menuRef} className="mobile-menu" hidden={!open}>
         <nav aria-label="Mobile">
-          {c.nav.map((n, i) => (
-            <a key={n.href} href={n.href} onClick={close}>
-              <span dir="ltr">{pad(i + 1)}</span>{n.label}
+          <p className="mm-k">{L.doorsNav}</p>
+          {L.doors.map((d, i) => (
+            <a key={d.id} href={`#/${d.id}`} onClick={close}>
+              <span dir="ltr">{pad(i + 1)}</span>{d.n}
             </a>
           ))}
-          <a href="#start" onClick={close}><span dir="ltr">{pad(c.nav.length + 1)}</span>{c.headerCta}</a>
+          <p className="mm-k">KON</p>
+          {L.nav.filter((n) => n.href !== '#/tools').map((n, i) => (
+            <a key={n.href} href={n.href} onClick={close}>
+              <span dir="ltr">{pad(L.doors.length + i + 1)}</span>{n.label}
+            </a>
+          ))}
         </nav>
       </div>
     </header>
@@ -242,7 +254,7 @@ function RevealHero() {
 }
 
 /** The stone's renderer: a 9 KB module, fetched once the first screen has painted. */
-function useDiamond(on: boolean, opts: { reduced: boolean; touch: boolean; high: boolean }) {
+function useDiamond(on: boolean, opts: { reduced: boolean; touch: boolean; high: boolean; edition: 'a' | 'b' }) {
   useEffect(() => {
     if (!on) return
     let stop: (() => void) | undefined
@@ -512,7 +524,7 @@ function Services() {
 
 /** Three calculators that answer one question each, instead of a wall of sectors and tabs.
  *  The full sector library lives on its own page (#/solutions). */
-function QuickTools() {
+export function QuickTools() {
   const q = useContent().quick
   const lang = useStore((s) => s.lang)
   const [id, setId] = useState<ToolId>(q.items[0].id as ToolId)
@@ -840,6 +852,15 @@ function Start() {
 
 function Page({ route }: { route: string }) {
   const c = useContent()
+  const [head, sub] = route.split('/')
+  const door = (head === 'solutions' ? 'tools' : head) as DoorId
+  if (DOOR_IDS.includes(door)) {
+    return (
+      <div className="page-view lx-view">
+        <DoorPage key={route} id={door} sector={sub} />
+      </div>
+    )
+  }
   return (
     <div className="page-view">
       <div className="wrap page-back"><a href="#top" className="link-btn"><span className="arr" aria-hidden="true">→</span> {c.meta.home}</a></div>
@@ -879,6 +900,7 @@ function Finale({ fallback }: { fallback: boolean }) {
 
 function Footer() {
   const c = useContent()
+  const L = useLaunch()
   const f = c.footer
   return (
     <footer className="site-footer">
@@ -896,7 +918,8 @@ function Footer() {
           </p>
         </div>
         <nav aria-label="Footer" className="footer-nav">
-          {c.nav.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+          {L.doors.map((d) => <a key={d.id} href={`#/${d.id}`}>{d.n}</a>)}
+          {[...L.nav.filter((n) => n.href !== '#/tools'), ...L.more].map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
           <a href="#start">{c.headerCta}</a>
         </nav>
       </div>
@@ -909,7 +932,7 @@ function Footer() {
 }
 
 /** Phone-only call to action that rides along after the hero and steps aside at the form. */
-function DockCta() {
+export function DockCta() {
   const c = useContent()
   const [show, setShow] = useState(false)
   useEffect(() => {
@@ -1116,10 +1139,10 @@ export default function App() {
   }, [caps.tier])
 
   const webgl = caps.tier !== 'none'
-  const home = !(route && ['solutions', 'talent', 'work'].includes(route))
+  const home = !route || !['solutions', 'talent', 'work', ...DOOR_IDS].includes(route.split('/')[0])
   const stageOn = useAfterPaint(caps.touch ? 1800 : 900)
   const gemOn = useAfterPaint(caps.touch ? 700 : 250)
-  useDiamond(webgl && gemOn, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high' })
+  useDiamond(webgl && gemOn && home, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high', edition: EDITION })
   const staged = useStaged()
   return (
     <div className={`app${ready ? ' is-ready' : ''}${home ? ' rv-home' : ''}`}>
@@ -1129,14 +1152,14 @@ export default function App() {
       <div className="stage" aria-hidden="true">
         <div className="stage-glow" />
         <div className="stage-dream"><i /><i /></div>
-        {webgl && stageOn && !home && (
+        {webgl && stageOn && !home && LEGACY_STAGE && (
           <SafeBoundary>
             <Suspense fallback={null}>
               <GemField tier={caps.tier} reduced={caps.reducedMotion} />
             </Suspense>
           </SafeBoundary>
         )}
-        {stageOn && !home && <CloudSky tier={caps.tier} reduced={caps.reducedMotion} />}
+        {stageOn && !home && LEGACY_STAGE && <CloudSky tier={caps.tier} reduced={caps.reducedMotion} />}
         <div className="stage-flash" />
         <div className="stage-burst" />
         <div className="stage-veil" />
@@ -1152,23 +1175,23 @@ export default function App() {
           <>
             <RevealHero />
             <RevealProof />
+            <RevealDoors />
             <RevealLens />
             {staged && (
               <>
                 <RevealWork />
                 <RevealMethod />
                 <RevealServices />
-                <QuickTools />
+                <Team />
                 <RevealFounder />
-                <RevealFinale />
                 <Start />
+                {EDITION === 'b' && <RevealFinale />}
               </>
             )}
           </>
         )}
       </main>
       <Footer />
-      <DockCta />
     </div>
   )
 }

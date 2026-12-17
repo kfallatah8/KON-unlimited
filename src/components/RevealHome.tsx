@@ -1,12 +1,13 @@
 // «الكشف» homepage sections after the first screen. Facts (numbers, cases, services, the founder's
 // words) come from content/site.ts untouched; the framing copy lives in content/reveal.ts.
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { Fragment, useRef, useState, type KeyboardEvent } from 'react'
 import { useContent } from '../content/useContent'
 import { reveal } from '../content/reveal'
 import { useStore } from '../state/store'
 import { posthog } from '../lib/posthog'
 import { Rich } from './Rich'
 import { GemSlot } from './RevealHero'
+import { FounderRole, GemWay } from './Launch'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -61,6 +62,7 @@ export function RevealLens() {
   return (
     <section id="lens" className="band rv-lens" aria-labelledby="lens-title">
       <div className="wrap">
+        <GemWay />
         <header className="rv-head" data-reveal>
           <p className="rv-eyebrow">{r.eyebrow}</p>
           <h2 id="lens-title" className="rv-h2">{r.title}</h2>
@@ -97,9 +99,6 @@ export function RevealLens() {
             </div>
           </div>
         </div>
-        <p className="rv-after" data-reveal>
-          <a href="#start" className="btn btn-ghost"><span>{r.cta}</span></a>
-        </p>
       </div>
     </section>
   )
@@ -111,6 +110,7 @@ export function RevealWork() {
   return (
     <section id="work" className="band rv-work" aria-labelledby="work-title">
       <div className="wrap">
+        <GemWay />
         <header className="rv-head" data-reveal>
           <p className="rv-eyebrow">{r.eyebrow}</p>
           <h2 id="work-title" className="rv-h2">{r.title}</h2>
@@ -140,6 +140,7 @@ export function RevealMethod() {
   return (
     <section id="approach" className="band rv-method" aria-labelledby="method-title">
       <div className="wrap">
+        <GemWay />
         <header className="rv-head" data-reveal>
           <p className="rv-eyebrow">{r.eyebrow}</p>
           <h2 id="method-title" className="rv-h2">{r.title}</h2>
@@ -169,6 +170,7 @@ export function RevealServices() {
   return (
     <section id="services" className="band rv-services" aria-labelledby="services-title">
       <div className="wrap">
+        <GemWay />
         <header className="rv-head" data-reveal>
           <p className="rv-eyebrow">{r.eyebrow}</p>
           <h2 id="services-title" className="rv-h2">{s.title}</h2>
@@ -193,13 +195,18 @@ export function RevealFounder() {
   return (
     <section id="founder" className="band rv-founder" aria-labelledby="founder-title">
       <div className="wrap rv-founder-in">
+        <GemWay side="start" />
         <div className="rv-founder-quote" data-reveal>
           <p className="rv-eyebrow" id="founder-title">{r.eyebrow}</p>
           <blockquote><p>{f.punch}</p></blockquote>
         </div>
         <div className="rv-founder-text" data-reveal>
-          {f.paragraphs.map((p) => <p key={p}><Rich text={p} /></p>)}
-          <a href="#start" className="btn btn-primary"><span>{f.cta}</span></a>
+          {f.paragraphs.map((p, k) => (
+            <Fragment key={p}>
+              <p><Rich text={p} /></p>
+              {k === 0 && <FounderRole />}
+            </Fragment>
+          ))}
         </div>
       </div>
     </section>
@@ -210,15 +217,16 @@ export function RevealFinale() {
   const c = useContent()
   const r = useRv()
   return (
-    <section id="finale" className="rv-finale" aria-labelledby="finale-title">
+    <section id="finale" className="rv-finale lx-finale" aria-labelledby="finale-title">
       <div className="rv-finale-in">
         <GemSlot mode="full" label={r.hero.gemLabel} />
-        <p className="rv-eyebrow">{r.finale.kicker}</p>
-        <h2 id="finale-title" className="rv-finale-t">
-          <span>{c.finale.line}</span>
-          <span>{c.finale.line2}</span>
-        </h2>
-        <a href="#start" className="btn btn-primary"><span>{c.finale.cta}</span></a>
+        <div className="lx-finale-copy">
+          <p className="rv-eyebrow">{r.finale.kicker}</p>
+          <h2 id="finale-title" className="rv-finale-t">
+            <span>{c.finale.line}</span>
+            <span>{c.finale.line2}</span>
+          </h2>
+        </div>
       </div>
     </section>
   )
