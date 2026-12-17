@@ -4,6 +4,6 @@
 //        back together as the visitor scrolls, with its cracks and scratches kept.
 // ?ed=a / ?ed=b overrides it for QA.
 type Edition = 'a' | 'b'
-const BUILT: Edition = 'b'
+const BUILT: Edition = 'a'
 const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('ed') : null
 export const EDITION: Edition = q === 'a' || q === 'b' ? q : BUILT
