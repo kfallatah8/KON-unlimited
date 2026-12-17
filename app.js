@@ -117,7 +117,7 @@ function initMap() {
     ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.on(ev, () => stopSpin()));
     applyFilters(); refreshColors();
     setTimeout(() => $('#loader').classList.add('done'), 300);
-    Eye.init(); route(true);
+    Eye.init(); if (window.Real) Real.init(); if (window.UI) UI.init(); route(true);
   };
   map.on('style.load', setup); map.on('load', setup); if (map.isStyleLoaded()) setup();
   map.on('error', e => { const m = e && e.error && String(e.error.message || e.error); if (m && !/glyph|font|Failed to fetch|AJAXError|tile/i.test(m)) console.error('map:', m); });
@@ -151,6 +151,7 @@ function refreshColors() {
   if (ready && (A.colorBy === 'demand' || A.colorBy === 'status')) { // status/views can change client-side: push props into source
     const fc = A.data.fc; fc.features.forEach((f, i) => { f.properties.status = A.plots[i].status; f.properties.views = A.plots[i].views; });
     A.map.getSource('plots').setData(fc);
+    if (window.Real) Real.refresh();
     setTimeout(() => applyFilters(true), 60);
   }
   if (ready) A.map.setPaintProperty('plots', 'fill-extrusion-color', colorExpr());
@@ -221,7 +222,7 @@ function fitTo(list) {
   list.forEach(p => p.corners.forEach(c => b.extend(c)));
   A.map.fitBounds(b, { padding: padding(), pitch: 50, duration: 1200, maxZoom: 17.6 });
 }
-function padding() { return IS_MOBILE() ? { top: 140, bottom: innerHeight * 0.48, left: 30, right: 30 } : { top: 110, bottom: 90, right: 460, left: 140 }; }
+function padding() { return IS_MOBILE() ? { top: 90, bottom: A.sheet === 'peek' ? 170 : innerHeight * 0.52, left: 30, right: 30 } : { top: 110, bottom: 90, right: 460, left: 140 }; }
 
 /* ---------- selection / routing ---------- */
 function select(id, o = {}) {
@@ -265,7 +266,7 @@ function startSpin() { A.spin = true; $('[data-act=spin]').classList.add('on'); 
 function stopSpin() { A.userMoved = true; if (!A.spin) return; A.spin = false; cancelAnimationFrame(A.raf); $('[data-act=spin]').classList.remove('on'); }
 
 /* ---------- sheet (mobile) ---------- */
-function setSheet(s) { const p = $('#panel'); p.classList.remove('full', 'peek'); if (s === 'full') p.classList.add('full'); if (s === 'peek') p.classList.add('peek'); A.sheet = s; }
+function setSheet(s) { const p = $('#panel'); p.classList.remove('full', 'peek'); if (s === 'full') p.classList.add('full'); if (s === 'peek') p.classList.add('peek'); A.sheet = s; document.body.dataset.sheet = s; }
 
 /* ---------- render ---------- */
 function setTab(t) {
@@ -596,6 +597,7 @@ function closeModal() { $('#modal').hidden = true; }
 
 /* ---------- UI bindings ---------- */
 function bindUI() {
+  setSheet(IS_MOBILE() ? 'peek' : 'half');
   $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) { $('#sugg').hidden = true; Eye.command(e.target.value.trim()); } });
   const sg = $('#sugg');
   $('#q').addEventListener('focus', () => { sg.hidden = false; });
