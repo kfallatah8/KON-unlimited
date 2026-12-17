@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أطلس كُن · خريطة المخططات والأراضي ثلاثية الأبعاد</title>
+<meta name="description" content="خريطة ثلاثية الأبعاد لكل قطعة في المخطط: المساحة والشارع والارتدادات ونسبة البناء والسعر، مع تقرير لكل قطعة ومطابقة للمشترين وتقسيم ذكي للأراضي الخام.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#041215">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041215'/%3E%3Cpath d='M14 40l18-10 18 10-18 10z' fill='%2312A596'/%3E%3Cpath d='M14 30l18-10 18 10-18 10z' fill='%235FE3D2' opacity='.85'/%3E%3Cpath d='M14 20l18-10 18 10-18 10z' fill='%23D6C08F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="خريطة المخطط ثلاثية الأبعاد"></div>
+
+<header class="top glass">
+  <a class="brand" href="#" id="brandHome" aria-label="أطلس كُن">
+    <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M8 42l24-13 24 13-24 13z" fill="#12A596"/><path d="M8 31l24-13 24 13-24 13z" fill="#5FE3D2" opacity=".85"/><path d="M8 20l24-13 24 13-24 13z" fill="#D6C08F"/></svg>
+    <span><b>أطلس كُن</b><small id="planName">مخطط الواحة · شمال جدة</small></span>
+  </a>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" autocomplete="off" placeholder="اكتب طلبك: أرض زاوية شمالية تحت 1.1 مليون قرب حديقة" aria-label="بحث ذكي">
+    <span class="ai-chip" title="يفهم طلبك بالعربي ويحوّله إلى فلاتر">ذكي</span>
+  </div>
+  <nav class="roles" role="tablist" aria-label="نوع المستخدم">
+    <button role="tab" data-role="buyer" class="on">مشتري</button>
+    <button role="tab" data-role="marketer">مسوّق</button>
+    <button role="tab" data-role="owner">مالك</button>
+  </nav>
+</header>
+
+<aside class="panel glass" id="panel" aria-label="لوحة التحكم">
+  <button class="sheet-handle" id="sheetHandle" aria-label="تكبير أو تصغير اللوحة"><i></i></button>
+  <nav class="tabs" role="tablist">
+    <button data-tab="explore" class="on">استكشف</button>
+    <button data-tab="match">طابِقني</button>
+    <button data-tab="owner">لوحة المالك</button>
+    <button data-tab="raw">تقسيم أرض خام</button>
+  </nav>
+  <div class="panel-body" id="panelBody"></div>
+</aside>
+
+<div class="map-tools glass" id="mapTools">
+  <button data-act="view3d" class="on" title="منظور ثلاثي الأبعاد">3D</button>
+  <button data-act="top" title="منظر علوي">2D</button>
+  <button data-act="sat" class="on" title="صور الأقمار الصناعية">قمر صناعي</button>
+  <button data-act="build" title="تصوّر البناء المسموح على كل القطع">البناء الكامل</button>
+  <button data-act="spin" title="دوران سينمائي">دوران</button>
+</div>
+
+<div class="legend glass" id="legend">
+  <div class="seg" id="colorBy" role="radiogroup" aria-label="تلوين القطع حسب">
+    <button data-c="status" class="on">الحالة</button>
+    <button data-c="price">السعر/م²</button>
+    <button data-c="usage">الاستخدام</button>
+    <button data-c="area">المساحة</button>
+  </div>
+  <div class="keys" id="legendKeys"></div>
+</div>
+
+<div class="compare-tray glass" id="tray" hidden></div>
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<section class="modal" id="modal" hidden><div class="modal-card glass" id="modalCard"></div></section>
+<section class="report-wrap" id="report" hidden></section>
+
+<div class="loader" id="loader"><div class="ld-mark"><i></i><i></i><i></i></div><p>نجهّز لك المخطط من فوق…</p></div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+<script src="planner.js"></script>
+<script src="report.js"></script>
+</body>
+</html>
