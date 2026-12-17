@@ -86,7 +86,9 @@
 .el-home .el-hero-top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .el-home .el-hero-copy { margin-block: auto; padding-block: 2.5rem; max-width: min(56rem, 60%); }
 .el-home .el-h1 { margin: 0; font-family: 'Amiri', serif; font-weight: 400; font-size: clamp(2.9rem, min(7vw, 12.5svh), 7.6rem); line-height: 1.32; color: var(--qm-ivory); letter-spacing: 0; }
-.el-home .el-h1-l { display: block; opacity: 0; transform: translateY(0.25em); animation: elRise 1.6s var(--qm-slow) forwards; }
+.el-home .el-h1-l { display: block; animation: elRiseH 1.6s var(--qm-slow) both; }
+/* the headline is never transparent (it is the page's largest paint): it only settles into focus */
+@keyframes elRiseH { from { transform: translateY(0.18em); filter: blur(7px); color: rgba(240, 230, 207, 0.35); } }
 .el-home .el-h1-l + .el-h1-l { animation-delay: 0.22s; background: linear-gradient(100deg, #e9d6a6, #b8975a 55%, #d6bd86); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @keyframes elRise { to { opacity: 1; transform: none; } }
 .el-home .el-hero-row { display: grid; gap: 1.6rem; margin-top: 2rem; }
