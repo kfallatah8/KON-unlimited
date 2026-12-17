@@ -73,6 +73,7 @@ function Hint({ r }: { r: RevealCopy['hero'] }) {
 export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
   return (
     <section id="top" className="rv-hero" aria-labelledby="hero-title">
+      <div className="lx-clouds" aria-hidden="true"><i /><i /></div>
       <div className="rv-hero-in">
         <div className="rv-hero-copy">
           <p className="rv-kicker">{r.kicker}</p>

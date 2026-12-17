@@ -37,6 +37,8 @@ console.log(`prerender: hero shell ${html.length} chars`)
   const m = out.match(/<link rel="stylesheet"[^>]*href="\.?\/?(assets\/index-[^"]+\.css)"[^>]*>/)
   if (m) {
     const css = readFileSync(`dist/${m[1]}`, 'utf8').replace(/<\/style/gi, '<\\/style')
+      // Asset urls in the stylesheet are relative to /assets/; inside the page they must say so.
+      .replace(/url\((['"]?)\.\//g, 'url($1/assets/')
     writeFileSync(file, out.replace(m[0], () => `<style>${css}</style>`))
     console.log(`prerender: inlined ${m[1]} (${css.length} chars)`)
   }
