@@ -1,6 +1,6 @@
 // Word-by-word masked reveal. Splits on spaces only, so Arabic letter joining is never broken.
 import { createElement, Fragment, useEffect, useRef, type ElementType } from 'react'
-import gsap from 'gsap'
+import { loadMotion } from '../lib/motion'
 
 interface Props {
   as?: ElementType
@@ -25,26 +25,28 @@ export function SplitReveal({ as = 'h2', text, className, id, play, delay = 0 }:
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const words = el.querySelectorAll('.wi')
     const quick = matchMedia('(pointer: coarse)').matches
-    if (play === false) {
+    let live = true
+    let stop = () => {}
+    void loadMotion().then(({ gsap }) => {
+      if (!live) return
+      if (play === false) { gsap.set(words, { yPercent: 110 }); return }
+      const run = () => gsap.fromTo(
+        words,
+        { yPercent: 110 },
+        { yPercent: 0, duration: quick ? 0.9 : 1.25, ease: 'expo.out', stagger: quick ? 0.04 : 0.06, delay },
+      )
+      if (play) { const t = run(); stop = () => t.kill(); return }
+      // below the fold: hide, then play once the heading nears the screen (an observer, so it
+      // never depends on positions measured before late sections were laid out)
       gsap.set(words, { yPercent: 110 })
-      return
-    }
-    const tween = gsap.fromTo(
-      words,
-      { yPercent: 110 },
-      {
-        yPercent: 0,
-        duration: quick ? 0.9 : 1.25,
-        ease: 'expo.out',
-        stagger: quick ? 0.04 : 0.06,
-        delay,
-        scrollTrigger: play ? undefined : { trigger: el, start: quick ? 'top 108%' : 'top 92%', once: true },
-      },
-    )
-    return () => {
-      tween.scrollTrigger?.kill()
-      tween.kill()
-    }
+      let t: ReturnType<typeof run> | null = null
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { io.disconnect(); t = run() }
+      }, { rootMargin: quick ? '0px 0px 8% 0px' : '0px 0px -8% 0px' })
+      io.observe(el)
+      stop = () => { io.disconnect(); t?.kill() }
+    })
+    return () => { live = false; stop() }
   }, [play, delay, text])
 
   return createElement(

@@ -28,3 +28,15 @@ const page = readFileSync(file, 'utf8')
 if (!page.includes('<!--hero-shell-->')) throw new Error('prerender: marker <!--hero-shell--> missing in index.html')
 writeFileSync(file, page.replace('<!--hero-shell-->', `<div class="app app-shell rv-home qm-home el-home"><main id="main">${html}</main></div>`))
 console.log(`prerender: hero shell ${html.length} chars`)
+
+// The stylesheet is the one thing that blocks the first paint: put it inside the HTML, so the page
+// paints after a single round trip instead of two.
+{
+  const out = readFileSync(file, 'utf8')
+  const m = out.match(/<link rel="stylesheet"[^>]*href="\.?\/?(assets\/index-[^"]+\.css)"[^>]*>/)
+  if (m) {
+    const css = readFileSync(`dist/${m[1]}`, 'utf8').replace(/<\/style/gi, '<\\/style')
+    writeFileSync(file, out.replace(m[0], () => `<style>${css}</style>`))
+    console.log(`prerender: inlined ${m[1]} (${css.length} chars)`)
+  }
+}

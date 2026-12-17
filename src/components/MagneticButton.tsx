@@ -1,6 +1,6 @@
 // Magnetic CTA: follows the pointer within a small radius. Disabled for touch and reduced motion.
 import { useEffect, useRef, type ReactNode } from 'react'
-import gsap from 'gsap'
+import { loadMotion } from '../lib/motion'
 
 interface Props {
   href: string
@@ -14,8 +14,13 @@ export function MagneticButton({ href, children, variant = 'primary' }: Props) {
     const el = ref.current
     if (!el) return
     if (matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return
-    const x = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' })
-    const y = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' })
+    let x = (_: number) => {}, y = (_: number) => {}
+    let live = true
+    void loadMotion().then(({ gsap }) => {
+      if (!live) return
+      x = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' })
+      y = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' })
+    })
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect()
       x((e.clientX - (r.left + r.width / 2)) * 0.28)
@@ -25,6 +30,7 @@ export function MagneticButton({ href, children, variant = 'primary' }: Props) {
     el.addEventListener('pointermove', move)
     el.addEventListener('pointerleave', leave)
     return () => {
+      live = false
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerleave', leave)
     }

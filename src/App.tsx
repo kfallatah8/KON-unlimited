@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { motion as anim } from './lib/motion'
 import { useContent } from './content/useContent'
 import type { CaseItem } from './content/site'
 import { BOOKING_URL, contact, SHOW_SOLUTIONS, SHOW_TALENT, tourUrl, type IconId } from './content/site'
@@ -34,7 +33,6 @@ const GemField = lazy(() => import('./three/GemField'))
 import { CloudSky } from './components/CloudSky'
 
 
-gsap.registerPlugin(ScrollTrigger)
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -118,7 +116,7 @@ function LangSwitch() {
       aria-label={c.meta.switchLabel}
       onClick={() => {
         setLang(lang === 'ar' ? 'en' : 'ar')
-        requestAnimationFrame(() => ScrollTrigger.refresh())
+        requestAnimationFrame(() => anim?.ScrollTrigger.refresh())
       }}
     >
       {c.meta.switchTo}

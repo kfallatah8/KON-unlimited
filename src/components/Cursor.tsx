@@ -1,6 +1,6 @@
 // A quiet hairline cursor ring that grows over interactive elements. Fine pointers only.
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
+import { loadMotion } from '../lib/motion'
 
 export function Cursor() {
   const ring = useRef<HTMLDivElement>(null)
@@ -10,10 +10,16 @@ export function Cursor() {
     const r = ring.current!
     const d = dot.current!
     document.documentElement.classList.add('has-cursor')
-    const rx = gsap.quickTo(r, 'x', { duration: 0.55, ease: 'power3.out' })
-    const ry = gsap.quickTo(r, 'y', { duration: 0.55, ease: 'power3.out' })
-    const dx = gsap.quickTo(d, 'x', { duration: 0.12 })
-    const dy = gsap.quickTo(d, 'y', { duration: 0.12 })
+    const no = (_: number) => {}
+    let rx = no, ry = no, dx = no, dy = no
+    let live = true
+    void loadMotion().then(({ gsap }) => {
+      if (!live) return
+      rx = gsap.quickTo(r, 'x', { duration: 0.55, ease: 'power3.out' })
+      ry = gsap.quickTo(r, 'y', { duration: 0.55, ease: 'power3.out' })
+      dx = gsap.quickTo(d, 'x', { duration: 0.12 })
+      dy = gsap.quickTo(d, 'y', { duration: 0.12 })
+    })
     const move = (e: PointerEvent) => {
       rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY)
       const t = e.target as HTMLElement
@@ -26,6 +32,7 @@ export function Cursor() {
     document.addEventListener('pointerleave', leave)
     document.addEventListener('pointerenter', enter)
     return () => {
+      live = false
       document.documentElement.classList.remove('has-cursor')
       window.removeEventListener('pointermove', move)
       document.removeEventListener('pointerleave', leave)

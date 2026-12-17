@@ -2,8 +2,7 @@
 // so keyboard, find-in-page and assistive tech behave normally. Off for reduced motion.
 import { useEffect } from 'react'
 import Lenis from 'lenis'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { loadMotion } from '../lib/motion'
 
 export let lenis: Lenis | null = null
 
@@ -16,19 +15,24 @@ export function scrollToHash(hash: string) {
 
 export function SmoothScroll({ enabled }: { enabled: boolean }) {
   useEffect(() => {
-    if (enabled) {
+    if (!enabled) return
+    let live = true
+    let stop = () => {}
+    void loadMotion().then(({ gsap, ScrollTrigger }) => {
+      if (!live) return
       lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true })
-      if (!/^#\//.test(location.hash)) lenis.scrollTo(0, { immediate: true, force: true })
+      if (!/^#\//.test(location.hash) && window.scrollY < 4) lenis.scrollTo(0, { immediate: true, force: true })
       lenis.on('scroll', ScrollTrigger.update)
       const tick = (t: number) => lenis?.raf(t * 1000)
       gsap.ticker.add(tick)
       gsap.ticker.lagSmoothing(0)
-      return () => {
+      stop = () => {
         gsap.ticker.remove(tick)
         lenis?.destroy()
         lenis = null
       }
-    }
+    })
+    return () => { live = false; stop() }
   }, [enabled])
 
   // In-page anchors glide instead of jumping.

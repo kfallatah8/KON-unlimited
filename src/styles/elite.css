@@ -498,3 +498,11 @@ html.qm:has(.el-home), html.qm:has(.el-home) body { background: var(--qm-night);
 .app.el-home .footer-contact a { color: var(--qm-brass-hi); }
 .app.el-home .footer-base { border-top-color: var(--qm-hair) !important; color: var(--qm-mute); }
 .app.el-home .qm-foot-mark { color: var(--qm-brass-hi); }
+
+/* ================= Speed (2026-12-17) =================
+   Sections below the first screens are not styled, laid out or painted until the reader comes
+   near them (their fonts wait too). The browser remembers each real size once seen. */
+.el-home .el-band, .el-home .band.quick, .el-home .band.start, .el-home .site-footer {
+  content-visibility: auto; contain-intrinsic-size: auto 1100px;
+}
+.el-home .site-footer { contain-intrinsic-size: auto 520px; }
