@@ -20,6 +20,9 @@ import type { ToolId } from './content/solutions'
 import { Rich } from './components/Rich'
 import { HeroView, HeroWhy } from './components/HeroView'
 import { QuietHeroView, Seal } from './components/QuietHero'
+import { EliteHeroView } from './components/EliteHero'
+import { EliteClose, EliteFields, EliteFounder, ElitePrinciples, EliteStory, EliteWork } from './components/EliteHome'
+import { EL_OFFER } from './content/elite'
 import { QuietFinale, QuietFounder, QuietLedger, QuietLens, QuietMethod, QuietServices, QuietWork, useQm } from './components/QuietHome'
 import { KonMark } from './components/KonMark'
 import { SafeBoundary } from './components/SafeBoundary'
@@ -248,6 +251,18 @@ function useDiamond(on: boolean, opts: { reduced: boolean; touch: boolean; high:
     let stop: (() => void) | undefined
     let cancelled = false
     import('./components/Diamond').then((m) => { if (!cancelled) stop = m.startDiamond(opts) }).catch(() => {})
+    return () => { cancelled = true; stop?.() }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [on])
+}
+
+/** The brass instrument's renderer (one small module), fetched once the first screen has painted. */
+function useInstrument(on: boolean, opts: { reduced: boolean; touch: boolean; high: boolean }) {
+  useEffect(() => {
+    if (!on) return
+    let stop: (() => void) | undefined
+    let cancelled = false
+    import('./components/Instrument').then((m) => { if (!cancelled) stop = m.startInstrument(opts) }).catch(() => {})
     return () => { cancelled = true; stop?.() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on])
@@ -808,7 +823,8 @@ function Founder() {
 }
 function Start() {
   const c = useContent()
-  const o = c.offer
+  const lang = useStore((x) => x.lang)
+  const o = lang === 'ar' ? { ...c.offer, ...EL_OFFER } : c.offer
   const s = c.support
   return (
     <section id="start" className="band start" aria-labelledby="offer-title">
@@ -1118,9 +1134,11 @@ export default function App() {
   const webgl = caps.tier !== 'none'
   const home = !(route && ['solutions', 'talent', 'work'].includes(route))
   const stageOn = useAfterPaint(caps.touch ? 1800 : 900)
+  const elite = home && lang === 'ar'
+  useInstrument(elite && stageOn && webgl, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high' })
   const staged = useStaged()
   return (
-    <div className={`app${ready ? ' is-ready' : ''}${home ? ' rv-home qm-home' : ''}`}>
+    <div className={`app${ready ? ' is-ready' : ''}${home ? ' rv-home qm-home' : ''}${elite ? ' el-home' : ''}`}>
       <a href="#main" className="skip">{c.meta.skip}</a>
       <SmoothScroll enabled={!caps.reducedMotion && !caps.touch} />
       <Cursor />
@@ -1147,6 +1165,23 @@ export default function App() {
         {!home ? (
           <Page key={route} route={route} />
         ) : (
+          elite ? (
+          <>
+            <EliteHeroView />
+            {staged && (
+              <>
+                <EliteStory />
+                <EliteFields />
+                <EliteWork />
+                <QuickTools />
+                <ElitePrinciples />
+                <EliteFounder />
+                <EliteClose />
+                <Start />
+              </>
+            )}
+          </>
+          ) : (
           <>
             <QuietHero />
             <QuietLedger />
@@ -1163,6 +1198,7 @@ export default function App() {
               </>
             )}
           </>
+          )
         )}
       </main>
       <Footer />

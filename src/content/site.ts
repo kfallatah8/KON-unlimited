@@ -65,13 +65,14 @@ const ar = {
   },
   nav: [
     { href: '#approach', label: 'طريقتنا' },
+    { href: '#fields', label: 'مجالاتنا' },
+    { href: '#investors', label: 'للمستثمرين' },
     { href: '#work', label: 'أعمالنا' },
-    { href: '#services', label: 'خدماتنا' },
-    { href: '#tools', label: 'احسبها بنفسك' },
-    { href: '#founder', label: 'المؤسس' },
+    { href: '#tools', label: 'أدواتنا' },
+    { href: '#founder', label: 'عن كُن' },
     { href: '#/talent', label: 'المواهب' },
   ],
-  headerCta: 'احجز جلستك',
+  headerCta: 'قدّم ملفك للدراسة الأولية',
 
   hero: {
     eyebrow: 'تشغيل · تطوير أعمال · ابتكار',

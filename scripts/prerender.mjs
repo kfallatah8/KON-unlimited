@@ -1,4 +1,4 @@
-// Renders the «هدوء» hero to static HTML and puts it inside #root of dist/index.html, so the headline
+// Renders the Elite («مو كل قيمة») hero to static HTML and puts it inside #root of dist/index.html, so the headline
 // shows from the HTML itself (fast LCP) before the JavaScript has downloaded. React then
 // replaces it with the same markup. Arabic only (the default); English visitors get the shell
 // hidden by a tiny inline script and see the app as before.
@@ -12,9 +12,8 @@ await build({
     contents: `
       import { renderToStaticMarkup } from 'react-dom/server'
       import { createElement } from 'react'
-      import { QuietHeroView } from './src/components/QuietHero'
-      import { quiet } from './src/content/quiet'
-      export const html = renderToStaticMarkup(createElement(QuietHeroView, { q: quiet.ar, lang: 'ar' }))
+      import { EliteHeroView } from './src/components/EliteHero'
+      export const html = renderToStaticMarkup(createElement(EliteHeroView))
     `,
     resolveDir: process.cwd(),
     loader: 'tsx',
@@ -27,5 +26,5 @@ rmSync(tmp)
 const file = 'dist/index.html'
 const page = readFileSync(file, 'utf8')
 if (!page.includes('<!--hero-shell-->')) throw new Error('prerender: marker <!--hero-shell--> missing in index.html')
-writeFileSync(file, page.replace('<!--hero-shell-->', `<div class="app app-shell rv-home qm-home"><main id="main">${html}</main></div>`))
+writeFileSync(file, page.replace('<!--hero-shell-->', `<div class="app app-shell rv-home qm-home el-home"><main id="main">${html}</main></div>`))
 console.log(`prerender: hero shell ${html.length} chars`)
