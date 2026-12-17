@@ -121,7 +121,6 @@ body { background: var(--abyss); }
 .lx-purpose li span { font-family: var(--mono, monospace); font-size: 0.72rem; color: var(--lx-mute); }
 .lx-seal { order: -1; font-family: var(--display); font-weight: 300; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); line-height: 1.35; color: #fff; }
 :root[lang='en'] .lx-seal { font-style: italic; line-height: 1.1; }
-.lx-seal::first-letter { color: var(--lx-champ-hi); }
 
 /* ---------- founder role ---------- */
 .lx-frole {
@@ -395,7 +394,6 @@ body { background: var(--abyss); }
 @media (min-width: 900px) { .rv-founder .gem-way-start { inset-inline-end: calc(50% - 50vw + var(--gutter)); top: 0; } }
 .rv-founder-quote p.rv-eyebrow { font-family: var(--body); font-size: 0.95rem; font-weight: 500; line-height: 1.6; color: var(--lx-champ); margin-bottom: 1.2rem; }
 :root[lang='en'] .rv-founder-quote p.rv-eyebrow { font-style: normal; font-size: 0.74rem; }
-.lx-seal::first-letter { color: inherit; }
 .lx-seal { background: linear-gradient(180deg, #fff 30%, var(--lx-champ-hi)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 
 /* ---------- Round 5: the entrance ---------- */
@@ -470,3 +468,37 @@ body { background: var(--abyss); }
   .lx-sol-n { width: 2.2rem; height: 2.2rem; font-size: 0.75rem; }
   .lx-sol-card h3 { margin-top: 0.75rem; }
 }
+
+/* ---------- Round 6: hierarchy, doors, seal ---------- */
+/* Doors: every door reads the same way, top to bottom: mark, name, line. */
+.lx-door { justify-content: flex-start; gap: 0; padding: clamp(1.8rem, 2.4vw, 2.3rem) clamp(1.1rem, 1.6vw, 1.5rem) clamp(1.9rem, 2.4vw, 2.4rem); }
+.lx-door-top { margin-bottom: 1.35rem; padding-bottom: 0; }
+.door-mark {
+  box-sizing: border-box; width: 3.4rem; height: 3.4rem; padding: 0.85rem; border-radius: 50%;
+  border: 1px solid rgba(95, 227, 210, 0.28); color: var(--lx-champ-hi);
+  background: radial-gradient(closest-side, rgba(95, 227, 210, 0.16), rgba(95, 227, 210, 0.03) 70%, transparent);
+  box-shadow: 0 0 24px -8px rgba(95, 227, 210, 0.45), inset 0 1px 0 rgba(234, 244, 241, 0.08);
+  transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.door-mark path { stroke-width: 1.35; }
+.lx-door:hover .door-mark, .lx-door:focus-visible .door-mark { border-color: rgba(168, 245, 234, 0.55); box-shadow: 0 0 34px -6px rgba(95, 227, 210, 0.6), inset 0 1px 0 rgba(234, 244, 241, 0.12); }
+.lx-door-n { top: 0.2rem; font-size: 0.7rem; letter-spacing: 0.08em; opacity: 0.8; }
+.lx-door b { font-size: clamp(1.2rem, 1.05rem + 0.4vw, 1.42rem); line-height: 1.45; color: #fff; }
+.lx-door-l { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.75; max-width: 15rem; }
+.nav-sol-panel .door-mark { width: 2.2rem; height: 2.2rem; padding: 0.5rem; box-shadow: none; }
+@media (max-width: 620px) {
+  .door-mark { width: 2.9rem; height: 2.9rem; padding: 0.7rem; }
+  .lx-door-top { margin-bottom: 0.8rem; }
+}
+
+/* Team purpose: the line first, then what we work on, as one calm list. */
+.lx-purpose { gap: 0; max-width: 40rem; }
+.lx-purpose-k { margin: 0 0 1.1rem; font-size: 0.85rem; letter-spacing: 0.02em; }
+.lx-seal {
+  margin: 0 0 clamp(1.6rem, 3vw, 2.4rem); font-weight: 400;
+  font-size: var(--lx-h2, clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem)); line-height: 1.5;
+}
+.lx-purpose ol { gap: 0; border-top: 1px solid var(--lx-hair); }
+.lx-purpose li { gap: 0.9rem; align-items: center; padding-block: 0.85rem; font-size: clamp(1rem, 0.95rem + 0.2vw, 1.1rem); line-height: 1.7; }
+.lx-purpose li span { flex: none; width: 1.7rem; text-align: center; font-size: 0.7rem; color: var(--lx-champ); opacity: 0.8; }
+.lx-seal { font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.3rem); margin-bottom: clamp(1.3rem, 2.4vw, 1.9rem); }

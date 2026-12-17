@@ -27,10 +27,10 @@ function DoorMark({ id }: { id: DoorId }) {
     investors: 'M4 18l5-5 4 3 7-8M15 8h5v5',
     companies: 'M4 20h16M6 20V6h7v14M13 10h5v10M8.5 9h2M8.5 12h2M8.5 15h2',
     people: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3.5 19c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5M16 10.5a2.5 2.5 0 100-5M17 13.6c2.1.5 3.5 2.4 3.5 4.9',
-    founders: 'M12 3l2.5 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.8z',
-    salons: 'M7 20c0-4 2-6 5-6s5 2 5 6M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM17.5 5.5l2-2',
+    founders: 'M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z',
+    salons: 'M3.5 6.5a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0zM3.5 17.5a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0zM8.2 7.7L20 17M8.2 16.3L20 7',
     law: 'M12 4v16M5 20h14M6 8h12M6 8l-2.5 6h5zM18 8l-2.5 6h5z',
-    tools: 'M5 4h14v16H5zM8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2',
+    tools: 'M6.5 3h11a1.5 1.5 0 011.5 1.5v15a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 19.5v-15A1.5 1.5 0 016.5 3zM8.5 6.5h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 16.5h.01M12 16.5h.01M15 16.5h.01',
   }
   return (
     <svg className="door-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -94,11 +94,11 @@ export function Team() {
           ))}
         </ul>
         <div className="lx-purpose" data-reveal>
+          <p className="lx-seal">{t.seal}</p>
           <p className="lx-purpose-k">{t.purposeK}</p>
           <ol>
             {t.purpose.map((p, k) => <li key={p}><span dir="ltr">{pad(k + 1)}</span>{p}</li>)}
           </ol>
-          <p className="lx-seal">{t.seal}</p>
         </div>
       </div>
     </section>
