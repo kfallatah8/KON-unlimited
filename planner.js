@@ -205,7 +205,7 @@ window.Planner = (() => {
 
   /* ---------- UI ---------- */
   const fld = (id, label, val, min, max, step, unit) => `<label class="fld">${label}</label><div class="range"><input type="range" data-o="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output>${N(fmt(val))}${unit ? ' ' + unit : ''}</output></div>`;
-  function render(b) {
+  function render(b, enter) { S.enter = !!enter;
     const o = S.o, L = land();
     b.innerHTML = `<div class="h">حوّل أرضك الخام إلى مخطط مربح</div>
       <p class="sub">نقترح تقسيماً سكنياً وتجارياً بعروض شوارع مناسبة، ونقارن 4 طرق للتصرف في الأرض بالأرقام، ونختار لك الأعلى عائداً والأقل مخاطرة.</p>
@@ -247,7 +247,7 @@ window.Planner = (() => {
       const ev = x.tagName === 'SELECT' ? 'change' : 'input';
       x.addEventListener(ev, () => { const k = x.dataset.o; if (k === 'share') S.o.shareAuto = false; S.o[k] = x.tagName === 'SELECT' && k === 'plot' ? x.value : +x.value; if (x.nextElementSibling && x.nextElementSibling.tagName === 'OUTPUT') x.nextElementSibling.innerHTML = N(fmt(+x.value)); clearTimeout(S._t); S._t = setTimeout(run, 160); });
     });
-    if (A.map && A.map.getSource && A.map.getSource('pl')) { setRaw(!!S.result); if (!S.result) { flyLand(); setTimeout(run, 400); } else { drawPlan(S.result.R); renderResults(); } }
+    if (A.map && A.map.getSource && A.map.getSource('pl')) { setRaw(!!S.result); if (!S.result) { flyLand(); setTimeout(run, 400); } else { drawPlan(S.result.R); renderResults(); if (S.enter) flyLand(); } }
   }
   function renderResults() {
     const el = document.getElementById('plRes'); if (!el || !S.result) return;

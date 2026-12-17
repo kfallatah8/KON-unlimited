@@ -243,6 +243,7 @@ function deselect() {
 }
 function route(first) {
   const h = location.hash;
+  if (/^#[pr]=/.test(h) && A.tab !== 'explore') setTab('explore');
   let m = h.match(/^#p=([\w-]+)/); if (m && A.byId[m[1]]) { select(m[1], { zoom: 17.6 }); return; }
   m = h.match(/^#r=([\w-]+)/); if (m && A.byId[m[1]]) { select(m[1], { zoom: 17.6 }); setTimeout(() => Report.open(m[1]), 1700); return; }
   if (/^#raw/.test(h)) { setTab('raw'); return; }
@@ -264,12 +265,12 @@ function setTab(t) {
   stopSpin(); A.tab = t; if (t !== 'explore' && A.selected) { const p = A.byId[A.selected]; A.map.setFeatureState({ source: 'plots', id: p.fid }, { sel: false }); A.map.setFilter('sel-line', ['==', ['get', 'id'], '']); if (!A.build) A.map.setFilter('env', ['==', ['get', 'id'], '']); A.selected = null; }
   if (t !== 'raw' && window.Planner) Planner.leave();
   if (t === 'owner') { $$('[data-c]').forEach(b => b.classList.remove('on')); }
-  render(); track('tab', { t });
+  A.rawEnter = t === 'raw'; render(); A.rawEnter = false; track('tab', { t });
 }
 function render() {
   $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === A.tab));
   if (A.selected && A.tab === 'explore') return renderDetail(A.byId[A.selected]);
-  ({ explore: renderExplore, match: renderMatch, owner: renderOwner, raw: () => Planner.render($('#panelBody')) })[A.tab]();
+  ({ explore: renderExplore, match: renderMatch, owner: renderOwner, raw: () => Planner.render($('#panelBody'), A.rawEnter) })[A.tab]();
 }
 
 function chipsHTML() {
