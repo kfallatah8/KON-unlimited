@@ -63,16 +63,16 @@ window.Eye = (() => {
     const n = 2 ** z, r = lat * Math.PI / 180;
     return { x: Math.floor((lng + 180) / 360 * n), y: Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n) };
   }
-  async function versionsAt(lng, lat) {
+  async function versionsAt(lng, lat, onFound) {
     const key = `${lng.toFixed(4)},${lat.toFixed(4)}`; if (T.cache[key]) return T.cache[key];
     const rs = await releases(); const z = 17, { x, y } = tileXY(lng, lat, z); const out = []; let i = 0, guard = 0;
-    while (i < rs.length && out.length < 18 && guard++ < 30) {
+    while (i < rs.length && out.length < 40 && guard++ < 50) {
       const r = rs[i]; let j;
       try { j = await withTimeout(fetch(`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tilemap/${r.r}/${z}/${y}/${x}`).then(x => x.json()), 8000); } catch (e) { break; }
       if (!j || !j.data || j.data[0] !== 1) break;
       const actual = j.select && j.select[0] ? j.select[0] : r.r;
       const rel = rs.find(q => q.r === actual) || r;
-      if (!out.find(o => o.r === rel.r)) out.push(rel);
+      if (!out.find(o => o.r === rel.r)) { out.push(rel); onFound && onFound(out.slice().reverse()); }
       const k = rs.findIndex(q => q.date < rel.date); if (k < 0) break; i = k;
     }
     out.reverse(); T.cache[key] = out; return out; // oldest → newest
@@ -116,7 +116,7 @@ window.Eye = (() => {
       ${T.busy ? '<div class="tb-load"><i></i>نبحث في أرشيف الأقمار الصناعية لهذا الموقع…</div>' : T.items.length ? `
       <div class="tb-track" role="tablist">${T.items.map((v, i) => `<button class="${i === T.idx ? 'on' : ''}" data-tb="${i}"><b>${v.date.slice(0, 4)}</b><span>${AR_MONTH[+v.date.slice(5, 7) - 1]}</span></button>`).join('')}</div>
       <div class="tb-info">${it ? `صورة ${it.cap ? `ملتقطة <b>${arDate(it.cap.date)}</b>${it.cap.res ? ` · دقة <bdi>${(+it.cap.res).toFixed(1)}</bdi>م` : ''}` : `منشورة <b>${arDate(it.date)}</b>`}` : ''}
-        ${T.items.length > 1 ? ` · <span class="dim">${T.items.length} صور مختلفة للموقع من ${first.date.slice(0, 4)} إلى ${last.date.slice(0, 4)}</span>` : ''}</div>` : '<div class="tb-info">ما لقينا صوراً أرشيفية عالية الدقة لهذا الموقع.</div>'}
+        ${T.items.length > 1 ? ` · <span class="dim">${T.items.length} صورة مختلفة للموقع من ${first.date.slice(0, 4)} إلى ${last.date.slice(0, 4)}${T.loading ? '، ونكمل البحث في الأقدم…' : ''}</span>` : ''}</div>` : '<div class="tb-info">ما لقينا صوراً أرشيفية عالية الدقة لهذا الموقع.</div>'}
       <div class="tb-s2">${T.s2 === undefined ? '' : T.s2 ? `🛰️ آخر مرور صافٍ لقمر Sentinel-2 فوق الموقع: <b>${arDate(T.s2.date)}</b> (غيوم <bdi>${T.s2.cloud}%</bdi>) ${T.s2.thumb ? `<a href="${esc(T.s2.thumb)}" target="_blank" rel="noopener">معاينة المشهد</a>` : ''}` : '<span class="dim">جاري فحص آخر مرور للأقمار الصناعية…</span>'}</div>`;
     const on = el.querySelector('.tb-track .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
@@ -129,9 +129,12 @@ window.Eye = (() => {
     if (m.getZoom() < 16.4) m.easeTo({ center: [lng, lat], zoom: 17, pitch: Math.min(m.getPitch(), 35), duration: 1200, padding: padding() });
     track('time_open');
     s2Fresh(lng, lat).then(s => { T.s2 = s; renderTime(); }).catch(() => { T.s2 = undefined; renderTime(); });
-    try { T.items = await versionsAt(lng, lat); } catch (e) { T.items = []; }
-    T.busy = false;
-    if (T.items.length) showVersion(0); else renderTime();
+    const token = T.token = Math.random();
+    const found = list => { if (T.token !== token) return; const cur = T.items[T.idx]; T.items = list; T.busy = false; T.loading = true;
+      if (!cur) showVersion(list.length - 1); else { T.idx = list.indexOf(cur); renderTime(); } };
+    try { const all = await versionsAt(lng, lat, found); if (T.token !== token) return; const cur = T.items[T.idx]; T.items = all; T.idx = Math.max(0, all.indexOf(cur)); } catch (e) { if (T.token !== token) return; }
+    T.busy = false; T.loading = false;
+    if (T.items.length && T.idx < 0) showVersion(T.items.length - 1); else renderTime();
   }
   let tMarker = null;
   function timeMarker(lng, lat) { if (tMarker) tMarker.remove(); const d = document.createElement('div'); d.className = 'tb-pin'; tMarker = new maplibregl.Marker({ element: d }).setLngLat([lng, lat]).addTo(map()); }
@@ -143,7 +146,7 @@ window.Eye = (() => {
     step(); track('time_play');
   }
   function closeTime() {
-    stop(); const m = map(); $('#timebar').hidden = true; document.body.classList.remove('mode-time');
+    stop(); T.token = 0; const m = map(); $('#timebar').hidden = true; document.body.classList.remove('mode-time');
     if (m.getLayer('wb-a')) { m.setPaintProperty('wb-a', 'raster-opacity', 0); m.setPaintProperty('wb-b', 'raster-opacity', 0); }
     if (tMarker) { tMarker.remove(); tMarker = null; }
   }
