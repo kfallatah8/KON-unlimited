@@ -6,7 +6,6 @@ import type { CaseItem } from './content/site'
 import { BOOKING_URL, contact, SHOW_SOLUTIONS, SHOW_TALENT, tourUrl, type IconId } from './content/site'
 const Talent = lazy(() => import('./components/Talent').then((m) => ({ default: m.Talent })))
 const Solutions = lazy(() => import('./components/Solutions').then((m) => ({ default: m.Solutions })))
-const KonGlass = lazy(() => import('./components/KonGlass').then((m) => ({ default: m.KonGlass })))
 import { detectCapabilities } from './lib/capabilities'
 import { motion, setLang, startOnboarding, useStore } from './state/store'
 import { Cursor } from './components/Cursor'
@@ -20,8 +19,8 @@ const Tool = lazy(() => import('./components/Tools').then((m) => ({ default: m.T
 import type { ToolId } from './content/solutions'
 import { Rich } from './components/Rich'
 import { HeroView, HeroWhy } from './components/HeroView'
-import { RevealHeroView } from './components/RevealHero'
-import { RevealFinale, RevealFounder, RevealLens, RevealMethod, RevealProof, RevealServices, RevealWork, useRv } from './components/RevealHome'
+import { QuietHeroView, Seal } from './components/QuietHero'
+import { QuietFinale, QuietFounder, QuietLedger, QuietLens, QuietMethod, QuietServices, QuietWork, useQm } from './components/QuietHome'
 import { KonMark } from './components/KonMark'
 import { SafeBoundary } from './components/SafeBoundary'
 import { posthogLogger } from './lib/posthog'
@@ -237,8 +236,9 @@ function Hero() {
   return <HeroView h={c.hero} lang={lang} />
 }
 
-function RevealHero() {
-  return <RevealHeroView r={useRv().hero} />
+function QuietHero() {
+  const lang = useStore((s) => s.lang)
+  return <QuietHeroView q={useQm()} lang={lang} />
 }
 
 /** The stone's renderer: a 9 KB module, fetched once the first screen has painted. */
@@ -884,7 +884,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <Suspense fallback={null}><KonGlass /></Suspense>
+          <p className="qm-foot-mark"><Seal text="KON UNLIMITED · ANY CHALLENGE · ANY WAY · ANYWHERE · " mark={c.meta.switchTo === 'ع' ? 'K' : 'كُن'} className="qs-foot" /><b dir="ltr">KON Unlimited</b></p>
           <p className="footer-slogan">
             {(() => { const i = f.slogan.lastIndexOf('…'); return i < 0 ? f.slogan : (<>
               <span className="fs-line">{f.slogan.slice(0, i)}</span>
@@ -1118,11 +1118,9 @@ export default function App() {
   const webgl = caps.tier !== 'none'
   const home = !(route && ['solutions', 'talent', 'work'].includes(route))
   const stageOn = useAfterPaint(caps.touch ? 1800 : 900)
-  const gemOn = useAfterPaint(caps.touch ? 700 : 250)
-  useDiamond(webgl && gemOn, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high' })
   const staged = useStaged()
   return (
-    <div className={`app${ready ? ' is-ready' : ''}${home ? ' rv-home' : ''}`}>
+    <div className={`app${ready ? ' is-ready' : ''}${home ? ' rv-home qm-home' : ''}`}>
       <a href="#main" className="skip">{c.meta.skip}</a>
       <SmoothScroll enabled={!caps.reducedMotion && !caps.touch} />
       <Cursor />
@@ -1150,17 +1148,17 @@ export default function App() {
           <Page key={route} route={route} />
         ) : (
           <>
-            <RevealHero />
-            <RevealProof />
-            <RevealLens />
+            <QuietHero />
+            <QuietLedger />
+            <QuietLens />
             {staged && (
               <>
-                <RevealWork />
-                <RevealMethod />
-                <RevealServices />
+                <QuietWork />
+                <QuietMethod />
+                <QuietServices />
                 <QuickTools />
-                <RevealFounder />
-                <RevealFinale />
+                <QuietFounder />
+                <QuietFinale />
                 <Start />
               </>
             )}
