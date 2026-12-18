@@ -39,7 +39,17 @@ console.log(`prerender: hero shell ${html.length} chars`)
     const css = readFileSync(`dist/${m[1]}`, 'utf8').replace(/<\/style/gi, '<\\/style')
       // Asset urls in the stylesheet are relative to /assets/; inside the page they must say so.
       .replace(/url\((['"]?)\.\//g, 'url($1/assets/')
-    writeFileSync(file, out.replace(m[0], () => `<style>${css}</style>`))
+    // The hero's cloud sea is a CSS background, so the browser finds it late; announce it early,
+    // one size per screen, so it paints with the text instead of after it.
+    const sea = (n) => (css.match(new RegExp(`/assets/(${n}-[\\w-]+\\.webp)`)) || [])[1]
+    const big = sea('clouds')
+    const small = sea('clouds-s')
+    const pre = [
+      small && `<link rel="preload" as="image" href="/assets/${small}" media="(max-width: 700px)" fetchpriority="high">`,
+      big && `<link rel="preload" as="image" href="/assets/${big}" media="(min-width: 701px)" fetchpriority="high">`,
+    ].filter(Boolean).join('')
+    writeFileSync(file, out.replace(m[0], () => `${pre}<style>${css}</style>`))
+    if (pre) console.log('prerender: preloading the cloud sea')
     console.log(`prerender: inlined ${m[1]} (${css.length} chars)`)
   }
 }

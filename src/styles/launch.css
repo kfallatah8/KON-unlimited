@@ -503,36 +503,7 @@ body { background: var(--abyss); }
 .lx-purpose li span { flex: none; width: 1.7rem; text-align: center; font-size: 0.7rem; color: var(--lx-champ); opacity: 0.8; }
 .lx-seal { font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.3rem); margin-bottom: clamp(1.3rem, 2.4vw, 1.9rem); }
 
-/* ---------- Round 7: subtle realistic clouds behind the hero ---------- */
-/* One seamless cloud strip (pre-rendered, 114 KB), two layers at different depths drifting slowly
-   in opposite directions. Transform-only animation, so it stays on the compositor. */
-.lx-clouds {
-  position: absolute; inset: 0; pointer-events: none; overflow: hidden; contain: strict;
-  -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 30%, #000 70%, transparent 98%);
-          mask-image: linear-gradient(180deg, transparent 4%, #000 30%, #000 70%, transparent 98%);
-}
-.lx-clouds i {
-  position: absolute; left: 0; display: block; will-change: transform;
-  background: url('../assets/clouds.webp') repeat-x 0 0 / 1600px 600px;
-  width: calc(100% + 1600px); height: 600px; top: 14%;
-  opacity: 0.16; animation: lxDrift 260s linear infinite;
-}
-.lx-clouds i + i {
-  background-size: 2400px 900px; width: calc(100% + 2400px); height: 900px; top: 4%;
-  opacity: 0.09; filter: blur(2px); animation: lxDrift2 420s linear infinite reverse;
-}
-@keyframes lxDrift { to { transform: translate3d(-1600px, 0, 0); } }
-@keyframes lxDrift2 { to { transform: translate3d(-2400px, 0, 0); } }
-@media (max-width: 700px) {
-  .lx-clouds i { background-image: url('../assets/clouds-s.webp'); background-size: 960px 360px; width: calc(100% + 960px); height: 360px; top: 20%; opacity: 0.18; animation-name: lxDriftS; animation-duration: 170s; }
-  .lx-clouds i + i { background-size: 1440px 540px; width: calc(100% + 1440px); height: 540px; top: 8%; opacity: 0.1; animation-name: lxDriftS2; animation-duration: 280s; }
-  @keyframes lxDriftS { to { transform: translate3d(-960px, 0, 0); } }
-  @keyframes lxDriftS2 { to { transform: translate3d(-1440px, 0, 0); } }
-}
-@media (prefers-reduced-motion: reduce) { .lx-clouds i { animation: none; } }
-.lx-clouds i { opacity: 0.12; }
-.lx-clouds i + i { opacity: 0.065; }
-@media (max-width: 700px) { .lx-clouds i { opacity: 0.13; } .lx-clouds i + i { opacity: 0.07; } }
+
 
 /* ---------- Round 8: one type system ----------
    Display: Readex Pro (headings, numbers, statements). Text: IBM Plex Sans Arabic at 400 for reading,
@@ -636,16 +607,6 @@ html body main .rv-proof-list b { font-size: clamp(2rem, 1.4rem + 1.9vw, 3.2rem)
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.06; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.lx-clouds {
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.6) 14%, #000 34%, #000 62%, rgba(0,0,0,0.5) 82%, transparent 100%);
-          mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.6) 14%, #000 34%, #000 62%, rgba(0,0,0,0.5) 82%, transparent 100%);
-}
-.lx-clouds i { mix-blend-mode: screen; opacity: 0.5; filter: none; top: 10%; }
-.lx-clouds i + i { opacity: 0.32; filter: blur(3px); top: -4%; }
-@media (max-width: 700px) {
-  .lx-clouds i { opacity: 0.55; top: 18%; }
-  .lx-clouds i + i { opacity: 0.34; top: 4%; }
-}
 /* the hero hands over to the page with no seam */
 .rv-hero { background: linear-gradient(180deg, transparent 70%, rgba(1, 13, 15, 0) 100%); }
 .rv-hero-in { z-index: 1; }
@@ -661,39 +622,139 @@ html body main .rv-proof-list b { font-size: clamp(2rem, 1.4rem + 1.9vw, 3.2rem)
   .rv-svc { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 
-/* ---------- Round 11: a clean sea of soft clouds below the stone ----------
-   Replaces the fog. One rendered cloud bank (lit from above in royal teal, 52 KB), shown twice:
-   a near layer along the bottom of the hero and a dimmer, softer one further back. The stone
-   floats above them; both drift slowly in opposite directions. */
-.lx-clouds { -webkit-mask-image: linear-gradient(180deg, transparent 30%, #000 55%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 30%, #000 55%, #000 88%, transparent 100%); }
-.lx-clouds i {
-  top: auto; bottom: -3rem; height: 420px; width: calc(100% + 1200px);
-  background: url('../assets/clouds.webp') repeat-x 0 0 / 1200px 420px;
-  mix-blend-mode: normal; filter: none; opacity: 0.62; animation: lxBank 210s linear infinite;
-}
-.lx-clouds i + i {
-  bottom: 5.5rem; height: 560px; width: calc(100% + 1600px);
-  background-size: 1600px 560px; opacity: 0.22; filter: blur(2.5px); animation: lxBank2 340s linear infinite reverse;
-}
-@keyframes lxBank { to { transform: translate3d(-1200px, 0, 0); } }
-@keyframes lxBank2 { to { transform: translate3d(-1600px, 0, 0); } }
-@media (max-width: 700px) {
-  .lx-clouds i { background-image: url('../assets/clouds-s.webp'); bottom: -1.5rem; height: 280px; width: calc(100% + 800px); background-size: 800px 280px; opacity: 0.6; animation-name: lxBankS; animation-duration: 150s; }
-  .lx-clouds i + i { bottom: 4rem; height: 350px; width: calc(100% + 1000px); background-size: 1000px 350px; opacity: 0.22; animation-name: lxBankS2; animation-duration: 240s; }
-  @keyframes lxBankS { to { transform: translate3d(-800px, 0, 0); } }
-  @keyframes lxBankS2 { to { transform: translate3d(-1000px, 0, 0); } }
-}
-/* keep the words crisp over the clouds */
-.rv-hero .rv-title, .rv-hero .rv-sub { text-shadow: 0 2px 30px rgba(1, 16, 18, 0.75); }
+/* keep the words crisp over the clouds; gradient titles stay clean (a shadow greys them) */
+.rv-hero .rv-sub { text-shadow: 0 2px 30px rgba(1, 16, 18, 0.75); }
 .rv-hero .rv-title { text-shadow: none; }
-.lx-clouds i { bottom: -11rem; opacity: 0.46; }
-.lx-clouds i + i { bottom: -2rem; opacity: 0.18; }
-@media (max-width: 700px) {
-  .lx-clouds i { bottom: -6rem; opacity: 0.46; }
-  .lx-clouds i + i { bottom: 0; opacity: 0.18; }
+
+/* ---------- Round 12: a volumetric sea of clouds ----------
+   One raymarched cloud sea (tools/clouds, lit from above in royal teal, transparent, seamless left to right),
+   seen from just above it. It sits along the bottom of the hero, fades in at its horizon and out into the
+   next section, and drifts very slowly. Transform-only, so it stays on the compositor. */
+.lx-clouds {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden; contain: strict; z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.55) 56%, #000 70%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.55) 56%, #000 70%, #000 86%, transparent 100%);
 }
-.lx-clouds { -webkit-mask-image: linear-gradient(180deg, transparent 22%, #000 48%, #000 92%, transparent 100%); mask-image: linear-gradient(180deg, transparent 22%, #000 48%, #000 92%, transparent 100%); }
-.lx-clouds i { bottom: -9rem; opacity: 0.5; }
-.lx-clouds i + i { bottom: 7rem; opacity: 0.2; filter: blur(3px); }
-@media (max-width: 700px) { .lx-clouds i + i { bottom: 5rem; } }
-@media (min-width: 701px) { .lx-clouds i { bottom: -11rem; } }
+.lx-clouds i {
+  position: absolute; left: 0; bottom: -2.5rem; display: block; will-change: transform;
+  height: 520px; width: calc(100% + 2229px);
+  background: url('../assets/clouds.webp') repeat-x 0 100% / 2229px 520px;
+  opacity: 0.7; animation: lxSea 300s linear infinite;
+}
+.lx-clouds i + i { display: none; }
+@keyframes lxSea { to { transform: translate3d(-2229px, 0, 0); } }
+@media (min-width: 1600px) {
+  .lx-clouds i { height: 600px; width: calc(100% + 2571px); background-size: 2571px 600px; animation-name: lxSeaXL; }
+  @keyframes lxSeaXL { to { transform: translate3d(-2571px, 0, 0); } }
+}
+@media (max-width: 700px) {
+  .lx-clouds { -webkit-mask-image: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.6) 64%, #000 76%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.6) 64%, #000 76%, #000 88%, transparent 100%); }
+  .lx-clouds i { background-image: url('../assets/clouds-s.webp'); bottom: -1.5rem; height: 300px; width: calc(100% + 1286px); background-size: 1286px 300px; opacity: 0.8; animation-name: lxSeaS; animation-duration: 200s; }
+  @keyframes lxSeaS { to { transform: translate3d(-1286px, 0, 0); } }
+}
+@media (prefers-reduced-motion: reduce) { .lx-clouds i { animation: none; } }
+
+/* ---------- Round 12: real estate studio (#/realestate) ---------- */
+.re-studio { padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2rem, 4vw, 3rem); }
+.re-lede { margin: 1rem auto 0; max-width: 40rem; font-size: var(--t-lede); line-height: 1.85; color: var(--lx-mute); text-align: center; text-wrap: balance; }
+.re-panels { list-style: none; margin: clamp(2.4rem, 5vw, 4rem) 0 0; padding: 0; display: grid; gap: clamp(3rem, 7vw, 5.5rem); }
+.re-panel { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.6rem, 4vw, 3.6rem); align-items: center; }
+.re-flip .re-media { order: 2; }
+.re-media { position: relative; min-width: 0; }
+.re-film {
+  position: relative; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; isolation: isolate;
+  background: #061a1d; border: 1px solid var(--lx-hair-2);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(214, 192, 143, 0.06), inset 0 1px 0 rgba(234, 244, 241, 0.08);
+}
+.re-film::after { /* a soft studio vignette so the film melts into the page */
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  box-shadow: inset 0 0 70px 10px rgba(6, 26, 29, 0.55);
+}
+.re-film video, .re-canvas, .re-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.re-play {
+  position: absolute; inset-block-end: 1rem; inset-inline-start: 1rem; z-index: 2; display: inline-flex; gap: 0.5rem; align-items: center;
+  padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid var(--lx-hair-2); background: rgba(4, 22, 25, 0.78);
+  color: var(--lx-ivory); font: 500 var(--t-small) / 1 var(--body); cursor: pointer; backdrop-filter: blur(8px);
+}
+.re-wait { display: grid; place-items: center; color: var(--lx-mute); font-size: var(--t-small); }
+.re-wait span { animation: rePulse 1.4s ease-in-out infinite; }
+@keyframes rePulse { 50% { opacity: 0.4; } }
+.re-legend { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; justify-content: center; gap: 1.4rem; font-size: var(--t-small); color: var(--lx-mute); }
+.re-legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.re-legend i { width: 0.7rem; height: 0.7rem; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+
+.re-text { min-width: 0; text-align: start; }
+.re-k { display: flex; align-items: center; gap: 0.8rem; margin: 0 0 0.9rem; color: var(--lx-champ); font: 500 var(--t-label) / 1.4 var(--body); letter-spacing: 0.01em; }
+.re-k span { font-family: var(--display); color: var(--gold); font-size: 0.95em; padding-inline-end: 0.8rem; border-inline-end: 1px solid var(--lx-hair-2); }
+.re-t { margin: 0; font-family: var(--display); font-weight: 400 !important; font-size: var(--t-statement); line-height: 1.45; color: var(--lx-ivory); text-wrap: balance; }
+:root[lang='en'] .re-t { font-family: var(--body); font-weight: 300 !important; line-height: 1.25; }
+.re-b { margin: 1rem 0 0; font-size: var(--t-body); line-height: 1.9; color: var(--lx-mute); font-weight: 400; max-width: 34rem; }
+.re-chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.re-chips li {
+  display: flex; align-items: center; gap: 0.7rem; min-width: 0; padding: 0.7rem 0.85rem; border-radius: 14px;
+  border: 1px solid var(--lx-hair); background: linear-gradient(180deg, rgba(168, 245, 234, 0.05), rgba(168, 245, 234, 0.01)); color: var(--lx-ivory);
+  font-size: var(--t-small); line-height: 1.45;
+}
+.re-ico {
+  flex: none; width: 2.3rem; height: 2.3rem; padding: 0.5rem; border-radius: 50%; fill: none; stroke: var(--lx-champ-hi); stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round; background: radial-gradient(circle at 50% 35%, rgba(95, 227, 210, 0.2), rgba(95, 227, 210, 0.04) 70%);
+  box-shadow: inset 0 0 0 1px rgba(95, 227, 210, 0.3), 0 0 18px -6px rgba(95, 227, 210, 0.6);
+}
+.re-go {
+  margin-top: 1.6rem; display: inline-flex; align-items: center; gap: 0.6rem; border-radius: 999px;
+  padding: 0.85rem 1.5rem; border: 1px solid rgba(214, 192, 143, 0.55); color: var(--gold); background: rgba(214, 192, 143, 0.07);
+  font: 500 var(--t-body) / 1 var(--body); text-decoration: none; cursor: pointer; transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.re-go:hover { background: var(--gold); color: #0a2023; border-color: var(--gold); }
+.re-note { margin: 0.8rem 0 0; font-size: var(--t-small); color: var(--lx-mute); opacity: 0.8; }
+
+/* live viewer */
+.re-live { cursor: grab; touch-action: none; }
+.re-live:active { cursor: grabbing; }
+.re-live-bar { position: absolute; z-index: 2; inset-block-start: 0.8rem; inset-inline: 0.8rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.re-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(4, 22, 25, 0.8); border: 1px solid var(--lx-hair-2); backdrop-filter: blur(8px); }
+.re-seg button, .re-tog, .re-x { border: 0; background: transparent; color: var(--lx-mute); font: 500 var(--t-small) / 1 var(--body); padding: 0.55rem 1rem; border-radius: 999px; cursor: pointer; }
+.re-seg button[aria-pressed='true'] { background: var(--lx-champ); color: #05201f; }
+.re-tog { background: rgba(4, 22, 25, 0.8); border: 1px solid var(--lx-hair-2); }
+.re-tog[aria-pressed='true'] { color: var(--gold); border-color: rgba(214, 192, 143, 0.5); }
+.re-tog:disabled { opacity: 0.4; cursor: default; }
+.re-x { background: rgba(4, 22, 25, 0.8); border: 1px solid var(--lx-hair-2); padding-inline: 0.8rem; margin-inline-start: auto; }
+.re-hint { position: absolute; z-index: 2; inset-block-end: 0.8rem; inset-inline: 0; margin: 0; text-align: center; font-size: var(--t-small); color: var(--lx-mute); pointer-events: none; text-shadow: 0 1px 8px #061a1d; }
+
+/* prices */
+.re-prices { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.re-price-grid { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 1.6vw, 1.25rem); }
+.re-price {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.9rem 1.4rem 1.8rem; border-radius: 22px;
+  border: 1px solid var(--lx-hair); background: linear-gradient(180deg, rgba(168, 245, 234, 0.055), rgba(168, 245, 234, 0.012) 60%), rgba(4, 22, 24, 0.55);
+}
+.re-hot { border-color: rgba(214, 192, 143, 0.5); background: linear-gradient(180deg, rgba(214, 192, 143, 0.09), rgba(214, 192, 143, 0.015) 60%), rgba(4, 22, 24, 0.6); }
+.re-hot::before { content: ''; position: absolute; inset-inline: 22%; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.re-pn { margin: 0; color: var(--lx-champ); font: 500 var(--t-label) / 1.4 var(--body); }
+.re-hot .re-pn { color: var(--gold); }
+.re-pp { margin: 1rem 0 0; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+.re-pp b { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.9rem); line-height: 1.1; color: var(--lx-ivory); }
+.re-pp span { font-size: var(--t-small); color: var(--lx-mute); }
+.re-pb { margin: 0.9rem 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--lx-ivory); opacity: 0.85; min-height: 3.4em; }
+.re-price ul { list-style: none; margin: 1.1rem 0 0; padding: 1.1rem 0 0; border-top: 1px solid var(--lx-hair); display: grid; gap: 0.55rem; width: 100%; font-size: var(--t-small); color: var(--lx-mute); }
+.re-price ul li::before { content: '◆'; color: var(--lx-champ); font-size: 0.55em; margin-inline-end: 0.55rem; vertical-align: 0.25em; }
+.re-pnote { text-align: center; margin-top: 1.4rem; }
+
+@media (max-width: 1100px) {
+  .re-panel { grid-template-columns: minmax(0, 1fr); }
+  .re-flip .re-media { order: 0; }
+  .re-text { text-align: center; }
+  .re-k { justify-content: center; }
+  .re-b { margin-inline: auto; }
+  .re-chips { max-width: 36rem; margin-inline: auto; }
+  .re-price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .re-film { border-radius: 18px; }
+  .re-chips { grid-template-columns: minmax(0, 1fr); }
+  .re-chips li { padding: 0.6rem 0.75rem; }
+  .re-price-grid { grid-template-columns: minmax(0, 1fr); }
+  .re-pb { min-height: 0; }
+  .re-live-bar { inset-inline: 0.5rem; inset-block-start: 0.5rem; }
+  .re-seg button, .re-tog, .re-x { padding: 0.5rem 0.8rem; }
+}
