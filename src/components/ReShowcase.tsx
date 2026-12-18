@@ -1,5 +1,6 @@
 // Real estate studio on #/realestate: three looping 3D films (apartment sketch → model, land sketch → envelope,
-// the plots map), a live 3D apartment the visitor can turn, and the prices.
+// the plots map). Each film opens a live tool in place: the apartment to turn, read and walk through, a land
+// configurator, and the real Atlas map. Then the pay-on-results model and the prices.
 // Films load only when they come near the screen and pause when they leave it.
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useStore } from '../state/store'
@@ -12,6 +13,8 @@ import mapMp4 from '../assets/re/map.mp4'
 import mapPoster from '../assets/re/map.webp'
 
 const ReLive = lazy(() => import('./ReLive'))
+const LandLive = lazy(() => import('./LandLive'))
+const ATLAS_EMBED = 'https://kon-atlas.vercel.app/?embed=1'
 const FILMS = { apt: [aptMp4, aptPoster], land: [landMp4, landPoster], map: [mapMp4, mapPoster] } as const
 
 const ICONS: Record<ReIcon, string> = {
@@ -73,6 +76,20 @@ function LoopFilm({ id, label, play }: { id: keyof typeof FILMS; label: string; 
   )
 }
 
+// The real Atlas demo inside the page: framed like the films, with a way back to the video
+function AtlasEmbed({ c, onClose }: { c: { title: string; loading: string; close: string }; onClose: () => void }) {
+  const [ready, setReady] = useState(false)
+  return (
+    <div className="re-film re-embed">
+      {!ready && <div className="re-wait re-embed-wait" aria-busy="true"><span>{c.loading}</span></div>}
+      <iframe src={ATLAS_EMBED} title={c.title} loading="lazy" allow="fullscreen; geolocation" allowFullScreen onLoad={() => setReady(true)} />
+      <div className="re-live-bar">
+        <button type="button" className="re-x" onClick={onClose} aria-label={c.close}>✕</button>
+      </div>
+    </div>
+  )
+}
+
 function Panel({ p, k, lang }: { p: RePanel; k: number; lang: string }) {
   const c = lang === 'ar' ? reAr : reEn
   const [live, setLive] = useState(false)
@@ -81,7 +98,9 @@ function Panel({ p, k, lang }: { p: RePanel; k: number; lang: string }) {
       <div className="re-media">
         {live ? (
           <Suspense fallback={<div className="re-film re-wait" aria-busy="true"><span>{c.live.loading}</span></div>}>
-            <ReLive copy={c.live} onClose={() => setLive(false)} />
+            {p.id === 'apt' && <ReLive copy={c.live} onClose={() => setLive(false)} />}
+            {p.id === 'land' && <LandLive copy={c.landLive} lang={lang} onClose={() => setLive(false)} />}
+            {p.id === 'map' && <AtlasEmbed c={c.embed} onClose={() => setLive(false)} />}
           </Suspense>
         ) : (
           <LoopFilm id={p.id} label={p.t} play={c.play} />
@@ -104,6 +123,7 @@ function Panel({ p, k, lang }: { p: RePanel; k: number; lang: string }) {
         ) : (
           !live && <button type="button" className="btn re-go" onClick={() => setLive(true)}><span>{p.go.t}</span> <span aria-hidden="true">↻</span></button>
         )}
+        {p.alt && <a className="re-alt" href={p.alt.href} target="_blank" rel="noopener">{p.alt.t} <span aria-hidden="true">{lang === 'ar' ? '↖' : '↗'}</span></a>}
         {p.note && <p className="re-note">{p.note}</p>}
       </div>
     </li>
@@ -125,6 +145,25 @@ export function ReShowcase() {
           <ol className="re-panels">
             {c.panels.map((p, k) => <Panel key={p.id} p={p} k={k} lang={lang} />)}
           </ol>
+        </div>
+      </section>
+      <section className="band re-raas" aria-labelledby="re-raas-title">
+        <div className="wrap">
+          <header className="rv-head" data-reveal>
+            <p className="rv-eyebrow">{c.raas.k}</p>
+            <h2 id="re-raas-title" className="rv-h2">{c.raas.title}</h2>
+            <p className="re-lede">{c.raas.lede}</p>
+          </header>
+          <ol className="re-raas-steps">
+            {c.raas.steps.map((st, k) => (
+              <li key={st.t} data-reveal style={{ transitionDelay: `${k * 80}ms` }}>
+                <span className="re-raas-n" dir="ltr">{String(k + 1).padStart(2, '0')}</span>
+                <h3>{st.t}</h3>
+                <p>{st.b}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="re-raas-note">{c.raas.note}</p>
         </div>
       </section>
       <section className="band re-prices" aria-labelledby="re-price-title">

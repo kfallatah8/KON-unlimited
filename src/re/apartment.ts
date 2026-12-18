@@ -350,5 +350,24 @@ export function apartment(renderer: THREE.WebGLRenderer) {
     aim(cam, target, lerp(25, 20.5, tilt), lerp(88.5, 50, tilt), 180 + 58 * Math.sin((2 * Math.PI * tt) / LOOP))
   }
 
-  return { scene, camera: cam, update, LOOP, setParts, target, walls, furn }
+  // rooms (for labels) and an eye-level walk through the home, as closed curves
+  const rooms = [
+    { id: 'living', x: 3.6, z: 2.2, m2: 40 },
+    { id: 'kitchen', x: 11, z: 2.4, m2: 30 },
+    { id: 'master', x: 2.5, z: 7, m2: 20 },
+    { id: 'bed', x: 11.7, z: 7.1, m2: 18 },
+    { id: 'bath', x: 6.1, z: 7.7, m2: 6 },
+    { id: 'bath2', x: 8.3, z: 7.7, m2: 6 },
+    { id: 'balcony', x: 4, z: -0.9, m2: 11 },
+  ]
+  const P = (x: number, z: number, y = 1.6) => new THREE.Vector3(x, y, z)
+  const walkPos = new THREE.CatmullRomCurve3([
+    P(4, -1.0), P(4, 1.5), P(6.8, 2.6), P(9.6, 4.3), P(8.2, 5.6), P(10.6, 5.6), P(11.8, 6.9), P(10.4, 5.6),
+    P(6.0, 5.6), P(3.6, 6.0), P(2.9, 7.4), P(4.4, 5.6), P(6.4, 4.4), P(4.6, 2.0),
+  ], true, 'centripetal')
+  const walkLook = new THREE.CatmullRomCurve3([
+    P(4, 3.5, 1.3), P(1.5, 4, 1.2), P(11.5, 2.2, 1.1), P(12.5, 1.2, 1.1), P(12, 6, 1.3), P(13, 7.6, 1.1), P(12.2, 8.8, 1.1), P(6, 5.6, 1.4),
+    P(2, 6.6, 1.2), P(1, 7.2, 1.0), P(5, 5.8, 1.3), P(7.5, 5.3, 1.4), P(4, 2, 1.3), P(4, -1.6, 1.3),
+  ], true, 'centripetal')
+  return { scene, camera: cam, update, LOOP, setParts, target, walls, furn, rooms, walkPos, walkLook }
 }
