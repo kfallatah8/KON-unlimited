@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>كم تكلّف استضافة أدوات كُن العقارية؟ · دراسة مالية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0c0e;--card:#14161a;--line:#262a31;--txt:#e9e6df;--mute:#9a9790;--gold:#c9a45c;--gold2:#e7c98a;--ok:#5fbf8f;--bad:#e07a6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 80px}
+header .k{color:var(--gold);letter-spacing:.2em;font-size:13px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.3;margin:.2em 0 .3em}
+h2{font-size:22px;margin:48px 0 12px;color:var(--gold2)}
+p{margin:.4em 0}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.big{font-size:30px;font-weight:700;color:var(--gold2);line-height:1.2}
+.verdict{border-color:var(--gold);background:linear-gradient(180deg,#1b1812,#14161a)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--mute);font-weight:500}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+select,input[type=number]{width:100%;background:#0f1114;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px}
+.val{float:left;color:var(--txt);font-weight:600}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--mute)}
+ul{padding-inline-start:20px}li{margin:.3em 0}
+.bar{height:8px;background:#22252b;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+footer{margin-top:50px;font-size:13px;color:var(--mute)}
+a{color:var(--gold2)}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<div class="k">KON · دراسة مالية · 18 ديسمبر 2026</div>
+<h1>كم يكلّف تشغيل أدوات كُن العقارية على نطاق وطني؟</h1>
+<p class="mute">١٠٠ ألف قطعة مشتركة في «أطلس كُن» + مخطط افتراضي تفاعلي لمليون قطعة + كروكي ثلاثي الأبعاد لمليون شقة تمليك. الأرقام بالريال، والدولار = ٣٫٧٥ ريال.</p>
+</header>
+
+<h2>الخلاصة في دقيقة</h2>
+<div class="card verdict">
+<p><b>الحكم:</b> الاستضافة نفسها رخيصة جداً لأن الرسم الثلاثي الأبعاد يحدث على جهاز العميل لا على سيرفراتنا. الخطر الحقيقي ليس السيرفر، بل <b>صور الأقمار الصناعية إذا دفعنا عليها لكل مربّع صورة</b>. لو بقينا على الطريقة الحالية فالتكلفة تنفجر مع الزوّار، ولو امتلكنا الصور وخزّنّاها في تخزين بلا رسوم نقل فالتكلفة تبقى ثابتة تقريباً مهما كبرنا.</p>
+<div class="grid g3" style="margin-top:14px">
+<div><div class="mute">تشغيل شهري (البنية الموصى بها، ٣ ملايين زيارة/شهر)</div><div class="big" id="v-b">—</div></div>
+<div><div class="mute">نفس الحمل بالطريقة الحالية</div><div class="big bad" id="v-a">—</div></div>
+<div><div class="mute">تكاليف تأسيس لمرة واحدة</div><div class="big" id="v-one">—</div></div>
+<div><div class="mute">تكلفة استضافة شقة واحدة لسنة كاملة</div><div class="big" id="v-apt">—</div></div>
+<div><div class="mute">قطع مشتركة تغطي كامل الاستضافة (بسعر ٥ ر/قطعة)</div><div class="big ok" id="v-be">—</div></div>
+<div><div class="mute">الاستضافة كنسبة من دخل ١٠٠ ألف قطعة</div><div class="big ok" id="v-pct">—</div></div>
+</div>
+</div>
+
+<h2>احسبها بنفسك</h2>
+<div class="card">
+<div class="grid g3">
+<div>
+<label>زيارات الأطلس والمخطط/شهر <span class="val" id="o-as"></span></label>
+<input type="range" id="as" min="50000" max="10000000" step="50000" value="1000000">
+<label>زيارات كروكي الشقق/شهر <span class="val" id="o-ps"></span></label>
+<input type="range" id="ps" min="50000" max="20000000" step="50000" value="2000000">
+</div>
+<div>
+<label>عدد القطع على الخريطة <span class="val" id="o-pl"></span></label>
+<input type="range" id="pl" min="100000" max="3000000" step="100000" value="1100000">
+<label>عدد الشقق <span class="val" id="o-ap"></span></label>
+<input type="range" id="ap" min="100000" max="3000000" step="100000" value="1000000">
+<label>نسبة النماذج الفريدة من الشقق <span class="val" id="o-uq"></span></label>
+<input type="range" id="uq" min="2" max="100" step="1" value="10">
+</div>
+<div>
+<label>نموذج قراءة المخططات بالذكاء الاصطناعي</label>
+<select id="ai"><option value="0.14">Sonnet 5.5 (دفعات) ≈ ٠٫١٤$ للمخطط</option><option value="0.27">Opus 5.5 (دفعات) ≈ ٠٫٢٧$ للمخطط</option><option value="0">بدون ذكاء اصطناعي (فريقنا يراجع)</option></select>
+<label>سعر شراء صور الأقمار ($/كم²) <span class="val" id="o-km"></span></label>
+<input type="range" id="km" min="8" max="45" step="1" value="20">
+<label>هامش احتياط <span class="val" id="o-ct"></span></label>
+<input type="range" id="ct" min="0" max="60" step="5" value="30">
+</div>
+</div>
+<div class="tw" style="margin-top:16px"><table id="calc"></table></div>
+<p class="mute" style="font-size:13px">«الحالية» = كل شيء على Vercel وصور Esri المرخّصة بالدفع لكل مربّع. «الموصى بها» = Vercel للصفحات فقط، الملفات الثقيلة والخرائط والصور على Cloudflare R2 (بدون رسوم نقل)، قاعدة البيانات Supabase، وصور أقمار نمتلكها ونستهلكها على ٢٤ شهراً.</p>
+</div>
+
+<h2>ثلاثة مستويات حمل جاهزة</h2>
+<div class="card tw"><table id="scen"></table></div>
+
+<h2>لماذا الرقم صغير لهذه الدرجة</h2>
+<div class="grid g3">
+<div class="card"><b>الرسم على جهاز العميل</b><p class="mute">الكروكي ثلاثي الأبعاد وصورة الـ4K والجولة تُرسم في متصفح الزائر. لو رسمناها على سيرفرات GPU لكلّفت تقريباً <span id="farm"></span> مرة واحدة فقط لأربع صور لكل نموذج.</p></div>
+<div class="card"><b>نخزّن النموذج لا الشقة</b><p class="mute">العمارة ذات ٤٠ شقة فيها عادة ٤ إلى ٦ نماذج. الشقة عندنا سطر في قاعدة البيانات (~١ كيلوبايت) يشير لنموذجها. هذا يخفض التخزين وقراءة الذكاء الاصطناعي ١٠ مرات.</p></div>
+<div class="card"><b>نقل بيانات مجاني</b><p class="mute">Cloudflare R2 لا يحاسب على خروج البيانات. نفس الحمل على Vercel يدفع ٠٫١٥$ لكل جيجابايت بعد أول تيرابايت.</p></div>
+</div>
+
+<h2>الفخاخ التي تقلب الأرقام</h2>
+<div class="card"><ul>
+<li><b class="bad">صور الأقمار بالدفع لكل مربّع:</b> كل زيارة للخريطة تحمّل ~١٢٠ مربّع صورة. عند مليون زيارة شهرياً يصل الحساب إلى ~٦٦ ألف ريال/شهر وحده. الحل: شراء صور أرشيفية بدقة ٣٠–٥٠ سم لمناطق المخططات (~١٥٠٠ كم²) مرة واحدة واستضافتها بأنفسنا، أو تصوير المخطط بالدرون عند المشترك.</li>
+<li><b class="bad">صور Esri المجانية في النسخة التجريبية غير مرخّصة تجارياً.</b> لا نطلق للعملاء قبل اختيار أحد الطريقين: ترخيص لكل مربّع أو صور مملوكة.</li>
+<li><b>Google ثلاثي الأبعاد الواقعي:</b> يحتاج مفتاحاً مدفوعاً ويُحاسب لكل جلسة. نتركه ميزة مدفوعة إضافية لا أساساً.</li>
+<li><b>قراءة كل شقة بالذكاء الاصطناعي بدل كل نموذج:</b> تضاعف التكلفة لمرة واحدة ١٠ مرات (من ~٥٠ ألف إلى ~٥٠٠ ألف ريال).</li>
+<li><b>سيادة البيانات:</b> لو طلبت جهة حكومية بقاء البيانات داخل المملكة (نظام حماية البيانات الشخصية، ضوابط الهيئة الوطنية للأمن السيبراني)، ننقل قاعدة البيانات والتخزين لسحابة داخل المملكة. تقديري +١٠ إلى ٣٠ ألف ريال/شهر، ويحتاج عرض سعر فعلي.</li>
+<li><b>الحمل الوطني الكبير:</b> عند عشرات التيرابايت شهرياً قد تطلب Cloudflare عقد مؤسسات. وضعت له بنداً احتياطياً ٢٠٠٠$/شهر.</li>
+</ul></div>
+
+<h2>اختبار كُن الخماسي</h2>
+<div class="card tw"><table>
+<tr><th>الشرط</th><th>النتيجة</th></tr>
+<tr><td>نظامي</td><td>نعم بشرط ترخيص الصور وموافقة الملاك على بياناتهم، والإعلان العقاري عبر منصة الهيئة العامة للعقار حيث يلزم.</td></tr>
+<tr><td>مربح لكل الأطراف</td><td class="ok">المالك يدفع ٥ ر/قطعة ويحصل على عرض ومشترين؛ الاستضافة أقل من ٢٪ من الدخل.</td></tr>
+<tr><td>يتحمل −١٥ نقطة طلب و+١٥٪ تكلفة</td><td class="ok">نعم بفارق كبير: الاستضافة كاملة تُغطّى بأول ~١٧٠٠ قطعة مشتركة.</td></tr>
+<tr><td>خطة خروج</td><td>كل المكونات مفتوحة المصدر أو قابلة للنقل (PMTiles، Postgres، ملفات ثابتة)؛ لا ارتباط بمزوّد واحد.</td></tr>
+<tr><td>مرتبط بالصورة الكبرى</td><td>رقمنة المخططات والبيع على الخارطة (وافي) وتوجه الهيئة للبيانات المفتوحة.</td></tr>
+</table></div>
+
+<h2>القرار المطلوب والخطوات</h2>
+<div class="card"><ol>
+<li>اعتماد البنية الموصى بها قبل أول عميل حقيقي (أسبوع عمل تقني، تكلفته شبه صفر).</li>
+<li>طلب عروض أسعار صور أقمار أرشيفية لمناطق أول ٣ مخططات تجريبية فقط، ثم التوسع مع المشتركين.</li>
+<li>تفعيل حدود صرف شهرية وتنبيهات في Vercel وSupabase وCloudflare.</li>
+<li>تسعير الشقق: حتى ريال واحد للشقة سنوياً يغطي استضافتها مئات المرات؛ السعر يُبنى على القيمة لا على التكلفة.</li>
+</ol></div>
+
+<h2>الافتراضات والمصادر</h2>
+<div class="card" style="font-size:14px"><ul>
+<li>زيارة الخريطة ≈ ٤٫٥ ميجابايت فعلية و١٨٠ طلباً و١٢٠ مربّع صورة؛ زيارة الشقة ≈ ٢٫٥ ميجابايت و٤٠ طلباً (مع ذاكرة المتصفح للزوار العائدين).</li>
+<li>القطعة ≈ ١ كيلوبايت في مربعات الخريطة و٢ كيلوبايت في قاعدة البيانات؛ النموذج الفريد ≈ ٤٥٠ كيلوبايت (المخطط الأصلي مضغوطاً + النموذج + صور المعاينة).</li>
+<li>مساحة الصور = عدد القطع × ٦٢٥ م² × ١٫٦ (شوارع وحدائق) × ١٫٣٥ (محيط)؛ تقريباً ١٥٠٠ كم² لـ١٫١ مليون قطعة، وتُخزَّن في ~١٦ جيجابايت.</li>
+<li>Vercel Pro: ٢٠$/مقعد، ١ تيرابايت نقل ضمن الباقة ثم ٠٫١٥$/جيجابايت (<a href="https://vercel.com/pricing">vercel.com/pricing</a>). رسوم الطلبات ٢$/مليون فوق ١٠ ملايين تقدير.</li>
+<li>Cloudflare R2: ٠٫٠١٥$/جيجابايت/شهر، ٠٫٣٦$/مليون قراءة، بلا رسوم نقل (<a href="https://developers.cloudflare.com/r2/pricing/">التسعير الرسمي</a>).</li>
+<li>Supabase Pro ٢٥$، حجم Medium ٦٠$ وLarge ١١٠$، القرص ٠٫١٢٥$/جيجابايت فوق ٨ (<a href="https://supabase.com/pricing">supabase.com/pricing</a>)، النسخ الزمنية ١٠٠$.</li>
+<li>Esri: أول ٢ مليون مربّع مجاناً ثم ٠٫١٥$ لكل ألف (<a href="https://developers.arcgis.com/pricing/tile-estimator/">حاسبة Esri</a>).</li>
+<li>Claude API: Sonnet 5.5 بسعر ٢$/١٠$ لكل مليون رمز، Opus 5.5 بسعر ٤$/٢٠$، الدفعات بنصف السعر؛ ٣ قراءات لكل مخطط.</li>
+<li>صور الأقمار الأرشيفية ١٥–٤٠$/كم² حسب المزود والدقة: تقدير يحتاج عروض أسعار.</li>
+<li>غير مشمول: الرواتب والتطوير والدعم والتسويق والضرائب.</li>
+</ul></div>
+<footer>كُن · «كُن تشبك» · هذه الدراسة تقديرية للتخطيط، وتُحدَّث عند وصول عروض الأسعار الفعلية.</footer>
+</div>
+<script>
+const FX=3.75,$=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ar-SA');
+const sar=n=>fmt(n*FX)+' ر';
+function model(o){
+ const gb=(o.as*4.5+o.ps*2.5)/1000, req=(o.as*180+o.ps*40)/1e6, sess=o.as+o.ps;
+ const km=o.pl*625*1.6*1.35/1e6, imgGB=km/0.00506*1.33*40/1e6;
+ const uniq=o.ap*o.uq/100, objGB=uniq*450/1e6+o.pl/1e6;
+ const dbGB=o.pl*2e-6+o.ap*1e-6+sess*6*300e-9*3;
+ const comp=sess<5e5?5:sess<5e6?60:110;
+ const db=25+comp+Math.max(0,dbGB-8)*0.125+(sess>=1e6?100:0);
+ const A={seats:40,bw:Math.max(0,gb-1000)*0.15,req:Math.max(0,req-10)*2,img:Math.max(0,o.as*120-2e6)/1000*0.15,store:objGB*0.023,db};
+ const cdn=gb>20000?2000:gb>5000?250:25;
+ const B={seats:40,bw:Math.max(0,sess*0.06/1000-1000)*0.15,req:Math.max(0,req*0.1-10)*0.36,img:km*o.km/24,store:(objGB+imgGB)*0.015+cdn,db:db+(sess>=1e6?50:0)};
+ const tot=x=>Object.values(x).reduce((a,b)=>a+b,0)*(1+o.ct/100);
+ const one={img:km*o.km, ai:uniq*o.ai};
+ return {A,B,tA:tot(A),tB:tot(B),one,km,gb,uniq};
+}
+function read(){return{as:+$('as').value,ps:+$('ps').value,pl:+$('pl').value,ap:+$('ap').value,uq:+$('uq').value,ai:+$('ai').value,km:+$('km').value,ct:+$('ct').value}}
+const rows=[['seats','اشتراك Vercel (مقعدان)'],['bw','نقل البيانات'],['req','الطلبات'],['img','صور الأقمار'],['store','التخزين والشبكة'],['db','قاعدة البيانات والنسخ والمراقبة']];
+function draw(){
+ const o=read(),m=model(o);
+ $('o-as').textContent=fmt(o.as);$('o-ps').textContent=fmt(o.ps);$('o-pl').textContent=fmt(o.pl);$('o-ap').textContent=fmt(o.ap);$('o-uq').textContent=o.uq+'٪';$('o-km').textContent=o.km+'$';$('o-ct').textContent=o.ct+'٪';
+ let h='<tr><th>البند (شهرياً)</th><th>الحالية</th><th>الموصى بها</th></tr>';
+ for(const[k,l]of rows)h+=`<tr><td>${l}</td><td class="n">${sar(m.A[k])}</td><td class="n">${sar(m.B[k])}</td></tr>`;
+ h+=`<tr><td><b>الإجمالي الشهري مع الاحتياط</b></td><td class="n bad"><b>${sar(m.tA)}</b></td><td class="n ok"><b>${sar(m.tB)}</b></td></tr>`;
+ h+=`<tr><td>لمرة واحدة: صور أقمار ${fmt(m.km)} كم²</td><td class="n">—</td><td class="n">${sar(m.one.img)} <span class="pill">مستهلكة ضمن الشهري</span></td></tr>`;
+ h+=`<tr><td>لمرة واحدة: قراءة ${fmt(m.uniq)} نموذج بالذكاء الاصطناعي</td><td class="n">${sar(m.one.ai)}</td><td class="n">${sar(m.one.ai)}</td></tr>`;
+ h+=`<tr><td>نقل البيانات الكلي</td><td class="n" colspan="2">${fmt(m.gb/1000)} تيرابايت/شهر</td></tr>`;
+ $('calc').innerHTML=h;
+}
+function verdict(){
+ const base={as:1e6,ps:2e6,pl:1.1e6,ap:1e6,uq:10,ai:0.14,km:20,ct:30},m=model(base);
+ $('v-b').textContent=sar(m.tB);$('v-a').textContent=sar(m.tA);
+ $('v-one').textContent=sar(m.one.img+m.one.ai);
+ const perApt=m.tB*FX*12/(base.ap+base.pl);
+ $('v-apt').textContent=(perApt*100).toLocaleString('ar-SA',{maximumFractionDigits:1})+' هللة';
+ $('v-be').textContent=fmt(m.tB*FX/5);
+ $('v-pct').textContent=(m.tB*FX/500000*100).toLocaleString('ar-SA',{maximumFractionDigits:1})+'٪';
+ $('farm').textContent=sar(base.ap*base.uq/100*4*0.05);
+ const sc=[['هادئ (إطلاق)',1e5,2e5],['أساسي',1e6,2e6],['وطني ثقيل',6e6,14e6]];
+ let h='<tr><th>المستوى</th><th>زيارات/شهر</th><th>الحالية/شهر</th><th>الموصى بها/شهر</th><th>التوفير السنوي</th></tr>';
+ for(const[n,a,p]of sc){const r=model({...base,as:a,ps:p});h+=`<tr><td>${n}</td><td class="n">${fmt(a+p)}</td><td class="n bad">${sar(r.tA)}</td><td class="n ok">${sar(r.tB)}</td><td class="n">${sar((r.tA-r.tB)*12)}</td></tr>`}
+ $('scen').innerHTML=h;
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',draw));
+verdict();draw();
+</script>
+</body></html>
