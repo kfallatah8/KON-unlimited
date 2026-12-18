@@ -108,6 +108,10 @@ export const reAr: ReCopy = {
     furn: 'الأثاث',
     close: 'رجوع للفيديو',
     loading: 'نجهّز المجسّم',
+    m: 'م',
+    scroll: 'انزل شوي، وشوف الكروكي يصير شقة',
+    title: 'نموذج A · شقة غرفتين',
+    sub: 'المساحة 126 م² · الدور الثالث',
     walk: 'ادخل الشقة',
     stopWalk: 'اطلع برّا',
     walkHint: 'جولة داخل الشقة، اضغط «اطلع برّا» للرجوع',
@@ -211,6 +215,7 @@ export const reEn: ReCopy = {
   ],
   live: {
     hint: 'Drag to turn, pinch to zoom', plan: 'Sketch', model: '3D', furn: 'Furniture', close: 'Back to the video', loading: 'Preparing the model',
+    m: 'm', scroll: 'Keep scrolling and watch the sketch become a home', title: 'Type A · two bedrooms', sub: 'Area 126 m² · third floor',
     walk: 'Step inside', stopWalk: 'Step out', walkHint: 'A walk through the home. Tap “Step out” to return', m2: 'm²',
     rooms: { living: 'Living room', kitchen: 'Kitchen and dining', master: 'Master bedroom', bed: 'Bedroom', bath: 'Bathroom', bath2: 'Bathroom', balcony: 'Balcony' },
   },
