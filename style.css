@@ -776,3 +776,37 @@ body.v3d-on .panel-tg,body.embed .panel-tg{display:none}
   .dock.v14 .dock-more button span{font-size:10.5px!important}
   .dock.v14 .dock-more [data-act=north]{display:flex!important}
 }
+
+/* ---------- v15 · live weather ---------- */
+.wx-chip{position:fixed;top:calc(var(--top-h) + 22px);inset-inline-end:84px;z-index:11;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:12.5px;color:var(--mut);cursor:pointer;transition:border-color var(--mo,.2s ease),transform var(--mo,.2s ease)}
+.wx-chip:hover{border-color:var(--gold)}
+.wx-chip b{font-size:14px;color:var(--txt);font-weight:600}
+.wx-i{font-size:15px;line-height:1}
+body:not(.no-hud) .wx-chip{top:calc(var(--top-h) + 64px)}
+.wx-card{position:fixed;top:calc(var(--top-h) + 64px);inset-inline-end:84px;z-index:30;width:min(330px,calc(100vw - 24px));padding:16px;border-radius:18px;animation:wxIn .22s ease}
+body:not(.no-hud) .wx-card{top:calc(var(--top-h) + 106px)}
+@keyframes wxIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.wx-h{display:flex;align-items:center;gap:12px}
+.wx-h .wx-i{font-size:30px}
+.wx-h div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.wx-h div span{font-size:12.5px;color:var(--mut)}
+.wx-t{font-family:var(--fh);font-size:28px;font-weight:600;line-height:1}
+.wx-x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);color:var(--mut);font-size:12px}
+.wx-a{margin:12px 0;padding:10px 12px;border-radius:12px;background:rgba(214,192,143,.1);border:1px solid rgba(214,192,143,.28);font-size:13px;line-height:1.7;color:var(--gold-hi)}
+.wx-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-bottom:12px}
+.wx-r{display:flex;flex-direction:column;gap:1px;padding:6px 0;border-bottom:1px solid var(--line2)}
+.wx-r span{font-size:11px;color:var(--mut)}
+.wx-r b{font-size:13px;font-weight:500}
+.wx-ok{color:#7fd6a4}.wx-mid{color:var(--gold-hi)}.wx-bad{color:#ff8f7a}
+.wx-go{width:100%}
+.wx-n{margin:10px 0 0;font-size:10.5px;color:var(--mut);line-height:1.6}
+.wx-n a{color:var(--aqua);text-decoration:underline}
+.v3-ttl .v3-wx{color:var(--gold-hi);font-size:11.5px}
+.v3-ttl .v3-wx:empty{display:none}
+body.filming .wx-chip,body.filming .wx-card,body.v3d-on .wx-chip,body.v3d-on .wx-card,body.embed .wx-chip{display:none!important}
+@media (max-width:760px){
+  .wx-chip,body:not(.no-hud) .wx-chip{top:80px;inset-inline-end:64px;padding:6px 10px}
+  .wx-chip .wx-s{display:none}
+  .wx-card,body:not(.no-hud) .wx-card{top:124px;inset-inline-end:10px}
+}
+}

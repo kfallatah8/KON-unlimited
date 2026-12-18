@@ -500,6 +500,21 @@ const draw = sc => { if (V.fx && !V.noFx) { try { V.fx.render(sc); return; } cat
 
 /* ---------- sun ---------- */
 function sunPos(day, hour, lat, lng) { const n = Math.floor((day - Date.UTC(day.getUTCFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (n - 1 + (hour - 3 - 12) / 24); const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)); const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g); const tst = (hour - 3) * 60 + eq + 4 * lng, ha = (tst / 4 - 180) * rad, la = lat * rad; const cz = Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha), alt = 90 - Math.acos(Math.max(-1, Math.min(1, cz))) / rad; let az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(la) - Math.tan(dec) * Math.cos(la)) / rad + 180; return { az: (az + 360) % 360, alt }; }
+/* ---------- photographed skies (Poly Haven, CC0): picked by sun height and live cloud cover, turned so the photographed sun sits on the real azimuth ---------- */
+const SKY = { noon: [.6, [183, 195, 206], 1.5, .95], day: [.5986, [191, 201, 210], 1.5, .95], late: [.5986, [186, 188, 186], 1.5, .9], sunset: [.6042, [198, 188, 169], 1.45, .8], dusk: [.5778, [147, 129, 145], 1.1, .16], night: [.6139, [142, 146, 137], .16, .03], cloudy: [.5931, [155, 160, 174], 1.5, .95], overcast: [.5875, [126, 130, 138], 1.5, .95] }, SKYT = {};
+const skyPick = (alt, c) => alt < -6 ? 'night' : alt < 0 ? 'dusk' : alt < 9 ? 'sunset' : c > 75 ? 'overcast' : alt < 30 ? 'late' : c >= 25 ? 'cloudy' : alt < 46 ? 'day' : 'noon';
+function skyLoad(n) { if (SKYT[n]) return; SKYT[n] = 1; new THREE.TextureLoader().load(new URL('./sky/' + n + (MOB() ? '-s' : '') + '.jpg?v=' + PHV, import.meta.url).href, t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; SKYT[n] = t; if (V) applySun(true); }, undefined, () => { SKYT[n] = 2; }); }
+function skyApply(p, night) {
+  const want = skyPick(p.alt, V.wx == null ? 10 : V.wx); if (!SKYT[want]) skyLoad(want);
+  const cur = SKYT[want] && SKYT[want].isTexture ? want : V.skyN; if (!cur) return false;
+  const S = SKY[cur], t = SKYT[cur], sc = V.scene;
+  if (sc.background !== t) { sc.background = t; V.sky.visible = false; const rt = V.pmrem.fromEquirectangular(t); if (V.envRT) V.envRT.dispose(); V.envRT = rt; sc.environment = rt.texture; }
+  sc.backgroundRotation.y = sc.environmentRotation.y = (S[0] - .5) * 2 * Math.PI - Math.atan2(V.sunDir.z, V.sunDir.x);
+  sc.backgroundIntensity = S[2]; sc.environmentIntensity = S[3]; sc.fog.color.setRGB(S[1][0] / 255, S[1][1] / 255, S[1][2] / 255, THREE.SRGBColorSpace).multiplyScalar(S[2]);
+  if (!V.disc) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.07, 'rgba(255,250,235,.95)'); gr.addColorStop(.16, 'rgba(255,236,200,.32)'); gr.addColorStop(.45, 'rgba(255,225,180,.08)'); gr.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; V.disc = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); V.disc.renderOrder = -1; sc.add(V.disc); }
+  const far = V.b && V.b.plan ? 20000 : 2000, cl = V.wx == null ? 10 : V.wx; V.disc.visible = !night && p.alt > -1 && cur !== 'overcast'; V.disc.position.copy(V.sunDir).multiplyScalar(far); V.disc.scale.setScalar(far * .42); V.disc.material.color.copy(V.sun.color).multiplyScalar(2.2 * (1 - Math.min(.7, cl / 110)));
+  if (V.cl) V.cl.visible = cur === 'noon' || cur === 'day'; V.skyN = cur; return true;
+}
 function applySun(full) {
   const d = new Date(), day = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), p = sunPos(day, V.hour, V.spec.lat || 21.9, V.spec.lng || 39.2), night = p.alt < -1;
   const alt = Math.max(p.alt, 2), dir = new THREE.Vector3(Math.sin(p.az * rad) * Math.cos(alt * rad), Math.sin(alt * rad), -Math.cos(p.az * rad) * Math.cos(alt * rad));
@@ -509,11 +524,12 @@ function applySun(full) {
   V.hemi.intensity = night ? 0.16 : 0.18 + 0.22 * k;
   const u = V.sky.material.uniforms; u.sunPosition.value.copy(night ? new THREE.Vector3(0, -1, 0) : dir); u.turbidity.value = 6 - 3 * k; u.rayleigh.value = night ? 0.2 : 3.2 - 1.3 * k;
   V.renderer.toneMappingExposure = night ? 0.55 : 0.5 + 0.14 * k;
-  const glow = night ? 1.6 : p.alt < 8 ? 0.9 * (1 - p.alt / 8) : 0; V.b.M.glass.emissiveIntensity = glow; V.b.M.lamp.emissiveIntensity = night ? 3 : glow * 2; V.b.lights.forEach(l => l.intensity = night ? 260 : glow * 120);
+  const glow = night ? 1.6 : p.alt < 8 ? 0.9 * (1 - p.alt / 8) : 0; V.b.M.glass.emissiveIntensity = glow; V.b.M.lamp.emissiveIntensity = night ? 3 : glow * 2; V.b.lights.forEach(l => l.intensity = night ? 85 : glow * 60);
   if (V.cl) { const cm = V.cl.userData.m; night ? cm.color.setRGB(0.15, 0.18, 0.25) : cm.color.setRGB(1, 0.84 + 0.16 * k, 0.7 + 0.3 * k); cm.opacity = night ? 0.5 : 0.9; }
-  if (V.fx) { V.fx.bl.strength = night ? 0.55 : 0.16 + glow * 0.3; V.fx.bl.threshold = night ? 0.6 : 0.94; }
+  if (V.fx) { V.fx.bl.strength = night ? 0.3 : 0.16 + glow * 0.2; V.fx.bl.threshold = night ? 0.8 : 0.94; }
   V.scene.fog.color.set(night ? 0x0a1220 : new THREE.Color().setRGB(0.78 + 0.1 * k, 0.74 + 0.12 * k, 0.68 + 0.2 * k).getHex());
-  if (full) { V.skyScene.add(V.sky); const rt = V.pmrem.fromScene(V.skyScene, 0.02, 0.1, 6000); V.scene.add(V.sky); if (V.envRT) V.envRT.dispose(); V.envRT = rt; V.scene.environment = rt.texture; V.scene.environmentIntensity = night ? 0.12 : 0.42; }
+  const cf = night || V.wx == null ? 0 : Math.max(0, Math.min(1, (V.wx - 40) / 50)); if (cf) { V.sun.intensity *= 1 - .68 * cf; V.hemi.intensity += .3 * cf; }
+  if (skyApply(p, night)) { } else if (full) { V.skyScene.add(V.sky); const rt = V.pmrem.fromScene(V.skyScene, 0.02, 0.1, 6000); V.scene.add(V.sky); if (V.envRT) V.envRT.dispose(); V.envRT = rt; V.scene.environment = rt.texture; V.scene.environmentIntensity = night ? 0.12 : 0.42; }
   const hh = Math.floor(V.hour), mm = Math.round((V.hour - hh) * 60), el = V.el.querySelector('#v3Clock'); if (el) el.textContent = `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'ص' : 'م'}`;
   V.dirty = true;
 }
@@ -589,7 +605,7 @@ async function snap() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(done); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); V.toast(`نزّلنا الصورة بدقة ${res}`);
   V.lastShot = res;
 }
-export function close() { if (!V) return; if (V.in) { V.in.dispose(); V.in = null; } if (V.fx) { V.fx.dispose(); V.fx = null; } cancelAnimationFrame(V.raf); removeEventListener('resize', size); removeEventListener('keydown', V.key); V.controls.dispose(); V.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { ['map', 'bumpMap', 'roughnessMap'].forEach(k => m[k] && m[k].dispose()); m.dispose(); }); }); palm.fg = palm.tm = palm.fm = tree.lm = null; if (V.envRT) V.envRT.dispose(); V.pmrem.dispose(); V.renderer.dispose(); V.renderer.forceContextLoss(); V.el.hidden = true; V.el.innerHTML = ''; document.body.classList.remove('v3d-on'); V = null; }
+export function close() { if (!V) return; if (V.in) { V.in.dispose(); V.in = null; } if (V.fx) { V.fx.dispose(); V.fx = null; } cancelAnimationFrame(V.raf); removeEventListener('resize', size); removeEventListener('keydown', V.key); removeEventListener('atlas:wx', V.wxh); V.controls.dispose(); V.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { ['map', 'bumpMap', 'roughnessMap'].forEach(k => m[k] && m[k].dispose()); m.dispose(); }); }); palm.fg = palm.tm = palm.fm = tree.lm = null; if (V.envRT) V.envRT.dispose(); V.pmrem.dispose(); V.renderer.dispose(); V.renderer.forceContextLoss(); V.el.hidden = true; V.el.innerHTML = ''; document.body.classList.remove('v3d-on'); V = null; }
 
 export function open(spec, api = {}) {
   if (V) close();
@@ -597,7 +613,7 @@ export function open(spec, api = {}) {
   const isCom = spec.kind === 'com' || (spec.floors || 2) >= 3.5, isPlan = !!spec.plan;
   const views = isPlan ? [['hero', 'المنظور'], ['top', 'علوي'], ['street', 'الطريق الرئيسي'], ['mosque', 'الجامع'], ['park', 'الحديقة'], ['focus', 'القطعة']] : [['hero', 'المنظور'], ['front', 'الواجهة'], ['yard', 'من الشارع'], ['top', 'علوي'], ['back', 'الخلف']];
   el.innerHTML = `<canvas id="v3Canvas"></canvas><div class="v3-vig"></div>
-    <div class="v3-top"><div class="v3-ttl glass"><b>${esc(spec.title)}</b><span>${esc(spec.sub)}</span></div><button class="v3-x glass" id="v3X" aria-label="إغلاق">✕</button></div>
+    <div class="v3-top"><div class="v3-ttl glass"><b>${esc(spec.title)}</b><span>${esc(spec.sub)}</span><span class="v3-wx" id="v3Wx">${window.Wx && window.Wx.line ? esc(window.Wx.line()) : ''}</span></div><button class="v3-x glass" id="v3X" aria-label="إغلاق">✕</button></div>
     <div class="v3-views glass">${views.map(v => `<button data-v3v="${v[0]}">${v[1]}</button>`).join('')}<button id="v3Tour">${isPlan ? 'جولة سينمائية' : 'جولة'}</button>${isCom || isPlan ? '' : '<button id="v3In" class="v3-inbtn">من الداخل</button>'}${!isPlan && api.scene && spec.pid ? '<button id="v3Scene" class="v3-inbtn">الحي كاملاً</button>' : ''}</div>
     <div class="v3-in glass" hidden><div class="v3-row"><span class="v3-l">الديكور</span><div class="chips" id="v3InStyles"></div></div><div class="v3-row"><span class="v3-l">الغرف</span><div class="chips" id="v3InRooms"></div></div>
       <div class="v3-row v3-act"><button class="btn p s" id="v3InTour">▶ جولة داخلية</button><button class="chip" id="v3InDoll">مقطع علوي</button><button class="chip" id="v3InShot">صورة 4K</button><button class="chip" id="v3InOut">الخارج</button></div>
@@ -621,8 +637,10 @@ export function open(spec, api = {}) {
   const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.07; controls.maxPolarAngle = Math.PI / 2 - 0.03; controls.minDistance = 4; controls.maxDistance = 260; controls.autoRotateSpeed = 0.9; controls.zoomSpeed = 0.9; controls.addEventListener('start', () => { V.tw = null; if (V.ptour) stopTour(); });
   const d = new Date(); let hour = Math.round(((d.getUTCHours() + 3) % 24 + d.getUTCMinutes() / 60) * 10) / 10; if (hour < 6.5 || hour > 17.6) hour = 16.4; // open in flattering afternoon light when it is dark outside
   V = { el, spec, renderer, scene, camera, sky, skyScene: (() => { const s = new THREE.Scene(), f = new THREE.Mesh(new THREE.CircleGeometry(2300, 24), new THREE.MeshBasicMaterial({ color: 0xb89a70 })); f.rotation.x = -Math.PI / 2; f.position.y = -2; s.add(f); return s; })(), hemi, sun, controls, pmrem: new THREE.PMREMGenerator(renderer), hour, style: spec.style || 'white', level: Math.min(3, Math.max(1, Math.round(spec.level || ((spec.floors || 2) > 2.2 ? 3 : 2)))), showDims: false, dirty: true, toast: api.toast || (() => {}), b: null, ground, pmode: 'full', focusId: spec.focus || null, showAvail: false, showSt: true, design: spec.pid != null ? (hashS(spec.pid) >>> 7) % (isCom ? 3 : 4) : 0 };
+  V.wx = window.Wx && window.Wx.cloud ? window.Wx.cloud() : null; V.wxh = () => { if (!V) return; V.wx = window.Wx.cloud(); applySun(true); const w = V.el.querySelector('#v3Wx'); if (w) w.textContent = window.Wx.line(); }; addEventListener('atlas:wx', V.wxh);
   V.photo = photo; V.cl = clouds(isPlan); scene.add(V.cl); V.traffic = isPlan && !mob;
   if (isPlan) { ground.visible = false; camera.near = 1; camera.far = 40000; sky.scale.setScalar(30000); scene.fog.near = 520; scene.fog.far = 5400; controls.minDistance = 8; }
+  if (/[?&]dbg\b/.test(location.search)) window.__v3 = V;
   size(); rebuild(true); applySun(true); if (isPlan) controls.maxDistance = V.b.rad * 4;
   const [p0, t0] = shot('top'); camera.position.copy(p0); controls.target.copy(t0); flyTo(isPlan && V.b.focus ? 'focus' : 'hero', isPlan ? 4200 : 3000);
   const mark = () => { el.querySelectorAll('[data-v3s]').forEach(b => b.classList.toggle('on', b.dataset.v3s === V.style)); el.querySelectorAll('[data-v3l]').forEach(b => b.classList.toggle('on', +b.dataset.v3l === V.level)); el.querySelectorAll('[data-v3g]').forEach(b => b.classList.toggle('on', +b.dataset.v3g === V.design)); el.querySelector('#v3Dims').classList.toggle('on', V.showDims); el.querySelector('#v3Play').classList.toggle('on', !!V.play); };
