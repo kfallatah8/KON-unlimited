@@ -53,6 +53,7 @@ export function Offer() {
           {o.tiers.map((t, k) => (
             <li key={t.n} className={`of-tier${t.hot ? ' is-hot' : ''}`} data-reveal style={{ transitionDelay: `${k * 80}ms` }}>
               {t.hot && <span className="of-hot">{t.hot}</span>}
+              <img className="of-obj" src={`/hero/tier-${['rough', 'half', 'cut'][k]}.webp`} alt="" width={600} height={600} loading="lazy" decoding="async" />
               <p className="of-tier-n">{t.n}</p>
               <p className="of-price"><b dir="ltr">{t.price}</b><span>{t.unit}</span></p>
               <p className="of-for">{t.for}</p>

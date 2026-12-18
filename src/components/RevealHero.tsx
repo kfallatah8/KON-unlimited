@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { RevealCopy } from '../content/reveal'
 import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
+import { EDITION } from '../edition'
 
 /** Static drawing of the stone as coal (3/4 view, like the live one). Shows until the live stone
  *  has drawn its first frame, and stays as the art on devices without WebGL. */
@@ -70,7 +71,52 @@ function Hint({ r }: { r: RevealCopy['hero'] }) {
   return <p className={`rv-hint${done ? ' is-done' : ''}`} aria-live="polite"><i aria-hidden="true" />{txt}</p>
 }
 
+/** Edition A, round 20: a photoreal render (tools/hero-render, Blender Cycles) of a piece of coal
+ *  split open on black obsidian, a brilliant-cut diamond rising out of it. One still per screen
+ *  shape, AVIF with WebP fallback, drifting very slowly; a light sweep crosses the stone. */
+function HeroPhoto({ label }: { label: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(pointer: coarse)').matches) return
+    let f = 0, x = 0, y = 0
+    const paint = () => { f = 0; el.style.setProperty('--px', x.toFixed(3)); el.style.setProperty('--py', y.toFixed(3)) }
+    const on = (e: PointerEvent) => { x = e.clientX / innerWidth - 0.5; y = e.clientY / innerHeight - 0.5; if (!f) f = requestAnimationFrame(paint) }
+    addEventListener('pointermove', on, { passive: true })
+    return () => { removeEventListener('pointermove', on); cancelAnimationFrame(f) }
+  }, [])
+  return (
+    <div ref={ref} className="hx-media" role="img" aria-label={label}>
+      <picture>
+        <source media="(max-width: 700px)" type="image/avif" srcSet="/hero/phone-1080.avif 1080w, /hero/phone-1440.avif 1440w" sizes="100vw" />
+        <source media="(max-width: 700px)" type="image/webp" srcSet="/hero/phone-1080.webp 1080w, /hero/phone-1440.webp 1440w" sizes="100vw" />
+        <source type="image/avif" srcSet="/hero/desk-1920.avif 1920w, /hero/desk-2880.avif 2880w, /hero/desk-3840.avif 3840w" sizes="100vw" />
+        <img src="/hero/desk-1920.webp" srcSet="/hero/desk-1920.webp 1920w, /hero/desk-2880.webp 2880w, /hero/desk-3840.webp 3840w" sizes="100vw" alt="" fetchPriority="high" decoding="async" width={3840} height={2160} />
+      </picture>
+      <i className="hx-sweep" aria-hidden="true" />
+    </div>
+  )
+}
+
 export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
+  if (EDITION === 'a') {
+    return (
+      <section id="top" className="rv-hero hx" aria-labelledby="hero-title">
+        <HeroPhoto label={r.gemLabel} />
+        <div className="rv-hero-in hx-in">
+          <div className="rv-hero-copy">
+            <p className="rv-kicker">{r.kicker}</p>
+            <h1 id="hero-title" className="rv-title">
+              <span className="rv-t1">{r.title[0]}</span>
+              <span className="rv-t2">{r.title[1]}</span>
+            </h1>
+            <p className="rv-sub">{r.sub}</p>
+          </div>
+        </div>
+        <a href="#offer" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
+      </section>
+    )
+  }
   return (
     <section id="top" className="rv-hero" aria-labelledby="hero-title">
       <div className="lx-clouds" aria-hidden="true"><i /><i /></div>

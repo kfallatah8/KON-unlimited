@@ -44,7 +44,11 @@ console.log(`prerender: hero shell ${html.length} chars`)
     const sea = (n) => (css.match(new RegExp(`/assets/(${n}-[\\w-]+\\.webp)`)) || [])[1]
     const big = sea('clouds')
     const small = sea('clouds-s')
-    const pre = [
+    const photo = out.includes('hx-media')
+    const pre = photo ? [
+      '<link rel="preload" as="image" type="image/avif" imagesrcset="/hero/phone-1080.avif 1080w, /hero/phone-1440.avif 1440w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">',
+      '<link rel="preload" as="image" type="image/avif" imagesrcset="/hero/desk-1920.avif 1920w, /hero/desk-2880.avif 2880w, /hero/desk-3840.avif 3840w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">',
+    ].join('') : [
       small && `<link rel="preload" as="image" href="/assets/${small}" media="(max-width: 700px)" fetchpriority="high">`,
       big && `<link rel="preload" as="image" href="/assets/${big}" media="(min-width: 701px)" fetchpriority="high">`,
     ].filter(Boolean).join('')
