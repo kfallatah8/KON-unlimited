@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="script" href="vendor/maplibre-gl.js"><link rel="preload" as="fetch" href="data/plan.json" crossorigin><link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=202612182157">
+<link rel="stylesheet" href="style.css?v=202612182205">
 </head>
 <body>
 <div id="map" aria-label="خريطة المخطط ثلاثية الأبعاد"></div>
@@ -82,6 +82,7 @@
   <i class="dock-sep"></i>
   <button data-act="sat" class="on" title="صور الأقمار الصناعية"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><span>قمر صناعي</span></button>
   <button data-act="build" title="تصوّر البناء المسموح على كل القطع"><svg viewBox="0 0 24 24"><path d="M4 21V9l5-3v15M9 21V4l7 3v14M16 21v-9l4 2v7M2 21h20"/></svg><span>البناء الكامل</span></button>
+  <button data-act="dims" aria-pressed="false" title="الأبعاد والمساحات: مساحة كل قطعة وعرض واجهتها وعمقها"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h3M4 14h3M9 20v-3M14 20v-3"/><path d="M10 7h7v7"/></svg><span>الأبعاد والمساحات</span></button>
   <button data-act="time" title="الأرض عبر الزمن: صور أرشيفية منذ 2014"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>عبر الزمن</span></button>
   <button data-act="scene" title="الحي كاملاً بمشهد واقعي: المباني والجامع والحدائق والشوارع"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l5-3v14M10 21V5l4-2v18M14 21v-9l5 2v7"/><circle cx="18.5" cy="5.5" r="2"/></svg><span>الحي واقعياً</span></button>
   <button data-act="sun" title="حركة الشمس: أي واجهة في الشمس وأي ساعة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>الشمس</span></button>
@@ -127,17 +128,18 @@
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 <script defer src="vendor/maplibre-gl.js"></script>
 <script defer src="vendor/qrcode.js"></script>
-<script defer src="app.js?v=202612182157"></script>
-<script defer src="planner.js?v=202612182157"></script>
-<script defer src="report.js?v=202612182157"></script>
-<script defer src="sketch.js?v=202612182157"></script>
-<script defer src="plan.js?v=202612182157"></script>
-<script defer src="sun.js?v=202612182157"></script>
-<script defer src="viewer.js?v=202612182157"></script>
-<script defer src="real.js?v=202612182157"></script>
-<script defer src="ui.js?v=202612182157"></script>
-<script defer src="eye.js?v=202612182157"></script>
-<script defer src="shell.js?v=202612182157"></script>
-<script defer src="wx.js?v=202612182157"></script>
+<script defer src="app.js?v=202612182205"></script>
+<script defer src="planner.js?v=202612182205"></script>
+<script defer src="report.js?v=202612182205"></script>
+<script defer src="sketch.js?v=202612182205"></script>
+<script defer src="plan.js?v=202612182205"></script>
+<script defer src="sun.js?v=202612182205"></script>
+<script defer src="viewer.js?v=202612182205"></script>
+<script defer src="real.js?v=202612182205"></script>
+<script defer src="ui.js?v=202612182205"></script>
+<script defer src="eye.js?v=202612182205"></script>
+<script defer src="shell.js?v=202612182205"></script>
+<script defer src="wx.js?v=202612182205"></script>
+<script defer src="dims.js?v=202612182205"></script>
 </body>
 </html>

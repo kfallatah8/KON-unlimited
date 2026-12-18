@@ -31,7 +31,7 @@ window.View3D = (() => {
     return { plan: true, title: d.plan.name, sub: `${fmt(A.plots.length)} قطعة · ${fmt(av)} متاحة · ${sv.filter(f => f.properties.type === 'mosque').length} مساجد · مدرسة · ${sv.filter(f => f.properties.type === 'park').length} حدائق`, file: 'scene', lat: O[1], lng: O[0], focus: focus || null, boundary: ring(bf),
       streets: d.streets.features.map(f => ({ ring: ring(f.geometry.coordinates[0]), w: f.properties.w, name: f.properties.name })),
       services: sv.map(f => ({ ring: ring(f.geometry.coordinates[0]), type: f.properties.type, name: f.properties.name })),
-      plots: A.plots.map(p => { const s = fromPlot(p); return { id: p.id, ring: ring(p.corners), front: s.front, setbacks: s.setbacks, coverage: s.coverage, floors: s.floors, kind: s.kind, status: p.status, t: `${fmt(p.area)} م² · ${p.facing} · ${ST[p.status] || ''} · ${money(p.total)} ر.س` }; }) };
+      plots: A.plots.map(p => { const s = fromPlot(p); return { id: p.id, ring: ring(p.corners), front: s.front, setbacks: s.setbacks, coverage: s.coverage, floors: s.floors, kind: s.kind, status: p.status, dm: `${fmt(p.area)} م² · ${p.w} × ${p.d}`, t: `${fmt(p.area)} م² · ${p.facing} · ${ST[p.status] || ''} · ${money(p.total)} ر.س` }; }) };
   }
   const scene = id => open(fromScene(id));
   return { open, scene, fromScene, plot: p => open(fromPlot(p)), land: () => { const s = fromLand(); s && open(s); }, plan: (o, pl) => open(fromPlan(o, pl)), fromPlot, fromLand };

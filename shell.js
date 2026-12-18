@@ -34,11 +34,11 @@
     const prim = ['scene', 'god', 'view3d', 'fit'];
     $$('#mapTools .dock-sep').forEach(s => s.remove());
     (mob ? [tg] : [...prim.map(B), el('i', 'dock-sep'), B('zin'), B('zout'), el('i', 'dock-sep'), tg]).forEach(x => x && rail.appendChild(x));
-    [['المنظر', (mob ? prim : []).concat(['globe', 'spin', 'north'])], ['الطبقات', ['sat', 'build', 'time', 'sun']], ['الأدوات', ['measure', 'film']]].forEach(([t, ids]) => { more.appendChild(el('div', 'dm-t', t)); const g = el('div', 'dm-g'); ids.forEach(a => { const x = B(a); x && g.appendChild(x); }); more.appendChild(g); });
+    [['المنظر', (mob ? prim : []).concat(['globe', 'spin', 'north'])], ['الطبقات', ['dims', 'sat', 'build', 'time', 'sun']], ['الأدوات', ['measure', 'film']]].forEach(([t, ids]) => { more.appendChild(el('div', 'dm-t', t)); const g = el('div', 'dm-g'); ids.forEach(a => { const x = B(a); x && g.appendChild(x); }); more.appendChild(g); });
     if (mob) { B('zin').remove(); B('zout').remove(); }
     d.append(rail, more); d.classList.add('v14'); UI.setDock(false);
     document.addEventListener('click', e => { if (A.dockOpen && !e.target.closest('#mapTools')) UI.setDock(false); });
-    more.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !['sat', 'build'].includes(b.dataset.act)) setTimeout(() => UI.setDock(false), 180); });
+    more.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !['sat', 'build', 'dims'].includes(b.dataset.act)) setTimeout(() => UI.setDock(false), 180); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && A.dockOpen) UI.setDock(false); });
   }
 
