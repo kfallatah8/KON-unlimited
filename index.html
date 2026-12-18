@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=202612172349">
+<link rel="stylesheet" href="style.css?v=202612180026">
 </head>
 <body>
 <div id="map" aria-label="خريطة المخطط ثلاثية الأبعاد"></div>
@@ -83,6 +83,7 @@
   <button data-act="sat" class="on" title="صور الأقمار الصناعية"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><span>قمر صناعي</span></button>
   <button data-act="build" title="تصوّر البناء المسموح على كل القطع"><svg viewBox="0 0 24 24"><path d="M4 21V9l5-3v15M9 21V4l7 3v14M16 21v-9l4 2v7M2 21h20"/></svg><span>البناء الكامل</span></button>
   <button data-act="time" title="الأرض عبر الزمن: صور أرشيفية منذ 2014"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>عبر الزمن</span></button>
+  <button data-act="sun" title="حركة الشمس: أي واجهة في الشمس وأي ساعة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>الشمس</span></button>
   <button data-act="measure" title="قياس المسافة والمساحة"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>قياس</span></button>
   <button data-act="film" title="صوّر فيديو سينمائي للنشر"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>فيديو</span></button>
   <button data-act="fit" title="المخطط كاملاً"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>المخطط</span></button>
@@ -108,6 +109,8 @@
 
 <div class="hud glass" id="hud" aria-live="off"><span class="hud-ll"></span><span class="hud-alt"></span><span class="hud-hd"></span><button id="hudShare" type="button" title="انسخ رابط هذا المنظر">رابط المنظر</button></div>
 <div class="msbar glass" id="msbar" hidden aria-live="polite"></div>
+<div class="sunbar glass" id="sunbar" hidden></div>
+<a class="embed-badge glass" id="embedBadge" target="_blank" rel="noopener" hidden>أطلس كُن ↗</a>
 <section class="timebar glass" id="timebar" hidden aria-label="الأرض عبر الزمن"></section>
 <aside class="drawer glass" id="drawer" hidden aria-label="القائمة"></aside>
 <div class="scrim" id="scrim" hidden></div>
@@ -119,12 +122,14 @@
 
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="app.js?v=202612172349"></script>
-<script src="planner.js?v=202612172349"></script>
-<script src="report.js?v=202612172349"></script>
-<script src="sketch.js?v=202612172349"></script>
-<script src="real.js?v=202612172349"></script>
-<script src="ui.js?v=202612172349"></script>
-<script src="eye.js?v=202612172349"></script>
+<script src="app.js?v=202612180026"></script>
+<script src="planner.js?v=202612180026"></script>
+<script src="report.js?v=202612180026"></script>
+<script src="sketch.js?v=202612180026"></script>
+<script src="plan.js?v=202612180026"></script>
+<script src="sun.js?v=202612180026"></script>
+<script src="real.js?v=202612180026"></script>
+<script src="ui.js?v=202612180026"></script>
+<script src="eye.js?v=202612180026"></script>
 </body>
 </html>

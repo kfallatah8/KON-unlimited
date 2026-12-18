@@ -198,7 +198,8 @@ window.UI = (() => {
     // close the tools menu after picking a tool on phones
     $('#mapTools').addEventListener('click', e => { const b = e.target.closest('button'); if (b && IS_MOBILE() && b.dataset.act !== 'more' && !['zin', 'zout'].includes(b.dataset.act)) setTimeout(() => setDock(false), 250); });
     // first visit: persona welcome after the dive
-    const onb = LS('onb'); if (!onb && (!location.hash || /^#v=/.test(location.hash))) setTimeout(() => { if (!C.g && $('#modal').hidden && $('#report').hidden) welcome(); }, A.fromSpace ? 7600 : 2500);
+    const onb = LS('onb'); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (!onb && !A.embed && (!location.hash || /^#v=/.test(location.hash))) setTimeout(() => { if (!C.g && $('#modal').hidden && $('#report').hidden) welcome(); }, A.fromSpace ? 7600 : 2500);
   }
   return { init, startGuide, guideBook, welcome, setDock, setLegend, setRole, openDrawer, closeDrawer };
 })();

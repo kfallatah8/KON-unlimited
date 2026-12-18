@@ -268,6 +268,8 @@ window.Eye = (() => {
     if (/فضاء|الكره الارضيه|الكرة الارضية|الكره|الكرة/.test(s)) { space(); return true; }
     if (/عبر الزمن|قديم|تاريخ الموقع|تطور/.test(s)) { time(null, null, 'منتصف الشاشة'); return true; }
     if (/قياس|قس |مسافه|مسافة/.test(s)) { measure(); return true; }
+    if (/شمس|ظل|ظلال/.test(s) && window.Sun) { Sun.open(); return true; }
+    if (/dxf|ارفع مخطط|مخططي|اوتوكاد|أوتوكاد/i.test(s) && window.PlanIn) { PlanIn.open(); return true; }
     if (/كروكي/.test(s)) { if (A.selected) deselect(); setTab('mine'); return true; }
     if (/فيديو|صور فيديو|تصوير/.test(s)) { filmView(); return true; }
     const g = s.match(/^geo:\s*(-?\d+\.?\d*)\s*,\s*(-?\d+\.?\d*)/i); const ll = g ? [+g[2], +g[1]] : (window.Sketch && Sketch.parseLoc(v));

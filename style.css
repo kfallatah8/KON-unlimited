@@ -514,3 +514,36 @@ body.filming .msbar{visibility:hidden}
   body.mode-measure .dock{top:150px!important}
   .ms-v{flex-wrap:wrap;gap:4px 10px}
 }
+
+/* ---------- v6: plan import, sun study, embed ---------- */
+.pi-bin{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;font-size:12.5px;color:var(--mut);margin-top:7px}
+.pi-bin i{height:8px;border-radius:6px;background:var(--card);overflow:hidden;display:block}
+.pi-bin i b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--aqua))}
+.pi-bin em{font-style:normal;color:var(--txt);text-align:end}
+button.item{width:100%;text-align:start;font:inherit;color:inherit}
+.sunbar{position:fixed;bottom:14px;left:calc((100% - var(--panel-w) - 28px) / 2);transform:translateX(-50%);z-index:13;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:14px;width:min(620px,calc(100% - var(--panel-w) - 120px));border-color:rgba(242,196,110,.5)}
+.sunbar[hidden]{display:none}
+.sun-dial{position:relative;flex:0 0 54px;height:54px;border-radius:50%;border:1px solid var(--line2);background:radial-gradient(circle,rgba(242,196,110,.12),transparent 70%)}
+.sun-dial>span{position:absolute;top:1px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--mut)}
+.sun-dial i{position:absolute;inset:0;display:block;transition:transform .25s linear}
+.sun-dial i b{position:absolute;top:5px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#ffd27a;box-shadow:0 0 12px 3px rgba(255,200,100,.7)}
+.sun-main{flex:1;min-width:0}
+.sun-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sun-top>b{font-family:var(--fh);font-size:18px;white-space:nowrap}
+.sun-main input[type=range]{width:100%;direction:ltr}
+.sun-main .sub{margin-top:6px;font-size:12.5px;line-height:1.6}
+.sun-main .sub b{color:#ffd27a;font-weight:600}
+.sun-act{display:flex;flex-direction:column;gap:6px}
+body.mode-sun .legend,body.mode-sun .compare-tray,body.mode-sun .msbar{display:none!important}
+body.filming .sunbar,body.filming .embed-badge{visibility:hidden}
+.embed-badge{position:fixed;bottom:12px;inset-inline-start:12px;z-index:12;padding:7px 12px;border-radius:12px;font-size:12.5px;color:var(--gold-hi);text-decoration:none}
+.embed-badge[hidden]{display:none}
+body.embed .roles,body.embed #ctaSketch,body.embed #helpBtn,body.embed #menuBtn,body.embed .tabs,body.embed .hud{display:none!important}
+@media (max-width:820px){
+  .sunbar{left:8px;right:8px;width:auto;transform:none;bottom:auto;top:78px;flex-wrap:wrap;gap:10px;padding:10px 12px}
+  .sun-dial{flex-basis:44px;height:44px}
+  .sun-act{flex-direction:row;width:100%}.sun-act .btn{flex:1}
+  body.mode-sun .dock{top:238px!important}
+  .embed-badge{bottom:auto;top:84px;left:68px;right:auto;inset-inline-start:auto}
+  .pi-bin{grid-template-columns:96px 1fr 30px}
+}

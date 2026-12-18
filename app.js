@@ -44,7 +44,8 @@ async function boot() {
 
 function initMap() {
   try { maplibregl.setRTLTextPlugin('vendor/mapbox-gl-rtl-text.js', true); } catch (e) { }
-  const c = A.data.plan.center; A.fromSpace = !location.hash || /^#v=/.test(location.hash);
+  const c = A.data.plan.center; A.embed = /[?&]embed\b/.test(location.search); if (A.embed) { document.body.classList.add('embed'); const eb = $('#embedBadge'); eb.hidden = false; eb.href = location.origin + location.pathname + location.hash; }
+  A.fromSpace = !A.embed && (!location.hash || /^#v=/.test(location.hash));
   const map = A.map = new maplibregl.Map({
     container: 'map', ...(A.fromSpace ? { center: [45.2, 22.5], zoom: 1.9 } : { center: [c[0] + 0.01, c[1] - 0.006], zoom: 12.4 }), pitch: 0, bearing: 0, maxPitch: 78,
     attributionControl: { compact: true }, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
@@ -260,6 +261,7 @@ function route(first) {
   let m = h.match(/^#p=([\w-]+)/); if (m && A.byId[m[1]]) { select(m[1], { zoom: 17.6 }); return; }
   m = h.match(/^#r=([\w-]+)/); if (m && A.byId[m[1]]) { select(m[1], { zoom: 17.6 }); setTimeout(() => Report.open(m[1]), 1700); return; }
   if (/^#raw/.test(h)) { setTab('raw'); return; }
+  if (/^#plan/.test(h)) { PlanIn.open(); return; }
   m = h.match(/^#k=([\w-]+)/); if (m) { Sketch.route(m[1]); return; }
   if (/^#mine/.test(h)) { setTab('mine'); return; }
   m = h.match(/^#v=(-?[\d.]+),(-?[\d.]+),([\d.]+),(-?\d+),(-?\d+)/); if (m) { Eye.dive({ center: [+m[1], +m[2]], zoom: +m[3], pitch: +m[4], bearing: +m[5] }, first && A.fromSpace ? 6000 : 2400); return; }
@@ -281,6 +283,7 @@ function setSheet(s) { const p = $('#panel'); p.classList.remove('full', 'peek')
 function setTab(t) {
   stopSpin(); A.tab = t; if (t !== 'explore' && A.selected) { const p = A.byId[A.selected]; A.map.setFeatureState({ source: 'plots', id: p.fid }, { sel: false }); A.map.setFilter('sel-line', ['==', ['get', 'id'], '']); if (!A.build) A.map.setFilter('env', ['==', ['get', 'id'], '']); A.selected = null; }
   if (t !== 'raw' && window.Planner) Planner.leave();
+  if (t !== 'owner' && window.PlanIn) PlanIn.leave();
   if (t !== 'mine' && window.Sketch) Sketch.leave(); else if (t === 'mine' && window.Sketch) Sketch.enter();
   if (t === 'owner') { $$('[data-c]').forEach(b => b.classList.remove('on')); }
   document.body.classList.toggle('mode-mine', t === 'mine'); A.rawEnter = t === 'raw'; render(); A.rawEnter = false; track('tab', { t });
@@ -538,6 +541,7 @@ function runMatch(m, quiet) {
 
 /* ---------- owner dashboard ---------- */
 function renderOwner() {
+  if (window.PlanIn && PlanIn.active) return PlanIn.render();
   const b = $('#panelBody'); const c = cnt(); const P = A.plots;
   const val = s => P.filter(p => p.status === s).reduce((t, p) => t + p.total, 0);
   const views = P.reduce((t, p) => t + p.views, 0), leadsN = P.reduce((t, p) => t + p.leads, 0);
@@ -549,6 +553,7 @@ function renderOwner() {
   const comAv = P.filter(p => p.kind === 'com' && p.status === 'available').length;
   const tot = P.length;
   b.innerHTML = `${A.role !== 'owner' ? `<div class="brain" style="margin-bottom:12px"><b>هذه لوحة مالك المخطط</b><div class="sub">اخترت «${A.role === 'buyer' ? 'مشتري' : 'مسوّق'}» فوق. هنا تشوف ما يراه المالك (عرض تجريبي).</div></div>` : ''}
+  <div class="sec brain" style="margin:0 0 14px;border-color:rgba(214,192,143,.55)"><h4>✦ عندك مخطط حقيقي؟</h4><div class="sub">ارفع ملف المخطط (DXF) من مكتبك الهندسي وشوفه ثلاثي الأبعاد على موقعه في ثواني.</div><button class="btn p w" id="piOpen" style="margin-top:10px">ارفع مخططك</button></div>
   <div class="h">لوحة المالك</div><div class="sub">${esc(A.data.plan.owner)} · آخر تحديث اليوم</div>
   <div class="kpis"><div class="kpi t"><b>${N(Math.round((c.sold) / tot * 100) + '%')}</b><span>نسبة المباع</span></div>
    <div class="kpi"><b>${N(money(val('sold')))}</b><span>مبيعات محققة</span></div><div class="kpi g"><b>${N(money(val('available')))}</b><span>مخزون متاح</span></div>
@@ -568,7 +573,9 @@ function renderOwner() {
   <div class="sec"><div class="sec-t">الأكثر مشاهدة (متاحة)</div><div class="list">${hot.map(itemHTML).join('')}</div></div>
   <div class="sec brain" style="border-color:var(--line2);background:rgba(18,165,150,.06)"><h4 style="color:var(--aqua)">اشتراكك</h4>
    <div class="sub">${N(tot)} قطعة × ${N(5)} ر.س × 12 شهر = <b style="color:var(--txt)">${N(fmt(subY))} ر.س سنوياً</b><br>أي ${N((subY / (val('available') + val('reserved') + val('sold')) * 100).toFixed(3) + '%')} من قيمة المخطط، وأقل من عمولة بيع قطعة واحدة.</div></div>
-  <div class="sec row"><button class="btn o s" id="csvBtn">تنزيل جدول القطع CSV</button><button class="btn o s" id="shareMap">رابط المخطط للمسوقين</button></div>`;
+  <div class="sec row"><button class="btn o s" id="csvBtn">تنزيل جدول القطع CSV</button><button class="btn o s" id="shareMap">رابط المخطط للمسوقين</button><button class="btn o s" id="embedBtn">ضمّن الخريطة في موقعك</button></div>`;
+  $('#piOpen').onclick = () => PlanIn.open();
+  $('#embedBtn').onclick = () => copy(`<iframe src="${location.origin + location.pathname}?embed=1" style="width:100%;height:640px;border:0;border-radius:16px" loading="lazy" allow="fullscreen; geolocation; clipboard-write" title="${esc(A.data.plan.name)}"></iframe>`, 'نسخنا كود التضمين. الصقه في صفحة موقعك');
   $('#demandBtn').onclick = () => { A.colorBy = 'demand'; $$('[data-c]').forEach(x => x.classList.remove('on')); refreshColors(); toast('الألوان الآن تمثل الطلب'); };
   $('#csvBtn').onclick = exportCSV; $('#shareMap').onclick = () => copy(location.origin + location.pathname, 'نسخنا رابط المخطط');
 }
@@ -633,7 +640,8 @@ function bindUI() {
     if (a === 'build') { A.build = !A.build; map.setFilter('env', A.build ? null : ['==', ['get', 'id'], A.selected || '']); b.classList.toggle('on', A.build); if (A.build) { map.easeTo({ pitch: 64, duration: 900 }); toast('هذا شكل المخطط لو بُنيت كل القطع حسب النظام'); } track('build_all'); }
     if (a === 'spin' && !wasSpin) { A.userMoved = false; startSpin(); }
     if (a === 'globe') Eye.space();
-    if (a === 'measure') Eye.measure();
+    if (a === 'measure') { if (window.Sun && Sun.on) Sun.close(); Eye.measure(); }
+    if (a === 'sun') Sun.open();
     if (a === 'time') { if ($('#timebar').hidden) { const p = A.selected && A.byId[A.selected]; p ? Eye.time(p.lon, p.lat, `قطعة ${p.id}`) : Eye.time(); } else Eye.closeTime(); }
     if (a === 'film') Eye.filmView();
   };
