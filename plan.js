@@ -283,8 +283,9 @@ window.PlanIn = (() => {
     $('#paSend').onclick = () => { const ph = $('#paPhone').value.trim(); if (!/^0?5\d{8}$/.test(ph.replace(/\s/g, ''))) { toast('اكتب رقم جوال سعودي صحيح'); return; } const leads = store('leads') || []; leads.unshift({ t: Date.now(), name: $('#paName').value.trim() || 'بدون اسم', phone: ph, goal: `تفعيل مخطط (${s.n} قطعة)`, plot: null }); store('leads', leads); closeModal(); toast('وصل طلبك ✓'); track('plan_activate'); };
   }
   function open() { P.active = true; if (A.tab !== 'owner') setTab('owner'); else render(); if (!P.plan) restore(); render(); if (P.plan) draw(true); if (IS_MOBILE()) setSheet('half'); }
-  function close() { P.active = false; if (P.sel != null && map().getSource('pi')) map().setFeatureState({ source: 'pi', id: P.sel + 1 }, { sel: false }); P.sel = null; if (map().getSource('pi')) show(false); if (A.tab === 'owner') { window.render(); if (window.fitTo) fitTo(A.plots); } }
-  function leave() { if (P.active) { P.active = false; P.sel = null; if (map().getSource('pi')) show(false); } }
+  function close() { P.active = false; if (P.sel != null && map().getSource('pi')) map().setFeatureState({ source: 'pi', id: P.sel + 1 }, { sel: false }); P.sel = null; if (map().getSource('pi')) show(false); if (A.tab === 'owner') { window.render(); home(); } }
+  function home() { const c = A.plots.flatMap(p => p.corners); if (Math.abs(map().getCenter().lng - c[0][0]) > 0.05 || Math.abs(map().getCenter().lat - c[0][1]) > 0.05) flyBounds(c, { pitch: 50, bearing: -12, duration: 2200 }); }
+  function leave() { if (P.active) { P.active = false; P.sel = null; if (map().getSource('pi')) show(false); if (A.tab !== 'mine') home(); } }
 
   return { P, open, close, leave, render, fromText, get active() { return P.active; } };
 })();
