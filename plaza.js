@@ -10,6 +10,20 @@ const ST = { available: ['متاحة', 0x2fd6bd], reserved: ['محجوزة', 0xf
 const ACT = { fnb: 'مطاعم وكافيهات', retail: 'تجزئة وخدمات', office: 'مكاتب', clinic: 'عيادات' };
 const PLAZA = { name: 'بلازا الواحة', place: 'شمال جدة · على طريق 40 م', parking: 96 };
 let P = null;
+const USES = { cafe: 'كافيه', rest: 'مطعم', store: 'متجر', clinic: 'عيادة', office: 'مكتب شركة', work: 'مساحة عمل مشتركة' }, FIT = ['يحتاج تعديلات', 'ممكن', 'الأنسب'];
+function suggest(u) {
+  const g = u.floor === 0, fnb = u.feat.some(f => f.includes('مطعم')), out = u.feat.some(f => f.includes('جلسات')), big = u.area > 300;
+  const L = [
+    ['cafe', g ? (fnb || out ? 2 : 1) : 0, g ? (fnb ? 'تمديدات المطعم جاهزة والواجهة على المواقف' : out ? 'زاوية بجلسات خارجية' : 'واجهة زجاجية كاملة، وتُضاف تمديدات التحضير') : 'الدور الأول أضعف لحركة المشاة ولا توجد تمديدات تحضير'],
+    ['rest', g && fnb ? 2 : g ? 1 : 0, g && fnb ? 'مصيدة دهون وتمديدات مطعم موجودة' : g ? 'يلزم إضافة مصيدة دهون وتهوية مطبخ' : 'لا تمديدات مطعم ولا تهوية مطبخ في الدور الأول'],
+    ['store', g ? 2 : 1, g ? (big ? 'مساحة وارتفاع يناسبان سوبرماركت أو معرضاً' : 'واجهة ' + n1(u.w) + ' م ولوحة على المواقف') : 'يناسب متجراً يُقصد بالموعد أكثر من المارّة'],
+    ['clinic', g ? 1 : 2, g ? 'ممكن، وإيجار الأرضي أعلى من حاجة العيادة' : 'هدوء ومصعد وإيجار أقل. يلزم ترخيص وزارة الصحة'],
+    ['office', g ? 1 : 2, g ? 'ممكن كمكتب مبيعات يستقبل العملاء من الشارع' : 'تكييف مركزي ومصعد ومواقف مشتركة'],
+    ['work', g ? 1 : 2, g ? 'ممكن مع ركن قهوة على الواجهة' : 'عمق ' + n1(u.d) + ' م يتسع لطاولات مشتركة وكبائن اتصال']
+  ].map(x => ({ k: x[0], fit: x[1], why: x[2] }));
+  const own = { fnb: ['cafe', 'rest'], retail: ['store'], office: ['office', 'work'], clinic: ['clinic'] }[u.act] || [];
+  return L.sort((a, b) => b.fit - a.fit || own.indexOf(b.k) - own.indexOf(a.k) || 0).sort((a, b) => b.fit - a.fit || (own.includes(b.k) ? 1 : 0) - (own.includes(a.k) ? 1 : 0));
+}
 
 /* ---------- sample units (the owner's sheet has exactly these columns) ---------- */
 function units() {
@@ -72,7 +86,7 @@ function buildScene(U) {
   spots.forEach((s, i) => { if ((i * 7 + 3) % 5 > 2) return; const cm = new THREE.MeshStandardMaterial({ color: cols[i % cols.length], roughness: 0.35, metalness: 0.55 }); const b = new THREE.Mesh(carG, cm); b.position.set(s[0], 0.62, s[1]); b.castShadow = true; add(b); const c = new THREE.Mesh(cabG, M.dark); c.position.set(s[0], 1.28, s[1] + ((i % 2) ? 0.25 : -0.25)); c.castShadow = true; add(c); });
   // palms and lamps
   const palm = (x, z, h = 7) => { const g = new THREE.Group(), t = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, h, 7), M.trunk); t.position.y = h / 2; t.castShadow = true; g.add(t); for (let i = 0; i < 9; i++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 3.4, 1, 4), M.leaf), a = i / 9 * Math.PI * 2; const pos = f.geometry.attributes.position; for (let k = 0; k < pos.count; k++) { const yy = pos.getY(k) + 1.7; pos.setZ(k, -0.16 * yy * yy); } f.geometry.computeVertexNormals(); f.position.y = h; f.rotation.set(-1.02, a, 0, 'YXZ'); f.castShadow = true; g.add(f); } g.position.set(x, 0, z); add(g); };
-  for (let x = -50; x <= 52; x += 12.8) palm(x, 30.6, 6.5 + (Math.abs(x) % 3) * 0.4); [-24.6, 24.6].forEach(x => palm(x, 1.5, 6));
+  for (let x = -50; x <= 52; x += 12.8) palm(x, 30.6, 6.5 + (Math.abs(x) % 3) * 0.4);
   const lampAt = (x, z) => { add(box(0.16, 8, 0.16, M.frame, x, 4, z)); add(box(2.2, 0.12, 0.3, M.frame, x, 8, z)); add(box(0.7, 0.1, 0.34, M.lamp, x - 0.8, 7.9, z, { cast: false })); add(box(0.7, 0.1, 0.34, M.lamp, x + 0.8, 7.9, z, { cast: false })); };
   [[-12, 1.5], [12, 1.5], [-12, -8], [12, -8], [-12, 22], [12, 22]].forEach(p => lampAt(p[0], p[1]));
   // building masses
@@ -152,6 +166,7 @@ function cardHTML(u) {
     <div class="plz-price"><div><span>الإيجار السنوي</span><b>${u.status === 'leased' ? 'مؤجرة' : money(u.rent)}</b></div><div><span>سعر المتر</span><b>${nf(u.rate)} ر.س/م²</b></div></div>
     <div class="plz-grid">${row('المساحة', nf(u.area) + ' م²')}${row('عرض الواجهة', n1(u.w) + ' م')}${row('العمق', n1(u.d) + ' م')}${row('ارتفاع السقف', n1(u.h - 0.6) + ' م')}${row('النشاط المناسب', ACT[u.act])}${row('المواقف', PLAZA.parking + ' موقف مشترك')}</div>
     <div class="plz-feat">${u.feat.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    <div class="plz-in"><b>ادخل الوحدة وجرّب استخدامها</b><span>نجهّزها لك افتراضياً بأبعادها الحقيقية</span><div class="plz-uses">${suggest(u).map(x => `<button class="plz-use plz-fit${x.fit}" data-in="${x.k}" title="${esc(x.why)}"><b>${USES[x.k]}</b><small>${FIT[x.fit]}</small></button>`).join('')}</div></div>
     ${u.status === 'leased' ? '<p class="plz-note">هذه الوحدة مؤجرة. سجّل اهتمامك لنبلغك إذا توفرت أو توفر ما يشبهها.</p>' : ''}
     <form class="plz-form" data-lead="${u.id}"><input name="n" placeholder="الاسم" required autocomplete="name"><input name="p" placeholder="رقم الجوال" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{9,15}"><button class="btn p" type="submit">${u.status === 'leased' ? 'سجّل اهتمامي' : 'اطلب معاينة الوحدة'}</button></form>
     <div class="plz-acts"><a class="btn o s" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(wa)}">واتساب</a><button class="btn o s" data-copy="${esc(link)}">انسخ رابط الوحدة</button><button class="btn o s" data-face>شاهد الواجهة</button></div>`;
@@ -159,16 +174,35 @@ function cardHTML(u) {
 function paint() { if (!P) return; P.b.U.forEach(u => { u.pick.visible = P.tint || (P.sel === u.id); u.pick.material.opacity = u.dim && P.sel !== u.id ? 0.08 : P.sel === u.id ? 0.3 : 0.4; u.edge.visible = P.sel === u.id; }); P.dirty = true; }
 function render() { const el = P.el.querySelector('#plzBody'), u = P.sel && P.b.U.find(x => x.id === P.sel); el.innerHTML = u ? cardHTML(u) : panelHTML(); el.scrollTop = 0; paint(); }
 function fly(pos, tgt, ms = 1300) { P.tw = { p0: P.camera.position.clone(), t0: P.controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), ms }; }
-function face(u, ms) { const up = u.floor === 1, n = u.rot ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1), c = new THREE.Vector3(u.x, (up ? 5.6 : 0) + u.h / 2, u.z), dist = (MOB() ? 30 : 21) + u.w * 0.55; fly(c.clone().addScaledVector(n, dist).add(new THREE.Vector3(u.rot ? 0 : 5, up ? 5 : 4.5, u.rot ? 5 : 0)), c, ms); }
+function face(u, ms) { const up = u.floor === 1, n = u.rot ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1), c = new THREE.Vector3(u.x, (up ? 5.6 : 0) + u.h / 2, u.z), dist = (MOB() ? 28 : 17) + u.w * 0.55; fly(c.clone().addScaledVector(n, dist).add(new THREE.Vector3(u.rot ? 0 : 5, up ? 5 : 4.5, u.rot ? 5 : 0)), c, ms); }
 function select(id, quiet) { const u = P.b.U.find(x => x.id === id); P.sel = u ? u.id : null; render(); if (u) { face(u); P.el.classList.remove('plz-fold'); P.size(); } if (!quiet) try { history.replaceState(null, '', u ? '#plaza=' + u.id : '#plaza'); } catch (e) {} try { window.track && u && track('plaza_unit', { id: u.id }); } catch (e) {} }
 const VIEWS = { hero: [[44, 34, 74], [-2, 3, -6]], front: [[-2, 13, 58], [-2, 5, -18]], top: [[-2, 128, 8], [-2, 0, -4]], west: [[36, 16, 4], [-30, 5, 1]] };
 
+let inMod = null;
+async function enterIn(id, kind) {
+  const u = P.b.U.find(x => x.id === id); if (!u || !USES[kind]) return; const el = P.el;
+  try { inMod = inMod || await import('./plaza-in.js?v=' + VER); } catch (e) { inMod = null; window.toast && toast('تعذر فتح الوحدة من الداخل. حاول مرة ثانية'); return; }
+  if (!P) return; const first = !P.in; if (P.in) P.in.b.dispose(); else P.out = { p: P.camera.position.clone(), t: P.controls.target.clone(), near: P.camera.near, fov: P.camera.fov, min: P.controls.minDistance, max: P.controls.maxDistance, pol: P.controls.maxPolarAngle };
+  const b = inMod.build(u, kind, () => { if (P) P.dirty = true; }); b.scene.background = P.scene.background; b.scene.backgroundRotation.copy(P.scene.backgroundRotation); b.scene.backgroundIntensity = P.scene.backgroundIntensity; b.scene.environment = P.scene.environment; b.scene.environmentRotation.copy(P.scene.environmentRotation); b.scene.environmentIntensity = 0.5;
+  P.in = { u, kind, b }; P.tw = null; el.classList.add('plz-inside'); P.camera.near = 0.08; P.camera.fov = MOB() ? 78 : 66; P.controls.minDistance = 0.4; P.controls.maxDistance = Math.max(b.size[0], b.size[1]) * 2.2 + 12; P.controls.maxPolarAngle = Math.PI / 2 + 0.25; P.size();
+  const sg = suggest(u).find(x => x.k === kind), link = location.origin + location.pathname + '#plaza=' + u.id + '.' + kind;
+  el.querySelector('#plzIn').hidden = false; el.querySelector('#plzIn').innerHTML = `<div class="plz-intop glass"><div class="plz-inh"><b>وحدة ${u.id} من الداخل · ${USES[kind]}</b><span>${n1(u.w)} × ${n1(u.d)} م · ${nf(u.area)} م² · ارتفاع ${n1(b.size[2])} م</span></div><div class="chips">${suggest(u).map(x => `<button class="chip${x.k === kind ? ' on' : ''}" data-in="${x.k}">${USES[x.k]}${x.fit === 2 ? ' ★' : ''}</button>`).join('')}</div></div>
+    <div class="plz-infoot glass"><div class="plz-stats">${b.stats.map(t => `<span>${esc(t)}</span>`).join('')}</div><p><i class="plz-pill plz-fitp${sg.fit}">${FIT[sg.fit]}</i> ${esc(sg.why)}</p><div class="chips"><button class="chip on" data-iv="door">من المدخل</button><button class="chip" data-iv="back">نحو الواجهة</button><button class="chip" data-iv="side">جانبي</button><button class="chip" data-iv="doll">مقطع علوي</button><button class="chip" data-copy="${esc(link)}">انسخ الرابط</button><button class="btn p s" data-out>العودة للمجمع</button></div><small>تجهيز استرشادي بأبعاد الوحدة الحقيقية يوضح الإمكانية، وليس تصميماً معتمداً.</small></div>`;
+  const V = b.views.door; if (first) { P.camera.position.set(...V[0]); P.controls.target.set(...V[1]); P.camera.position.z += 2.5; } fly(new THREE.Vector3(...V[0]), new THREE.Vector3(...V[1]), first ? 1600 : 900); P.dirty = true;
+  try { history.replaceState(null, '', '#plaza=' + u.id + '.' + kind); window.track && track('plaza_inside', { id: u.id, use: kind }); } catch (e) {}
+}
+function exitIn() {
+  if (!P || !P.in) return; const u = P.in.u; P.in.b.scene.background = null; P.in.b.scene.environment = null; P.in.b.dispose(); P.in = null; P.el.classList.remove('plz-inside'); const o = P.out; P.el.querySelector('#plzIn').hidden = true; P.el.querySelector('#plzIn').innerHTML = '';
+  P.camera.near = o.near; P.camera.fov = o.fov; P.controls.minDistance = o.min; P.controls.maxDistance = o.max; P.controls.maxPolarAngle = o.pol; P.tw = null; P.camera.position.copy(o.p); P.controls.target.copy(o.t); P.size(); P.dirty = true;
+  try { history.replaceState(null, '', '#plaza=' + u.id); } catch (e) {}
+}
 export function open(unit) {
-  if (P) { if (unit) select(unit, true); return; }
+  if (P) { if (unit) { const [id, use] = String(unit).split('.'); if (P.in) exitIn(); select(id, true); if (use && USES[use]) enterIn(id, use); } return; }
   const el = document.getElementById('plz') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'plz' })); el.className = 'v3d plz'; el.hidden = false; document.body.classList.add('v3d-on');
   el.innerHTML = `<canvas id="plzCanvas"></canvas>
     <div class="v3-top"><div class="v3-ttl glass"><b>${PLAZA.name} · معرض التأجير</b><span>${PLAZA.place} · نموذج تجريبي</span></div><button class="v3-x glass" id="plzX" aria-label="إغلاق">✕</button></div>
     <aside class="plz-panel glass"><button class="plz-grip" id="plzGrip" aria-label="إظهار أو إخفاء القائمة"><i></i></button><div id="plzBody"></div></aside>
+    <div class="plz-inui" id="plzIn" hidden></div>
     <div class="plz-bar glass"><button class="chip on" data-v="hero">عام</button><button class="chip" data-v="front">الواجهة</button><button class="chip" data-v="west">الجناح الغربي</button><button class="chip" data-v="top">علوي</button><i></i><button class="chip" id="plzTint">ألوان الحالة</button><button class="chip" id="plzDims">الأبعاد والمساحات</button><button class="chip" id="plzEve">مساءً</button></div>`;
   const canvas = el.querySelector('#plzCanvas'), mob = MOB();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -179,7 +213,7 @@ export function open(unit) {
   const sun = new THREE.DirectionalLight(0xffffff, 5); sun.castShadow = true; sun.shadow.mapSize.setScalar(mob ? 2048 : 4096); const sc = sun.shadow.camera; sc.left = -90; sc.right = 90; sc.top = 70; sc.bottom = -70; sc.near = 20; sc.far = 400; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06; scene.add(sun, sun.target);
   const b = buildScene(units()); scene.add(b.R);
   P = { el, renderer, scene, camera, controls, hemi, sun, b, pmrem: new THREE.PMREMGenerator(renderer), f: { st: 'all', act: 'all' }, sel: null, tint: false, dirty: true, q: 0 };
-  const size = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, [1.5, 1.25, 1][P.q])); renderer.setSize(w, h, false); camera.aspect = w / h; if (w > 820) camera.setViewOffset(w, h, Math.min(200, w * 0.14), 0, w, h); else if (!el.classList.contains('plz-fold')) camera.setViewOffset(w, h, 0, h * 0.26, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); P.dirty = true; }; P.size = size; addEventListener('resize', size); size();
+  const size = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, [1.5, 1.25, 1][P.q])); renderer.setSize(w, h, false); camera.aspect = w / h; if (P.in) camera.clearViewOffset(); else if (w > 820) camera.setViewOffset(w, h, Math.min(200, w * 0.14), 0, w, h); else if (!el.classList.contains('plz-fold')) camera.setViewOffset(w, h, 0, h * 0.26, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); P.dirty = true; }; P.size = size; addEventListener('resize', size); size();
   controls.addEventListener('change', () => { P.dirty = true; }); controls.addEventListener('start', () => { P.tw = null; });
   light('day'); render(); fly(new THREE.Vector3(...VIEWS.hero[0]), new THREE.Vector3(...VIEWS.hero[1]), 2600); if (mob) el.classList.add('plz-fold');
   // picking
@@ -188,7 +222,10 @@ export function open(unit) {
   canvas.addEventListener('pointerup', e => { if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 7) return; const r = canvas.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(v2, camera); const h = ray.intersectObjects(P.b.U.map(u => u.hit), false)[0]; if (h) select(h.object.userData.id); });
   el.addEventListener('click', e => {
     const t = e.target, q = s => t.closest(s); let x;
-    if (q('#plzX')) return close();
+    if ((x = q('[data-in]'))) return enterIn(P.sel || (P.in && P.in.u.id), x.dataset.in);
+    if (q('[data-out]')) return exitIn();
+    if ((x = q('[data-iv]'))) { const V = P.in.b.views[x.dataset.iv]; P.el.querySelectorAll('[data-iv]').forEach(c => c.classList.toggle('on', c === x)); return fly(new THREE.Vector3(...V[0]), new THREE.Vector3(...V[1]), 1500); }
+    if (q('#plzX')) return P.in ? exitIn() : close();
     if (q('#plzGrip')) { el.classList.toggle('plz-fold'); return size(); }
     if ((x = q('[data-u]'))) return select(x.dataset.u);
     if (q('[data-back]')) return select(null);
@@ -201,18 +238,18 @@ export function open(unit) {
     if ((x = q('[data-copy]'))) { const s = x.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => window.toast && toast('نسخنا رابط الوحدة')).catch(() => window.prompt && 0); return; }
   });
   el.addEventListener('submit', e => { const f = e.target.closest('[data-lead]'); if (!f) return; e.preventDefault(); try { const L = JSON.parse(localStorage.getItem('atlas.plazaLeads') || '[]'); L.push({ unit: f.dataset.lead, n: f.n.value.trim(), p: f.p.value.trim(), at: new Date().toISOString() }); localStorage.setItem('atlas.plazaLeads', JSON.stringify(L)); } catch (er) {} f.innerHTML = '<p class="plz-ok">سجّلنا طلبك لهذه الوحدة. في النسخة الفعلية يصل الطلب مباشرة لفريق التأجير.</p>'; try { window.track && track('plaza_lead', { id: f.dataset.lead }); } catch (er) {} });
-  P.key = e => { if (e.key === 'Escape') { P.sel ? select(null) : close(); } }; addEventListener('keydown', P.key);
+  P.key = e => { if (e.key === 'Escape') { P.in ? exitIn() : P.sel ? select(null) : close(); } }; addEventListener('keydown', P.key);
   let ema = 16, last = performance.now(), cnt = 0;
   const loop = t => { if (!P) return; P.raf = requestAnimationFrame(loop);
     if (P.tw) { const k = Math.min(1, (t - P.tw.s) / P.tw.ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; camera.position.lerpVectors(P.tw.p0, P.tw.p1, e); controls.target.lerpVectors(P.tw.t0, P.tw.t1, e); if (k >= 1) P.tw = null; P.dirty = true; }
-    controls.update(); if (!P.dirty) { last = t; return; } P.dirty = false; renderer.render(scene, camera);
+    controls.update(); if (!P.dirty) { last = t; return; } P.dirty = false; renderer.render(P.in ? P.in.b.scene : scene, camera);
     ema += ((t - last) - ema) * 0.1; last = t; if (++cnt > 50 && ema > 32 && P.q < 2) { P.q++; cnt = 0; ema = 16; size(); } };
   P.raf = requestAnimationFrame(loop);
-  if (unit) setTimeout(() => P && select(unit, true), 900);
+  if (unit) setTimeout(() => { if (!P) return; const [id, use] = String(unit).split('.'); select(id, true); if (use && USES[use]) setTimeout(() => P && enterIn(id, use), 1200); }, 900);
   try { window.track && track('plaza_open'); } catch (e) {}
 }
 export function close() {
-  if (!P) return; cancelAnimationFrame(P.raf); removeEventListener('resize', P.size); removeEventListener('keydown', P.key); P.controls.dispose();
+  if (!P) return; if (P.in) { P.in.b.scene.background = null; P.in.b.scene.environment = null; P.in.b.dispose(); P.in = null; } cancelAnimationFrame(P.raf); removeEventListener('resize', P.size); removeEventListener('keydown', P.key); P.controls.dispose();
   P.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.map && m.map.dispose(); m.dispose(); }); });
   if (P.envRT) P.envRT.dispose(); P.pmrem.dispose(); P.renderer.dispose(); P.renderer.forceContextLoss(); P.el.hidden = true; P.el.innerHTML = ''; document.body.classList.remove('v3d-on'); P = null;
   try { if (/^#plaza/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}

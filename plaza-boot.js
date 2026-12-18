@@ -3,7 +3,7 @@
   const VER = ((document.currentScript && document.currentScript.src || '').match(/v=(\d+)/) || [])[1] || '1'; let mod = null;
   const open = id => (mod || (mod = import('./plaza.js?v=' + VER))).then(m => m.open(id)).catch(e => { mod = null; console.warn('plaza', e); window.toast && toast('تعذر فتح معرض التأجير. حدّث الصفحة وحاول مرة ثانية'); });
   window.Plaza = { open };
-  const go = () => { const m = /^#plaza(?:=([\w-]+))?/.exec(location.hash); if (m) open(m[1]); };
+  const go = () => { const m = /^#plaza(?:=([\w.-]+))?/.exec(location.hash); if (m) open(m[1]); };
   addEventListener('hashchange', go);
   if (!/[?&]embed\b/.test(location.search)) { const b = document.createElement('button'); b.id = 'plazaCta'; b.className = 'plaza-cta'; b.type = 'button'; b.innerHTML = '<em>جديد</em><span>معرض تأجير البلازا <b>3D</b></span>'; b.setAttribute('aria-label', 'معرض تأجير المجمعات التجارية بالأبعاد الثلاثة'); b.onclick = () => { try { history.replaceState(null, '', '#plaza'); } catch (e) {} open(); }; document.body.appendChild(b); }
   setTimeout(go, 700);
