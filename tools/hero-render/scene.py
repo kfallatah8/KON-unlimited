@@ -162,11 +162,16 @@ if shot in ('desk', 'phone'):
     objs = [a, b, dia]
 elif shot in ('morph', 'morphp'):
     from mathutils.bvhtree import BVHTree
-    ease = lambda x: x * x * x * (x * (x * 6 - 15) + 10)
-    t = ease(min(1, max(0, MT)))
+    # round 22: no phase starts or stops hard. Shape, glow and clearing overlap, each on a gentle sine ease,
+    # and the spin decelerates to rest exactly on the pose of the 4K still
+    u = min(1, max(0, MT))
+    sine = lambda x: 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, x)))
+    sstep = lambda a, b, x: (lambda y: y * y * (3 - 2 * y))(min(1, max(0, (x - a) / (b - a))))
+    t = sine(u)
+    spin = (1 - u) ** 3 * 0.9
     C = Vector((0, 0.02, 1.45))
     dia = brilliant(0.95); dia.data.materials.append(dm); dia.location = C
-    dia.rotation_euler = (math.radians(14), math.radians(-6), math.radians(11) - (1 - t) * 0.6)
+    dia.rotation_euler = (math.radians(14), math.radians(-6), math.radians(11) - spin)
     for f in dia.data.polygons: f.use_smooth = False
     bpy.context.view_layer.update()
     dme = dia.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
@@ -174,10 +179,10 @@ elif shot in ('morph', 'morphp'):
     bvh = BVHTree.FromPolygons([mw @ v.co for v in dme.vertices], [tuple(p.vertices) for p in dme.polygons])
     r = rock('coal', 5, (1.22, 1.1, 1.04))
     bpy.ops.object.modifier_apply(modifier='d'); bpy.ops.object.modifier_apply(modifier='d2')
-    r.location = C; r.rotation_euler.z = -(1 - t) * 0.6
+    r.location = C; r.rotation_euler.z = -spin
     bpy.context.view_layer.update()
     rw = r.matrix_world; inv = rw.inverted()
-    k = min(1, t / 0.8)  # the stone has fully closed onto the cut at 82%
+    k = sine(u / 0.86)  # the stone flows onto the cut over most of the shot
     for v in r.data.vertices:
         P = rw @ v.co
         Q, _, _, _ = bvh.find_nearest(P)
@@ -186,17 +191,17 @@ elif shot in ('morph', 'morphp'):
     # coal clears into the diamond: dark stone -> glowing seams (pressure) -> transparent
     m2 = cm.copy(); n2 = m2.node_tree.nodes; l2 = m2.node_tree.links
     p2 = n2['Principled BSDF']
-    glow = math.sin(math.pi * min(1, t / 0.85)) ** 1.5
+    glow = math.exp(-((u - 0.46) / 0.2) ** 2)  # one soft breath of light, peaking mid-way
     setin(p2, 'Emission Color', (0.3, 1.0, 0.9, 1))
-    ve = n2.new('ShaderNodeTexVoronoi'); ve.feature = 'DISTANCE_TO_EDGE'; ve.inputs['Scale'].default_value = 2.8
+    ve = n2.new('ShaderNodeTexVoronoi'); ve.feature = 'DISTANCE_TO_EDGE'; ve.inputs['Scale'].default_value = 2.1
     tc2 = n2.new('ShaderNodeTexCoord'); nz2 = n2.new('ShaderNodeTexNoise'); nz2.inputs['Scale'].default_value = 2.5
     vm2 = n2.new('ShaderNodeVectorMath'); vm2.operation = 'MULTIPLY_ADD'; vm2.inputs[1].default_value = (0.35, 0.35, 0.35)
     l2.new(nz2.outputs['Color'], vm2.inputs[0]); l2.new(tc2.outputs['Object'], vm2.inputs[2]); l2.new(vm2.outputs[0], ve.inputs['Vector'])
-    mr3 = n2.new('ShaderNodeMapRange'); mr3.inputs['From Min'].default_value = 0.0; mr3.inputs['From Max'].default_value = 0.016
-    mr3.inputs['To Min'].default_value = 2.6 * glow; mr3.inputs['To Max'].default_value = 0.0
+    mr3 = n2.new('ShaderNodeMapRange'); mr3.inputs['From Min'].default_value = 0.0; mr3.inputs['From Max'].default_value = 0.012
+    mr3.inputs['To Min'].default_value = 1.9 * glow; mr3.inputs['To Max'].default_value = 0.0
     l2.new(ve.outputs['Distance'], mr3.inputs['Value']); l2.new(mr3.outputs['Result'], p2.inputs['Emission Strength'])
     tr = n2.new('ShaderNodeBsdfTransparent'); mx = n2.new('ShaderNodeMixShader')
-    clear = min(1, max(0, (t - 0.8) / 0.18))
+    clear = sstep(0.5, 0.97, u)  # the coal dissolves slowly instead of popping
     mx.inputs['Fac'].default_value = clear
     out_ = n2['Material Output']
     l2.new(p2.outputs[0], mx.inputs[1]); l2.new(tr.outputs[0], mx.inputs[2]); l2.new(mx.outputs[0], out_.inputs[0])
