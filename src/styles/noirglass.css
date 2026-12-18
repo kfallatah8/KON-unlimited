@@ -1,0 +1,87 @@
+/* =====================================================================
+   Elite dark glass (branch kon-launch-glass): black base, deep frosted glass,
+   slow light orbs behind it so every pane has something to bend.
+   ===================================================================== */
+:root {
+  --abyss: #030405;
+  --lx-ivory: #eeece6;
+  --lx-mute: #9a9e9c;
+  --lx-champ: #a9d8cf;
+  --lx-champ-hi: #e4f3ef;
+  --lx-brass: #cdbb8f;
+  --lx-hair: rgba(255, 255, 255, 0.08);
+  --lx-hair-2: rgba(255, 255, 255, 0.14);
+  --gl-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(255, 255, 255, 0.01) 100%);
+  --gl-bd: rgba(255, 255, 255, 0.12);
+  --gl-blur: blur(26px) saturate(170%);
+  --gl-sh: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 1px 0 0 rgba(255, 255, 255, 0.04), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  --gl-teal-bg: linear-gradient(150deg, rgba(169, 216, 207, 0.12) 0%, rgba(169, 216, 207, 0.03) 40%, rgba(255, 255, 255, 0.01) 100%);
+  --gl-teal-bd: rgba(169, 216, 207, 0.26);
+  --gl-gold-bg: linear-gradient(150deg, rgba(205, 187, 143, 0.13) 0%, rgba(205, 187, 143, 0.03) 40%, rgba(255, 255, 255, 0.01) 100%);
+  --gl-gold-bd: rgba(205, 187, 143, 0.38);
+}
+html { background: #030405 !important; }
+body { background: transparent !important; }
+.stage, .stage-glow, .stage-veil, .stage-burst, .stage-vignette { display: none !important; }
+main > section:not(.rv-hero), main .band, .rv-proof, footer { background-color: transparent !important; background-image: none !important; }
+.rv-hero.hx { background: linear-gradient(180deg, #000201 0%, #000201 70%, #030405 100%) !important; }
+
+/* light orbs: three soft lights drifting behind the glass (transform-only, pre-blurred) */
+body::before {
+  content: ''; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none; will-change: transform;
+  background:
+    radial-gradient(30vmax 30vmax at 22% 28%, rgba(120, 200, 188, 0.16), transparent 70%),
+    radial-gradient(26vmax 26vmax at 78% 58%, rgba(205, 187, 143, 0.11), transparent 70%),
+    radial-gradient(34vmax 30vmax at 46% 92%, rgba(150, 160, 210, 0.09), transparent 70%) !important;
+  animation: ngOrbs 60s ease-in-out infinite alternate;
+}
+@keyframes ngOrbs { 0% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(6vmax, -4vmax, 0) rotate(8deg); } 100% { transform: translate3d(-5vmax, 5vmax, 0) rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+/* the glass: every pane gets a light edge that catches like a bevel */
+html body main :is(.of-tier, .lx-member, .lx-sol-card, .re-price, .lx-door-grid > li, .rv-case, .start-card, .ob, .of-g, .of-stack ol, .rv-promise, .lx-partner-card, .lx-wl-form) { position: relative; }
+html body main :is(.of-tier, .lx-member, .lx-door-grid > li, .rv-case, .start-card)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.14), transparent 22%, transparent 70%, rgba(255, 255, 255, 0.05));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px;
+}
+html body main .lx-door-grid > li .lx-door::after { display: none; }
+html body main .start-card { background: var(--gl-bg) !important; }
+
+/* glass header */
+.site-header.is-scrolled { background: rgba(10, 12, 13, 0.42) !important; -webkit-backdrop-filter: blur(22px) saturate(160%) !important; backdrop-filter: blur(22px) saturate(160%) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.03); }
+
+/* glass buttons */
+html body .btn-primary, html body .of-go.is-hot {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.92), rgba(230, 236, 233, 0.82)) !important; color: #050607 !important;
+  box-shadow: inset 0 1px 0 #fff, 0 12px 30px -12px rgba(169, 216, 207, 0.35) !important;
+}
+html body .btn-primary span { color: #050607 !important; }
+html body .of-go:not(.is-hot), html body .link-btn, html body .persona {
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+html body .of-hot { background: rgba(255, 255, 255, 0.08) !important; color: var(--lx-ivory) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.rv-t1 { color: #9ea3a1 !important; }
+.rv-t2 { background-image: linear-gradient(100deg, #fff 0%, #fff 40%, #dff5f0 50%, #fff 60%, #fff 100%) !important; }
+html body .door-mark { color: var(--lx-champ-hi); }
+.lx-mono { background: rgba(255, 255, 255, 0.05) !important; border-color: rgba(255, 255, 255, 0.2) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important; color: var(--lx-ivory) !important; }
+.kon-foot .kl-glass-top, .kon-foot svg { filter: saturate(0.25) brightness(1.02) contrast(1.05); }
+@media (max-width: 700px) {
+  :root { --gl-blur: blur(16px) saturate(160%); }
+  body::before { animation-duration: 80s; }
+}
+/* stronger light behind the glass, so the panes read as glass and not as grey boxes */
+body::before {
+  background:
+    radial-gradient(28vmax 26vmax at 18% 26%, rgba(110, 205, 190, 0.3), transparent 70%),
+    radial-gradient(24vmax 24vmax at 82% 52%, rgba(214, 190, 140, 0.2), transparent 70%),
+    radial-gradient(30vmax 26vmax at 48% 96%, rgba(140, 150, 220, 0.18), transparent 70%) !important;
+}
+body::after {
+  content: ''; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none; will-change: transform;
+  background: radial-gradient(20vmax 20vmax at 70% 18%, rgba(230, 240, 238, 0.1), transparent 70%), radial-gradient(22vmax 22vmax at 30% 75%, rgba(110, 205, 190, 0.14), transparent 70%);
+  animation: ngOrbs 75s ease-in-out -30s infinite alternate-reverse;
+}
+@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+.kon-foot svg, .kon-foot .kl-glass-top { filter: saturate(0.2) brightness(1.05) !important; }
