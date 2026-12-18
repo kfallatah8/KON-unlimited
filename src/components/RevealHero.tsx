@@ -1,6 +1,8 @@
 // «الكشف» first screen: a kicker, khalid's line as the headline, one sentence, one action, and the
 // stone. Nothing else. No browser-only imports, so scripts/prerender.mjs can render it to static
 // HTML and the headline paints before any JavaScript arrives.
+import { LIVE_GEM } from '../liveGem'
+import { LiveGem } from './LiveGem'
 import { useEffect, useRef, useState } from 'react'
 import type { RevealCopy } from '../content/reveal'
 import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
@@ -74,7 +76,7 @@ function Hint({ r }: { r: RevealCopy['hero'] }) {
 /** Edition A, round 20: a photoreal render (tools/hero-render, Blender Cycles) of a piece of coal
  *  split open on black obsidian, a brilliant-cut diamond rising out of it. One still per screen
  *  shape, AVIF with WebP fallback, drifting very slowly; a light sweep crosses the stone. */
-function HeroPhoto({ label }: { label: string }) {
+function HeroPhoto({ label, r }: { label: string; r: RevealCopy['hero'] }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -105,6 +107,9 @@ function HeroPhoto({ label }: { label: string }) {
     return () => { gone = true; clearTimeout(t) }
   }, [morph])
   useEffect(() => { if (done) { const t = setTimeout(() => setMorph(false), 2400); return () => clearTimeout(t) } }, [done])
+  // round 26: the live diamond takes over once the still has settled (after the morph, or straight away)
+  const [settled, setSettled] = useState(false)
+  useEffect(() => { if (!morph) { const t = setTimeout(() => setSettled(true), done ? 3000 : 3400); return () => clearTimeout(t) } }, [morph, done])
   return (
     <div ref={ref} className={'hx-media' + (morph && !done ? ' is-morph' : '')} role="img" aria-label={label}>
       <picture>
@@ -119,6 +124,7 @@ function HeroPhoto({ label }: { label: string }) {
         </video>
       )}
       <i className="hx-sweep" aria-hidden="true" />
+      {LIVE_GEM && <LiveGem start={settled} hint={r.turnHint} hintTouch={r.turnHintTouch} />}
     </div>
   )
 }
@@ -127,7 +133,7 @@ export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
   if (EDITION === 'a') {
     return (
       <section id="top" className="rv-hero hx" aria-labelledby="hero-title">
-        <HeroPhoto label={r.gemLabel} />
+        <HeroPhoto label={r.gemLabel} r={r} />
         <div className="rv-hero-in hx-in">
           <div className="rv-hero-copy">
             <p className="rv-kicker">{r.kicker}</p>

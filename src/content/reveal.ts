@@ -19,6 +19,8 @@ export interface RevealCopy {
     cta: string
     micro: string
     hintPointer: string
+    turnHint: string
+    turnHintTouch: string
     hintTouch: string
     hintDone: string
     scroll: string
@@ -55,6 +57,8 @@ const ar: RevealCopy = {
     cta: 'احجز جلستك المجانية',
     micro: '30 دقيقة · مجانًا · وبلا أي التزام',
     hintPointer: 'حرّك المؤشر على الحجر',
+    turnHint: 'حرّك المؤشر بهدوء، وشف كيف يلقط الضوء',
+    turnHintTouch: 'اسحب بإصبعك، وشف كيف يلقط الضوء',
     hintTouch: 'مرّر إصبعك على الحجر',
     hintDone: 'كانت هنا من البداية',
     scroll: 'انزل',
@@ -111,6 +115,8 @@ const en: RevealCopy = {
     cta: 'Book your free diagnosis',
     micro: '30 minutes · Free · No commitment',
     hintPointer: 'Move your cursor over the stone',
+    turnHint: 'Move your cursor slowly, and watch it catch the light',
+    turnHintTouch: 'Swipe, and watch it catch the light',
     hintTouch: 'Run your finger over the stone',
     hintDone: 'It was there all along',
     scroll: 'Scroll',
