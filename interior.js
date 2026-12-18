@@ -68,8 +68,8 @@ function build(styleKey, fw, fd, seed) {
     tile: keep(std(0xffffff, 0.3, 0, marble(77, 4, styleKey === 'modern' ? [226, 228, 228] : [240, 236, 228]))), screen: keep(std(0x05070a, 0.08, 0.6)), curtain: keep(std(st.curtain, 0.95)), sheer: keep(new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.38, roughness: 1, side: THREE.DoubleSide })),
   };
   const F = st.fab.map((c, i) => keep(std(0xffffff, 0.96, 0, weave(c, 11 + i))));
-  const floorMap = st.floor === 'marble' ? marble(9, 2) : st.floor === 'oak' ? planks([196, 158, 112], 26, 10, 3) : planks([214, 200, 178], 14, 7, 4);
-  const floorM = keep(std(st.floor === 'marble' ? 0xefe7d8 : 0xffffff, st.floor === 'marble' ? 0.3 : 0.5, 0, floorMap)); floorMap.repeat.set(W / (st.floor === 'marble' ? 1.6 : 2.6), D / (st.floor === 'marble' ? 1.6 : 2.6));
+  const fph = st.floor === 'marble' || !PHO ? null : PHO(st.floor === 'oak' ? 'oak' : 'ash'), floorMap = fph || (st.floor === 'marble' ? marble(9, 2) : st.floor === 'oak' ? planks([196, 158, 112], 26, 10, 3) : planks([214, 200, 178], 14, 7, 4));
+  const floorM = keep(std(st.floor === 'marble' ? 0xefe7d8 : 0xffffff, st.floor === 'marble' ? 0.3 : 0.5, 0, floorMap)); floorMap.repeat.set(W / (st.floor === 'marble' ? 1.6 : fph ? 2 : 2.6), D / (st.floor === 'marble' ? 1.6 : fph ? 2 : 2.6));
   /* shell */
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), floorM); fl.rotation.x = -PI / 2; fl.receiveShadow = true; fl.name = 'floor'; root.add(fl);
   const bfl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - xc - T, zb2 - zB - T), M.tile); M.tile.map.repeat.set(3, 1.6); bfl.rotation.x = -PI / 2; bfl.position.set((xc + x1) / 2, 0.006, (zB + zb2) / 2); bfl.receiveShadow = true; root.add(bfl);
@@ -221,7 +221,8 @@ function build(styleKey, fw, fd, seed) {
 }
 
 /* ---------- controller ---------- */
-export function enter(V, opt = {}) {
+let PHO = null; // photographed floor loader handed over by the viewer
+export function enter(V, opt = {}) { PHO = V.photo || null;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbcd6ec); scene.environment = V.scene.environment; scene.environmentIntensity = 0.55;
   const hemi = new THREE.HemisphereLight(0xffffff, 0xf1ece3, 0.5); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff0d8, 3.4); sun.castShadow = true; sun.shadow.mapSize.setScalar(opt.mobile ? 2048 : 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target);

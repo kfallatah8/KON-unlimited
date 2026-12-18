@@ -6,7 +6,7 @@ window.View3D = (() => {
   let busy = false;
   async function open(spec) {
     if (busy) return; busy = true; toast('نجهّز المشهد الواقعي…'); if (window.stopSpin) stopSpin();
-    try { const m = await import('./view3d.js?v=' + VER); m.open(spec, { toast, plot: id => { A.byId[id] && open(fromPlot(A.byId[id])); }, scene: id => scene(id) }); track('view3d', { k: spec.file }); }
+    try { const m = await import('./view3d.js?v=' + VER); await m.ready; m.open(spec, { toast, plot: id => { A.byId[id] && open(fromPlot(A.byId[id])); }, scene: id => scene(id) }); track('view3d', { k: spec.file }); }
     catch (e) { console.error(e); toast('تعذر فتح المعاينة الواقعية على هذا المتصفح'); }
     busy = false;
   }
