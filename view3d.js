@@ -406,6 +406,18 @@ function buildPlan(spec, mode) {
   LITE = false; tiled.c = null; return B;
 }
 
+/* ---------- film-grade finish: ground-truth ambient occlusion + glow (three.js post-processing, MIT) ---------- */
+async function initFx() {
+  try { const P = './vendor/three/postprocessing/', mob = MOB(), [EC, RP, UB, OP, GT] = await Promise.all([import(P + 'EffectComposer.js'), import(P + 'RenderPass.js'), import(P + 'UnrealBloomPass.js'), import(P + 'OutputPass.js'), mob ? null : import(P + 'GTAOPass.js')]); if (!V || V.fx) return;
+    const w = V.el.clientWidth, h = V.el.clientHeight, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: mob ? 2 : 4 }), c = new EC.EffectComposer(V.renderer, rt), rp = new RP.RenderPass(V.scene, V.camera); c.addPass(rp);
+    let gt = null; if (GT) { gt = new GT.GTAOPass(V.scene, V.camera, w, h); gt.blendIntensity = 0.9; c.addPass(gt); }
+    const bl = new UB.UnrealBloomPass(new THREE.Vector2(w, h), 0.16, 0.6, 0.94); c.addPass(bl); c.addPass(new OP.OutputPass()); let mode = '';
+    V.fx = { c, bl, render(sc) { const m = V.in ? 'in' : V.b.plan ? 'plan' : 'plot'; rp.scene = sc; if (gt) { gt.scene = sc; if (m !== mode) gt.updateGtaoMaterial({ radius: m === 'in' ? 0.55 : m === 'plan' ? 2.6 : 1.5, distanceExponent: 1.2, thickness: 1.4, scale: 1.15, samples: 12, screenSpaceRadius: false }); } mode = m; c.render(); }, dispose() { c.dispose(); rt.dispose(); gt && gt.dispose && gt.dispose(); bl.dispose(); } };
+    size(); V.dirty = true;
+  } catch (e) { console.warn('fx off', e); }
+}
+const draw = sc => { if (V.fx && !V.noFx) { try { V.fx.render(sc); return; } catch (e) { console.warn('fx failed', e); V.noFx = true; } } V.renderer.render(sc, V.camera); };
+
 /* ---------- sun ---------- */
 function sunPos(day, hour, lat, lng) { const n = Math.floor((day - Date.UTC(day.getUTCFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (n - 1 + (hour - 3 - 12) / 24); const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)); const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g); const tst = (hour - 3) * 60 + eq + 4 * lng, ha = (tst / 4 - 180) * rad, la = lat * rad; const cz = Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha), alt = 90 - Math.acos(Math.max(-1, Math.min(1, cz))) / rad; let az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(la) - Math.tan(dec) * Math.cos(la)) / rad + 180; return { az: (az + 360) % 360, alt }; }
 function applySun(full) {
@@ -419,6 +431,7 @@ function applySun(full) {
   V.renderer.toneMappingExposure = night ? 0.55 : 0.5 + 0.14 * k;
   const glow = night ? 1.6 : p.alt < 8 ? 0.9 * (1 - p.alt / 8) : 0; V.b.M.glass.emissiveIntensity = glow; V.b.M.lamp.emissiveIntensity = night ? 3 : glow * 2; V.b.lights.forEach(l => l.intensity = night ? 260 : glow * 120);
   if (V.cl) { const cm = V.cl.userData.m; night ? cm.color.setRGB(0.15, 0.18, 0.25) : cm.color.setRGB(1, 0.84 + 0.16 * k, 0.7 + 0.3 * k); cm.opacity = night ? 0.5 : 0.9; }
+  if (V.fx) { V.fx.bl.strength = night ? 0.55 : 0.16 + glow * 0.3; V.fx.bl.threshold = night ? 0.6 : 0.94; }
   V.scene.fog.color.set(night ? 0x0a1220 : new THREE.Color().setRGB(0.78 + 0.1 * k, 0.74 + 0.12 * k, 0.68 + 0.2 * k).getHex());
   if (full) { V.skyScene.add(V.sky); const rt = V.pmrem.fromScene(V.skyScene, 0.02, 0.1, 6000); V.scene.add(V.sky); if (V.envRT) V.envRT.dispose(); V.envRT = rt; V.scene.environment = rt.texture; V.scene.environmentIntensity = night ? 0.12 : 0.42; }
   const hh = Math.floor(V.hour), mm = Math.round((V.hour - hh) * 60), el = V.el.querySelector('#v3Clock'); if (el) el.textContent = `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'ص' : 'م'}`;
@@ -469,20 +482,20 @@ function loop(t) {
   if (V.b.plan && !V.in) { const dt = Math.min(0.05, (t - (V.lt || t)) / 1000); V.lt = t; V.b.cars.visible = !!V.traffic; if (V.traffic) { V.b.step(dt); V.dirty = true; } }
   if (V.in) V.in.update(t);
   if (V.controls.enabled && (V.controls.update() || V.controls.autoRotate)) V.dirty = true;
-  if (V.dirty) { V.dirty = false; if (V.b.plan && !V.in) fitShadow(false); V.renderer.render(V.in ? V.in.scene : V.scene, V.camera); }
+  if (V.dirty) { V.dirty = false; if (V.b.plan && !V.in) fitShadow(false); draw(V.in ? V.in.scene : V.scene); }
 }
-function size() { if (!V) return; const w = V.el.clientWidth, h = V.el.clientHeight; V.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOB() ? 2 : 2)); V.renderer.setSize(w, h, false); V.camera.aspect = w / h; V.camera.fov = w < h ? 58 : 42; V.camera.updateProjectionMatrix(); if (V.in) V.in.setFov(); V.dirty = true; }
+function size() { if (!V) return; const w = V.el.clientWidth, h = V.el.clientHeight; V.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOB() ? 2 : 2)); V.renderer.setSize(w, h, false); V.camera.aspect = w / h; V.camera.fov = w < h ? 58 : 42; V.camera.updateProjectionMatrix(); if (V.fx) { V.fx.c.setPixelRatio(V.renderer.getPixelRatio()); V.fx.c.setSize(w, h); } if (V.in) V.in.setFov(); V.dirty = true; }
 async function snap() {
   const btn = V.el.querySelector('#v3Shot'); btn.disabled = true; btn.textContent = 'نجهّز الصورة…'; await new Promise(r => setTimeout(r, 60));
   const r = V.renderer, old = r.getPixelRatio(), w0 = V.el.clientWidth, h0 = V.el.clientHeight, port = h0 > w0; let done = null, res = '';
   for (const [w, h] of port ? [[2160, 3840], [1440, 2560], [1080, 1920]] : [[3840, 2160], [2560, 1440], [1920, 1080]]) {
-    try { const max = r.capabilities.maxTextureSize; if (Math.max(w, h) > max) continue; r.setPixelRatio(1); r.setSize(w, h, false); V.camera.aspect = w / h; V.camera.updateProjectionMatrix(); const d = V.b.dims.visible; V.b.dims.visible = false; r.render(V.in ? V.in.scene : V.scene, V.camera); V.b.dims.visible = d;
+    try { const max = r.capabilities.maxTextureSize; if (Math.max(w, h) > max) continue; r.setPixelRatio(1); r.setSize(w, h, false); V.camera.aspect = w / h; V.camera.updateProjectionMatrix(); const d = V.b.dims.visible; V.b.dims.visible = false; if (V.fx) { V.fx.c.setPixelRatio(1); V.fx.c.setSize(w, h); } draw(V.in ? V.in.scene : V.scene); V.b.dims.visible = d;
       const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); try { g.filter = 'saturate(1.12) contrast(1.05)'; } catch (e) { /* older Safari: plain colours */ } g.drawImage(r.domElement, 0, 0); g.filter = 'none'; { const vg = g.createRadialGradient(w / 2, h * 0.45, Math.min(w, h) * 0.42, w / 2, h * 0.45, Math.max(w, h) * 0.72); vg.addColorStop(0, 'rgba(4,14,16,0)'); vg.addColorStop(1, 'rgba(4,14,16,.3)'); g.fillStyle = vg; g.fillRect(0, 0, w, h); } if (r.getContext().isContextLost()) continue;
       const px = g.getImageData(w >> 1, h >> 1, 1, 1).data; if (px[3] === 0) continue;
       const u = h / 2160 * (port ? 0.6 : 1); g.fillStyle = 'rgba(4,22,24,.62)'; g.fillRect(0, h - 150 * u, w, 150 * u); g.fillStyle = '#fff'; g.textAlign = 'right'; g.direction = 'rtl'; g.font = `700 ${58 * u}px "Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif`; g.fillText(V.spec.title, w - 60 * u, h - 82 * u); g.font = `400 ${36 * u}px "IBM Plex Sans Arabic",system-ui,sans-serif`; g.fillStyle = '#bfeee6'; g.fillText(V.in ? 'تصميم داخلي ' + V.inName() : (V.spec.sub || ''), w - 60 * u, h - 34 * u); g.textAlign = 'left'; g.fillStyle = '#D6C08F'; g.font = `600 ${40 * u}px "Readex Pro",system-ui,sans-serif`; g.fillText('أطلس كُن', 60 * u, h - 82 * u); g.font = `400 ${26 * u}px system-ui,sans-serif`; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('تصوّر استرشادي', 60 * u, h - 38 * u);
       done = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.93)); res = `${w}×${h}`; if (done) break; } catch (e) { /* try the next size */ }
   }
-  r.setPixelRatio(old); size(); V.renderer.render(V.in ? V.in.scene : V.scene, V.camera);
+  r.setPixelRatio(old); size(); draw(V.in ? V.in.scene : V.scene);
   btn.disabled = false; btn.textContent = 'صورة 4K';
   if (!done) { V.toast('تعذر تجهيز الصورة على هذا الجهاز'); return; }
   const file = new File([done], `atlas-${(V.spec.file || 'plot')}.jpg`, { type: 'image/jpeg' });
@@ -490,7 +503,7 @@ async function snap() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(done); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); V.toast(`نزّلنا الصورة بدقة ${res}`);
   V.lastShot = res;
 }
-export function close() { if (!V) return; if (V.in) { V.in.dispose(); V.in = null; } cancelAnimationFrame(V.raf); removeEventListener('resize', size); removeEventListener('keydown', V.key); V.controls.dispose(); V.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { ['map', 'bumpMap', 'roughnessMap'].forEach(k => m[k] && m[k].dispose()); m.dispose(); }); }); palm.fg = palm.tm = palm.fm = tree.lm = null; if (V.envRT) V.envRT.dispose(); V.pmrem.dispose(); V.renderer.dispose(); V.renderer.forceContextLoss(); V.el.hidden = true; V.el.innerHTML = ''; document.body.classList.remove('v3d-on'); V = null; }
+export function close() { if (!V) return; if (V.in) { V.in.dispose(); V.in = null; } if (V.fx) { V.fx.dispose(); V.fx = null; } cancelAnimationFrame(V.raf); removeEventListener('resize', size); removeEventListener('keydown', V.key); V.controls.dispose(); V.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { ['map', 'bumpMap', 'roughnessMap'].forEach(k => m[k] && m[k].dispose()); m.dispose(); }); }); palm.fg = palm.tm = palm.fm = tree.lm = null; if (V.envRT) V.envRT.dispose(); V.pmrem.dispose(); V.renderer.dispose(); V.renderer.forceContextLoss(); V.el.hidden = true; V.el.innerHTML = ''; document.body.classList.remove('v3d-on'); V = null; }
 
 export function open(spec, api = {}) {
   if (V) close();
@@ -565,7 +578,7 @@ export function open(spec, api = {}) {
     q('#v3InShot').onclick = snap; q('#v3InOut').onclick = leave;
   }
   V.key = e => { if (e.key === 'Escape') close(); }; addEventListener('keydown', V.key); addEventListener('resize', size);
-  V.raf = requestAnimationFrame(loop);
+  V.raf = requestAnimationFrame(loop); initFx();
   return V;
 }
 export const debug = () => V;

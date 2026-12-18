@@ -623,6 +623,7 @@ function bindUI() {
   $('#q').addEventListener('input', e => { sg.hidden = !!e.target.value; });
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.search')) sg.hidden = true; });
   sg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sg.hidden = true; if (b.dataset.q) { $('#q').value = b.dataset.q; smartSearch(b.dataset.q); } else { if (A.selected) deselect(); setTab(b.dataset.go); if (IS_MOBILE()) setSheet('half'); } });
+  $('#sceneCta').onclick = () => { View3D.scene(A.selected); track('cta_scene'); };
   $('#ctaSketch').onclick = () => { if (A.selected) deselect(); setTab('mine'); if (IS_MOBILE()) setSheet('full'); track('cta_sketch'); };
   $('#q').addEventListener('search', e => { if (!e.target.value) { resetFilters(); render(); } });
   $$('.roles button').forEach(b => b.onclick = () => { A.role = b.dataset.role; $$('.roles button').forEach(x => x.classList.toggle('on', x === b)); if (A.role === 'owner') { A.tab = 'owner'; if (A.selected) deselect(); } render(); toast({ buyer: 'وضع المشتري', marketer: 'وضع المسوّق: نص إعلان جاهز لكل قطعة', owner: 'وضع المالك: لوحة المبيعات والتوصيات' }[A.role]); track('role', { r: A.role }); });
