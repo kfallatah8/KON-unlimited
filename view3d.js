@@ -298,7 +298,7 @@ export function open(spec, api = {}) {
       <div class="v3-row v3-act"><button class="chip" id="v3Dims">الأبعاد</button><button class="btn p s" id="v3Shot">صورة 4K</button></div>
       <p class="v3-note">تصوّر استرشادي مبني على أبعاد الأرض والارتدادات ونسبة البناء. ليس تصميماً معمارياً معتمداً.</p>
     </div><button class="v3-tg glass" id="v3Tg" aria-label="إظهار أو إخفاء التحكم">⚙</button>`;
-  const canvas = el.querySelector('#v3Canvas'), mob = MOB(); el.classList.toggle('v3-min', mob);
+  const canvas = el.querySelector('#v3Canvas'), mob = MOB(); el.classList.toggle('v3-min', innerWidth < 1000);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xd9cfc0, 160, 620);
