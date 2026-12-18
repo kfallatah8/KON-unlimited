@@ -2264,7 +2264,7 @@ function realMirror(g, w, h, x, y, z){ if (PHONE || !THREE.Reflector){ return; }
   m.position.set(x, y, z); m.visible = S.mode==='walk'; g.add(m); REAL.mirrors.push(m); }
 
 /* called at the end of build() */
-function realDress(){ REAL.mirrors = REAL.mirrors.filter(m=>m.parent && m.parent.parent); realCurtains(); decoRooms(); realSky(); realLights(); REAL.room = -2; realAssign(); }
+function realDress(){ REAL.mirrors = REAL.mirrors.filter(m=>m.parent && m.parent.parent); realCurtains(); decoRooms(); realSky(); realLights(); REAL.room = -2; realAssign(); rfApply(); }
 /* called from setMode() */
 function realMode(){ const walk = S.mode==='walk'; extShow(S.mode==='ext'); if (M && M.wall) M.wall.envMapIntensity = walk ? 0.32 : 0.55; if (REAL.sky) REAL.sky.visible = walk || S.mode==='ext'; for (const m of REAL.mirrors) m.visible = walk;
   if (M && M.glass){ M.glass.opacity = walk ? 0.1 : 0.28; } REAL.room = -2; realAssign(); }
@@ -2587,6 +2587,59 @@ KIT.bath = function(len, dep){ const g = new THREE.Group(), m = fitMats(), mm = 
     cylAt(g, 0.028, 0.16, mm.white, sx-0.12, 1.29, 0.05); cylAt(g, 0.028, 0.14, m.soap, sx-0.04, 1.28, 0.05); }
   else if (len >= vw + 1.4){ const hx = len/2 - 0.35; for (let i=0;i<5;i++) boxAt(g, 0.5, 0.012, 0.012, mm.chrome, hx, 0.8+i*0.18, 0.06); boxAt(g, 0.44, 0.55, 0.03, m.towel2, hx, 1.05, 0.08, 0, 0.012); } // heated towel rail
   return g; };
+
+/* ===================== Real furniture + real daylight (viewer only) =====================
+   Swaps the drawn sofa, armchairs, plants and pouf for real scanned-quality designer models (glTF Sample Assets:
+   Wayfair / Khronos, CC0 + CC BY 4.0, credits in /assets/CREDITS.txt) and lights reflections with a real HDR sky
+   (Poly Haven, CC0). Loaded lazily after the first frame from the viewer's own /assets, so the first paint stays fast.
+   If anything fails to load, the drawn furniture simply stays. */
+const RF = {base:'', libs:null, cache:{}, loading:{}, env:null};
+const RF_LIB = ['examples/js/loaders/GLTFLoader.js', 'examples/js/loaders/RGBELoader.js', 'examples/js/libs/meshopt_decoder.js'];
+const RF_PICK = {sofa: st=>st==='classic' ? 'SheenWoodLeatherSofa' : 'GlamVelvetSofa', chair: st=>st==='classic' || st==='najdi' ? 'ChairDamaskPurplegold' : 'SheenChair', plant: ()=>'DiffuseTransmissionPlant', pouf: ()=>'SpecularSilkPouf'};
+function rfOn(){ return !!window.KON_VIEWER && !window.claude && !/[?&]norf\b/.test(location.search); }
+function rfLibs(){ if (RF.libs) return RF.libs; const cdn = 'https://cdn.jsdelivr.net/npm/three@0.147.0/';
+  RF.libs = RF_LIB.reduce((p, f)=>p.then(()=>new Promise((res, rej)=>{ const s = document.createElement('script'); s.src = cdn + f; s.onload = res; s.onerror = rej; document.head.appendChild(s); })), Promise.resolve()); return RF.libs; }
+function rfLoad(name){ if (RF.cache[name] !== undefined) return Promise.resolve(RF.cache[name]); if (RF.loading[name]) return RF.loading[name];
+  return RF.loading[name] = rfLibs().then(()=>new Promise(res=>{ const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
+    L.load(RF.base + 'm/' + name + '.glb', async g=>{ const o = g.scene; await rfVariants(name, g); o.traverse(x=>{ if (x.isMesh){ x.castShadow = x.receiveShadow = true; x.userData.rfm = 1; if (x.material) x.material.envMapIntensity = 0.9; } }); RF.cache[name] = o; res(o); }, undefined, ()=>{ RF.cache[name] = null; res(null); }); })).catch(()=>{ RF.cache[name] = null; return null; }); }
+/* real daylight reflections: HDR sky through PMREM; background stays the brand backdrop */
+function rfEnv(){ if (RF.env) return; RF.env = 1; rfLibs().then(()=>new THREE.RGBELoader().load(RF.base + 'env/esplanade.hdr', t=>{ const pm = new THREE.PMREMGenerator(R); const e = pm.fromEquirectangular(t).texture; t.dispose(); pm.dispose(); RF.env = e; rfEnvSet(); })).catch(()=>{}); }
+/* KHR_materials_variants: real fabric colourways shipped inside the model (e.g. champagne / grey / navy velvet) */
+const RF_VAR = {GlamVelvetSofa:{warm:'Champagne', modern:'Gray', grey:'Gray', minimal:'Black', najdi:'Champagne', boho:'Navy'}, SheenChair:{grey:'Peacock Velvet', minimal:'Peacock Velvet', modern:'Peacock Velvet'}};
+RF.vars = {};
+async function rfVariants(name, g){ try { const ext = g.parser.json.extensions && g.parser.json.extensions.KHR_materials_variants; if (!ext) return; const out = {}, meshes = [];
+    g.scene.traverse(x=>{ if (x.isMesh) meshes.push(x); });
+    for (let vi=0; vi<ext.variants.length; vi++){ const list = [];
+      for (let k=0; k<meshes.length; k++){ const a = g.parser.associations.get(meshes[k]); if (!a || a.primitives === undefined) continue; const pr = g.parser.json.meshes[a.meshes].primitives[a.primitives], mp = pr.extensions && pr.extensions.KHR_materials_variants;
+        const hit = mp && mp.mappings.find(m=>m.variants.includes(vi)); if (hit) list.push([k, await g.parser.getDependency('material', hit.material)]); }
+      out[ext.variants[vi].name] = list; }
+    RF.vars[name] = out; } catch(e){} }
+function rfPaint(o, name){ const want = RF_VAR[name] && RF_VAR[name][S.style], list = want && RF.vars[name] && RF.vars[name][want]; if (!list) return; const meshes = []; o.traverse(x=>{ if (x.isMesh) meshes.push(x); });
+  for (const [k, m] of list) if (meshes[k]){ m.envMapIntensity = 0.9; meshes[k].material = m; } }
+/* the HDR lights only the real models (the room keeps its tuned interior light) */
+function rfEnvSet(){ if (!RF.env || RF.env === 1 || !model) return; model.traverse(o=>{ if (o.isMesh && o.userData.rfm && !o.material.envMap){ o.material.envMap = RF.env; o.material.needsUpdate = true; } }); }
+/* fit a clone into a footprint: w across, d deep, back edge at z0, centred on x0 */
+function rfFit(src, w, d, x0, z0, ry, hMax, name){ const o = src.clone(true); if (name) rfPaint(o, name); const b = new THREE.Box3().setFromObject(o), s = new THREE.Vector3(); b.getSize(s);
+  let k = Math.min(w/s.x, d/s.z); if (hMax) k = Math.min(k, hMax/s.y); o.scale.multiplyScalar(k); b.setFromObject(o); const c = new THREE.Vector3(); b.getCenter(c);
+  o.position.set(-c.x, -b.min.y, -b.min.z); const g = new THREE.Group(); g.add(o); g.position.set(x0, 0, z0); if (ry) g.rotation.y = ry; g.userData.rf = 1; return g; }
+function rfHide(g, test){ const b = new THREE.Box3(); g.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
+  g.traverse(o=>{ if (!o.isMesh || o.userData.rfKeep) return; b.setFromObject(o).applyMatrix4(inv); if (test(b)) o.visible = false; }); }
+async function rfApply(){ if (!rfOn() || !model) return; RF.base = RF.base || '/assets/'; rfEnv(); const st = S.style, ver = buildVer, jobs = [];
+  model.traverse(o=>{ if (o.userData.real && !o.userData.rfDone) jobs.push(o); });
+  const names = [...new Set(jobs.map(o=>RF_PICK[o.userData.real.k](st)))]; await Promise.all(names.map(rfLoad)); if (ver !== buildVer) return;
+  for (const o of jobs){ const r = o.userData.real, src = RF.cache[RF_PICK[r.k](st)]; if (!src || o.userData.rfDone) continue; o.userData.rfDone = 1;
+    if (r.k === 'sofa'){ const sw = r.sw, w = Math.min(sw, 2.6); rfHide(o, b=>b.min.x > -sw/2 - 0.05 && b.max.x < sw/2 + 0.05 && b.max.z < 1.12 && b.min.z > -0.05 && b.max.y > 0.12 && b.min.y < 1.0); o.add(rfFit(src, w, 1.0, 0, 0.06, 0, 0, RF_PICK.sofa(st))); }
+    else if (r.k === 'chair'){ o.children.forEach(c=>{ if (!c.userData.rf) c.visible = false; }); o.add(rfFit(src, 0.82, 0.86, 0, -0.42, 0, 0, RF_PICK.chair(st))); }
+    else if (r.k === 'plant'){ o.children.forEach(c=>{ if (!c.userData.rf && !c.userData.contact) c.visible = false; }); o.add(rfFit(src, 0.7*r.s, 0.7*r.s, 0, -0.35*r.s, 0, 1.25*r.s)); }
+    else if (r.k === 'pouf'){ o.children.forEach(c=>{ if (!c.userData.rf && !c.userData.contact) c.visible = false; }); o.add(rfFit(src, 0.62, 0.62, 0, -0.31)); } }
+  rfEnvSet();
+  if (typeof footprint === 'function'){ /* keep walk collisions in step with the new pieces */ } }
+/* tag the drawn pieces the real models replace */
+{ const plant0 = KIT.plant; KIT.plant = function(g, x, z, s){ const p = new THREE.Group(); p.position.set(x, 0, z); g.add(p); plant0(p, 0, 0, s); p.userData.real = {k:'plant', s:s || 1}; };
+  const sofa0 = KIT.sofa; KIT.sofa = function(len, dep){ const g = sofa0.call(KIT, len, dep); if (!g) return g; const sw = Math.min(2.7, len-0.7), st = STYLES[S.style];
+    if (!(st.sect && dep >= 3.6)) g.userData.real = {k:'sofa', sw};
+    g.children.forEach(c=>{ if (c.isGroup && !c.userData.real && Math.abs(c.position.z - 1.75) < 0.01) c.userData.real = {k:'chair'}; });
+    return g; }; }
 
 /* ===================== reading pipeline ===================== */
 function msg(el, text, cls){ const m = $(el); if (!m) return; m.textContent = text; m.className = 'msg' + (cls?' '+cls:''); }
