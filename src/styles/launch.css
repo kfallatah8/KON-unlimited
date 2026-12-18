@@ -843,3 +843,86 @@ html body main .rv-proof-list b { font-size: clamp(2rem, 1.4rem + 1.9vw, 3.2rem)
   .re-raas-steps { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) { .re-raas-note::before, .re-raas-note::after { display: none; } }
+
+/* ── Round 16: one golden rhythm for the whole site ──
+   Every space comes from one scale, each step φ (1.618) times the last, from a 1rem base:
+   g0 .382 · g1 .618 · g2 1 · g3 1.618 · g4 2.618 · g5 4.236 · g6 6.854 (rem).
+   Sections breathe g5 on phones up to g6 on wide screens; heads use g3 inside and g5/g4 below;
+   cards pad g4/g3; headings sit on a 1.382 line, display type on body × φ² … φ^2.5. */
+:root {
+  --g0: 0.382rem; --g1: 0.618rem; --g2: 1rem; --g3: 1.618rem; --g4: 2.618rem; --g5: 4.236rem; --g6: 6.854rem;
+  --sec: clamp(var(--g5), 2.4rem + 4.2vw, var(--g6));
+  --lx-h2: clamp(2.06rem, 1.3rem + 2.7vw, 3.62rem); /* phones ≈ body × φ^1.5, wide ≈ body × φ^2.7 */
+}
+html body main .rv-h2 { font-size: var(--lx-h2); }
+main .band { padding-block: var(--sec) !important; }
+main .band > .wrap > :last-child, main .band > .wrap > :last-child > :last-child { margin-bottom: 0 !important; }
+main .rv-head { margin: 0 auto var(--g5) !important; gap: 0 !important; }
+main .rv-head .rv-eyebrow, main .band .wrap > .rv-eyebrow { margin: 0 0 var(--g3) !important; }
+main .rv-head .rv-h2 { margin-block: 0 !important; line-height: 1.382; padding-bottom: 0.06em; }
+:root[lang='en'] main .rv-head .rv-h2 { line-height: 1.2; }
+main .rv-head .rv-h2 + * { margin-top: var(--g3) !important; }
+main .rv-head + * { margin-top: 0 !important; }
+main .rv-lede, main .re-lede { line-height: 1.75; max-width: 38rem; }
+
+/* team: equal cards on one inner rhythm (mark, role, name, line) */
+main .lx-members { gap: var(--g3) !important; }
+main .lx-member { gap: var(--g3) !important; padding: var(--g4) var(--g3) !important; border-radius: var(--g3) !important; justify-content: flex-start; }
+main .lx-member > div { display: flex; flex-direction: column; align-items: center; gap: var(--g1); }
+main .lx-member .lx-role, main .lx-member h3, main .lx-member .lx-mb { margin: 0 !important; }
+main .lx-member .lx-mb { line-height: 1.75; }
+
+/* «نصنع القيمة من لا قيمة»: title, label and list share one centred column; numbers keep their own column */
+main .lx-purpose { max-width: 40rem !important; margin: var(--g6) auto 0 !important; padding: 0 !important; display: flex !important; flex-direction: column; align-items: center; }
+main .lx-seal { margin: 0 0 var(--g3) !important; padding-block: 0.08em 0.22em; line-height: 1.45 !important; }
+main .lx-purpose-k { margin: 0 0 var(--g3) !important; }
+main .lx-purpose ol { width: 100%; margin: 0; }
+main .lx-purpose li { display: grid !important; grid-template-columns: var(--g4) minmax(0, 1fr) var(--g4); align-items: center; gap: 0 !important; padding-block: var(--g2) !important; text-align: center; }
+main .lx-purpose li span { width: auto !important; justify-self: start; }
+
+/* steps on solution pages: never squeezed, never cut */
+main .lx-psteps .lx-steps { margin-top: var(--g4) !important; gap: var(--g4) var(--g3) !important; }
+main .lx-rules { display: flex !important; flex-wrap: wrap; justify-content: center; gap: var(--g1) var(--g3) !important; margin-top: var(--g5) !important; }
+main .lx-rules li { display: inline-flex; align-items: center; gap: var(--g1); padding: var(--g1) var(--g3) !important; border: 1px solid var(--lx-hair); border-radius: 999px; line-height: 1.5 !important; }
+main .lx-rules li::before { position: static !important; margin: 0 !important; flex: none; }
+
+/* real estate studio on the same rhythm */
+main .re-panels { margin-top: 0 !important; gap: var(--g6) !important; }
+main .re-panel { gap: var(--g5) !important; }
+main .re-chips { margin-top: var(--g3) !important; gap: var(--g1) !important; }
+main .re-go { margin-top: var(--g4) !important; }
+main .re-raas-steps, main .re-price-grid { gap: var(--g3) !important; }
+main .re-raas-steps li, main .re-price { padding: var(--g4) var(--g3) !important; }
+main .re-raas-note, main .re-pnote { margin-top: var(--g4) !important; }
+main .re-raas + .re-prices.band { padding-top: 0 !important; }
+main .re-raas.band { padding-bottom: var(--sec) !important; }
+
+@media (max-width: 1100px) {
+  main .lx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  main .re-panel { gap: var(--g4) !important; }
+}
+@media (max-width: 700px) {
+  main .rv-head { margin-bottom: var(--g4) !important; }
+  main .rv-head .rv-eyebrow, main .band .wrap > .rv-eyebrow { margin-bottom: var(--g2) !important; }
+  main .rv-head .rv-h2 + * { margin-top: var(--g2) !important; }
+  main .lx-members { gap: var(--g2) !important; }
+  main .lx-member { padding: var(--g3) var(--g2) !important; gap: var(--g2) !important; }
+  main .lx-purpose { margin-top: var(--g5) !important; }
+  main .lx-steps { grid-template-columns: minmax(0, 1fr) !important; gap: var(--g4) !important; }
+  main .lx-rules { flex-direction: column; align-items: center; }
+  main .re-panels { gap: var(--g5) !important; }
+  main .re-panel { gap: var(--g3) !important; }
+  main .re-raas-steps li, main .re-price { padding: var(--g3) var(--g2) !important; }
+}
+@media (min-width: 1101px) { main .lx-members > li { flex: 0 0 calc(25% - var(--g3) * 3 / 4) !important; } }
+main .lx-purpose { padding-top: var(--g5) !important; margin-top: var(--g5) !important; }
+@media (max-width: 700px) {
+  main .lx-members { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--g1) !important; }
+  main .lx-members > li:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - var(--g1) / 2); justify-self: center; width: 100%; }
+  main .lx-member { padding: var(--g3) var(--g1) !important; gap: var(--g1) !important; border-radius: var(--g2) !important; }
+  main .lx-member > div { gap: var(--g0); }
+  main .lx-member h3 { font-size: 1.12rem !important; }
+  main .lx-member .lx-mb { font-size: 0.84rem !important; line-height: 1.65; }
+  main .lx-purpose { padding-top: var(--g4) !important; margin-top: var(--g4) !important; }
+}
+@media (min-width: 701px) and (max-width: 1100px) { main .lx-steps > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; max-width: 50%; } }
