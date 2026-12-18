@@ -3,6 +3,9 @@
 // Prices: Atlas per-plot rent is khalid's (5 SAR/plot/month, billed yearly); the other tiers are the
 // proposed ones from the Atlas strategy doc, to confirm with khalid before launch.
 
+import type { LiveCopy } from '../components/ReLive'
+import type { LandCopy } from '../components/LandLive'
+
 export type ReIcon = 'walk' | 'ar' | 'qr' | 'phone' | 'pin' | 'ruler' | 'setback' | 'build' | 'layers' | 'search' | 'doc' | 'film'
 export type ReId = 'apt' | 'land' | 'map'
 
@@ -12,7 +15,8 @@ export interface RePanel {
   t: string
   b: string
   chips: { i: ReIcon; t: string }[]
-  go: { t: string; href?: string } // no href = opens the live 3D viewer in place
+  go: { t: string; href?: string } // no href = opens the panel's live tool in place
+  alt?: { t: string; href: string } // a second, quieter link
   legend?: { c: string; t: string }[]
   note?: string
 }
@@ -31,7 +35,10 @@ export interface ReCopy {
   title: string
   lede: string
   panels: RePanel[]
-  live: { hint: string; plan: string; model: string; furn: string; close: string; loading: string }
+  live: LiveCopy & { loading: string }
+  landLive: LandCopy
+  embed: { title: string; loading: string; close: string }
+  raas: { k: string; title: string; lede: string; steps: { t: string; b: string }[]; note: string }
   priceK: string
   priceTitle: string
   prices: RePrice[]
@@ -70,7 +77,8 @@ export const reAr: ReCopy = {
         { i: 'setback', t: 'الارتدادات' },
         { i: 'build', t: 'حجم البناء المسموح' },
       ],
-      go: { t: 'جرّبها في أطلس كُن', href: `${ATLAS}/#mine` },
+      go: { t: 'جرّب أرضك هنا' },
+      alt: { t: 'ارفع كروكي أرضك في أطلس كُن', href: `${ATLAS}/#mine` },
     },
     {
       id: 'map',
@@ -83,7 +91,8 @@ export const reAr: ReCopy = {
         { i: 'doc', t: 'تقرير قطعة PDF' },
         { i: 'film', t: 'فيديو سينمائي للمخطط' },
       ],
-      go: { t: 'افتح الخريطة التفاعلية', href: ATLAS },
+      go: { t: 'افتح الخريطة هنا' },
+      alt: { t: 'افتحها بشاشة كاملة', href: ATLAS },
       legend: [
         { c: '#5cc2b2', t: 'متاحة' },
         { c: '#e3d3a6', t: 'محجوزة' },
@@ -99,6 +108,41 @@ export const reAr: ReCopy = {
     furn: 'الأثاث',
     close: 'رجوع للفيديو',
     loading: 'نجهّز المجسّم',
+    walk: 'ادخل الشقة',
+    stopWalk: 'اطلع برّا',
+    walkHint: 'جولة داخل الشقة، اضغط «اطلع برّا» للرجوع',
+    m2: 'م²',
+    rooms: { living: 'الصالة', kitchen: 'المطبخ والطعام', master: 'غرفة النوم الرئيسية', bed: 'غرفة النوم', bath: 'دورة مياه', bath2: 'دورة مياه', balcony: 'البلكونة' },
+  },
+  landLive: {
+    hint: 'غيّر الأرقام وشوف البناء يتشكّل',
+    close: 'رجوع للفيديو',
+    w: 'عرض الواجهة',
+    d: 'العمق',
+    floors: 'عدد الأدوار',
+    front: 'الارتداد الأمامي',
+    side: 'الارتداد الجانبي والخلفي',
+    area: 'مساحة الأرض',
+    foot: 'مسطّح الدور',
+    gfa: 'إجمالي مسطحات البناء',
+    cover: 'نسبة التغطية',
+    height: 'الارتفاع',
+    m: 'م',
+    m2: 'م²',
+    note: 'أرقام استرشادية، والاشتراطات النهائية من البلدية',
+  },
+  embed: { title: 'خريطة أطلس كُن التفاعلية', loading: 'نفتح الخريطة', close: 'رجوع للفيديو' },
+  raas: {
+    k: 'تدفع على النتيجة',
+    title: 'ما ندفّعك على وعود',
+    lede: 'نربط أتعابنا بنتيجة نتفق عليها كتابة قبل ما نبدأ. نبني الأداة، نشغّلها معك، ونتحاسب على اللي يتحقق',
+    steps: [
+      { t: 'نجرّب على مشروعك', b: 'المجسّم الأول مجانًا، تشوف النتيجة قبل أي التزام' },
+      { t: 'نتفق على المقياس', b: 'عقد مكتوب يحدد النتيجة ومؤشرها وطريقة قياسها قبل البداية' },
+      { t: 'نشغّل ونقيس', b: 'المجسّمات والخريطة تشتغل، وكل طلب يوصلك يتسجّل في لوحة المالك' },
+      { t: 'تدفع على اللي تحقق', b: 'جزء من الأتعاب على كل موعد مؤهل مع مشتري يتم فعلًا، بسعر نتفق عليه كتابة' },
+    ],
+    note: 'ما ناخذ نسبة من قيمة البيع، ونشتغل جنب الوسيط المرخّص مو بداله',
   },
   priceK: 'التسعيرات',
   priceTitle: 'واضحة من أول يوم',
@@ -141,7 +185,8 @@ export const reEn: ReCopy = {
         { i: 'setback', t: 'Setbacks' },
         { i: 'build', t: 'Buildable volume' },
       ],
-      go: { t: 'Try it in KON Atlas', href: `${ATLAS}/#mine` },
+      go: { t: 'Try your land here' },
+      alt: { t: 'Upload your land sketch in KON Atlas', href: `${ATLAS}/#mine` },
     },
     {
       id: 'map',
@@ -154,7 +199,8 @@ export const reEn: ReCopy = {
         { i: 'doc', t: 'Plot report as PDF' },
         { i: 'film', t: 'Cinematic plan video' },
       ],
-      go: { t: 'Open the interactive map', href: ATLAS },
+      go: { t: 'Open the map here' },
+      alt: { t: 'Open it full screen', href: ATLAS },
       legend: [
         { c: '#5cc2b2', t: 'Available' },
         { c: '#e3d3a6', t: 'Reserved' },
@@ -163,7 +209,30 @@ export const reEn: ReCopy = {
       note: 'Demo with sample data',
     },
   ],
-  live: { hint: 'Drag to turn, pinch to zoom', plan: 'Sketch', model: '3D', furn: 'Furniture', close: 'Back to the video', loading: 'Preparing the model' },
+  live: {
+    hint: 'Drag to turn, pinch to zoom', plan: 'Sketch', model: '3D', furn: 'Furniture', close: 'Back to the video', loading: 'Preparing the model',
+    walk: 'Step inside', stopWalk: 'Step out', walkHint: 'A walk through the home. Tap “Step out” to return', m2: 'm²',
+    rooms: { living: 'Living room', kitchen: 'Kitchen and dining', master: 'Master bedroom', bed: 'Bedroom', bath: 'Bathroom', bath2: 'Bathroom', balcony: 'Balcony' },
+  },
+  landLive: {
+    hint: 'Change the numbers and watch the building take shape', close: 'Back to the video',
+    w: 'Frontage', d: 'Depth', floors: 'Floors', front: 'Front setback', side: 'Side and rear setback',
+    area: 'Land area', foot: 'Floor plate', gfa: 'Total built area', cover: 'Coverage', height: 'Height', m: 'm', m2: 'm²',
+    note: 'Indicative figures. Final rules come from the municipality',
+  },
+  embed: { title: 'KON Atlas interactive map', loading: 'Opening the map', close: 'Back to the video' },
+  raas: {
+    k: 'Pay on results',
+    title: 'You don’t pay for promises',
+    lede: 'Our fees are tied to a result we agree in writing before we start. We build the tool, run it with you, and settle on what is achieved',
+    steps: [
+      { t: 'We try it on your project', b: 'The first model is free, so you see the result before any commitment' },
+      { t: 'We agree the measure', b: 'A written contract sets the result, its indicator and how it is measured before day one' },
+      { t: 'We run and measure', b: 'The models and the map go to work, and every request lands in the owner dashboard' },
+      { t: 'You pay for what happened', b: 'Part of the fee is per qualified meeting with a buyer that actually takes place, at a price agreed in writing' },
+    ],
+    note: 'We take no percentage of the sale price, and we work beside your licensed broker, not instead of them',
+  },
   priceK: 'Pricing',
   priceTitle: 'Clear from day one',
   prices: [
