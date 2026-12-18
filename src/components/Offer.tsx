@@ -1,0 +1,90 @@
+// Round 19: the core offer. KON as the company's external development department, monthly.
+// Order follows the value equation: the dream outcome (title), the anchor (cost in-house vs KON),
+// what arrives every month, three sizes, then risk reversal (guarantee), the budget bonus and one CTA.
+import { offer } from '../content/offer'
+import { useStore } from '../state/store'
+import { posthog } from '../lib/posthog'
+import { GemWay } from './Launch'
+
+const pad = (n: number) => String(n).padStart(2, '0')
+
+export function Offer() {
+  const lang = useStore((s) => s.lang)
+  const o = offer[lang]
+  const go = (tier: string) => posthog.capture('home_offer_cta', { tier, lang })
+  return (
+    <section id="offer" className="band of" aria-labelledby="of-title">
+      <div className="wrap">
+        <GemWay />
+        <header className="rv-head" data-reveal>
+          <p className="rv-eyebrow">{o.k}</p>
+          <h2 id="of-title" className="rv-h2 of-title"><span>{o.title[0]}</span><span className="of-title-2">{o.title[1]}</span></h2>
+          <p className="rv-lede">{o.lede}</p>
+        </header>
+
+        <div className="of-anchor" data-reveal>
+          {([o.anchor.them, o.anchor.us] as const).map((a, k) => (
+            <div key={a.k} className={`of-side${k ? ' is-us' : ''}`}>
+              <p className="of-side-k">{a.k}</p>
+              <h3>{a.t}</h3>
+              <ul>{a.rows.map((r) => <li key={r}>{r}</li>)}</ul>
+              <p className="of-total" dir="auto">{a.total}</p>
+              <p className="of-note">{a.note}</p>
+            </div>
+          ))}
+          <span className="of-vs" aria-hidden="true">VS</span>
+        </div>
+
+        <div className="of-stack" data-reveal>
+          <p className="of-k">{o.stackK}</p>
+          <ol>
+            {o.stack.map((s, k) => (
+              <li key={s.t}>
+                <span className="of-n" dir="ltr">{pad(k + 1)}</span>
+                <b>{s.t}</b>
+                <span>{s.b}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <p className="of-k of-k-c" data-reveal>{o.tiersK}</p>
+        <ul className="of-tiers">
+          {o.tiers.map((t, k) => (
+            <li key={t.n} className={`of-tier${t.hot ? ' is-hot' : ''}`} data-reveal style={{ transitionDelay: `${k * 80}ms` }}>
+              {t.hot && <span className="of-hot">{t.hot}</span>}
+              <p className="of-tier-n">{t.n}</p>
+              <p className="of-price"><b dir="ltr">{t.price}</b><span>{t.unit}</span></p>
+              <p className="of-for">{t.for}</p>
+              <ul>{t.list.map((x) => <li key={x}>{x}</li>)}</ul>
+              <p className="of-min">{t.min}</p>
+              <a href="#start" className={`of-go${t.hot ? ' is-hot' : ''}`} onClick={() => go(t.n)}>{o.cta}</a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="of-trust" data-reveal>
+          <div className="of-g">
+            <svg viewBox="0 0 48 48" aria-hidden="true" className="of-seal"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" fill="none" stroke="currentColor" strokeWidth="1.2" /><path d="M17 24l5 5 9-10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <div>
+              <p className="of-side-k">{o.guarantee.k}</p>
+              <h3>{o.guarantee.t}</h3>
+              <p>{o.guarantee.b}</p>
+            </div>
+          </div>
+          <div className="of-g">
+            <svg viewBox="0 0 48 48" aria-hidden="true" className="of-seal"><rect x="9" y="12" width="30" height="28" rx="3" fill="none" stroke="currentColor" strokeWidth="1.2" /><path d="M9 20h30M17 8v8M31 8v8M18 29h12M24 23v12" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg>
+            <div>
+              <p className="of-side-k">{o.bonus.k}</p>
+              <h3>{o.bonus.t}</h3>
+              <p>{o.bonus.b}</p>
+            </div>
+          </div>
+        </div>
+
+        <p className="of-seats" data-reveal>{o.seats}</p>
+        <p className="of-fine">{o.fine}</p>
+      </div>
+    </section>
+  )
+}

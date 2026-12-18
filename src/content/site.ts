@@ -235,8 +235,8 @@ const ar = {
 
   // khalid 2026-11-10: 30 minutes (matches his Calendly event), limited number each month.
   offer: {
-    eyebrow: 'جلستك الأولى',
-    title: 'صورة أوضح لمشروعك، في جلسة وحدة',
+    eyebrow: 'جلسة القرار · مجانًا',
+    title: 'نشوف معك وين ربحك، في 30 دقيقة',
     lede: 'مع ++خبير أول++ من فريقنا، تطلع وانت عارف **من وين تبدأ، وليه**، حتى لو ما اشتغلنا مع بعض بعدها',
     includes: [
       'جلسة تشخيص مركّزة، 30 دقيقة',
@@ -746,8 +746,8 @@ const en: Content = {
   },
 
   offer: {
-    eyebrow: 'The offer',
-    title: 'A clearer picture of your business, in one session',
+    eyebrow: 'The decision session · Free',
+    title: 'Where your profit is, in 30 minutes',
     lede: 'With a ++senior advisor++ from our team. You leave knowing **where to start, and why**, even if we never work together after',
     includes: [
       'A focused 30-minute diagnosis session',

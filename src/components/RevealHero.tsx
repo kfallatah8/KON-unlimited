@@ -88,7 +88,7 @@ export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
           <Hint r={r} />
         </div>
       </div>
-      <a href="#doors" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
+      <a href="#offer" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
     </section>
   )
 }
