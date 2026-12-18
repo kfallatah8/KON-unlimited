@@ -2422,6 +2422,132 @@ function decoRooms(){ const st = STYLES[S.style]; if (!st.deco || !ceilG) return
   for (const r of S.rooms){ if (r.hidden || r.area < 9) continue; if (!['living','majlis','master','bedroom'].includes(r.type)) continue;
     if (st.deco === 'classic') chandelier(ceilG, r.cx, S.wallH, r.cz, r.area > 16 ? 0.42 : 0.32); else rattanPendant(ceilG, r.cx, S.wallH, r.cz, r.area > 16 ? 0.32 : 0.25); } }
 
+/* ===================== Fitted kitchens and bathrooms «تجهيزات المطبخ والحمّام» =====================
+   Replaces the plain kitchen / bathroom kits: shaker or flat doors with handles and plinth, veined quartz worktop,
+   tiled backsplash, induction hob + oven + hood, undermount sink and gooseneck tap, under-cabinet LED, island with stools.
+   Bathrooms: floating vanity with vessel basin and wall tap, backlit mirror, tiled wet wall, wall-hung WC, rain shower, niche, towels.
+   Every finish follows the chosen interior style. Geometry stays light (boxes and cylinders), so phones keep their frame rate. */
+const fshade = (hex,f)=>{ const n=parseInt(hex.slice(1),16); return 'rgb('+[n>>16,n>>8&255,n&255].map(v=>Math.round(Math.min(255,v*f))).join(',')+')'; };
+const FIT = {m:null, st:''};
+const FIT_P = {
+  warm:   {cab:'#e7dfd2', cabIn:'#d9d0c2', hdl:'steel', top:'white', spl:'subway', splC:'#f3efe8', bwall:'marble', shaker:false},
+  grey:   {cab:'#5c636a', cabIn:'#4d535a', hdl:'black', top:'white', spl:'slab',   splC:'#d9d9d6', bwall:'dark',   shaker:false},
+  modern: {cab:'#f1ede6', cabIn:'#e3ded6', hdl:'brass', top:'white', spl:'herring',splC:'#ece7df', bwall:'marble', shaker:false},
+  classic:{cab:'#ece2cf', cabIn:'#ddd1bb', hdl:'gold',  top:'cream', spl:'marble', splC:'#efe6d6', bwall:'marble', shaker:true},
+  najdi:  {cab:'#b98d62', cabIn:'#a57c54', hdl:'black', top:'cream', spl:'zellige',splC:'#c9774f', bwall:'terra',  shaker:true},
+  boho:   {cab:'#c7a57c', cabIn:'#b69467', hdl:'brass', top:'cream', spl:'zellige',splC:'#5f8b84', bwall:'zellige',shaker:false},
+  minimal:{cab:'#2c2e31', cabIn:'#232527', hdl:'black', top:'dark',  spl:'slab',   splC:'#4a4c4f', bwall:'dark',   shaker:false},
+};
+function fitP(){ return FIT_P[S.style] || FIT_P.warm; }
+function fitMats(){ const st = STYLES[S.style] || {}, P = fitP(); if (FIT.m && FIT.st === S.style) return FIT.m; FIT.st = S.style;
+  const std = o=>new THREE.MeshStandardMaterial(o), lin = c=>{ const k = new THREE.Color(c); if (st.lin) k.convertSRGBToLinear(); return k; };
+  if (!FIT.m) FIT.m = {cab:std({roughness:.55}), cabIn:std({roughness:.7}), plinth:std({color:'#1d1e20', roughness:.8}),
+    hdl:std({roughness:.3, metalness:.9}), top:std({roughness:.16, envMapIntensity:1.1}), spl:std({roughness:.28, envMapIntensity:.9}),
+    bglass:std({color:'#0b0c0e', roughness:.07, metalness:.35, envMapIntensity:1.2}), ring:new THREE.MeshBasicMaterial({color:'#3a3d42'}),
+    led:new THREE.MeshBasicMaterial({color:'#fff2d6'}), sinkIn:std({color:'#8e9295', roughness:.32, metalness:.85}), sinkDeep:std({color:'#55595c', roughness:.4, metalness:.8}),
+    bwall:std({roughness:.22, envMapIntensity:.9}), niche:std({roughness:.4}), towel:std({color:'#f3efe7', roughness:1}),
+    towel2:std({roughness:1}), soap:std({color:'#2f3a33', roughness:.25, transparent:true, opacity:.9}), seat:std({roughness:.8})};
+  const m = FIT.m, H = {steel:['#c5c8cb',.32], black:['#1c1d1f',.45], brass:['#b08d57',.3], gold:['#c9a45c',.25]}[P.hdl];
+  m.cab.color.copy(lin(P.cab)); m.cabIn.color.copy(lin(P.cabIn)); m.hdl.color.copy(lin(H[0])); m.hdl.roughness = H[1];
+  m.top.map = quartzTex(P.top); m.top.color.set('#ffffff'); m.spl.map = splashTex(P.spl, P.splC); m.spl.color.set('#ffffff');
+  m.bwall.map = bathWallTex(P.bwall, st); m.bwall.color.set('#ffffff'); m.niche.color.copy(lin(P.bwall==='dark' ? '#2a2c2f' : '#d8d2c8'));
+  m.towel.map = weaveTex(); m.towel2.map = weaveTex(); m.towel2.color.copy(lin(st.accent || '#b08d62')); m.seat.color.copy(lin(st.fabric2 || '#cdbb9f'));
+  [m.top, m.spl, m.bwall, m.towel, m.towel2].forEach(x=>x.needsUpdate = true);
+  return m; }
+function fitCanvas(key, N, draw, rep){ if (texCache[key]) return texCache[key]; const c = document.createElement('canvas'); c.width = c.height = N; draw(c.getContext('2d'), N);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; texCache[key] = t; return t; }
+function veins(x, N, col, n, seed){ let s = seed; const r = ()=>(s = s*16807 % 2147483647)/2147483647;
+  x.save(); x.filter = 'blur(1.2px)'; x.lineCap = 'round'; x.lineJoin = 'round';
+  for (let k=0;k<n;k++){ x.strokeStyle = col; x.lineWidth = 0.8 + r()*2.2; x.globalAlpha = 0.1 + r()*0.22; x.beginPath(); let px = r()*N, py = -20, dx = (r()-0.5)*6; x.moveTo(px, py);
+    while (py < N+20){ dx = dx*0.7 + (r()-0.5)*7; const nx = px + dx*4, ny = py + 30 + r()*40; x.quadraticCurveTo(px + dx*6, (py+ny)/2, nx, ny); px = nx; py = ny; } x.stroke();
+    if (r() < 0.5){ x.globalAlpha *= 0.5; x.lineWidth = 0.6; x.beginPath(); x.moveTo(px - 40, N*r()); x.quadraticCurveTo(px, N*r(), px + 50, N*r()); x.stroke(); } }
+  x.restore(); x.globalAlpha = 1; }
+function quartzTex(kind){ return fitCanvas('qz_'+kind, 512, (x,N)=>{ const base = {white:'#f2efea', cream:'#efe5d2', dark:'#34363a'}[kind];
+  x.fillStyle = base; x.fillRect(0,0,N,N); let s = 9; const r = ()=>(s = s*16807 % 2147483647)/2147483647;
+  for (let i=0;i<6000;i++){ x.fillStyle = kind==='dark' ? `rgba(255,255,255,${r()*0.06})` : `rgba(90,80,70,${r()*0.05})`; x.fillRect(r()*N, r()*N, 1.5, 1.5); }
+  x.save(); x.translate(N/2,N/2); x.rotate(0.5); x.translate(-N/2,-N/2); veins(x, N, kind==='dark' ? '#d8d6d2' : kind==='cream' ? '#b8955a' : '#8c8f94', 7, 3); x.restore(); }); }
+function splashTex(kind, col){ return fitCanvas('sp_'+kind+col, 512, (x,N)=>{ let s = 21; const r = ()=>(s = s*16807 % 2147483647)/2147483647, sh = fshade;
+  if (kind==='subway' || kind==='zellige'){ // 1 texture = 0.6 m: 4 tiles across (15 cm), 8 rows (7.5 cm)
+    x.fillStyle = kind==='zellige' ? sh(col,0.75) : '#e6e1d9'; x.fillRect(0,0,N,N); const tw = N/4, th = N/8;
+    for (let j=0;j<8;j++) for (let i=-1;i<5;i++){ const ox = (j%2) ? tw/2 : 0, px = i*tw+ox, py = j*th; const f = kind==='zellige' ? 0.82 + r()*0.3 : 0.97 + r()*0.05;
+      const g = x.createLinearGradient(px, py, px+tw, py+th); g.addColorStop(0, sh(col, f*1.06)); g.addColorStop(1, sh(col, f*0.94)); x.fillStyle = g; x.fillRect(px+2, py+2, tw-4, th-4);
+      x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(px+4, py+4, tw-8, 3); } }
+  else if (kind==='herring'){ x.fillStyle = '#d6d0c6'; x.fillRect(0,0,N,N); const w = N/16, l = N/4;
+    for (let j=-2;j<10;j++) for (let i=-2;i<10;i++){ const cx = i*l, cy = j*l + (i%2)*l/2; x.save(); x.translate(cx, cy); x.rotate(Math.PI/4 * ((i+j)%2 ? 1 : -1)); x.fillStyle = sh(col, 0.96 + r()*0.06); x.fillRect(-l/2+1, -w/2+1, l-2, w-2); x.restore(); } }
+  else { x.fillStyle = col; x.fillRect(0,0,N,N); for (let i=0;i<5000;i++){ x.fillStyle = `rgba(0,0,0,${r()*0.05})`; x.fillRect(r()*N, r()*N, 1.5, 1.5); }
+    veins(x, N, kind==='marble' ? '#b8955a' : '#9a9a98', kind==='marble' ? 6 : 3, 7); } }); }
+function bathWallTex(kind, st){ return fitCanvas('bw_'+kind+S.style, 512, (x,N)=>{ let s = 33; const r = ()=>(s = s*16807 % 2147483647)/2147483647;
+  if (kind==='zellige' || kind==='terra'){ const col = kind==='terra' ? '#c9825c' : '#7aa39a', n = 6, t = N/n; x.fillStyle = fshade(col, 0.7); x.fillRect(0,0,N,N);
+    for (let j=0;j<n;j++) for (let i=0;i<n;i++){ const g = x.createRadialGradient(i*t+t*0.4, j*t+t*0.4, 2, i*t+t/2, j*t+t/2, t*0.75), f = 0.85 + r()*0.28; g.addColorStop(0, fshade(col, f*1.12)); g.addColorStop(1, fshade(col, f*0.9)); x.fillStyle = g; x.fillRect(i*t+2, j*t+2, t-4, t-4); } return; }
+  const base = kind==='dark' ? (st.dtile || '#3d4044') : '#f1efeb'; x.fillStyle = base; x.fillRect(0,0,N,N);
+  for (let i=0;i<5000;i++){ x.fillStyle = kind==='dark' ? `rgba(255,255,255,${r()*0.04})` : `rgba(80,80,80,${r()*0.04})`; x.fillRect(r()*N, r()*N, 1.5, 1.5); }
+  if (kind==='marble') veins(x, N, '#8f9297', 8, 5);
+  x.fillStyle = kind==='dark' ? 'rgba(0,0,0,.35)' : 'rgba(0,0,0,.08)'; x.fillRect(0, N/2-1, N, 2); x.fillRect(0, N-2, N, 2); x.fillRect(N-2, 0, 2, N); }); } // 1 texture = 1.2 m: 60x120 cm large-format tiles
+/* a flat panel on the wall with texture repeated every `rep` metres */
+function fitPanel(g, w, h, mat, x, y, z, rep){ const geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv; for (let i=0;i<uv.count;i++) uv.setXY(i, uv.getX(i)*w/rep, uv.getY(i)*h/rep);
+  const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.receiveShadow = true; g.add(o); return o; }
+/* row of doors on a carcass face: x0..x1, centre y, height h, face z; handle at hp ('top' | 'bottom') */
+function fitDoors(g, x0, x1, y, h, z, hp, dw){ const m = fitMats(), P = fitP(), L = x1 - x0; if (L < 0.2) return; const n = Math.max(1, Math.round(L/(dw||0.5))), w = L/n;
+  for (let i=0;i<n;i++){ const cx = x0 + w*(i+0.5); boxAt(g, w-0.006, h-0.006, 0.02, m.cab, cx, y, z+0.01);
+    if (P.shaker && h > 0.3){ boxAt(g, w-0.15, h-0.15, 0.012, m.cabIn, cx, y, z+0.022); }
+    const hy = hp==='top' ? y + h/2 - 0.06 : y - h/2 + 0.06, hw = Math.min(0.32, w*0.55); boxAt(g, hw, 0.012, 0.022, m.hdl, cx, hy, z+0.038); } }
+function fitTap(g, x, z, y0, r){ const m = M; cylAt(g, 0.022, 0.05, m.chrome, x, y0+0.025, z); cylAt(g, 0.012, 0.3, m.chrome, x, y0+0.18, z);
+  const arc = new THREE.Mesh(new THREE.TorusGeometry(r||0.09, 0.011, 8, 18, Math.PI), m.chrome); arc.position.set(x, y0+0.33, z+(r||0.09)); arc.rotation.y = Math.PI/2; g.add(arc);
+  cylAt(g, 0.014, 0.05, m.chrome, x, y0+0.31, z+2*(r||0.09)); boxAt(g, 0.012, 0.012, 0.07, m.chrome, x+0.035, y0+0.08, z); }
+
+/* base + wall cabinets; opts: {hob:x, sink:x} local positions on this run */
+KIT.counter = function(len, depth, o){ const g = new THREE.Group(), m = fitMats(); if (len < 0.8) return null; o = o || {};
+  const L = len, x0 = -L/2, x1 = L/2;
+  boxAt(g, L, 0.1, 0.52, m.plinth, 0, 0.05, 0.26);                       // recessed plinth
+  boxAt(g, L, 0.76, 0.56, m.cabIn, 0, 0.48, 0.28);                       // carcass
+  if (o.hob !== undefined){ fitDoors(g, x0, o.hob-0.3, 0.48, 0.76, 0.56, 'top'); fitDoors(g, o.hob+0.3, x1, 0.48, 0.76, 0.56, 'top');
+    boxAt(g, 0.6, 0.6, 0.02, m.bglass, o.hob, 0.42, 0.57); boxAt(g, 0.6, 0.12, 0.02, m.cab, o.hob, 0.8, 0.57); boxAt(g, 0.46, 0.014, 0.025, M.steel, o.hob, 0.68, 0.6); // oven
+    boxAt(g, 0.5, 0.02, 0.012, m.led, o.hob, 0.8, 0.582); }
+  else fitDoors(g, x0, x1, 0.48, 0.76, 0.56, 'top');
+  boxAt(g, L+0.02, 0.03, 0.62, m.top, 0, 0.875, 0.31);   // quartz worktop
+  fitPanel(g, L, 0.6, m.spl, 0, 1.19, 0.004, 0.6);                        // backsplash
+  // wall cabinets with a gap for the hood
+  const uy = 1.85, uh = 0.7, segs = o.hob !== undefined ? [[x0, o.hob-0.32],[o.hob+0.32, x1]] : [[x0, x1]];
+  for (const [a,b] of segs){ if (b - a < 0.25) continue; const cx = (a+b)/2, w = b-a; boxAt(g, w, uh, 0.33, m.cabIn, cx, uy, 0.165); fitDoors(g, a, b, uy, uh, 0.33, 'bottom');
+    boxAt(g, w-0.08, 0.008, 0.02, m.led, cx, uy-uh/2-0.004, 0.29); }        // under-cabinet LED strip
+  if (o.hob !== undefined){ const hx = o.hob; boxAt(g, 0.6, 0.006, 0.52, m.bglass, hx, 0.893, 0.3);  // induction hob
+    for (const [a,b,rr] of [[-0.14,-0.11,.09],[0.14,-0.11,.07],[-0.14,0.12,.07],[0.14,0.12,.09]]){ const ring = new THREE.Mesh(new THREE.RingGeometry(rr-0.008, rr, 32), m.ring); ring.rotation.x = -Math.PI/2; ring.position.set(hx+a, 0.8975, 0.3+b); g.add(ring); }
+    boxAt(g, 0.62, 0.06, 0.5, M.steel, hx, 1.62, 0.25, 0, 0.01); boxAt(g, 0.3, S.wallH-1.7, 0.26, M.steel, hx, (1.65+S.wallH-0.05)/2, 0.13); boxAt(g, 0.5, 0.006, 0.3, m.led, hx, 1.588, 0.3); }
+  if (o.sink !== undefined){ const sx = o.sink; boxAt(g, 0.56, 0.006, 0.42, m.sinkIn, sx, 0.892, 0.32); boxAt(g, 0.5, 0.004, 0.36, m.sinkDeep, sx, 0.894, 0.33); fitTap(g, sx, 0.09, 0.89, 0.1); }
+  return g; };
+KIT.kitchen = function(len, dep){ const g = new THREE.Group(), m = fitMats(), fl = len >= 2.4 ? 0.9 : 0, cl = len - 0.05 - fl;
+  const hob = cl >= 1.5 ? cl*0.2 : undefined, sink = cl >= 1.5 ? -cl*0.22 : 0; const c = KIT.counter(cl, 0.6, {hob, sink}); if (!c) return null; c.position.x = fl/2; g.add(c);
+  if (fl){ const fx = -len/2+0.45; boxAt(g, 0.86, 2.15, 0.66, M.steel, fx, 1.075, 0.34, 0, 0.02); boxAt(g, 0.86, 0.006, 0.01, M.dark, fx, 1.35, 0.672);  // fridge-freezer
+    for (const sg of [-1,1]) boxAt(g, 0.018, 0.5, 0.03, M.chrome, fx + sg*0.025 + (sg>0?0.02:-0.02), sg>0 ? 1.65 : 1.05, 0.69); boxAt(g, 0.86, S.wallH-2.22, 0.62, m.cab, fx, (2.18+S.wallH-0.04)/2, 0.32); }
+  if (dep >= 3.9 && len >= 3.2){ const iw = Math.min(2.2, len-1.6), iz = 2.1;     // island with waterfall top and stools
+    boxAt(g, iw, 0.1, 0.8, m.plinth, 0, 0.05, iz); boxAt(g, iw, 0.78, 0.86, m.cab, 0, 0.49, iz, 0, 0.01); boxAt(g, iw+0.06, 0.04, 1.0, m.top, 0, 0.9, iz+0.05);
+    for (const sg of [-1,1]) boxAt(g, 0.04, 0.88, 1.0, m.top, sg*(iw/2+0.01), 0.44, iz+0.05);
+    const n = Math.max(2, Math.floor(iw/0.6)); for (let i=0;i<n;i++){ const x = -iw/2 + iw*(i+0.5)/n, z = iz+0.78; cylAt(g, 0.19, 0.06, m.seat, x, 0.66, z); cylAt(g, 0.018, 0.62, M.metal, x, 0.32, z); cylAt(g, 0.17, 0.015, M.metal, x, 0.008, z); const t = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.008, 6, 24), M.metal); t.rotation.x = Math.PI/2; t.position.set(x, 0.3, z); g.add(t); }
+    for (const sg of [-1,1]){ const x = sg*iw*0.25; cylAt(g, 0.004, 0.9, M.dark, x, S.wallH-0.45, iz); cylAt(g, 0.13, 0.2, M.metal, x, S.wallH-1.0, iz, 0.03); boxAt(g, 0.16, 0.01, 0.16, m.led, x, S.wallH-1.1, iz); } }
+  return g; };
+KIT.bath = function(len, dep){ const g = new THREE.Group(), m = fitMats(), mm = M, vw = Math.min(1.1, Math.max(0.6, len*0.38)), vx = -len/2 + vw/2 + 0.05;
+  fitPanel(g, len, Math.min(2.4, S.wallH-0.2), m.bwall, 0, Math.min(2.4, S.wallH-0.2)/2, 0.004, 1.2);         // tiled wet wall
+  boxAt(g, vw, 0.42, 0.48, m.cab, vx, 0.6, 0.25, 0, 0.008); boxAt(g, vw-0.02, 0.006, 0.01, m.cabIn, vx, 0.6, 0.493);   // floating vanity + drawer line
+  boxAt(g, vw, 0.025, 0.5, m.top, vx, 0.825, 0.25); cylAt(g, 0.19, 0.12, mm.ceramic, vx, 0.9, 0.27, 0.15); cylAt(g, 0.16, 0.005, m.sinkIn, vx, 0.958, 0.27);  // vessel basin
+  boxAt(g, 0.022, 0.022, 0.2, mm.chrome, vx, 1.08, 0.1); cylAt(g, 0.025, 0.03, mm.chrome, vx, 1.08, 0.012);           // wall spout
+  cylAt(g, 0.03, 0.17, m.soap, vx + vw/2 - 0.12, 0.92, 0.12); cylAt(g, 0.008, 0.05, mm.chrome, vx + vw/2 - 0.12, 1.02, 0.12);
+  if (vw >= 0.8) cylAt(g, 0.05, 0.14, mm.pot, vx - vw/2 + 0.12, 0.91, 0.12);
+  boxAt(g, vw*0.6, 0.012, 0.012, mm.chrome, vx, 0.72, 0.52); boxAt(g, vw*0.32, 0.36, 0.03, m.towel, vx - vw*0.1, 0.55, 0.53, 0, 0.012); // towel rail on the vanity
+  const mw = Math.min(0.8, vw-0.1), mh = 0.85; boxAt(g, mw+0.04, mh+0.04, 0.01, m.led, vx, 1.55, 0.006); boxAt(g, mw, mh, 0.02, mm.mirror, vx, 1.55, 0.018); realMirror(g, mw-0.03, mh-0.03, vx, 1.55, 0.03); // backlit mirror
+  const tx = vx + vw/2 + 0.42; if (tx + 0.3 < len/2){ boxAt(g, 0.37, 0.36, 0.54, mm.ceramic, tx, 0.42, 0.29, 0, 0.12); boxAt(g, 0.36, 0.03, 0.5, mm.ceramic, tx, 0.615, 0.29, 0, 0.012); // wall-hung WC
+    boxAt(g, 0.22, 0.14, 0.012, mm.chrome, tx, 1.05, 0.01); boxAt(g, 0.1, 0.12, 0.014, mm.white, tx-0.05, 1.05, 0.016); boxAt(g, 0.1, 0.12, 0.014, mm.white, tx+0.05, 1.05, 0.016);
+    cylAt(g, 0.06, 0.11, m.towel, tx + 0.32, 0.75, 0.06); }
+  const sw = 0.9; if (len >= vw + 0.95 + sw && dep >= 0.9){ const sx = len/2 - sw/2;
+    boxAt(g, sw, 0.03, 0.9, mm.ceramic, sx, 0.015, 0.45); boxAt(g, 0.6, 0.004, 0.04, m.sinkIn, sx, 0.033, 0.75);       // tray + linear drain
+    const gl = new THREE.Mesh(new THREE.BoxGeometry(0.01, 1.95, 0.9), M.glass); gl.position.set(sx-sw/2, 1.0, 0.45); g.add(gl); const gl2 = new THREE.Mesh(new THREE.BoxGeometry(sw*0.55, 1.95, 0.01), M.glass); gl2.position.set(sx + sw*0.22, 1.0, 0.9); g.add(gl2);
+    boxAt(g, 0.012, 1.95, 0.012, m.hdl, sx-sw/2, 1.0, 0.9); boxAt(g, sw*0.55, 0.012, 0.012, m.hdl, sx + sw*0.22, 1.98, 0.9);  // profiles
+    boxAt(g, 0.02, 0.02, 0.32, mm.chrome, sx, 2.12, 0.16); boxAt(g, 0.26, 0.012, 0.26, mm.chrome, sx, 2.105, 0.34);      // rain head
+    cylAt(g, 0.035, 0.03, mm.chrome, sx+0.2, 1.1, 0.012); boxAt(g, 0.012, 0.012, 0.08, mm.chrome, sx+0.2, 1.1, 0.04);    // mixer
+    boxAt(g, 0.5, 0.3, 0.012, m.niche, sx, 1.35, 0.008); boxAt(g, 0.5, 0.012, 0.1, m.top, sx, 1.205, 0.05);              // niche
+    cylAt(g, 0.028, 0.16, mm.white, sx-0.12, 1.29, 0.05); cylAt(g, 0.028, 0.14, m.soap, sx-0.04, 1.28, 0.05); }
+  else if (len >= vw + 1.4){ const hx = len/2 - 0.35; for (let i=0;i<5;i++) boxAt(g, 0.5, 0.012, 0.012, mm.chrome, hx, 0.8+i*0.18, 0.06); boxAt(g, 0.44, 0.55, 0.03, m.towel2, hx, 1.05, 0.08, 0, 0.012); } // heated towel rail
+  return g; };
+
 /* ===================== reading pipeline ===================== */
 function msg(el, text, cls){ const m = $(el); if (!m) return; m.textContent = text; m.className = 'msg' + (cls?' '+cls:''); }
 function runRead(noDeskew){
