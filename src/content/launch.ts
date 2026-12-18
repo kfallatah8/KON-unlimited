@@ -64,7 +64,7 @@ const ar: LaunchCopy = {
   doorsLede: 'اختر الباب اللي يشبهك، وكمّل من هناك',
   doorsNav: 'الحلول',
   nav: [
-    { href: '#/tools', label: 'الأدوات' },
+    { href: '#offer', label: 'العرض' },
     { href: '#work', label: 'أعمالنا' },
     { href: '#approach', label: 'طريقتنا' },
     { href: '#team', label: 'الفريق' },
@@ -465,7 +465,7 @@ const en: LaunchCopy = {
   doorsLede: 'Pick the door that fits you and read on from there',
   doorsNav: 'Solutions',
   nav: [
-    { href: '#/tools', label: 'Tools' },
+    { href: '#offer', label: 'Offer' },
     { href: '#work', label: 'Work' },
     { href: '#approach', label: 'Approach' },
     { href: '#team', label: 'Team' },
