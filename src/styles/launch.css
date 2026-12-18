@@ -1346,3 +1346,32 @@ html body main .rv-head .rv-lede { max-width: 30rem; }
 }
 main .of .of-stack ol, main .of .of-stack li { border: 0 !important; }
 main .of .of-stack ol { row-gap: 0.4rem; }
+
+/* =====================================================================
+   Round 26: the diamond you can turn (concept branches, src/liveGem.ts).
+   The canvas sits exactly on the still (same fit, drift and mask) and only
+   paints the stone, so the hand-over from the photograph is invisible.
+   ===================================================================== */
+.hx-gem {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+  object-fit: contain; object-position: 50% 40%;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0) scale(1.06);
+  animation: hxDrift 24s ease-in-out 2.6s infinite alternate;
+  transition: opacity 1.2s cubic-bezier(.4, 0, .2, 1), transform 1.2s cubic-bezier(.2, .7, .1, 1);
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%);
+}
+.hx-gem.is-live { opacity: 1; }
+@media (max-width: 700px) {
+  .hx-gem { object-fit: cover; object-position: 50% 30%; -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); }
+}
+.hx-turn {
+  position: absolute; inset-inline: 0; top: 21%; margin: 0; z-index: 1; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+  font-size: 0.78rem; letter-spacing: 0.04em; color: var(--lx-brass, #c6b386);
+  opacity: 0; transform: translateY(6px); transition: opacity 1.6s ease, transform 1.6s ease;
+}
+.hx-turn i { width: 1.6rem; height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+.hx-turn.is-on { opacity: 0.78; transform: none; transition-delay: 1.2s; }
+@media (max-width: 700px) { .hx-turn { top: 14%; font-size: 0.74rem; } }
+@media (prefers-reduced-motion: reduce) { .hx-gem, .hx-turn { display: none; } }
