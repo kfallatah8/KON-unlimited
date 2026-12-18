@@ -260,21 +260,22 @@ function loop(t) {
   if (V.grow) { const e = (t - V.grow) / 1000; const sy = (d, len) => Math.max(0.001, ease(Math.max(0, Math.min(1, (e - d) / len)))); V.b.walls.scale.y = sy(0.5, 0.8); V.b.house.scale.y = sy(1.0, 1.2); V.b.green.scale.y = sy(1.9, 0.7); V.dirty = true; if (e > 2.8) V.grow = 0; }
   if (V.tw) { const k = Math.min(1, (t - V.tw.s) / V.tw.ms), e = ease(k); V.camera.position.lerpVectors(V.tw.p0, V.tw.p1, e); V.controls.target.lerpVectors(V.tw.t0, V.tw.t1, e); if (k >= 1) V.tw = null; V.dirty = true; }
   if (V.play) { V.hour += 0.03; if (V.hour > 19.6) V.hour = 5.2; const r = V.el.querySelector('#v3Time'); r && (r.value = V.hour); applySun(Math.round(V.hour * 100) % 24 === 0); }
-  if (V.controls.update() || V.controls.autoRotate) V.dirty = true;
-  if (V.dirty) { V.dirty = false; V.renderer.render(V.scene, V.camera); }
+  if (V.in) V.in.update(t);
+  if (V.controls.enabled && (V.controls.update() || V.controls.autoRotate)) V.dirty = true;
+  if (V.dirty) { V.dirty = false; V.renderer.render(V.in ? V.in.scene : V.scene, V.camera); }
 }
-function size() { if (!V) return; const w = V.el.clientWidth, h = V.el.clientHeight; V.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOB() ? 2 : 2)); V.renderer.setSize(w, h, false); V.camera.aspect = w / h; V.camera.fov = w < h ? 58 : 42; V.camera.updateProjectionMatrix(); V.dirty = true; }
+function size() { if (!V) return; const w = V.el.clientWidth, h = V.el.clientHeight; V.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOB() ? 2 : 2)); V.renderer.setSize(w, h, false); V.camera.aspect = w / h; V.camera.fov = w < h ? 58 : 42; V.camera.updateProjectionMatrix(); if (V.in) V.in.setFov(); V.dirty = true; }
 async function snap() {
   const btn = V.el.querySelector('#v3Shot'); btn.disabled = true; btn.textContent = 'نجهّز الصورة…'; await new Promise(r => setTimeout(r, 60));
   const r = V.renderer, old = r.getPixelRatio(), w0 = V.el.clientWidth, h0 = V.el.clientHeight, port = h0 > w0; let done = null, res = '';
   for (const [w, h] of port ? [[2160, 3840], [1440, 2560], [1080, 1920]] : [[3840, 2160], [2560, 1440], [1920, 1080]]) {
-    try { const max = r.capabilities.maxTextureSize; if (Math.max(w, h) > max) continue; r.setPixelRatio(1); r.setSize(w, h, false); V.camera.aspect = w / h; V.camera.updateProjectionMatrix(); const d = V.b.dims.visible; V.b.dims.visible = false; r.render(V.scene, V.camera); V.b.dims.visible = d;
+    try { const max = r.capabilities.maxTextureSize; if (Math.max(w, h) > max) continue; r.setPixelRatio(1); r.setSize(w, h, false); V.camera.aspect = w / h; V.camera.updateProjectionMatrix(); const d = V.b.dims.visible; V.b.dims.visible = false; r.render(V.in ? V.in.scene : V.scene, V.camera); V.b.dims.visible = d;
       const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(r.domElement, 0, 0); if (r.getContext().isContextLost()) continue;
       const px = g.getImageData(w >> 1, h >> 1, 1, 1).data; if (px[3] === 0) continue;
-      const u = h / 2160 * (port ? 0.6 : 1); g.fillStyle = 'rgba(4,22,24,.62)'; g.fillRect(0, h - 150 * u, w, 150 * u); g.fillStyle = '#fff'; g.textAlign = 'right'; g.direction = 'rtl'; g.font = `700 ${58 * u}px "Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif`; g.fillText(V.spec.title, w - 60 * u, h - 82 * u); g.font = `400 ${36 * u}px "IBM Plex Sans Arabic",system-ui,sans-serif`; g.fillStyle = '#bfeee6'; g.fillText(V.spec.sub || '', w - 60 * u, h - 34 * u); g.textAlign = 'left'; g.fillStyle = '#D6C08F'; g.font = `600 ${40 * u}px "Readex Pro",system-ui,sans-serif`; g.fillText('أطلس كُن', 60 * u, h - 82 * u); g.font = `400 ${26 * u}px system-ui,sans-serif`; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('تصوّر استرشادي', 60 * u, h - 38 * u);
+      const u = h / 2160 * (port ? 0.6 : 1); g.fillStyle = 'rgba(4,22,24,.62)'; g.fillRect(0, h - 150 * u, w, 150 * u); g.fillStyle = '#fff'; g.textAlign = 'right'; g.direction = 'rtl'; g.font = `700 ${58 * u}px "Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif`; g.fillText(V.spec.title, w - 60 * u, h - 82 * u); g.font = `400 ${36 * u}px "IBM Plex Sans Arabic",system-ui,sans-serif`; g.fillStyle = '#bfeee6'; g.fillText(V.in ? 'تصميم داخلي ' + V.inName() : (V.spec.sub || ''), w - 60 * u, h - 34 * u); g.textAlign = 'left'; g.fillStyle = '#D6C08F'; g.font = `600 ${40 * u}px "Readex Pro",system-ui,sans-serif`; g.fillText('أطلس كُن', 60 * u, h - 82 * u); g.font = `400 ${26 * u}px system-ui,sans-serif`; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('تصوّر استرشادي', 60 * u, h - 38 * u);
       done = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.93)); res = `${w}×${h}`; if (done) break; } catch (e) { /* try the next size */ }
   }
-  r.setPixelRatio(old); size(); V.renderer.render(V.scene, V.camera);
+  r.setPixelRatio(old); size(); V.renderer.render(V.in ? V.in.scene : V.scene, V.camera);
   btn.disabled = false; btn.textContent = 'صورة 4K';
   if (!done) { V.toast('تعذر تجهيز الصورة على هذا الجهاز'); return; }
   const file = new File([done], `atlas-${(V.spec.file || 'plot')}.jpg`, { type: 'image/jpeg' });
@@ -282,7 +283,7 @@ async function snap() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(done); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); V.toast(`نزّلنا الصورة بدقة ${res}`);
   V.lastShot = res;
 }
-export function close() { if (!V) return; cancelAnimationFrame(V.raf); removeEventListener('resize', size); removeEventListener('keydown', V.key); V.controls.dispose(); V.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { ['map', 'bumpMap', 'roughnessMap'].forEach(k => m[k] && m[k].dispose()); m.dispose(); }); }); palm.fg = palm.tm = palm.fm = tree.lm = null; if (V.envRT) V.envRT.dispose(); V.pmrem.dispose(); V.renderer.dispose(); V.renderer.forceContextLoss(); V.el.hidden = true; V.el.innerHTML = ''; document.body.classList.remove('v3d-on'); V = null; }
+export function close() { if (!V) return; if (V.in) { V.in.dispose(); V.in = null; } cancelAnimationFrame(V.raf); removeEventListener('resize', size); removeEventListener('keydown', V.key); V.controls.dispose(); V.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { ['map', 'bumpMap', 'roughnessMap'].forEach(k => m[k] && m[k].dispose()); m.dispose(); }); }); palm.fg = palm.tm = palm.fm = tree.lm = null; if (V.envRT) V.envRT.dispose(); V.pmrem.dispose(); V.renderer.dispose(); V.renderer.forceContextLoss(); V.el.hidden = true; V.el.innerHTML = ''; document.body.classList.remove('v3d-on'); V = null; }
 
 export function open(spec, api = {}) {
   if (V) close();
@@ -290,7 +291,10 @@ export function open(spec, api = {}) {
   const isCom = spec.kind === 'com' || (spec.floors || 2) >= 3.5;
   el.innerHTML = `<canvas id="v3Canvas"></canvas>
     <div class="v3-top"><div class="v3-ttl glass"><b>${esc(spec.title)}</b><span>${esc(spec.sub)}</span></div><button class="v3-x glass" id="v3X" aria-label="إغلاق">✕</button></div>
-    <div class="v3-views glass">${[['hero', 'المنظور'], ['front', 'الواجهة'], ['yard', 'من الشارع'], ['top', 'علوي'], ['back', 'الخلف']].map(v => `<button data-v3v="${v[0]}">${v[1]}</button>`).join('')}<button id="v3Tour">جولة</button></div>
+    <div class="v3-views glass">${[['hero', 'المنظور'], ['front', 'الواجهة'], ['yard', 'من الشارع'], ['top', 'علوي'], ['back', 'الخلف']].map(v => `<button data-v3v="${v[0]}">${v[1]}</button>`).join('')}<button id="v3Tour">جولة</button>${isCom ? '' : '<button id="v3In" class="v3-inbtn">من الداخل</button>'}</div>
+    <div class="v3-in glass" hidden><div class="v3-row"><span class="v3-l">الديكور</span><div class="chips" id="v3InStyles"></div></div><div class="v3-row"><span class="v3-l">الغرف</span><div class="chips" id="v3InRooms"></div></div>
+      <div class="v3-row v3-act"><button class="btn p s" id="v3InTour">▶ جولة داخلية</button><button class="chip" id="v3InDoll">مقطع علوي</button><button class="chip" id="v3InShot">صورة 4K</button><button class="chip" id="v3InOut">الخارج</button></div>
+      <p class="v3-note">اسحب للنظر حولك، واضغط على الأرضية للمشي. توزيع وأثاث استرشادي يوضح الإمكانية، وليس تصميماً معتمداً.</p></div><div class="v3-fade"></div>
     <div class="v3-bar glass">
       <div class="v3-row"><span class="v3-l">الوقت</span><b id="v3Clock"></b><input type="range" id="v3Time" min="5" max="20.5" step="0.1" aria-label="الوقت"><button class="chip" id="v3Play">يوم كامل</button></div>
       <div class="v3-row"><span class="v3-l">الطراز</span><div class="chips">${Object.entries(STYLES).map(([k, s]) => `<button class="chip" data-v3s="${k}">${s.name}</button>`).join('')}</div></div>
@@ -324,6 +328,21 @@ export function open(spec, api = {}) {
   el.querySelector('#v3Dims').onclick = () => { V.showDims = !V.showDims; V.b.dims.visible = V.showDims; V.dirty = true; mark(); if (V.showDims) flyTo('top'); };
   el.querySelector('#v3Shot').onclick = snap;
   el.querySelector('#v3Tg').onclick = () => el.classList.toggle('v3-min');
+  const inBtn = el.querySelector('#v3In'); if (inBtn) {
+    const box = el.querySelector('.v3-in'), q = s => el.querySelector(s); let mod = null;
+    const markIn = () => { if (!V.in) return; box.querySelectorAll('[data-ins]').forEach(b => b.classList.toggle('on', b.dataset.ins === V.in.style)); box.querySelectorAll('[data-inr]').forEach(b => b.classList.toggle('on', b.dataset.inr === V.in.room && V.in.mode !== 'doll')); q('#v3InDoll').classList.toggle('on', V.in.mode === 'doll'); q('#v3InTour').textContent = V.in.tour ? '❚❚ إيقاف الجولة' : '▶ جولة داخلية'; };
+    const leave = () => { if (!V.in) return; V.in.dispose(); V.in = null; box.hidden = true; el.classList.remove('v3-inside'); size(); applySun(false); const [p, t] = shot('front'); camera.position.copy(p); controls.target.copy(t); camera.up.set(0, 1, 0); camera.lookAt(t); flyTo('hero', 1600); };
+    inBtn.onclick = async () => { if (V.in) return; inBtn.textContent = 'نجهّز الداخل…'; try { mod = mod || await import('./interior.js?v=' + (new URL(import.meta.url).searchParams.get('v') || '1')); } catch (e) { inBtn.textContent = 'من الداخل'; V.toast('تعذر تحميل المعاينة الداخلية'); return; } inBtn.textContent = 'من الداخل'; if (!V || V.in) return; stopTour(); V.play = false;
+      q('#v3InStyles').innerHTML = Object.entries(mod.ISTYLES).map(([k, s]) => `<button class="chip" data-ins="${k}">${s.name}</button>`).join(''); q('#v3InRooms').innerHTML = mod.ROOMS.map(r => `<button class="chip" data-inr="${r[0]}">${r[1]}</button>`).join('');
+      const names = Object.fromEntries(Object.entries(mod.ISTYLES).map(([k, s]) => [k, s.name])); V.inName = () => names[V.in.style];
+      V.in = mod.enter(V, { fw: V.b.L.fw, fd: V.b.L.fd, seed: Math.round(V.b.L.area), style: V.inStyle || ({ white: 'modern', warm: 'boho', dark: 'classic' })[V.style], mobile: MOB(), toast: V.toast, onRoom: markIn, onTour: markIn, onMode: markIn });
+      box.hidden = false; el.classList.add('v3-inside'); el.classList.remove('v3-min'); V.dirty = true; V.in.startTour(); markIn();
+      box.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { V.inStyle = b.dataset.ins; V.in.setStyle(b.dataset.ins); markIn(); });
+      box.querySelectorAll('[data-inr]').forEach(b => b.onclick = () => { V.in.goRoom(b.dataset.inr); markIn(); }); };
+    q('#v3InTour').onclick = () => { if (!V.in) return; V.in.tour ? V.in.stopTour() : V.in.startTour(); markIn(); };
+    q('#v3InDoll').onclick = () => { if (!V.in) return; V.in.mode === 'doll' ? V.in.goRoom(V.in.room === 'hall' ? 'living' : V.in.room || 'living', true) : V.in.doll(true); markIn(); };
+    q('#v3InShot').onclick = snap; q('#v3InOut').onclick = leave;
+  }
   V.key = e => { if (e.key === 'Escape') close(); }; addEventListener('keydown', V.key); addEventListener('resize', size);
   V.raf = requestAnimationFrame(loop);
   return V;
