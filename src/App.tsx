@@ -1175,14 +1175,14 @@ export default function App() {
         ) : (
           <>
             <RevealHero />
-            <RevealProof />
-            <KonOffer />
             <RevealDoors />
             {staged && (
               <>
-                <RevealWork />
                 <RevealMethod />
+                <RevealProof />
+                <RevealWork />
                 <Team />
+                <KonOffer />
                 <RevealFounder />
                 <Start />
                 {EDITION === 'b' && <RevealFinale />}

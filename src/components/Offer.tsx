@@ -22,19 +22,7 @@ export function Offer() {
           <p className="rv-lede">{o.lede}</p>
         </header>
 
-        <div className="of-anchor" data-reveal>
-          {([o.anchor.them, o.anchor.us] as const).map((a, k) => (
-            <div key={a.k} className={`of-side${k ? ' is-us' : ''}`}>
-              <p className="of-side-k">{a.k}</p>
-              <h3>{a.t}</h3>
-              <ul>{a.rows.map((r) => <li key={r}>{r}</li>)}</ul>
-              <p className="of-total" dir="auto">{a.total}</p>
-              <p className="of-note">{a.note}</p>
-            </div>
-          ))}
-          <span className="of-vs" aria-hidden="true">VS</span>
-        </div>
-
+        {/* Round 23: the in-house cost comparison (o.anchor) is kept in the copy but no longer shown: the page doesn't argue */}
         <div className="of-stack" data-reveal>
           <p className="of-k">{o.stackK}</p>
           <ol>
@@ -83,7 +71,7 @@ export function Offer() {
           </div>
         </div>
 
-        <p className="of-seats" data-reveal>{o.seats}</p>
+        {/* Round 23: the limited-seats line (o.seats) is kept in the copy, not shown: no scarcity pressure */}
         <p className="of-fine">{o.fine}</p>
       </div>
     </section>

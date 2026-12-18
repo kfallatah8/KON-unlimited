@@ -1244,3 +1244,76 @@ html body main :is(.lx-door-go, .of-seal, .door-mark) svg, html body main svg.do
 @media (prefers-reduced-motion: reduce) { .hx-vid { display: none; } }
 .hx-media.is-morph picture { opacity: 0; }
 .hx-media picture { transition: opacity 1.4s cubic-bezier(.4, 0, .2, 1); }
+/* Round 22: a slower, silkier hand-over from the last frame to the 4K still */
+.hx-vid, .hx-media picture { transition-duration: 2.2s; transition-timing-function: cubic-bezier(.45, 0, .2, 1); }
+/* the still appears instantly under the opaque last frame, then the video dissolves away: no dip in brightness */
+.hx-media picture { transition: none; }
+
+/* =====================================================================
+   Round 23: calm, old money. Nothing argues, nothing glows for attention.
+   Muted teal and brass, slower motion, more air between every idea.
+   ===================================================================== */
+:root {
+  --lx-champ: #8cc9bd;          /* sage teal: the same hue, without the neon */
+  --lx-champ-hi: #cfe7e1;
+  --lx-brass: #c6b386;
+  --lx-ivory: #ece9e1;          /* warm ivory instead of cold white */
+  --lx-mute: #a3b3ae;
+  --lx-hair: rgba(214, 204, 176, 0.1);
+  --lx-hair-2: rgba(214, 204, 176, 0.18);
+  --gl-bd: rgba(220, 210, 184, 0.11);
+  --gl-bg: linear-gradient(160deg, rgba(236, 233, 225, 0.05) 0%, rgba(236, 233, 225, 0.014) 45%, rgba(2, 16, 18, 0.32) 100%);
+  --gl-teal-bg: linear-gradient(160deg, rgba(140, 201, 189, 0.09) 0%, rgba(140, 201, 189, 0.025) 45%, rgba(2, 16, 18, 0.34) 100%);
+  --gl-teal-bd: rgba(140, 201, 189, 0.24);
+  --gl-gold-bg: linear-gradient(160deg, rgba(198, 179, 134, 0.1) 0%, rgba(198, 179, 134, 0.025) 45%, rgba(2, 16, 18, 0.34) 100%);
+  --gl-gold-bd: rgba(198, 179, 134, 0.36);
+  --sec: clamp(6rem, 4rem + 7vw, 11rem);
+}
+/* labels speak in brass, quietly; no glowing dots */
+html body .rv-eyebrow, html body .rv-kicker, html body .lx-role, html body .of-side-k, html body .lx-purpose-k { color: var(--lx-brass) !important; letter-spacing: 0.02em; }
+:root[lang='en'] body :is(.rv-eyebrow, .rv-kicker) { letter-spacing: 0.18em; }
+.rv-eyebrow::before { background: var(--lx-brass) !important; box-shadow: none !important; }
+.rv-kicker::before { background: linear-gradient(90deg, var(--lx-brass), transparent) !important; }
+:root[dir='rtl'] .rv-kicker::before { background: linear-gradient(-90deg, var(--lx-brass), transparent) !important; }
+html body main :is(p, li) { color: inherit; }
+html body main .rv-lede, html body main .rv-sub { color: #c3ccc8; max-width: 36rem; margin-inline: auto; }
+.rv-t1 { color: #aeb9b5 !important; }
+.rv-key, html body main .of-title-2 { color: var(--lx-champ-hi) !important; }
+
+/* one rhythm of air: sections breathe, heads sit further from their content */
+main .band, .rv-proof, main section.band { padding-block: var(--sec) !important; }
+html body main .rv-head { margin-bottom: clamp(3rem, 2rem + 3vw, 5.5rem) !important; }
+html body main .rv-h2 { font-weight: 300 !important; letter-spacing: -0.005em; }
+:root[lang='en'] body main .rv-h2 { font-weight: 400 !important; }
+
+/* buttons: brass hairline, ivory words, no glow; the one primary action is filled in soft ivory */
+html body .btn-primary { background: rgba(236, 233, 225, 0.92) !important; color: #0b1514 !important; box-shadow: none !important; transition: background 0.6s var(--ease), transform 0.6s var(--ease) !important; }
+html body .btn-primary span { color: #0b1514 !important; }
+html body .btn-primary:hover { background: #fff !important; transform: translateY(-1px); }
+html body .of-go { border-color: rgba(198, 179, 134, 0.38); }
+html body .of-go:hover, html body .of-go:focus-visible { background: rgba(198, 179, 134, 0.08); border-color: var(--lx-brass); }
+html body .of-go.is-hot { background: rgba(236, 233, 225, 0.92); color: #0b1514; }
+html body .of-hot { background: transparent !important; color: var(--lx-brass) !important; border: 1px solid rgba(198, 179, 134, 0.45); }
+html body main .of-tier.is-hot { box-shadow: var(--gl-sh) !important; }
+html body main :is(.of-side.is-us, .rv-promise, .tl-result) { box-shadow: var(--gl-sh) !important; }
+
+/* light under the page: lower, warmer, like lamplight in a large room */
+body::before {
+  background:
+    radial-gradient(40vmax 30vmax at 14% 16%, rgba(60, 130, 120, 0.09), transparent 70%),
+    radial-gradient(36vmax 28vmax at 86% 64%, rgba(198, 179, 134, 0.06), transparent 70%),
+    radial-gradient(46vmax 26vmax at 50% 110%, rgba(140, 201, 189, 0.05), transparent 70%) !important;
+}
+
+/* motion: slower, shorter travel, nothing snaps */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] { transform: translate3d(0, 14px, 0); transition: opacity 1.8s cubic-bezier(.22, .61, .2, 1), transform 2s cubic-bezier(.22, .61, .2, 1) !important; }
+  [data-reveal].is-in { transform: none; }
+  .lx-door-grid > li, .of-tier, .lx-member { transition-duration: 0.9s !important; }
+  .lx-door-grid > li:hover, .lx-door-grid > li:focus-within { transform: translateY(-2px); }
+}
+/* the doors carry a brass mark, not a neon one */
+html body .door-mark { color: var(--lx-brass); }
+html body .lx-door-grid li:hover .door-mark { color: var(--lx-champ-hi); }
+/* the footer mark: polished stone, not neon */
+.kon-foot .kl-glass-top, .kon-foot svg { filter: saturate(0.45) brightness(0.92) contrast(1.04); }

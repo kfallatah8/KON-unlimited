@@ -23,9 +23,9 @@ export interface OfferCopy {
 }
 
 const ar: OfferCopy = {
-  k: 'العرض',
-  title: ['قسم تطوير كامل لشركتك', 'بدون ما توظّف أحد'],
-  lede: 'فريق بخبرة +11 قطاعًا يشتغل لك كل شهر كأنه داخل شركتك. انت تعتمد القرار، واحنا ننفّذ ونقيس',
+  k: 'العمل معنا',
+  title: ['نكون قسم التطوير', 'اللي يكبر مع شركتك'],
+  lede: 'نجلس معك، نفهم وش تحتاج، ونمشي معك كل شهر بهدوء. انت تعتمد القرار، واحنا ننفّذ ونقيس',
   anchor: {
     them: {
       k: 'لو بنيته داخل الشركة',
@@ -51,7 +51,7 @@ const ar: OfferCopy = {
     { t: 'إعلانات ومحتوى', b: 'صور وفيديو بالذكاء الاصطناعي كل شهر' },
     { t: 'تقرير أثر بالريال', b: 'كم وفّرنا لك، وكم زاد ربحك، وكم رجع لك على كل ريال' },
   ],
-  tiersK: 'اختر حجم قسمك',
+  tiersK: 'ثلاث طرق نمشي فيها معك',
   tiers: [
     {
       n: 'الأساس',
@@ -95,9 +95,9 @@ const ar: OfferCopy = {
 }
 
 const en: OfferCopy = {
-  k: 'The offer',
-  title: ['A full development department', 'without a single hire'],
-  lede: 'A team with experience in 11+ sectors works for you every month, as if it sat inside your company. You approve the decisions; we deliver and measure',
+  k: 'Work with us',
+  title: ['Your development department', 'that grows with your company'],
+  lede: 'We sit with you, understand what you need, and walk beside you every month, quietly. You make the call; we deliver and measure',
   anchor: {
     them: {
       k: 'Built in-house',
@@ -123,7 +123,7 @@ const en: OfferCopy = {
     { t: 'Ads and content', b: 'AI images and video every month' },
     { t: 'An impact report in riyals', b: 'What we saved, what we added, and the return on every riyal' },
   ],
-  tiersK: 'Choose the size of your department',
+  tiersK: 'Three ways to walk together',
   tiers: [
     { n: 'Core', price: '8,800', unit: 'SAR a month', for: 'To get your numbers in order and start right', list: ['4 hours with the founder', '20 team hours', '90-day plan and KPI dashboard', 'One quick win every quarter'], min: '3-month minimum' },
     { n: 'Growth', price: '18,500', unit: 'SAR a month', for: 'To grow fast without the chaos', list: ['8 hours with the founder', '50 team hours', 'Marketing, sales and operations', 'Ads and content every month'], min: '6-month minimum', hot: 'Recommended' },
