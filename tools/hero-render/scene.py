@@ -1,8 +1,9 @@
+import os
 # KON hero, photoreal: a piece of coal split open on black obsidian, a brilliant-cut diamond rising
 # out of it. Blender (bpy) + Cycles, CPU. Usage:
 #   python scene.py <out.png> <w> <h> <samples> [shot]
 # shot: desk (16:9, subject upper centre) | phone (9:16) | rough | half | cut (tier objects, transparent)
-import bpy, bmesh, math, sys, random
+import bpy, bmesh, math, sys, random, os
 from mathutils import Vector, Matrix
 
 out, W, H, S = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
@@ -38,7 +39,22 @@ def setin(node, key, val):
 # ── world: near-black teal with a faint vertical falloff ─────────────────────────────────────────
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
 wn = w.node_tree.nodes; bg = wn['Background']
-bg.inputs[0].default_value = (0.0004, 0.0025, 0.003, 1) if shot in ('desk', 'phone') else (0.05, 0.09, 0.09, 1); bg.inputs[1].default_value = 1.0
+bg.inputs[0].default_value = (0.0004, 0.0025, 0.003, 1) if shot in ('desk', 'phone', 'morph', 'morphp') else (0.05, 0.09, 0.09, 1); bg.inputs[1].default_value = 1.0
+# round 21: for the morph the camera still sees black, but light that has travelled through the stone
+# (ray depth >= 2) sees a soft studio dome, so the cut stays crisp white instead of black glass
+if shot in ('morph', 'morphp'):
+    wl = w.node_tree.links
+    wout = wn['World Output']
+    env = wn.new('ShaderNodeBackground')
+    tc = wn.new('ShaderNodeTexCoord'); sxyz = wn.new('ShaderNodeSeparateXYZ'); wl.new(tc.outputs['Generated'], sxyz.inputs[0])
+    ramp = wn.new('ShaderNodeValToRGB'); wl.new(sxyz.outputs['Z'], ramp.inputs[0])
+    ramp.color_ramp.elements[0].position = 0.42; ramp.color_ramp.elements[0].color = (0.004, 0.008, 0.009, 1)
+    ramp.color_ramp.elements[1].position = 0.75; ramp.color_ramp.elements[1].color = (0.62, 0.70, 0.70, 1)
+    wl.new(ramp.outputs['Color'], env.inputs['Color']); env.inputs['Strength'].default_value = float(os.environ.get('ENV', '1.0'))
+    lp = wn.new('ShaderNodeLightPath'); cmp = wn.new('ShaderNodeMath'); cmp.operation = 'GREATER_THAN'; cmp.inputs[1].default_value = 0.5
+    wl.new(lp.outputs['Transmission Depth'], cmp.inputs[0])
+    mix = wn.new('ShaderNodeMixShader'); wl.new(cmp.outputs[0], mix.inputs[0]); wl.new(bg.outputs[0], mix.inputs[1]); wl.new(env.outputs[0], mix.inputs[2])
+    wl.new(mix.outputs[0], wout.inputs['Surface'])
 
 # ── diamond: round brilliant (57 facets, simplified rings) ───────────────────────────────────────
 def brilliant(r=1.0):
@@ -135,6 +151,7 @@ def split_rock(seed, size, gap, tilt):
     return a, b
 
 objs = []
+MT = float(os.environ.get('MT', '0'))  # morph progress 0..1 for shot 'morph'
 TWIST = float(sys.argv[6]) if len(sys.argv) > 6 else -0.3
 if shot in ('desk', 'phone'):
     a, b = split_rock(3, (1.25, 1.05, 0.82), 0.55, 0.16)
@@ -143,6 +160,49 @@ if shot in ('desk', 'phone'):
     dia.location = (0.0, 0.02, 1.85); dia.rotation_euler = (math.radians(14), math.radians(-6), math.radians(11))
     for f in dia.data.polygons: f.use_smooth = False
     objs = [a, b, dia]
+elif shot in ('morph', 'morphp'):
+    from mathutils.bvhtree import BVHTree
+    ease = lambda x: x * x * x * (x * (x * 6 - 15) + 10)
+    t = ease(min(1, max(0, MT)))
+    C = Vector((0, 0.02, 1.45))
+    dia = brilliant(0.95); dia.data.materials.append(dm); dia.location = C
+    dia.rotation_euler = (math.radians(14), math.radians(-6), math.radians(11) - (1 - t) * 0.6)
+    for f in dia.data.polygons: f.use_smooth = False
+    bpy.context.view_layer.update()
+    dme = dia.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    mw = dia.matrix_world
+    bvh = BVHTree.FromPolygons([mw @ v.co for v in dme.vertices], [tuple(p.vertices) for p in dme.polygons])
+    r = rock('coal', 5, (1.22, 1.1, 1.04))
+    bpy.ops.object.modifier_apply(modifier='d'); bpy.ops.object.modifier_apply(modifier='d2')
+    r.location = C; r.rotation_euler.z = -(1 - t) * 0.6
+    bpy.context.view_layer.update()
+    rw = r.matrix_world; inv = rw.inverted()
+    k = min(1, t / 0.8)  # the stone has fully closed onto the cut at 82%
+    for v in r.data.vertices:
+        P = rw @ v.co
+        Q, _, _, _ = bvh.find_nearest(P)
+        v.co = inv @ P.lerp(Q * 1.004 + (Q - C) * 0.004, k)
+    r.data.update()
+    # coal clears into the diamond: dark stone -> glowing seams (pressure) -> transparent
+    m2 = cm.copy(); n2 = m2.node_tree.nodes; l2 = m2.node_tree.links
+    p2 = n2['Principled BSDF']
+    glow = math.sin(math.pi * min(1, t / 0.85)) ** 1.5
+    setin(p2, 'Emission Color', (0.3, 1.0, 0.9, 1))
+    ve = n2.new('ShaderNodeTexVoronoi'); ve.feature = 'DISTANCE_TO_EDGE'; ve.inputs['Scale'].default_value = 2.8
+    tc2 = n2.new('ShaderNodeTexCoord'); nz2 = n2.new('ShaderNodeTexNoise'); nz2.inputs['Scale'].default_value = 2.5
+    vm2 = n2.new('ShaderNodeVectorMath'); vm2.operation = 'MULTIPLY_ADD'; vm2.inputs[1].default_value = (0.35, 0.35, 0.35)
+    l2.new(nz2.outputs['Color'], vm2.inputs[0]); l2.new(tc2.outputs['Object'], vm2.inputs[2]); l2.new(vm2.outputs[0], ve.inputs['Vector'])
+    mr3 = n2.new('ShaderNodeMapRange'); mr3.inputs['From Min'].default_value = 0.0; mr3.inputs['From Max'].default_value = 0.016
+    mr3.inputs['To Min'].default_value = 2.6 * glow; mr3.inputs['To Max'].default_value = 0.0
+    l2.new(ve.outputs['Distance'], mr3.inputs['Value']); l2.new(mr3.outputs['Result'], p2.inputs['Emission Strength'])
+    tr = n2.new('ShaderNodeBsdfTransparent'); mx = n2.new('ShaderNodeMixShader')
+    clear = min(1, max(0, (t - 0.8) / 0.18))
+    mx.inputs['Fac'].default_value = clear
+    out_ = n2['Material Output']
+    l2.new(p2.outputs[0], mx.inputs[1]); l2.new(tr.outputs[0], mx.inputs[2]); l2.new(mx.outputs[0], out_.inputs[0])
+    r.data.materials.clear(); r.data.materials.append(m2)
+    r.name = 'coal'
+    if clear >= 0.999: bpy.data.objects.remove(r)
 elif shot == 'rough':
     TWIST = 0.0
     a, b = split_rock(5, (1.1, 0.95, 0.8), 0.0, 0.0)
@@ -153,7 +213,7 @@ elif shot == 'cut':
     dia = brilliant(1.0); dia.data.materials.append(dm); dia.rotation_euler = (math.radians(10), 0, 0.25); dia.location.z = 0.2
 
 # ── ground: black obsidian, slightly rippled, for reflections ────────────────────────────────────
-if shot in ('desk', 'phone'):
+if shot in ('desk', 'phone', 'morph', 'morphp'):
     bpy.ops.mesh.primitive_plane_add(size=240, location=(0, 0, -0.05))
     gr = bpy.context.active_object
     om, n, l = node_mat('obsidian'); p = n['Principled BSDF']
@@ -218,6 +278,12 @@ cd.dof.use_dof = True; cd.dof.aperture_fstop = 2.8
 if shot == 'desk':
     cd.lens = 62; cam.location = (0, -13.5, 2.6); look(cam, (0, 0, 1.3)); cd.dof.focus_distance = 13.6
     cd.shift_y = -0.06   # subject sits in the upper half, the headline below
+elif shot == 'morph':
+    cd.lens = 64; cam.location = (0, -13.5, 2.3); look(cam, (0, 0, 1.25)); cd.dof.focus_distance = 13.6
+    cd.shift_y = -0.02
+elif shot == 'morphp':
+    cd.lens = 62; cam.location = (0, -13.5, 2.4); look(cam, (0, 0, 1.3)); cd.dof.focus_distance = 13.6
+    cd.shift_y = -0.12
 elif shot == 'phone':
     cd.lens = 62; cam.location = (0, -13.5, 2.4); look(cam, (0, 0, 1.0)); cd.dof.focus_distance = 10.6
     cd.shift_y = -0.12

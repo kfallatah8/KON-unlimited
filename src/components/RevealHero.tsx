@@ -85,14 +85,39 @@ function HeroPhoto({ label }: { label: string }) {
     addEventListener('pointermove', on, { passive: true })
     return () => { removeEventListener('pointermove', on); cancelAnimationFrame(f) }
   }, [])
+  // the coal reforms around the diamond once, then the 4K still takes over
+  const vid = useRef<HTMLVideoElement>(null)
+  const [morph, setMorph] = useState(false)
+  const [done, setDone] = useState(false)
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    if (c?.saveData) return
+    setMorph(true)
+  }, [])
+  useEffect(() => {
+    const v = vid.current
+    if (!morph || !v) return
+    let gone = false
+    const bail = () => { if (!gone) { gone = true; setDone(true) } }
+    const t = setTimeout(() => { if (v.paused || v.currentTime === 0) bail() }, 4000)
+    v.play().catch(bail)
+    return () => { gone = true; clearTimeout(t) }
+  }, [morph])
+  useEffect(() => { if (done) { const t = setTimeout(() => setMorph(false), 1600); return () => clearTimeout(t) } }, [done])
   return (
-    <div ref={ref} className="hx-media" role="img" aria-label={label}>
+    <div ref={ref} className={'hx-media' + (morph && !done ? ' is-morph' : '')} role="img" aria-label={label}>
       <picture>
-        <source media="(max-width: 700px)" type="image/avif" srcSet="/hero/phone-1080.avif 1080w, /hero/phone-1440.avif 1440w" sizes="100vw" />
-        <source media="(max-width: 700px)" type="image/webp" srcSet="/hero/phone-1080.webp 1080w, /hero/phone-1440.webp 1440w" sizes="100vw" />
-        <source type="image/avif" srcSet="/hero/desk-1920.avif 1920w, /hero/desk-2880.avif 2880w, /hero/desk-3840.avif 3840w" sizes="100vw" />
-        <img src="/hero/desk-1920.webp" srcSet="/hero/desk-1920.webp 1920w, /hero/desk-2880.webp 2880w, /hero/desk-3840.webp 3840w" sizes="100vw" alt="" fetchPriority="high" decoding="async" width={3840} height={2160} />
+        <source type="image/avif" srcSet="/hero/desk-1920.avif 1920w, /hero/desk-2880.avif 2880w, /hero/desk-3840.avif 3840w" sizes="(max-width: 700px) 270vw, 100vw" />
+        <img src="/hero/desk-1920.webp" srcSet="/hero/desk-1920.webp 1920w, /hero/desk-2880.webp 2880w, /hero/desk-3840.webp 3840w" sizes="(max-width: 700px) 270vw, 100vw" alt="" fetchPriority="high" decoding="async" width={3840} height={2160} />
       </picture>
+      {morph && (
+        <video ref={vid} className={'hx-vid' + (done ? ' is-done' : '')} muted playsInline preload="auto" poster="/hero/morph-poster.webp" aria-hidden="true" tabIndex={-1}
+          onEnded={() => setDone(true)} onError={() => setDone(true)}>
+          <source src="/hero/morph.webm" type="video/webm" />
+          <source src="/hero/morph.mp4" type="video/mp4" />
+        </video>
+      )}
       <i className="hx-sweep" aria-hidden="true" />
     </div>
   )
