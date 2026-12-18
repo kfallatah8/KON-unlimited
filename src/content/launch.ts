@@ -61,7 +61,7 @@ export interface LaunchCopy {
 const ar: LaunchCopy = {
   doorsK: 'ادخل من بابك',
   doorsTitle: 'كل قطاع له قراءته',
-  doorsLede: 'اختر الباب اللي يشبهك، وكمّل من هناك',
+  doorsLede: 'اختر الباب اللي يشبه يومك، وبتلقى نفسك في أول سطر',
   doorsNav: 'الحلول',
   nav: [
     { href: '#offer', label: 'العمل معنا' },
@@ -426,7 +426,7 @@ const ar: LaunchCopy = {
   team: {
     eyebrow: 'الفريق',
     title: 'خبرة تمتد عبر +11 قطاعًا',
-    lede: 'كل واحد فينا جاي من الميدان، ونشتغل على مشروعك كأننا واحد',
+    lede: 'ما نجي نعلّمك شغلك. نجي نشوف معك اللي صعب يبان وانت داخله',
     members: [
       { name: 'فهد الشريف', role: 'العقار', b: 'أكثر من 20 سنة في العقار: دراسات أفضل استخدام، والمبيعات والتسويق العقاري', initials: 'ف' },
       { name: 'موسى البرناوي', role: 'الضيافة والسياحة', b: 'تشغيل المنتجعات والمرافق السياحية، الفنادق والاستثمار الفندقي، والمبيعات', initials: 'م' },
@@ -462,7 +462,7 @@ const ar: LaunchCopy = {
 const en: LaunchCopy = {
   doorsK: 'Find your door',
   doorsTitle: 'Every sector has its own reading',
-  doorsLede: 'Pick the door that fits you and read on from there',
+  doorsLede: 'Pick the door that looks like your day. You\'ll recognise yourself in the first line',
   doorsNav: 'Solutions',
   nav: [
     { href: '#offer', label: 'Work with us' },
@@ -827,7 +827,7 @@ const en: LaunchCopy = {
   team: {
     eyebrow: 'The team',
     title: 'Experience across 11+ sectors',
-    lede: 'Each of us comes from the field, and we work as one team on your business',
+    lede: 'We don\'t come to teach you your business. We come to see, with you, what is hard to see from inside it',
     members: [
       { name: 'Fahad Alsharif', role: 'Real estate', b: '20+ years in real estate: highest and best use studies, sales and marketing', initials: 'F' },
       { name: 'Mousa Albarnawi', role: 'Hospitality and tourism', b: 'Resort and tourism facility operations, hotels and hotel investment, sales', initials: 'M' },
