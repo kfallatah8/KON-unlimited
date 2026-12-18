@@ -90,15 +90,43 @@ function AtlasEmbed({ c, onClose }: { c: { title: string; loading: string; close
   )
 }
 
+// The apartment panel is live from the start: an ordinary paper plan that becomes the 3D home as you scroll.
+// It mounts shortly before it scrolls into view; without WebGL it falls back to the film.
+function AptStage({ c, play, label }: { c: typeof reAr; play: string; label: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [on, setOn] = useState(false)
+  const [gl] = useState(() => {
+    try { const cv = document.createElement('canvas'); return !!(cv.getContext('webgl2') || cv.getContext('webgl')) } catch { return false }
+  })
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !gl) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect() } }, { rootMargin: '600px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [gl])
+  if (!gl) return <LoopFilm id="apt" label={label} play={play} />
+  return (
+    <div ref={ref}>
+      {on ? (
+        <Suspense fallback={<div className="re-film re-paper" aria-busy="true" />}>
+          <ReLive copy={c.live} intro />
+        </Suspense>
+      ) : <div className="re-film re-paper" />}
+    </div>
+  )
+}
+
 function Panel({ p, k, lang }: { p: RePanel; k: number; lang: string }) {
   const c = lang === 'ar' ? reAr : reEn
   const [live, setLive] = useState(false)
   return (
     <li className={`re-panel${k % 2 ? ' re-flip' : ''}`} data-reveal>
       <div className="re-media">
-        {live ? (
+        {p.id === 'apt' ? (
+          <AptStage c={c} play={c.play} label={p.t} />
+        ) : live ? (
           <Suspense fallback={<div className="re-film re-wait" aria-busy="true"><span>{c.live.loading}</span></div>}>
-            {p.id === 'apt' && <ReLive copy={c.live} onClose={() => setLive(false)} />}
             {p.id === 'land' && <LandLive copy={c.landLive} lang={lang} onClose={() => setLive(false)} />}
             {p.id === 'map' && <AtlasEmbed c={c.embed} onClose={() => setLive(false)} />}
           </Suspense>
@@ -121,7 +149,7 @@ function Panel({ p, k, lang }: { p: RePanel; k: number; lang: string }) {
         {p.go.href ? (
           <a className="btn re-go" href={p.go.href} target="_blank" rel="noopener"><span>{p.go.t}</span> <span aria-hidden="true">{lang === 'ar' ? '↖' : '↗'}</span></a>
         ) : (
-          !live && <button type="button" className="btn re-go" onClick={() => setLive(true)}><span>{p.go.t}</span> <span aria-hidden="true">↻</span></button>
+          !live && p.id !== 'apt' && <button type="button" className="btn re-go" onClick={() => setLive(true)}><span>{p.go.t}</span> <span aria-hidden="true">↻</span></button>
         )}
         {p.alt && <a className="re-alt" href={p.alt.href} target="_blank" rel="noopener">{p.alt.t} <span aria-hidden="true">{lang === 'ar' ? '↖' : '↗'}</span></a>}
         {p.note && <p className="re-note">{p.note}</p>}

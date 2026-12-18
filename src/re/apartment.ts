@@ -11,7 +11,9 @@ const D = 9
 
 type Opening = { a: number; b: number; sill?: number; head?: number; glass?: boolean }
 
-export function apartment(renderer: THREE.WebGLRenderer) {
+export type PaperText = { rooms: Record<string, string>; m2: string; m: string; title: string; sub: string }
+
+export function apartment(renderer: THREE.WebGLRenderer, paperText?: PaperText) {
   const { scene, sun } = studio(renderer, { size: 16, fog: [40, 90] })
   sun.position.set(-9, 20, 11)
   sun.target.position.set(W / 2, 0, D / 2)
@@ -105,7 +107,10 @@ export function apartment(renderer: THREE.WebGLRenderer) {
     parent.add(b)
     return b
   }
+  const planWalls: { x1: number; z1: number; x2: number; z2: number; th: number; open: Opening[] }[] = []
+  const planArcs: [number, number, number, number, number][] = []
   const wall = (x1: number, z1: number, x2: number, z2: number, th: number, open: Opening[] = [], h = H) => {
+    planWalls.push({ x1, z1, x2, z2, th, open })
     const horiz = z1 === z2
     const L = horiz ? x2 - x1 : z2 - z1
     const put = (a: number, b: number, y0: number, y1: number, m: THREE.Material, t = th) => {
@@ -149,6 +154,7 @@ export function apartment(renderer: THREE.WebGLRenderer) {
   root.add(sketch)
   const lineM = new THREE.LineBasicMaterial({ color: 0xd6c08f, transparent: true })
   const arc = (cx: number, cz: number, r: number, a0: number, a1: number) => {
+    planArcs.push([cx, cz, r, a0, a1])
     const pts: THREE.Vector3[] = []
     for (let i = 0; i <= 24; i++) {
       const a = a0 + ((a1 - a0) * i) / 24
@@ -317,6 +323,112 @@ export function apartment(renderer: THREE.WebGLRenderer) {
     rb(0.55, 0.4, 0.55, M.cushion, 0.7, 0.2, 0, g, 0.08)
   }, 0.68)
 
+  // ---------- the ordinary 2D plan on paper, drawn from the very same walls, so ink turns into walls in place
+  const PX0 = -3, PZ0 = -4, PW = W + 6, PD = D + 7.4
+  const paperCv = document.createElement('canvas')
+  paperCv.width = 2048
+  paperCv.height = Math.round((2048 * PD) / PW)
+  const paperTex = new THREE.CanvasTexture(paperCv)
+  paperTex.colorSpace = THREE.SRGBColorSpace
+  paperTex.anisotropy = 8
+  const paperM = new THREE.MeshBasicMaterial({ map: paperTex, transparent: true, toneMapped: false, depthWrite: false })
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), paperM)
+  paper.rotation.x = -Math.PI / 2
+  paper.position.set(PX0 + PW / 2, 0.06, PZ0 + PD / 2)
+  paper.renderOrder = 5
+  scene.add(paper)
+  function drawPaper() {
+    const g = paperCv.getContext('2d')!
+    const k = paperCv.width / PW
+    const pr = rng(11)
+    g.setTransform(1, 0, 0, 1, 0, 0)
+    g.fillStyle = '#f3f0e8'
+    g.fillRect(0, 0, paperCv.width, paperCv.height)
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(120,110,90,${pr() * 0.05})`; g.fillRect(pr() * paperCv.width, pr() * paperCv.height, 2, 2) }
+    g.setTransform(k, 0, 0, k, -PX0 * k, -PZ0 * k)
+    // faint half-metre grid, like the engineer's sheet
+    g.strokeStyle = 'rgba(70,120,140,.10)'
+    g.lineWidth = 0.012
+    for (let x = Math.ceil(PX0); x <= PX0 + PW; x += 0.5) { g.beginPath(); g.moveTo(x, PZ0); g.lineTo(x, PZ0 + PD); g.stroke() }
+    for (let z = Math.ceil(PZ0); z <= PZ0 + PD; z += 0.5) { g.beginPath(); g.moveTo(PX0, z); g.lineTo(PX0 + PW, z); g.stroke() }
+    const ink = '#1c2326'
+    // walls in solid ink, openings as windows (three fine lines) or door gaps
+    for (const w of planWalls) {
+      const horiz = w.z1 === w.z2
+      const L = horiz ? w.x2 - w.x1 : w.z2 - w.z1
+      const seg = (a: number, b: number, fill: boolean) => {
+        if (b - a <= 0.001) return
+        const x = horiz ? w.x1 + a : w.x1 - w.th / 2
+        const z = horiz ? w.z1 - w.th / 2 : w.z1 + a
+        const sx = horiz ? b - a : w.th
+        const sz = horiz ? w.th : b - a
+        if (fill) { g.fillStyle = ink; g.fillRect(x, z, sx, sz); return }
+        g.fillStyle = '#f3f0e8'
+        g.fillRect(x, z, sx, sz)
+        g.strokeStyle = ink
+        g.lineWidth = 0.02
+        g.strokeRect(x, z, sx, sz)
+        g.beginPath()
+        if (horiz) { g.moveTo(x, w.z1); g.lineTo(x + sx, w.z1) } else { g.moveTo(w.x1, z); g.lineTo(w.x1, z + sz) }
+        g.stroke()
+      }
+      let s0 = 0
+      for (const o of [...w.open].sort((p, q) => p.a - q.a)) { seg(s0, o.a, true); if (o.glass) seg(o.a, o.b, false); s0 = o.b }
+      seg(s0, L, true)
+    }
+    // balcony rail and the door swings
+    g.strokeStyle = ink
+    g.lineWidth = 0.03
+    g.beginPath(); g.moveTo(1, 0); g.lineTo(1, -1.8); g.lineTo(7, -1.8); g.lineTo(7, 0); g.stroke()
+    g.lineWidth = 0.02
+    for (const [cx, cz, r, a0, a1] of planArcs) {
+      g.beginPath(); g.arc(cx, cz, r, Math.min(a0, a1), Math.max(a0, a1)); g.stroke()
+      g.beginPath(); g.moveTo(cx, cz); g.lineTo(cx + r * Math.cos(a1), cz + r * Math.sin(a1)); g.stroke()
+    }
+    const font = (px: number, wgt = 500) => `${wgt} ${px}px "IBM Plex Sans Arabic", "Readex Pro", system-ui, sans-serif`
+    const text = (t: string, x: number, z: number, size: number, color = ink, wgt = 500) => {
+      g.save()
+      g.translate(x, z)
+      g.scale(size / 100, size / 100)
+      g.font = font(100, wgt)
+      g.fillStyle = color
+      g.textAlign = 'center'
+      g.textBaseline = 'middle'
+      g.direction = 'rtl'
+      g.fillText(t, 0, 0)
+      g.restore()
+    }
+    if (paperText) {
+      for (const r of rooms) {
+        text(paperText.rooms[r.id] ?? r.id, r.x, r.z - 0.24, r.m2 < 10 ? 0.3 : 0.42, ink, 600)
+        text(`${r.m2} ${paperText.m2}`, r.x, r.z + 0.3, r.m2 < 10 ? 0.24 : 0.3, '#46525a', 500)
+      }
+      // dimension lines with ticks
+      g.strokeStyle = '#3a4448'
+      g.lineWidth = 0.016
+      const dl = (x0: number, z0: number, x1: number, z1: number) => { g.beginPath(); g.moveTo(x0, z0); g.lineTo(x1, z1); g.stroke() }
+      dl(0, -2.6, W, -2.6); dl(-0.15, -2.45, 0.15, -2.75); dl(W - 0.15, -2.45, W + 0.15, -2.75)
+      dl(W + 1, 0, W + 1, D); dl(W + 0.85, 0.15, W + 1.15, -0.15); dl(W + 0.85, D + 0.15, W + 1.15, D - 0.15)
+      text(`${W}.00 ${paperText.m}`, W / 2, -2.95, 0.32, '#3a4448', 500)
+      g.save(); g.translate(W + 1.35, D / 2); g.rotate(-Math.PI / 2); g.translate(-(W + 1.35), -D / 2)
+      text(`${D}.00 ${paperText.m}`, W + 1.4, D / 2, 0.32, '#3a4448', 500)
+      g.restore()
+      // title block and north arrow
+      g.strokeStyle = ink
+      g.lineWidth = 0.02
+      g.strokeRect(W - 4.6, D + 0.9, 5.4, 1.5)
+      text(paperText.title, W - 1.9, D + 1.4, 0.3)
+      text(paperText.sub, W - 1.9, D + 1.95, 0.22, '#5b6669', 400)
+      g.beginPath(); g.moveTo(-1.6, D + 2.2); g.lineTo(-1.3, D + 1.2); g.lineTo(-1.0, D + 2.2); g.closePath(); g.stroke()
+      text('N', -1.3, D + 0.95, 0.22, ink, 500)
+    }
+    paperTex.needsUpdate = true
+  }
+  function setPaper(k: number) {
+    paperM.opacity = k
+    paper.visible = k > 0.002
+  }
+
   // ---------- camera and timeline
   const cam = new THREE.PerspectiveCamera(30, 16 / 9, 0.5, 200)
   const target = new THREE.Vector3(W / 2, 0.4, D / 2 - 0.6)
@@ -369,5 +481,7 @@ export function apartment(renderer: THREE.WebGLRenderer) {
     P(4, 3.5, 1.3), P(1.5, 4, 1.2), P(11.5, 2.2, 1.1), P(12.5, 1.2, 1.1), P(12, 6, 1.3), P(13, 7.6, 1.1), P(12.2, 8.8, 1.1), P(6, 5.6, 1.4),
     P(2, 6.6, 1.2), P(1, 7.2, 1.0), P(5, 5.8, 1.3), P(7.5, 5.3, 1.4), P(4, 2, 1.3), P(4, -1.6, 1.3),
   ], true, 'centripetal')
-  return { scene, camera: cam, update, LOOP, setParts, target, walls, furn, rooms, walkPos, walkLook }
+  drawPaper()
+  setPaper(0)
+  return { scene, camera: cam, update, LOOP, setParts, setPaper, drawPaper, target, walls, furn, rooms, walkPos, walkLook }
 }
