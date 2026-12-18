@@ -24,7 +24,7 @@ import { RevealHeroView } from './components/RevealHero'
 import { DoorPage, DoorsMenu, RevealDoors, Team, useLaunch, DOOR_IDS } from './components/Launch'
 import { EDITION } from './edition'
 import type { DoorId } from './content/launch'
-import { RevealFinale, RevealFounder, RevealMethod, RevealProof, RevealWork, useRv } from './components/RevealHome'
+import { RevealFinale, RevealFounder, RevealLens, RevealMethod, RevealProof, RevealWork, useRv } from './components/RevealHome'
 import { Offer as KonOffer } from './components/Offer'
 import { KonMark } from './components/KonMark'
 import { SafeBoundary } from './components/SafeBoundary'
@@ -1175,6 +1175,7 @@ export default function App() {
         ) : (
           <>
             <RevealHero />
+            <RevealLens />
             <RevealDoors />
             {staged && (
               <>
