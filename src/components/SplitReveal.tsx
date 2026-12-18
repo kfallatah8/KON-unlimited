@@ -29,21 +29,21 @@ export function SplitReveal({ as = 'h2', text, className, id, play, delay = 0 }:
       gsap.set(words, { yPercent: 110 })
       return
     }
-    const tween = gsap.fromTo(
-      words,
-      { yPercent: 110 },
-      {
-        yPercent: 0,
-        duration: quick ? 0.9 : 1.25,
-        ease: 'expo.out',
-        stagger: quick ? 0.04 : 0.06,
-        delay,
-        scrollTrigger: play ? undefined : { trigger: el, start: quick ? 'top 108%' : 'top 92%', once: true },
-      },
-    )
+    // Starts when the heading comes near the screen. An IntersectionObserver rather than a
+    // ScrollTrigger, so it can't go stale when sections above change height as they render.
+    let tween: gsap.core.Tween | null = null
+    const run = () => {
+      tween = gsap.fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: quick ? 0.9 : 1.25, ease: 'expo.out', stagger: quick ? 0.04 : 0.06, delay })
+    }
+    if (play) { run(); return () => { tween?.kill() } }
+    gsap.set(words, { yPercent: 110 })
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); run() }
+    }, { rootMargin: quick ? '0px 0px 8% 0px' : '0px 0px -8% 0px' })
+    io.observe(el)
     return () => {
-      tween.scrollTrigger?.kill()
-      tween.kill()
+      io.disconnect()
+      tween?.kill()
     }
   }, [play, delay, text])
 

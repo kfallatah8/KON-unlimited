@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+// Offline volumetric cloud sea for the hero: raymarched once, saved as a transparent, horizontally seamless strip.
+// Columns are parallel rays (x = u * period) so periodic noise makes the strip tile; rows use real perspective.
+const q = new URLSearchParams(location.search)
+const W = +(q.get('w') || 2400), H = +(q.get('h') || 800), SEED = +(q.get('seed') || 1)
+const cv = document.getElementById('c'); cv.width = W; cv.height = H
+const gl = cv.getContext('webgl2', { premultipliedAlpha: false, preserveDrawingBuffer: true, alpha: true })
+const vs = `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`
+const fs = `#version 300 es
+precision highp float;
+uniform vec2 R; uniform float seed;
+out vec4 o;
+const float PER = 8.0;            // world period along x
+float hash(vec3 c){ c = fract(c*vec3(0.1031,0.1030,0.0973) + seed*0.137); c += dot(c, c.yxz+33.33); return fract((c.x+c.y)*c.z); }
+float noise(vec3 p, float per){
+  vec3 i = floor(p), f = fract(p); f = f*f*f*(f*(f*6.-15.)+10.);
+  float n = 0.;
+  for(int z=0; z<2; z++) for(int y=0; y<2; y++) for(int x=0; x<2; x++){
+    vec3 c = i + vec3(x,y,z); c.x = mod(c.x, per);
+    float h = hash(c);
+    vec3 w = mix(1.-f, f, vec3(x,y,z));
+    n += h*w.x*w.y*w.z;
+  }
+  return n;
+}
+float fbm(vec3 p, int oct){
+  float a = .5, s = 0., per = PER*1.0;
+  for(int k=0;k<6;k++){ if(k>=oct) break; s += a*noise(p, per); p = p*2.0 + vec3(0.,0.31,0.17); p.x = mod(p.x, per*2.); per *= 2.; a *= .5; }
+  return s;
+}
+// cloud sea: a soft billowing layer, tops between ~0.15 and 0.75
+float dens(vec3 p, int oct){
+  float base = fbm(vec3(p.x*1.0, 0.0, p.z*1.3), 3);           // big billows
+  float top = 0.1 + 0.55*smoothstep(0.3, 0.8, base);
+  float d = fbm(p*vec3(2.0, 3.4, 3.4), oct);                     // detail, cauliflower edges
+  float h = clamp((top - p.y)/max(top,0.05), 0., 1.);
+  return clamp((d - 0.5 + h*0.62) * 2.6, 0., 1.) * smoothstep(-0.05, 0.12, p.y + 0.0) * step(p.y, top+0.25);
+}
+void main(){
+  vec2 uv = gl_FragCoord.xy / R;
+  float x = uv.x * PER;
+  // camera: just above the sea, looking slightly down at the horizon
+  vec3 ro = vec3(x, 1.35, -1.0);
+  float fov = 0.62;
+  float py = (uv.y - 0.66) * fov * (R.y/R.x) * 1.7;
+  vec3 rd = normalize(vec3(0., py, 1.));
+  vec3 L = normalize(vec3(0.15, 0.85, 0.55));   // light from above and slightly behind the clouds: silver tops
+  vec3 col = vec3(0.); float T = 1.;
+  // intersect slab y in [0, 1.05]
+  float t0 = 0., t1 = 0.;
+  if (rd.y < -0.0005) { t0 = 0.0; t1 = (0.0 - ro.y)/rd.y; } else { t1 = 0.; }
+  t1 = min(t1, 30.);
+  const int N = 220;
+  float dt = (t1 - t0)/float(N);
+  float t = t0 + dt*hash(vec3(gl_FragCoord.xy, 3.));
+  for(int i=0;i<N;i++){
+    if (T < 0.01 || t > t1) break;
+    vec3 p = ro + rd*t;
+    float d = dens(p, 5);
+    if (d > 0.002){
+      // light march
+      float sh = 0.; vec3 q2 = p;
+      for(int j=0;j<6;j++){ q2 += L*0.08; sh += dens(q2, 3); }
+      float lt = exp(-sh*0.9);
+      float powder = 1. - exp(-d*4.);
+      float hgt = clamp(p.y/0.8, 0., 1.);
+      vec3 amb = mix(vec3(0.012,0.06,0.07), vec3(0.06,0.20,0.21), hgt);
+      vec3 sun = vec3(0.70,0.88,0.84) * lt * (0.25 + 0.75*powder);
+      vec3 c = amb + sun*0.95;
+      float haze = 1. - exp(-t*0.11);
+      c = mix(c, vec3(0.035,0.13,0.14), haze);
+      float a = (1. - exp(-d*dt*6.0)) * (1. - 0.65*haze);
+      col += T * a * c;
+      T *= 1. - a;
+    }
+    t += dt;
+  }
+  float alpha = 1. - T;
+  // atmospheric fade toward the horizon (far rays)
+  vec3 rgb = alpha > 0.001 ? col/alpha : vec3(0.);
+  o = vec4(pow(rgb, vec3(1.0/1.15)), alpha);
+}`
+const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x }
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr)
+const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW)
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+gl.uniform2f(gl.getUniformLocation(pr, 'R'), W, H); gl.uniform1f(gl.getUniformLocation(pr, 'seed'), SEED)
+// render in horizontal bands so SwiftShader never hits a watchdog
+gl.enable(gl.SCISSOR_TEST)
+const band = 16
+let y = 0
+function step(){ if (y >= H) { gl.finish(); window.done = true; return } gl.scissor(0, y, W, band); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish(); y += band; setTimeout(step, 0) }
+step()
+</script></body></html>

@@ -279,10 +279,10 @@ function SectorPanel({ sec, onRequest }: { sec: SolSector; onRequest: (r: Req) =
 
 const SECTOR_ICONS: Record<string, IconId> = { food: 'guest', re: 'house', fnb: 'cup', fac: 'factory', retail: 'bag', home: 'family', all: 'systems' }
 
-export function Solutions() {
+export function Solutions({ initial }: { initial?: string } = {}) {
   const lang = useStore((s) => s.lang)
   const s = solCopy[lang]
-  const [sec, setSec] = useState(0)
+  const [sec, setSec] = useState(() => Math.max(0, solSectors.findIndex((x) => x.id === initial)))
   const [req, setReq] = useState<Req | null>(null)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const onKey = (e: KeyboardEvent) => {

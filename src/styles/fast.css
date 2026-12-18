@@ -1,0 +1,135 @@
+/* ==========================================================================
+   KON Fast (2026-12-15): a calmer first screen.
+   The hero carries four things only: promise, one question, one action, a way down.
+   Lede + proof + "see the results" moved to .hv2-why, one scroll lower.
+   Loaded last, so it wins over the older stacked sheets without !important wars.
+   ========================================================================== */
+
+.hero.hero-v2 {
+  min-height: 100svh;
+  padding-block: clamp(6.5rem, 13vh, 9rem) clamp(4.5rem, 9vh, 6rem);
+  justify-content: center;
+  isolation: isolate;
+}
+/* A quiet reading pool behind the words, so the gems frame the copy instead of crossing it */
+.hero-v2::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(56% 46% at 50% 50%, rgba(1, 13, 15, 0.78), rgba(1, 13, 15, 0.42) 55%, transparent 78%);
+}
+@media (max-width: 700px) {
+  .hero-v2::before { background: radial-gradient(95% 52% at 50% 48%, rgba(1, 13, 15, 0.82), rgba(1, 13, 15, 0.45) 60%, transparent 85%); }
+}
+.hero-v2 .hero-copy { max-width: 48rem; width: 100%; }
+
+/* 1 · the promise. Visible from the first paint (no fade gate), so it is the fast LCP. */
+.hero-v2 .hv2-title {
+  display: grid; margin: 0; width: 100%;
+  font-family: var(--display); font-weight: 300 !important;
+  font-size: clamp(2.6rem, 1.3rem + 5.2vw, 5.6rem) !important;
+  line-height: 1.32 !important; letter-spacing: -0.005em;
+}
+:root[lang='en'] .hero-v2 .hv2-title { line-height: 1.06 !important; letter-spacing: -0.02em; font-size: clamp(2.7rem, 1.3rem + 5.6vw, 5.9rem) !important; }
+.hv2-line { display: block; }
+.hv2-line + .hv2-line { color: var(--teal-hi); text-shadow: 0 0 44px rgba(95, 227, 210, 0.3); }
+
+/* 2 · one question for the visitor. Smaller and quieter than the promise: a single focal point. */
+.hv2-ask { margin-top: clamp(1.5rem, 3.2vh, 2.3rem); display: grid; justify-items: center; gap: 0.85rem; width: 100%; }
+.hv2-q {
+  margin: 0; display: grid; gap: 0.35rem; justify-items: center;
+  min-height: calc(1.25rem + 2 * 1.6em); align-content: start;
+  animation: hv2In 0.7s var(--ease) both;
+}
+.hv2-who { font-size: 0.9rem; color: var(--aqua); opacity: 0.85; letter-spacing: 0.01em; }
+:root[lang='en'] .hv2-who { letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.78rem; }
+.hv2-text {
+  font-family: var(--body); font-weight: 400;
+  font-size: clamp(1.12rem, 0.98rem + 0.6vw, 1.42rem); line-height: 1.6;
+  color: rgba(234, 248, 246, 0.86); text-wrap: balance; max-width: 34rem;
+}
+@keyframes hv2In { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* The timer under the question is also its pause button (WCAG 2.2.2) */
+.hv2-timer {
+  appearance: none; border: 0; background: none; cursor: pointer;
+  width: 48px; height: 24px; padding: 0; display: grid; place-items: center;
+  border-radius: 12px;
+}
+.hv2-timer::before { content: ''; grid-area: 1 / 1; width: 36px; height: 2px; border-radius: 2px; background: rgba(168, 245, 234, 0.18); }
+.hv2-timer i { grid-area: 1 / 1; width: 36px; height: 2px; border-radius: 2px; background: var(--teal-hi); transform-origin: right; transform: scaleX(0); animation: hv2Tick linear forwards; }
+:root[dir='ltr'] .hv2-timer i { transform-origin: left; }
+.hv2-timer.is-held i { animation-play-state: paused; }
+.hv2-timer[aria-pressed='true'] i { animation: none; transform: scaleX(1); opacity: 0.45; }
+.hv2-timer:focus-visible { outline: 2px solid var(--teal-hi); outline-offset: 2px; }
+@keyframes hv2Tick { to { transform: scaleX(1); } }
+
+/* 3 · one action, with its reassurance right under it */
+.hv2-act { margin-top: clamp(1.6rem, 3.6vh, 2.4rem); display: grid; justify-items: center; gap: 0.75rem; width: 100%; }
+.hv2-cta { min-width: 16rem; min-height: 3.4rem; font-size: 1.05rem; }
+.hv2-micro { margin: 0; font-size: 0.92rem; color: var(--ink-3, #8fa9a4); letter-spacing: 0.01em; }
+@media (max-width: 520px) {
+  .hv2-cta { width: min(100%, 22rem); }
+}
+
+/* 4 · the way down: a single hairline with a slow falling light */
+.hv2-cue {
+  position: absolute; bottom: clamp(1rem, 3vh, 1.8rem); left: 50%; transform: translateX(-50%);
+  width: 44px; height: 56px; display: grid; justify-items: center;
+}
+.hv2-cue i { position: relative; width: 1px; height: 44px; background: linear-gradient(180deg, rgba(168, 245, 234, 0.05), rgba(168, 245, 234, 0.35)); overflow: hidden; }
+.hv2-cue i::after { content: ''; position: absolute; left: -1px; width: 3px; height: 12px; border-radius: 2px; background: var(--teal-hi); animation: hv2Fall 2.4s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+@keyframes hv2Fall { from { top: -12px; opacity: 0; } 30% { opacity: 1; } to { top: 44px; opacity: 0; } }
+@media (max-height: 640px) { .hv2-cue { display: none; } }
+
+/* ---------- the bridge: why KON, and the proof ---------- */
+.hv2-why { position: relative; isolation: isolate; }
+.hv2-why::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 55% at 50% 45%, rgba(1, 13, 15, 0.7), rgba(1, 13, 15, 0.3) 60%, transparent 80%); }
+.hv2-why { padding-block: clamp(4.5rem, 10vh, 7.5rem) clamp(3.5rem, 8vh, 6rem); }
+.hv2-lede {
+  margin: 0 auto; max-width: 40rem;
+  font-size: clamp(1.18rem, 1rem + 0.8vw, 1.6rem) !important; line-height: 1.85 !important;
+  font-weight: 400 !important; color: var(--text, #eaf8f6); text-wrap: pretty;
+}
+.hv2-proof {
+  list-style: none; margin: clamp(2.4rem, 5vh, 3.4rem) auto 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 44rem;
+}
+.hv2-proof li { display: grid; justify-items: center; align-content: start; gap: 0.35rem; padding: 0.4rem 0.6rem; position: relative; }
+.hv2-proof li + li::before { content: ''; position: absolute; inset-block: 12%; inset-inline-start: 0; width: 1px; background: linear-gradient(180deg, transparent, rgba(95, 227, 210, 0.35), transparent); }
+.hv2-proof b {
+  font: 200 clamp(1.9rem, 1.3rem + 2.4vw, 3rem) / 1.05 'Readex Pro', sans-serif;
+  background: linear-gradient(180deg, #ffffff, #9ff3e6 60%, #3fd0bd); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hv2-proof span { font-size: 0.95rem; color: var(--text, #eaf8f6); line-height: 1.45; }
+.hv2-proof small { font-size: 0.78rem; color: #9ff3e6; border: 1px solid rgba(95, 227, 210, 0.28); border-radius: 999px; padding: 0.08rem 0.6rem; }
+.hv2-more { display: inline-flex; gap: 0.3rem; margin-top: clamp(2rem, 4vh, 2.8rem); color: var(--aqua); font-size: 1rem; text-decoration: none; border-bottom: 1px solid rgba(168, 245, 234, 0.3); padding-bottom: 0.2rem; min-height: 44px; align-items: center; }
+.hv2-more:hover { color: #fff; border-color: var(--teal-hi); }
+@media (max-width: 520px) {
+  .hv2-proof b { font-size: 1.6rem; }
+  .hv2-proof span { font-size: 0.82rem; }
+  .hv2-proof small { font-size: 0.72rem; padding-inline: 0.4rem; }
+  .hv2-proof li { padding-inline: 0.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv2-q { animation: none; }
+  .hv2-cue i::after { animation: none; top: 16px; opacity: 1; }
+}
+
+/* ---------- static first paint (index.html shell) ----------
+   The prerendered hero sits in #root until React replaces it with the same markup. */
+.app-shell { position: relative; min-height: 100svh; }
+.app-shell .hv2-cue i::after { animation-play-state: paused; }
+
+/* The gems now arrive after the first paint: let the canvas breathe in instead of popping */
+.gem-canvas { animation: hv2Canvas 1.4s var(--ease) both; }
+@keyframes hv2Canvas { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gem-canvas { animation: none; } }
+@media (max-width: 520px) {
+  .hero-v2 .hv2-title { font-size: clamp(2.5rem, 10.6vw, 3rem) !important; }
+  :root[lang='en'] .hero-v2 .hv2-title { font-size: clamp(2.5rem, 11vw, 3.1rem) !important; }
+}
+
+/* Space held for the booking form / calculators while their code streams in (no layout jump) */
+.ob-wait { min-height: 30rem; }
+.tool-wait { min-height: 24rem; }
