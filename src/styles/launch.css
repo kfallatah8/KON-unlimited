@@ -938,3 +938,32 @@ main .lx-purpose { padding-top: var(--g5) !important; margin-top: var(--g5) !imp
 .re-live, .re-embed, .re-landlive, .re-wait { animation: reIn 0.8s var(--ease) both; }
 .re-film video { transition: opacity 0.6s var(--ease); }
 @media (prefers-reduced-motion: reduce) { .re-live, .re-embed, .re-landlive, .re-wait { animation: none; } }
+
+/* Round 18: sector pages — prices, partner card, waitlist */
+main .lx-prices .re-price-grid { margin-top: 0; }
+.lx-partner-card { max-width: 46rem; margin: 0 auto; padding: var(--g5) var(--g4); border-radius: var(--g4); text-align: center;
+  border: 1px solid rgba(214, 192, 143, 0.45); background: linear-gradient(180deg, rgba(214, 192, 143, 0.08), rgba(214, 192, 143, 0.015) 60%), rgba(4, 22, 24, 0.6); }
+.lx-partner-card .rv-eyebrow { justify-content: center; margin-bottom: var(--g3); }
+.lx-partner-card .rv-lede { margin: var(--g3) auto 0; }
+.lx-partner-card ul { list-style: none; margin: var(--g4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g1); }
+.lx-partner-card li { padding: var(--g2) var(--g3); border-radius: var(--g2); border: 1px solid var(--lx-hair); color: var(--lx-ivory); font-size: var(--t-small); line-height: 1.7; }
+.lx-wl-form { max-width: 40rem; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g3) var(--g2); padding: var(--g4); border-radius: var(--g4);
+  border: 1px solid var(--lx-hair-2); background: linear-gradient(180deg, rgba(168, 245, 234, 0.05), rgba(168, 245, 234, 0.012)), rgba(4, 22, 24, 0.55); }
+.lx-wl-form label { display: grid; gap: var(--g1); min-width: 0; color: var(--lx-mute); font-size: var(--t-small); }
+.lx-wl-form input { width: 100%; padding: 0.8rem 1rem; border-radius: 14px; border: 1px solid var(--lx-hair-2); background: rgba(2, 14, 16, 0.6); color: var(--lx-ivory); font: inherit; font-size: 1rem; }
+.lx-wl-form input:focus-visible { outline: 2px solid var(--lx-champ); outline-offset: 2px; }
+.lx-wl-form fieldset { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; display: grid; gap: var(--g1); }
+.lx-wl-form legend { color: var(--lx-mute); font-size: var(--t-small); margin-bottom: var(--g1); padding: 0; }
+.lx-wl-chips { display: flex; flex-wrap: wrap; gap: var(--g1); }
+.lx-wl-chips button { padding: 0.6rem 1.1rem; border-radius: 999px; border: 1px solid var(--lx-hair-2); background: transparent; color: var(--lx-ivory); font: inherit; font-size: var(--t-small); cursor: pointer; transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease); }
+.lx-wl-chips button[aria-pressed='true'] { background: var(--lx-champ); color: #05201f; border-color: var(--lx-champ); }
+.lx-wl-form .btn { grid-column: 1 / -1; justify-self: center; }
+.lx-wl-form .btn:disabled { opacity: 0.5; cursor: default; }
+.lx-wl-note { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 0.8rem; color: var(--lx-mute); }
+.lx-wl-done { text-align: center; color: var(--gold); font-size: var(--t-lede); }
+.lx-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 700px) {
+  .lx-wl-form { grid-template-columns: minmax(0, 1fr); padding: var(--g3) var(--g2); }
+  .lx-partner-card { padding: var(--g4) var(--g2); }
+  .lx-partner-card ul { grid-template-columns: minmax(0, 1fr); }
+}

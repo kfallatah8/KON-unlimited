@@ -1,6 +1,7 @@
 // Official launch pieces: the solution doors on the home page, the solution pages behind them,
 // the team, the founder's current role, and the waypoints the travelling stone passes (edition b).
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import { sendLead } from '../lib/lead'
 import { launch, type DoorId, type DoorPage as DP } from '../content/launch'
 import { useStore } from '../state/store'
 import { EDITION } from '../edition'
@@ -9,7 +10,7 @@ const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Sol
 
 const ReShowcase = lazy(() => import('./ReShowcase').then((m) => ({ default: m.ReShowcase })))
 const pad = (n: number) => String(n).padStart(2, '0')
-export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'people', 'founders', 'salons', 'law', 'tools']
+export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'people', 'founders', 'restaurants', 'clinics', 'salons', 'factories', 'retail', 'perfume', 'jewellery', 'law', 'tools']
 
 export function useLaunch() {
   return launch[useStore((s) => s.lang)]
@@ -30,6 +31,12 @@ function DoorMark({ id }: { id: DoorId }) {
     people: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3.5 19c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5M16 10.5a2.5 2.5 0 100-5M17 13.6c2.1.5 3.5 2.4 3.5 4.9',
     founders: 'M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z',
     salons: 'M3.5 6.5a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0zM3.5 17.5a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0zM8.2 7.7L20 17M8.2 16.3L20 7',
+    restaurants: 'M7 3v7a2 2 0 002 2v9M5 3v5M9 3v5M16 21V3c-2.2 1.3-3.5 4-3.5 7.5S14 15 16 15',
+    clinics: 'M12 21s-7-4.4-7-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 017 3.5C19 16.6 12 21 12 21zM12 10v5M9.5 12.5h5',
+    factories: 'M3 21h18M4 21V11l5 3v-3l5 3v-3l5 3V4h-3v7M8 17h1M12 17h1M16 17h1',
+    retail: 'M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M5.5 12v9h13v-9M10 21v-5h4v5',
+    perfume: 'M9 3h6v3H9zM10.5 6v2M13.5 6v2M7.5 9.5A2 2 0 019.5 8h5a2 2 0 012 1.5l1 9A2.2 2.2 0 0115.3 21H8.7a2.2 2.2 0 01-2.2-2.5zM9.5 14.5h5',
+    jewellery: 'M7 4h10l3 5-8 11-8-11zM4 9h16M9.5 4L12 9l2.5-5M12 9v11',
     law: 'M12 4v16M5 20h14M6 8h12M6 8l-2.5 6h5zM18 8l-2.5 6h5z',
     tools: 'M6.5 3h11a1.5 1.5 0 011.5 1.5v15a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 19.5v-15A1.5 1.5 0 016.5 3zM8.5 6.5h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 16.5h.01M12 16.5h.01M15 16.5h.01',
   }
@@ -135,6 +142,54 @@ export function DoorsMenu() {
   )
 }
 
+// A short waitlist that also asks interest and budget, so the first call starts with a plan
+function Waitlist({ w, id }: { w: NonNullable<DP['waitlist']>; id: DoorId }) {
+  const l = useLaunch()
+  const lang = useStore((s) => s.lang)
+  const [f, setF] = useState({ name: '', company: '', phone: '', interest: w.interests[0], budget: '', website: '' })
+  const [done, setDone] = useState(false)
+  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((o) => ({ ...o, [k]: e.target.value }))
+  const ok = f.name.trim().length > 1 && f.phone.replace(/\D/g, '').length >= 8
+  return (
+    <section className="band lx-wl" aria-labelledby={`wl-${id}`}>
+      <div className="wrap">
+        <header className="rv-head" data-reveal>
+          <p className="rv-eyebrow">{w.k}</p>
+          <h2 id={`wl-${id}`} className="rv-h2">{w.t}</h2>
+          <p className="rv-lede">{w.b}</p>
+        </header>
+        {done ? (
+          <p className="lx-wl-done" role="status">{l.wl.done}</p>
+        ) : (
+          <form className="lx-wl-form" data-reveal onSubmit={(e) => {
+            e.preventDefault()
+            if (!ok || f.website) return
+            sendLead({ kind: 'waitlist', lang, name: f.name, phone: f.phone, company: f.company, title: `${l.pages[id].eyebrow} · ${f.interest}`, priority: f.budget, brief: `قائمة انتظار: ${l.pages[id].eyebrow}\nالاهتمام: ${f.interest}\nالميزانية: ${f.budget || '-'}` })
+            setDone(true)
+          }}>
+            <label><span>{l.wl.name}</span><input required autoComplete="name" value={f.name} onChange={set('name')} /></label>
+            <label><span>{l.wl.company}</span><input autoComplete="organization" value={f.company} onChange={set('company')} /></label>
+            <label><span>{l.wl.phone}</span><input required type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={f.phone} onChange={set('phone')} /></label>
+            <fieldset><legend>{l.wl.interest}</legend>
+              <div className="lx-wl-chips">{w.interests.map((x) => (
+                <button type="button" key={x} aria-pressed={f.interest === x} onClick={() => setF((o) => ({ ...o, interest: x }))}>{x}</button>
+              ))}</div>
+            </fieldset>
+            <fieldset><legend>{l.wl.budget}</legend>
+              <div className="lx-wl-chips">{w.budgets.map((x) => (
+                <button type="button" key={x} aria-pressed={f.budget === x} onClick={() => setF((o) => ({ ...o, budget: x }))}>{x}</button>
+              ))}</div>
+            </fieldset>
+            <input className="lx-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={set('website')} />
+            <button type="submit" className="btn btn-primary" disabled={!ok}><span>{l.wl.send}</span></button>
+            <p className="lx-wl-note">{l.wl.privacy}</p>
+          </form>
+        )}
+      </div>
+    </section>
+  )
+}
+
 function Rules({ list }: { list: string[] }) {
   return <ul className="lx-rules">{list.map((r) => <li key={r}>{r}</li>)}</ul>
 }
@@ -195,6 +250,40 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
             <Suspense fallback={<div className="page-wait" aria-busy="true" />}>
               <ReShowcase />
             </Suspense>
+          )}
+
+          {p.prices && (
+            <section className="band re-prices lx-prices" aria-labelledby={`pr-${id}`}>
+              <div className="wrap">
+                <header className="rv-head" data-reveal>
+                  <p className="rv-eyebrow">{p.prices.k}</p>
+                  <h2 id={`pr-${id}`} className="rv-h2">{p.prices.title}</h2>
+                </header>
+                <ul className="re-price-grid">
+                  {p.prices.items.map((x, k) => (
+                    <li key={x.n} className={`re-price${x.hot ? ' re-hot' : ''}`} data-reveal style={{ transitionDelay: `${k * 70}ms` }}>
+                      <p className="re-pn">{x.n}</p>
+                      <p className="re-pp"><b>{x.price}</b><span>{x.unit}</span></p>
+                      <p className="re-pb">{x.b}</p>
+                    </li>
+                  ))}
+                </ul>
+                <p className="lx-note re-pnote">{p.prices.note}</p>
+              </div>
+            </section>
+          )}
+
+          {p.partner && (
+            <section className="band lx-partner" aria-labelledby={`pa-${id}`}>
+              <div className="wrap">
+                <div className="lx-partner-card" data-reveal>
+                  <p className="rv-eyebrow">{p.partner.k}</p>
+                  <h2 id={`pa-${id}`} className="rv-h2">{p.partner.t}</h2>
+                  <p className="rv-lede">{p.partner.b}</p>
+                  <ul>{p.partner.list.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+              </div>
+            </section>
           )}
 
           {p.compare && (
@@ -260,6 +349,8 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
               </div>
             </section>
           )}
+
+          {p.waitlist && <Waitlist w={p.waitlist} id={id} />}
 
           {p.tools && (
             <section className="band lx-ptools">

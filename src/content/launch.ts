@@ -3,7 +3,7 @@
 // no Arabic full stop at the end of display lines. Nothing here promises a feature KON doesn't
 // deliver; tools that exist are linked, everything else is a service KON builds and runs.
 
-export type DoorId = 'realestate' | 'investors' | 'companies' | 'people' | 'founders' | 'salons' | 'law' | 'tools'
+export type DoorId = 'realestate' | 'investors' | 'companies' | 'people' | 'founders' | 'restaurants' | 'clinics' | 'salons' | 'factories' | 'retail' | 'perfume' | 'jewellery' | 'law' | 'tools'
 
 export interface Door {
   id: DoorId
@@ -25,6 +25,9 @@ export interface DoorPage {
   rules?: string[]
   quote?: string // one closing thought, set large
   tools?: { sector: string; cta: string }
+  prices?: { k: string; title: string; items: { n: string; price: string; unit: string; b: string; hot?: boolean }[]; note: string }
+  partner?: { k: string; t: string; b: string; list: string[] }
+  waitlist?: { k: string; t: string; b: string; interests: string[]; budgets: string[] }
   cta: string
 }
 
@@ -52,6 +55,7 @@ export interface LaunchCopy {
   solMore: { t: string; b: string; go: string }
   back: string
   toolsK: string
+  wl: { name: string; company: string; phone: string; interest: string; budget: string; send: string; done: string; privacy: string }
 }
 
 const ar: LaunchCopy = {
@@ -76,7 +80,13 @@ const ar: LaunchCopy = {
     { id: 'companies', n: 'الشركات', line: 'تشغيل أكفأ وربح أعلى، بنفس الموارد' },
     { id: 'people', n: 'تجربة الموظف', line: 'فريق مرتاح يصنع عميل يرجع' },
     { id: 'founders', n: 'روّاد الأعمال', line: 'من الفكرة لأول عميل يدفع' },
+    { id: 'restaurants', n: 'المطاعم والكافيهات', line: 'إعلانات بالقطعة، منيو ثلاثي الأبعاد، وأرقام التوصيل' },
+    { id: 'clinics', n: 'العيادات ومراكز التجميل', line: 'مراجع يرجع، وواتساب يشتغل لحاله' },
     { id: 'salons', n: 'الصالونات والأندية', line: 'للسيدات: موقعك، حجوزاتك، وعميلات يرجعون' },
+    { id: 'factories', n: 'المصانع', line: 'إنتاج أكثر من نفس الآلات' },
+    { id: 'retail', n: 'الجملة والتجزئة', line: 'بضاعة تتحرك، وعملاء يرجعون' },
+    { id: 'perfume', n: 'شركات العطور', line: 'عطرك في اليد الصح، والأثر بالأرقام' },
+    { id: 'jewellery', n: 'الذهب والمجوهرات', line: 'تجرّبها على نفسها قبل ما تشتريها' },
     { id: 'law', n: 'مكاتب المحاماة', line: 'وقتك للقضايا، ماهو للمكالمات' },
     { id: 'tools', n: 'الأدوات والحاسبات', line: 'احسبها بنفسك، مجانًا' },
   ],
@@ -217,6 +227,173 @@ const ar: LaunchCopy = {
       },
       cta: 'خلّنا نشوف صالونك أو ناديك',
     },
+    restaurants: {
+      id: 'restaurants',
+      eyebrow: 'المطاعم والكافيهات',
+      title: ['خلّ الناس تشوف طبقك', 'قبل ما تذوقه'],
+      lede: 'إعلانات بالذكاء الاصطناعي تدفع عليها بالقطعة، منيو ثلاثي الأبعاد يشوف فيه الضيف طبقه بحجمه الحقيقي، وأرقام تطبيقات التوصيل واضحة لآخر ريال',
+      gainsK: 'حلولنا للمطاعم والكافيهات',
+      gains: [
+        { t: 'إعلانات بهوية مطعمك', b: 'صور وفيديو لمنيوك وحملاتك وشاشاتك، بجودة استوديو وبهويتك، بلا تصوير ولا مشاهير' },
+        { t: 'منيو ثلاثي الأبعاد وواقع معزز', b: 'الضيف يوجّه جواله على الطاولة ويشوف البيتزا بحجمها الحقيقي قبل ما يطلب' },
+        { t: 'حاسبة تطبيقات التوصيل', b: 'كم يبقى لك فعلًا من طلب هنقرستيشن أو كيتا أو جاهز بعد العمولة والخصم والتغليف' },
+        { t: 'مطابقة كشوفات التطبيقات', b: 'نطابق كل طلب في كشف التطبيق مع اللي دخل حسابك، ونطلّع الفروقات اللي ما تنتبه لها' },
+        { t: 'طلبات من موقعك بلا عمولة', b: 'عملاؤك الدائمين يطلبون منك مباشرة، والتطبيق يبقى لجلب العميل الجديد' },
+        { t: 'تكلفة كل طبق بالهدر', b: 'وصفات ومخزون بالأرقام، وتعرف وين يروح نص المخزون' },
+      ],
+      prices: {
+        k: 'إعلانات بالقطعة',
+        title: 'تدفع على اللي يطلع لك',
+        items: [
+          { n: 'صورة إعلانية', price: '5', unit: 'ريال للصورة', b: 'للمنيو والسوشال والعروض' },
+          { n: 'صورة متحركة', price: '20', unit: 'ريال للصورة', b: 'حركة خفيفة تشد العين في الستوري والشاشات' },
+          { n: 'فيديو إعلاني', price: '80', unit: 'ريال للفيديو', b: 'فيديو احترافي بهويتك، للإعلانات وشاشات المحل', hot: true },
+          { n: 'اشتراك شهري', price: '20', unit: 'إعلان كل شهر', b: 'صور وفيديو بمزيج يناسب حملتك، والسعر حسب الباقة' },
+        ],
+        note: 'أسعار تبدأ منها، وتتحدد نهائيًا مع حجم الطلب',
+      },
+      partner: {
+        k: 'لشركات الاستشارات والشركاء',
+        t: 'عندك عملاء مطاعم؟ نشتغل معك',
+        b: 'تقدّم حلولنا لعملائك تحت شراكة استراتيجية، وحنا الفريق التقني اللي وراك',
+        list: ['نسبة من المبيعات أو الأرباح، نتفق عليها كتابة', 'اشتراكات شهرية لعملائك، ولك حصتك منها', 'إعداد وتدريب ومتابعة من فريقنا', 'اسمك قدّام عميلك، وحنا ندعمك من ورا'],
+      },
+      tools: { sector: 'food', cta: 'حاسبات المطاعم' },
+      waitlist: {
+        k: 'قائمة الانتظار',
+        t: 'احجز مكانك في أول دفعة',
+        b: 'عرّفنا بمطعمك وميزانيتك، ونرجع لك بخطة تناسبها',
+        interests: ['إعلانات بالذكاء الاصطناعي', 'منيو ثلاثي الأبعاد', 'تطبيقات التوصيل', 'كلها'],
+        budgets: ['أقل من 2,000 ريال شهريًا', '2,000 – 5,000 ريال', '5,000 – 15,000 ريال', 'أكثر من 15,000 ريال'],
+      },
+      cta: 'خلّنا نشوف مطعمك',
+    },
+    clinics: {
+      id: 'clinics',
+      eyebrow: 'العيادات ومراكز التجميل',
+      title: ['المراجع اللي يرجع', 'أغلى من ألف إعلان'],
+      lede: 'نظام يعرف كل مراجع: مواعيده وجلساته ونقاطه ومتى يرجع، وواتساب يشتغل لحاله يذكّر ويتابع ويرجّع',
+      gainsK: 'حلولنا للعيادات ومراكز التجميل',
+      gains: [
+        { t: 'ملف لكل مراجع', b: 'زياراته وخدماته ومواعيده في نظام واحد، تشوفه الاستقبال والإدارة' },
+        { t: 'أتمتة واتساب', b: 'تذكير بالموعد، متابعة بعد الجلسة، وتنبيه لما يحين موعد الجلسة الجاية، بلا ما أحد يكتب' },
+        { t: 'نقاط ولاء', b: 'المراجع يجمع نقاط مع كل زيارة ويستبدلها، ويحس إن رجعته لك تستاهل' },
+        { t: 'مجموعات وقوائم بث', b: 'مرتبة حسب الخدمة والاهتمام، توصل فيها عروضك للناس الصح' },
+        { t: 'حجز ودفع من موقعك', b: 'المراجع يحجز ويدفع العربون بنفسه، والمواعيد الفاضية تقل' },
+        { t: 'محتوى وإعلانات بهويتك', b: 'صور وفيديو بالذكاء الاصطناعي للسوشال والشاشات' },
+      ],
+      rules: ['الإعلانات الصحية تلتزم بأنظمة وزارة الصحة والجهات المختصة', 'بيانات المراجعين محمية حسب نظام حماية البيانات الشخصية'],
+      tools: { sector: 'all', cta: 'أدوات لكل الأعمال' },
+      waitlist: {
+        k: 'قائمة الانتظار',
+        t: 'احجز مكانك في أول دفعة',
+        b: 'عرّفنا بعيادتك أو مركزك وميزانيتك، ونرجع لك بخطة تناسبها',
+        interests: ['نظام المراجعين', 'أتمتة واتساب', 'نقاط الولاء', 'محتوى وإعلانات'],
+        budgets: ['أقل من 3,000 ريال شهريًا', '3,000 – 8,000 ريال', '8,000 – 20,000 ريال', 'أكثر من 20,000 ريال'],
+      },
+      cta: 'خلّنا نشوف عيادتك',
+    },
+    factories: {
+      id: 'factories',
+      eyebrow: 'المصانع',
+      title: ['مصنعك ينتج أكثر', 'من نفس الآلات'],
+      lede: 'حلول صناعية جاهزة مبنية على أنظمة مفتوحة المصدر مجرّبة عالميًا، نخصّصها لخطوطك ونشغّلها معك، بلا رسوم ترخيص لكل مستخدم',
+      gainsK: 'حلولنا للمصانع',
+      gains: [
+        { t: 'تكلفة التصنيع الحقيقية', b: 'قوائم مواد وتكلفة كل منتج ودفعة، تسعّر بالأرقام ماهو بالتقدير' },
+        { t: 'قطع ومخزون بالباركود', b: 'تعرف وش عندك ووش ناقص قبل ما يوقف الخط' },
+        { t: 'صيانة وقائية', b: 'جدول صيانة لكل آلة بدل الأعطال المفاجئة' },
+        { t: 'بيانات الآلات على الشاشة', b: 'أداء الخط وكفاءته لحظة بلحظة، ماهو آخر الوردية' },
+        { t: 'الطاقة تحت المراقبة', b: 'تعرف أي خط يستهلك أكثر، ووين تقدر توفّر' },
+        { t: 'إجراءات مكتوبة', b: 'خبرة أفضل فنّي تنكتب وتبقى في المصنع' },
+      ],
+      stepsK: 'وشلون نشتغل',
+      steps: [
+        { t: 'نقرأ المصنع', b: 'الخطوط والأرقام والاختناقات' },
+        { t: 'نختار الأداة', b: 'أنسب نظام مفتوح المصدر لحالتك' },
+        { t: 'نخصّص ونربط', b: 'بالعربي، ومع آلاتك وأنظمتك الحالية' },
+        { t: 'نشغّل ونقيس', b: 'تدريب ومتابعة، والنتيجة بالأرقام' },
+      ],
+      tools: { sector: 'fac', cta: 'حاسبات المصانع' },
+      waitlist: {
+        k: 'قائمة الانتظار',
+        t: 'احجز مكانك في أول دفعة',
+        b: 'عرّفنا بمصنعك وأولويتك وميزانيتك، ونرجع لك بخطة تناسبها',
+        interests: ['تكلفة التصنيع', 'المخزون والصيانة', 'بيانات الآلات والطاقة', 'اقرأوا مصنعي كامل'],
+        budgets: ['أقل من 20,000 ريال', '20,000 – 75,000 ريال', '75,000 – 250,000 ريال', 'أكثر من 250,000 ريال'],
+      },
+      cta: 'خلّنا نقرأ مصنعك',
+    },
+    retail: {
+      id: 'retail',
+      eyebrow: 'الجملة والتجزئة',
+      title: ['بضاعتك تتحرك', 'وفلوسك ما تنام على الرف'],
+      lede: 'مخزون واحد للمحل والمتجر الإلكتروني، طلبات جملة تدخل النظام لحالها، وعملاء يرجعون بلا خصومات',
+      gainsK: 'حلولنا للجملة والتجزئة',
+      gains: [
+        { t: 'مخزون واحد لكل القنوات', b: 'المحل والمتجر الإلكتروني على نفس المخزون، ما تبيع شي خالص' },
+        { t: 'طلبات الجملة من واتساب للنظام', b: 'الطلب يدخل لحاله بدل النسخ واللصق كل يوم' },
+        { t: 'متابعة الموزعين والمشترين', b: 'كل موزع ومشتري وصفقته في مكان واحد' },
+        { t: 'رجّع عملاءك', b: 'رسائل في وقتها ترجّع العميل القديم بلا ما تحرق السعر' },
+        { t: 'إعلانات لمنتجاتك', b: 'صور وفيديو لكل منتج بجودة استوديو، بالقطعة أو باشتراك' },
+        { t: 'فوترة متوافقة مع الزكاة', b: 'المرحلة الثانية من الفوترة بلا صداع' },
+      ],
+      tools: { sector: 'retail', cta: 'حاسبات التجزئة' },
+      waitlist: {
+        k: 'قائمة الانتظار',
+        t: 'احجز مكانك في أول دفعة',
+        b: 'عرّفنا بتجارتك وميزانيتك، ونرجع لك بخطة تناسبها',
+        interests: ['المخزون والقنوات', 'طلبات الجملة', 'إعلانات المنتجات', 'كلها'],
+        budgets: ['أقل من 5,000 ريال شهريًا', '5,000 – 15,000 ريال', '15,000 – 40,000 ريال', 'أكثر من 40,000 ريال'],
+      },
+      cta: 'خلّنا نشوف تجارتك',
+    },
+    perfume: {
+      id: 'perfume',
+      eyebrow: 'شركات العطور',
+      title: ['العطر ما ينشم من الشاشة', 'خلّه يوصل لليد الصح'],
+      lede: 'بدل ما تدفع لمشهور وتنتظر شهر عشان تعرف الأثر، نوصل عطرك للشخص الصح في المكان الصح، ونرجّع لك رأيه بالأرقام',
+      gainsK: 'حلولنا لشركات العطور',
+      gains: [
+        { t: 'تجربة قبل الشراء', b: 'عيّنات مرقّمة توصل لجمهورك المستهدف: يجرّب ويقيّم، وبعدين يعرف وش العطر' },
+        { t: 'رأي حقيقي بالأرقام', b: 'كل تقييم يرجع لك: مين جرّب، وش حب، ومين ناوي يشتري' },
+        { t: 'إعلانات سينمائية', b: 'إعلان بالذكاء الاصطناعي يترجم مكونات العطر لصورة وحركة وضوء، بهوية علامتك' },
+        { t: 'محتوى من الميدان', b: 'مقاطع لناس تجرّب وتتكلم بعفوية، ماهو إعلان محفوظ' },
+        { t: 'تدفع على النتيجة', b: 'نتفق على المقياس قبل البداية، وتدفع على اللي تحقق' },
+      ],
+      quote: 'ما أقول لك شوف، أقول لك اسمع، جرّب',
+      waitlist: {
+        k: 'قائمة العلامات المؤسسة',
+        t: 'مقاعد الموسم الأول محدودة',
+        b: 'عرّفنا بعلامتك واهتمامك وميزانيتك التسويقية، ونرجع لك بخطة وأرقام قبل أي التزام',
+        interests: ['تجربة العيّنات', 'إعلانات سينمائية', 'محتوى من الميدان', 'كلها'],
+        budgets: ['أقل من 20,000 ريال', '20,000 – 60,000 ريال', '60,000 – 150,000 ريال', 'أكثر من 150,000 ريال'],
+      },
+      cta: 'خلّنا نوصل عطرك',
+    },
+    jewellery: {
+      id: 'jewellery',
+      eyebrow: 'الذهب والمجوهرات والإكسسوارات',
+      title: ['خلّها تلبسها', 'قبل ما تشتريها'],
+      lede: 'نصوّر قطعك بكاميرا 360، نحوّلها لمجسّم ثلاثي الأبعاد، وتجرّبها العميلة على نفسها بفلتر أو من موقعك. حنا نسوّق، ونأخذ نسبة من المبيعات',
+      gainsK: 'حلولنا للذهب والمجوهرات',
+      gains: [
+        { t: 'تصوير 360 لكل قطعة', b: 'كل خاتم وسلسلة وحلق بتفاصيله ولمعته' },
+        { t: 'مجسّم ثلاثي الأبعاد', b: 'القطعة تدور وتقرب من كل زاوية، على الموقع والجوال' },
+        { t: 'جرّبيها على نفسك', b: 'فلاتر واقع معزز في سناب شات وغيره: العميلة تشوف القطعة عليها وعلى لون بشرتها' },
+        { t: 'تسويق بلا همّ', b: 'حملات ومحتوى وفلاتر نشغّلها لك، وانت مركّز على محلك' },
+        { t: 'شراكة على المبيعات', b: 'نسبتنا من المبيعات اللي نجيبها، نتفق عليها كتابة' },
+      ],
+      rules: ['نتفق على طريقة قياس المبيعات اللي نجيبها قبل ما نبدأ'],
+      waitlist: {
+        k: 'قائمة الانتظار',
+        t: 'احجز مكانك في أول دفعة',
+        b: 'عرّفنا بمحلك أو علامتك وعدد القطع، ونرجع لك بخطة تناسبك',
+        interests: ['تصوير 360 ومجسّمات', 'فلاتر التجربة', 'تسويق بنسبة من المبيعات', 'كلها'],
+        budgets: ['أقل من 10,000 ريال', '10,000 – 30,000 ريال', '30,000 – 100,000 ريال', 'أكثر من 100,000 ريال'],
+      },
+      cta: 'خلّنا نشوف قطعك',
+    },
     law: {
       id: 'law',
       eyebrow: 'مكاتب المحاماة',
@@ -279,6 +456,7 @@ const ar: LaunchCopy = {
   solMore: { t: 'وهذي بعض حلولنا، ماهي كلها', b: 'كل تحدي له حل. وإذا ما لقيت تحديك هنا، نبتكر لك حل على مقاسك', go: 'علّمنا وش تحديك' },
   back: 'الرئيسية',
   toolsK: 'الأدوات المرتبطة',
+  wl: { name: 'اسمك', company: 'اسم الجهة', phone: 'جوالك', interest: 'وش يهمك أكثر؟', budget: 'الميزانية التقريبية', send: 'سجّلني في القائمة', done: 'وصلنا، ونرجع لك قريب', privacy: 'بياناتك لنا بس، ما نشاركها مع أحد' },
 }
 
 const en: LaunchCopy = {
@@ -303,7 +481,13 @@ const en: LaunchCopy = {
     { id: 'companies', n: 'Companies', line: 'Leaner operations, more profit, same resources' },
     { id: 'people', n: 'Employee experience', line: 'A cared-for team makes customers return' },
     { id: 'founders', n: 'Founders', line: 'From the idea to the first paying customer' },
+    { id: 'restaurants', n: 'Restaurants and cafés', line: 'Ads by the piece, a 3D menu, and delivery numbers' },
+    { id: 'clinics', n: 'Clinics and beauty centres', line: 'Patients who return, WhatsApp that runs itself' },
     { id: 'salons', n: 'Salons and gyms', line: 'For women: your own site, your bookings, clients who return' },
+    { id: 'factories', n: 'Factories', line: 'More output from the same machines' },
+    { id: 'retail', n: 'Wholesale and retail', line: 'Stock that moves, customers who return' },
+    { id: 'perfume', n: 'Perfume houses', line: 'Your scent in the right hands, the effect in numbers' },
+    { id: 'jewellery', n: 'Gold and jewellery', line: 'She tries it on before she buys it' },
     { id: 'law', n: 'Law firms', line: 'Your time for cases, not for calls' },
     { id: 'tools', n: 'Tools and calculators', line: 'Work it out yourself, free' },
   ],
@@ -444,6 +628,173 @@ const en: LaunchCopy = {
       },
       cta: 'Let us see your salon or gym',
     },
+    restaurants: {
+      id: 'restaurants',
+      eyebrow: 'Restaurants and cafés',
+      title: ['Let people see your dish', 'before they taste it'],
+      lede: 'AI ads you pay for by the piece, a 3D menu where guests see the dish at its real size, and delivery-app numbers clear to the last riyal',
+      gainsK: 'Our solutions for restaurants and cafés',
+      gains: [
+        { t: 'Ads in your brand', b: 'Images and video for your menu, campaigns and screens, studio quality, no shoot and no celebrities' },
+        { t: '3D menu and augmented reality', b: 'Guests point their phone at the table and see the pizza at its real size before they order' },
+        { t: 'Delivery-app calculator', b: 'What is really left from a HungerStation, Keeta or Jahez order after commission, discounts and packaging' },
+        { t: 'App statement reconciliation', b: 'We match every order in the app statement to what reached your account, and surface the gaps' },
+        { t: 'Orders on your own site', b: 'Regulars order from you directly, and the apps stay for winning new customers' },
+        { t: 'True cost of every dish', b: 'Recipes and stock in numbers, and you see where half the stock goes' },
+      ],
+      prices: {
+        k: 'Ads by the piece',
+        title: 'Pay for what you get',
+        items: [
+          { n: 'Ad image', price: '5', unit: 'SAR per image', b: 'For the menu, social media and offers' },
+          { n: 'Animated image', price: '20', unit: 'SAR per image', b: 'Light motion that catches the eye in stories and on screens' },
+          { n: 'Ad video', price: '80', unit: 'SAR per video', b: 'A professional video in your brand, for ads and in-store screens', hot: true },
+          { n: 'Monthly plan', price: '20', unit: 'ads a month', b: 'A mix of images and video for your campaign, priced by plan' },
+        ],
+        note: 'Starting prices, confirmed with the size of the order',
+      },
+      partner: {
+        k: 'For consultancies and partners',
+        t: 'Have restaurant clients? Work with us',
+        b: 'Offer our solutions to your clients under a strategic partnership, with us as the technical team behind you',
+        list: ['A share of sales or profit, agreed in writing', 'Monthly plans for your clients, with your share', 'Set-up, training and follow-up by our team', 'Your name in front of your client, our support behind you'],
+      },
+      tools: { sector: 'food', cta: 'Restaurant calculators' },
+      waitlist: {
+        k: 'Waitlist',
+        t: 'Take your place in the first group',
+        b: 'Tell us about your restaurant and budget, and we come back with a plan that fits',
+        interests: ['AI ads', '3D menu', 'Delivery apps', 'All of it'],
+        budgets: ['Under 2,000 SAR a month', '2,000 – 5,000 SAR', '5,000 – 15,000 SAR', 'Over 15,000 SAR'],
+      },
+      cta: 'Let us see your restaurant',
+    },
+    clinics: {
+      id: 'clinics',
+      eyebrow: 'Clinics and beauty centres',
+      title: ['A patient who returns', 'is worth a thousand ads'],
+      lede: 'A system that knows every patient, their visits, sessions, points and when they are due back, and WhatsApp that reminds, follows up and brings them back on its own',
+      gainsK: 'Our solutions for clinics and beauty centres',
+      gains: [
+        { t: 'A file for every patient', b: 'Visits, services and appointments in one system, for reception and management' },
+        { t: 'WhatsApp automation', b: 'Appointment reminders, after-session follow-up and a nudge when the next session is due, with nobody typing' },
+        { t: 'Loyalty points', b: 'Patients earn points on every visit and redeem them, so coming back feels worth it' },
+        { t: 'Groups and broadcast lists', b: 'Sorted by service and interest, so offers reach the right people' },
+        { t: 'Booking and payment online', b: 'Patients book and pay the deposit themselves, and empty slots shrink' },
+        { t: 'Content and ads in your brand', b: 'AI images and video for social media and screens' },
+      ],
+      rules: ['Health advertising follows the Ministry of Health and authority rules', 'Patient data is protected under the Personal Data Protection Law'],
+      tools: { sector: 'all', cta: 'Tools for every business' },
+      waitlist: {
+        k: 'Waitlist',
+        t: 'Take your place in the first group',
+        b: 'Tell us about your clinic or centre and budget, and we come back with a plan that fits',
+        interests: ['Patient system', 'WhatsApp automation', 'Loyalty points', 'Content and ads'],
+        budgets: ['Under 3,000 SAR a month', '3,000 – 8,000 SAR', '8,000 – 20,000 SAR', 'Over 20,000 SAR'],
+      },
+      cta: 'Let us see your clinic',
+    },
+    factories: {
+      id: 'factories',
+      eyebrow: 'Factories',
+      title: ['More output', 'from the same machines'],
+      lede: 'Ready industrial solutions built on proven open-source systems, tailored to your lines and run with you, with no licence fee per user',
+      gainsK: 'Our solutions for factories',
+      gains: [
+        { t: 'True production cost', b: 'Bills of materials and the cost of every product and batch, so you price on numbers' },
+        { t: 'Parts and stock by barcode', b: 'Know what you have and what is short before the line stops' },
+        { t: 'Preventive maintenance', b: 'A schedule for every machine instead of surprise breakdowns' },
+        { t: 'Machine data on screen', b: 'Line performance and efficiency live, not at the end of the shift' },
+        { t: 'Energy under watch', b: 'See which line uses most and where you can save' },
+        { t: 'Written procedures', b: 'Your best technician’s know-how, written down and kept in the plant' },
+      ],
+      stepsK: 'How we work',
+      steps: [
+        { t: 'We read the plant', b: 'Lines, numbers and bottlenecks' },
+        { t: 'We pick the tool', b: 'The open-source system that fits your case' },
+        { t: 'We tailor and connect', b: 'In Arabic, with your machines and current systems' },
+        { t: 'We run and measure', b: 'Training, follow-up and the result in numbers' },
+      ],
+      tools: { sector: 'fac', cta: 'Factory calculators' },
+      waitlist: {
+        k: 'Waitlist',
+        t: 'Take your place in the first group',
+        b: 'Tell us about your plant, priority and budget, and we come back with a plan that fits',
+        interests: ['Production cost', 'Stock and maintenance', 'Machine and energy data', 'Read my whole plant'],
+        budgets: ['Under 20,000 SAR', '20,000 – 75,000 SAR', '75,000 – 250,000 SAR', 'Over 250,000 SAR'],
+      },
+      cta: 'Let us read your plant',
+    },
+    retail: {
+      id: 'retail',
+      eyebrow: 'Wholesale and retail',
+      title: ['Stock that moves', 'and money that doesn’t sleep on the shelf'],
+      lede: 'One stock for the shop and the online store, wholesale orders that enter the system by themselves, and customers who return without discounts',
+      gainsK: 'Our solutions for wholesale and retail',
+      gains: [
+        { t: 'One stock for every channel', b: 'Shop and online store on the same stock, so you never sell what is gone' },
+        { t: 'Wholesale orders from WhatsApp to the system', b: 'Orders enter by themselves instead of daily copy and paste' },
+        { t: 'Distributors and buyers tracked', b: 'Every distributor, buyer and deal in one place' },
+        { t: 'Win customers back', b: 'Timely messages that bring old customers back without burning the price' },
+        { t: 'Ads for your products', b: 'Studio-quality images and video for every product, by the piece or by plan' },
+        { t: 'ZATCA-ready invoicing', b: 'E-invoicing Phase 2 without the headache' },
+      ],
+      tools: { sector: 'retail', cta: 'Retail calculators' },
+      waitlist: {
+        k: 'Waitlist',
+        t: 'Take your place in the first group',
+        b: 'Tell us about your business and budget, and we come back with a plan that fits',
+        interests: ['Stock and channels', 'Wholesale orders', 'Product ads', 'All of it'],
+        budgets: ['Under 5,000 SAR a month', '5,000 – 15,000 SAR', '15,000 – 40,000 SAR', 'Over 40,000 SAR'],
+      },
+      cta: 'Let us see your business',
+    },
+    perfume: {
+      id: 'perfume',
+      eyebrow: 'Perfume houses',
+      title: ['A scent can’t cross a screen', 'so put it in the right hands'],
+      lede: 'Instead of paying a celebrity and waiting a month to learn the effect, we bring your scent to the right person in the right place, and bring their opinion back to you in numbers',
+      gainsK: 'Our solutions for perfume houses',
+      gains: [
+        { t: 'Try before buying', b: 'Numbered samples reach your target audience: they try, rate, then learn which scent it was' },
+        { t: 'Real opinion in numbers', b: 'Every rating comes back: who tried, what they loved, who plans to buy' },
+        { t: 'Cinematic ads', b: 'AI ads that turn the notes of a scent into image, motion and light, in your brand' },
+        { t: 'Content from the field', b: 'Clips of real people trying and talking, not a scripted ad' },
+        { t: 'Pay on results', b: 'We agree the measure before we start, and you pay for what is achieved' },
+      ],
+      quote: 'I won’t tell you to look. I’ll tell you to listen, and try',
+      waitlist: {
+        k: 'Founding brands list',
+        t: 'First-season places are limited',
+        b: 'Tell us about your brand, interest and marketing budget, and we come back with a plan and numbers before any commitment',
+        interests: ['Sampling', 'Cinematic ads', 'Field content', 'All of it'],
+        budgets: ['Under 20,000 SAR', '20,000 – 60,000 SAR', '60,000 – 150,000 SAR', 'Over 150,000 SAR'],
+      },
+      cta: 'Let us carry your scent',
+    },
+    jewellery: {
+      id: 'jewellery',
+      eyebrow: 'Gold, jewellery and accessories',
+      title: ['Let her wear it', 'before she buys it'],
+      lede: 'We shoot your pieces in 360, turn them into 3D models, and let customers try them on with a filter or on your site. We market them, and take a share of sales',
+      gainsK: 'Our solutions for gold and jewellery',
+      gains: [
+        { t: '360 capture of every piece', b: 'Every ring, chain and earring with its detail and shine' },
+        { t: '3D model', b: 'The piece turns and zooms from every angle, on the site and on the phone' },
+        { t: 'Try it on', b: 'Augmented reality filters on Snapchat and more: she sees the piece on herself and her skin tone' },
+        { t: 'Marketing without the worry', b: 'Campaigns, content and filters we run for you while you focus on the shop' },
+        { t: 'A partnership on sales', b: 'Our share is of the sales we bring, agreed in writing' },
+      ],
+      rules: ['We agree how the sales we bring are measured before we start'],
+      waitlist: {
+        k: 'Waitlist',
+        t: 'Take your place in the first group',
+        b: 'Tell us about your shop or brand and how many pieces, and we come back with a plan that fits',
+        interests: ['360 capture and 3D models', 'Try-on filters', 'Marketing for a share of sales', 'All of it'],
+        budgets: ['Under 10,000 SAR', '10,000 – 30,000 SAR', '30,000 – 100,000 SAR', 'Over 100,000 SAR'],
+      },
+      cta: 'Let us see your pieces',
+    },
     law: {
       id: 'law',
       eyebrow: 'Law firms',
@@ -506,6 +857,7 @@ const en: LaunchCopy = {
   solMore: { t: 'These are some of our solutions, not all of them', b: 'Every challenge has a solution. If yours isn’t here, we design one for it', go: 'Tell us your challenge' },
   back: 'Home',
   toolsK: 'Related tools',
+  wl: { name: 'Your name', company: 'Business name', phone: 'Mobile', interest: 'What matters most?', budget: 'Approximate budget', send: 'Add me to the list', done: 'Received. We’ll be in touch soon', privacy: 'Your details stay with us and are never shared' },
 }
 
 export const launch: Record<'ar' | 'en', LaunchCopy> = { ar, en }

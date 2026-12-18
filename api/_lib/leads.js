@@ -19,6 +19,7 @@ export const KINDS = {
   company: { ar: 'شركة تبحث عن موهبة', en: 'Company hiring', tag: 'office' },
   solution: { ar: 'طلب حل', en: 'Solution request', tag: 'hammer_and_wrench' },
   contact: { ar: 'تواصل', en: 'Contact', tag: 'speech_balloon' },
+  waitlist: { ar: 'قائمة انتظار', en: 'Waitlist', tag: 'clipboard' },
 }
 
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '')
