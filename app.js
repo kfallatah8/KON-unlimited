@@ -452,7 +452,7 @@ function renderDetail(p) {
     <button class="btn o" id="shareBtn">مشاركة الرابط</button>
     <a class="btn o" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`قطعة ${p.id} في ${A.data.plan.name}: ${fmt(p.area)} م²، ${p.facing}، ${fmt(p.total)} ر.س\n${linkFor(p.id)}`)}">واتساب</a>
     <button class="btn o" id="timeBtn">الموقع عبر الزمن</button>
-    <button class="btn p" id="v3Btn">معاينة واقعية 4K</button><button class="btn o" id="filmBtn">فيديو للقطعة</button>
+    <button class="btn p" id="v3Btn">معاينة واقعية 4K</button><button class="btn o" id="v3SceneBtn">الحي كاملاً 3D</button><button class="btn o" id="filmBtn">فيديو للقطعة</button>
     <button class="btn o" id="cmpBtn">${inCmp ? 'إزالة من المقارنة' : 'أضف للمقارنة'}</button>
     <button class="btn g" id="leadBtn">${p.status === 'available' ? 'اطلب معاينة أو حجز' : 'نبهني بقطع مشابهة'}</button>
   </div>
@@ -644,6 +644,7 @@ function bindUI() {
     if (a === 'globe') Eye.space();
     if (a === 'measure') { if (window.Sun && Sun.on) Sun.close(); Eye.measure(); }
     if (a === 'sun') Sun.open();
+    if (a === 'scene') View3D.scene(A.selected);
     if (a === 'time') { if ($('#timebar').hidden) { const p = A.selected && A.byId[A.selected]; p ? Eye.time(p.lon, p.lat, `قطعة ${p.id}`) : Eye.time(); } else Eye.closeTime(); }
     if (a === 'film') Eye.filmView();
   };
@@ -663,6 +664,7 @@ function bindUI() {
     if (t.id === 'timeBtn') { const p = A.byId[A.selected]; Eye.time(p.lon, p.lat, `قطعة ${p.id}`); if (IS_MOBILE()) setSheet('peek'); return; }
     if (t.id === 'filmBtn') { Eye.filmPlot(A.byId[A.selected]); return; }
     if (t.id === 'v3Btn') { View3D.plot(A.byId[A.selected]); return; }
+    if (t.id === 'v3SceneBtn') { View3D.scene(A.selected); return; }
     if (t.id === 'tbX') { Eye.closeTime(); return; }
     if (t.id === 'tbPlay') { Eye.play(); return; }
     const tb = t.closest('[data-tb]'); if (tb) { Eye.T.playing = false; Eye.showVersion(+tb.dataset.tb); return; }

@@ -116,7 +116,9 @@ function build(styleKey, fw, fd, seed) {
   for (let x = x0 + 1.3; x < x1 - 0.8; x += 2.1) for (let z = zB + 1.2; z < zF - 0.8; z += 2.2) spot(x, z);
 
   /* ---------- furniture ---------- */
-  const put = (g, x, z, ry = 0) => { g.position.set(x, 0, z); g.rotation.y = ry; root.add(g); return g; };
+  // soft contact shadow under every piece of furniture: grounds it on the floor (the sun alone cannot reach deep rooms)
+  const csM = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 8, 64, 64, 64); gr.addColorStop(0, 'rgba(18,12,6,.5)'); gr.addColorStop(0.55, 'rgba(18,12,6,.26)'); gr.addColorStop(1, 'rgba(18,12,6,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const m = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }); return keep(m); })(), _bb = new THREE.Box3();
+  const put = (g, x, z, ry = 0) => { g.position.set(x, 0, z); g.rotation.y = ry; root.add(g); g.updateMatrixWorld(true); _bb.setFromObject(g); const sx = _bb.max.x - _bb.min.x, sz = _bb.max.z - _bb.min.z; if (_bb.min.y < 0.3 && sx * sz > 0.08 && sx * sz < 16 && isFinite(sx)) { const sh = new THREE.Mesh(new THREE.PlaneGeometry(sx * 1.28 + 0.25, sz * 1.28 + 0.25), csM); sh.rotation.x = -PI / 2; sh.position.set((_bb.min.x + _bb.max.x) / 2, 0.034, (_bb.min.z + _bb.max.z) / 2); sh.renderOrder = 2; root.add(sh); } return g; };
   function sofa(w, fi = 0, low = false) { const g = G(), fm = F[fi], n = Math.max(1, Math.round(w / 0.78)), sw = (w - 0.36) / n;
     if (styleKey === 'boho') B(g, w, 0.1, 0.92, 0, 0.19, 0, M.wood); RB(g, w, 0.26, 0.92, 0, 0.34, 0, styleKey === 'boho' ? fm : fm, 0.05); RB(g, w, 0.62, 0.2, 0, 0.56, -0.36, fm, 0.07);
     [-1, 1].forEach(s => { if (styleKey === 'classic') { RB(g, 0.2, 0.42, 0.92, s * (w / 2 - 0.1), 0.52, 0, fm, 0.08); const c = C(g, 0.11, 0.11, 0.92, s * (w / 2 - 0.1), 0.76, 0, fm, 14); c.rotation.x = PI / 2; } else RB(g, 0.18, low ? 0.3 : 0.44, 0.92, s * (w / 2 - 0.09), 0.5, 0, fm, 0.06); });
