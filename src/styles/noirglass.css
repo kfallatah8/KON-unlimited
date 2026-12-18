@@ -85,3 +85,28 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
 .kon-foot svg, .kon-foot .kl-glass-top { filter: saturate(0.2) brightness(1.05) !important; }
+
+/* =====================================================================
+   Round 25: the coloured orbs are gone. Two decks of soft mist drift past
+   in a seamless loop (tileable, transform-only), and a still veil keeps the
+   middle of the screen calm and dark where the words are.
+   ===================================================================== */
+html::before, body::before, body::after { content: ''; position: fixed; z-index: -1; pointer-events: none; }
+html::before { /* far deck: large, slow, faint */
+  inset: auto; top: -10vh; left: 0; height: 120vh; width: 480vh;
+  background: url('/mist-far.webp') repeat-x 0 0 / auto 100% !important;
+  opacity: 0.13; will-change: transform; animation: ngMist 260s linear infinite !important;
+}
+body::before { /* near deck: finer wisps, a little faster, lower on the screen */
+  inset: auto; top: 18vh; left: 0; height: 95vh; width: 380vh;
+  background: url('/mist-near.webp') repeat-x 0 0 / auto 100% !important;
+  opacity: 0.09; will-change: transform; animation: ngMistNear 170s linear infinite !important;
+}
+body::after { /* the calm: a still veil, darkest where people read */
+  inset: 0; width: auto; height: auto; will-change: auto; animation: none !important;
+  background: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(3, 4, 5, 0.62) 0%, rgba(3, 4, 5, 0.25) 60%, rgba(3, 4, 5, 0) 100%) !important;
+}
+@keyframes ngMist { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-240vh, 0, 0); } }
+@keyframes ngMistNear { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-190vh, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { html::before, body::before { animation: none !important; } }
+@media (max-width: 700px) { html::before { opacity: 0.15; } body::before { opacity: 0.1; } }
