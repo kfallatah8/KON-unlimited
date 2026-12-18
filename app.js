@@ -452,7 +452,7 @@ function renderDetail(p) {
     <button class="btn o" id="shareBtn">مشاركة الرابط</button>
     <a class="btn o" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`قطعة ${p.id} في ${A.data.plan.name}: ${fmt(p.area)} م²، ${p.facing}، ${fmt(p.total)} ر.س\n${linkFor(p.id)}`)}">واتساب</a>
     <button class="btn o" id="timeBtn">الموقع عبر الزمن</button>
-    <button class="btn o" id="filmBtn">فيديو للقطعة</button>
+    <button class="btn p" id="v3Btn">معاينة واقعية 4K</button><button class="btn o" id="filmBtn">فيديو للقطعة</button>
     <button class="btn o" id="cmpBtn">${inCmp ? 'إزالة من المقارنة' : 'أضف للمقارنة'}</button>
     <button class="btn g" id="leadBtn">${p.status === 'available' ? 'اطلب معاينة أو حجز' : 'نبهني بقطع مشابهة'}</button>
   </div>
@@ -573,6 +573,8 @@ function renderOwner() {
   <div class="sec"><div class="sec-t">الأكثر مشاهدة (متاحة)</div><div class="list">${hot.map(itemHTML).join('')}</div></div>
   <div class="sec brain" style="border-color:var(--line2);background:rgba(18,165,150,.06)"><h4 style="color:var(--aqua)">اشتراكك</h4>
    <div class="sub">${N(tot)} قطعة × ${N(5)} ر.س × 12 شهر = <b style="color:var(--txt)">${N(fmt(subY))} ر.س سنوياً</b><br>أي ${N((subY / (val('available') + val('reserved') + val('sold')) * 100).toFixed(3) + '%')} من قيمة المخطط، وأقل من عمولة بيع قطعة واحدة.</div></div>
+  <div class="sec brain" style="border-color:rgba(214,192,143,.5)"><h4>أو ادفع بالنتيجة فقط <small style="font-weight:400;opacity:.7">· تسعير مقترح</small></h4>
+   <div class="sub">بدون اشتراك شهري. تدفع ${N(150)} ر.س فقط عن كل طلب معاينة مؤهل: جوال موثّق وميزانية تطابق القطعة.<br>بمعدل مخططك الحالي، حوالي ${N(Math.max(1, Math.round(leadsN * 0.2)))} طلب مؤهل شهرياً = <b style="color:var(--txt)">${N(fmt(Math.max(1, Math.round(leadsN * 0.2)) * 150))} ر.س</b>، وإذا ما وصلك أحد ما تدفع شيء.</div></div>
   <div class="sec row"><button class="btn o s" id="csvBtn">تنزيل جدول القطع CSV</button><button class="btn o s" id="shareMap">رابط المخطط للمسوقين</button><button class="btn o s" id="embedBtn">ضمّن الخريطة في موقعك</button></div>`;
   $('#piOpen').onclick = () => PlanIn.open();
   $('#embedBtn').onclick = () => copy(`<iframe src="${location.origin + location.pathname}?embed=1" style="width:100%;height:640px;border:0;border-radius:16px" loading="lazy" allow="fullscreen; geolocation; clipboard-write" title="${esc(A.data.plan.name)}"></iframe>`, 'نسخنا كود التضمين. الصقه في صفحة موقعك');
@@ -660,6 +662,7 @@ function bindUI() {
     if (t.closest('#favBtn')) { const id = A.selected, i = A.favs.indexOf(id); if (i >= 0) A.favs.splice(i, 1); else A.favs.push(id); store('favs', A.favs); t.closest('#favBtn').classList.toggle('on', i < 0); toast(i < 0 ? 'أضفناها لمفضلتك. تلقاها في «استكشف»' : 'أزلناها من المفضلة'); track('fav'); return; }
     if (t.id === 'timeBtn') { const p = A.byId[A.selected]; Eye.time(p.lon, p.lat, `قطعة ${p.id}`); if (IS_MOBILE()) setSheet('peek'); return; }
     if (t.id === 'filmBtn') { Eye.filmPlot(A.byId[A.selected]); return; }
+    if (t.id === 'v3Btn') { View3D.plot(A.byId[A.selected]); return; }
     if (t.id === 'tbX') { Eye.closeTime(); return; }
     if (t.id === 'tbPlay') { Eye.play(); return; }
     const tb = t.closest('[data-tb]'); if (tb) { Eye.T.playing = false; Eye.showVersion(+tb.dataset.tb); return; }

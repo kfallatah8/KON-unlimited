@@ -395,7 +395,7 @@ window.Sketch = (() => {
         <button class="btn o" id="skSave">احفظها في أراضيّ</button>
         <button class="btn o" id="sk3d">شوف البناء 3D</button>
         <button class="btn o" id="skTime">أرضك عبر الزمن</button>
-        <button class="btn o" id="skFilm">فيديو لأرضك</button>
+        <button class="btn p" id="skV3">مجسم واقعي 4K</button><button class="btn o" id="skFilm">فيديو لأرضك</button>
         <button class="btn g" id="skList">اعرضها للبيع في أطلس</button>
         ${r.area >= 5000 ? `<button class="btn o" id="skRaw" style="grid-column:1/-1">أرض كبيرة: قسّمها واحسب أفضل استثمار ←</button>` : ''}
       </div>`;
@@ -440,6 +440,7 @@ window.Sketch = (() => {
     on('skRep', () => Report.openSketch(S));
     const ctr = () => { const n = S.bound.length; return [S.bound.reduce((a, p) => a + p[0], 0) / n, S.bound.reduce((a, p) => a + p[1], 0) / n]; };
     on('skTime', () => { const c = ctr(); Eye.time(c[0], c[1], S.name || 'أرضك'); if (IS_MOBILE()) setSheet('peek'); });
+    on('skV3', () => View3D.land());
     on('skFilm', () => { const r = S.res, c = ctr(); const span = Math.sqrt(r.area); Eye.film({ center: c, zoom: Math.max(16.2, Math.min(18.6, 25.2 - Math.log2(span * 1.1))), title: S.name || 'أرضي', sub: 'أرض على الطبيعة · أطلس كُن', kicker: r.streetMax ? `على شارع ${r.streetMax}م` : '', stats: [`${fmt(r.area)} م²`, r.facing, `بناء ${fmt(r.gfa)} م²`], link: link(), file: 'land' }); });
     on('skShare', () => { const l = link(); if (navigator.share && IS_MOBILE()) navigator.share({ title: S.name || 'أرضي', url: l }).catch(() => { }); else copy(l, 'نسخنا رابط الأرض: يفتح عليها مباشرة مع كل التفاصيل'); track('sketch_share'); });
     on('skSave', saveLocal);

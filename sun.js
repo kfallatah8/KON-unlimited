@@ -1,7 +1,7 @@
 /* أطلس كُن — حركة الشمس: اتجاه وارتفاع الشمس الحقيقي فوق المخطط في أي ساعة وأي فصل (يغيّر إضاءة المجسمات) */
 window.Sun = (() => {
   const S = { on: false, h: 16, season: 'today', play: null };
-  const rad = Math.PI / 180;
+  const rad = Math.PI / 180, SKY0 = { 'sky-color': '#0b2b31', 'horizon-color': '#0f3a3e', 'fog-color': '#06181b', 'sky-horizon-blend': .6, 'horizon-fog-blend': .7, 'fog-ground-blend': .55, 'atmosphere-blend': .6 };
   function dateFor() { const d = new Date(); if (S.season === 'summer') return new Date(Date.UTC(d.getUTCFullYear(), 5, 21)); if (S.season === 'winter') return new Date(Date.UTC(d.getUTCFullYear(), 11, 21)); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); }
   // NOAA solar position (accurate to a fraction of a degree, enough for facade and shade planning). hour = Saudi clock (UTC+3)
   function pos(day, hour, lat, lng) {
@@ -21,6 +21,7 @@ window.Sun = (() => {
     const low = Math.max(0, Math.min(1, p.alt / 25)), col = up ? `rgb(255,${Math.round(196 + 52 * low)},${Math.round(140 + 100 * low)})` : '#7f95c9';
     A.map.setLight({ anchor: 'map', position: [1.5, p.az, up ? Math.max(8, 90 - p.alt) : 20], intensity: up ? 0.3 + 0.45 * Math.sin(Math.max(4, p.alt) * rad) : 0.12, color: col });
     document.body.classList.toggle('sun-night', !up);
+    try { const w = Math.max(0, Math.min(1, p.alt / 20)); A.map.setSky(up ? { 'sky-color': p.alt < 12 ? '#6f8fb8' : '#5d9fe0', 'horizon-color': p.alt < 12 ? '#f3c79a' : '#dfeaf2', 'fog-color': p.alt < 12 ? '#e8c9a6' : '#e6e2d6', 'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.25 + 0.2 * (1 - w), 'atmosphere-blend': 0.8 } : SKY0); } catch (e) { /* older style */ }
     const t = $('#sunTxt'); if (!t) return;
     $('#sunClock').textContent = hhmm(S.h);
     $('#sunDial').style.transform = `rotate(${p.az}deg)`;
@@ -44,6 +45,6 @@ window.Sun = (() => {
     if (!S.bound) { S.bound = true; A.map.on('moveend', () => S.on && apply()); }
     document.body.classList.add('mode-sun'); $('#sunbar').hidden = false; $('[data-act=sun]').classList.add('on'); bar(); track('sun');
   }
-  function close() { stopPlay(); S.on = false; document.body.classList.remove('mode-sun', 'sun-night'); $('#sunbar').hidden = true; $('[data-act=sun]').classList.remove('on'); A.map.setLight({ anchor: 'map', position: [1.35, 215, 38], intensity: 0.5, color: '#fff4e2' }); }
+  function close() { stopPlay(); S.on = false; document.body.classList.remove('mode-sun', 'sun-night'); $('#sunbar').hidden = true; $('[data-act=sun]').classList.remove('on'); A.map.setLight({ anchor: 'map', position: [1.35, 215, 38], intensity: 0.5, color: '#fff4e2' }); try { A.map.setSky(SKY0); } catch (e) { /* older style */ } }
   return { open, close, pos, get on() { return S.on; } };
 })();

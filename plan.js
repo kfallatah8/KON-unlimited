@@ -228,7 +228,7 @@ window.PlanIn = (() => {
     return `<div class="sec brain" style="border-color:rgba(214,192,143,.55)"><div class="dhead"><h4 style="margin:0">قطعة ${N(esc(o.id))}${o.auto ? ' <small style="opacity:.6">(ترقيم تلقائي)</small>' : ''}</h4><button class="btn o s" id="piUnsel">إغلاق</button></div>
       <div class="kpis" style="margin-top:10px"><div class="kpi t"><b>${N(fmt(o.area))}</b><span>م² المساحة</span></div><div class="kpi"><b>${N(fmt(o.per))}</b><span>م المحيط</span></div>${pl.ppm ? `<div class="kpi g"><b>${N(money(o.area * pl.ppm))}</b><span>القيمة ر.س</span></div>` : `<div class="kpi"><b>${N(o.edges.length)}</b><span>أضلاع</span></div>`}</div>
       <div class="sub" style="margin-top:8px">أطوال الأضلاع: ${o.edges.map(e => N(e.toFixed(1))).join(' · ')} م<br>المركز: ${N(o.c[1].toFixed(6) + ', ' + o.c[0].toFixed(6))}</div>
-      <div class="row" style="margin-top:10px"><button class="btn o s" id="piTime">الموقع عبر الزمن</button><a class="btn o s" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${o.c[1].toFixed(6)},${o.c[0].toFixed(6)}">قوقل ماب</a></div></div>`;
+      <div class="row" style="margin-top:10px"><button class="btn p s" id="piV3">معاينة واقعية 4K</button><button class="btn o s" id="piTime">الموقع عبر الزمن</button><a class="btn o s" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${o.c[1].toFixed(6)},${o.c[0].toFixed(6)}">قوقل ماب</a></div></div>`;
   }
   function planHTML(pl) {
     const s = stats(pl), val = pl.ppm ? s.tot * pl.ppm : 0, sub = s.n * 5 * 12, i = pl.info || {};
@@ -245,6 +245,7 @@ window.PlanIn = (() => {
     <div class="sec"><div class="sec-t">قيمة المخزون</div><div class="row"><input class="inp" id="piPpm" inputmode="numeric" placeholder="متوسط سعر المتر ر.س" value="${pl.ppm || ''}"><div class="mini"><span>قيمة القطع</span><b id="piVal">${val ? N(money(val)) + ' ر.س' : '—'}</b></div></div></div>
     <div class="sec brain" style="border-color:var(--line2);background:rgba(18,165,150,.06)"><h4 style="color:var(--aqua)">تكلفة تشغيله على أطلس كُن</h4>
       <div class="sub">${N(fmt(s.n))} قطعة × ${N(5)} ر.س × 12 شهر = <b style="color:var(--txt)">${N(fmt(sub))} ر.س سنوياً</b><span id="piPct">${val ? `<br>أي ${N((sub / val * 100).toFixed(3) + '%')} من قيمة المخزون.` : ''}</span></div>
+      <div class="sub" style="margin-top:6px">أو بالنتيجة: بدون اشتراك، وتدفع فقط عن كل طلب معاينة مؤهل يوصلك <small style="opacity:.7">(تسعير مقترح)</small>.</div>
       <button class="btn p w" id="piAsk" style="margin-top:10px">اطلب تفعيل مخططك</button></div>
     <div class="sec row"><button class="btn o s" id="piFit">أظهر المخطط كاملاً</button><button class="btn o s" id="piFilm">فيديو للمخطط</button><button class="btn o s" id="piCsv">جدول القطع CSV</button><button class="btn o s" id="piGeo">GeoJSON</button></div>
     <div class="sec"><div class="sec-t">القطع (${N(fmt(s.n))})</div><div class="list">${pl.plots.slice(0, 80).map((o, k) => `<button class="item" data-pi="${k}"><span class="no">${esc(o.id)}</span><span><b style="font-weight:500">${N(fmt(o.area))} م²</b><div class="meta">${N(o.edges.length)} أضلاع · محيط ${N(fmt(o.per))} م</div></span>${pl.ppm ? `<span class="badge available">${N(money(o.area * pl.ppm))}</span>` : ''}</button>`).join('')}</div>${s.n > 80 ? `<p class="note">نعرض أول 80 قطعة. الجدول الكامل في ملف CSV، وكل القطع قابلة للضغط على الخريطة.</p>` : ''}</div>
@@ -263,6 +264,7 @@ window.PlanIn = (() => {
     on('piNew', () => { if (P.sel != null) map().setFeatureState({ source: 'pi', id: P.sel + 1 }, { sel: false }); P.plan = null; P.sel = null; localStorage.removeItem('atlas.myplan'); show(false); render(); });
     on('piName', e => { pl.name = e.target.value.trim() || 'مخططي'; save(); }, 'change');
     on('piUnsel', () => pick(null));
+    on('piV3', () => View3D.plan(pl.plots[P.sel], pl));
     on('piTime', () => { const o = pl.plots[P.sel]; Eye.time(o.c[0], o.c[1], `قطعة ${o.id} · ${pl.name}`); });
     $$('[data-pz]').forEach(x => x.onclick = () => { pl.zone = +x.dataset.pz; localStorage.setItem('atlas.zone', pl.zone); save(); render(); draw(true); });
     on('piHere', () => { const c = map().getCenter(); pl.anchor = [c.lng, c.lat]; save(); draw(true); });
