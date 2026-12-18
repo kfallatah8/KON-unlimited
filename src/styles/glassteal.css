@@ -1,0 +1,40 @@
+/* =====================================================================
+   Glass in royal deep teal (branch kon-launch-glass-teal): the elite glass
+   design and its drifting mist, sitting in KON's deep teal water.
+   ===================================================================== */
+:root {
+  --abyss: #01191c;
+  --lx-ivory: #eaf4f1;
+  --lx-mute: #9dbab4;
+  --lx-champ: #5fe3d2;
+  --lx-champ-hi: #a8f5ea;
+  --lx-brass: #d6c08f;
+  --lx-hair: rgba(168, 245, 234, 0.11);
+  --lx-hair-2: rgba(168, 245, 234, 0.2);
+  --gl-bg: linear-gradient(150deg, rgba(168, 245, 234, 0.1) 0%, rgba(168, 245, 234, 0.03) 38%, rgba(1, 30, 33, 0.25) 100%);
+  --gl-bd: rgba(168, 245, 234, 0.15);
+  --gl-sh: inset 0 1px 0 rgba(200, 255, 248, 0.16), inset 1px 0 0 rgba(200, 255, 248, 0.04), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 30px 70px -30px rgba(0, 12, 14, 0.9);
+  --gl-teal-bg: linear-gradient(150deg, rgba(95, 227, 210, 0.16) 0%, rgba(95, 227, 210, 0.045) 40%, rgba(1, 30, 33, 0.25) 100%);
+  --gl-teal-bd: rgba(95, 227, 210, 0.34);
+  --gl-gold-bg: linear-gradient(150deg, rgba(214, 192, 143, 0.15) 0%, rgba(214, 192, 143, 0.04) 40%, rgba(1, 30, 33, 0.25) 100%);
+  --gl-gold-bd: rgba(214, 192, 143, 0.48);
+}
+html { background: linear-gradient(180deg, #011417 0%, #01222a 38%, #011d21 72%, #011215 100%) fixed, #01191c !important; }
+.rv-hero.hx { background: linear-gradient(180deg, #000201 0%, #000201 62%, #011417 100%) !important; }
+/* the mist takes a cool aqua tint from the water */
+html::before { opacity: 0.16; filter: sepia(1) hue-rotate(125deg) saturate(1.6) brightness(1.05); }
+body::before { opacity: 0.11; filter: sepia(1) hue-rotate(125deg) saturate(1.3) brightness(1.1); }
+body::after { background: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(1, 25, 28, 0.6) 0%, rgba(1, 25, 28, 0.22) 60%, rgba(1, 25, 28, 0) 100%) !important; }
+.site-header.is-scrolled { background: rgba(1, 26, 30, 0.45) !important; border-bottom-color: rgba(168, 245, 234, 0.1) !important; }
+.rv-t1 { color: #a9c9c3 !important; }
+.rv-t2 { background-image: linear-gradient(100deg, #fff 0%, #fff 40%, #c9fff6 50%, #fff 60%, #fff 100%) !important; }
+html body main .rv-lede, html body main .rv-sub { color: #bfd6d1; }
+.rv-key, html body main .of-title-2 { color: var(--lx-champ-hi) !important; }
+html body .rv-eyebrow, html body .rv-kicker, html body .lx-role, html body .of-side-k, html body .lx-purpose-k { color: var(--lx-brass) !important; }
+html body .btn-primary { background: linear-gradient(135deg, #c8fff6, #7eeadb 55%, #3ccfbb) !important; color: #022024 !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 14px 34px -14px rgba(95, 227, 210, 0.45) !important; }
+html body .btn-primary span { color: #022024 !important; }
+html body .of-go.is-hot { background: linear-gradient(90deg, #ecdcb2, #d6c08f) !important; color: #1a1408 !important; }
+html body .of-hot { background: rgba(214, 192, 143, 0.14) !important; color: #ecdcb2 !important; border-color: rgba(214, 192, 143, 0.45) !important; }
+html body .door-mark { color: var(--lx-champ); }
+.lx-mono { background: rgba(168, 245, 234, 0.06) !important; border-color: rgba(95, 227, 210, 0.4) !important; color: var(--lx-champ-hi) !important; }
+.kon-foot svg, .kon-foot .kl-glass-top { filter: none !important; }
