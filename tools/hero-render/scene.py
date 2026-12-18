@@ -172,6 +172,8 @@ elif shot in ('morph', 'morphp'):
     C = Vector((0, 0.02, 1.45))
     dia = brilliant(0.95); dia.data.materials.append(dm); dia.location = C
     dia.rotation_euler = (math.radians(14), math.radians(-6), math.radians(11) - spin)
+    # round 26: SPIN turns the stone about its own axis (8-fold cut, so 45 degrees loops seamlessly)
+    if os.environ.get('SPIN'): dia.data.transform(Matrix.Rotation(math.radians(float(os.environ['SPIN'])), 4, 'Z'))
     for f in dia.data.polygons: f.use_smooth = False
     bpy.context.view_layer.update()
     dme = dia.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
@@ -296,6 +298,11 @@ else:
     cd.lens = 70; cam.location = (0, -7.5, 2.6); look(cam, (0, 0, 0.1 if shot != 'cut' else 0)); cd.dof.use_dof = False
     if shot == 'cut': cam.location = (0, -6.4, 1.6); look(cam, (0, 0, 0.1))
 
+# round 26: BORDER=x0,x1,y0,y1 renders only the stone (crop) for the interactive spin frames
+if os.environ.get('BORDER'):
+    x0, x1, y0, y1 = map(float, os.environ['BORDER'].split(','))
+    sc.render.use_border = True; sc.render.use_crop_to_border = True
+    sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = x0, x1, y0, y1
 bpy.ops.render.render(write_still=False)
 bpy.data.images['Render Result'].save_render(out)
 print('saved', out)
