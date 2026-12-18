@@ -207,13 +207,14 @@ window.Planner = (() => {
   const fld = (id, label, val, min, max, step, unit) => `<label class="fld">${label}</label><div class="range"><input type="range" data-o="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output>${N(fmt(val))}${unit ? ' ' + unit : ''}</output></div>`;
   function render(b, enter) { S.enter = !!enter;
     const o = S.o, L = land();
-    b.innerHTML = `<div class="h">حوّل أرضك الخام إلى مخطط مربح</div>
-      <p class="sub">نقترح تقسيماً سكنياً وتجارياً بعروض شوارع مناسبة، ونقارن 4 طرق للتصرف في الأرض بالأرقام، ونختار لك الأعلى عائداً والأقل مخاطرة.</p>
+    b.innerHTML = `<span class="cobrand">كُن × تقصي</span><div class="h">حوّل أرضك الخام إلى مخطط مربح</div>
+      <p class="sub">ثلاث خطوات: اختر الأرض، راجع الأسعار، واستلم التوصية والدراسة جاهزة للطباعة.</p>
       <div class="step"><span class="n">1</span><div style="flex:1"><b>اختر الأرض</b><div class="chips" style="margin-top:6px">
         ${lands().map(l => `<button class="chip ${l.id === S.landId ? 'on' : ''}" data-land="${l.id}">${esc(l.name)}</button>`).join('')}
         <button class="chip x" id="drawBtn">✎ ارسم حدود أرضك</button></div>
         <div class="sub" style="margin-top:6px">${esc(L.note || '')} · الواجهة على الطريق باللون البرتقالي <button class="chip" id="frontBtn" style="padding:2px 9px">غيّر الواجهة</button></div></div></div>
-      <div class="step"><span class="n">2</span><div style="flex:1"><b>المعطيات الأساسية</b>
+      <div class="step"><span class="n">2</span><div style="flex:1"><b>راجع الأسعار</b>
+        <div class="chips" style="margin-top:8px">${[['low', 'سوق هادئ'], ['mid', 'متوازن'], ['high', 'سوق نشط']].map(v => `<button class="chip ${(S.preset || 'mid') === v[0] ? 'on' : ''}" data-pre="${v[0]}">${v[1]}</button>`).join('')}</div>
         ${fld('rawPpm', 'قيمة المتر خام اليوم (ر.س)', o.rawPpm, 150, 2000, 10)}
         ${fld('resPpm', 'سعر المتر السكني بعد التطوير (ر.س)', o.resPpm, 500, 5000, 10)}
         ${fld('comPpm', 'سعر المتر التجاري بعد التطوير (ر.س)', o.comPpm, 800, 8000, 50)}
@@ -235,8 +236,10 @@ window.Planner = (() => {
           <label class="fld">رسوم الأراضي البيضاء السنوية لموقعك</label><select class="inp" data-o="fee">${[0, 2.5, 5, 7.5, 10].map(v => `<option ${o.fee == v ? 'selected' : ''} value="${v}">${v ? v + '% من قيمة الأرض' : 'لا تنطبق'}</option>`).join('')}</select>
           ${fld('disc', 'معدل الخصم (تكلفة الفرصة) %', o.disc, 6, 25, 1)}
         </div>
-        <button class="btn p w" id="runBtn" style="margin-top:16px">اقترح التقسيم الأمثل</button></div></div>
+        <button class="btn p w" id="runBtn" style="margin-top:16px">أعد حساب التقسيم</button></div></div>
+      <div class="step"><span class="n">3</span><div style="flex:1"><b>التوصية والدراسة</b><div class="sub">تتحدث تلقائياً مع كل تغيير.</div></div></div>
       <div id="plRes"></div>`;
+    $$('[data-pre]', b).forEach(x => x.onclick = () => { const k = { low: [0.9, 0.75], mid: [1, 1], high: [1.1, 1.25] }[x.dataset.pre]; if (!S.base) S.base = { resPpm: S.o.resPpm, comPpm: S.o.comPpm, abs: S.o.abs }; S.preset = x.dataset.pre; S.o.resPpm = Math.round(S.base.resPpm * k[0] / 10) * 10; S.o.comPpm = Math.round(S.base.comPpm * k[0] / 50) * 50; S.o.abs = Math.max(2, Math.round(S.base.abs * k[1])); render(b); run(); });
     $$('[data-land]', b).forEach(x => x.onclick = () => { S.landId = x.dataset.land; S.front = 0; const L2 = land(); if (L2.rawPpm) S.o.rawPpm = L2.rawPpm; render(b); flyLand(); run(); });
     $('#drawBtn', b).onclick = drawStart;
     $('#frontBtn', b).onclick = () => { S.front = (S.front + 1) % land().pts.length; run(); };
@@ -245,7 +248,7 @@ window.Planner = (() => {
     $$('[data-tgo]', b).forEach(x => x.onclick = () => { S.o[x.dataset.tgo] = !S.o[x.dataset.tgo]; x.classList.toggle('on'); run(); });
     $$('[data-o]', b).forEach(x => {
       const ev = x.tagName === 'SELECT' ? 'change' : 'input';
-      x.addEventListener(ev, () => { const k = x.dataset.o; if (k === 'share') S.o.shareAuto = false; S.o[k] = x.tagName === 'SELECT' && k === 'plot' ? x.value : +x.value; if (x.nextElementSibling && x.nextElementSibling.tagName === 'OUTPUT') x.nextElementSibling.innerHTML = N(fmt(+x.value)); clearTimeout(S._t); S._t = setTimeout(run, 160); });
+      x.addEventListener(ev, () => { const k = x.dataset.o; if (k === 'share') S.o.shareAuto = false; if (['resPpm', 'comPpm', 'abs'].includes(k)) { S.base = null; S.preset = 'mid'; } S.o[k] = x.tagName === 'SELECT' && k === 'plot' ? x.value : +x.value; if (x.nextElementSibling && x.nextElementSibling.tagName === 'OUTPUT') x.nextElementSibling.innerHTML = N(fmt(+x.value)); clearTimeout(S._t); S._t = setTimeout(run, 160); });
     });
     if (A.map && A.map.getSource && A.map.getSource('pl')) { setRaw(!!S.result); if (!S.result) { flyLand(); setTimeout(run, 400); } else { drawPlan(S.result.R); renderResults(); if (S.enter) flyLand(); } }
   }
@@ -256,13 +259,17 @@ window.Planner = (() => {
     const sellPct = R.sellA / R.gross * 100, svcPct = R.svcA / R.gross * 100, stPct = 100 - sellPct - svcPct;
     const best = F.best; const maxPV = Math.max(...F.list.map(s => s.pv));
     const avgMonthsFrozen = Math.round(C.wTime);
-    el.innerHTML = `<div class="sec"><div class="sec-t"><span>المقترح لأرض ${N(fmt(ha))} هكتار (${N(fmt(R.gross))} م²)</span></div>
+    const rawS = F.list.find(s => s.k === 'A'), gain = best.pv - rawS.pv;
+    el.innerHTML = `<div class="verdict"><span class="k">التوصية لأرضك</span><h3>${best.name}</h3>
+      <p>قيمتها الحالية لك <b>${N(money(best.pv))} ر.س</b>${gain > 0 ? `، أعلى بـ ${N(money(gain))} ر.س (${N(Math.round(gain / rawS.pv * 100) + '%')}) من بيعها خام اليوم.` : '.'}</p>
+      <button class="btn p w" id="plRep0">افتح الدراسة الكاملة</button></div>
+    <div class="sec"><div class="sec-t"><span>المقترح لأرض ${N(fmt(ha))} هكتار (${N(fmt(R.gross))} م²)</span></div>
       <div class="kpis"><div class="kpi t"><b>${N(R.plots.length)}</b><span>قطعة (${N(nCom)} تجاري${nMix ? ' · ' + N(nMix) + ' سكني تجاري' : ''})</span></div>
       <div class="kpi"><b>${N(sellPct.toFixed(1) + '%')}</b><span>قابل للبيع</span></div><div class="kpi g"><b>${N(money(C.totalRev))}</b><span>إيراد البيع المتوقع</span></div>
-      <div class="kpi"><b>${N((C.totalRev / C.landV).toFixed(2) + '×')}</b><span>مضاعف قيمة الأرض</span></div><div class="kpi"><b>${C.irr !== null ? N(Math.round(C.irr * 100) + '%') : '—'}</b><span>العائد الداخلي السنوي</span></div><div class="kpi"><b>${N(C.months)}</b><span>شهر حتى آخر قطعة</span></div></div>
+      <div class="kpi"><b>${N((C.totalRev / C.landV).toFixed(2) + '×')}</b><span>مضاعف قيمة الأرض</span></div><div class="kpi"><b>${C.irr !== null ? N(Math.round(C.irr * 100) + '%') : '—'}</b><span>العائد السنوي على المال المستثمر</span></div><div class="kpi"><b>${N(C.months)}</b><span>شهر حتى آخر قطعة</span></div></div>
       <div class="sec"><div class="bar" style="height:10px"><i style="width:${sellPct}%;background:#12A596"></i><i style="width:${svcPct}%;background:#2f8a57"></i><i style="width:${stPct}%;background:#3a4649"></i></div>
       <div class="keys" style="margin-top:6px"><span><i style="background:#12A596"></i>قطع ${N(sellPct.toFixed(0) + '%')}</span><span><i style="background:#2f8a57"></i>خدمات وحدائق ${N(svcPct.toFixed(0) + '%')}</span><span><i style="background:#3a4649"></i>شوارع وارتدادات ${N(stPct.toFixed(0) + '%')}</span></div></div></div>
-    <div class="sec"><div class="sec-t">4 طرق للتصرف في الأرض (القيمة الحالية لك)</div><div class="scen">
+    <div class="sec"><div class="sec-t">4 طرق للتصرف في الأرض</div><p class="note" style="margin:0 0 8px">الأرقام بالقيمة الحالية: كل ما ستستلمه مستقبلاً محسوباً بسعر اليوم.</p><div class="scen">
       ${F.list.map(s => `<div class="s ${s.k === best.k ? 'best' : ''}"><h5><span>${s.k === best.k ? '★ ' : ''}${s.name}</span><span class="v">${N(money(s.pv))}</span></h5>
         <div class="bar" style="height:5px;margin-top:6px"><i style="width:${Math.max(3, s.pv / maxPV * 100)}%;background:${s.k === best.k ? '#5FE3D2' : '#4b5d61'}"></i></div><p>${s.note}</p></div>`).join('')}
       <div class="s" style="border-style:dashed"><h5><span>اختبار الضغط للتطوير الذاتي</span><span class="v ${F.stress.ok ? 'ok' : 'warn'}">${N(money(F.stress.pv))}</span></h5><p>لو نزلت الأسعار 15% وزادت التكاليف 15% وتباطأ البيع 30%: ${F.stress.ok ? 'يبقى أفضل من بيعها خام. المشروع يتحمل الصدمة.' : 'يصير أقل من بيعها خام. لا تطوّر ذاتياً بدون شريك أو بيع على الخارطة.'}</p></div>
@@ -270,9 +277,10 @@ window.Planner = (() => {
     <div class="sec"><div class="sec-t">التدفق النقدي التراكمي للتطوير الذاتي</div>${chart(C.cf)}</div>
     <div class="sec brain"><h4>✦ خطة كُن الموصى بها</h4><ul>${strategy(R, F, o).map(t => `<li>${t}</li>`).join('')}</ul></div>
     <div class="sec"><div class="sec-t">فحص الاشتراطات (تقديري)</div><ul class="list" style="list-style:none">${checks(R, o).map(c => `<li class="item" style="grid-template-columns:22px 1fr;cursor:default"><span class="${c[0] ? 'ok' : 'warn'}">${c[0] ? '✓' : '!'}</span><span style="font-size:13px">${c[1]}</span></li>`).join('')}</ul></div>
-    <div class="actions"><button class="btn p" id="plRep">صدّر الدراسة PDF</button><button class="btn o" id="plShare">نسخ رابط هذه الأداة</button><button class="btn o" id="plTop">منظر علوي</button></div>
+    <div class="actions"><button class="btn p" id="plRep">افتح الدراسة الكاملة</button><button class="btn o" id="plInv">نسخة المستثمر</button><button class="btn o" id="plShare">نسخ رابط الأداة</button><button class="btn o" id="plTop">منظر علوي</button></div>
     <p class="note">كل الأرقام تقديرية للعرض وتعتمد على مدخلاتك. التقسيم النهائي يعتمده مكتب هندسي مرخّص وفق دليل تخطيط المخططات واشتراطات الأمانة، ويُراجع قبل أي قرار استثماري.</p>`;
-    $('#plRep').onclick = () => Report.openPlan(S.result, S.o, land());
+    $('#plRep').onclick = $('#plRep0').onclick = () => Report.openPlan(S.result, S.o, land(), 'owner');
+    $('#plInv').onclick = () => Report.openPlan(S.result, S.o, land(), 'investor');
     $('#plShare').onclick = () => copy(location.origin + location.pathname + '#raw', 'نسخنا الرابط');
     $('#plTop').onclick = () => A.map.easeTo({ pitch: 0, bearing: 0, duration: 900 });
   }
@@ -316,5 +324,5 @@ window.Planner = (() => {
     ];
   }
   function useLand(pts, name) { let best = 0, bl = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; const l = Math.hypot((q[0] - p[0]) * 103000, (q[1] - p[1]) * 111320); if (l > bl) { bl = l; best = i; } }); S.custom = { id: 'custom', name, pts, rawPpm: S.o.rawPpm, note: 'من حدود أرضك في «أرضي»' }; S.landId = 'custom'; S.front = best; S.result = null; }
-  return { useLand, render, leave, drawClick, drawFinish, drawCancel, run, S };
+  return { useLand, render, leave, drawClick, drawFinish, drawCancel, run, S, strategy, checks };
 })();
