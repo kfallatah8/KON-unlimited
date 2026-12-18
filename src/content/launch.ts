@@ -61,7 +61,7 @@ export interface LaunchCopy {
 const ar: LaunchCopy = {
   doorsK: 'ادخل من بابك',
   doorsTitle: 'كل قطاع له قراءته',
-  doorsLede: 'اختر الباب اللي يشبه يومك، وبتلقى نفسك في أول سطر',
+  doorsLede: 'اختر الباب اللي يشبه يومك',
   doorsNav: 'الحلول',
   nav: [
     { href: '#offer', label: 'العمل معنا' },
@@ -462,7 +462,7 @@ const ar: LaunchCopy = {
 const en: LaunchCopy = {
   doorsK: 'Find your door',
   doorsTitle: 'Every sector has its own reading',
-  doorsLede: 'Pick the door that looks like your day. You\'ll recognise yourself in the first line',
+  doorsLede: 'Pick the door that looks like your day',
   doorsNav: 'Solutions',
   nav: [
     { href: '#offer', label: 'Work with us' },

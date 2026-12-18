@@ -51,7 +51,7 @@ const ar: RevealCopy = {
   hero: {
     kicker: 'القراءة الثانية لمشروعك',
     title: ['مو كل قيمة', 'تبان من أول نظرة'],
-    sub: 'تشتغل أكثر من أي وقت، والنتيجة ما تشبه تعبك؟ غالبًا الجواب قدّامك، بس يبي له قراءة ثانية',
+    sub: 'تشتغل أكثر، والنتيجة ما تشبه تعبك؟ الجواب غالبًا قدّامك، ويبي له قراءة ثانية',
     cta: 'احجز جلستك المجانية',
     micro: '30 دقيقة · مجانًا · وبلا أي التزام',
     hintPointer: 'حرّك المؤشر على الحجر',
@@ -69,7 +69,7 @@ const ar: RevealCopy = {
   lens: {
     eyebrow: 'وين ربحك مختبي؟',
     title: 'نفس المشروع، قراءتين',
-    lede: 'اختر وين تبي، وشف الفرق بين النظرة الأولى والثانية',
+    lede: 'اختر مكان، وشف الفرق',
     seeLabel: 'اللي يبان',
     readLabel: 'اللي نقراه',
     places: [
@@ -83,8 +83,8 @@ const ar: RevealCopy = {
   },
   work: {
     eyebrow: 'أعمالنا',
-    title: 'أرقام من الميدان، ماهي من العروض',
-    lede: 'كل رقم هنا صار فعلًا، وكل مشروع مكتوب بحالته مثل ما هي',
+    title: 'أرقام من الميدان',
+    lede: 'كل رقم هنا صار فعلًا',
     all: 'كل أعمالنا، وجولة افتراضية داخل واحد منها',
   },
   method: {
@@ -107,7 +107,7 @@ const en: RevealCopy = {
   hero: {
     kicker: 'A second reading of your business',
     title: ['Not all value', 'shows at first glance'],
-    sub: 'Working harder than ever, and the results don\'t reflect it? The answer is usually right in front of you. It just needs a second reading',
+    sub: 'Working harder, and the results don\'t reflect it? The answer is usually in front of you. It needs a second reading',
     cta: 'Book your free diagnosis',
     micro: '30 minutes · Free · No commitment',
     hintPointer: 'Move your cursor over the stone',
@@ -125,7 +125,7 @@ const en: RevealCopy = {
   lens: {
     eyebrow: 'Where is your profit hiding?',
     title: 'One business, two readings',
-    lede: 'Pick a place and see the difference between the first look and the second',
+    lede: 'Pick a place, see the difference',
     seeLabel: 'What shows',
     readLabel: 'What we read',
     places: [
@@ -140,7 +140,7 @@ const en: RevealCopy = {
   work: {
     eyebrow: 'Work',
     title: 'Numbers from the field',
-    lede: 'Every number here is real, and every project is labeled as it stands',
+    lede: 'Every number here happened',
     all: 'All our work, and a virtual tour inside one of them',
   },
   method: {
