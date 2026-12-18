@@ -45,10 +45,10 @@ async function boot() {
 function initMap() {
   try { maplibregl.setRTLTextPlugin('vendor/mapbox-gl-rtl-text.js', true); } catch (e) { }
   const c = A.data.plan.center; A.embed = /[?&]embed\b/.test(location.search); if (A.embed) { document.body.classList.add('embed'); const eb = $('#embedBadge'); eb.hidden = false; eb.href = location.origin + location.pathname + location.hash; }
-  A.fromSpace = !A.embed && (!location.hash || /^#v=/.test(location.hash));
+  A.fromSpace = !A.embed && /[?&]space\b/.test(location.search); // the dive from space is opt-in (?space or the dock button): the plan opens straight away
   const map = A.map = new maplibregl.Map({
     container: 'map', ...(A.fromSpace ? { center: [45.2, 22.5], zoom: 1.9 } : { center: [c[0] + 0.01, c[1] - 0.006], zoom: 12.4 }), pitch: 0, bearing: 0, maxPitch: 78,
-    attributionControl: { compact: true }, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
+    attributionControl: { compact: true }, pixelRatio: Math.min(devicePixelRatio || 1, IS_MOBILE() ? 1.75 : 1.5), fadeDuration: 120, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
     style: {
       version: 8,
       glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',

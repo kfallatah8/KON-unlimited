@@ -163,7 +163,7 @@ window.Real = (() => {
     const m = map(); m.setLight({ anchor: 'map', position: [1.35, 215, 38], intensity: 0.5, color: '#fff4e2' });
     try { addLayers(); } catch (e) { console.warn('realism', e); }
     const r = localStorage.getItem('atlas.real'); if (r === '0') set(false);
-    const t = localStorage.getItem('atlas.terrain'); if (t === '1' || (t === null && !IS_MOBILE())) terrain(true);
+    const t = localStorage.getItem('atlas.terrain'); if (t === '1') terrain(true); // real terrain is opt-in from the menu: it costs frames and plots load faster without it
   }
   return { init, set, terrain, refresh, state };
 })();

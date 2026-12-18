@@ -492,7 +492,7 @@ async function initFx() {
     const w = V.el.clientWidth, h = V.el.clientHeight, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: mob ? 2 : 4 }), c = new EC.EffectComposer(V.renderer, rt), rp = new RP.RenderPass(V.scene, V.camera); c.addPass(rp);
     let gt = null; if (GT) { gt = new GT.GTAOPass(V.scene, V.camera, w, h); gt.blendIntensity = 0.9; c.addPass(gt); }
     const bl = new UB.UnrealBloomPass(new THREE.Vector2(w, h), 0.16, 0.6, 0.94); c.addPass(bl); c.addPass(new OP.OutputPass()); let mode = '';
-    V.fx = { c, bl, render(sc) { const m = V.in ? 'in' : V.b.plan ? 'plan' : 'plot'; rp.scene = sc; if (gt) { gt.scene = sc; if (m !== mode) gt.updateGtaoMaterial({ radius: m === 'in' ? 0.55 : m === 'plan' ? 2.6 : 1.5, distanceExponent: 1.2, thickness: 1.4, scale: 1.15, samples: 12, screenSpaceRadius: false }); } mode = m; c.render(); }, dispose() { c.dispose(); rt.dispose(); gt && gt.dispose && gt.dispose(); bl.dispose(); } };
+    V.fx = { c, bl, gt, render(sc) { const m = V.in ? 'in' : V.b.plan ? 'plan' : 'plot'; rp.scene = sc; if (gt) { gt.scene = sc; if (m !== mode) gt.updateGtaoMaterial({ radius: m === 'in' ? 0.55 : m === 'plan' ? 2.6 : 1.5, distanceExponent: 1.2, thickness: 1.4, scale: 1.15, samples: 12, screenSpaceRadius: false }); } mode = m; c.render(); }, dispose() { c.dispose(); rt.dispose(); gt && gt.dispose && gt.dispose(); bl.dispose(); } };
     size(); V.dirty = true;
   } catch (e) { console.warn('fx off', e); }
 }
@@ -562,9 +562,15 @@ function loop(t) {
   if (V.b.plan && !V.in) { const dt = Math.min(0.05, (t - (V.lt || t)) / 1000); V.lt = t; V.b.cars.visible = !!V.traffic; if (V.traffic) { V.b.step(dt); V.dirty = true; } }
   if (V.in) V.in.update(t);
   if (V.controls.enabled && (V.controls.update() || V.controls.autoRotate)) V.dirty = true;
-  if (V.dirty) { V.dirty = false; if (V.b.plan && !V.in) fitShadow(false); draw(V.in ? V.in.scene : V.scene); }
+  if (V.dirty) { V.dirty = false; if (V.b.plan && !V.in) fitShadow(false); draw(V.in ? V.in.scene : V.scene); govern(t); } else V.gt = 0;
 }
-function size() { if (!V) return; const w = V.el.clientWidth, h = V.el.clientHeight; V.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOB() ? 2 : 2)); V.renderer.setSize(w, h, false); V.camera.aspect = w / h; V.camera.fov = w < h ? 58 : 42; V.camera.updateProjectionMatrix(); if (V.fx) { V.fx.c.setPixelRatio(V.renderer.getPixelRatio()); V.fx.c.setSize(w, h); } if (V.in) V.in.setFov(); V.dirty = true; }
+// quality governor: when frames run slow on this device, step the cost down (resolution, then ambient occlusion, then bloom) so movement stays smooth. 4K photos are not affected.
+function govern(t) {
+  const d = V.gt ? t - V.gt : 0; V.gt = t; if (!d || d > 250 || V.grow || (V.q || 0) >= 3 || t - (V.t0 || (V.t0 = t)) < 2500) return;
+  V.ge = V.ge ? V.ge * 0.9 + d * 0.1 : d; V.gn = (V.gn || 0) + 1; if (V.gn < 45 || V.ge < 30) return;
+  V.q = (V.q || 0) + 1; V.gn = 0; V.ge = 0; if (V.fx) { if (V.q >= 2 && V.fx.gt) V.fx.gt.enabled = false; if (V.q >= 3) V.fx.bl.enabled = false; } size();
+}
+function size() { if (!V) return; const w = V.el.clientWidth, h = V.el.clientHeight; V.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, [1.5, 1.25, 1.25, 1][V.q || 0])); V.renderer.setSize(w, h, false); V.camera.aspect = w / h; V.camera.fov = w < h ? 58 : 42; V.camera.updateProjectionMatrix(); if (V.fx) { V.fx.c.setPixelRatio(V.renderer.getPixelRatio()); V.fx.c.setSize(w, h); } if (V.in) V.in.setFov(); V.dirty = true; }
 async function snap() {
   const btn = V.el.querySelector('#v3Shot'); btn.disabled = true; btn.textContent = 'نجهّز الصورة…'; await new Promise(r => setTimeout(r, 60));
   const r = V.renderer, old = r.getPixelRatio(), w0 = V.el.clientWidth, h0 = V.el.clientHeight, port = h0 > w0; let done = null, res = '';

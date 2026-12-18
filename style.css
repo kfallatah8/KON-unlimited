@@ -17,7 +17,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--teal-hi);outline-offset:2px;border-radius:8px}
 .num{font-variant-numeric:tabular-nums}
 #map{position:fixed;inset:0}
-.glass{background:rgba(6,20,23,.78);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--line);box-shadow:0 24px 60px -24px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05)}
+.glass{background:linear-gradient(180deg,rgba(9,28,32,.95),rgba(5,18,21,.95));border:1px solid var(--line);box-shadow:0 24px 60px -24px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05)}
 
 /* top bar */
 .top{position:fixed;top:14px;inset-inline:14px;height:var(--top-h);border-radius:var(--r);display:flex;align-items:center;gap:12px;padding:0 10px 0 14px;z-index:20}
@@ -711,3 +711,68 @@ body.v3d-on .scene-cta,body.embed .scene-cta{display:none}
 @media (max-width:820px){.scene-cta{top:auto;bottom:calc(var(--sheet-peek,150px) + 74px);font-size:12.5px;padding:9px 15px 9px 13px}}
 @media (prefers-reduced-motion:reduce){.scene-cta i{animation:none}}
 @media print{.scene-cta{display:none}}
+
+/* ===== v14: structure. Three journeys, short tool rail + grouped menu, sliding panel, one motion language ===== */
+:root{--mo:.28s cubic-bezier(.22,.8,.24,1)}
+.gnav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 10px 0}
+.gnav button{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--mut);text-align:start;transition:background var(--mo),color var(--mo),border-color var(--mo)}
+.gnav button svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gnav button span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.gnav button b{font-size:14px;font-weight:600;color:var(--txt)}
+.gnav button small{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gnav button:hover{border-color:var(--line2);background:rgba(255,255,255,.05)}
+.gnav button.on{background:linear-gradient(180deg,rgba(95,227,210,.16),rgba(95,227,210,.07));border-color:rgba(95,227,210,.5);color:var(--teal-hi)}
+.gnav button.on small{color:var(--aqua)}
+.tabs.sub{padding:8px 10px 0;margin:0;gap:6px;background:none;border:0;border-radius:0}
+.tabs.sub.one{display:none}
+.tabs.sub button{flex:1;padding:7px 10px;border-radius:10px;font-size:12.5px;background:none;border:1px solid transparent;color:var(--mut)}
+.tabs.sub button.on{background:rgba(255,255,255,.07);border-color:var(--line2);color:var(--txt);box-shadow:none}
+.tabs.sub button[hidden]{display:none}
+/* panel slides away (desktop) */
+.panel{transition:transform var(--mo),opacity var(--mo)}
+.panel-tg{position:fixed;top:calc(var(--top-h) + 40px);inset-inline-start:calc(var(--panel-w) + 20px);width:30px;height:46px;border-radius:12px;z-index:16;display:grid;place-items:center;color:var(--mut);transition:inset-inline-start var(--mo),color .2s}
+.panel-tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--mo)}
+.panel-tg:hover{color:var(--txt)}
+body.panel-off .panel{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+html[dir=ltr] body.panel-off .panel{transform:translateX(calc(-100% - 24px))}
+body.panel-off .panel-tg{inset-inline-start:14px;color:var(--gold-hi)}
+body.panel-off .panel-tg svg{transform:rotate(180deg)}
+body.panel-off .legend{left:50%}
+body.v3d-on .panel-tg,body.embed .panel-tg{display:none}
+/* tool rail + grouped menu */
+.dock.v14{overflow:visible;max-height:none}
+.dock-rail{display:flex;flex-direction:column;gap:2px}
+.dock.v14 .dock-rail button{width:60px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.dock.v14 .dock-rail button span,.dock-more button span{position:static;opacity:1;transform:none;background:none;border:0;padding:0;font-size:10px;line-height:1;color:inherit;pointer-events:none;white-space:nowrap}
+.dock.v14 .dock-rail [data-act=zin],.dock.v14 .dock-rail [data-act=zout]{height:36px}
+.dock.v14 .dock-rail [data-act=scene]{color:var(--gold-hi)}
+.dock.v14 .dock-rail .dock-tg[aria-expanded=true]{color:var(--teal-hi);background:rgba(95,227,210,.12)}
+.dock-more{position:absolute;inset-inline-end:calc(100% + 10px);top:50%;width:286px;padding:12px;border-radius:18px;transform:translateY(-50%);transition:opacity .2s,transform var(--mo),visibility 0s;z-index:2}
+.dock.collapsed .dock-more{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-50%) translateX(-10px);transition:opacity .2s,transform var(--mo),visibility 0s .25s}
+.dm-t{font-size:11px;color:var(--mut);letter-spacing:.3px;margin:8px 4px 6px}
+.dm-t:first-child{margin-top:0}
+.dm-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dock.v14 .dock-more button{width:auto;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+.dock-more button span{font-size:11.5px}
+.dock.v14 .dock-more button.on{border-color:rgba(95,227,210,.5)}
+/* calmer header on desktop: roles and help live in the menu */
+@media (min-width:821px){.top .roles,.top #helpBtn{display:none}}
+.legend{transition:left var(--mo)}
+.drawer,.modal-card,.sheet-handle,.chip,.btn{transition-timing-function:cubic-bezier(.22,.8,.24,1)}
+@media (max-width:820px){
+  .panel-tg{display:none}
+  body.panel-off .panel{transform:none;opacity:1;pointer-events:auto}
+  .gnav{padding:4px 10px 0;gap:5px}
+  .gnav button{padding:7px 8px;gap:7px}
+  .gnav button small{display:none}
+  .gnav button b{font-size:13.5px}
+  .dock.v14{overflow:visible!important;max-height:none}
+  .dock.v14 .dock-rail button{width:44px!important;height:42px!important;padding:0;justify-content:center}
+  .dock.v14 .dock-rail .dock-tg span{display:none!important}
+  .dock-more{position:fixed;inset-inline:10px;top:128px;width:auto;transform:none;max-height:calc(100vh - 300px);overflow-y:auto}
+  .dock.collapsed .dock-more{transform:translateY(-8px)}
+  .dm-g{grid-template-columns:repeat(4,1fr)}
+  .dock.v14 .dock-more button{height:60px!important;width:auto!important;padding:0 2px;flex-direction:column;justify-content:center;gap:5px}
+  .dock.v14 .dock-more button span{font-size:10.5px!important}
+  .dock.v14 .dock-more [data-act=north]{display:flex!important}
+}
