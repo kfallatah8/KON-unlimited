@@ -100,11 +100,11 @@ function HeroPhoto({ label }: { label: string }) {
     if (!morph || !v) return
     let gone = false
     const bail = () => { if (!gone) { gone = true; setDone(true) } }
-    const t = setTimeout(() => { if (v.paused || v.currentTime === 0) bail() }, 4000)
+    const t = setTimeout(() => { if (v.paused || v.currentTime === 0) bail() }, 5000)
     v.play().catch(bail)
     return () => { gone = true; clearTimeout(t) }
   }, [morph])
-  useEffect(() => { if (done) { const t = setTimeout(() => setMorph(false), 1600); return () => clearTimeout(t) } }, [done])
+  useEffect(() => { if (done) { const t = setTimeout(() => setMorph(false), 2400); return () => clearTimeout(t) } }, [done])
   return (
     <div ref={ref} className={'hx-media' + (morph && !done ? ' is-morph' : '')} role="img" aria-label={label}>
       <picture>
