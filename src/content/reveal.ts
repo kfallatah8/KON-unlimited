@@ -51,7 +51,7 @@ const ar: RevealCopy = {
   hero: {
     kicker: 'القراءة الثانية لمشروعك',
     title: ['مو كل قيمة', 'تبان من أول نظرة'],
-    sub: 'قسم تطوير خارجي لشركتك، يقرأ عميلك وفريقك وأرقامك قراءة ثانية، ويطلّع لك ربح كان قدّامك',
+    sub: 'تشتغل أكثر من أي وقت، والنتيجة ما تشبه تعبك؟ غالبًا الجواب قدّامك، بس يبي له قراءة ثانية',
     cta: 'احجز جلستك المجانية',
     micro: '30 دقيقة · مجانًا · وبلا أي التزام',
     hintPointer: 'حرّك المؤشر على الحجر',
@@ -107,7 +107,7 @@ const en: RevealCopy = {
   hero: {
     kicker: 'A second reading of your business',
     title: ['Not all value', 'shows at first glance'],
-    sub: 'Your external development department. We take a second reading of your customers, team and numbers, and bring out the profit in front of you',
+    sub: 'Working harder than ever, and the results don\'t reflect it? The answer is usually right in front of you. It just needs a second reading',
     cta: 'Book your free diagnosis',
     micro: '30 minutes · Free · No commitment',
     hintPointer: 'Move your cursor over the stone',
