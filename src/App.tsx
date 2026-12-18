@@ -1143,7 +1143,7 @@ export default function App() {
   const home = !route || !['solutions', 'talent', 'work', ...DOOR_IDS].includes(route.split('/')[0])
   const stageOn = useAfterPaint(caps.touch ? 1800 : 900)
   const gemOn = useAfterPaint(caps.touch ? 700 : 250)
-  useDiamond(webgl && gemOn && home, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high', edition: EDITION })
+  useDiamond(EDITION === 'b' && webgl && gemOn && home, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high', edition: EDITION })
   const staged = useStaged()
   return (
     <div className={`app${ready ? ' is-ready' : ''}${home ? ' rv-home' : ''}`}>

@@ -1066,3 +1066,69 @@ main .lx-prices .re-price-grid { margin-top: 0; }
   html body .rv-step-k { font-size: 1.9rem; margin-bottom: 0.2rem; }
   html body .rv-steps { gap: var(--g3); }
 }
+
+/* ── Round 20: photoreal hero (edition A) ─────────────────────────────────────────────────────
+   The render fills the first screen; the copy sits on the obsidian below the stone. The image
+   drifts in very slowly, follows the pointer by a few pixels, and a soft light crosses the stone. */
+.rv-hero.hx { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 clamp(4.5rem, 9vh, 7rem); overflow: hidden; background: #010d0f; isolation: isolate; }
+.rv-hero.hx::before, .rv-hero.hx::after { content: none; }
+.hx-media { position: absolute; inset: 0; z-index: 0; --px: 0; --py: 0; }
+.hx-media picture, .hx-media img { display: block; width: 100%; height: 100%; }
+.hx-media img {
+  object-fit: cover; object-position: 50% 42%;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0) scale(1.06);
+  animation: hxIn 2.6s cubic-bezier(.2, .7, .1, 1) both, hxDrift 24s ease-in-out 2.6s infinite alternate;
+  transition: transform 1.2s cubic-bezier(.2, .7, .1, 1);
+}
+@keyframes hxIn { from { opacity: 0; filter: brightness(0.4) blur(6px); scale: 1.04; } to { opacity: 1; filter: none; scale: 1; } }
+@keyframes hxDrift { to { scale: 1.035; } }
+.hx-media::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(1, 13, 15, 0.55) 0%, rgba(1, 13, 15, 0) 16%, rgba(1, 13, 15, 0) 46%, rgba(1, 13, 15, 0.72) 74%, #010d0f 100%),
+    radial-gradient(ellipse 80% 70% at 50% 40%, transparent 55%, rgba(1, 13, 15, 0.6) 100%);
+}
+.hx-sweep {
+  position: absolute; inset: 8% 25% 40%; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(214, 240, 236, 0.16) 48%, rgba(255, 236, 200, 0.1) 52%, transparent 62%);
+  background-size: 260% 100%; animation: hxSweep 9s ease-in-out 3.2s infinite;
+  -webkit-mask-image: radial-gradient(ellipse 40% 50% at 50% 45%, #000, transparent 75%); mask-image: radial-gradient(ellipse 40% 50% at 50% 45%, #000, transparent 75%);
+}
+@keyframes hxSweep { 0% { background-position: 120% 0; opacity: 0; } 12% { opacity: 1; } 40% { background-position: -20% 0; opacity: 1; } 52%, 100% { background-position: -20% 0; opacity: 0; } }
+.hx-in { position: relative; z-index: 1; width: 100%; max-width: 62rem; margin-inline: auto; padding-inline: var(--gutter); }
+.hx .rv-hero-copy { animation: hxCopy 1.6s cubic-bezier(.2, .7, .1, 1) 0.5s both; }
+@keyframes hxCopy { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hx .rv-sub { max-width: 38rem; text-shadow: 0 2px 24px rgba(1, 13, 15, 0.9); }
+.hx .rv-cue { z-index: 1; }
+@media (max-width: 700px) {
+  .rv-hero.hx { padding-bottom: clamp(3.2rem, 7vh, 4.5rem); }
+  .hx-media img { object-position: 50% 30%; }
+  .hx-sweep { inset: 6% 10% 45%; }
+  .hx-media::after { background: linear-gradient(180deg, rgba(1, 13, 15, 0.5) 0%, rgba(1, 13, 15, 0) 14%, rgba(1, 13, 15, 0) 40%, rgba(1, 13, 15, 0.8) 64%, #010d0f 86%); }
+}
+@media (prefers-reduced-motion: reduce) { .hx-media img, .hx-sweep, .hx .rv-hero-copy { animation: none; } .hx-sweep { display: none; } }
+/* Round 20: each size carries its stage of the stone: raw coal, split open, cut diamond */
+.of-obj { width: clamp(7rem, 9vw, 9.5rem); height: auto; aspect-ratio: 1; margin: calc(-1 * var(--g2)) auto var(--g1); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55)); transition: transform 0.8s var(--ease); }
+.of-tier:hover .of-obj { transform: translateY(-4px) rotate(-2deg); }
+@media (max-width: 700px) { .of-obj { width: 7rem; } }
+/* Round 20 fit: the render owns the upper part of the screen, the words sit on clean dark below it */
+.hx-media { inset: 0 0 auto; height: 74svh; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+.hx-media img { object-position: 50% 30%; }
+.hx-media::after { background: linear-gradient(180deg, rgba(1, 13, 15, 0.5) 0%, rgba(1, 13, 15, 0) 18%), radial-gradient(ellipse 75% 80% at 50% 38%, transparent 55%, rgba(1, 13, 15, 0.85) 100%); }
+.rv-hero.hx { padding-bottom: clamp(5.5rem, 11vh, 8rem); }
+.hx .rv-title { margin-top: 0.2rem; }
+@media (min-width: 701px) and (max-aspect-ratio: 4/3) { .hx-media { height: 62svh; } }
+@media (max-width: 700px) {
+  .hx-media { height: 70svh; }
+  .hx-media::after { background: linear-gradient(180deg, rgba(1, 13, 15, 0.45) 0%, rgba(1, 13, 15, 0) 16%), radial-gradient(ellipse 90% 80% at 50% 36%, transparent 60%, rgba(1, 13, 15, 0.8) 100%); }
+  .rv-hero.hx { padding-bottom: clamp(4.5rem, 9vh, 6rem); }
+}
+.hx-media img { object-fit: contain; object-position: 50% 40%; }
+@media (max-width: 700px) { .hx-media img { object-fit: cover; object-position: 50% 30%; } }
+/* the render's black is the hero's black; the hero hands over to the page's abyss at its foot */
+.rv-hero.hx { background: linear-gradient(180deg, #000201 0%, #000201 62%, var(--abyss) 100%); }
+.hx-media { -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000 68%, transparent 100%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+.hx-media::after { background: linear-gradient(180deg, rgba(0, 2, 1, 0.5) 0%, rgba(0, 2, 1, 0) 18%); }
+.hx-media { -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%); mask-image: linear-gradient(180deg, #000 68%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
+.hx-media picture { -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); }
+@media (max-width: 700px) { .hx-media picture { -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); } }
