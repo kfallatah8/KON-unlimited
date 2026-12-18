@@ -7,6 +7,7 @@ import { EDITION } from '../edition'
 
 const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Solutions })))
 
+const ReShowcase = lazy(() => import('./ReShowcase').then((m) => ({ default: m.ReShowcase })))
 const pad = (n: number) => String(n).padStart(2, '0')
 export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'people', 'founders', 'salons', 'law', 'tools']
 
@@ -188,6 +189,12 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
                 </ol>
               </div>
             </section>
+          )}
+
+          {id === 'realestate' && (
+            <Suspense fallback={<div className="page-wait" aria-busy="true" />}>
+              <ReShowcase />
+            </Suspense>
           )}
 
           {p.compare && (
