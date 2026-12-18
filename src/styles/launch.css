@@ -1132,3 +1132,115 @@ main .lx-prices .re-price-grid { margin-top: 0; }
 .hx-media { -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%); mask-image: linear-gradient(180deg, #000 68%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
 .hx-media picture { -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); }
 @media (max-width: 700px) { .hx-media picture { -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); } }
+
+/* =====================================================================
+   Round 21: one rhythm for type, one geometry for cards, quiet glass
+   ===================================================================== */
+:root {
+  /* line height by role. Arabic needs room above and below the line; English is tighter */
+  --lh-d: 1.3; --lh-2: 1.42; --lh-3: 1.55; --lh-p: 1.85; --lh-lede: 1.8; --lh-s: 1.6; --lh-k: 1.5;
+  /* one geometry */
+  --r-s: 14px; --r-m: 22px; --r-l: 28px;
+  /* glass */
+  --gl-bg: linear-gradient(158deg, rgba(168, 245, 234, 0.075) 0%, rgba(168, 245, 234, 0.022) 42%, rgba(2, 18, 20, 0.34) 100%);
+  --gl-bd: rgba(190, 248, 240, 0.13);
+  --gl-blur: blur(18px) saturate(145%);
+  --gl-sh: inset 0 1px 0 rgba(255, 255, 255, 0.075), inset 0 0 0 1px rgba(255, 255, 255, 0.012), 0 30px 60px -34px rgba(0, 0, 0, 0.85);
+  --gl-gold-bg: linear-gradient(158deg, rgba(214, 192, 143, 0.13) 0%, rgba(214, 192, 143, 0.035) 45%, rgba(2, 18, 20, 0.36) 100%);
+  --gl-gold-bd: rgba(214, 192, 143, 0.5);
+  --gl-teal-bg: linear-gradient(158deg, rgba(95, 227, 210, 0.14) 0%, rgba(95, 227, 210, 0.04) 45%, rgba(2, 18, 20, 0.36) 100%);
+  --gl-teal-bd: rgba(95, 227, 210, 0.36);
+}
+:root[lang='en'] { --lh-d: 1.06; --lh-2: 1.14; --lh-3: 1.3; --lh-p: 1.62; --lh-lede: 1.55; --lh-s: 1.5; --lh-k: 1.4; }
+
+/* ---- type rhythm ---- */
+html body main :is(.rv-title, .rv-t1, .rv-t2, .rv-step-k, .of-total, .lx-seal, .rv-promise-t, .ded-line, .lx-pcta-t, .hl-line) { line-height: var(--lh-d) !important; }
+html body main :is(h2, .rv-h2, .of-title, .of-title-1, .of-title-2, .display, .wi) { line-height: var(--lh-2) !important; }
+html body main :is(h3, .of-k, .lx-door b, .lx-member h3, .of-tier-n, .re-pn, .lx-sol-card h3) { line-height: var(--lh-3) !important; }
+html body main :is(.rv-sub, .rv-lede, .ss-body, .ob-lede) { line-height: var(--lh-lede) !important; }
+html body main :is(p, li, .rv-case-b, .rv-promise-b, .lx-mb, .lx-door-l, .re-pb, .of-for, .of-note, .lx-sol-card p) { line-height: var(--lh-p); }
+html body main :is(.rv-case-b, .rv-promise-b, .lx-mb, .lx-door-l, .re-pb, .of-for, .of-note, .lx-sol-card p, .rv-sub, .rv-lede) { line-height: var(--lh-p) !important; }
+html body main :is(.rv-sub, .rv-lede) { line-height: var(--lh-lede) !important; }
+html body :is(.rv-eyebrow, .eyebrow, .rv-kicker, .lx-role, .of-side-k, .of-min, .of-fine, .of-seats, .lx-note, .lx-wl-note, .rv-case-tag, .lx-purpose-k, .offer-meta, .lx-frole-k, .lx-frole-s, .of-hot, .lx-door-n, .mm-k, .fs-line) { line-height: var(--lh-k) !important; }
+html body :is(.btn, .of-go, .link-btn, button, .persona) { line-height: var(--lh-k) !important; }
+html body main :is(.lx-door b) { margin-bottom: 0.1em; }
+/* the eyebrow sits one beat above its title, everywhere */
+html body main .rv-eyebrow + :is(h2, .rv-h2) { margin-top: var(--g1, 0.618rem); }
+
+/* ---- ambient light: soft pools under the page so the glass has something to bend ---- */
+body::before {
+  content: ''; position: fixed; inset: -10vh -10vw; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 12% 18%, rgba(46, 170, 158, 0.13), transparent 70%),
+    radial-gradient(34vmax 28vmax at 88% 62%, rgba(214, 192, 143, 0.075), transparent 70%),
+    radial-gradient(44vmax 26vmax at 50% 108%, rgba(95, 227, 210, 0.08), transparent 70%);
+}
+
+/* ---- glass cards ---- */
+html body main :is(.of-side, .of-tier, .lx-member, .start-card, .ob, .lx-sol-card, .re-price, .lx-wl-form, .tl-form, .tl-insight, .sol-panel, .sol-next, .lx-table, .lx-extra-card, .re-film, .rv-case, .lx-door-grid > li) {
+  background: var(--gl-bg);
+  border: 1px solid var(--gl-bd);
+  -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur);
+  box-shadow: var(--gl-sh);
+}
+html body main :is(.of-side, .of-tier, .lx-member, .lx-sol-card, .re-price, .lx-extra-card, .lx-door-grid > li, .rv-case, .tl-form, .tl-insight, .of-g) { border-radius: var(--r-m); }
+html body main :is(.start-card, .ob, .sol-panel, .sol-next, .lx-wl-form, .lx-partner-card, .rv-promise, .lx-table, .re-film) { border-radius: var(--r-l); }
+html body main :is(.persona, .ti-row) { border-radius: var(--r-s); }
+/* accents keep their colour, now as tinted glass */
+html body main :is(.of-tier.is-hot, .re-price.re-hot, .lx-partner-card, .of-g, .lx-sol-more) { background: var(--gl-gold-bg); border-color: var(--gl-gold-bd); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: var(--gl-sh), 0 0 0 1px rgba(214, 192, 143, 0.06), 0 40px 80px -40px rgba(214, 192, 143, 0.18); }
+html body main :is(.of-g, .lx-sol-more) { border-color: rgba(214, 192, 143, 0.3); box-shadow: var(--gl-sh); }
+html body main :is(.of-side.is-us, .rv-promise, .tl-result) { background: var(--gl-teal-bg); border: 1px solid var(--gl-teal-bd); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: var(--gl-sh), 0 40px 80px -40px rgba(95, 227, 210, 0.16); }
+/* the start card reads as the one solid object at the end */
+html body main .start-card { background: linear-gradient(165deg, rgba(168, 245, 234, 0.09), rgba(4, 26, 28, 0.62) 40%, rgba(2, 16, 18, 0.78)); }
+
+/* doors: from a hairline table to a field of glass tiles, same size, same gaps */
+.lx-door-grid { border: 0 !important; gap: clamp(0.6rem, 0.4rem + 0.6vw, 1rem); }
+.lx-door-grid > li { border: 1px solid var(--gl-bd) !important; overflow: hidden; transition: border-color 0.5s var(--ease), transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+.lx-door-grid > li:hover, .lx-door-grid > li:focus-within { border-color: rgba(214, 192, 143, 0.42) !important; transform: translateY(-3px); box-shadow: var(--gl-sh), 0 36px 70px -36px rgba(0, 0, 0, 0.9); }
+.lx-door { border-radius: inherit; }
+.lx-door-top { align-items: center; }
+.door-mark { flex: none; display: block; }
+.lx-door-grid li:last-child .lx-door { background: none; }
+.lx-door-grid li:last-child { background: var(--gl-gold-bg); border-color: rgba(214, 192, 143, 0.3) !important; }
+
+/* team: monogram, role, name and text on one centre line */
+.lx-member { align-items: center; text-align: center; }
+.lx-mono { margin-inline: auto; }
+
+/* tiers: equal height, the button always on the same baseline */
+.of-tiers { align-items: stretch; }
+.of-tier { display: flex; flex-direction: column; }
+.of-tier .of-go { margin-top: auto; }
+
+/* icons sit on the text's optical centre */
+html body main :is(.lx-door-go, .of-seal, .door-mark) svg, html body main svg.door-mark { vertical-align: middle; }
+
+/* phones: lighter blur, same geometry */
+@media (max-width: 700px) {
+  :root { --gl-blur: blur(12px) saturate(140%); --r-m: 18px; --r-l: 22px; }
+  body::before { background: radial-gradient(60vmax 40vmax at 10% 14%, rgba(46, 170, 158, 0.14), transparent 70%), radial-gradient(50vmax 36vmax at 95% 70%, rgba(214, 192, 143, 0.08), transparent 70%); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body main :is(.of-side, .of-tier, .lx-member, .lx-sol-card, .re-price, .lx-door-grid > li) { background-color: rgba(4, 24, 26, 0.82); }
+}
+/* tier lists: one column of bullets, centred as a block, each line starting on the same edge */
+.of-tier ul { grid-template-columns: minmax(0, max-content); justify-content: center; text-align: start; }
+.of-tier ul li { display: flex; align-items: baseline; gap: 0.55rem; }
+.of-tier ul li::before { margin-inline-end: 0; flex: none; transform: translateY(-0.15em); vertical-align: 0; }
+/* Round 21 hero: the coal reforms and wraps itself into the diamond once, then hands over to the 4K still */
+.hx-vid {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000201;
+  object-fit: contain; object-position: 50% 40%; pointer-events: none;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0) scale(1.06);
+  transition: opacity 1.4s cubic-bezier(.4, 0, .2, 1), transform 1.2s cubic-bezier(.2, .7, .1, 1);
+  -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%);
+}
+.hx-vid.is-done { opacity: 0; }
+.hx-media.is-morph .hx-sweep { animation: none; opacity: 0; }
+.hx-media.is-morph img { animation: none; }
+@media (max-width: 700px) {
+  .hx-vid { object-fit: cover; object-position: 50% 30%; -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .hx-vid { display: none; } }
+.hx-media.is-morph picture { opacity: 0; }
+.hx-media picture { transition: opacity 1.4s cubic-bezier(.4, 0, .2, 1); }

@@ -1,7 +1,8 @@
 # Encode the renders in /tmp/hr for the site: public/hero/*.avif|webp
 import sys, os
 from PIL import Image
-src, dst = '/tmp/hr', sys.argv[1] if len(sys.argv) > 1 else 'public/hero'
+dst = sys.argv[1] if len(sys.argv) > 1 else 'public/hero'
+src = sys.argv[2] if len(sys.argv) > 2 else '/tmp/hr'  # round 21: /tmp/mo holds desk.png = the diamond the coal became
 os.makedirs(dst, exist_ok=True)
 def enc(name, sizes, alpha=False, avif=True):
     im = Image.open(f'{src}/{name}.png')
