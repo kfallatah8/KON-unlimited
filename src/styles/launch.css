@@ -1320,3 +1320,29 @@ html body .lx-door-grid li:hover .door-mark { color: var(--lx-champ-hi); }
 /* the room's light pools sit under the page: body stays clear so they show through (html carries the colour) */
 html { background: var(--abyss); }
 body { background: transparent !important; }
+
+/* =====================================================================
+   Round 25: a clean homepage. One idea per screen, fewer words on each
+   card, more empty space around everything. Details live one click deeper.
+   ===================================================================== */
+/* sector doors on the home: mark and name only, wider gaps */
+.rv-home .lx-door-l, .rv-home .lx-door-n, main .lx-doors .lx-door-l, main .lx-doors .lx-door-n { display: none !important; }
+main .lx-doors .lx-door { min-height: 0 !important; align-items: center; justify-content: center; text-align: center; gap: var(--g2, 1rem); padding-block: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem) !important; }
+main .lx-doors .lx-door-top { margin: 0 !important; padding: 0 !important; justify-content: center; }
+main .lx-doors .lx-door-grid { gap: clamp(0.8rem, 0.5rem + 1vw, 1.4rem); }
+/* work: the number, the client, one line; the long story stays on the work page */
+main .rv-work .rv-case-b { display: none; }
+main .rv-work .rv-case { gap: 0.5rem !important; padding-block: clamp(2rem, 1.6rem + 1.6vw, 3rem) !important; }
+/* the offer: what arrives each month as titles only, no numbering */
+main .of .of-stack li > span:last-child, main .of .of-n { display: none; }
+main .of .of-stack li { padding-block: 1.4rem !important; }
+main .of .of-trust { margin-top: var(--g5, 4rem) !important; }
+/* the side rail of dashes is decoration the eye does not need */
+.chapter-rail, .ch-rail, nav[aria-label='chapters'] { display: none !important; }
+/* more room above each section head, and a narrower measure for every lede */
+html body main .rv-head .rv-lede { max-width: 30rem; }
+@media (max-width: 700px) {
+  main .lx-doors .lx-door { padding-block: 1.3rem !important; }
+}
+main .of .of-stack ol, main .of .of-stack li { border: 0 !important; }
+main .of .of-stack ol { row-gap: 0.4rem; }
