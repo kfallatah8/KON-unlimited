@@ -2,12 +2,14 @@
 // Order follows the value equation: the dream outcome (title), the anchor (cost in-house vs KON),
 // what arrives every month, three sizes, then risk reversal (guarantee), the budget bonus and one CTA.
 import { useState } from 'react'
+import { KonIcon, type KonIconId } from './KonIcons'
 import { offer } from '../content/offer'
 import { useStore } from '../state/store'
 import { posthog } from '../lib/posthog'
 import { GemWay } from './Launch'
 
 const pad = (n: number) => String(n).padStart(2, '0')
+const STACK_ICONS: KonIconId[] = ['decision', 'plan', 'dashboard', 'team', 'content', 'impact']
 
 export function Offer() {
   const lang = useStore((s) => s.lang)
@@ -34,7 +36,7 @@ export function Offer() {
               return (
                 <li key={s.t} className={on ? 'is-open' : undefined}>
                   <button type="button" className="of-q" aria-expanded={on} aria-controls={`of-a-${k}`} id={`of-q-${k}`} onClick={() => setOpen(on ? -1 : k)}>
-                    <span className="of-n" dir="ltr">{pad(k + 1)}</span>
+                    <KonIcon id={STACK_ICONS[k] ?? 'decision'} className="of-ic" />
                     <b>{s.t}</b>
                     <i aria-hidden="true" />
                   </button>
