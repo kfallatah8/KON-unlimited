@@ -197,8 +197,8 @@ function cardHTML(u) {
     <form class="plz-form" data-lead="${u.id}"><input name="n" placeholder="الاسم" required autocomplete="name"><input name="p" placeholder="رقم الجوال" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{9,15}"><button class="btn p" type="submit">${u.status === 'leased' ? 'سجّل اهتمامي' : 'اطلب معاينة الوحدة'}</button></form>
     <div class="plz-acts"><a class="btn o s" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(wa)}">واتساب</a><button class="btn o s" data-copy="${esc(link)}">انسخ رابط الوحدة</button><button class="btn o s" data-face>شاهد الواجهة</button></div>`;
 }
-function paint() { if (!P) return; P.b.U.forEach(u => { u.pick.visible = P.tint || (P.sel === u.id); u.pick.material.opacity = u.dim && P.sel !== u.id ? 0.08 : P.sel === u.id ? 0.3 : 0.4; u.edge.visible = P.sel === u.id; }); P.dirty = true; }
-function render() { const el = P.el.querySelector('#plzBody'), u = P.sel && P.b.U.find(x => x.id === P.sel); el.innerHTML = u ? cardHTML(u) : panelHTML(); el.scrollTop = 0; paint(); head(); }
+function paint() { if (!P) return; P.el.classList.toggle('plz-tint', !!P.tint); P.b.U.forEach(u => { u.pick.visible = P.tint || (P.sel === u.id); u.pick.material.opacity = u.dim && P.sel !== u.id ? 0.08 : P.sel === u.id ? 0.3 : 0.4; u.edge.visible = P.sel === u.id; }); P.dirty = true; }
+function render() { const el = P.el.querySelector('#plzBody'), u = P.sel && P.b.U.find(x => x.id === P.sel); el.innerHTML = u ? cardHTML(u) : panelHTML(); el.scrollTop = 0; paint(); head(); if (P.ph) photoDraw(); }
 function head() {
   if (!P) return; const el = P.el, t = el.querySelector('#plzHt'); if (!t) return; const u = P.sel && P.b.U.find(x => x.id === P.sel), f = P.f;
   const L = P.b.U.filter(x => x.status !== 'leased' && (f.st === 'all' || x.status === f.st) && (f.act === 'all' || x.act === f.act)).sort((a, b) => a.rent - b.rent);
@@ -212,9 +212,24 @@ function sheetH(i) { const el = P.el, pn = el.querySelector('.plz-panel'), H = e
 function snap(i) { if (!P) return; P.snap = i; P.el.dataset.snap = i; P.el.querySelector('.plz-panel').classList.remove('plz-drag'); head(); P.size(); }
 function fly(pos, tgt, ms = 1300) { P.tw = { p0: P.camera.position.clone(), t0: P.controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), ms }; }
 function face(u, ms) { const up = u.floor === 1, n = u.rot ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1), c = new THREE.Vector3(u.x, (up ? 5.6 : 0) + u.h / 2, u.z), dist = (MOB() ? 28 : 17) + u.w * 0.55; fly(c.clone().addScaledVector(n, dist).add(new THREE.Vector3(u.rot ? 0 : 5, up ? 5 : 4.5, u.rot ? 5 : 0)), c, ms); }
-function select(id, quiet) { const u = P.b.U.find(x => x.id === id); P.sel = u ? u.id : null; render(); if (u) { face(u); if (MOB() && !P.snap) snap(1); } if (!quiet) try { history.replaceState(null, '', u ? '#plaza=' + u.id : '#plaza'); } catch (e) {} try { window.track && u && track('plaza_unit', { id: u.id }); } catch (e) {} }
+function select(id, quiet) { const u = P.b.U.find(x => x.id === id); P.sel = u ? u.id : null; render(); if (u) { if (!P.ph.on) face(u); if (MOB() && !P.snap) snap(1); } if (!quiet) try { history.replaceState(null, '', u ? '#plaza=' + u.id : '#plaza'); } catch (e) {} try { window.track && u && track('plaza_unit', { id: u.id }); } catch (e) {} }
 const VIEWS = { hero: [[44, 34, 74], [-2, 3, -6]], front: [[-2, 13, 58], [-2, 5, -18]], top: [[-2, 128, 8], [-2, 0, -4]], west: [[36, 16, 4], [-30, 5, 1]] };
 
+/* ---------- photoreal rendered views (Blender Cycles stills of the same plaza) with clickable units ---------- */
+const PHV = { hero: ['day', 'eve'], front: ['day', 'eve'], west: ['day'] };
+function photoLay() { const el = P.el, box = el.querySelector('#plzPhoto'), w = el.querySelector('#plzPw'), ph = P.ph; if (!ph.on) return; const mob = MOB(), W = box.clientWidth, H = Math.max(120, el.clientHeight - (mob ? Math.min(P.vis, el.clientHeight * 0.56) : 0)), k = Math.max(W / 1920, H / 1080) * (mob ? 1.4 : 1); box.style.height = H + 'px'; const iw = Math.ceil(1920 * k), ih = Math.ceil(1080 * k); w.style.width = iw + 'px'; w.style.height = ih + 'px';
+  const key = ph.view + '|' + (P.sel || '') + '|' + P.snap + '|' + W; if (ph.at === key) return; ph.at = key; const q = P.sel && ph.spots && ph.spots[ph.view] && ph.spots[ph.view][P.sel], top = mob ? 128 : 0, side = mob ? 0 : Math.min(420, W * 0.3); let x = 0.5, y = 0.5; if (q && q.every(c => c[2] > 0)) { x = (q[0][0] + q[2][0]) / 2; y = (q[0][1] + q[2][1]) / 2; } else if (!mob) return void box.scrollTo({ left: (iw - W) / 2 + side / 2, top: (ih - H) / 2 });
+  box.scrollTo({ left: x * iw - (W - side) / 2 + (document.documentElement.dir === 'rtl' ? -side : 0) * 0 , top: top + y * ih - (top + (H - top) / 2), behavior: ph.first ? 'smooth' : 'auto' }); ph.first = true; }
+function photoDraw() {
+  if (!P) return; const el = P.el, ph = P.ph, w = el.querySelector('#plzPw'); el.classList.toggle('plz-photo-on', ph.on); if (!ph.on) { P.dirty = true; return; }
+  const mode = ph.eve && PHV[ph.view].includes('eve') ? 'eve' : 'day', key = ph.view + '-' + mode, img = w.querySelector('img'); if (img.dataset.k !== key) { img.dataset.k = key; img.classList.remove('in'); img.onload = () => img.classList.add('in'); img.src = new URL('./plaza-img/' + key + '.jpg?v=' + VER, import.meta.url).href; }
+  const S = (ph.spots || {})[ph.view] || {}, f = P.f, ok = u => (f.st === 'all' || u.status === f.st) && (f.act === 'all' || u.act === f.act);
+  const vis = P.b.U.filter(u => S[u.id] && S[u.id].every(q => q[2] > 0) && S[u.id].some(q => q[0] > 0.01 && q[0] < 0.99 && q[1] > 0.01 && q[1] < 0.99));
+  w.querySelector('svg').innerHTML = vis.map(u => `<polygon data-u="${u.id}" class="plz-${u.status}${u.id === P.sel ? ' on' : ''}${ok(u) ? '' : ' off'}" points="${S[u.id].map(q => (q[0] * 100).toFixed(2) + ',' + (q[1] * 100).toFixed(2)).join(' ')}"/>`).join('');
+  w.querySelector('.plz-pins').innerHTML = vis.filter(u => ok(u) && (u.status !== 'leased' || u.id === P.sel)).map(u => { const q = S[u.id], x = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, y = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4; return `<button class="plz-pin${u.id === P.sel ? ' on' : ''}" data-u="${u.id}" style="left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%"><i class="plz-dot plz-${u.status}"></i>${u.id}</button>`; }).join('');
+  el.querySelectorAll('[data-v]').forEach(c => { c.classList.toggle('on', c.dataset.v === ph.view); c.hidden = !PHV[c.dataset.v]; }); el.querySelector('#plzEve').classList.toggle('on', ph.eve); photoLay();
+}
+function photoSet(on) { if (!P) return; P.ph.on = on; const el = P.el; el.querySelector('#plzLive').classList.toggle('on', !on); el.querySelector('#plzLive').textContent = on ? 'مجسم حي 3D' : 'صور واقعية'; if (!on) { el.querySelectorAll('[data-v]').forEach(c => { c.hidden = false; c.classList.toggle('on', c.dataset.v === 'hero'); }); el.querySelector('#plzEve').classList.toggle('on', P.mode === 'eve'); } photoDraw(); P.size(); }
 let inMod = null;
 async function enterIn(id, kind) {
   const u = P.b.U.find(x => x.id === id); if (!u || !USES[kind]) return; const el = P.el;
@@ -236,11 +251,11 @@ function exitIn() {
 export function open(unit) {
   if (P) { if (unit) { const [id, use] = String(unit).split('.'); if (P.in) exitIn(); select(id, true); if (use && USES[use]) enterIn(id, use); } return; }
   const el = document.getElementById('plz') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'plz' })); el.className = 'v3d plz'; el.hidden = false; document.body.classList.add('v3d-on');
-  el.innerHTML = `<canvas id="plzCanvas"></canvas>
+  el.innerHTML = `<canvas id="plzCanvas"></canvas><div class="plz-photo" id="plzPhoto"><div class="plz-pw" id="plzPw"><img alt="صورة واقعية للمجمع" draggable="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="plz-pins"></div></div><span class="plz-pnote">تصوّر معماري للنموذج التجريبي · اضغط على أي وحدة</span></div>
     <div class="v3-top"><div class="v3-ttl glass"><b>${PLAZA.name} · معرض التأجير</b><span>${PLAZA.place} · نموذج تجريبي</span></div><button class="v3-x glass" id="plzX" aria-label="إغلاق">✕</button></div>
     <aside class="plz-panel glass"><div class="plz-head" id="plzHead"><i class="plz-handle"></i><div class="plz-hrow"><div class="plz-ht"><b id="plzHt"></b><span id="plzHs"></span></div><button class="plz-tg" id="plzTg" aria-label="توسيع أو طي القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div><div class="plz-quick" id="plzQuick"></div></div><div id="plzBody"></div></aside>
     <div class="plz-inui" id="plzIn" hidden></div>
-    <div class="plz-bar glass"><button class="chip on" data-v="hero">عام</button><button class="chip" data-v="front">الواجهة</button><button class="chip" data-v="west">الجناح الغربي</button><button class="chip" data-v="top">علوي</button><i></i><button class="chip" id="plzTint">ألوان الحالة</button><button class="chip" id="plzDims">الأبعاد والمساحات</button><button class="chip" id="plzEve">مساءً</button></div>`;
+    <div class="plz-bar glass"><button class="chip" id="plzLive">مجسم حي 3D</button><i></i><button class="chip on" data-v="hero">عام</button><button class="chip" data-v="front">الواجهة</button><button class="chip" data-v="west">الجناح الغربي</button><button class="chip" data-v="top">علوي</button><i></i><button class="chip" id="plzTint">ألوان الحالة</button><button class="chip" id="plzDims">الأبعاد والمساحات</button><button class="chip" id="plzEve">مساءً</button></div>`;
   const canvas = el.querySelector('#plzCanvas'), mob = MOB();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbfd3e6); scene.fog = new THREE.Fog(0xcbd6df, 260, 900);
@@ -249,10 +264,11 @@ export function open(unit) {
   const hemi = new THREE.HemisphereLight(0xd6e6ff, 0xb9a686, 0.5); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 5); sun.castShadow = true; sun.shadow.mapSize.setScalar(mob ? 2048 : 4096); const sc = sun.shadow.camera; sc.left = -90; sc.right = 90; sc.top = 70; sc.bottom = -70; sc.near = 20; sc.far = 400; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06; scene.add(sun, sun.target);
   const b = buildScene(units()); scene.add(b.R);
-  P = { el, renderer, scene, camera, controls, hemi, sun, b, pmrem: new THREE.PMREMGenerator(renderer), f: { st: 'all', act: 'all' }, sel: null, tint: false, dirty: true, q: 0, snap: 0, vis: 0 };
+  P = { el, renderer, scene, camera, controls, hemi, sun, b, pmrem: new THREE.PMREMGenerator(renderer), f: { st: 'all', act: 'all' }, sel: null, tint: false, dirty: true, q: 0, snap: 0, vis: 0, ph: { on: true, view: 'hero', eve: false, center: true, spots: null } };
+  fetch(new URL('./plaza-img/spots.json?v=' + VER, import.meta.url)).then(r => r.ok ? r.json() : Promise.reject()).then(j => { if (P) { P.ph.spots = j; photoDraw(); } }).catch(() => { if (P) photoSet(false); });
   const size = () => { const w = el.clientWidth, h = el.clientHeight, pn = el.querySelector('.plz-panel'); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, [1.5, 1.25, 1][P.q])); renderer.setSize(w, h, false); if (P.fx) P.fx.size(w, h, renderer.getPixelRatio()); camera.aspect = w / h;
     if (w > 820) { pn.style.height = ''; P.vis = 0; } else if (!pn.classList.contains('plz-drag')) { P.vis = sheetH(P.snap); pn.style.height = P.vis + 'px'; }
-    if (P.in) camera.clearViewOffset(); else if (w > 820) camera.setViewOffset(w, h, Math.min(200, w * 0.14), 0, w, h); else camera.setViewOffset(w, h, 0, Math.min(P.vis, h * 0.56) * 0.46, w, h); camera.updateProjectionMatrix(); P.dirty = true; }; P.size = size; addEventListener('resize', size); size();
+    if (P.in) camera.clearViewOffset(); else if (w > 820) camera.setViewOffset(w, h, Math.min(200, w * 0.14), 0, w, h); else camera.setViewOffset(w, h, 0, Math.min(P.vis, h * 0.56) * 0.46, w, h); camera.updateProjectionMatrix(); P.dirty = true; photoLay(); }; P.size = size; addEventListener('resize', size); size();
   controls.addEventListener('change', () => { P.dirty = true; }); controls.addEventListener('start', () => { P.tw = null; });
   light('day'); render(); KIT.fx(renderer, scene, camera, el.clientWidth, el.clientHeight, mob).then(f => { if (!P || P.renderer !== renderer) return f.dispose(); P.fx = f; size(); light(P.mode); }).catch(e => console.warn('plaza fx off', e)); fly(new THREE.Vector3(...VIEWS.hero[0]), new THREE.Vector3(...VIEWS.hero[1]), 2600); el.dataset.snap = 0; size();
   // picking
@@ -268,6 +284,10 @@ export function open(unit) {
     if ((x = q('[data-u]'))) return select(x.dataset.u);
     if (q('[data-back]')) return select(null);
     if ((x = q('[data-f]'))) { const [k, v] = x.dataset.f.split(':'); P.f[k] = v; if (!P.tint && (P.f.st !== 'all' || P.f.act !== 'all')) { P.tint = true; el.querySelector('#plzTint').classList.add('on'); } return render(); }
+    if (q('#plzLive')) return photoSet(!P.ph.on);
+    if (P.ph.on && (x = q('[data-v]'))) { P.ph.view = x.dataset.v; return photoDraw(); }
+    if (P.ph.on && q('#plzEve')) { P.ph.eve = !P.ph.eve; return photoDraw(); }
+    if (P.ph.on && q('[data-face]')) { P.ph.view = 'front'; photoDraw(); if (MOB()) snap(0); return; }
     if ((x = q('[data-v]'))) { el.querySelectorAll('[data-v]').forEach(c => c.classList.toggle('on', c === x)); const V = VIEWS[x.dataset.v]; return fly(new THREE.Vector3(...V[0]), new THREE.Vector3(...V[1])); }
     if ((x = q('#plzTint'))) { P.tint = !P.tint; x.classList.toggle('on', P.tint); return paint(); }
     if ((x = q('#plzDims'))) { b.tags.visible = !b.tags.visible; x.classList.toggle('on', b.tags.visible); P.dirty = true; return; }
@@ -285,7 +305,7 @@ export function open(unit) {
   let ema = 16, last = performance.now(), cnt = 0;
   const loop = t => { if (!P) return; P.raf = requestAnimationFrame(loop);
     if (P.tw) { const k = Math.min(1, (t - P.tw.s) / P.tw.ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; camera.position.lerpVectors(P.tw.p0, P.tw.p1, e); controls.target.lerpVectors(P.tw.t0, P.tw.t1, e); if (k >= 1) P.tw = null; P.dirty = true; }
-    controls.update(); if (!P.dirty) { last = t; return; } P.dirty = false; { const sc = P.in ? P.in.b.scene : scene; if (P.fx && !P.noFx) { try { P.fx.render(sc); } catch (er) { P.noFx = true; renderer.render(sc, camera); } } else renderer.render(sc, camera); }
+    controls.update(); if (!P.dirty || (P.ph.on && !P.in)) { last = t; return; } P.dirty = false; { const sc = P.in ? P.in.b.scene : scene; if (P.fx && !P.noFx) { try { P.fx.render(sc); } catch (er) { P.noFx = true; renderer.render(sc, camera); } } else renderer.render(sc, camera); }
     ema += ((t - last) - ema) * 0.1; last = t; if (++cnt > 50 && ema > 34) { cnt = 0; ema = 16; if (P.fx && !P.aoOff) { P.aoOff = true; P.fx.ao(false); P.dirty = true; } else if (P.fx && !P.noFx && P.q >= 1) { P.noFx = true; P.dirty = true; } else if (P.q < 2) { P.q++; size(); } } };
   P.raf = requestAnimationFrame(loop);
   if (unit) setTimeout(() => { if (!P) return; const [id, use] = String(unit).split('.'); select(id, true); if (use && USES[use]) setTimeout(() => P && enterIn(id, use), 1200); }, 900);
