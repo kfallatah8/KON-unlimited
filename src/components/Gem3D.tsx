@@ -42,6 +42,8 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
 
       // the stone's box on screen (object-fit contain on desktop, cover on phones, like the still)
       const hit = document.createElement('div'); hit.className = 'hx-grab'; hit.setAttribute('aria-hidden', 'true')
+      // round 40: on touch screens a sideways swipe turns the stone and an up/down swipe scrolls the page as normal
+      if (coarse) hit.style.touchAction = 'pan-y'
       host?.appendChild(hit)
       const place = () => {
         if (!host) return
@@ -57,7 +59,7 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
 
       const q = view.base.clone(), qTmp = new THREE.Quaternion()
       const Z = new THREE.Vector3(0, 0, 1), X = new THREE.Vector3(1, 0, 0)
-      let vy = IDLE, vx = 0, tiltX = 0, hoverX = 0, hoverY = 0, glow = 0, last = 0
+      let vy = 0, vx = 0, tiltX = 0, hoverX = 0, hoverY = 0, glow = 0, last = 0
       let drag: { id: number; x: number; y: number; t: number; moved: number } | null = null
       let seen = true, interacted = false
       // round 35: the finger's movement is gathered between frames and applied in the frame itself,
@@ -72,10 +74,10 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
         const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now
         if (drag) {
           const k = 0.0105
-          if (pdx || pdy) { rot(Z, pdx * k); rot(X, -pdy * k); tiltX -= pdy * k; pdx = 0; pdy = 0 }
-          vy = svy; vx = svx
+          if (pdx || pdy) { rot(Z, pdx * k); if (!coarse) { rot(X, -pdy * k); tiltX -= pdy * k } pdx = 0; pdy = 0 }
+          vy = svy; vx = coarse ? 0 : svx
         } else {
-          vy += (IDLE - vy) * (1 - Math.exp(-dt * 1.1))
+          vy += (IDLE - vy) * (1 - Math.exp(-dt * 0.6))  // round 40: starts still and eases into its turn
           vx *= Math.exp(-dt * 2.2)
           rot(Z, vy * dt); rot(X, vx * dt); tiltX += vx * dt
           // drift back to the resting tilt, so it always settles into its best pose
@@ -112,11 +114,11 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
       }
       const onUp = (e: PointerEvent) => {
         if (!drag || e.pointerId !== drag.id) return
-        const tap = drag.moved < 6
+        const tap = drag.moved < 6 && e.type !== 'pointercancel'
         // a finger that rested before lifting lets go gently, not with the speed of its last swipe
-        const still = Math.exp(-(performance.now() - drag.t) / 90)
-        if (pdx || pdy) { const k = 0.0105; rot(Z, pdx * k); rot(X, -pdy * k); tiltX -= pdy * k; pdx = 0; pdy = 0 }
-        vy = svy * still + IDLE * (1 - still); vx = svx * still
+        const still = e.type === 'pointercancel' ? 0.6 : Math.exp(-(performance.now() - drag.t) / 90)
+        if (pdx || pdy) { const k = 0.0105; rot(Z, pdx * k); if (!coarse) { rot(X, -pdy * k); tiltX -= pdy * k } pdx = 0; pdy = 0 }
+        vy = svy * still + IDLE * (1 - still); vx = coarse ? 0 : svx * still
         drag = null; hit.classList.remove('is-grab')
         if (tap) { vy += 3.2; glow = 1; mark() }
         kick()
@@ -146,7 +148,7 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
       }
       sync(); const syncT = setInterval(sync, 4000)
       view.render()
-      requestAnimationFrame(() => { if (!dead) { setLive(true); setTimeout(kick, 900) } })
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (!dead) { setLive(true); kick() } }))
 
       cleanup = () => {
         cancelAnimationFrame(raf); clearInterval(syncT); io.disconnect(); hit.remove()

@@ -186,3 +186,11 @@ html body main .rv-founder-text p:first-child { color: #ece7dc !important; }
 main .rv-tab { color: #a6a8a2 !important; }
 .footer-nav.ft-cols .ft-list a { color: #b0b0a9 !important; }
 .site-footer, .footer-base { color: #9a9b95; }
+
+/* Round 40 (khalid: the stone's intro lagged, wants a slow, seamless hand-over): no blur filters on the
+   film or the 4K still (a blur over a moving video or a 4K image is what stuttered on iPhone), no mask on
+   the film on touch screens, and the live stone fades in slowly over the still in the same pose */
+@keyframes hxVidIn { from { opacity: 0.01; scale: 0.97; } to { opacity: 1; scale: 1; } }
+@keyframes hxIn { from { opacity: 0; scale: 1.02; } to { opacity: 1; scale: 1; } }
+.hx-gem { transition: opacity 2.4s cubic-bezier(.4, 0, .2, 1), transform 1.2s cubic-bezier(.2, .7, .1, 1) !important; }
+@media (pointer: coarse) { .hx-vid { -webkit-mask-image: none !important; mask-image: none !important; background: #050707 !important; } }

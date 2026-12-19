@@ -114,7 +114,10 @@ function HeroPhoto({ label, r }: { label: string; r: RevealCopy['hero'] }) {
   // round 26: the live diamond takes over once the still has settled (after the morph, or straight away)
   const [settled, setSettled] = useState(false)
   // round 27: the 3D stone takes over the moment the morph ends (or at once when there is no morph)
-  useEffect(() => { const t = setTimeout(() => setSettled(true), done ? 150 : 1600); if (done || !morph) return () => clearTimeout(t); clearTimeout(t) }, [morph, done])
+  // round 40 (khalid: lag and a rough hand-over): the 3D stone is fetched while the film plays, but only
+  // built once the film has fully dissolved into the still, so the GPU work never lands mid-transition
+  useEffect(() => { if (morph && LIVE_GEM) { const t = setTimeout(() => { import('three'); import('../lib/gem3d') }, 1200); return () => clearTimeout(t) } }, [morph])
+  useEffect(() => { const t = setTimeout(() => setSettled(true), done ? 1800 : 1600); if (done || !morph) return () => clearTimeout(t); clearTimeout(t) }, [morph, done])
   return (
     <div ref={ref} className={'hx-media' + (morph && !done ? ' is-morph' : '')} role="img" aria-label={label}>
       <picture>
