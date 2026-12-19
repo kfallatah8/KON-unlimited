@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>مثال: مخطط العميل داخل موقعه</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:#f6f3ec;color:#2a2620;line-height:1.8}
+.note{background:#1d2a2c;color:#e9f3f1;font-size:13px;text-align:center;padding:9px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,5vw,64px);background:#fff;border-bottom:1px solid #e7e0d2}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#c9a45c,#8d6b2c)}
+nav{display:flex;gap:22px;font-size:14.5px;color:#6b6355}nav b{color:#2a2620}
+main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,32px)}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.35;font-weight:700}p.lead{max-width:60ch;color:#6b6355;margin-top:10px;font-size:16.5px}
+.frame{margin-top:28px;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(60,45,15,.45);background:#06161a}
+.frame iframe{display:block;width:100%;height:min(78vh,720px);border:0}
+footer{padding:28px;text-align:center;color:#8a8172;font-size:13px}
+@media (max-width:640px){nav{display:none}.frame iframe{height:82vh}}
+</style>
+</head>
+<body>
+<div class="note">صفحة توضيحية: هكذا يظهر المخطط داخل موقع العميل. الشركة والبيانات افتراضية.</div>
+<header><div class="logo"><i></i>الواحة للتطوير العقاري</div><nav><span>عن الشركة</span><b>مخططاتنا</b><span>تواصل معنا</span></nav></header>
+<main>
+  <h1>مخطط الواحة شمال جدة</h1>
+  <p class="lead">تصفح القطع المتاحة على الخريطة، شاهد المساحة والواجهة والسعر لكل قطعة، واطلب المعاينة مباشرة.</p>
+  <div class="frame"><iframe src="./?embed=1&client=demo" loading="lazy" allow="fullscreen; geolocation; clipboard-write" title="مخطط الواحة شمال جدة"></iframe></div>
+</main>
+<footer>جميع الحقوق محفوظة · الواحة للتطوير العقاري (اسم افتراضي)</footer>
+</body>
+</html>

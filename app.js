@@ -26,9 +26,29 @@ async function copy(txt, msg) { try { await navigator.clipboard.writeText(txt); 
 function ppmLabel(p) { return fmt(p.price) + ' ر.س/م²'; }
 function walk(m) { return Math.max(1, Math.round(m / 80)); }
 
+/* ---------- client embed: the map on a client's own website, under their name, colour and contact ---------- */
+async function loadClient() {
+  const q = new URLSearchParams(location.search); if (!q.has('embed')) return null;
+  let c = {}; const slug = (q.get('client') || '').toLowerCase();
+  if (/^[a-z0-9-]{2,40}$/.test(slug)) { try { const r = await fetch('data/clients/' + slug + '.json'); if (r.ok) { c = await r.json(); c.slug = slug; } } catch (e) { c = {}; } }
+  const b = q.get('brand'), col = q.get('color'), wa = q.get('wa');
+  if (b) c.name = b.slice(0, 60); if (col) c.color = '#' + col; if (wa) c.wa = wa;
+  if (c.color && !/^#[0-9a-f]{6}$/i.test(c.color)) delete c.color; if (c.wa && !/^\d{9,15}$/.test(String(c.wa))) delete c.wa;
+  if (c.plan && !/^data\/clients\/[a-z0-9-]+\.json$/.test(c.plan)) delete c.plan; if (c.logo && !/^data\/clients\/[\w.-]+\.(png|svg|webp|jpg)$/.test(c.logo)) delete c.logo;
+  return (c.name || c.color || c.wa || c.plan) ? c : null;
+}
+function applyClient(c) {
+  document.body.classList.add('client'); const R = document.documentElement.style;
+  if (c.color) { const n = parseInt(c.color.slice(1), 16), rgb = [n >> 16 & 255, n >> 8 & 255, n & 255], mix = k => '#' + rgb.map(v => Math.round(v + (255 - v) * k).toString(16).padStart(2, '0')).join(''); R.setProperty('--teal', c.color); R.setProperty('--teal-hi', mix(0.32)); R.setProperty('--aqua', mix(0.62)); R.setProperty('--on-accent', (rgb[0] * 0.299 + rgb[1] * 0.587 + rgb[2] * 0.114) > 120 ? '#1a1406' : '#ffffff'); }
+  const br = $('#brandHome'); if (br && c.name) { br.querySelector('b').textContent = c.name; br.setAttribute('aria-label', c.name); document.title = c.name + ' · ' + A.data.plan.name; }
+  if (br && c.logo) { const im = new Image(); im.src = c.logo; im.alt = ''; im.width = 30; im.height = 30; im.style.cssText = 'border-radius:8px;object-fit:contain'; const sv = br.querySelector('svg'); sv && sv.replaceWith(im); }
+  const eb = $('#embedBadge'); if (eb) { eb.textContent = 'بواسطة أطلس كُن ↗'; eb.href = 'https://kon-atlas.vercel.app/'; }
+}
+
 /* ---------- boot ---------- */
 async function boot() {
-  const res = await fetch('data/plan.json');
+  A.client = await loadClient();
+  const res = await fetch((A.client && A.client.plan) || 'data/plan.json');
   const d = A.data = await res.json();
   A.plots = d.plots;
   const st = store('status') || {};
@@ -38,6 +58,7 @@ async function boot() {
   A.avgCom = A.plots.filter(p => p.kind === 'com').reduce((s, p, _, a) => s + p.price / a.length, 0);
   $('#planName').textContent = d.plan.name;
   initMap();
+  if (A.client) applyClient(A.client);
   bindUI();
   render();
 }
@@ -261,7 +282,7 @@ function route(first) {
   let m = h.match(/^#p=([\w-]+)/); if (m && A.byId[m[1]]) { select(m[1], { zoom: 17.6 }); return; }
   m = h.match(/^#r=([\w-]+)/); if (m && A.byId[m[1]]) { select(m[1], { zoom: 17.6 }); setTimeout(() => Report.open(m[1]), 1700); return; }
   if (/^#raw/.test(h)) { setTab('raw'); return; }
-  if (/^#plan/.test(h)) { PlanIn.open(); return; }
+  if (/^#plan/.test(h)) { PlanIn.open(); let has = false; try { has = !!localStorage.getItem('atlas.myplan'); } catch (e) {} if (first && !has) intro(); return; }
   m = h.match(/^#k=([\w-]+)/); if (m) { Sketch.route(m[1]); return; }
   if (/^#mine/.test(h)) { setTab('mine'); return; }
   m = h.match(/^#v=(-?[\d.]+),(-?[\d.]+),([\d.]+),(-?\d+),(-?\d+)/); if (m) { Eye.dive({ center: [+m[1], +m[2]], zoom: +m[3], pitch: +m[4], bearing: +m[5] }, first && A.fromSpace ? 6000 : 2400); return; }
@@ -281,12 +302,14 @@ function setSheet(s) { const p = $('#panel'); p.classList.remove('full', 'peek')
 
 /* ---------- render ---------- */
 function setTab(t) {
-  stopSpin(); A.tab = t; if (t !== 'explore' && A.selected) { const p = A.byId[A.selected]; A.map.setFeatureState({ source: 'plots', id: p.fid }, { sel: false }); A.map.setFilter('sel-line', ['==', ['get', 'id'], '']); if (!A.build) A.map.setFilter('env', ['==', ['get', 'id'], '']); A.selected = null; }
+  stopSpin(); const from = A.tab; A.tab = t; if (t !== 'explore' && A.selected) { const p = A.byId[A.selected]; A.map.setFeatureState({ source: 'plots', id: p.fid }, { sel: false }); A.map.setFilter('sel-line', ['==', ['get', 'id'], '']); if (!A.build) A.map.setFilter('env', ['==', ['get', 'id'], '']); A.selected = null; }
   if (t !== 'raw' && window.Planner) Planner.leave();
   if (t !== 'owner' && window.PlanIn) PlanIn.leave();
   if (t !== 'mine' && window.Sketch) Sketch.leave(); else if (t === 'mine' && window.Sketch) Sketch.enter();
   if (t === 'owner') { $$('[data-c]').forEach(b => b.classList.remove('on')); }
   document.body.classList.toggle('mode-mine', t === 'mine'); A.rawEnter = t === 'raw'; render(); A.rawEnter = false; track('tab', { t });
+  // coming back from the raw land or my land views: bring the plan back into view instead of leaving an empty map
+  if ((t === 'explore' || t === 'match' || t === 'owner') && (from === 'raw' || from === 'mine') && A.map && A.data) { try { const c = A.data.plan.center, b = A.map.getBounds(), z = A.map.getZoom(); if (!b.contains(c) || z < 14.5 || z > 18.6) A.map.flyTo({ center: c, zoom: 16.2, pitch: 55, bearing: -22, padding: padding(), duration: 1200 }); } catch (e) {} }
 }
 function render() {
   $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === A.tab));
@@ -470,19 +493,36 @@ ${linkFor(p.id)}
 ترخيص الإعلان (فال): ____`;
 }
 
+/* ---------- embed kit for the owner: builds the snippet a client pastes into their own website ---------- */
+function embedKit() {
+  openModal(`<div class="h">ضمّن مخططك في موقعك</div>
+   <p class="sub">المخطط يظهر داخل موقعك باسمك ولونك، وطلبات المعاينة تصلك على واتساب مباشرة. الصق الكود في أي صفحة.</p>
+   <label class="fld">اسم الشركة كما يظهر للزائر</label><input class="inp" id="ekName" maxlength="60" value="${esc((A.data.plan.owner || '').replace(/\s*\(.*\)\s*$/, ''))}">
+   <div class="row" style="gap:12px;align-items:flex-end"><div style="flex:1"><label class="fld">واتساب المبيعات (بصيغة دولية)</label><input class="inp" id="ekWa" inputmode="numeric" dir="ltr" placeholder="9665xxxxxxxx"></div><div><label class="fld">لون الهوية</label><input class="inp" id="ekCol" type="color" value="#12a596" style="width:72px;padding:4px;height:46px"></div></div>
+   <label class="fld">الكود</label><textarea class="inp" id="ekCode" readonly dir="ltr" rows="4" style="font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.5;resize:none"></textarea>
+   <div class="row" style="margin-top:14px"><button class="btn p" id="ekCopy">نسخ الكود</button><a class="btn o" id="ekPrev" target="_blank" rel="noopener">معاينة</a><button class="btn o" data-close>إغلاق</button></div>
+   <p class="note">الكود يعرض المخطط الحالي. لمخططك الفعلي نجهز ملف المخطط مرة واحدة ونعطيك كوداً خاصاً بك.</p>`);
+  const url = () => { const u = new URL(location.origin + location.pathname), n = $('#ekName').value.trim(), w = $('#ekWa').value.replace(/\D/g, ''), c = $('#ekCol').value.slice(1); u.searchParams.set('embed', '1'); if (n) u.searchParams.set('brand', n); if (/^\d{9,15}$/.test(w)) u.searchParams.set('wa', w); if (c.toLowerCase() !== '12a596') u.searchParams.set('color', c); return u.href; };
+  const up = () => { const u = url(); $('#ekCode').value = `<iframe src="${u}" style="width:100%;height:680px;border:0;border-radius:16px" loading="lazy" allow="fullscreen; geolocation; clipboard-write" title="${esc(A.data.plan.name)}"></iframe>`; $('#ekPrev').href = u; };
+  ['ekName', 'ekWa', 'ekCol'].forEach(i => $('#' + i).addEventListener('input', up)); up();
+  $('#ekCopy').onclick = () => copy($('#ekCode').value, 'نسخنا كود التضمين. الصقه في صفحة موقعك'); track('embed_kit');
+}
+
 /* ---------- lead capture ---------- */
 function leadForm(p, matchReq) {
+  const CW = A.client && A.client.wa;
   openModal(`<div class="h">${p ? `طلب معاينة · قطعة ${p.id}` : 'احفظ طلبك'}</div>
    <p class="sub">${p ? 'يوصل طلبك للمالك أو المسوّق المعتمد مباشرة، ويتواصل معك خلال يوم عمل.' : 'نرسل لك أي قطعة جديدة تطابق طلبك أول ما تنزل، قبل غيرك.'}</p>
    <label class="fld">الاسم</label><input class="inp" id="lName" autocomplete="name">
    <label class="fld">رقم الجوال</label><input class="inp" id="lPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr">
    <label class="fld">الهدف</label><select class="inp" id="lGoal"><option>سكن</option><option>استثمار</option><option>تجاري</option></select>
-   <div class="row" style="margin-top:16px"><button class="btn p" id="lSend">إرسال</button><button class="btn o" data-close>إلغاء</button></div>
-   <p class="note">نسخة تجريبية: يُحفظ الطلب في جهازك ويظهر في «لوحة المالك». بياناتك لا تُرسل لأي جهة.</p>`);
+   <div class="row" style="margin-top:16px"><button class="btn p" id="lSend">${CW ? 'إرسال عبر واتساب' : 'إرسال'}</button><button class="btn o" data-close>إلغاء</button></div>
+   <p class="note">${CW ? `يفتح واتساب برسالة جاهزة إلى ${esc(A.client.name || 'فريق المبيعات')}. لا نحفظ بياناتك عندنا.` : 'نسخة تجريبية: يُحفظ الطلب في جهازك ويظهر في «لوحة المالك». بياناتك لا تُرسل لأي جهة.'}</p>`);
   $('#lSend').onclick = () => {
     const ph = $('#lPhone').value.trim();
     if (ph && !/^0?5\d{8}$/.test(ph.replace(/\s/g, ''))) { toast('اكتب رقم جوال سعودي صحيح'); return; }
     const leads = store('leads') || []; leads.unshift({ t: Date.now(), name: $('#lName').value.trim() || 'بدون اسم', phone: ph, goal: $('#lGoal').value, plot: p ? p.id : null, req: matchReq || null });
+    if (CW) { const nm = $('#lName').value.trim(), msg = `السلام عليكم، ${nm ? 'معك ' + nm + '، ' : ''}أرغب في ${p ? `معاينة القطعة ${p.id} في ${A.data.plan.name} (${fmt(p.area)} م²، ${fmt(p.total)} ر.س)` : 'معرفة القطع المتاحة في ' + A.data.plan.name}. الهدف: ${$('#lGoal').value}.${p ? '\n' + linkFor(p.id) : ''}`; window.open('https://wa.me/' + A.client.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); closeModal(); toast('فتحنا واتساب برسالتك'); track('lead', { plot: p && p.id, via: 'wa' }); return; }
     store('leads', leads); closeModal(); toast('وصل طلبك ✓'); track('lead', { plot: p && p.id });
   };
 }
@@ -577,7 +617,7 @@ function renderOwner() {
    <div class="sub">بدون اشتراك شهري. تدفع ${N(150)} ر.س فقط عن كل طلب معاينة مؤهل: جوال موثّق وميزانية تطابق القطعة.<br>بمعدل مخططك الحالي، حوالي ${N(Math.max(1, Math.round(leadsN * 0.2)))} طلب مؤهل شهرياً = <b style="color:var(--txt)">${N(fmt(Math.max(1, Math.round(leadsN * 0.2)) * 150))} ر.س</b>، وإذا ما وصلك أحد ما تدفع شيء.</div></div>
   <div class="sec row"><button class="btn o s" id="csvBtn">تنزيل جدول القطع CSV</button><button class="btn o s" id="shareMap">رابط المخطط للمسوقين</button><button class="btn o s" id="embedBtn">ضمّن الخريطة في موقعك</button></div>`;
   $('#piOpen').onclick = () => PlanIn.open();
-  $('#embedBtn').onclick = () => copy(`<iframe src="${location.origin + location.pathname}?embed=1" style="width:100%;height:640px;border:0;border-radius:16px" loading="lazy" allow="fullscreen; geolocation; clipboard-write" title="${esc(A.data.plan.name)}"></iframe>`, 'نسخنا كود التضمين. الصقه في صفحة موقعك');
+  $('#embedBtn').onclick = embedKit;
   $('#demandBtn').onclick = () => { A.colorBy = 'demand'; $$('[data-c]').forEach(x => x.classList.remove('on')); refreshColors(); toast('الألوان الآن تمثل الطلب'); };
   $('#csvBtn').onclick = exportCSV; $('#shareMap').onclick = () => copy(location.origin + location.pathname, 'نسخنا رابط المخطط');
 }

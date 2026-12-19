@@ -3,6 +3,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 import * as KIT from './plaza-kit.js';
+import * as BK from './plaza-bake.js';
+let BARE = false; // true while the baked (pre-rendered light) model is used: only pick boxes and tags are built here
 
 const VER = new URL(import.meta.url).searchParams.get('v') || '1', MOB = () => matchMedia('(max-width:820px)').matches;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -47,7 +49,7 @@ function units() {
 
 /* ---------- drawing helpers ---------- */
 const TL = new THREE.TextureLoader();
-function tex(k, rx, ry, col, nrm, rough = 0.92) { const m = new THREE.MeshStandardMaterial({ color: col, roughness: rough }); if (nrm && !MOB()) TL.load(new URL('./tex/' + k + '_n.jpg?v=' + VER, import.meta.url).href, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); m.normalMap = t; m.normalScale.set(nrm, nrm); m.needsUpdate = true; if (P) P.dirty = true; }); TL.load(new URL('./tex/' + k + (MOB() ? '-s' : '') + '.jpg?v=' + VER, import.meta.url).href, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.map = t; m.color.set(0xffffff); m.needsUpdate = true; if (P) P.dirty = true; }); return m; }
+function tex(k, rx, ry, col, nrm, rough = 0.92) { const m = new THREE.MeshStandardMaterial({ color: col, roughness: rough }); if (BARE) return m; if (nrm && !MOB()) TL.load(new URL('./tex/' + k + '_n.jpg?v=' + VER, import.meta.url).href, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); m.normalMap = t; m.normalScale.set(nrm, nrm); m.needsUpdate = true; if (P) P.dirty = true; }); TL.load(new URL('./tex/' + k + (MOB() ? '-s' : '') + '.jpg?v=' + VER, import.meta.url).href, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.map = t; m.color.set(0xffffff); m.needsUpdate = true; if (P) P.dirty = true; }); return m; }
 function box(w, h, d, m, x, y, z, o = {}) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = o.cast !== false; b.receiveShadow = true; return b; }
 function sign(text, sub, w, kind) { // kind: tenant | free | reserved
   const c = document.createElement('canvas'); c.width = 768; c.height = 128; const g = c.getContext('2d');
@@ -62,8 +64,8 @@ function tag(text, gold) { const c = document.createElement('canvas'), g = c.get
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(0.95 * w / 88, 0.95, 1); s.renderOrder = 5; return s; }
 
 /* ---------- the plaza ---------- */
-function buildScene(U) {
-  const R = new THREE.Group(), GH = 5.4, UH = 4.0, TOP = GH + UH + 1;
+function buildScene(U, bare) {
+  BARE = !!bare; const R = new THREE.Group(), GH = 5.4, UH = 4.0, TOP = GH + UH + 1;
   const M = {
     wall: tex('plaster', 3, 3, 0xe9e4d8, 0.6), stone: tex('stone', 1, 3, 0xb8a98c, 1), asph: tex('asphalt', 22, 12, 0x3a3d40, 1.1, 0.86), road: tex('asphalt', 40, 4, 0x34373a, 1.1, 0.86), pave: tex('paver', 30, 6, 0xbfb6a6, 1), walk: tex('paver', 40, 2, 0xbfb6a6, 1), sand: tex('sand', 40, 40, 0xcdb891, 0.8), roof: tex('roof', 8, 3, 0x9c9a94),
     dark: new THREE.MeshStandardMaterial({ color: 0x23292c, roughness: 0.6, metalness: 0.3 }), frame: new THREE.MeshStandardMaterial({ color: 0x2b3236, roughness: 0.45, metalness: 0.6 }),
@@ -73,7 +75,7 @@ function buildScene(U) {
     line: new THREE.MeshBasicMaterial({ color: 0xf2f2ee }), kerb: new THREE.MeshStandardMaterial({ color: 0xc9c5bb, roughness: 0.9 }), grass: tex('grass', 6, 2, 0x4c8a3c), wood: tex('wood', 2, 1, 0x8a5a36),
     trunk: new THREE.MeshStandardMaterial({ color: 0x7a5a3c, roughness: 1 }), leaf: new THREE.MeshStandardMaterial({ color: 0x3f7d3a, roughness: 0.9, side: THREE.DoubleSide }), lamp: new THREE.MeshStandardMaterial({ color: 0xfff1c9, emissive: 0xffe2a0, emissiveIntensity: 0 })
   };
-  const add = o => (R.add(o), o);
+  const add = o => (bare ? o : (R.add(o), o)), EG = () => new THREE.Group();
   // ground, street, parking, walk
   const sand = add(new THREE.Mesh(new THREE.CircleGeometry(700, 40), M.sand)); sand.rotation.x = -Math.PI / 2; sand.position.y = -0.06; sand.receiveShadow = true;
   add(box(240, 0.1, 15, M.road, 0, -0.02, 39, { cast: false })); for (let x = -114; x < 116; x += 9) add(box(4, 0.02, 0.18, M.line, x, 0.045, 39, { cast: false }));
@@ -87,9 +89,9 @@ function buildScene(U) {
   const spots = []; for (let x = -24 + 1.35; x < 24; x += 2.7) spots.push([x, -12.6, 0], [x, 25.6, Math.PI]); for (let x = -22 + 1.35; x < 22; x += 2.7) spots.push([x, -1.2, 0], [x, 4.2, Math.PI]);
   const carL = []; spots.forEach((sp, i) => { if ((i * 7 + 3) % 5 > 2) return; const suv = KIT.rnd(i * 5 + 2) > 0.62; carL.push([sp[0] + (KIT.rnd(i) - 0.5) * 0.25, sp[1] + (KIT.rnd(i * 3) - 0.5) * 0.5, sp[2] + (KIT.rnd(i * 9) > 0.8 ? Math.PI : 0) + (KIT.rnd(i * 11) - 0.5) * 0.05, cols[Math.floor(KIT.rnd(i * 13 + 1) * cols.length)], suv ? 1.04 : 0.98, suv ? 1.16 : 1]); });
   carL.push([-20, 37.2, Math.PI / 2, 0xf1f1ee, 1, 1], [14, 40.8, -Math.PI / 2, 0x15181a, 1.04, 1.16], [60, 37.2, Math.PI / 2, 0x9c1c24, 1, 1], [46.6, 16, 0, 0xd4cdbd, 1, 1]);
-  const carsG = add(KIT.cars(carL));
+  const carsG = bare ? Object.assign(EG(), { userData: { head: {}, tail: {} } }) : add(KIT.cars(carL));
   // palms and lamps
-  const palmL = []; for (let x = -50; x <= 52; x += 12.8) palmL.push([x, 30.6, 6.6 + (Math.abs(x) % 3) * 0.5]); [[-27.2, -15.4, 6.2], [26.5, -15.4, 6.4], [-24.6, 1.5, 5.6], [24.6, 1.5, 5.8], [30.5, 22.6, 6.2], [-27, 26, 6]].forEach(q => palmL.push(q)); add(KIT.palms(palmL));
+  const palmL = []; for (let x = -50; x <= 52; x += 12.8) palmL.push([x, 30.6, 6.6 + (Math.abs(x) % 3) * 0.5]); [[-27.2, -15.4, 6.2], [26.5, -15.4, 6.4], [-24.6, 1.5, 5.6], [24.6, 1.5, 5.8], [30.5, 22.6, 6.2], [-27, 26, 6]].forEach(q => palmL.push(q)); if (!bare) add(KIT.palms(palmL));
   const poleG = new THREE.CylinderGeometry(0.07, 0.11, 8, 10), lampAt = (x, z) => { const pm = new THREE.Mesh(poleG, M.frame); pm.position.set(x, 4, z); pm.castShadow = true; add(pm); add(box(2.6, 0.08, 0.12, M.frame, x, 7.95, z)); add(box(0.9, 0.07, 0.36, M.frame, x - 1.05, 7.93, z)); add(box(0.9, 0.07, 0.36, M.frame, x + 1.05, 7.93, z)); add(box(0.74, 0.04, 0.26, M.lamp, x - 1.05, 7.88, z, { cast: false })); add(box(0.74, 0.04, 0.26, M.lamp, x + 1.05, 7.88, z, { cast: false })); };
   [[-12, 1.5], [12, 1.5], [-12, -8], [12, -8], [-12, 22], [12, 22]].forEach(p => lampAt(p[0], p[1]));
   // kerbs, islands, planters, crossing, wheel stops, sidewalks
@@ -99,9 +101,9 @@ function buildScene(U) {
   for (let x = -52; x <= 50; x += 3.2) if (Math.abs(x + 6) > 7) shr.push([x + 1.6, 0.6, 30.6, 0.55 + KIT.rnd(x) * 0.2]);
   for (let i = 0; i < 7; i++) { const x = -27 + i * 58 / 7; add(box(1.5, 0.62, 0.62, M.planter, x, 0.44, -16.3)); shr.push([x - 0.4, 0.95, -16.3, 0.36], [x + 0.35, 0.98, -16.3, 0.4]); }
   for (let i = 0; i < 4; i++) { const z = -14 + i * 42 / 5 + 8.4; add(box(0.62, 0.62, 1.5, M.planter, -28.3, 0.44, z)); shr.push([-28.3, 0.95, z - 0.35, 0.36], [-28.3, 0.98, z + 0.35, 0.4]); }
-  add(KIT.shrubs(shr));
+  if (!bare) add(KIT.shrubs(shr));
   for (let k = 0; k < 9; k++) add(box(0.5, 0.02, 3.6, M.line, -4 + k * 1, 0.065, -7.2, { cast: false })); // pedestrian crossing to the main entrance
-  const stopG = new THREE.BoxGeometry(1.7, 0.12, 0.2), stops = []; spots.forEach(sp => stops.push(KIT.mat(sp[0], 0.07, sp[1] + (sp[2] ? 2.2 : -2.2) * (Math.abs(sp[1]) < 6 ? -1 : 1), 0))); add(KIT.inst(stopG, M.kerb, stops, { cast: false }));
+  const stopG = new THREE.BoxGeometry(1.7, 0.12, 0.2), stops = []; spots.forEach(sp => stops.push(KIT.mat(sp[0], 0.07, sp[1] + (sp[2] ? 2.2 : -2.2) * (Math.abs(sp[1]) < 6 ? -1 : 1), 0))); if (!bare) add(KIT.inst(stopG, M.kerb, stops, { cast: false }));
   // building masses
   const RD = 3.4, HT = GH + UH; // shopfront zone is open so the interiors are real depth behind the glass
   add(box(58, HT, 17.9 - RD, M.wall, -3, HT / 2, -29.05 - RD / 2)); add(box(58.4, 0.5, 18.3, M.roof, -3, HT + 0.25, -29)); add(box(58, 0.3, RD + 0.2, M.slab, -3, GH + 0.05, -21.7)); // main wing
@@ -109,15 +111,15 @@ function buildScene(U) {
   add(box(24, 8.2, 17.9 - RD, M.wall, 38, 4.1, -29.05 - RD / 2)); add(box(24.4, 0.5, 18.3, M.roof, 38, 8.45, -29)); add(box(0.4, 8.2, RD, M.wall, 26.2, 4.1, -21.8)); add(box(0.4, 8.2, RD, M.wall, 49.8, 4.1, -21.8)); // anchor
   const par = (w, d, x, y, z) => { add(box(w, 1.1, 0.3, M.wall, x, y + 0.55, z + d / 2)); add(box(w, 1.1, 0.3, M.wall, x, y + 0.55, z - d / 2)); add(box(0.3, 1.1, d, M.wall, x - w / 2, y + 0.55, z)); add(box(0.3, 1.1, d, M.wall, x + w / 2, y + 0.55, z)); add(box(w + 0.5, 0.1, 0.5, M.cope, x, y + 1.15, z + d / 2)); add(box(w + 0.5, 0.1, 0.5, M.cope, x, y + 1.15, z - d / 2)); add(box(0.5, 0.1, d + 0.5, M.cope, x - w / 2, y + 1.15, z)); add(box(0.5, 0.1, d + 0.5, M.cope, x + w / 2, y + 1.15, z)); };
   par(58.2, 18.1, -3, HT + 0.5, -29); par(18.1, 60.2, -41, HT + 0.5, -8); par(24.2, 18.1, 38, 8.7, -29);
-  const ac = []; for (let i = 0; i < 9; i++) ac.push([-28 + i * 6.2, HT + 0.5, -33 + (i % 2) * 4, 0]); for (let i = 0; i < 6; i++) ac.push([-44 + (i % 2) * 5, HT + 0.5, -14 + i * 6.5, Math.PI / 2]); for (let i = 0; i < 5; i++) ac.push([29 + i * 4.4, 8.7, -32, 0]); add(KIT.roofUnits(ac));
+  const ac = []; for (let i = 0; i < 9; i++) ac.push([-28 + i * 6.2, HT + 0.5, -33 + (i % 2) * 4, 0]); for (let i = 0; i < 6; i++) ac.push([-44 + (i % 2) * 5, HT + 0.5, -14 + i * 6.5, Math.PI / 2]); for (let i = 0; i < 5; i++) ac.push([29 + i * 4.4, 8.7, -32, 0]); if (!bare) add(KIT.roofUnits(ac));
   for (let i = 0; i < 30; i++) add(box(0.09, 5.2, 0.34, M.fin, 26.9 + i * 0.77, 5.5, -19.98 + 0.0)); // timber fins on the anchor facade band
-  add(KIT.city());
+  if (!bare) add(KIT.city());
   add(box(6, TOP + 2.2, 6, M.stone, -35, (TOP + 2.2) / 2, -23)); const core = sign('مصعد · درج · مصلى', null, 5, 'tenant'); core.position.set(-35, 3.6, -19.95); add(core); // core tower
   // galleries (canopy for the ground shops, corridor for the upper floor)
   add(box(58, 0.3, 2.8, M.slab, -3, GH + 0.05, -18.6)); add(box(2.8, 0.3, 42, M.slab, -30.6, GH + 0.05, 1)); add(box(58, 1.05, 0.06, M.rail, -3, GH + 0.75, -17.25, { cast: false })); add(box(0.06, 1.05, 42, M.rail, -29.25, GH + 0.75, 1, { cast: false }));
   add(box(58, 0.25, 3, M.slab, -3, GH + UH + 0.1, -18.5)); add(box(3, 0.25, 42, M.slab, -30.5, GH + UH + 0.1, 1));
   const colG = new THREE.CylinderGeometry(0.2, 0.2, GH + UH, 18), colAt = (x, z) => { const c = new THREE.Mesh(colG, M.wall); c.position.set(x, (GH + UH) / 2, z); c.castShadow = c.receiveShadow = true; add(c); add(box(0.62, 0.3, 0.62, M.stone, x, 0.15, z)); }; for (let i = 0; i <= 7; i++) colAt(-32 + i * 58 / 7, -17.35); for (let i = 1; i <= 5; i++) colAt(-29.35, -20 + i * 42 / 5);
-  const dl = []; for (let x = -30; x <= 24; x += 2.8) dl.push(KIT.mat(x, GH - 0.12, -18.6, 0)); for (let z = -16; z <= 20; z += 2.8) dl.push(KIT.mat(-30.6, GH - 0.12, z, 0)); add(KIT.inst(new THREE.CylinderGeometry(0.11, 0.11, 0.04, 10), M.spot, dl, { cast: false, recv: false }));
+  const dl = []; for (let x = -30; x <= 24; x += 2.8) dl.push(KIT.mat(x, GH - 0.12, -18.6, 0)); for (let z = -16; z <= 20; z += 2.8) dl.push(KIT.mat(-30.6, GH - 0.12, z, 0)); if (!bare) add(KIT.inst(new THREE.CylinderGeometry(0.11, 0.11, 0.04, 10), M.spot, dl, { cast: false, recv: false }));
   // pad building with drive-thru lane
   add(box(14, 5, 11.9 - 3.4, M.wall, 37, 2.5, 13.95 - 1.7)); add(box(14.6, 0.5, 12.5, M.cope, 37, 5.25, 14)); add(box(0.3, 5, 3.4, M.wall, 30.15, 2.5, 18.2)); add(box(0.3, 5, 3.4, M.wall, 43.85, 2.5, 18.2)); add(box(15.4, 0.22, 3, M.wood, 37, 3.5, 21.4)); add(box(3.4, 0.03, 30, M.pave, 46.6, 0.06, 13, { cast: false })); add(box(0.8, 3.2, 0.25, M.dark, 44.6, 1.6, 26)); const dt = sign('طلبات السيارات', null, 2.6, 'free'); dt.position.set(44.6, 2.6, 26.14); add(dt);
   // pylon sign on the street
@@ -126,25 +128,25 @@ function buildScene(U) {
   // shopfronts
   const picks = [], tags = new THREE.Group(), tint = new THREE.Group(); tags.visible = false; tint.visible = false; R.add(tags, tint);
   U.forEach(u => {
-    const g = new THREE.Group(), y0 = u.floor ? GH + 0.2 : 0, w = u.w, h = u.h, up = u.floor === 1;
+    const g = new THREE.Group(), ga = o => { if (!bare) g.add(o); }, y0 = u.floor ? GH + 0.2 : 0, w = u.w, h = u.h, up = u.floor === 1;
     g.position.set(u.x, y0, u.z); g.rotation.y = u.rot ? Math.PI / 2 : 0;
     if (u.pad) g.position.set(u.x, 0, u.z);
     const gh = up ? 2.3 : h - 1.75, gy = up ? 1.0 : 0.18;
-    const gl = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.7, gh), M.glass.clone()); gl.position.set(0, gy + gh / 2, 0.08); gl.renderOrder = 2; g.add(gl); u.glass = gl.material;
-    { const D = 3.3, ih = up ? h - 0.25 : h, kind = u.status === 'leased' ? u.act : 'empty', im = new THREE.MeshStandardMaterial({ map: KIT.interiorTex(kind), emissiveMap: KIT.interiorTex(kind), emissive: 0xffffff, emissiveIntensity: 0.5, roughness: 0.9 }); im.userData.inr = u.status === 'leased' ? 1 : 0.35; u.inr = im;
-      const bk = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, ih), im); bk.position.set(0, ih / 2, -D); g.add(bk);
-      const fl = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, D), M.inFloor); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.03, -D / 2); fl.receiveShadow = true; g.add(fl);
-      const ce = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, D), M.inCeil); ce.rotation.x = Math.PI / 2; ce.position.set(0, ih - 0.05, -D / 2); g.add(ce);
-      for (const sx of [-1, 1]) { const sd = new THREE.Mesh(new THREE.PlaneGeometry(D, ih), M.inSide); sd.rotation.y = -sx * Math.PI / 2; sd.position.set(sx * (w / 2 - 0.16), ih / 2, -D / 2); g.add(sd); g.add(box(0.3, ih, D, up ? M.wall : M.stone, sx * w / 2, ih / 2, -D / 2 - 0.1)); }
-      if (u.status === 'leased') for (let k = 0; k < 3; k++) for (let j = 0; j < Math.max(2, Math.round(w / 2.4)); j++) { const sp = new THREE.Mesh(new THREE.CircleGeometry(0.1, 10), M.spot); sp.rotation.x = Math.PI / 2; sp.position.set(-w / 2 + (j + 0.5) * w / Math.max(2, Math.round(w / 2.4)), ih - 0.07, -0.6 - k * 1.1); g.add(sp); } }
-    g.add(box(0.5, up ? h - 0.2 : h, 0.5, up ? M.wall : M.stone, -w / 2, (up ? h - 0.2 : h) / 2, 0.12)); g.add(box(0.5, up ? h - 0.2 : h, 0.5, up ? M.wall : M.stone, w / 2, (up ? h - 0.2 : h) / 2, 0.12));
-    const nm = Math.max(2, Math.round((w - 0.7) / 2.1)); for (let i = 1; i < nm; i++) g.add(box(0.07, gh, 0.14, M.frame, -(w - 0.7) / 2 + i * (w - 0.7) / nm, gy + gh / 2, 0.1, { cast: false }));
-    g.add(box(w - 0.7, 0.1, 0.16, M.frame, 0, gy + gh, 0.1, { cast: false })); g.add(box(w - 0.7, 0.16, 0.2, M.frame, 0, gy, 0.1, { cast: false }));
-    if (!up) { g.add(box(1.9, 2.5, 0.16, M.frame, 0, 1.4, 0.1, { cast: false })); g.add(box(0.05, 0.5, 0.05, M.slab, -0.14, 1.3, 0.2, { cast: false })); g.add(box(0.05, 0.5, 0.05, M.slab, 0.14, 1.3, 0.2, { cast: false })); g.add(box(0.05, 2.3, 0.14, M.frame, 0, 1.35, 0.1, { cast: false })); g.add(box(w - 0.5, 1.2, 0.3, M.dark, 0, h - 0.95, 0.16)); }
-    else g.add(box(1.05, 2.2, 0.12, M.wood, w / 2 - 1.4, 1.1, 0.08, { cast: false }));
+    const gl = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.7, gh), M.glass.clone()); gl.position.set(0, gy + gh / 2, 0.08); gl.renderOrder = 2; ga(gl); u.glass = gl.material;
+    { const D = 3.3, ih = up ? h - 0.25 : h, kind = u.status === 'leased' ? u.act : 'empty', im = new THREE.MeshStandardMaterial({ map: bare ? null : KIT.interiorTex(kind), emissiveMap: bare ? null : KIT.interiorTex(kind), emissive: 0xffffff, emissiveIntensity: 0.5, roughness: 0.9 }); im.userData.inr = u.status === 'leased' ? 1 : 0.35; u.inr = im;
+      const bk = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, ih), im); bk.position.set(0, ih / 2, -D); ga(bk);
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, D), M.inFloor); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.03, -D / 2); fl.receiveShadow = true; ga(fl);
+      const ce = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, D), M.inCeil); ce.rotation.x = Math.PI / 2; ce.position.set(0, ih - 0.05, -D / 2); ga(ce);
+      for (const sx of [-1, 1]) { const sd = new THREE.Mesh(new THREE.PlaneGeometry(D, ih), M.inSide); sd.rotation.y = -sx * Math.PI / 2; sd.position.set(sx * (w / 2 - 0.16), ih / 2, -D / 2); ga(sd); ga(box(0.3, ih, D, up ? M.wall : M.stone, sx * w / 2, ih / 2, -D / 2 - 0.1)); }
+      if (u.status === 'leased') for (let k = 0; k < 3; k++) for (let j = 0; j < Math.max(2, Math.round(w / 2.4)); j++) { const sp = new THREE.Mesh(new THREE.CircleGeometry(0.1, 10), M.spot); sp.rotation.x = Math.PI / 2; sp.position.set(-w / 2 + (j + 0.5) * w / Math.max(2, Math.round(w / 2.4)), ih - 0.07, -0.6 - k * 1.1); ga(sp); } }
+    ga(box(0.5, up ? h - 0.2 : h, 0.5, up ? M.wall : M.stone, -w / 2, (up ? h - 0.2 : h) / 2, 0.12)); ga(box(0.5, up ? h - 0.2 : h, 0.5, up ? M.wall : M.stone, w / 2, (up ? h - 0.2 : h) / 2, 0.12));
+    const nm = Math.max(2, Math.round((w - 0.7) / 2.1)); for (let i = 1; i < nm; i++) ga(box(0.07, gh, 0.14, M.frame, -(w - 0.7) / 2 + i * (w - 0.7) / nm, gy + gh / 2, 0.1, { cast: false }));
+    ga(box(w - 0.7, 0.1, 0.16, M.frame, 0, gy + gh, 0.1, { cast: false })); ga(box(w - 0.7, 0.16, 0.2, M.frame, 0, gy, 0.1, { cast: false }));
+    if (!up) { ga(box(1.9, 2.5, 0.16, M.frame, 0, 1.4, 0.1, { cast: false })); ga(box(0.05, 0.5, 0.05, M.slab, -0.14, 1.3, 0.2, { cast: false })); ga(box(0.05, 0.5, 0.05, M.slab, 0.14, 1.3, 0.2, { cast: false })); ga(box(0.05, 2.3, 0.14, M.frame, 0, 1.35, 0.1, { cast: false })); ga(box(w - 0.5, 1.2, 0.3, M.dark, 0, h - 0.95, 0.16)); }
+    else ga(box(1.05, 2.2, 0.12, M.wood, w / 2 - 1.4, 1.1, 0.08, { cast: false }));
     const kind = u.status === 'leased' ? 'tenant' : u.status === 'available' ? 'free' : 'reserved', txt = u.status === 'leased' ? u.tenant : u.status === 'available' ? 'للإيجار' : 'محجوزة';
-    const sg = sign(txt, u.id + ' · ' + nf(u.area) + ' م²', up ? Math.min(3.6, w - 3.4) : Math.min(u.anchor ? 11 : 6.2, w - 1.4), kind); sg.position.set(up ? -0.8 : 0, up ? 3.55 : h - 0.95, up ? 0.07 : 0.33); if (up) sg.scale.multiplyScalar(0.7); g.add(sg);
-    if (u.pad) { const s2 = sign(txt, u.id, 5, kind); s2.rotation.y = Math.PI / 2; s2.position.set(7.02, 3.9, -6); g.add(s2); }
+    const sg = sign(txt, u.id + ' · ' + nf(u.area) + ' م²', up ? Math.min(3.6, w - 3.4) : Math.min(u.anchor ? 11 : 6.2, w - 1.4), kind); sg.position.set(up ? -0.8 : 0, up ? 3.55 : h - 0.95, up ? 0.07 : 0.33); if (up) sg.scale.multiplyScalar(0.7); ga(sg);
+    if (u.pad) { const s2 = sign(txt, u.id, 5, kind); s2.rotation.y = Math.PI / 2; s2.position.set(7.02, 3.9, -6); ga(s2); }
     const pk = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, h - 0.1, 1.8), new THREE.MeshBasicMaterial({ color: ST[u.status][1], transparent: true, opacity: 0.38, depthWrite: false })); pk.position.set(0, h / 2, -0.4); pk.userData.id = u.id; g.add(pk); pk.visible = false; picks.push(pk); u.pick = pk;
     const hit = new THREE.Mesh(new THREE.BoxGeometry(w, h, 2.4), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(0, h / 2, 0); hit.userData.id = u.id; g.add(hit); u.hit = hit;
     const tg = tag(`${n1(u.w)} × ${n1(u.d)} م · ${nf(u.area)} م²`, u.status === 'available'); const lp = new THREE.Vector3(0, up ? 0.5 : 1.0, 1.2); g.updateMatrix(); lp.applyMatrix4(g.matrix); tg.position.copy(lp); tags.add(tg);
@@ -152,13 +154,29 @@ function buildScene(U) {
     u.g = g; R.add(g);
   });
   R.traverse(o => { if (o.isMesh && o.material && o.material.userData && o.material.userData.sign) o.castShadow = false; });
-  return { R, M, tags, U, cars: carsG };
+  BARE = false; return { R, M, tags, U, cars: carsG };
 }
 
 /* ---------- light presets ---------- */
 const MODES = { day: { sky: 'day', u: .5986, dir: [-0.42, 0.78, 0.5], sun: 5.2, col: 0xfff4e2, hemi: 0.5, exp: 0.62, bg: 1.12, env: 0.95, glow: 0, lamp: 0 }, eve: { sky: 'sunset', u: .6042, dir: [-0.82, 0.2, 0.52], sun: 2.3, col: 0xffb27a, hemi: 0.3, exp: 0.7, bg: 1.3, env: 0.7, glow: 1.5, lamp: 3 } };
 const SKYC = {};
+const SKYROT = Math.PI / 2;
+function bakedOn(m) { // show a baked model: its sky, reflections and a soft light for the cars and tables only
+  if (P.bk && P.bk !== m) P.b.R.remove(P.bk.G); P.bk = m; P.b.R.add(m.G); const sc = P.scene, eve = m.info.mode === 'eve';
+  sc.background = m.sky; sc.backgroundRotation.y = sc.environmentRotation.y = SKYROT; sc.backgroundIntensity = 1; sc.environmentIntensity = eve ? 0.5 : 0.85; if (P.envRT) P.envRT.dispose(); P.envRT = P.pmrem.fromEquirectangular(m.sky); sc.environment = P.envRT.texture; sc.fog = null;
+  P.sun.castShadow = false; P.sun.position.set(...m.info.sun).multiplyScalar(160); P.sun.intensity = eve ? 0.9 : 2.6; P.sun.color.set(eve ? 0xffb27a : 0xfff4e2); P.hemi.intensity = eve ? 0.25 : 0.55; P.renderer.toneMappingExposure = eve ? 0.8 : 0.7; P.dirty = true;
+}
+function lightBaked(mode) {
+  const prev = P.mode; P.mode = mode; if (P.bk && P.bk.info.mode === mode) return bakedOn(P.bk);
+  const note = P.el.querySelector('.plz-pnote'); BK.load(mode, VER, MOB(), k => { if (P && P.ph.on) note.textContent = 'نجهز المجسم التفاعلي ' + Math.round(k * 100) + '٪'; }).then(m => { if (!P || P.mode !== mode) return; bakedOn(m); note.textContent = 'تصوّر معماري للنموذج التجريبي · اضغط على أي وحدة'; if (P.ph.on && P.ph.auto) photoSet(false); })
+    .catch(e => { if (!P) return; note.textContent = 'تصوّر معماري للنموذج التجريبي · اضغط على أي وحدة'; if (P.bk) { P.mode = prev; P.el.querySelector('#plzEve').classList.toggle('on', prev === 'eve'); window.toast && toast('عرض المساء للمجسم التفاعلي غير متاح حالياً'); return; } console.warn('plaza baked model off', e); procedural(); });
+}
+function procedural() { // fallback: the on-device model when the baked files are missing
+  const nb = buildScene(units(), false), sel = P.sel; P.scene.remove(P.b.R); P.scene.add(nb.R); P.b = nb; P.baked = false; P.scene.fog = new THREE.Fog(0xcbd6df, 260, 900); P.sun.castShadow = true; light(P.mode); P.sel = sel; render();
+  KIT.fx(P.renderer, P.scene, P.camera, P.el.clientWidth, P.el.clientHeight, MOB()).then(f => { if (!P) return f.dispose(); P.fx = f; P.size(); light(P.mode); }).catch(e => console.warn('plaza fx off', e));
+}
 function light(mode) {
+  if (P.baked) return lightBaked(mode);
   const L = MODES[mode], d = new THREE.Vector3(...L.dir).normalize(); P.mode = mode;
   P.sun.position.copy(d).multiplyScalar(160); P.sun.intensity = L.sun; P.sun.color.set(L.col); P.hemi.intensity = L.hemi; P.renderer.toneMappingExposure = L.exp;
   const ev = mode === 'eve'; P.b.U.forEach(u => { u.glass.opacity = ev ? 0.16 : 0.3; if (u.inr) u.inr.emissiveIntensity = (ev ? 1.5 : 0.55) * u.inr.userData.inr; }); P.b.M.inCeil.emissiveIntensity = ev ? 0.9 : 0.25; P.b.M.inSide.emissiveIntensity = ev ? 0.5 : 0.12; P.b.M.spot.emissiveIntensity = ev ? 4 : 1.2; P.b.M.lamp.emissiveIntensity = L.lamp * 2.2; P.b.cars.userData.head.emissiveIntensity = ev ? 2.2 : 0.15; P.b.cars.userData.tail.emissiveIntensity = ev ? 1.8 : 0.25; if (P.fx) { P.fx.bl.strength = ev ? 0.42 : 0.14; P.fx.bl.threshold = ev ? 0.8 : 0.92; }
@@ -260,17 +278,17 @@ export function open(unit) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbfd3e6); scene.fog = new THREE.Fog(0xcbd6df, 260, 900);
   const camera = new THREE.PerspectiveCamera(mob ? 52 : 40, 1, 0.5, 2500); camera.position.set(60, 80, 130);
-  const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI / 2 - 0.04; controls.minDistance = 10; controls.maxDistance = 260; controls.target.set(-2, 3, -6);
+  const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI / 2 - 0.04; controls.minDistance = 6; controls.maxDistance = 260; controls.target.set(-2, 3, -6);
   const hemi = new THREE.HemisphereLight(0xd6e6ff, 0xb9a686, 0.5); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 5); sun.castShadow = true; sun.shadow.mapSize.setScalar(mob ? 2048 : 4096); const sc = sun.shadow.camera; sc.left = -90; sc.right = 90; sc.top = 70; sc.bottom = -70; sc.near = 20; sc.far = 400; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06; scene.add(sun, sun.target);
-  const b = buildScene(units()); scene.add(b.R);
-  P = { el, renderer, scene, camera, controls, hemi, sun, b, pmrem: new THREE.PMREMGenerator(renderer), f: { st: 'all', act: 'all' }, sel: null, tint: false, dirty: true, q: 0, snap: 0, vis: 0, ph: { on: true, view: 'hero', eve: false, center: true, spots: null } };
+  const b = buildScene(units(), true); scene.add(b.R);
+  P = { el, renderer, scene, camera, controls, hemi, sun, b, pmrem: new THREE.PMREMGenerator(renderer), f: { st: 'all', act: 'all' }, sel: null, tint: false, dirty: true, q: 0, snap: 0, vis: 0, ph: { on: true, auto: true, view: 'hero', eve: false, center: true, spots: null }, baked: true, bk: null };
   fetch(new URL('./plaza-img/spots.json?v=' + VER, import.meta.url)).then(r => r.ok ? r.json() : Promise.reject()).then(j => { if (P) { P.ph.spots = j; photoDraw(); } }).catch(() => { if (P) photoSet(false); });
   const size = () => { const w = el.clientWidth, h = el.clientHeight, pn = el.querySelector('.plz-panel'); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, [1.5, 1.25, 1][P.q])); renderer.setSize(w, h, false); if (P.fx) P.fx.size(w, h, renderer.getPixelRatio()); camera.aspect = w / h;
     if (w > 820) { pn.style.height = ''; P.vis = 0; } else if (!pn.classList.contains('plz-drag')) { P.vis = sheetH(P.snap); pn.style.height = P.vis + 'px'; }
     if (P.in) camera.clearViewOffset(); else if (w > 820) camera.setViewOffset(w, h, Math.min(200, w * 0.14), 0, w, h); else camera.setViewOffset(w, h, 0, Math.min(P.vis, h * 0.56) * 0.46, w, h); camera.updateProjectionMatrix(); P.dirty = true; photoLay(); }; P.size = size; addEventListener('resize', size); size();
   controls.addEventListener('change', () => { P.dirty = true; }); controls.addEventListener('start', () => { P.tw = null; });
-  light('day'); render(); KIT.fx(renderer, scene, camera, el.clientWidth, el.clientHeight, mob).then(f => { if (!P || P.renderer !== renderer) return f.dispose(); P.fx = f; size(); light(P.mode); }).catch(e => console.warn('plaza fx off', e)); fly(new THREE.Vector3(...VIEWS.hero[0]), new THREE.Vector3(...VIEWS.hero[1]), 2600); el.dataset.snap = 0; size();
+  light('day'); render(); fly(new THREE.Vector3(...VIEWS.hero[0]), new THREE.Vector3(...VIEWS.hero[1]), 2600); el.dataset.snap = 0; size();
   // picking
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(); let dn = null;
   canvas.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY]; });
@@ -284,15 +302,15 @@ export function open(unit) {
     if ((x = q('[data-u]'))) return select(x.dataset.u);
     if (q('[data-back]')) return select(null);
     if ((x = q('[data-f]'))) { const [k, v] = x.dataset.f.split(':'); P.f[k] = v; if (!P.tint && (P.f.st !== 'all' || P.f.act !== 'all')) { P.tint = true; el.querySelector('#plzTint').classList.add('on'); } return render(); }
-    if (q('#plzLive')) return photoSet(!P.ph.on);
-    if (P.ph.on && (x = q('[data-v]'))) { P.ph.view = x.dataset.v; return photoDraw(); }
+    if (q('#plzLive')) { P.ph.auto = false; return photoSet(!P.ph.on); }
+    if (P.ph.on && (x = q('[data-v]'))) { P.ph.auto = false; P.ph.view = x.dataset.v; return photoDraw(); }
     if (P.ph.on && q('#plzEve')) { P.ph.eve = !P.ph.eve; return photoDraw(); }
     if (P.ph.on && q('[data-face]')) { P.ph.view = 'front'; photoDraw(); if (MOB()) snap(0); return; }
     if ((x = q('[data-v]'))) { el.querySelectorAll('[data-v]').forEach(c => c.classList.toggle('on', c === x)); const V = VIEWS[x.dataset.v]; return fly(new THREE.Vector3(...V[0]), new THREE.Vector3(...V[1])); }
     if ((x = q('#plzTint'))) { P.tint = !P.tint; x.classList.toggle('on', P.tint); return paint(); }
-    if ((x = q('#plzDims'))) { b.tags.visible = !b.tags.visible; x.classList.toggle('on', b.tags.visible); P.dirty = true; return; }
+    if ((x = q('#plzDims'))) { P.b.tags.visible = !P.b.tags.visible; x.classList.toggle('on', P.b.tags.visible); P.dirty = true; return; }
     if ((x = q('#plzEve'))) { const eve = P.mode !== 'eve'; x.classList.toggle('on', eve); return light(eve ? 'eve' : 'day'); }
-    if (q('[data-face]')) { const u = b.U.find(z => z.id === P.sel); u && face(u); if (MOB()) snap(0); return; }
+    if (q('[data-face]')) { const u = P.b.U.find(z => z.id === P.sel); u && face(u); if (MOB()) snap(0); return; }
     if ((x = q('[data-copy]'))) { const s = x.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => window.toast && toast('نسخنا رابط الوحدة')).catch(() => window.prompt && 0); return; }
   });
   { const hd = el.querySelector('#plzHead'), pn = el.querySelector('.plz-panel'); let d = null;
@@ -314,7 +332,7 @@ export function open(unit) {
 export function close() {
   if (!P) return; if (P.in) { P.in.b.scene.background = null; P.in.b.scene.environment = null; P.in.b.dispose(); P.in = null; } cancelAnimationFrame(P.raf); removeEventListener('resize', P.size); removeEventListener('keydown', P.key); P.controls.dispose();
   P.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.map && m.map.dispose(); m.dispose(); }); });
-  if (P.fx) P.fx.dispose(); if (P.envRT) P.envRT.dispose(); P.pmrem.dispose(); P.renderer.dispose(); P.renderer.forceContextLoss(); P.el.hidden = true; P.el.innerHTML = ''; document.body.classList.remove('v3d-on'); P = null;
+  if (P.fx) P.fx.dispose(); if (P.envRT) P.envRT.dispose(); P.pmrem.dispose(); BK.reset(); P.renderer.dispose(); P.renderer.forceContextLoss(); P.el.hidden = true; P.el.innerHTML = ''; document.body.classList.remove('v3d-on'); P = null;
   try { if (/^#plaza/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 }
 if (/[?&]dbg\b/.test(location.search)) window.__plz = () => P;

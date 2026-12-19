@@ -936,3 +936,21 @@ body.v3d-on .plaza-cta,body.filming .plaza-cta{display:none}
 .plz.plz-photo-on #plzDims{display:none}
 @media (min-width:821px){.plz-pnote{position:fixed;left:14px;bottom:14px;margin:0;z-index:3}}
 @media (max-width:820px){.plz-pin{padding:6px 11px 6px 9px;font-size:12.5px}.plz-pw{margin-top:128px}}
+
+/* v21 polish: on phones the floating call-to-action pills no longer show through an open sheet */
+@media (max-width:820px){
+  .scene-cta,.plaza-cta{transition:opacity .2s ease}
+  body[data-sheet=half] .scene-cta,body[data-sheet=full] .scene-cta,body[data-sheet=half] .plaza-cta,body[data-sheet=full] .plaza-cta{opacity:0;pointer-events:none}
+  .panel.glass{background:linear-gradient(180deg,#091c20,#051215)}
+}
+
+/* v21 client embed: the client's own name and colour, KON stays as a small credit */
+body.embed .plaza-cta{display:none}
+body.client .brand small{opacity:.8}
+body.client .embed-badge{font-size:11.5px;color:var(--mut);padding:6px 10px}
+textarea.inp{width:100%;border-radius:10px;border:1px solid var(--line2);background:rgba(1,13,15,.55);color:var(--txt);padding:10px 12px;outline:none}
+body.client .btn.p,body.client .btn.p:hover{background:linear-gradient(180deg,var(--teal-hi),var(--teal));color:var(--on-accent,#04221e);box-shadow:0 10px 28px -12px var(--teal)}
+body.client .gnav button.on{border-color:var(--teal-hi);box-shadow:inset 0 0 0 1px var(--teal)}
+body.client .gnav button.on svg{color:var(--teal-hi);stroke:var(--teal-hi)}
+body.client .gnav [data-grp=land],body.client .gnav [data-grp=owner],body.client .gnav [data-grp=mine]{display:none}
+body.client .gnav{display:none}

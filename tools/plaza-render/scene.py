@@ -124,8 +124,9 @@ def load(name, height=None):
     off = Vector(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, mn.z)); o.data.transform(Matrix.Translation(-off)); o.location = (0, 0, 0)
     o.users_collection[0].objects.unlink(o); o['h'] = mx.z - mn.z; o['s'] = (height / (mx.z - mn.z)) if height else 1.0
     return o
+PUTS = []; CARS = []
 def put(tpl, x, y, z, ry=None, s=1.0):
-    o = bpy.data.objects.new(tpl.name + '_i', tpl.data); k = tpl['s'] * s; o.scale = (k, k, k); o.location = T(x, y, z); o.rotation_euler = (0, 0, random.uniform(0, 6.28) if ry is None else ry); C.objects.link(o); return o
+    o = bpy.data.objects.new(tpl.name + '_i', tpl.data); k = tpl['s'] * s; o.scale = (k, k, k); o.location = T(x, y, z); o.rotation_euler = (0, 0, random.uniform(0, 6.28) if ry is None else ry); C.objects.link(o); o['tpl'] = tpl['key']; PUTS.append([tpl['key'], round(x, 3), round(y, 3), round(z, 3), round(o.rotation_euler[2], 4), round(k, 4)]); return o
 
 # ---------- cars (lofted bodies, subdivided) ----------
 def car_mesh(suv=False):
@@ -157,7 +158,7 @@ def wheel_mesh():
     return me
 CAR = {}
 def car(x, z, ry, paint, suv):
-    key = (paint, suv)
+    key = (paint, suv); CARS.append([round(x, 3), round(z, 3), round(ry, 4), paint, int(suv)])
     if key not in CAR:
         me = car_mesh(suv); me.materials.append(PAINTS[paint]); me.materials.append(M['carglass']); CAR[key] = me
     root = bpy.data.objects.new('car', None); root.location = T(x, 0, z); root.rotation_euler = (0, 0, ry); C.objects.link(root)
@@ -317,7 +318,7 @@ def world():
     bg.inputs['Strength'].default_value = 1.0 if not EVE else 0.35
     print('sun u', u, 'elev row', iy / im.size[1])
 
-VIEWS = dict(hero=((44, 34, 74), (-2, 3, -6), 32), front=((6, 5.2, 21), (-5, 4.4, -18), 24), walk=((10, 1.75, 6), (-14, 4.2, -20), 24), west=((18, 6.5, 8), (-30, 4.2, 0), 24), pad=((60, 6, 44), (36, 2.5, 18), 35), top=((-2, 150, 12), (-2, 0, -4), 40))
+VIEWS = dict(bake=((44, 34, 74), (-2, 3, -6), 32), hero=((44, 34, 74), (-2, 3, -6), 32), front=((6, 5.2, 21), (-5, 4.4, -18), 24), walk=((10, 1.75, 6), (-14, 4.2, -20), 24), west=((18, 6.5, 8), (-30, 4.2, 0), 24), pad=((60, 6, 44), (36, 2.5, 18), 35), top=((-2, 150, 12), (-2, 0, -4), 40))
 def camera():
     p, t, lens = VIEWS[VIEW]; cd = bpy.data.cameras.new('cam'); cd.lens = lens; cd.sensor_width = 36; cd.clip_end = 3000; cam = bpy.data.objects.new('cam', cd); C.objects.link(cam); cam.location = T(*p)
     cam.rotation_euler = (T(*t) - T(*p)).to_track_quat('-Z', 'Y').to_euler(); S.camera = cam; cd.dof.use_dof = VIEW in ('walk',); cd.dof.focus_distance = (T(*t) - T(*p)).length; cd.dof.aperture_fstop = 5.6; return cam
@@ -326,8 +327,12 @@ TPL = {}
 def assets():
     TPL['tree'] = load('jacaranda_tree', 9.0); TPL['pot'] = load('potted_plant_02', 1.5); TPL['table'] = load('outdoor_table_chair_set_01', 0.95)
     for i, n in enumerate(('shrub_02', 'shrub_03', 'shrub_04')): TPL['shrub' + str(i)] = load(n, 0.9)
+    for k, t in TPL.items(): t['key'] = k
 
-assets(); ground(); building(); shopfronts(); furniture(); traffic(); city(); world(); cam = camera()
+GROUPS = {}
+def _grp(name, fn):
+    before = set(bpy.data.objects); fn(); GROUPS[name] = [o for o in bpy.data.objects if o not in before]
+assets(); _grp('site', ground); _grp('build', building); _grp('shop', shopfronts); _grp('furn', furniture); _grp('cars', traffic); _grp('city', city); world(); cam = camera()
 
 r = S.render; r.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = SAMPLES; S.cycles.use_denoising = True; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = 0.02
 S.cycles.max_bounces = 6; S.cycles.glossy_bounces = 4; S.cycles.transmission_bounces = 8; S.cycles.transparent_max_bounces = 12; S.cycles.caustics_reflective = False; S.cycles.caustics_refractive = False; S.cycles.sample_clamp_indirect = 8
@@ -342,4 +347,5 @@ for u in U:
         v = world_to_camera_view(S, cam, T(*f(lx, ly, 0.1))); pts.append([round(v.x, 4), round(1 - v.y, 4), round(v.z, 2)])
     hot[u['id']] = pts
 json.dump(hot, open(OUT.replace('.png', '.json'), 'w'))
-bpy.ops.render.render(write_still=True); print('DONE', OUT)
+if VIEW == 'bake': exec(open(HERE + '/bake.py').read())
+else: bpy.ops.render.render(write_still=True); print('DONE', OUT)
