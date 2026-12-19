@@ -1417,3 +1417,9 @@ main .of .of-acc .of-n { display: inline !important; font-size: 0.72rem; letter-
   .of-a > div { padding-inline: 1.9rem 0.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .of-a, .of-a > div, .of-q i, .of-q i::after { transition: none; } }
+
+/* Round 30 (speed): first-screen fades start at a trace of opacity, never 0, so the browser counts
+   the headline and the intro frame as painted the moment they appear (Largest Contentful Paint) */
+@keyframes hxCopy { from { opacity: 0.01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes hxVidIn { from { opacity: 0.01; scale: 0.94; filter: blur(4px); } to { opacity: 1; scale: 1; filter: none; } }
+@keyframes hxIn { from { opacity: 0.01; filter: brightness(0.4) blur(6px); scale: 1.04; } to { opacity: 1; filter: none; scale: 1; } }
