@@ -435,6 +435,7 @@ const ar: LaunchCopy = {
       { name: 'عبدالرحمن بيلدر', role: 'التقنية', b: 'الذكاء الاصطناعي، الأتمتة، الأنظمة الداخلية، والمواقع', initials: 'ع' },
       { name: 'بشار تكر', role: 'تجربة العميل', b: 'يرفع تجربة العميل لأعلى مستوياتها', initials: 'ب' },
       { name: 'سعيد عواتي', role: 'الإبداع', b: 'مخرج إبداعي سينمائي للإعلانات', initials: 'س' },
+      { name: 'البراء', role: 'صناعة القيمة', b: 'مختص صناعة القيمة وبناء العلامة التجارية', initials: 'ب' },
     ],
     purposeK: 'على وش نشتغل',
     purpose: [
@@ -836,6 +837,7 @@ const en: LaunchCopy = {
       { name: 'Abdulrahman Bilder', role: 'Technology', b: 'AI, automation, internal systems and websites', initials: 'A' },
       { name: 'Bashar Takar', role: 'Customer experience', b: 'Takes customer experience to its highest level', initials: 'B' },
       { name: 'Saeed Awati', role: 'Creative', b: 'Cinematic creative director for advertising', initials: 'S' },
+      { name: 'Albaraa', role: 'Value creation', b: 'Value creation and branding specialist', initials: 'A' },
     ],
     purposeK: 'What we work on',
     purpose: [
