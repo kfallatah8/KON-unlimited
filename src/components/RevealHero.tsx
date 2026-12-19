@@ -2,7 +2,7 @@
 // stone. Nothing else. No browser-only imports, so scripts/prerender.mjs can render it to static
 // HTML and the headline paints before any JavaScript arrives.
 import { LIVE_GEM } from '../liveGem'
-import { LiveGem } from './LiveGem'
+import { Gem3D } from './Gem3D'
 import { useEffect, useRef, useState } from 'react'
 import type { RevealCopy } from '../content/reveal'
 import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
@@ -76,6 +76,9 @@ function Hint({ r }: { r: RevealCopy['hero'] }) {
 /** Edition A, round 20: a photoreal render (tools/hero-render, Blender Cycles) of a piece of coal
  *  split open on black obsidian, a brilliant-cut diamond rising out of it. One still per screen
  *  shape, AVIF with WebP fallback, drifting very slowly; a light sweep crosses the stone. */
+// round 27 (khalid: the intro was too slow): the same morph, played in about 4 seconds
+const MORPH_RATE = 1.85
+
 function HeroPhoto({ label, r }: { label: string; r: RevealCopy['hero'] }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -102,14 +105,16 @@ function HeroPhoto({ label, r }: { label: string; r: RevealCopy['hero'] }) {
     if (!morph || !v) return
     let gone = false
     const bail = () => { if (!gone) { gone = true; setDone(true) } }
-    const t = setTimeout(() => { if (v.paused || v.currentTime === 0) bail() }, 5000)
+    const t = setTimeout(() => { if (v.paused || v.currentTime === 0) bail() }, 2600)
+    v.playbackRate = MORPH_RATE
     v.play().catch(bail)
     return () => { gone = true; clearTimeout(t) }
   }, [morph])
-  useEffect(() => { if (done) { const t = setTimeout(() => setMorph(false), 2400); return () => clearTimeout(t) } }, [done])
+  useEffect(() => { if (done) { const t = setTimeout(() => setMorph(false), 1500); return () => clearTimeout(t) } }, [done])
   // round 26: the live diamond takes over once the still has settled (after the morph, or straight away)
   const [settled, setSettled] = useState(false)
-  useEffect(() => { if (!morph) { const t = setTimeout(() => setSettled(true), done ? 3000 : 3400); return () => clearTimeout(t) } }, [morph, done])
+  // round 27: the 3D stone takes over the moment the morph ends (or at once when there is no morph)
+  useEffect(() => { const t = setTimeout(() => setSettled(true), done ? 150 : 1600); if (done || !morph) return () => clearTimeout(t); clearTimeout(t) }, [morph, done])
   return (
     <div ref={ref} className={'hx-media' + (morph && !done ? ' is-morph' : '')} role="img" aria-label={label}>
       <picture>
@@ -124,7 +129,7 @@ function HeroPhoto({ label, r }: { label: string; r: RevealCopy['hero'] }) {
         </video>
       )}
       <i className="hx-sweep" aria-hidden="true" />
-      {LIVE_GEM && <LiveGem start={settled} hint={r.turnHint} hintTouch={r.turnHintTouch} />}
+      {LIVE_GEM && <Gem3D start={settled} hint={r.turnHint} hintTouch={r.turnHintTouch} />}
     </div>
   )
 }
