@@ -163,3 +163,26 @@ html body main .start-offer .offer-list li::before { content: ''; flex: none; wi
 .lx-sol-card.is-star h3 { color: #f1ebdc !important; }
 .lx-sol-card.is-star .lx-sol-n { color: var(--lx-brass) !important; border-color: rgba(185, 165, 122, 0.4) !important; }
 @media (prefers-reduced-motion: reduce) { .lx-sol-card.is-star::before { animation: none; opacity: 0.8; } }
+
+/* =====================================================================
+   Round 39 (khalid: "decrease the darkness a bit so it can be readable").
+   The room keeps its lamp, but the shadow outside it is lighter, the base
+   lifts from near-black to deep charcoal, and every quiet text tone moves
+   one step up toward ivory.
+   ===================================================================== */
+:root { --abyss: #0a0c0c; --lx-mute: #a6a8a2; --lx-champ: #b4c9c3; }
+html, body { background: #0a0c0c !important; }
+.rv-hero.hx { background: #050707 !important; }
+.dk-lamp { background: radial-gradient(circle closest-side, rgba(255, 236, 200, 0.05) 0%, rgba(4, 5, 5, 0) 10%, rgba(4, 5, 5, 0.16) 18%, rgba(2, 3, 3, 0.26) 32%, rgba(2, 3, 3, 0.28) 100%) !important; }
+@media (pointer: coarse) {
+  .dk-lamp { background: radial-gradient(circle closest-side, rgba(255, 236, 200, 0.04) 0%, rgba(4, 5, 5, 0) 12%, rgba(4, 5, 5, 0.14) 22%, rgba(2, 3, 3, 0.22) 36%, rgba(2, 3, 3, 0.24) 100%) !important; }
+}
+.dk-smoke { opacity: 0.4 !important; }
+.rv-t1 { color: #b2b4ae !important; }
+html body main .rv-lede, html body main .rv-sub { color: #c4c4bd !important; }
+html body main :is(.lx-sol-card, .rv-case, .lx-member, .of-tier, .rv-promise, .tl-door, .rv-panel, .lx-door-grid > li) p { color: #b9b9b2 !important; }
+html body main :is(.lx-mb, .lx-role, .of-acc p, .rv-founder-text p, .ss-body, .lx-note, .offer-meta) { color: #bdbdb6 !important; }
+html body main .rv-founder-text p:first-child { color: #ece7dc !important; }
+main .rv-tab { color: #a6a8a2 !important; }
+.footer-nav.ft-cols .ft-list a { color: #b0b0a9 !important; }
+.site-footer, .footer-base { color: #9a9b95; }
