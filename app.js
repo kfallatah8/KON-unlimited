@@ -1,0 +1,436 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { buildCiro, goldMaterial, CIRO } from './ciro.js';
+
+const $ = (s) => document.querySelector(s);
+const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar';
+const T = {
+  ar: {
+    hint: 'وجّهي الكاميرا إلى معصمك، وراحة اليد مفتوحة',
+    load: 'نجهّز التجربة…',
+    denied: 'نحتاج إذن الكاميرا لتجربة السوار. التجربة تتم على جهازك فقط ولا تُرفع أي صورة.',
+    saved: 'حُفظت الصورة',
+    photoHint: 'اختاري صورة واضحة لمعصمك ويدك',
+    nohand: 'ما ظهرت اليد بوضوح. جرّبي صورة أقرب للمعصم مع أصابع ظاهرة.',
+  },
+  en: {
+    hint: 'Point the camera at your wrist, hand open',
+    load: 'Preparing the try-on…',
+    denied: 'Camera access is needed to try the bracelet. Everything runs on your device; no image is uploaded.',
+    saved: 'Photo saved',
+    photoHint: 'Pick a clear photo of your wrist and hand',
+    nohand: 'We could not see the hand clearly. Try a closer photo with fingers visible.',
+  },
+}[lang];
+
+/* ---------------- shared look ---------------- */
+function makeRenderer(canvas, alpha) {
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha, preserveDrawingBuffer: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.toneMappingExposure = 1.05;
+  return r;
+}
+function envFor(renderer) {
+  // jeweller's studio: warm dark room + a few large softboxes = deep, contrasted gold
+  const pm = new THREE.PMREMGenerator(renderer);
+  const env = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.MeshBasicMaterial({ color: 0x6e5c47, side: THREE.BackSide }));
+  env.add(room);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 32), new THREE.MeshBasicMaterial({ color: 0xd9cdb8 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -3; env.add(floor);
+  const box = (w, h, x, y, z, c, k) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m);
+  };
+  box(9, 5, 0, 7, 1, 0xfff4e2, 4);      // overhead softbox
+  box(2.5, 6, -7, 1, 3, 0xffffff, 4);   // left strip
+  box(2.5, 6, 7, 1, -2, 0xffe7c4, 3);   // warm right strip
+  box(4, 2, 0, 1, -8, 0xffffff, 2.2);   // back
+  box(3, 1.2, 2, -1, 8, 0xfff0dc, 1.6); // front fill
+  const t = pm.fromScene(env, 0.02).texture;
+  pm.dispose();
+  return t;
+}
+
+/* ---------------- 360 studio ---------------- */
+const studio = (() => {
+  const canvas = $('#studio');
+  const renderer = makeRenderer(canvas, true);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  scene.environment = envFor(renderer);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 5);
+  cam.position.set(0.0, 0.11, 0.25);
+  const mat = goldMaterial();
+  let piece = buildCiro(mat);
+  piece.rotation.x = -Math.PI / 2 + 0.0;
+  const holder = new THREE.Group();
+  holder.add(piece);
+  holder.position.y = 0.0;
+  scene.add(holder);
+  piece.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  // lay it flat like the product shot, slightly lifted
+  piece.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+  piece.position.y = CIRO.r;
+
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
+  sun.position.set(0.12, 0.3, 0.1);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.radius = 8;
+  sun.shadow.camera.near = 0.05; sun.shadow.camera.far = 1;
+  Object.assign(sun.shadow.camera, { left: -0.08, right: 0.08, top: 0.08, bottom: -0.08 });
+  scene.add(sun);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(0.4, 64), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  const controls = new OrbitControls(cam, canvas);
+  controls.target.set(0, 0.004, 0);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.minDistance = 0.12; controls.maxDistance = 0.4;
+  controls.maxPolarAngle = Math.PI * 0.49;
+  controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
+  controls.addEventListener('start', () => (controls.autoRotate = false));
+
+  function size() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h; cam.updateProjectionMatrix();
+    cam.position.setLength(w < h ? 0.26 : 0.22);
+  }
+  addEventListener('resize', size); size();
+  let running = true;
+  (function loop() { requestAnimationFrame(loop); if (!running) return; controls.update(); renderer.render(scene, cam); })();
+  return {
+    pause: (p) => (running = !p),
+    setSize(k) {
+      holder.remove(piece);
+      piece = buildCiro(mat, { scale: k });
+      piece.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+      piece.position.y = CIRO.r;
+      piece.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+      holder.add(piece);
+    },
+  };
+})();
+
+/* ---------------- one-euro filter (smooth when still, quick when moving) ---------------- */
+class OneEuro {
+  constructor(minCut = 1.2, beta = 0.02, dCut = 1.0) { Object.assign(this, { minCut, beta, dCut, x: null, dx: 0, t: 0 }); }
+  a(cut, dt) { const tau = 1 / (2 * Math.PI * cut); return 1 / (1 + tau / dt); }
+  f(v, t) {
+    if (this.x === null) { this.x = v; this.t = t; return v; }
+    const dt = Math.max(1e-3, (t - this.t) / 1000); this.t = t;
+    const d = (v - this.x) / dt;
+    this.dx += this.a(this.dCut, dt) * (d - this.dx);
+    const cut = this.minCut + this.beta * Math.abs(this.dx);
+    this.x += this.a(cut, dt) * (v - this.x);
+    return this.x;
+  }
+  reset() { this.x = null; this.dx = 0; }
+}
+class V3F {
+  constructor(...a) { this.f = [new OneEuro(...a), new OneEuro(...a), new OneEuro(...a)]; }
+  f3(v, t) { return new THREE.Vector3(this.f[0].f(v.x, t), this.f[1].f(v.y, t), this.f[2].f(v.z, t)); }
+  reset() { this.f.forEach((x) => x.reset()); }
+}
+
+/* ---------------- live try-on ---------------- */
+const tryon = (() => {
+  const stage = $('#stage');
+  const video = $('#cam');
+  const still = $('#still');
+  const canvas = $('#ar');
+  const renderer = makeRenderer(canvas, true);
+  const scene = new THREE.Scene();
+  scene.environment = envFor(renderer);
+  const FOV = 52;
+  const cam = new THREE.PerspectiveCamera(FOV, 1, 0.005, 5);
+  const mat = goldMaterial();
+  let sizeK = 1;
+  const rig = new THREE.Group();          // follows the wrist
+  scene.add(rig);
+  let piece = buildCiro(mat);
+  rig.add(piece);
+  // occluder: an invisible forearm that hides the back half of the cuff
+  const occMat = new THREE.MeshBasicMaterial({ colorWrite: false });
+  const occ = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48, 1, false), occMat);
+  occ.renderOrder = -1;
+  rig.add(occ);
+  // soft contact shade on the skin just inside the cuff
+  const shadeTex = (() => {
+    const c = document.createElement('canvas'); c.width = 8; c.height = 64;
+    const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 64);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(40,22,8,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 8, 64); const t = new THREE.CanvasTexture(c); return t;
+  })();
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 64, 1, true),
+    new THREE.MeshBasicMaterial({ map: shadeTex, transparent: true, depthWrite: false, opacity: 0.45 }));
+  rig.add(shade);
+
+  function fitPiece(wristHalfW, wristHalfD) {
+    // the cuff opens and closes a little to sit on the wrist; size buttons nudge it
+    const k = THREE.MathUtils.clamp(((wristHalfW + CIRO.r * 1.05) / CIRO.a) * sizeK, 0.8, 1.35);
+    if (Math.abs(k - (piece.userData.k || 0)) > 0.025) {
+      rig.remove(piece);
+      piece = buildCiro(mat, { scale: k });
+      piece.userData.k = k;
+      rig.add(piece);
+    }
+    const { a, b, r } = piece.userData;
+    occ.scale.set(a - r * 1.08, 0.16, b - r * 1.08);
+    occ.rotation.x = Math.PI / 2;
+    occ.position.set(0, 0, 0.07);     // extends from the wrist toward the elbow
+    shade.scale.set(a - r * 0.92, r * 3.2, b - r * 0.92);
+    shade.rotation.x = Math.PI / 2;
+  }
+
+  let landmarker = null, running = false, facing = 'user', mode = 'live';
+  const fPos = new V3F(1.0, 6.0), fZ = new V3F(1.5, 4.0), fX = new V3F(1.5, 4.0);
+  const fW = new OneEuro(0.6, 0.0);
+  let lost = 99, visible = 0;
+
+  async function ensureModel() {
+    if (landmarker) return landmarker;
+    const { FilesetResolver, HandLandmarker } = await import('./vendor/vision_bundle.mjs');
+    const files = await FilesetResolver.forVisionTasks(new URL('./vendor/wasm', location.href).href);
+    const make = (delegate, runningMode) => HandLandmarker.createFromOptions(files, {
+      baseOptions: { modelAssetPath: './vendor/hand_landmarker.task', delegate },
+      runningMode, numHands: 1, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
+    });
+    try { landmarker = await make('GPU', 'VIDEO'); } catch (e) { landmarker = await make('CPU', 'VIDEO'); }
+    return landmarker;
+  }
+
+  // layout: map source pixels -> stage pixels (object-fit: cover)
+  let srcW = 1280, srcH = 720, W = 1, H = 1, sc = 1, ox = 0, oy = 0;
+  function layout() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    sc = Math.max(W / srcW, H / srcH);
+    ox = (W - srcW * sc) / 2; oy = (H - srcH * sc) / 2;
+    renderer.setSize(W, H, false);
+    cam.aspect = W / H; cam.fov = FOV; cam.updateProjectionMatrix();
+  }
+  addEventListener('resize', layout);
+
+  const tmp = new THREE.Vector3();
+  function toWorld(px, py, depth) {
+    // pixel -> point on the camera ray at a given depth (metres)
+    const ndc = new THREE.Vector3((px / W) * 2 - 1, -(py / H) * 2 + 1, 0.5).unproject(cam);
+    const dir = ndc.sub(cam.position).normalize();
+    return cam.position.clone().add(dir.multiplyScalar(depth / dir.dot(new THREE.Vector3(0, 0, -1))));
+  }
+  const wv = (p) => new THREE.Vector3(p.x, -p.y, -p.z);   // MediaPipe world -> three
+
+  function solve(res, t) {
+    if (!res || !res.landmarks || !res.landmarks.length) { lost++; return false; }
+    const L = res.landmarks[0], Wd = res.worldLandmarks[0];
+    const hand = (res.handedness?.[0]?.[0]?.categoryName) || (res.handednesses?.[0]?.[0]?.categoryName) || 'Left';
+    // frames are not mirrored, so MediaPipe's label is swapped: "Left" = a right hand
+    const isRight = hand === 'Left';
+    const px = (i) => new THREE.Vector2(ox + L[i].x * srcW * sc, oy + L[i].y * srcH * sc);
+    // scale: compare on-screen length with real (metric) length of the same palm segments
+    let sp = 0, sw = 0;
+    for (const [i, j] of [[0, 5], [0, 17], [5, 17], [0, 9], [5, 9], [9, 17]]) {
+      sp += px(i).distanceTo(px(j));
+      sw += Math.hypot(Wd[i].x - Wd[j].x, Wd[i].y - Wd[j].y);
+    }
+    if (sw < 1e-4) return false;
+    const focal = (H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+    const depth = THREE.MathUtils.clamp(focal * sw / sp, 0.12, 1.6);
+
+    const w0 = wv(Wd[0]), w5 = wv(Wd[5]), w9 = wv(Wd[9]), w17 = wv(Wd[17]);
+    let fwd = w0.clone().sub(w9).normalize();               // toward the elbow
+    let across = w17.clone().sub(w5).normalize();            // index -> pinky
+    fwd = fZ.f3(fwd, t).normalize();
+    across = fX.f3(across, t).normalize();
+    const X = across.sub(fwd.clone().multiplyScalar(across.dot(fwd))).normalize();
+    const Z = fwd;
+    let Y = new THREE.Vector3().crossVectors(Z, X);
+    let palm = new THREE.Vector3().crossVectors(w5.clone().sub(w0), w17.clone().sub(w0)).normalize();
+    if (!isRight) palm.negate();
+    // the opening sits on -Y: turn it to face the palm (inner wrist), like the cuff is worn
+    let Xf = X.clone();
+    if (Y.dot(palm) > 0) { Xf.negate(); Y.negate(); }
+    const m = new THREE.Matrix4().makeBasis(Xf, Y, Z);
+
+    // wrist width from the palm: index-to-pinky knuckles ~ 1.25x the wrist width
+    const palmW = w5.distanceTo(w17);
+    const half = fW.f(THREE.MathUtils.clamp(palmW * 0.4, 0.022, 0.038), t);
+
+    // position: the wrist landmark, slid a little toward the elbow (where a cuff rests)
+    const p = px(0);
+    let pos = toWorld(p.x, p.y, depth);
+    pos.add(Z.clone().multiplyScalar(0.018));
+    pos.add(Y.clone().multiplyScalar(palm.dot(Y) > 0 ? 0.003 : -0.003));
+    pos = fPos.f3(pos, t);
+
+    rig.position.copy(pos);
+    rig.quaternion.setFromRotationMatrix(m);
+    fitPiece(half, half * 0.78);
+    lost = 0;
+    return true;
+  }
+
+  // light estimate from the camera picture: exposure + warmth follow the room
+  const lc = document.createElement('canvas'); lc.width = lc.height = 12;
+  const lg = lc.getContext('2d', { willReadFrequently: true });
+  let lastLight = 0;
+  function estimateLight(src, t) {
+    if (t - lastLight < 400) return; lastLight = t;
+    try {
+      lg.drawImage(src, 0, 0, 12, 12);
+      const d = lg.getImageData(0, 0, 12, 12).data; let r = 0, g = 0, b = 0;
+      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+      const n = d.length / 4; r /= n * 255; g /= n * 255; b /= n * 255;
+      const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      renderer.toneMappingExposure = THREE.MathUtils.clamp(0.55 + lum * 1.25, 0.6, 1.5);
+      mat.color.setRGB(1.0, 0.71 + (g - r) * 0.08, 0.32 + (b - r) * 0.2);
+    } catch (e) {}
+  }
+
+  let lastVideoTime = -1, raf = 0;
+  function frame() {
+    raf = requestAnimationFrame(frame);
+    if (!running) return;
+    const t = performance.now();
+    if (mode === 'live' && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+      lastVideoTime = video.currentTime;
+      let res = null;
+      try { res = landmarker.detectForVideo(video, t); } catch (e) {}
+      solve(res, t);
+      estimateLight(video, t);
+    }
+    const show = lost < 6;
+    visible += ((show ? 1 : 0) - visible) * 0.25;
+    rig.visible = visible > 0.03;
+    mat.opacity = 1;
+    $('#hint').classList.toggle('on', !show);
+    renderer.render(scene, cam);
+  }
+
+  async function startCamera() {
+    if (video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } },
+    });
+    video.srcObject = stream;
+    await video.play();
+    srcW = video.videoWidth; srcH = video.videoHeight;
+    stage.classList.toggle('mirror', facing === 'user');
+    [fPos, fZ, fX].forEach((f) => f.reset()); fW.reset();
+    layout();
+  }
+
+  async function open() {
+    document.body.classList.add('trying');
+    studio.pause(true);
+    $('#status').textContent = T.load; $('#status').classList.add('on');
+    mode = 'live'; still.hidden = true; video.hidden = false;
+    try {
+      facing = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'environment' : 'user';
+      await Promise.all([ensureModel(), startCamera()]);
+      $('#status').classList.remove('on');
+      running = true;
+      if (!raf) frame();
+    } catch (e) {
+      console.warn(e);
+      $('#status').textContent = T.denied;
+    }
+  }
+  function close() {
+    running = false;
+    if (video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
+    video.srcObject = null;
+    document.body.classList.remove('trying');
+    studio.pause(false);
+  }
+  async function flip() { facing = facing === 'user' ? 'environment' : 'user'; mode = 'live'; still.hidden = true; video.hidden = false; await startCamera(); }
+
+  // photo mode: try it on a picture of your wrist (no camera needed)
+  async function photo(file) {
+    document.body.classList.add('trying');
+    studio.pause(true);
+    $('#status').textContent = T.load; $('#status').classList.add('on');
+    const lmk = await ensureModel();
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    await img.decode();
+    if (video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
+    mode = 'photo'; video.hidden = true; still.hidden = false; still.src = img.src;
+    stage.classList.remove('mirror');
+    srcW = img.naturalWidth; srcH = img.naturalHeight; layout();
+    await lmk.setOptions({ runningMode: 'IMAGE' });
+    const res = lmk.detect(img);
+    await lmk.setOptions({ runningMode: 'VIDEO' });
+    [fPos, fZ, fX].forEach((f) => f.reset()); fW.reset();
+    lastLight = 0; estimateLight(img, 1e9);
+    const ok = solve(res, performance.now());
+    $('#status').textContent = ok ? '' : T.nohand;
+    $('#status').classList.toggle('on', !ok);
+    visible = ok ? 1 : 0;
+    running = true;
+    if (!raf) frame();
+  }
+
+  function snapshot() {
+    const c = document.createElement('canvas');
+    c.width = canvas.width; c.height = canvas.height;
+    const g = c.getContext('2d');
+    const k = c.width / W;
+    g.save();
+    if (stage.classList.contains('mirror')) { g.translate(c.width, 0); g.scale(-1, 1); }
+    const src = mode === 'photo' ? still : video;
+    g.drawImage(src, ox * k, oy * k, srcW * sc * k, srcH * sc * k);
+    g.drawImage(canvas, 0, 0);
+    g.restore();
+    g.fillStyle = 'rgba(255,255,255,.85)';
+    g.font = `${Math.round(13 * k)}px system-ui, sans-serif`;
+    g.fillText('THE CIRO · virtual try-on concept by KON', 16 * k, c.height - 18 * k);
+    c.toBlob(async (blob) => {
+      const file = new File([blob], 'the-ciro-tryon.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) {}
+      }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+      toast(T.saved);
+    }, 'image/png');
+  }
+  function setSize(k) { sizeK = k; piece.userData.k = 0; }
+  // test hook: window.__tryon.detectUrl(url)
+  window.__tryon = { photoFromUrl: async (u) => photo(await (await fetch(u)).blob()) };
+  return { open, close, flip, photo, snapshot, setSize };
+})();
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
+
+/* ---------------- wiring ---------------- */
+$('#btn-try').addEventListener('click', () => tryon.open());
+$('#btn-close').addEventListener('click', () => tryon.close());
+$('#btn-flip').addEventListener('click', () => tryon.flip());
+$('#btn-shot').addEventListener('click', () => tryon.snapshot());
+$('#btn-photo').addEventListener('click', () => $('#file').click());
+$('#btn-photo2').addEventListener('click', () => $('#file').click());
+$('#file').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) tryon.photo(f); e.target.value = ''; });
+document.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-size]').forEach((x) => x.classList.toggle('sel', x.dataset.size === b.dataset.size));
+  const k = CIRO.sizes[b.dataset.size];
+  studio.setSize(k); tryon.setSize(k);
+}));
+$('#btn-room').addEventListener('click', async () => {
+  const dlg = $('#room');
+  if (!customElements.get('model-viewer')) {
+    await new Promise((ok, no) => { const s = document.createElement('script'); s.type = 'module'; s.src = './vendor/model-viewer.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  }
+  dlg.showModal();
+});
+$('#room-close').addEventListener('click', () => $('#room').close());
+if (new URLSearchParams(location.search).get('test')) tryon.photo && window.__tryon.photoFromUrl(new URLSearchParams(location.search).get('test'));
