@@ -185,9 +185,9 @@ const tryon = (() => {
       rig.add(piece);
     }
     const { a, b, r } = piece.userData;
-    occ.scale.set(a - r * 1.08, 0.16, b - r * 1.08);
+    occ.scale.set(a - r * 1.08, 0.22, b - r * 1.08);
     occ.rotation.x = Math.PI / 2;
-    occ.position.set(0, 0, 0.07);     // extends from the wrist toward the elbow
+    occ.position.set(0, 0, 0.05);     // from the palm, through the wrist, toward the elbow
     shade.scale.set(a - r * 0.92, r * 3.2, b - r * 0.92);
     shade.rotation.x = Math.PI / 2;
   }
@@ -263,12 +263,12 @@ const tryon = (() => {
 
     // wrist width from the palm: index-to-pinky knuckles ~ 1.25x the wrist width
     const palmW = w5.distanceTo(w17);
-    const half = fW.f(THREE.MathUtils.clamp(palmW * 0.4, 0.022, 0.038), t);
+    const half = fW.f(THREE.MathUtils.clamp(palmW * 0.34, 0.02, 0.034), t);
 
     // position: the wrist landmark, slid a little toward the elbow (where a cuff rests)
     const p = px(0);
     let pos = toWorld(p.x, p.y, depth);
-    pos.add(Z.clone().multiplyScalar(0.018));
+    pos.add(Z.clone().multiplyScalar(0.013));
     pos.add(Y.clone().multiplyScalar(palm.dot(Y) > 0 ? 0.003 : -0.003));
     pos = fPos.f3(pos, t);
 
@@ -407,6 +407,9 @@ const tryon = (() => {
   function setSize(k) { sizeK = k; piece.userData.k = 0; }
   // test hook: window.__tryon.detectUrl(url)
   window.__tryon = { photoFromUrl: async (u) => photo(await (await fetch(u)).blob()) };
+  // warm the tracker up quietly so the try-on button opens instantly
+  const warm = () => ensureModel().catch(() => {});
+  ('requestIdleCallback' in window) ? requestIdleCallback(() => setTimeout(warm, 800)) : setTimeout(warm, 2000);
   return { open, close, flip, photo, snapshot, setSize };
 })();
 
