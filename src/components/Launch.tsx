@@ -7,12 +7,13 @@ import { launch, type DoorId, type DoorPage as DP } from '../content/launch'
 import { useStore } from '../state/store'
 import { EDITION } from '../edition'
 import { KonShieldFull } from './Philosophy'
+import { InvestorOffer } from './InvestorOffer'
 
 const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Solutions })))
 
 const ReShowcase = lazy(() => import('./ReShowcase').then((m) => ({ default: m.ReShowcase })))
 const pad = (n: number) => String(n).padStart(2, '0')
-export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'people', 'founders', 'restaurants', 'clinics', 'salons', 'nurseries', 'factories', 'retail', 'perfume', 'jewellery', 'agencies', 'law', 'tools']
+export const DOOR_IDS: DoorId[] = ['realestate', 'auctions', 'investors', 'companies', 'people', 'founders', 'restaurants', 'clinics', 'salons', 'nurseries', 'factories', 'retail', 'perfume', 'jewellery', 'agencies', 'events', 'law', 'tools']
 
 export function useLaunch() {
   return launch[useStore((s) => s.lang)]
@@ -183,7 +184,7 @@ function Rules({ list }: { list: string[] }) {
 /** Round 36 (khalid: "in each sector highlight a حل مميز with a soft subtle glow"): the one solution
  *  per sector that best shows what KON does there. It leads the list and carries a quiet glow. */
 const STAR: Partial<Record<string, number>> = {
-  realestate: 4, investors: 3, companies: 0, people: 0, founders: 0, salons: 0, restaurants: 1, clinics: 0, nurseries: 2, factories: 0, retail: 0, perfume: 0, jewellery: 2, agencies: 2, law: 1,
+  realestate: 4, investors: 3, companies: 0, people: 0, founders: 0, salons: 0, restaurants: 1, clinics: 0, nurseries: 2, factories: 0, retail: 0, perfume: 0, jewellery: 2, agencies: 2, law: 1, auctions: 2, events: 1,
 }
 function starFirst<T>(list: T[], star?: number): [T, boolean][] {
   const all = list.map((g, i) => [g, i === star] as [T, boolean])
@@ -320,6 +321,7 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
             </section>
           )}
 
+          {id === 'investors' && <InvestorOffer />}
           {id === 'investors' && <KonShieldFull />}
           {(p.after || p.proof) && <After90 p={p} />}
           {p.raas && <Raas p={p} />}

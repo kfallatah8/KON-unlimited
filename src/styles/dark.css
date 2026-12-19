@@ -535,3 +535,31 @@ main .ss-body { font-size: var(--t-body) !important; line-height: var(--lh-body)
 .ks.is-on .ks-gird { fill: url(#ksLit); fill-opacity: 0.14; stroke: rgba(240, 226, 186, 0.35); }
 .ks-n { font-size: 7.5px; }
 .ks-mark { font-size: 34px; }
+
+/* ── Round 49: investor offer (three services) on #/investors ── */
+.io-svc { list-style: none; margin: clamp(1.8rem, 5vh, 3rem) auto 0; padding: 0; max-width: var(--m-wide); display: grid; gap: 0.9rem; }
+@media (min-width: 960px) { .io-svc { grid-template-columns: repeat(3, 1fr); } }
+.io-svc > li { display: flex; flex-direction: column; padding: var(--card-p); border: 1px solid var(--hair-s); border-radius: var(--card-r); text-align: start;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(214, 188, 130, 0.06), transparent 62%); }
+.io-k { margin: 0 0 0.7rem; color: #c6b386; font-size: var(--t-lab); letter-spacing: 0.04em; display: flex; gap: 0.6rem; align-items: baseline; }
+.io-k span { color: #8f8a78; }
+.io-svc h3 { margin: 0 0 0.35rem; color: #f1ebdc; font-size: var(--t-h3); font-weight: 500; line-height: 1.55; }
+.io-b { margin: 0 0 1rem; color: #bdbdb6; font-size: 0.93rem; line-height: 1.8; }
+.io-svc ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.io-svc ul li { padding: 0.62rem 0; border-bottom: 1px solid var(--hair); color: #d6d3ca; font-size: 0.93rem; line-height: 1.8; }
+.io-svc dl { margin: auto 0 0; padding-top: 1rem; display: grid; gap: 0.7rem; }
+.io-svc dt { color: #c6b386; font-size: var(--t-lab); margin-bottom: 0.2rem; }
+.io-svc dd { margin: 0; color: #ece7dc; font-size: 0.93rem; line-height: 1.8; }
+.io-row { max-width: var(--m-wide); margin: clamp(2.2rem, 6vh, 3.4rem) auto 0; display: grid; gap: 2rem; text-align: start; }
+@media (min-width: 900px) { .io-row { grid-template-columns: 1fr 1fr; gap: 3.4rem; } }
+.io-row .rv-eyebrow, .io-never .rv-eyebrow { justify-content: flex-start; }
+.io-how ol, .io-models ul, .io-never ul { list-style: none; margin: 0.9rem 0 0; padding: 0; border-top: 1px solid var(--hair-s); }
+.io-how li { display: flex; gap: 0.9rem; padding: 0.8rem 0.2rem; border-bottom: 1px solid var(--hair); color: #d6d3ca; font-size: var(--t-body); line-height: 1.8; }
+.io-how li span { flex: none; width: 1.2rem; color: #c6b386; font-size: 0.8rem; padding-top: 0.2rem; }
+.io-models li { display: grid; gap: 0.15rem; padding: 0.8rem 0.2rem; border-bottom: 1px solid var(--hair); }
+.io-models b { color: #ece7dc; font-weight: 500; }
+.io-models span { color: #bdbdb6; font-size: 0.93rem; line-height: 1.8; }
+.io-never { max-width: var(--m-wide); margin: clamp(2.2rem, 6vh, 3.4rem) auto 0; text-align: start; }
+@media (min-width: 760px) { .io-never ul { columns: 2; column-gap: 3rem; } }
+.io-never li { break-inside: avoid; position: relative; padding-block: 0.75rem; padding-inline: 1.4rem 0.2rem; border-bottom: 1px solid var(--hair); color: #bdbdb6; font-size: 0.93rem; line-height: 1.8; }
+.io-never li::before { content: ''; position: absolute; inset-inline-start: 0.2rem; top: 1.45rem; width: 0.55rem; height: 1px; background: #c6b386; }
