@@ -268,7 +268,7 @@ const tryon = (() => {
     // position: the wrist landmark, slid a little toward the elbow (where a cuff rests)
     const p = px(0);
     let pos = toWorld(p.x, p.y, depth);
-    pos.add(Z.clone().multiplyScalar(0.013));
+    pos.add(Z.clone().multiplyScalar(0.009));
     pos.add(Y.clone().multiplyScalar(palm.dot(Y) > 0 ? 0.003 : -0.003));
     pos = fPos.f3(pos, t);
 
