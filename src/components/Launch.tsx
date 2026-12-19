@@ -187,11 +187,8 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
           <p className="rv-kicker">{p.eyebrow}</p>
           <h1 className="lx-ptitle"><span>{p.title[0]}</span><span>{p.title[1]}</span></h1>
           <p className="rv-sub">{p.lede}</p>
-          <nav className="lx-pdoors" aria-label={l.doorsNav}>
-            {l.doors.map((d) => (
-              <a key={d.id} href={`#/${d.id}`} aria-current={d.id === id ? 'page' : undefined}>{d.n}</a>
-            ))}
-          </nav>
+          {/* round 36 (khalid: "too distracting"): the cloud of 15 sector pills under the title is gone;
+              the other sectors sit quietly in the footer and the menu */}
         </div>
       </header>
 

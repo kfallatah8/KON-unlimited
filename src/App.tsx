@@ -144,8 +144,16 @@ function Header() {
       const max = document.documentElement.scrollHeight - window.innerHeight
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`
     }
+    // round 36: the bar steps out of the way while reading down and returns on the first scroll up,
+    // so headings never slide under it
+    let lastY = window.scrollY
     const on = () => {
-      setScrolled(window.scrollY > 40)
+      const y = window.scrollY
+      setScrolled(y > 40)
+      if (Math.abs(y - lastY) > 6) {
+        document.documentElement.classList.toggle('hdr-away', y > lastY && y > 320 && !document.documentElement.classList.contains('menu-open'))
+        lastY = y
+      }
       if (!frame) frame = requestAnimationFrame(paint)
     }
     on()
@@ -918,10 +926,21 @@ function Footer() {
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </p>
         </div>
-        <nav aria-label="Footer" className="footer-nav">
-          {L.doors.map((d) => <a key={d.id} href={`#/${d.id}`}>{d.n}</a>)}
-          {[...L.nav.filter((n) => n.href !== '#/tools'), ...L.more].map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
-          <a href="#start">{c.headerCta}</a>
+        {/* round 36: two quiet, aligned lists instead of one wrapped cloud of 25 links */}
+        <nav aria-label="Footer" className="footer-nav ft-cols">
+          <div className="ft-col">
+            <p className="ft-k">{L.doorsNav}</p>
+            <ul className="ft-list ft-doors">{L.doors.map((d) => <li key={d.id}><a href={`#/${d.id}`}>{d.n}</a></li>)}</ul>
+          </div>
+          <div className="ft-col">
+            <p className="ft-k">KON</p>
+            <ul className="ft-list">
+              {[...L.nav.filter((n) => n.href !== '#/tools'), ...L.more]
+                .filter((n, i, a) => a.findIndex((x) => x.label === n.label) === i)
+                .map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}
+              <li><a href="#start">{c.headerCta}</a></li>
+            </ul>
+          </div>
         </nav>
       </div>
       <div className="wrap footer-base">
