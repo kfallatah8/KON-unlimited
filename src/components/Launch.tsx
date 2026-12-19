@@ -129,6 +129,7 @@ function Waitlist({ w, id }: { w: NonNullable<DP['waitlist']>; id: DoorId }) {
   const lang = useStore((s) => s.lang)
   const [f, setF] = useState({ name: '', company: '', phone: '', interest: w.interests[0], budget: '', website: '' })
   const [done, setDone] = useState(false)
+  const [shown, setShown] = useState(false) // round 44: the form opens on request, so the page stays short
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((o) => ({ ...o, [k]: e.target.value }))
   const ok = f.name.trim().length > 1 && f.phone.replace(/\D/g, '').length >= 8
   return (
@@ -141,8 +142,10 @@ function Waitlist({ w, id }: { w: NonNullable<DP['waitlist']>; id: DoorId }) {
         </header>
         {done ? (
           <p className="lx-wl-done" role="status">{l.wl.done}</p>
+        ) : !shown ? (
+          <p className="lx-wl-open" data-reveal><button type="button" className="btn btn-primary" aria-expanded="false" onClick={() => setShown(true)}><span>{l.wl.send}</span></button></p>
         ) : (
-          <form className="lx-wl-form" data-reveal onSubmit={(e) => {
+          <form className="lx-wl-form" onSubmit={(e) => {
             e.preventDefault()
             if (!ok || f.website) return
             sendLead({ kind: 'waitlist', lang, name: f.name, phone: f.phone, company: f.company, title: `${l.pages[id].eyebrow} · ${f.interest}`, priority: f.budget, brief: `قائمة انتظار: ${l.pages[id].eyebrow}\nالاهتمام: ${f.interest}\nالميزانية: ${f.budget || '-'}` })
@@ -186,6 +189,73 @@ function starFirst<T>(list: T[], star?: number): [T, boolean][] {
   return star == null || star >= list.length ? all : [all[star], ...all.filter((_, i) => i !== star)]
 }
 
+/** Round 44 (khalid chose "Full system round"): the signature solution stays a full card; the rest of the
+ *  system reads as quiet rows the visitor opens one at a time, so a phone page is about half as long. */
+function SolSystem({ gains, star, id }: { gains: DP['gains']; star?: number; id: DoorId }) {
+  const l = useLaunch()
+  const lang = useStore((s) => s.lang)
+  const list = starFirst(gains, star)
+  const [open, setOpen] = useState(-1)
+  const head = list[0]?.[1] ? list[0] : null
+  const rest = head ? list.slice(1) : list
+  return (
+    <div className="lx-sys">
+      {head && (
+        <div className="lx-sol-card is-star lx-sys-star" data-reveal>
+          <span className="lx-sol-star">{lang === 'ar' ? 'حل مميز' : 'Signature solution'}</span>
+          <h3>{head[0].t}</h3>
+          <p>{head[0].b}</p>
+        </div>
+      )}
+      <ul className="lx-acc" data-reveal>
+        {rest.map(([g], k) => {
+          const on = open === k
+          const pid = `acc-${id}-${k}`
+          return (
+            <li key={g.t} className={on ? 'is-open' : ''}>
+              <h3>
+                <button type="button" aria-expanded={on} aria-controls={pid} onClick={() => setOpen(on ? -1 : k)}>
+                  <span className="lx-acc-n" dir="ltr">{pad(k + (head ? 2 : 1))}</span>
+                  <span className="lx-acc-t">{g.t}</span>
+                  <i className="lx-acc-i" aria-hidden="true" />
+                </button>
+              </h3>
+              <div id={pid} className="lx-acc-b" role="region" hidden={!on}><p>{g.b}</p></div>
+            </li>
+          )
+        })}
+        <li className="lx-acc-more">
+          <p><b>{l.solMore.t}</b> {l.solMore.b}</p>
+          <a href="#start" className="link-btn">{l.solMore.go} <span className="arr" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a>
+        </li>
+      </ul>
+    </div>
+  )
+}
+
+function After90({ p }: { p: DP }) {
+  const l = useLaunch()
+  return (
+    <section className="band lx-after" aria-label={l.afterK}>
+      <div className="wrap lx-after-in">
+        {p.after && (
+          <div className="lx-after-list" data-reveal>
+            <p className="rv-eyebrow">{l.afterK}</p>
+            <ol>{p.after.map((x, k) => <li key={x}><span dir="ltr">{pad(k + 1)}</span>{x}</li>)}</ol>
+          </div>
+        )}
+        {p.proof && (
+          <a className="lx-proofline" href="#/work" data-reveal>
+            <span className="lx-proof-k">{l.proofK} · {p.proof.s}</span>
+            <b dir="ltr">{p.proof.n}</b>
+            <span className="lx-proof-l">{p.proof.l}</span>
+          </a>
+        )}
+      </div>
+    </section>
+  )
+}
+
 export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
   const l = useLaunch()
   const p: DP = l.pages[id]
@@ -221,25 +291,12 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
                   <p className="rv-eyebrow">{l.solK}</p>
                   <h2 id="sol-title" className="rv-h2">{p.gainsK}</h2>
                 </header>
-                <ol className="lx-sol-grid">
-                  {starFirst(p.gains, STAR[id]).map(([g, star], k) => (
-                    <li key={g.t} className={'lx-sol-card' + (star ? ' is-star' : '')} data-reveal style={{ transitionDelay: `${(k % 3) * 70}ms` }}>
-                      {star && <span className="lx-sol-star">{lang === 'ar' ? 'حل مميز' : 'Signature solution'}</span>}
-                      <span className="lx-sol-n" dir="ltr">{pad(k + 1)}</span>
-                      <h3>{g.t}</h3>
-                      <p>{g.b}</p>
-                    </li>
-                  ))}
-                  <li className="lx-sol-card lx-sol-more" data-reveal>
-                    <span className="lx-sol-n" aria-hidden="true">+</span>
-                    <h3>{l.solMore.t}</h3>
-                    <p>{l.solMore.b}</p>
-                    <a href="#start" className="link-btn">{l.solMore.go} <span className="arr" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a>
-                  </li>
-                </ol>
+                <SolSystem gains={p.gains} star={STAR[id]} id={id} />
               </div>
             </section>
           )}
+
+          {(p.after || p.proof) && <After90 p={p} />}
 
           {id === 'realestate' && (
             <Suspense fallback={<div className="page-wait" aria-busy="true" />}>

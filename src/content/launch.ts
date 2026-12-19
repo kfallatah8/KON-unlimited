@@ -29,6 +29,8 @@ export interface DoorPage {
   partner?: { k: string; t: string; b: string; list: string[] }
   waitlist?: { k: string; t: string; b: string; interests: string[]; budgets: string[] }
   mind?: [string, string] // the psychology under this sector: a named idea + one line
+  after?: string[] // round 44: what the client holds after 90 days (outcomes, no invented numbers)
+  proof?: { n: string; l: string; s: string } // round 44: one real KON case from site.ts, only where the sector matches
   cta: string
 }
 
@@ -55,6 +57,8 @@ export interface LaunchCopy {
   pageCta: { t: string; b: string; go: string }
   solK: string
   solMore: { t: string; b: string; go: string }
+  afterK: string
+  proofK: string
   back: string
   toolsK: string
   wl: { name: string; company: string; phone: string; interest: string; budget: string; send: string; done: string; privacy: string }
@@ -103,7 +107,7 @@ const ar: LaunchCopy = {
       title: ['كل أرض فيها قيمة', 'بس ماهو كل أحد يشوفها'],
       lede: 'نقرأ الأرض والسوق والتوقيت، ونطلّع لك أفضل استخدام وأفضل نموذج عمل قبل ما تصرف ريال واحد',
       mind: ['انحياز الخسارة', 'المشتري يخاف يخسر أكثر مما يفرح يكسب. نبيع له الطمأنينة قبل المتر'],
-      gainsK: 'حلولنا العقارية',
+      gainsK: 'نظام قراءة الأرض',
       gains: [
         { t: 'الجدوى اللي يصدقها البنك', b: 'أغلب الدراسات تنرد لأنها متفائلة. نحسبها على الحالة المحافظة، بأرقام يراجعها البنك أو الشريك ويوقّع عليها' },
         { t: 'الأرض اللي تنبني غلط', b: 'أرض تنبني سكني وهي تستاهل تجاري أو ضيافة تخسر قيمتها للأبد. نقارن كل استخدام بالأرقام قبل أول صبّة' },
@@ -120,6 +124,8 @@ const ar: LaunchCopy = {
         { t: 'ننزل الميدان', b: 'نكمل معك للتطوير أو البيع أو الشريك المناسب' },
       ],
       tools: { sector: 're', cta: 'حاسبات العقار' },
+      after: ['توصية استخدام وأرقام على الحالة المحافظة يراجعها البنك أو الشريك', 'نموذج عمل مختار بعائد ومخاطرة كل طريق: بيع أو تأجير أو تطوير أو شراكة', 'مجسّم يتجوّل فيه المشتري من جواله، جاهز للبيع على الخارطة'],
+      proof: { n: '1.4M', l: 'ريال قيمة صفقة عقارية بنينا استراتيجيتها ونفذناها مع مستثمر خاص', s: 'صفقة عقارية' },
       cta: 'خلّنا نقرأ أرضك ولا مشروعك',
     },
     investors: {
@@ -128,7 +134,7 @@ const ar: LaunchCopy = {
       title: ['نكتشف الفرصة', 'قبل ما تنعرض على الكل'],
       lede: 'نلقى الأصول والفجوات اللي محد انتبه لها، نصمم لها نموذج عمل بمؤشراتها، نثبت الطلب، ونوصلها للمستثمر المناسب',
       mind: ['الانحياز التأكيدي', 'المستثمر يدوّر اللي يأكد قناعته. نعطيه الرأي الثاني اللي يختبرها قبل التوقيع'],
-      gainsK: 'حلولنا للمستثمرين',
+      gainsK: 'نظام الفرصة المثبتة',
       gains: [
         { t: 'فرصة قبل السوق', b: 'الفرصة إذا وصلت للكل صار سعرها سعر سوق. نجيب لك أصول ما انعرضت، من الميدان ومن شبكتنا' },
         { t: 'طلب مثبت قبل الريال', b: 'أغلب الخسائر تبدأ من افتراض إن فيه طلب. ما نعرض فرصة إلا ومعها اتفاق مبدئي أو مشغّل أو عملاء جاهزين' },
@@ -144,6 +150,8 @@ const ar: LaunchCopy = {
         { t: 'نطابقها معك', b: 'بحسب هدفك وقطاعك والمخاطرة اللي تقبلها' },
       ],
       rules: ['نحسب على الحالة المحافظة', 'نوعد بالواقعي، ونشتغل على الأفضل'],
+      after: ['قائمة فرص ما انعرضت، مفلترة على هدفك ومخاطرتك', 'لكل فرصة نموذج تشغيل وطلب مثبت قبل ما تدفع', 'رأي ثاني مكتوب على أي صفقة توصلك'],
+      proof: { n: '1.4M', l: 'ريال قيمة صفقة عقارية بنينا استراتيجيتها ونفذناها مع مستثمر خاص', s: 'صفقة عقارية' },
       cta: 'علّمنا وش تدوّر عليه',
     },
     companies: {
@@ -152,7 +160,7 @@ const ar: LaunchCopy = {
       title: ['نفس الفريق ونفس الموارد', 'بنتيجة مختلفة'],
       lede: 'نبدأ من احتياجك وأهدافك، ونشتغل على اللي يحرّك الأرقام فعلًا: الكفاءة، الربحية، تجربة العميل، والمخاطر',
       mind: ['الاقتصاد السلوكي', 'الربح يتسرّب من عادات صغيرة. نغيّر البيئة حول القرار، فيتغيّر السلوك بلا أوامر'],
-      gainsK: 'حلولنا للشركات',
+      gainsK: 'نظام سد التسرّب',
       gains: [
         { t: 'الربح اللي يتسرّب', b: 'الخسارة الكبيرة ماهي في قرار واحد، هي في تفاصيل يومية صغيرة. نلقاها ونسكّرها، ونرفع عائد كل ريال' },
         { t: 'مؤشر يتحرك فعلًا', b: 'تقارير كثيرة وما شي يتغير. نربط كل تغيير بمؤشر واحد واضح ونتابعه لين يثبت' },
@@ -167,6 +175,8 @@ const ar: LaunchCopy = {
         { t: 'نشغّل', b: 'نبني وندرّب ونتابع لين يصير الجديد عادة' },
       ],
       tools: { sector: 'all', cta: 'أدوات لكل الأعمال' },
+      after: ['خريطة بأكبر مواضع التسرّب وقيمة كل واحد بالريال', 'مؤشر واحد لكل تغيير، تتابعه من جوالك', 'رحلة عميل مصلّحة في اللحظات اللي كانت تخسّرك'],
+      proof: { n: '14M', l: 'ريال إيرادات تحققت من دخول Telkomsel إلى السوق السعودي', s: 'Telkomsel' },
       cta: 'ابدأ بقراءة مجانية لشركتك',
     },
     people: {
@@ -175,7 +185,7 @@ const ar: LaunchCopy = {
       title: ['الموظف المرتاح', 'هو أول تجربة عميل'],
       lede: 'في الضيافة فرق كثيرة تشتغل تحت ضغط يستنزفها، والعميل يحس فيه قبل الإدارة. حنا في كُن نعطي تجربة الموظف نفس أهمية تجربة العميل، لأن الموظف هو الأساس',
       mind: ['الأمان النفسي', 'الموظف اللي يحس بالأمان يعطي العميل شي ما ينكتب في أي وصف وظيفي'],
-      gainsK: 'حلولنا لتجربة الموظف',
+      gainsK: 'نظام الفريق اللي يبقى',
       gains: [
         { t: 'أول 90 يوم', b: 'أغلب الاستقالات تتقرر في أول ثلاث شهور. استقبال وتدريب ومتابعة تخلّيه يحس إنه بمكانه' },
         { t: 'التوظيف الغلط يكلّف سنة', b: 'موظف ما يناسب الدور يكلّفك راتب سنة ووقت فريق كامل. نحدد وش يحتاج الدور فعلًا ونوصلك بالشخص اللي يناسبه' },
@@ -191,6 +201,8 @@ const ar: LaunchCopy = {
         { t: 'نتابع المؤشرات', b: 'الرضا، الدوران، الإنتاجية، وتقييم العملاء' },
       ],
       quote: 'الموظف اللي يلقى اهتمام يبدع فعلًا، ويرفع إنتاجية الشركة ويعظّم ربحيتها ونموها واستدامتها',
+      after: ['برنامج أول 90 يوم يشتغل مع كل موظف جديد', 'قراءة سرية لطاقة الفريق ووش يطفيها', 'رقم واضح لتكلفة الدوران، ونزوله شهر بعد شهر'],
+      proof: { n: '+161%', l: 'نمو إيرادات خلال 30 يومًا بعد تدريب الفريق وإعادة بناء تجربة الضيف', s: 'Games Club' },
       cta: 'خلّنا نقرأ فريقك',
     },
     founders: {
@@ -199,7 +211,7 @@ const ar: LaunchCopy = {
       title: ['الفكرة حلوة', 'بس فيه أحد بيدفع فيها؟'],
       lede: 'نختبر فكرتك في السوق قبل ما تصرف عليها، ونبني معك نموذج عمل يوصلك لأول عميل يدفع، وبعدها للمستثمر',
       mind: ['سلوك المستهلك', 'الناس ما تشتري الفكرة، تشتري التغيير اللي تحسه. نختبره عليهم قبل ما تبني'],
-      gainsK: 'حلولنا لروّاد الأعمال',
+      gainsK: 'نظام أول عميل يدفع',
       gains: [
         { t: 'قبل ما تصرف ريال', b: 'أغلب المشاريع تموت لأنها بنت شي ما أحد طلبه. نختبر الفكرة مع السوق قبل البناء' },
         { t: 'مين بيدفع وكم؟', b: 'نموذج عمل محسوب: مين يدفع، وكم، وليه يرجع. قبل الإطلاق' },
@@ -208,6 +220,14 @@ const ar: LaunchCopy = {
         { t: 'الفريق قبل الميزانية', b: 'حاضنة مواهب كُن توصلك بالناس الصح لمرحلتك، قبل ما تقدر تدفع رواتب كاملة' },
       ],
       tools: { sector: 'all', cta: 'حاسبات روّاد الأعمال' },
+      stepsK: 'وشلون نمشي',
+      steps: [
+        { t: 'نختبر', b: 'الفكرة مع عملاء حقيقيين قبل البناء' },
+        { t: 'نحسب', b: 'نموذج العمل والتسعير' },
+        { t: 'نطلق', b: 'لين أول عميل يدفع' },
+      ],
+      after: ['جواب السوق على فكرتك قبل ما تبني', 'نموذج عمل محسوب: مين يدفع وكم وليه يرجع', 'خطة لأول عميل يدفع، وملف يفهمه المستثمر في دقيقتين'],
+      proof: { n: '4K', l: 'ريال إيراد يومي لعلامة عصائر بنيناها من فكرة', s: 'روسيلا' },
       cta: 'علّمنا عن فكرتك',
     },
     salons: {
@@ -216,7 +236,7 @@ const ar: LaunchCopy = {
       title: ['مكانك يستاهل موقع باسمه', 'ماهو صفحة بين المنافسين'],
       lede: 'نبني لصالونك أو ناديك الرياضي موقعه الخاص بحجوزاته ودفعه وإدارة فريقه، ونشتغل معك على اللي بعده: عميلات يرجعون، ونمو مدروس',
       mind: ['الولاء العاطفي', 'العميلة ترجع للمكان اللي يتذكرها، ماهو للأرخص'],
-      gainsK: 'حلولنا للصالونات والأندية النسائية',
+      gainsK: 'نظام العميلة اللي ترجع',
       gains: [
         { t: 'الواتساب اللي ما يسكت', b: 'نص يومك ردود على أسعار ومواعيد. العميلة تحجز وتدفع من موقعك في أي وقت، والواتساب يرجع للكلام المهم' },
         { t: 'الكرسي الفاضي آخر لحظة', b: 'إلغاء آخر لحظة يعني كرسي فاضي وراتب مدفوع. العربون وقت الحجز وجدولة واضحة تقلل الفراغ' },
@@ -237,6 +257,13 @@ const ar: LaunchCopy = {
         ],
         note: 'معلومات فريشا من صفحاتها الرسمية، ديسمبر 2026، وقد تتغير',
       },
+      stepsK: 'وشلون نمشي',
+      steps: [
+        { t: 'نقرأ', b: 'حجوزاتك وإلغاءاتك ورسائلك' },
+        { t: 'نبني', b: 'الموقع والحجز والعربون' },
+        { t: 'نرجّع', b: 'العميلات بتواصل في وقته، ونقيس كل شهر' },
+      ],
+      after: ['موقع باسمك تحجز منه العميلة وتدفع عربونها', 'أداء كل موظفة بالأرقام', 'عميلات راجعين برسالة في وقتها، بلا خصومات'],
       cta: 'خلّنا نشوف صالونك أو ناديك',
     },
     restaurants: {
@@ -245,7 +272,7 @@ const ar: LaunchCopy = {
       title: ['خلّ الناس تشوف طبقك', 'قبل ما تذوقه'],
       lede: 'إعلانات بالذكاء الاصطناعي تدفع عليها بالقطعة، منيو ثلاثي الأبعاد يشوف فيه الضيف طبقه بحجمه الحقيقي، وأرقام تطبيقات التوصيل واضحة لآخر ريال',
       mind: ['الأكل بالعين', 'الضيف يقرر قبل ما يذوق. نخلّيه يشوف طبقه قبل ما يطلبه'],
-      gainsK: 'حلولنا للمطاعم والكافيهات',
+      gainsK: 'نظام الطبق قبل الطلب',
       gains: [
         { t: 'تصوير بلا استوديو', b: 'كل طبق جديد يحتاج مصوّر وأيام وميزانية. صور وفيديو بجودة استوديو وبهويتك، بالقطعة' },
         { t: 'الطبق قبل الطلب', b: 'الضيف يتردد قدام صورة صغيرة. يوجّه جواله على الطاولة ويشوف الطبق بحجمه الحقيقي' },
@@ -279,6 +306,8 @@ const ar: LaunchCopy = {
         interests: ['إعلانات بالذكاء الاصطناعي', 'منيو ثلاثي الأبعاد', 'تطبيقات التوصيل', 'كلها'],
         budgets: ['أقل من 2,000 ريال شهريًا', '2,000 – 5,000 ريال', '5,000 – 15,000 ريال', 'أكثر من 15,000 ريال'],
       },
+      after: ['صور وفيديو لكل طبق بهويتك، بدون استوديو', 'منيو ثلاثي الأبعاد يفتحه الضيف من الطاولة', 'صافي كل طلب توصيل، والفروقات المسترجعة من الكشوفات'],
+      proof: { n: '+161%', l: 'نمو إيرادات خلال 30 يومًا بعد إعادة بناء التشغيل وهندسة القائمة', s: 'Games Club' },
       cta: 'خلّنا نشوف مطعمك',
     },
     clinics: {
@@ -311,6 +340,7 @@ const ar: LaunchCopy = {
         interests: ['خطط العلاج المفتوحة', 'الغياب والكراسي الفاضية', 'موافقات التأمين', 'لوحة الأرقام'],
         budgets: ['أقل من 3,000 ريال شهريًا', '3,000 – 8,000 ريال', '8,000 – 20,000 ريال', 'أكثر من 20,000 ريال'],
       },
+      after: ['نسبة إكمال خطط العلاج لكل طبيب ولكل خدمة', 'قائمة انتظار تعبّي أي موعد ينلغي', 'رسالة كل صباح فيها إشغال الكراسي والإيراد والخطط المفتوحة'],
       cta: 'خلّنا نشوف عيادتك',
     },
     nurseries: {
@@ -319,7 +349,7 @@ const ar: LaunchCopy = {
       title: ['الأم تختار بقلبها', 'بس تبحث بجوالها'],
       lede: 'نخلّي مركزك يوصل للأم من أول بحث، ونطمّنها طول اليوم، ونجهّزك للضوابط الجديدة، ونوصّلك بكوادر سعودية جاهزة',
       mind: ['قرار القلب', 'قرار الأم عاطفي قبل ما يكون منطقي. نبني الطمأنينة قبل ما نتكلم عن السعر'],
-      gainsK: 'حلولنا للحضانات ومراكز الضيافة',
+      gainsK: 'نظام طمأنينة الأم',
       gains: [
         { t: 'الأم اللي ما لقتك', b: 'الأم تبحث في قوقل قبل ما تزور. ملف مرتب وتقييمات وصفحة زيارة توضّح كم تدفع بعد دعم قرة' },
         { t: 'رد قبل ما تروح لغيرك', b: 'رسالة بلا رد يعني أم راحت لمركز ثاني. واتساب يرد بالعربي في دقيقة ويحجز الزيارة حتى بعد الدوام' },
@@ -350,6 +380,7 @@ const ar: LaunchCopy = {
         interests: ['مقاعد ممتلئة', 'عين الأم', 'جاهزية الضوابط', 'كوادر سعودية'],
         budgets: ['أقل من 1,500 ريال شهريًا', '1,500 – 4,000 ريال', '4,000 – 10,000 ريال', 'أكثر من 10,000 ريال'],
       },
+      after: ['ملف قوقل وصفحة زيارة وواتساب يرد في دقيقة', 'تقرير يومي يطمّن الأم عن طفلها', 'خطة جاهزية للضوابط قبل نهاية المهلة'],
       cta: 'خلّنا نشوف مركزك',
     },
     factories: {
@@ -358,7 +389,7 @@ const ar: LaunchCopy = {
       title: ['مصنعك ينتج أكثر', 'من نفس الآلات'],
       lede: 'حلول صناعية جاهزة مبنية على أنظمة مفتوحة المصدر مجرّبة عالميًا، نخصّصها لخطوطك ونشغّلها معك، بلا رسوم ترخيص لكل مستخدم',
       mind: ['مقاومة التغيير', 'الفريق ما يرفض النظام الجديد، يرفض الغموض. نوضّح وندرّب لين يصير عادة'],
-      gainsK: 'حلولنا للمصانع',
+      gainsK: 'نظام المصنع الواضح',
       gains: [
         { t: 'السعر اللي يخسّرك وانت ما تدري', b: 'منتجات كثيرة تنباع بأقل من تكلفتها الحقيقية. قوائم مواد وتكلفة كل دفعة، فتسعّر بالأرقام' },
         { t: 'خط وقف على قطعة', b: 'قطعة غيار ناقصة توقف خط كامل. مخزون بالباركود يقول لك قبل ما تخلص' },
@@ -382,6 +413,7 @@ const ar: LaunchCopy = {
         interests: ['تكلفة التصنيع', 'المخزون والصيانة', 'بيانات الآلات والطاقة', 'اقرأوا مصنعي كامل'],
         budgets: ['أقل من 20,000 ريال', '20,000 – 75,000 ريال', '75,000 – 250,000 ريال', 'أكثر من 250,000 ريال'],
       },
+      after: ['تكلفة حقيقية لكل منتج ولكل دفعة', 'مخزون قطع يقول لك قبل ما يخلص، وجدول صيانة لكل آلة', 'شاشة أداء للخط لحظة بلحظة'],
       cta: 'خلّنا نقرأ مصنعك',
     },
     retail: {
@@ -390,7 +422,7 @@ const ar: LaunchCopy = {
       title: ['بضاعتك تتحرك', 'وفلوسك ما تنام على الرف'],
       lede: 'مخزون واحد للمحل والمتجر الإلكتروني، طلبات جملة تدخل النظام لحالها، وعملاء يرجعون بلا خصومات',
       mind: ['رحلة العميل', 'العميل يتردد في لحظات صغيرة بين الرف والدفع. نلقاها ونسهّلها'],
-      gainsK: 'حلولنا للجملة والتجزئة',
+      gainsK: 'نظام البضاعة اللي تتحرك',
       gains: [
         { t: 'القطعة اللي انباعت مرتين', b: 'نفس القطعة تنباع في المحل والمتجر وتكتشف إنها خالصة. مخزون واحد لكل القنوات' },
         { t: 'النسخ واللصق اليومي', b: 'طلبات الجملة تدخل من واتساب للنظام لحالها، بدل ساعات نسخ ولصق' },
@@ -407,6 +439,13 @@ const ar: LaunchCopy = {
         interests: ['المخزون والقنوات', 'طلبات الجملة', 'إعلانات المنتجات', 'كلها'],
         budgets: ['أقل من 5,000 ريال شهريًا', '5,000 – 15,000 ريال', '15,000 – 40,000 ريال', 'أكثر من 40,000 ريال'],
       },
+      stepsK: 'وشلون نمشي',
+      steps: [
+        { t: 'نقرأ', b: 'القنوات والمخزون ووين يضيع الوقت' },
+        { t: 'نربط', b: 'مخزون واحد وطلبات الجملة' },
+        { t: 'نشغّل ونقيس', b: 'كل أسبوع: مبيعات ومخزون وعملاء راجعين' },
+      ],
+      after: ['مخزون واحد للمحل والمتجر الإلكتروني', 'طلبات جملة تدخل النظام لحالها', 'عملاء قدامى يرجعون برسالة في وقتها'],
       cta: 'خلّنا نشوف تجارتك',
     },
     perfume: {
@@ -415,7 +454,7 @@ const ar: LaunchCopy = {
       title: ['العطر ما ينشم من الشاشة', 'خلّه يوصل لليد الصح'],
       lede: 'بدل ما تدفع لمشهور وتنتظر شهر عشان تعرف الأثر، نوصل عطرك للشخص الصح في المكان الصح، ونرجّع لك رأيه بالأرقام',
       mind: ['الذاكرة الحسية', 'الريحة أقصر طريق للذاكرة. نوصلها للأنف قبل ما توصل للإعلان'],
-      gainsK: 'حلولنا لشركات العطور',
+      gainsK: 'نظام الأنف الصح',
       gains: [
         { t: 'قبل ما يدفع', b: 'أغلب العطور تنشرى على الوصف وتنتهي في الدرج. عيّنات مرقّمة توصل لجمهورك المستهدف يجرّب قبل يشتري' },
         { t: 'تقييم من أنف حقيقي', b: 'كل تقييم يرجع لك: مين جرّب، وش حب، ومين ناوي يشتري' },
@@ -431,6 +470,13 @@ const ar: LaunchCopy = {
         interests: ['تجربة العيّنات', 'إعلانات سينمائية', 'محتوى من الميدان', 'كلها'],
         budgets: ['أقل من 20,000 ريال', '20,000 – 60,000 ريال', '60,000 – 150,000 ريال', 'أكثر من 150,000 ريال'],
       },
+      stepsK: 'وشلون نمشي',
+      steps: [
+        { t: 'نختار', b: 'الجمهور والأماكن اللي يوصلها العطر' },
+        { t: 'نوصّل', b: 'العيّنة المرقّمة لليد الصح' },
+        { t: 'نرجّع لك الأرقام', b: 'تقييمات ونية شراء' },
+      ],
+      after: ['عيّنات مرقّمة وصلت لجمهورك المستهدف', 'تقييمات حقيقية: مين جرّب، وش حب، ومين ناوي يشتري', 'إعلان بهوية علامتك ومقاطع عفوية من الميدان'],
       cta: 'خلّنا نوصل عطرك',
     },
     jewellery: {
@@ -439,7 +485,7 @@ const ar: LaunchCopy = {
       title: ['خلّها تلبسها', 'قبل ما تشتريها'],
       lede: 'نصوّر قطعك بكاميرا 360، نحوّلها لمجسّم ثلاثي الأبعاد، وتجرّبها العميلة على نفسها بفلتر أو من موقعك. حنا نسوّق، ونأخذ نسبة من المبيعات',
       mind: ['أثر التملّك', 'اللي تلبس القطعة وتشوفها على نفسها تحس إنها صارت لها. التجربة تختصر قرار الشراء'],
-      gainsK: 'حلولنا للذهب والمجوهرات',
+      gainsK: 'نظام التجربة قبل الشراء',
       gains: [
         { t: 'الصورة اللي تظلم القطعة', b: 'الجوال ما ينقل لمعة الذهب. تصوير 360 لكل قطعة بتفاصيلها ولمعتها' },
         { t: 'قطعة تدور في يدها', b: 'مجسّم ثلاثي الأبعاد يدور ويقرب من كل زاوية، على الموقع والجوال' },
@@ -455,6 +501,13 @@ const ar: LaunchCopy = {
         interests: ['تصوير 360 ومجسّمات', 'فلاتر التجربة', 'تسويق بنسبة من المبيعات', 'كلها'],
         budgets: ['أقل من 10,000 ريال', '10,000 – 30,000 ريال', '30,000 – 100,000 ريال', 'أكثر من 100,000 ريال'],
       },
+      stepsK: 'وشلون نمشي',
+      steps: [
+        { t: 'نصوّر', b: 'كل قطعة 360 بلمعتها' },
+        { t: 'نجسّم', b: 'ونركّب فلتر التجربة' },
+        { t: 'نسوّق ونقيس', b: 'والنسبة من المبيعات اللي نجيبها' },
+      ],
+      after: ['قطعك مصوّرة 360 ومجسّمة ثلاثي الأبعاد', 'فلتر تجربة تلبس فيه العميلة القطعة على نفسها', 'مبيعات متتبعة بطريقة قياس متفق عليها'],
       cta: 'خلّنا نشوف قطعك',
     },
     agencies: {
@@ -463,7 +516,7 @@ const ar: LaunchCopy = {
       title: ['العميل ما يشتري لايكات', 'يشتري نتيجة يشوفها'],
       lede: 'نصير قسمك التقني من الخلف، ونربط شغلك بمبيعات عميلك، ونخفف عنك الإنتاج والتعديلات، وعميلك يبقى عميلك',
       mind: ['علم النفس التسويقي', 'المحتوى الجميل يلفت، واللي يبيع هو اللي يفهم المحفّز والتردد والثقة. نبني الحملة على سلوك المستهلك ماهو على الذوق'],
-      gainsK: 'حلولنا لوكالات التسويق والإعلان',
+      gainsK: 'نظام القسم التقني من الخلف',
       gains: [
         { t: 'العميل اللي يمشي بعد ثالث شهر', b: 'العميل يشوف لايكات ويبي مبيعات. لوحة تربط الإعلان بالليد بالبيعة، وتقرير شهري يتكلم بلغة صاحب القرار' },
         { t: 'يقولون الليدز سيئة', b: 'الليد يوصل وما أحد يرد عليه، والملامة عليك. رد فوري بالواتساب وتأهيل وتتبع للمكالمات، ويبان وين يضيع العميل بالضبط' },
@@ -494,6 +547,7 @@ const ar: LaunchCopy = {
         interests: ['عملاء يجددون', 'ليدز تتحول مبيعات', 'قسم تقني باسمي', 'إنتاج أسرع'],
         budgets: ['أقل من 5,000 ريال شهريًا', '5,000 – 15,000 ريال', '15,000 – 40,000 ريال', 'أكثر من 40,000 ريال'],
       },
+      after: ['لوحة تربط إعلان عميلك ببيعته', 'قسم تقني باسم وكالتك بدون توظيف', 'ربحية كل عميل قدامك كل أسبوع'],
       cta: 'خلّنا نشوف وكالتك',
     },
     law: {
@@ -502,18 +556,26 @@ const ar: LaunchCopy = {
       title: ['وقتك للقضايا', 'ماهو للمكالمات'],
       lede: 'نبني لمكتبك موقعه الخاص بحجز ودفع ومواعيد مرتبة، ونخلّي تحديثات القضايا توصل لعميلك من غير ما ترفع السماعة',
       mind: ['الطمأنينة', 'العميل يقلق من الصمت أكثر من الخبر نفسه. تحديث بسيط في وقته يبني الثقة'],
-      gainsK: 'حلولنا لمكاتب المحاماة',
+      gainsK: 'نظام المكتب الهادئ',
       gains: [
         { t: 'المكتب اللي ما يبان', b: 'العميل يبحث قبل ما يتصل. موقع رسمي باسم مكتبك يوصّله للخدمة الصح' },
         { t: 'حجز وانت نايم', b: 'العميل يختار موعده ويدفعه بنفسه في أي ساعة، وتنتهي رسائل الواتساب المتفرقة' },
         { t: 'قضية ورقها في كل مكان', b: 'الجلسات والمذكرات والمستجدات لكل قضية في ملف واحد' },
         { t: 'وش صار في قضيتي؟', b: 'السؤال اللي ياخذ نص يومك. بعد كل جلسة يتجهز ملخص قصير، المحامي يراجعه ويرسله' },
         { t: 'ساعات المتابعة', b: 'أقل مكالمات متابعة، وأكثر وقت للمرافعة والعملاء الجدد' },
+        { t: 'استشارة تبدأ من الصفر', b: 'العميل يعيد قصته من أول في كل مكالمة. نموذج استقبال قصير يجهّز نوع القضية ومستنداتها قبل أول موعد' },
       ],
       rules: [
         'هذي حلول تقنية وتشغيلية للمكتب. الاستشارات والمرافعات يقدمها المحامي المرخّص',
         'ما نأخذ نسبة من أتعابك، ولا مبلغ عن كل عميل',
       ],
+      stepsK: 'وشلون نمشي',
+      steps: [
+        { t: 'نقرأ', b: 'من وين يجيك العميل ووين يضيع وقت المكتب' },
+        { t: 'نبني', b: 'الموقع والحجز وملف القضية' },
+        { t: 'نشغّل ونقيس', b: 'ملخصات الجلسات وساعات المتابعة' },
+      ],
+      after: ['موقع رسمي يحجز ويدفع فيه العميل بنفسه', 'ملف واحد لكل قضية بجلساتها ومستجداتها', 'ملخص بعد كل جلسة يراجعه المحامي ويرسله'],
       cta: 'خلّنا نرتب مكتبك',
     },
     tools: {
@@ -558,6 +620,8 @@ const ar: LaunchCopy = {
   pageCta: { t: 'كل شي يبدأ بجلسة', b: '30 دقيقة، مجانًا، وبلا أي التزام', go: 'احجز جلستك' },
   solK: 'حلول مختصة',
   solMore: { t: 'وهذي بعض حلولنا، ماهي كلها', b: 'كل تحدي له حل. وإذا ما لقيت تحديك هنا، نبتكر لك حل على مقاسك', go: 'علّمنا وش تحديك' },
+  afterK: 'بعد 90 يوم بيكون عندك',
+  proofK: 'حدث فعلًا',
   back: 'الرئيسية',
   toolsK: 'الأدوات المرتبطة',
   wl: { name: 'اسمك', company: 'اسم الجهة', phone: 'جوالك', interest: 'وش يهمك أكثر؟', budget: 'الميزانية التقريبية', send: 'سجّلني في القائمة', done: 'وصلنا، ونرجع لك قريب', privacy: 'بياناتك لنا بس، ما نشاركها مع أحد' },
@@ -606,7 +670,7 @@ const en: LaunchCopy = {
       title: ['Every plot holds value', 'not everyone can see it'],
       lede: 'We read the land, the market and the timing, and find the best use and the best business model before you spend a riyal',
       mind: ['Loss aversion', 'Buyers fear losing more than they enjoy winning. We sell peace of mind before square metres'],
-      gainsK: 'Our real estate solutions',
+      gainsK: 'The land reading system',
       gains: [
         { t: 'A study the bank believes', b: 'Most studies get turned down because they are optimistic. We build yours on the conservative case, in numbers a bank or partner can check and sign' },
         { t: 'Land built the wrong way', b: 'Land built as housing when it deserved retail or hospitality loses that value for good. We compare every use in numbers before the first pour' },
@@ -623,6 +687,8 @@ const en: LaunchCopy = {
         { t: 'Go to the field', b: 'We stay on for development, sales or the right partner' },
       ],
       tools: { sector: 're', cta: 'Real estate calculators' },
+      after: ['A use recommendation and conservative numbers a bank or partner can review', 'A chosen business model with the return and risk of each path: sell, lease, develop or partner', 'A walkable 3D model buyers open on their phones, ready for off-plan sales'],
+      proof: { n: '1.4M', l: 'SAR deal value, a property deal we planned and closed with a private investor', s: 'Property deal' },
       cta: 'Let us read your land or project',
     },
     investors: {
@@ -631,7 +697,7 @@ const en: LaunchCopy = {
       title: ['We find the opportunity', 'before everyone sees it'],
       lede: 'We find the assets and gaps nobody noticed, design a business model with its KPIs, prove demand, and match it to the right investor',
       mind: ['Confirmation bias', 'Investors look for what confirms their view. We give them the second opinion that tests it before they sign'],
-      gainsK: 'Our solutions for investors',
+      gainsK: 'The proven opportunity system',
       gains: [
         { t: 'Before the market sees it', b: 'Once an opportunity reaches everyone it is priced like everything else. We bring assets that were never listed, from the field and our network' },
         { t: 'Proven demand before the riyal', b: 'Most losses start with assuming demand. We only present an opportunity with a preliminary agreement, an operator or ready customers' },
@@ -647,6 +713,8 @@ const en: LaunchCopy = {
         { t: 'Match it to you', b: 'By your goal, your sector and the risk you accept' },
       ],
       rules: ['We model the conservative case', 'We promise the realistic and work for the best'],
+      after: ['A list of off-market opportunities filtered to your goal and risk', 'An operating model and proven demand for each one before you pay', 'A written second opinion on any deal that reaches you'],
+      proof: { n: '1.4M', l: 'SAR deal value, a property deal we planned and closed with a private investor', s: 'Property deal' },
       cta: 'Tell us what you’re looking for',
     },
     companies: {
@@ -655,7 +723,7 @@ const en: LaunchCopy = {
       title: ['Same team, same resources', 'a different result'],
       lede: 'We start from your needs and goals and work on what actually moves the numbers: efficiency, profitability, customer experience and risk',
       mind: ['Behavioural economics', 'Profit leaks through small habits. We change the setting around the decision, and behaviour changes without orders'],
-      gainsK: 'Our solutions for companies',
+      gainsK: 'The leak sealing system',
       gains: [
         { t: 'Profit that leaks', b: 'The big loss is rarely one decision. It hides in small daily details. We find them, close them and raise the return on every riyal' },
         { t: 'A number that actually moves', b: 'Plenty of reports and nothing changes. We tie every change to one clear indicator and follow it until it holds' },
@@ -670,6 +738,8 @@ const en: LaunchCopy = {
         { t: 'Run', b: 'We build, train and follow through until it’s a habit' },
       ],
       tools: { sector: 'all', cta: 'Tools for every business' },
+      after: ['A map of your biggest leaks and what each one costs in riyals', 'One indicator per change, followed from your phone', 'A customer journey fixed at the moments that were losing you money'],
+      proof: { n: '14M', l: 'SAR revenue from Telkomsel’s entry into the Saudi market', s: 'Telkomsel' },
       cta: 'Start with a free reading of your company',
     },
     people: {
@@ -678,7 +748,7 @@ const en: LaunchCopy = {
       title: ['A cared-for employee', 'is your first customer experience'],
       lede: 'In hospitality many teams work under pressure that wears them out, and guests feel it before management does. At KON we give employee experience the same weight as customer experience, because the employee is the foundation',
       mind: ['Psychological safety', 'An employee who feels safe gives customers something no job description can write'],
-      gainsK: 'Our employee experience solutions',
+      gainsK: 'The team that stays system',
       gains: [
         { t: 'The first 90 days', b: 'Most resignations are decided in the first three months. Onboarding, training and follow-up that make them feel they belong' },
         { t: 'A wrong hire costs a year', b: 'A hire who does not fit costs a year of salary and a whole team\'s time. We define what the role really needs and find the person who fits' },
@@ -694,6 +764,8 @@ const en: LaunchCopy = {
         { t: 'Track the indicators', b: 'Satisfaction, turnover, productivity and guest ratings' },
       ],
       quote: 'An employee who is cared for truly creates, and lifts the company’s productivity, profit, growth and sustainability',
+      after: ['A first 90 days programme running with every new hire', 'A confidential reading of the team’s energy and what drains it', 'A clear cost of turnover, and how it falls month by month'],
+      proof: { n: '+161%', l: 'revenue growth in 30 days after training the team and rebuilding the guest experience', s: 'Games Club' },
       cta: 'Let us read your team',
     },
     founders: {
@@ -702,7 +774,7 @@ const en: LaunchCopy = {
       title: ['It’s a beautiful idea', 'but will anyone pay for it?'],
       lede: 'We test your idea in the market before you spend on it, and build a business model with you that gets you to the first paying customer, then to investors',
       mind: ['Consumer behaviour', 'People don’t buy the idea, they buy the change they feel. We test it on them before you build'],
-      gainsK: 'Our solutions for founders',
+      gainsK: 'The first paying customer system',
       gains: [
         { t: 'Before you spend a riyal', b: 'Most startups die because they built something nobody asked for. We test the idea with the market before building' },
         { t: 'Who pays, and how much?', b: 'A business model worked out: who pays, how much and why they come back. Before launch' },
@@ -711,6 +783,14 @@ const en: LaunchCopy = {
         { t: 'The team before the budget', b: 'KON Talent connects you with the right people for your stage, before you can pay full salaries' },
       ],
       tools: { sector: 'all', cta: 'Calculators for founders' },
+      stepsK: 'How we go',
+      steps: [
+        { t: 'Test', b: 'the idea with real customers before building' },
+        { t: 'Price', b: 'the business model and the numbers' },
+        { t: 'Launch', b: 'until the first customer pays' },
+      ],
+      after: ['The market’s answer to your idea before you build', 'A worked business model: who pays, how much, and why they return', 'A plan to your first paying customer, and a file an investor reads in two minutes'],
+      proof: { n: '4K', l: 'SAR revenue per day for a juice brand we built from an idea', s: 'Rosella' },
       cta: 'Tell us your idea',
     },
     salons: {
@@ -719,7 +799,7 @@ const en: LaunchCopy = {
       title: ['Your place deserves its own site', 'not a page among competitors'],
       lede: 'We build your salon or gym its own site with bookings, payments and team management, then work with you on what comes next: clients who return and growth that’s planned',
       mind: ['Emotional loyalty', 'She returns to the place that remembers her, not the cheapest one'],
-      gainsK: 'Our solutions for women’s salons and gyms',
+      gainsK: 'The returning client system',
       gains: [
         { t: 'The WhatsApp that never stops', b: 'Half your day goes on prices and times. Clients book and pay on your site at any hour, and WhatsApp goes back to what matters' },
         { t: 'The chair empty at the last minute', b: 'A late cancellation means an empty chair and a paid salary. A deposit at booking and a clear schedule cut the gaps' },
@@ -740,6 +820,13 @@ const en: LaunchCopy = {
         ],
         note: 'Fresha details from its official pages, December 2026, and may change',
       },
+      stepsK: 'How we go',
+      steps: [
+        { t: 'Read', b: 'your bookings, cancellations and messages' },
+        { t: 'Build', b: 'the site, booking and deposits' },
+        { t: 'Bring back', b: 'clients with timely contact, measured monthly' },
+      ],
+      after: ['A site in your name where clients book and pay their deposit', 'Every stylist’s performance in numbers', 'Clients coming back with a well-timed message, with no discounts'],
       cta: 'Let us see your salon or gym',
     },
     restaurants: {
@@ -748,7 +835,7 @@ const en: LaunchCopy = {
       title: ['Let people see your dish', 'before they taste it'],
       lede: 'AI ads you pay for by the piece, a 3D menu where guests see the dish at its real size, and delivery-app numbers clear to the last riyal',
       mind: ['We eat with our eyes', 'Guests decide before they taste. We let them see the dish before they order'],
-      gainsK: 'Our solutions for restaurants and cafés',
+      gainsK: 'The dish before the order system',
       gains: [
         { t: 'A shoot without a studio', b: 'Every new dish needs a photographer, days and budget. Studio-quality images and video in your identity, priced per piece' },
         { t: 'The dish before the order', b: 'Guests hesitate over a small photo. They point their phone at the table and see the dish at its real size' },
@@ -782,6 +869,8 @@ const en: LaunchCopy = {
         interests: ['AI ads', '3D menu', 'Delivery apps', 'All of it'],
         budgets: ['Under 2,000 SAR a month', '2,000 – 5,000 SAR', '5,000 – 15,000 SAR', 'Over 15,000 SAR'],
       },
+      after: ['Photos and video of every dish in your identity, with no studio', 'A 3D menu your guest opens from the table', 'The net of every delivery order, and the gaps recovered from the statements'],
+      proof: { n: '+161%', l: 'revenue growth in 30 days after rebuilding operations and the menu', s: 'Games Club' },
       cta: 'Let us see your restaurant',
     },
     clinics: {
@@ -814,6 +903,7 @@ const en: LaunchCopy = {
         interests: ['Unfinished treatment plans', 'No-shows and empty chairs', 'Insurance approvals', 'The numbers board'],
         budgets: ['Under 3,000 SAR a month', '3,000 – 8,000 SAR', '8,000 – 20,000 SAR', 'Over 20,000 SAR'],
       },
+      after: ['The completion rate of treatment plans for every doctor and service', 'A waitlist that fills any cancelled appointment', 'A message every morning with chair occupancy, revenue and open plans'],
       cta: 'Let us see your clinic',
     },
     nurseries: {
@@ -822,7 +912,7 @@ const en: LaunchCopy = {
       title: ['A mother chooses with her heart', 'but she searches on her phone'],
       lede: 'We help mothers find your centre from the first search, keep them at ease all day, prepare you for the new rules, and connect you with ready Saudi caregivers',
       mind: ['A decision of the heart', 'A mother decides with feeling before logic. We build peace of mind before we talk about price'],
-      gainsK: 'Our solutions for nurseries and childcare centres',
+      gainsK: 'The mother’s peace of mind system',
       gains: [
         { t: 'The mother who never found you', b: 'Mothers search Google before they visit. A tidy profile, reviews and a visit page that shows the fee after Qurrah support' },
         { t: 'A reply before she goes elsewhere', b: 'An unanswered message is a mother lost to another centre. WhatsApp replies in Arabic within a minute and books the visit, even after hours' },
@@ -853,6 +943,7 @@ const en: LaunchCopy = {
         interests: ['Full places', 'A mother’s eye', 'Ready for the new rules', 'Saudi caregivers'],
         budgets: ['Under SAR 1,500 a month', 'SAR 1,500 – 4,000', 'SAR 4,000 – 10,000', 'Over SAR 10,000'],
       },
+      after: ['A Google profile, a visit page and WhatsApp that replies in a minute', 'A daily report that reassures every mother', 'A readiness plan for the new rules before the deadline'],
       cta: 'Let’s look at your centre',
     },
     factories: {
@@ -861,7 +952,7 @@ const en: LaunchCopy = {
       title: ['More output', 'from the same machines'],
       lede: 'Ready industrial solutions built on proven open-source systems, tailored to your lines and run with you, with no licence fee per user',
       mind: ['Resistance to change', 'Teams don’t reject the new system, they reject uncertainty. We explain and train until it becomes habit'],
-      gainsK: 'Our solutions for factories',
+      gainsK: 'The clear factory system',
       gains: [
         { t: 'The price that loses quietly', b: 'Many products sell below their true cost. Bills of materials and the cost of every batch, so you price from numbers' },
         { t: 'A line stopped for one part', b: 'One missing spare stops a whole line. Barcoded stock that warns you before it runs out' },
@@ -885,6 +976,7 @@ const en: LaunchCopy = {
         interests: ['Production cost', 'Stock and maintenance', 'Machine and energy data', 'Read my whole plant'],
         budgets: ['Under 20,000 SAR', '20,000 – 75,000 SAR', '75,000 – 250,000 SAR', 'Over 250,000 SAR'],
       },
+      after: ['The true cost of every product and batch', 'Spare parts stock that warns you before it runs out, and a maintenance plan per machine', 'A live performance screen for every line'],
       cta: 'Let us read your plant',
     },
     retail: {
@@ -893,7 +985,7 @@ const en: LaunchCopy = {
       title: ['Stock that moves', 'and money that doesn’t sleep on the shelf'],
       lede: 'One stock for the shop and the online store, wholesale orders that enter the system by themselves, and customers who return without discounts',
       mind: ['The customer journey', 'Customers hesitate in small moments between the shelf and the till. We find them and make them easy'],
-      gainsK: 'Our solutions for wholesale and retail',
+      gainsK: 'The moving stock system',
       gains: [
         { t: 'The item sold twice', b: 'The same item sells in the shop and online, then you find it is gone. One stock for every channel' },
         { t: 'The daily copy and paste', b: 'Wholesale orders flow from WhatsApp into the system on their own, instead of hours of copy and paste' },
@@ -910,6 +1002,13 @@ const en: LaunchCopy = {
         interests: ['Stock and channels', 'Wholesale orders', 'Product ads', 'All of it'],
         budgets: ['Under 5,000 SAR a month', '5,000 – 15,000 SAR', '15,000 – 40,000 SAR', 'Over 40,000 SAR'],
       },
+      stepsK: 'How we go',
+      steps: [
+        { t: 'Read', b: 'your channels, stock and where time leaks' },
+        { t: 'Connect', b: 'one stock and wholesale orders' },
+        { t: 'Run and measure', b: 'weekly sales, stock and returning customers' },
+      ],
+      after: ['One stock for the shop and the online store', 'Wholesale orders that enter the system by themselves', 'Past customers coming back with a well-timed message'],
       cta: 'Let us see your business',
     },
     perfume: {
@@ -918,7 +1017,7 @@ const en: LaunchCopy = {
       title: ['A scent can’t cross a screen', 'so put it in the right hands'],
       lede: 'Instead of paying a celebrity and waiting a month to learn the effect, we bring your scent to the right person in the right place, and bring their opinion back to you in numbers',
       mind: ['Scent memory', 'Scent is the shortest road to memory. We bring it to the nose before the ad'],
-      gainsK: 'Our solutions for perfume houses',
+      gainsK: 'The right nose system',
       gains: [
         { t: 'Before they pay', b: 'Most perfumes are bought on a description and end up in a drawer. Numbered samples reach your target audience to try before they buy' },
         { t: 'A verdict from a real nose', b: 'Every rating comes back to you: who tried it, what they liked and who plans to buy' },
@@ -934,6 +1033,13 @@ const en: LaunchCopy = {
         interests: ['Sampling', 'Cinematic ads', 'Field content', 'All of it'],
         budgets: ['Under 20,000 SAR', '20,000 – 60,000 SAR', '60,000 – 150,000 SAR', 'Over 150,000 SAR'],
       },
+      stepsK: 'How we go',
+      steps: [
+        { t: 'Choose', b: 'the audience and the places' },
+        { t: 'Deliver', b: 'the numbered sample to the right hand' },
+        { t: 'Report', b: 'reviews and purchase intent' },
+      ],
+      after: ['Numbered samples in the hands of your target audience', 'Real reviews: who tried it, what they liked, who plans to buy', 'An ad in your brand’s identity and unscripted clips from the field'],
       cta: 'Let us carry your scent',
     },
     jewellery: {
@@ -942,7 +1048,7 @@ const en: LaunchCopy = {
       title: ['Let her wear it', 'before she buys it'],
       lede: 'We shoot your pieces in 360, turn them into 3D models, and let customers try them on with a filter or on your site. We market them, and take a share of sales',
       mind: ['The endowment effect', 'Once she wears the piece and sees it on herself, it already feels hers. Trying on shortens the decision'],
-      gainsK: 'Our solutions for gold and jewellery',
+      gainsK: 'The try before you buy system',
       gains: [
         { t: 'The photo that dims the piece', b: 'A phone camera does not carry the shine of gold. 360 photography of every piece, with its detail and sparkle' },
         { t: 'A piece that turns in her hand', b: 'A 3D model that turns and zooms from every angle, on the site and the phone' },
@@ -958,6 +1064,13 @@ const en: LaunchCopy = {
         interests: ['360 capture and 3D models', 'Try-on filters', 'Marketing for a share of sales', 'All of it'],
         budgets: ['Under 10,000 SAR', '10,000 – 30,000 SAR', '30,000 – 100,000 SAR', 'Over 100,000 SAR'],
       },
+      stepsK: 'How we go',
+      steps: [
+        { t: 'Shoot', b: 'every piece in 360' },
+        { t: 'Build', b: 'the 3D model and try-on filter' },
+        { t: 'Market and measure', b: 'paid from the sales we bring' },
+      ],
+      after: ['Your pieces shot in 360 and built in 3D', 'A try-on filter where she wears the piece on herself', 'Tracked sales measured the way we agreed'],
       cta: 'Let us see your pieces',
     },
     agencies: {
@@ -966,7 +1079,7 @@ const en: LaunchCopy = {
       title: ['Clients don’t buy likes', 'they buy a result they can see'],
       lede: 'We become your tech department behind the scenes, tie your work to your client’s sales, and take production and revisions off your plate. Your client stays your client',
       mind: ['Marketing psychology', 'Beautiful content gets attention; what sells understands triggers, hesitation and trust. We build campaigns on consumer behaviour, not on taste'],
-      gainsK: 'Our solutions for marketing agencies',
+      gainsK: 'The back room tech team system',
       gains: [
         { t: 'The client who leaves after month three', b: 'The client sees likes and wants sales. A board that ties the ad to the lead to the sale, and a monthly report in the decision maker’s language' },
         { t: '"The leads are bad"', b: 'The lead arrives, nobody answers, and you take the blame. Instant WhatsApp reply, qualification and call tracking show exactly where the customer is lost' },
@@ -997,6 +1110,7 @@ const en: LaunchCopy = {
         interests: ['Clients who renew', 'Leads that turn into sales', 'A tech team under my name', 'Faster production'],
         budgets: ['Under SAR 5,000 a month', 'SAR 5,000 – 15,000', 'SAR 15,000 – 40,000', 'Over SAR 40,000'],
       },
+      after: ['A dashboard linking your client’s ad to the sale', 'A tech team in your agency’s name, with no hiring', 'Every client’s profitability in front of you weekly'],
       cta: 'Let’s look at your agency',
     },
     law: {
@@ -1005,18 +1119,26 @@ const en: LaunchCopy = {
       title: ['Your time for cases', 'not for calls'],
       lede: 'We build your firm its own site with bookings, payments and orderly appointments, and get case updates to your client without you picking up the phone',
       mind: ['Peace of mind', 'Clients worry more about silence than about the news itself. A short update on time builds trust'],
-      gainsK: 'Our solutions for law firms',
+      gainsK: 'The quiet office system',
       gains: [
         { t: 'The office nobody finds', b: 'Clients search before they call. An official site in your firm\'s name that leads them to the right service' },
         { t: 'Booked while you sleep', b: 'Clients choose and pay for their appointment at any hour, and the scattered WhatsApp messages end' },
         { t: 'A case scattered everywhere', b: 'Hearings, memos and updates for every case in one file' },
         { t: 'What happened in my case?', b: 'The question that eats half your day. After each hearing a short summary is drafted, and the lawyer reviews and sends it' },
         { t: 'The follow-up hours', b: 'Fewer follow-up calls, more time for pleading and new clients' },
+        { t: 'The consultation that starts from zero', b: 'Clients retell their story on every call. A short intake form prepares the case type and documents before the first appointment' },
       ],
       rules: [
         'These are technology and operations services for the firm. Advice and representation come from the licensed lawyer',
         'We take no share of your fees and no amount per client',
       ],
+      stepsK: 'How we go',
+      steps: [
+        { t: 'Read', b: 'where clients come from and where office time goes' },
+        { t: 'Build', b: 'the site, booking and case file' },
+        { t: 'Run and measure', b: 'hearing summaries and follow-up hours' },
+      ],
+      after: ['An official site where clients book and pay by themselves', 'One file per case with its hearings and updates', 'A summary after every hearing that the lawyer reviews and sends'],
       cta: 'Let us put your firm in order',
     },
     tools: {
@@ -1061,6 +1183,8 @@ const en: LaunchCopy = {
   pageCta: { t: 'Every reading starts with a session', b: '30 minutes, free, no commitment', go: 'Book your session' },
   solK: 'Dedicated solutions',
   solMore: { t: 'These are some of our solutions, not all of them', b: 'Every challenge has a solution. If yours isn’t here, we design one for it', go: 'Tell us your challenge' },
+  afterK: 'After 90 days you will have',
+  proofK: 'It happened',
   back: 'Home',
   toolsK: 'Related tools',
   wl: { name: 'Your name', company: 'Business name', phone: 'Mobile', interest: 'What matters most?', budget: 'Approximate budget', send: 'Add me to the list', done: 'Received. We’ll be in touch soon', privacy: 'Your details stay with us and are never shared' },

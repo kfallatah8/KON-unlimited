@@ -211,3 +211,96 @@ main .rv-tab { color: #a6a8a2 !important; }
 .lx-mind-k span { color: #a6a8a2; font-size: 0.78rem; letter-spacing: 0.04em; }
 .lx-mind-k b { color: #d9c9a0; font-weight: 500; font-size: 1rem; }
 .lx-mind-b { margin: 0; color: #c9c6bb; font-size: 0.95rem; line-height: 1.85; }
+
+/* =====================================================================
+   Round 44 (khalid chose "Full system round"): every sector page reads as
+   one named system. The signature solution keeps its glowing card; the rest
+   sit as quiet rows on brass hairlines that open one at a time; then what
+   the client holds after 90 days and one real number. Prices become rows.
+   ===================================================================== */
+.lx-sys { display: grid; gap: clamp(1.2rem, 3vh, 2rem); max-width: 46rem; margin-inline: auto; }
+.lx-sys-star { position: relative; isolation: isolate; padding: clamp(1.5rem, 4vw, 2.4rem) !important; }
+.lx-sys-star h3 { font-size: clamp(1.3rem, 3.6vw, 1.7rem); margin: 0 0 0.7rem; }
+.lx-sys-star p { margin: 0; line-height: 1.9; font-size: 1.02rem; }
+.lx-acc { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(198, 179, 134, 0.22); }
+.lx-acc > li { border-bottom: 1px solid rgba(198, 179, 134, 0.16); }
+.lx-acc h3 { margin: 0; font: inherit; }
+.lx-acc button {
+  all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 1rem;
+  padding: 1.15rem 0.25rem; color: #e9e4d8; font-size: 1.06rem; line-height: 1.6; -webkit-tap-highlight-color: transparent;
+}
+.lx-acc button:focus-visible { outline: 1px solid rgba(217, 196, 143, 0.7); outline-offset: 4px; border-radius: 4px; }
+.lx-acc-n { flex: none; width: 1.8rem; color: #8d8f89; font-size: 0.74rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.lx-acc-t { flex: 1; }
+.lx-acc-i { flex: none; position: relative; width: 0.8rem; height: 0.8rem; }
+.lx-acc-i::before, .lx-acc-i::after { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: #c6b386; transition: transform 0.45s cubic-bezier(.2, .7, .1, 1); }
+.lx-acc-i::after { transform: rotate(90deg); }
+.lx-acc li.is-open .lx-acc-i::after { transform: rotate(0deg); }
+.lx-acc li.is-open .lx-acc-n { color: #c6b386; }
+.lx-acc-b { padding: 0 2.8rem 1.25rem 0.25rem; animation: accIn 0.5s cubic-bezier(.2, .7, .1, 1); }
+html[dir="rtl"] .lx-acc-b { padding: 0 0.25rem 1.25rem 2.8rem; padding-inline-start: 2.8rem; padding-inline-end: 0.25rem; }
+.lx-acc-b p { margin: 0; color: #bdbdb6 !important; line-height: 1.95; font-size: 0.98rem; }
+@keyframes accIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.lx-acc-more { border-bottom: 0 !important; padding: 1.4rem 0.25rem 0; display: grid; gap: 0.7rem; }
+.lx-acc-more p { margin: 0; color: #a6a8a2; line-height: 1.85; font-size: 0.95rem; }
+.lx-acc-more b { color: #d9c9a0; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .lx-acc-b { animation: none; } .lx-acc-i::before, .lx-acc-i::after { transition: none; } }
+
+/* after 90 days + one real number */
+.lx-after { padding-block: clamp(2.6rem, 7vh, 4.6rem) !important; }
+.lx-after-in { display: grid; gap: clamp(1.6rem, 4vh, 2.6rem); max-width: 46rem; margin-inline: auto; }
+.lx-after-list .rv-eyebrow { text-align: start; margin-bottom: 1rem; }
+.lx-after-list ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.lx-after-list li { display: flex; gap: 1rem; align-items: baseline; padding: 0.95rem 0; border-top: 1px solid rgba(198, 179, 134, 0.16); color: #e2ddd1; line-height: 1.8; font-size: 1rem; }
+.lx-after-list li span { flex: none; width: 1.8rem; color: #c6b386; font-size: 0.74rem; letter-spacing: 0.08em; }
+.lx-proofline { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "k k" "n l"; gap: 0.35rem 1.2rem; align-items: center; text-decoration: none; padding: 1.3rem 0 0; border-top: 1px solid rgba(198, 179, 134, 0.3); }
+.lx-proof-k { grid-area: k; color: #a6a8a2; font-size: 0.76rem; letter-spacing: 0.05em; }
+.lx-proofline b { grid-area: n; color: #f1ebdc; font-weight: 400; font-size: clamp(2rem, 7vw, 2.8rem); letter-spacing: -0.01em; }
+.lx-proof-l { grid-area: l; color: #c4c4bd; line-height: 1.75; font-size: 0.95rem; }
+
+/* prices as aligned rows (were one card per phone screen) */
+.lx-prices .re-price-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; max-width: 46rem; margin-inline: auto; border-top: 1px solid rgba(198, 179, 134, 0.22); }
+.lx-prices .re-price { display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "n p" "b p"; gap: 0.2rem 1.2rem; align-items: center; padding: 1.05rem 0.25rem !important; background: none !important; border: 0 !important; border-bottom: 1px solid rgba(198, 179, 134, 0.16) !important; box-shadow: none !important; border-radius: 0 !important; min-height: 0 !important; }
+.lx-prices .re-price::before, .lx-prices .re-price::after { display: none !important; }
+.lx-prices .re-pn { grid-area: n; margin: 0 !important; color: #e9e4d8 !important; font-size: 1.02rem !important; }
+.lx-prices .re-pb { grid-area: b; margin: 0 !important; font-size: 0.88rem !important; color: #a6a8a2 !important; }
+.lx-prices .re-pp { grid-area: p; margin: 0 !important; display: flex; flex-direction: column; align-items: flex-end; text-align: end; }
+.lx-prices .re-pp b { font-size: 1.6rem !important; font-weight: 400 !important; color: #f1ebdc !important; line-height: 1.1; }
+.lx-prices .re-pp span { font-size: 0.74rem !important; color: #a6a8a2 !important; }
+.lx-prices .re-hot .re-pn::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-inline-start: 0.5rem; vertical-align: middle; border-radius: 50%; background: #d9c48f; box-shadow: 0 0 10px 2px rgba(217, 196, 143, 0.45); }
+
+/* phones: steps as a vertical line, sections closer together */
+@media (max-width: 700px) {
+  .lx-page .lx-steps { grid-template-columns: 1fr !important; gap: 0 !important; }
+  .lx-page .lx-steps .rv-step { padding-block: 0.9rem !important; border-top: 1px solid rgba(198, 179, 134, 0.14); }
+  .lx-page .band { padding-block: clamp(2.4rem, 6vh, 3.4rem); }
+  .lx-acc button { padding-block: 1.05rem; font-size: 1.02rem; }
+}
+
+/* home: sector doors become compact tiles, mark beside the name (8 rows of tiles got long on phones) */
+@media (max-width: 700px) {
+  .lx-doors .lx-door-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.5rem !important; border: 0 !important; }
+  .lx-doors .lx-door-grid li { border: 0 !important; }
+  .lx-doors .lx-door { min-height: 0 !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; text-align: start !important; gap: 0.6rem !important; padding: 0.85rem 0.8rem !important; }
+  .lx-doors .lx-door-top { flex: none; margin: 0 !important; }
+  .lx-doors .lx-door .door-mark { width: 1.35rem !important; height: 1.35rem !important; }
+  .lx-doors .lx-door b { font-size: 0.9rem !important; line-height: 1.45 !important; margin: 0 !important; }
+  .lx-doors .lx-door-n, .lx-doors .lx-door-go, .lx-doors .lx-door-l { display: none !important; }
+}
+.lx-wl-open { display: flex; justify-content: center; margin: 0.4rem 0 0; }
+.lx-partner-card ul { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0 !important; }
+.lx-partner-card ul li { background: none !important; border: 0 !important; border-radius: 0 !important; border-top: 1px solid rgba(198, 179, 134, 0.16) !important; padding: 0.85rem 0.25rem !important; box-shadow: none !important; text-align: start; color: #d6d2c6; }
+.lx-acc button, .lx-acc-t, .lx-acc-b p, .lx-acc-more { text-align: start !important; }
+.lx-doors .lx-door b { text-align: start !important; }
+/* rules: aligned hairline rows, no pills */
+.lx-page .lx-rules { list-style: none; padding: 0; margin: clamp(1.6rem, 4vh, 2.4rem) auto 0; max-width: 46rem; display: grid; gap: 0 !important; border-top: 1px solid rgba(198, 179, 134, 0.16); }
+.lx-page .lx-rules li { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 1px solid rgba(198, 179, 134, 0.12) !important; padding: 0.85rem 0.25rem !important; text-align: start !important; color: #bdbdb6 !important; font-size: 0.92rem; line-height: 1.8; }
+.lx-page .lx-rules li::before { display: none !important; }
+@media (max-width: 700px) {
+  .lx-page .lx-steps { max-width: 46rem; margin-inline: auto; }
+  .lx-page .lx-steps .rv-step { min-height: 0 !important; margin: 0 !important; padding: 0.9rem 0.25rem !important; display: grid !important; grid-template-columns: 2rem 1fr; grid-template-areas: "n t" "n b"; gap: 0.15rem 0.8rem; text-align: start !important; align-items: baseline; }
+  .lx-page .lx-steps .rv-step::before, .lx-page .lx-steps .rv-step::after { display: none !important; }
+  .lx-page .lx-steps .rv-step-n { grid-area: n; color: #c6b386; font-size: 0.74rem; margin: 0 !important; }
+  .lx-page .lx-steps .rv-step h3 { grid-area: t; margin: 0 !important; font-size: 1.05rem !important; }
+  .lx-page .lx-steps .rv-step p { grid-area: b; margin: 0 !important; font-size: 0.92rem; }
+}
