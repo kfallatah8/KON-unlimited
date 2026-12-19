@@ -4,6 +4,15 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildCiro, goldMaterial, CIRO } from './ciro.js';
 
 const $ = (s) => document.querySelector(s);
+const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// any failure is shown on screen instead of leaving a spinner forever
+function showErr(e) {
+  console.warn(e);
+  const el = document.querySelector('#status'); if (!el) return;
+  el.textContent = (lang === 'ar' ? 'تعذّر التشغيل على هذا الجهاز: ' : 'Could not start on this device: ') + ((e && (e.name || e.message)) || e);
+  el.classList.add('on');
+}
+addEventListener('unhandledrejection', (ev) => { if (document.body.classList.contains('trying')) showErr(ev.reason); });
 const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar';
 const T = {
   ar: {
@@ -220,7 +229,7 @@ const tryon = (() => {
     prog[i] = total[i]; showProgress();
     return out;
   }
-  let modelPromise = null;
+  let modelPromise = null, remake = null, detectErrors = 0, switching = false;
   function ensureModel() { return modelPromise || (modelPromise = loadModel().then((l) => { document.body.classList.add('ready'); return l; }, (e) => { modelPromise = null; throw e; })); }
   async function loadModel() {
     if (landmarker) return landmarker;
@@ -234,7 +243,10 @@ const tryon = (() => {
       baseOptions: { modelAssetBuffer: buf, delegate },
       runningMode, numHands: 1, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
     });
-    try { landmarker = await make('GPU', 'VIDEO'); } catch (e) { landmarker = await make('CPU', 'VIDEO'); }
+    // iPhone/iPad: the WebGL (GPU) path of the tracker is unreliable in WebKit, the CPU path is solid and fast enough
+    remake = () => make('CPU', 'VIDEO');
+    if (IS_IOS) landmarker = await make('CPU', 'VIDEO');
+    else { try { landmarker = await make('GPU', 'VIDEO'); } catch (e) { landmarker = await make('CPU', 'VIDEO'); } }
     return landmarker;
   }
 
@@ -330,7 +342,15 @@ const tryon = (() => {
     if (!landmarker || video.readyState < 2 || video.currentTime === lastVideoTime) return;
     lastVideoTime = video.currentTime;
     let res = null;
-    try { res = landmarker.detectForVideo(video, t); } catch (e) {}
+    try { res = landmarker.detectForVideo(video, t); detectErrors = 0; }
+    catch (e) {
+      // if the GPU path fails on this device, switch to the CPU path once instead of failing silently
+      if (++detectErrors > 3 && remake && !switching) {
+        switching = true; console.warn('tracker: switching to CPU', e);
+        const old = landmarker; landmarker = null;
+        remake().then((l) => { landmarker = l; try { old.close(); } catch (_) {} }, (err) => showErr(err)).finally(() => { switching = false; detectErrors = 0; });
+      }
+    }
     solve(res, t);
     estimateLight(video, t);
   }
@@ -351,16 +371,38 @@ const tryon = (() => {
     renderer.render(scene, cam);
   }
 
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function getStream() {
+    // iPhone: no frame-rate constraint (it can make Safari pick a format that shows a black picture)
+    const v = IS_IOS ? { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } }
+                     : { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60, max: 60 } };
+    try { return await navigator.mediaDevices.getUserMedia({ audio: false, video: v }); }
+    catch (e) { if (e && e.name === 'NotAllowedError') throw e; return navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing } }); }
+  }
+  function framesFlowing(ms) {
+    // resolves true once the video has real frames, false after ms (never hangs)
+    return new Promise((ok) => {
+      if (video.readyState >= 2 && video.videoWidth) return ok(true);
+      const done = () => { cleanup(); ok(video.videoWidth > 0); };
+      const cleanup = () => { clearTimeout(tm); video.removeEventListener('loadeddata', done); video.removeEventListener('playing', done); };
+      const tm = setTimeout(() => { cleanup(); ok(video.readyState >= 2 && video.videoWidth > 0); }, ms);
+      video.addEventListener('loadeddata', done); video.addEventListener('playing', done);
+    });
+  }
   async function startCamera() {
     if (video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60, max: 60 } },
-    });
-    video.srcObject = stream;
-    await video.play();
+    video.muted = true; video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('autoplay', '');
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const stream = await getStream();
+      video.srcObject = stream;
+      video.play().catch(() => {});            // do not await: on iPhone this promise can stay pending
+      if (await framesFlowing(4000)) break;
+      // no picture yet: restart the camera once with the simplest settings
+      stream.getTracks().forEach((t) => t.stop()); video.srcObject = null; await wait(150);
+      if (attempt === 1) throw new Error('camera gave no picture');
+    }
     if (useRVFC) video.requestVideoFrameCallback(onVideoFrame);
-    srcW = video.videoWidth; srcH = video.videoHeight;
+    srcW = video.videoWidth || 1280; srcH = video.videoHeight || 720;
     stage.classList.toggle('mirror', facing === 'user');
     [fPos, fZ, fX].forEach((f) => f.reset()); fW.reset();
     layout();
@@ -373,14 +415,16 @@ const tryon = (() => {
     mode = 'live'; still.hidden = true; video.hidden = false;
     try {
       facing = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'environment' : 'user';
+      const model = landmarker ? null : ensureModel();   // tracker and camera start together
+      if (model) { showProgress(); model.catch(() => {}); }
       await startCamera();             // the picture shows right away
       running = true;
       if (!raf) frame();
-      if (!landmarker) { showProgress(); await ensureModel(); }
+      if (model) { showProgress(); await model; }
       $('#status').classList.remove('on');
     } catch (e) {
-      console.warn(e);
-      $('#status').textContent = T.denied;
+      if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) { console.warn(e); $('#status').textContent = T.denied; $('#status').classList.add('on'); }
+      else showErr(e);
     }
   }
   function close() {
@@ -397,7 +441,7 @@ const tryon = (() => {
     document.body.classList.add('trying');
     studio.pause(true);
     $('#status').textContent = T.load; $('#status').classList.add('on');
-    const lmk = await ensureModel();
+    let lmk; try { if (!landmarker) showProgress(); lmk = await ensureModel(); } catch (e) { showErr(e); return; }
     const img = new Image();
     img.src = URL.createObjectURL(file);
     await img.decode();
@@ -465,7 +509,9 @@ document.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('clic
   const k = CIRO.sizes[b.dataset.size];
   studio.setSize(k); tryon.setSize(k);
 }));
-const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isMobile = IS_IOS || /Android|Mobile/i.test(navigator.userAgent);
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const QUICK_LOOK = (() => { try { return document.createElement('a').relList.supports('ar'); } catch (e) { return false; } })();
 let mvReady = null;
 function loadViewer() {
   return mvReady || (mvReady = new Promise((ok, no) => {
@@ -474,23 +520,38 @@ function loadViewer() {
     s.onload = () => customElements.whenDefined('model-viewer').then(ok); s.onerror = no; document.head.appendChild(s);
   }));
 }
-if (isMobile) setTimeout(loadViewer, 1500);   // ready before the tap, so AR opens in the same gesture
-$('#btn-room').addEventListener('click', async () => {
-  const dlg = $('#room'), mv = $('#room model-viewer');
-  $('#room').classList.toggle('desk', !isMobile);
-  if (!isMobile) {
-    // desktops can't place objects in a room: show the 3D piece + a QR to open AR on the phone
-    if (!$('#qr').dataset.done && window.qrcode) {
-      const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname + '#room'); q.make();
-      $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('#qr').dataset.done = 1;
-    }
-    dlg.showModal(); await loadViewer(); return;
+const abs = (f) => new URL(f, location.href).href.split('#')[0];
+function show3D() {
+  const dlg = $('#room');
+  dlg.classList.toggle('desk', !isMobile);
+  if (!isMobile && !$('#qr').dataset.done && window.qrcode) {
+    const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname + '#room'); q.make();
+    $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('#qr').dataset.done = 1;
   }
-  if (customElements.get('model-viewer')) {
-    dlg.showModal();
-    if (mv.canActivateAR) { mv.activateAR(); return; }
-  } else { dlg.showModal(); await loadViewer(); }
+  if (!dlg.open) dlg.showModal();
+  loadViewer();
+}
+$('#btn-room').addEventListener('click', () => {
+  // iPhone / iPad: open Apple's AR Quick Look directly, inside the tap (no 3D library needed)
+  if (IS_IOS && QUICK_LOOK) {
+    const a = document.createElement('a');
+    a.rel = 'ar'; a.href = abs('./ciro.usdz') + '#allowsContentScaling=0';
+    a.appendChild(document.createElement('img'));
+    document.body.appendChild(a); a.click(); a.remove();
+    return;
+  }
+  // Android: Google Scene Viewer (ARCore), falls back to the 3D view on this page
+  if (IS_ANDROID) {
+    const glb = abs('./ciro.glb');
+    const back = location.origin + location.pathname + '#view3d';
+    location.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(glb) +
+      '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent('The Ciro') +
+      '#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(back) + ';end;';
+    return;
+  }
+  show3D();   // desktop: 3D piece + QR to open AR on the phone
 });
+if (location.hash === '#view3d') setTimeout(show3D, 300);
 if (location.hash === '#room' && isMobile) { setTimeout(() => toast(lang === 'ar' ? 'اضغطي «شوفيه في مكانك»' : 'Tap “See it in your space”'), 800); }
 $('#room-close').addEventListener('click', () => $('#room').close());
 if (new URLSearchParams(location.search).get('test')) tryon.photo && window.__tryon.photoFromUrl(new URLSearchParams(location.search).get('test'));
