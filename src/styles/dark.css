@@ -304,3 +304,40 @@ html[dir="rtl"] .lx-acc-b { padding: 0 0.25rem 1.25rem 2.8rem; padding-inline-st
   .lx-page .lx-steps .rv-step h3 { grid-area: t; margin: 0 !important; font-size: 1.05rem !important; }
   .lx-page .lx-steps .rv-step p { grid-area: b; margin: 0 !important; font-size: 0.92rem; }
 }
+
+/* =====================================================================
+   Round 45 (khalid: «ضيف قسم لفلسفة كُن و ابتكاراتنا»): philosophy after
+   the sector doors, innovations after the work. Same quiet language:
+   brass hairlines, aligned rows, one soft glow for what is live.
+   ===================================================================== */
+.kp-phil .rv-h2 span, .kp-inn .rv-h2 span { display: block; }
+.kp-t2 { color: #d9c9a0; }
+.kp-plugs { max-width: 46rem; margin: clamp(1.8rem, 5vh, 3rem) auto 0; text-align: center; }
+.kp-plugs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.kp-plugs li { color: #ece7dc; font-size: clamp(0.98rem, 2.6vw, 1.15rem); padding: 0.3rem 0; }
+.kp-plugs li + li::before { content: ''; display: inline-block; width: clamp(1.1rem, 4vw, 2.2rem); height: 1px; margin: 0 0.7rem; vertical-align: middle; background: linear-gradient(90deg, transparent, rgba(198, 179, 134, 0.7), transparent); }
+.kp-plugs p { margin: 1.1rem 0 0; color: #c4c4bd; font-size: 0.95rem; line-height: 1.85; }
+.kp-tenets { list-style: none; margin: clamp(2rem, 5vh, 3.2rem) auto 0; padding: 0; max-width: 46rem; display: grid; border-top: 1px solid rgba(198, 179, 134, 0.22); }
+@media (min-width: 900px) { .kp-tenets { max-width: 64rem; grid-template-columns: 1fr 1fr; column-gap: 3rem; } }
+.kp-tenets li { display: flex; gap: 1rem; align-items: baseline; padding: 1.2rem 0.25rem; border-bottom: 1px solid rgba(198, 179, 134, 0.14); text-align: start; }
+.kp-tenets li > span { flex: none; width: 1.8rem; color: #c6b386; font-size: 0.74rem; letter-spacing: 0.08em; }
+.kp-tenets h3 { margin: 0 0 0.4rem; color: #ece7dc; font-size: 1.1rem; font-weight: 500; }
+.kp-tenets p { margin: 0; color: #bdbdb6; line-height: 1.9; font-size: 0.96rem; }
+
+.kp-items { list-style: none; margin: clamp(1.8rem, 5vh, 3rem) auto 0; padding: 0; max-width: 64rem; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.kp-items li { position: relative; isolation: isolate; text-align: start; padding: 1.4rem 1.3rem 1.3rem; border-radius: var(--r-m, 14px); border: 1px solid rgba(198, 179, 134, 0.14); background: linear-gradient(160deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.005)); display: flex; flex-direction: column; gap: 0.55rem; }
+.kp-items li.is-live { border-color: rgba(198, 179, 134, 0.32); box-shadow: 0 0 42px -16px rgba(214, 188, 130, 0.22); }
+.kp-status { margin: 0; display: inline-flex; align-items: center; gap: 0.5rem; color: #a6a8a2; font-size: 0.74rem; letter-spacing: 0.05em; }
+.kp-status i { width: 5px; height: 5px; border-radius: 50%; background: #6f716c; }
+.kp-items li.is-live .kp-status { color: #d9c9a0; }
+.kp-items li.is-live .kp-status i { background: #d9c48f; box-shadow: 0 0 10px 2px rgba(217, 196, 143, 0.45); }
+.kp-items h3 { margin: 0; color: #f1ebdc; font-size: 1.2rem; font-weight: 500; }
+.kp-b { margin: 0; color: #bdbdb6 !important; line-height: 1.9; font-size: 0.95rem; flex: 1; }
+.kp-items .link-btn { margin-top: 0.3rem; align-self: flex-start; }
+.kp-note { margin: 1.6rem auto 0; text-align: center; color: #a6a8a2; font-size: 0.92rem; }
+@media (max-width: 700px) { .kp-items { grid-template-columns: 1fr; } .kp-plugs li + li::before { width: 0.9rem; margin: 0 0.45rem; } }
+@media (max-width: 700px) {
+  .kp-plugs ul { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(198, 179, 134, 0.18); border-inline-start: 1px solid rgba(198, 179, 134, 0.18); }
+  .kp-plugs li { padding: 0.8rem 0.2rem; border-bottom: 1px solid rgba(198, 179, 134, 0.18); border-inline-end: 1px solid rgba(198, 179, 134, 0.18); }
+  .kp-plugs li + li::before { display: none; }
+}

@@ -71,8 +71,10 @@ const ar: LaunchCopy = {
   doorsLede: 'اختر الباب اللي يشبه يومك',
   doorsNav: 'الحلول',
   nav: [
+    { href: '#philosophy', label: 'فلسفتنا' },
     { href: '#approach', label: 'طريقتنا' },
     { href: '#work', label: 'أعمالنا' },
+    { href: '#innovations', label: 'ابتكاراتنا' },
     { href: '#team', label: 'الفريق' },
     { href: '#talent', label: 'المواهب' },
     { href: '#offer', label: 'العمل معنا' },
@@ -634,8 +636,10 @@ const en: LaunchCopy = {
   doorsLede: 'Pick the door that looks like your day',
   doorsNav: 'Solutions',
   nav: [
+    { href: '#philosophy', label: 'Philosophy' },
     { href: '#approach', label: 'Approach' },
     { href: '#work', label: 'Work' },
+    { href: '#innovations', label: 'Innovations' },
     { href: '#team', label: 'Team' },
     { href: '#talent', label: 'Talent' },
     { href: '#offer', label: 'Work with us' },
