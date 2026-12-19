@@ -501,3 +501,37 @@ main .ss-body { font-size: var(--t-body) !important; line-height: var(--lh-body)
 .ks-exits li p { margin: 0; color: #bdbdb6; font-size: var(--t-body); line-height: var(--lh-body); }
 .ks-exit-note { margin: 1rem 0 0; color: #a6a8a2; font-size: 0.9rem; }
 .ks-disc { max-width: var(--m-read); margin: 2rem auto 0; text-align: center; color: #8d8f89; font-size: 0.82rem; line-height: 1.8; }
+
+/* ── Round 48: «حصانة كُن» branded seal (coal facets turn to diamond, «كُن» in the table) ── */
+.kp-shield .ks { position: relative; padding: clamp(1.4rem, 4vw, 2.6rem); border: 1px solid var(--hair-s); border-radius: calc(var(--card-r) + 8px);
+  background: radial-gradient(70% 60% at 50% 0%, rgba(214, 188, 130, 0.07), transparent 70%), linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.12)); }
+.kp-shield .ks::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(217, 196, 143, 0.55), transparent) top / 60% 1px no-repeat; background-position: 50% 0; }
+.ks-art { width: min(100%, 24rem); }
+.ks-halo { opacity: 0; transition: opacity 2s ease 2.2s; }
+.ks.is-on .ks-halo { opacity: 1; }
+.ks-seal-l { fill: none; stroke: rgba(198, 179, 134, 0.28); stroke-width: 0.6; }
+.ks-seal-t { fill: rgba(214, 196, 150, 0.62); font-size: 7.2px; letter-spacing: 0.2em; font-family: inherit; unicode-bidi: plaintext; }
+.ks-n { fill: #c6b386; font-size: 8.5px; letter-spacing: 0.06em; opacity: 0; transition: opacity 0.8s ease var(--d), fill 0.4s ease; }
+.ks-n.is-a { fill: #fbf6e9; }
+.ks-f polygon { stroke: rgba(198, 179, 134, 0.32); stroke-width: 0.7; stroke-linejoin: round; transition: fill 1.1s ease var(--d), fill-opacity 1.1s ease var(--d), stroke 1.1s ease var(--d), filter 0.4s ease; }
+.ks-kite { fill: #151818; fill-opacity: 1; }
+.ks-star { fill: #0f1111; fill-opacity: 1; }
+.ks.is-on .ks-kite { fill: url(#ksLit); fill-opacity: 0.5; stroke: rgba(240, 226, 186, 0.7); }
+.ks.is-on .ks-star { fill: url(#ksLit); fill-opacity: 0.22; stroke: rgba(240, 226, 186, 0.45); }
+.ks.has-a .ks-f:not(.is-a) polygon { fill-opacity: 0.12; transition-delay: 0s; }
+.ks.has-a .ks-f.is-a .ks-kite { fill-opacity: 0.95; transition-delay: 0s; filter: drop-shadow(0 0 10px rgba(240, 226, 186, 0.55)); }
+.ks.has-a .ks-f.is-a .ks-star { fill-opacity: 0.55; transition-delay: 0s; }
+.ks-table { fill: #0b0d0d; stroke: rgba(217, 196, 143, 0.75); stroke-width: 0.9; stroke-linejoin: round; }
+.ks-mark { fill: #e4d3a3; font-size: 30px; font-weight: 500; opacity: 0; transition: opacity 1.4s ease 2.4s; }
+.ks.is-on .ks-mark { opacity: 1; }
+.ks-gates li { cursor: default; border-radius: 6px; transition: opacity 0.9s ease var(--d), background-color 0.35s ease; outline: none; }
+.ks-gates li.is-a { background: linear-gradient(90deg, transparent, rgba(214, 188, 130, 0.06), transparent); }
+.ks-gates li.is-a h3 { color: #f4e9c8; }
+.ks-gates li:focus-visible { box-shadow: inset 0 0 0 1px rgba(217, 196, 143, 0.5); }
+@media (max-width: 899px) { .ks-art { width: min(86%, 20rem); } }
+@media (prefers-reduced-motion: reduce) { .ks-f polygon, .ks-mark, .ks-halo, .ks-n { transition: none !important; } }
+.ks-gird { fill: #121414; }
+.ks.is-on .ks-gird { fill: url(#ksLit); fill-opacity: 0.14; stroke: rgba(240, 226, 186, 0.35); }
+.ks-n { font-size: 7.5px; }
+.ks-mark { font-size: 34px; }

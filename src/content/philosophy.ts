@@ -72,6 +72,8 @@ export const innovations: Record<'ar' | 'en', InnovationsCopy> = {
   },
 }
 
+import { SHIELD_NAME as SN } from './shieldName'
+
 export interface ShieldCopy {
   k: string; name: string; title: [string, string]; lede: string
   gates: { t: string; b: string }[]; go: string
@@ -80,14 +82,14 @@ export interface ShieldCopy {
   exitK: string; exitT: string; exits: { k: string; t: string; b: string }[]; exitNote: string
   disclaimer: string
 }
-// Round 47: «درع كُن», the KON investor protection system (public-safe part of
+// Round 47/48: the investor shield (name in shieldName.ts), the KON investor protection system (public-safe part of
 // /mnt/project-files/kon-investor-protection/system.md section 9). Home shows the seven shields; #/investors shows all.
 export const shield: Record<'ar' | 'en', ShieldCopy> = {
   ar: {
-    k: 'درع كُن · نظام حماية المستثمر',
-    name: 'درع كُن',
+    k: `${SN.ar.name} · نظام حماية المستثمر`,
+    name: SN.ar.name,
     title: ['نحمي رأس المال أول', 'وبعدين ننمّيه'],
-    lede: 'سبع دروع تمر عليها كل فرصة قبل ما يدخلها ريال واحد',
+    lede: `سبع ${SN.ar.unit} تمر عليها كل فرصة قبل ما يدخلها ريال واحد`,
     gates: [
       { t: 'اقرأ الإنسان قبل الصفقة', b: 'نقرأ تحيزات القرار ودوافع الطرف الثاني قبل الأرقام' },
       { t: 'الحقيقة قبل الحماس', b: 'كل معلومة في العرض نوثّقها من مصدرها أو نعلن إنها غير موثّقة' },
@@ -97,7 +99,7 @@ export const shield: Record<'ar' | 'en', ShieldCopy> = {
       { t: 'عين ما تنام', b: 'مؤشرات حية وإنذار مبكر وتقارير منتظمة' },
       { t: 'المخرج قبل المدخل', b: 'الخطة ب والخطة ج مكتوبة قبل التوقيع' },
     ],
-    go: 'شوف درع كُن كامل',
+    go: `شوف ${SN.ar.name} كامل`,
     engine: { k: 'محرك القيمة', b: 'نلقى أفضل استخدام للفرصة، ونربط معها العميل والتمويل والتوقيت' },
     align: { k: 'أجرنا من النتيجة', b: 'جزء من أجرنا يرتبط بالنتيجة، فمصلحتنا من مصلحتك' },
     mindK: 'أدوات القرار اللي نستخدمها',
@@ -122,10 +124,10 @@ export const shield: Record<'ar' | 'en', ShieldCopy> = {
     disclaimer: 'نعرض العوائد كسيناريوهات ماهي وعود، وأي استثمار جماعي يتم عبر جهة مرخصة من هيئة السوق المالية',
   },
   en: {
-    k: 'KON Shield · investor protection',
-    name: 'KON Shield',
+    k: `${SN.en.name} · investor protection`,
+    name: SN.en.name,
     title: ['We protect the capital first', 'then we grow it'],
-    lede: 'Seven shields every opportunity passes before a single riyal goes in',
+    lede: `Seven ${SN.en.unit} every opportunity passes before a single riyal goes in`,
     gates: [
       { t: 'Read the people before the deal', b: 'We read decision biases and the other side’s motive before the numbers' },
       { t: 'Facts before excitement', b: 'Every claim in the offer is verified at the source or flagged' },
@@ -135,7 +137,7 @@ export const shield: Record<'ar' | 'en', ShieldCopy> = {
       { t: 'An eye that never sleeps', b: 'Live indicators, early warnings, regular reports' },
       { t: 'Write the exit before the entry', b: 'Plans B and C are written before signing' },
     ],
-    go: 'See the full KON Shield',
+    go: `See the full ${SN.en.name}`,
     engine: { k: 'The value engine', b: 'We find the best use of the opportunity and connect the client, the funding and the timing to it' },
     align: { k: 'Our fee follows the result', b: 'Part of our fee is tied to the result, so our interest is yours' },
     mindK: 'The decision tools we use',

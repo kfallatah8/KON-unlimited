@@ -1,5 +1,6 @@
 // Round 45: «فلسفة كُن» and «ابتكاراتنا» on the home page (dark)
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
+import { SHIELD_NAME } from '../content/shieldName'
 import { useStore } from '../state/store'
 import { philosophy, innovations, shield, type ShieldCopy } from '../content/philosophy'
 
@@ -126,36 +127,73 @@ function useSeen<T extends Element>(th = 0.3) {
   return [ref, on] as const
 }
 
-function ShieldArt({ n }: { n: number }) {
-  const rings = Array.from({ length: n }, (_, k) => 156 - k * 17)
+// Round 48: branded seal. A seven-sided brilliant seen from above: each crown facet is one
+// immunity and turns from coal to diamond in order; «كُن» sits in the table; a seal ring carries the name.
+const P = (r: number, deg: number) => { const t = (deg * Math.PI) / 180; return [170 + r * Math.cos(t), 170 + r * Math.sin(t)] as const }
+const pts = (a: (readonly [number, number])[]) => a.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')
+
+function ShieldArt({ n, active, seal }: { n: number; active: number; seal: string }) {
+  const step = 360 / n
+  const ang = (i: number) => -90 + i * step
+  const T = (i: number) => P(54, ang(i))
+  const M = (i: number) => P(98, ang(i) + step / 2)
+  const O = (i: number) => P(126, ang(i))
+  const G = (i: number) => P(126, ang(i) + step / 2)
+  const ring = `${seal} · ${seal} · ${seal} ·`
   return (
     <svg className="ks-art" viewBox="0 0 340 340" aria-hidden="true">
-      {rings.map((r, k) => {
-        const c = 2 * Math.PI * r
-        return (
-          <g key={r} style={{ ['--d' as string]: `${0.3 + k * 0.28}s` }}>
-            <circle className="ks-ring" cx="170" cy="170" r={r} style={{ strokeDasharray: `${c * 0.88} ${c}`, strokeDashoffset: c, transform: `rotate(${-90 + k * 51}deg)` }} />
-          </g>
-        )
+      <defs>
+        <linearGradient id="ksLit" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fbf6e9" />
+          <stop offset="0.45" stopColor="#d9c48f" />
+          <stop offset="1" stopColor="#3c5a54" />
+        </linearGradient>
+        <radialGradient id="ksGlow"><stop offset="0" stopColor="rgba(217,196,143,0.32)" /><stop offset="1" stopColor="rgba(217,196,143,0)" /></radialGradient>
+        <path id="ksSeal" d="M170,170 m-153,0 a153,153 0 1,1 306,0 a153,153 0 1,1 -306,0" />
+      </defs>
+      <circle className="ks-halo" cx="170" cy="170" r="150" fill="url(#ksGlow)" />
+      <circle className="ks-seal-l" cx="170" cy="170" r="164" />
+      <circle className="ks-seal-l" cx="170" cy="170" r="147" />
+      <text className="ks-seal-t" fill="#cdb98a" direction="ltr"><textPath href="#ksSeal" startOffset="0" textLength="955" lengthAdjust="spacing">{ring}</textPath></text>
+      {Array.from({ length: n }, (_, i) => {
+        const [x, y] = P(137, ang(i))
+        return <text key={'n' + i} className={`ks-n${active === i ? ' is-a' : ''}`} x={x} y={y + 3} textAnchor="middle" style={{ ['--d' as string]: `${0.3 + i * 0.28}s` }}>{String(i + 1).padStart(2, '0')}</text>
       })}
-      <g className="ks-gem" transform="translate(170 170)">
-        <path d="M0 -22 L19 -6 L0 24 L-19 -6 Z" />
-        <path d="M-19 -6 L19 -6 M-9 -6 L0 -22 L9 -6 M-9 -6 L0 24 L9 -6" className="ks-facets" />
-      </g>
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i} className={`ks-f${active === i ? ' is-a' : ''}`} style={{ ['--d' as string]: `${0.3 + i * 0.28}s` }}>
+          <polygon className="ks-kite" points={pts([T(i), M(i - 1 < 0 ? n - 1 : i - 1), O(i), M(i)])} />
+          <polygon className="ks-star" points={pts([T(i), M(i), T((i + 1) % n)])} />
+          <polygon className="ks-gird" points={pts([O(i), G(i), M(i)])} />
+          <polygon className="ks-gird" points={pts([M(i), G(i), O((i + 1) % n)])} />
+        </g>
+      ))}
+      <polygon className="ks-table" points={pts(Array.from({ length: n }, (_, i) => T(i)))} />
+      <text className="ks-mark" x="170" y="183" textAnchor="middle">كُن</text>
     </svg>
   )
 }
 
-function ShieldGates({ on, gates }: { on: boolean; gates: ShieldCopy['gates'] }) {
+function ShieldGates({ gates, active, setActive }: { gates: ShieldCopy['gates']; active: number; setActive: (k: number) => void }) {
   return (
-    <ol className="ks-gates">
+    <ol className="ks-gates" onMouseLeave={() => setActive(-1)}>
       {gates.map((g, k) => (
-        <li key={g.t} style={{ ['--d' as string]: `${0.3 + k * 0.28}s` }}>
+        <li key={g.t} className={active === k ? 'is-a' : undefined} style={{ ['--d' as string]: `${0.3 + k * 0.28}s` }}
+          tabIndex={0} onMouseEnter={() => setActive(k)} onFocus={() => setActive(k)} onBlur={() => setActive(-1)} onClick={() => setActive(k)}>
           <span dir="ltr">{String(k + 1).padStart(2, '0')}</span>
           <div><h3>{g.t}</h3><p>{g.b}</p></div>
         </li>
       ))}
     </ol>
+  )
+}
+
+function ShieldBody({ v, on, boxRef }: { v: ShieldCopy; on: boolean; boxRef: RefObject<HTMLDivElement | null> }) {
+  const [active, setActive] = useState(-1)
+  return (
+    <div ref={boxRef} className={`ks${on ? ' is-on' : ''}${active >= 0 ? ' has-a' : ''}`}>
+      <ShieldArt n={v.gates.length} active={active} seal={`KON UNLIMITED · ${SHIELD_NAME.en.name.toUpperCase()}`} />
+      <ShieldGates gates={v.gates} active={active} setActive={setActive} />
+    </div>
   )
 }
 
@@ -171,10 +209,7 @@ export function KonShield() {
           <h2 id="shield-title" className="rv-h2"><span>{v.title[0]}</span> <span className="kp-t2">{v.title[1]}</span></h2>
           <p className="rv-lede">{v.lede}</p>
         </header>
-        <div ref={box} className={`ks${on ? ' is-on' : ''}`}>
-          <ShieldArt n={v.gates.length} />
-          <ShieldGates on={on} gates={v.gates} />
-        </div>
+        <ShieldBody v={v} on={on} boxRef={box} />
         <p className="kp-note" data-reveal><a href="#/investors" className="link-btn">{v.go} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a></p>
       </div>
     </section>
@@ -193,10 +228,7 @@ export function KonShieldFull() {
           <h2 id="shieldf-title" className="rv-h2"><span>{v.title[0]}</span> <span className="kp-t2">{v.title[1]}</span></h2>
           <p className="rv-lede">{v.lede}</p>
         </header>
-        <div ref={box} className={`ks${on ? ' is-on' : ''}`}>
-          <ShieldArt n={v.gates.length} />
-          <ShieldGates on={on} gates={v.gates} />
-        </div>
+        <ShieldBody v={v} on={on} boxRef={box} />
         <div className="ks-pair" data-reveal>
           <div><p className="ks-pk">{v.engine.k}</p><p>{v.engine.b}</p></div>
           <div><p className="ks-pk">{v.align.k}</p><p>{v.align.b}</p></div>

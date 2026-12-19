@@ -1,3 +1,4 @@
+import { SHIELD_NAME } from './shieldName'
 // Official launch copy (branch kon-launch-a / kon-launch-b): solution doors, the solution pages,
 // the team, and the founder's current role. White dialect, short lines, benefits before features,
 // no Arabic full stop at the end of display lines. Nothing here promises a feature KON doesn't
@@ -74,7 +75,7 @@ const ar: LaunchCopy = {
   doorsNav: 'الحلول',
   nav: [
     { href: '#philosophy', label: 'فلسفتنا' },
-    { href: '#protection', label: 'درع كُن' },
+    { href: '#protection', label: SHIELD_NAME.ar.name },
     { href: '#approach', label: 'طريقتنا' },
     { href: '#work', label: 'أعمالنا' },
     { href: '#innovations', label: 'ابتكاراتنا' },
@@ -654,7 +655,7 @@ const en: LaunchCopy = {
   doorsNav: 'Solutions',
   nav: [
     { href: '#philosophy', label: 'Philosophy' },
-    { href: '#protection', label: 'KON Shield' },
+    { href: '#protection', label: SHIELD_NAME.en.name },
     { href: '#approach', label: 'Approach' },
     { href: '#work', label: 'Work' },
     { href: '#innovations', label: 'Innovations' },
