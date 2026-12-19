@@ -22,7 +22,9 @@ await build({
   bundle: true, platform: 'node', format: 'esm', outfile: tmp, jsx: 'automatic', logLevel: 'error',
   external: ['react', 'react-dom'],
 })
-const { html } = await import(pathToFileURL(tmp).href)
+const { html: raw } = await import(pathToFileURL(tmp).href)
+const { arClean } = await import('./arclean.mjs')
+const html = arClean(raw)
 rmSync(tmp)
 const file = 'dist/index.html'
 const page = readFileSync(file, 'utf8')
