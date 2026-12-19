@@ -341,3 +341,108 @@ html[dir="rtl"] .lx-acc-b { padding: 0 0.25rem 1.25rem 2.8rem; padding-inline-st
   .kp-plugs li { padding: 0.8rem 0.2rem; border-bottom: 1px solid rgba(198, 179, 134, 0.18); border-inline-end: 1px solid rgba(198, 179, 134, 0.18); }
   .kp-plugs li + li::before { display: none; }
 }
+
+/* =====================================================================
+   Round 46 (khalid: "increase the space in the hero tagline, and ensure all
+   elements, cards, fonts and lines are aligned and spaced evenly across the
+   full website"). One system for the whole site:
+   - two measures only: reading column 46rem, wide grid 68rem, both centred
+   - one hairline, one card radius, one card padding
+   - one text scale for card titles, card bodies and small labels
+   - the hero breathes: wider line spacing and even gaps between its lines
+   ===================================================================== */
+:root {
+  --m-read: 46rem; --m-wide: 68rem;
+  --hair: rgba(198, 179, 134, 0.16); --hair-s: rgba(198, 179, 134, 0.26);
+  --card-r: 14px; --card-p: clamp(1.3rem, 2.4vw, 1.7rem);
+  --t-h3: clamp(1.1rem, 1.6vw, 1.22rem); --t-body: 0.97rem; --t-lab: 0.8rem; --lh-body: 1.9;
+}
+
+/* hero: more air between the kicker, the two title lines and the tagline */
+.rv-hero .rv-kicker { margin-bottom: clamp(1.4rem, 3.4vh, 2.2rem) !important; }
+.rv-hero .rv-title { line-height: 1.5 !important; margin: 0 !important; display: flex; flex-direction: column; gap: clamp(0.35rem, 1.2vh, 0.8rem); }
+.rv-hero .rv-title .rv-t1, .rv-hero .rv-title .rv-t2 { display: block; line-height: 1.45 !important; }
+.rv-hero .rv-sub { margin: clamp(1.6rem, 4vh, 2.6rem) auto 0 !important; max-width: 30rem !important; line-height: 2.1 !important; word-spacing: 0.08em; }
+.rv-hero .rv-hint { margin-bottom: clamp(0.6rem, 1.6vh, 1rem) !important; }
+@media (max-width: 700px) { .rv-hero .rv-sub { max-width: 21rem !important; font-size: 1.08rem !important; } }
+
+/* section heads: same widths and gaps everywhere */
+main .rv-head { max-width: var(--m-read); margin-inline: auto; text-align: center; }
+main .rv-head .rv-lede { max-width: 34rem; margin-inline: auto; line-height: 2 !important; }
+
+/* reading column */
+main :is(.lx-purpose, .of-stack, .of-acc, .lx-after-in, .kp-plugs, .lx-sys, .lx-rules, .lx-steps, .lx-partner-card, .lx-wl-form, .lx-pcta-in, .rv-founder-text, .tl-steps) { max-width: var(--m-read) !important; margin-inline: auto !important; }
+/* wide grid */
+main :is(.kp-items, .kp-tenets, .lx-members, .of-tiers, .of-trust, .rv-cases, .tl-doors, .lx-door-grid, .rv-steps:not(.lx-steps)) { max-width: var(--m-wide) !important; margin-inline: auto !important; }
+
+/* cards: one radius, one padding, one hairline */
+main :is(.lx-sol-card, .kp-items > li, .lx-member, .of-tier, .rv-case, .tl-door, .rv-promise, .lx-partner-card, .lx-extra-card) { border-radius: var(--card-r) !important; padding: var(--card-p) !important; border-color: var(--hair) !important; }
+main :is(.lx-sol-card, .kp-items > li, .lx-member, .of-tier, .rv-case, .tl-door) h3 { font-size: var(--t-h3) !important; line-height: 1.5 !important; }
+main :is(.lx-sol-card, .kp-items > li, .lx-member, .of-tier, .rv-case, .tl-door, .rv-promise) p:not(.kp-status):not(.lx-role):not(.of-k):not(.rv-case-tag) { font-size: var(--t-body) !important; line-height: var(--lh-body) !important; }
+main :is(.lx-role, .kp-status, .rv-case-tag, .lx-sol-star, .rv-eyebrow, .lx-proof-k, .lx-mind-k span) { font-size: var(--t-lab) !important; }
+
+/* lines: one hairline colour for every list row */
+main :is(.lx-acc > li, .lx-after-list li, .kp-tenets li, .lx-rules li, .lx-partner-card ul li, .lx-purpose li, .of-acc > *, .lx-prices .re-price) { border-color: var(--hair) !important; }
+main :is(.lx-acc, .kp-tenets, .lx-after-list ol, .lx-prices .re-price-grid) { border-top-color: var(--hair-s) !important; }
+
+/* team: readable cards, the purpose list on the reading column */
+.lx-members { gap: 0.9rem !important; }
+.lx-member .lx-mb { font-size: 0.92rem !important; line-height: 1.85 !important; }
+.lx-purpose li { font-size: var(--t-body) !important; padding-block: 0.9rem !important; }
+
+/* founder + start: text on the same scale as the rest */
+main .rv-founder-text p { font-size: 1.02rem !important; line-height: 2 !important; }
+main .dedication { font-size: clamp(1.2rem, 2.4vw, 1.5rem) !important; line-height: 1.7 !important; }
+main .ss-title { font-size: var(--t-h3) !important; }
+main .ss-body { font-size: var(--t-body) !important; line-height: var(--lh-body) !important; }
+
+/* short trailing bands (one link) don't need a full section of air */
+.lx-ptools { padding-block: 0 clamp(1.6rem, 4vh, 2.6rem) !important; text-align: center; }
+.lx-page .lx-phero { padding-top: clamp(2.6rem, 7vh, 4.6rem) !important; padding-bottom: clamp(2.4rem, 6vh, 4.2rem) !important; }
+.lx-page .lx-phero .rv-sub { max-width: 34rem; margin-inline: auto; line-height: 2 !important; }
+.lx-page .lx-ptitle { line-height: 1.45 !important; }
+
+/* phones: same inner gutter for every card and row */
+@media (max-width: 700px) {
+  :root { --card-p: 1.3rem; }
+  main :is(.kp-items, .lx-members, .of-tiers, .rv-cases, .tl-doors) { gap: 0.8rem !important; }
+}
+
+/* Round 46: «كُن تشبك» constellation replaces the six-word table */
+.kp-plugs ul { display: none !important; }
+.kc { position: relative; width: min(100%, 30rem); aspect-ratio: 1; margin: 0 auto; }
+.kc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.kc-orbit { fill: none; stroke: rgba(198, 179, 134, 0.12); stroke-width: 0.6; stroke-dasharray: 1.5 5; }
+.kc-orbit-2 { stroke: rgba(140, 201, 189, 0.1); animation: kcSpin 60s linear infinite; transform-origin: 200px 200px; }
+.kc-ring { fill: none; stroke: rgba(198, 179, 134, 0.18); stroke-width: 0.7; opacity: 0; transition: opacity 1.6s ease 1.9s; }
+.kc-spoke path { fill: none; stroke: url(#kcLine); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.55; transition: stroke-dashoffset 1.3s cubic-bezier(.4, 0, .2, 1) var(--d), opacity 0.4s ease, stroke-width 0.4s ease; }
+.kc-node { fill: #0d0f0f; stroke: #c6b386; stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.6s ease var(--d), transform 0.8s cubic-bezier(.2, .7, .1, 1.3) var(--d), fill 0.4s ease; }
+.kc-node-halo { fill: none; stroke: rgba(217, 196, 143, 0.35); stroke-width: 0.6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.kc-spark { fill: #f1dfae; opacity: 0; filter: drop-shadow(0 0 3px rgba(241, 223, 174, 0.9)); }
+.kc-glow { opacity: 0; transition: opacity 1.8s ease 1.8s; }
+.kc-gem path { fill: rgba(13, 15, 15, 0.9); stroke: #d9c48f; stroke-width: 1.1; stroke-linejoin: round; }
+.kc-gem .kc-facets { fill: none; stroke: rgba(217, 196, 143, 0.55); stroke-width: 0.6; }
+.kc-gem { opacity: 0; transition: opacity 1.4s ease 1.7s; }
+.kc-core { position: absolute; left: 50%; top: calc(50% + 2.9rem); transform: translate(-50%, 0); color: #e4d3a3; font-size: 0.92rem; letter-spacing: 0.06em; opacity: 0; transition: opacity 1.2s ease 2.1s; white-space: nowrap; }
+.kc-w { all: unset; position: absolute; transform: translate(-50%, -50%); cursor: pointer; padding: 0.35rem 0.5rem; white-space: nowrap; color: #e9e4d8; font-size: clamp(0.92rem, 3.6vw, 1.08rem); opacity: 0; transition: opacity 0.9s ease var(--d), color 0.3s ease, text-shadow 0.3s ease; -webkit-tap-highlight-color: transparent; }
+.kc-w:focus-visible { outline: 1px solid rgba(217, 196, 143, 0.7); border-radius: 4px; }
+.kc.is-on .kc-spoke path { stroke-dashoffset: 0; }
+.kc.is-on .kc-node, .kc.is-on .kc-w { opacity: 1; transform: translate(-50%, -50%); }
+.kc.is-on .kc-node { transform: scale(1); }
+.kc.is-on .kc-ring, .kc.is-on .kc-glow, .kc.is-on .kc-gem, .kc.is-on .kc-core { opacity: 1; }
+.kc.is-on .kc-spark { opacity: 0.9; transition: opacity 0.6s ease 2.4s; }
+.kc.is-on .kc-glow { animation: kcBreath 5.5s ease-in-out 3s infinite; }
+.kc-spoke.is-hot path { opacity: 1; stroke-width: 1.8; }
+.kc-spoke.is-hot .kc-node { fill: #d9c48f; }
+.kc-spoke.is-hot .kc-node-halo { opacity: 1; animation: kcHalo 1.6s ease-out infinite; }
+.kc.has-hot .kc-spoke:not(.is-hot) path { opacity: 0.22; }
+.kc-w.is-hot { color: #f1dfae; text-shadow: 0 0 18px rgba(217, 196, 143, 0.5); }
+@keyframes kcSpin { to { transform: rotate(360deg); } }
+@keyframes kcBreath { 50% { opacity: 0.55; } }
+@keyframes kcHalo { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.4); opacity: 0; } }
+.kp-plugs > p { margin-top: clamp(1rem, 3vh, 1.6rem) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .kc *, .kc-w, .kc-core { transition: none !important; animation: none !important; }
+  .kc-spark { display: none; }
+}
+@media (max-width: 700px) { .kc { width: calc(100% - 1rem); } }

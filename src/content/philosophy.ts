@@ -3,7 +3,7 @@
 // Innovations list only tools KON has really built, each with an honest status label.
 export interface PhilosophyCopy {
   k: string; title: [string, string]; lede: string
-  plugs: string[]; plugsEq: string
+  plugs: string[]; plugsEq: string; core: string
   tenets: { t: string; b: string }[]
 }
 export interface InnovationsCopy {
@@ -19,6 +19,7 @@ export const philosophy: Record<'ar' | 'en', PhilosophyCopy> = {
     lede: 'الفحم والألماس من نفس المادة. الفرق ضغط ووقت وعين تعرف وش تشوف',
     plugs: ['الفرصة', 'الفلوس', 'الناس', 'العلامة', 'التوقيت', 'التموضع'],
     plugsEq: 'كل وحدة لحالها رقم عادي، ولما تنربط صح تصير قيمة',
+    core: 'قيمة',
     tenets: [
       { t: 'نبدأ من الإنسان', b: 'ورا كل رقم قرار إنسان. نقرأ القرار قبل ما نلمس الرقم، ونرفع الوعي قبل ما نرفع المبيعات' },
       { t: 'نربط اللي محد ربطه', b: 'أغلب الفرص ماهي ناقصة، هي متفرقة. شغلنا نجمع الأطراف الصح في الوقت الصح' },
@@ -32,6 +33,7 @@ export const philosophy: Record<'ar' | 'en', PhilosophyCopy> = {
     lede: 'Coal and diamond are the same matter. The difference is pressure, time and an eye that knows what to look for',
     plugs: ['Opportunity', 'Money', 'People', 'Brand', 'Timing', 'Positioning'],
     plugsEq: 'Each one alone is an ordinary number. Connected right, they become value',
+    core: 'Value',
     tenets: [
       { t: 'We start with the person', b: 'Behind every number is a human decision. We read the decision before we touch the number, and raise awareness before we raise sales' },
       { t: 'We connect what nobody connected', b: 'Most opportunities aren’t missing, they’re scattered. Our work is bringing the right parties together at the right time' },
