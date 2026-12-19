@@ -1446,3 +1446,35 @@ html body .door-mark path.kon-ic-l { stroke-width: 1.15; }
 @keyframes hxCopy { from { opacity: 0.01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes hxVidIn { from { opacity: 0.01; scale: 0.94; filter: blur(4px); } to { opacity: 1; scale: 1; filter: none; } }
 @keyframes hxIn { from { opacity: 0.01; filter: brightness(0.4) blur(6px); scale: 1.04; } to { opacity: 1; filter: none; scale: 1; } }
+
+/* =====================================================================
+   Round 33: the phone menu. It used --ink, which later rounds turned into
+   ivory, so it opened as a pale mint sheet with faded words. Now: the
+   brand's own dark room, the firm's pages large, the sectors as a quiet
+   two-column index, top aligned so nothing is cut off, header kept solid.
+   ===================================================================== */
+html body .mobile-menu {
+  background: radial-gradient(130% 55% at 100% 0%, rgba(140, 201, 189, 0.09), transparent 62%), radial-gradient(90% 45% at 0% 100%, rgba(198, 179, 134, 0.06), transparent 60%), var(--abyss, #030405) !important;
+  color: var(--lx-ivory, #eeece6);
+  align-items: flex-start; padding-top: calc(5.6rem + env(safe-area-inset-top, 0px));
+  animation: mmIn 0.55s cubic-bezier(.2, .7, .1, 1);
+}
+@keyframes mmIn { from { opacity: 0; } to { opacity: 1; } }
+html.menu-open .site-header { background: var(--abyss, #030405) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body .mobile-menu nav { display: block; width: 100%; padding-bottom: 2rem; }
+html body .mobile-menu a { border: 0; text-decoration: none; padding: 0; min-height: 0; }
+html body .mobile-menu .mm-main { display: grid; gap: 0.15rem; margin-bottom: 2.2rem; }
+html body .mobile-menu .mm-main a {
+  font-family: var(--display); font-weight: 400 !important; font-size: clamp(1.6rem, 7.4vw, 2.1rem) !important; line-height: 1.55;
+  color: var(--lx-ivory, #eeece6) !important; padding-block: 0.35rem; min-height: 48px; display: flex; align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+html body .mobile-menu .mm-k { margin: 0 0 0.9rem; font-size: 0.78rem; letter-spacing: 0; color: var(--lx-brass, #c6b386); opacity: 0.9; }
+html body .mobile-menu .mm-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 1.2rem; }
+html body .mobile-menu .mm-doors a {
+  font-family: var(--sans, inherit); font-weight: 400 !important; font-size: 1rem !important; line-height: 1.4;
+  color: rgba(238, 236, 230, 0.78) !important; padding-block: 0.7rem; min-height: 44px; display: flex; align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+html body .mobile-menu a:active, html body .mobile-menu a:hover { color: var(--lx-champ, #8cc9bd) !important; }
+@media (prefers-reduced-motion: reduce) { html body .mobile-menu { animation: none; } }
