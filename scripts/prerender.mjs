@@ -38,7 +38,13 @@ console.log(`prerender: hero shell ${html.length} chars`)
   const out = readFileSync(file, 'utf8')
   const m = out.match(/<link rel="stylesheet"[^>]*href="\.?\/?(assets\/index-[^"]+\.css)"[^>]*>/)
   if (m) {
-    const css = readFileSync(`dist/${m[1]}`, 'utf8').replace(/<\/style/gi, '<\\/style')
+    // round 30: drop rules that can never match before inlining (see scripts/purge.mjs)
+    const { purgeCss } = await import('./purge.mjs')
+    const full = readFileSync(`dist/${m[1]}`, 'utf8')
+    const pr = purgeCss(full, process.cwd())
+    writeFileSync(`dist/${m[1]}`, pr.css)
+    console.log(`prerender: css ${full.length} -> ${pr.css.length} chars (${pr.removed} dead rules dropped)`)
+    const css = pr.css.replace(/<\/style/gi, '<\\/style')
       // Asset urls in the stylesheet are relative to /assets/; inside the page they must say so.
       .replace(/url\((['"]?)\.\//g, 'url($1/assets/')
     // The hero's cloud sea is a CSS background, so the browser finds it late; announce it early,
@@ -48,7 +54,8 @@ console.log(`prerender: hero shell ${html.length} chars`)
     const small = sea('clouds-s')
     const photo = out.includes('hx-media')
     const pre = photo ? [
-      '<link rel="preload" as="image" type="image/avif" imagesrcset="/hero/desk-1920.avif 1920w, /hero/desk-2880.avif 2880w, /hero/desk-3840.avif 3840w" imagesizes="(max-width: 700px) 270vw, 100vw" fetchpriority="high">',
+      // round 30: the first frame of the intro (9 KB) is what paints first; the 4K still follows at low priority
+      '<link rel="preload" as="image" type="image/webp" href="/hero/morph-poster.webp" fetchpriority="high">',
     ].join('') : [
       small && `<link rel="preload" as="image" href="/assets/${small}" media="(max-width: 700px)" fetchpriority="high">`,
       big && `<link rel="preload" as="image" href="/assets/${big}" media="(min-width: 701px)" fetchpriority="high">`,

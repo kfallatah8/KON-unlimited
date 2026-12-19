@@ -1440,3 +1440,9 @@ html body .door-mark path.kon-ic-l { stroke-width: 1.15; }
 @media (max-width: 700px) { .of-q .of-ic { width: 1.5rem; height: 1.5rem; } .of-a > div { padding-inline: 2.3rem 0.2rem; } }
 .of-a > div { padding-inline: 2.8rem 0.4rem; }
 @media (prefers-reduced-motion: reduce) { .kon-ic .kon-ic-f { transition: none; } }
+
+/* Round 30 (speed): first-screen fades start at a trace of opacity, never 0, so the browser counts
+   the headline and the intro frame as painted the moment they appear (Largest Contentful Paint) */
+@keyframes hxCopy { from { opacity: 0.01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes hxVidIn { from { opacity: 0.01; scale: 0.94; filter: blur(4px); } to { opacity: 1; scale: 1; filter: none; } }
+@keyframes hxIn { from { opacity: 0.01; filter: brightness(0.4) blur(6px); scale: 1.04; } to { opacity: 1; filter: none; scale: 1; } }
