@@ -12,7 +12,7 @@ export interface OfferCopy {
     us: { k: string; t: string; rows: string[]; total: string; note: string }
   }
   stackK: string
-  stack: { t: string; b: string }[]
+  stack: { t: string; b: string; more: string }[]
   tiersK: string
   tiers: { n: string; price: string; unit: string; for: string; list: string[]; min: string; hot?: string }[]
   guarantee: { k: string; t: string; b: string }
@@ -44,12 +44,12 @@ const ar: OfferCopy = {
   },
   stackK: 'وش تاخذ كل شهر',
   stack: [
-    { t: 'جلسة قرار مع المؤسس', b: 'نراجع الأرقام ونقرر الخطوة الجاية سوا' },
-    { t: 'خطة 90 يوم', b: 'وش نسوي، ومتى، ومين، وكيف نقيس' },
-    { t: 'لوحة مؤشرات حيّة', b: 'تشوف المبيعات والتكلفة والعملاء في مكان واحد' },
-    { t: 'فريق تنفيذ', b: 'تسويق، مبيعات، تشغيل، وتقنية' },
-    { t: 'إعلانات ومحتوى', b: 'صور وفيديو بالذكاء الاصطناعي كل شهر' },
-    { t: 'تقرير أثر بالريال', b: 'كم وفّرنا لك، وكم زاد ربحك، وكم رجع لك على كل ريال' },
+    { t: 'جلسة قرار مع المؤسس', b: 'نراجع الأرقام ونقرر الخطوة الجاية سوا', more: "جلسة كل شهر مع خالد نفسه. نفتح أرقام الشهر، نشوف وش مشى ووش وقف، ونطلع بقرار واحد واضح: وش نسوي، ومين ينفذ، ومتى. ساعاتها حسب الباقة: 4 أو 8 أو 14 ساعة" },
+    { t: 'خطة 90 يوم', b: 'وش نسوي، ومتى، ومين، وكيف نقيس', more: "خطة مكتوبة لثلاث شهور: أهدافك بالأرقام، الخطوات أسبوع بأسبوع، مين المسؤول عن كل خطوة، وكيف نعرف إنها نجحت. نراجعها كل شهر ونعدّلها على اللي صار فعلًا" },
+    { t: 'لوحة مؤشرات حيّة', b: 'تشوف المبيعات والتكلفة والعملاء في مكان واحد', more: "شاشة وحدة تجمع أهم أرقامك: المبيعات، التكلفة، العملاء، والتشغيل. تفتحها من جوالك وتعرف وين واقف، بدون ما تنتظر تقرير آخر الشهر" },
+    { t: 'فريق تنفيذ', b: 'تسويق، مبيعات، تشغيل، وتقنية', more: "ما نكتفي بالنصيحة. فريقنا يشتغل معك في التسويق والمبيعات والتشغيل والتقنية، بساعات شهرية محددة حسب الباقة: 20 أو 50 أو 110 ساعة. بدون توظيف ولا تأمينات" },
+    { t: 'إعلانات ومحتوى', b: 'صور وفيديو بالذكاء الاصطناعي كل شهر', more: "صور وفيديوهات إعلانية بهوية علامتك، نصنعها بالذكاء الاصطناعي بجودة استوديو وبدون تصوير. جاهزة لحساباتك وحملاتك كل شهر" },
+    { t: 'تقرير أثر بالريال', b: 'كم وفّرنا لك، وكم زاد ربحك، وكم رجع لك على كل ريال', more: "آخر كل شهر يوصلك تقرير قصير وواضح: كم وفّرنا لك، كم زاد ربحك، وكم رجع لك على كل ريال دفعته. أرقام، مو كلام عام" },
   ],
   tiersK: 'ثلاث طرق نمشي فيها معك',
   tiers: [
@@ -116,12 +116,12 @@ const en: OfferCopy = {
   },
   stackK: 'What you get every month',
   stack: [
-    { t: 'A decision session with the founder', b: 'We review the numbers and decide the next move together' },
-    { t: 'A 90-day plan', b: 'What, when, who, and how we measure it' },
-    { t: 'A live KPI dashboard', b: 'Sales, cost and customers in one place' },
-    { t: 'A delivery team', b: 'Marketing, sales, operations and tech' },
-    { t: 'Ads and content', b: 'AI images and video every month' },
-    { t: 'An impact report in riyals', b: 'What we saved, what we added, and the return on every riyal' },
+    { t: 'A decision session with the founder', b: 'We review the numbers and decide the next move together', more: "A monthly session with Khalid himself. We open the month's numbers, see what moved and what stalled, and leave with one clear decision: what we do, who does it, and by when. Hours depend on the plan: 4, 8 or 14." },
+    { t: 'A 90-day plan', b: 'What, when, who, and how we measure it', more: "A written plan for three months: your goals in numbers, the steps week by week, who owns each step, and how we will know it worked. We review it every month and adjust it to what actually happened." },
+    { t: 'A live KPI dashboard', b: 'Sales, cost and customers in one place', more: "One screen with the numbers that matter: sales, cost, customers and operations. Open it on your phone and know where you stand, without waiting for a month-end report." },
+    { t: 'A delivery team', b: 'Marketing, sales, operations and tech', more: "Not just advice. Our team works with you on marketing, sales, operations and tech, with set monthly hours by plan: 20, 50 or 110. No hiring, no payroll." },
+    { t: 'Ads and content', b: 'AI images and video every month', more: "Ad images and video in your brand's identity, made with AI at studio quality and without a shoot. Ready for your accounts and campaigns every month." },
+    { t: 'An impact report in riyals', b: 'What we saved, what we added, and the return on every riyal', more: "At the end of every month, a short, clear report: what we saved you, how much your profit grew, and what came back on every riyal you paid. Numbers, not general talk." },
   ],
   tiersK: 'Three ways to walk together',
   tiers: [
