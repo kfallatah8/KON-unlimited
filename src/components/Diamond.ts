@@ -82,7 +82,8 @@ precision highp float;
 #define NC ${NC}
 #define NS ${NS}
 uniform vec2 uRes;
-uniform float uTime, uReveal, uSpin, uK, uShard, uFlaw, uPour;
+uniform float uTime, uReveal, uSpin, uK, uShard, uFlaw, uPour, uFlash;
+uniform sampler2D uMap;
 uniform mat3 uRot, uEnv, uSRT;
 uniform vec3 uSO;
 uniform vec4 uP[NP];
@@ -239,7 +240,10 @@ vec3 diamond(vec3 p, vec3 rd, vec3 n){
   return col;
 }
 
-vec3 coal(vec3 p, vec3 rd, vec3 n, float seam){
+// Polished anthracite cut like the diamond: near-black glass-like lustre on every facet (it mirrors
+// the studio, dimly), a fine bump, rare mineral glints, and seams of teal light inside. As the burn
+// front comes near, the seams warm to gold and the coal glows from within.
+vec3 coal(vec3 p, vec3 rd, vec3 n, float seam, float heat){
   vec3 e = vec3(0.05,0.0,0.0);
   vec3 sp = p*5.0;
   vec3 g = vec3(fbm(sp+e.xyy*5.0)-fbm(sp-e.xyy*5.0), fbm(sp+e.yxy*5.0)-fbm(sp-e.yxy*5.0), fbm(sp+e.yyx*5.0)-fbm(sp-e.yyx*5.0));
@@ -247,27 +251,43 @@ vec3 coal(vec3 p, vec3 rd, vec3 n, float seam){
   vec3 L = normalize(uRot*vec3(-0.35,0.8,0.48));
   vec3 L2 = normalize(uRot*vec3(0.75,0.35,0.55));
   float dif = max(dot(nb,L), 0.0);
-  vec3 col = vec3(0.03,0.036,0.038)*(0.3+0.9*dif) + vec3(0.01,0.05,0.045)*max(dot(nb,L2),0.0);
+  vec3 col = vec3(0.022,0.027,0.03)*(0.3+0.9*dif) + vec3(0.008,0.045,0.04)*max(dot(nb,L2),0.0);
+  float c = max(dot(-rd,n),0.0);
+  float fr = 0.045 + 0.955*pow(1.0-c, 5.0);
+  col += env(uEnv*reflect(rd, normalize(n + g*0.22)))*fr*0.55;
   vec3 h = normalize(L - rd);
-  col += vec3(0.7,0.85,0.85)*(pow(max(dot(nb,h),0.0),40.0)*0.16 + pow(max(dot(n,h),0.0),260.0)*0.9);
-  float fr = pow(1.0-max(dot(-rd,n),0.0), 3.0);
-  col += vec3(0.06,0.3,0.27)*fr*0.55;
-  col += vec3(0.22,1.0,0.86)*seam*(0.7 + 0.3*sin(uTime*1.6 + p.y*6.0));
+  col += vec3(0.7,0.85,0.85)*(pow(max(dot(nb,h),0.0),40.0)*0.12 + pow(max(dot(n,h),0.0),260.0)*0.7);
+  float hs = hash(floor(p*34.0) + 3.1);
+  col += vec3(0.85,0.97,0.95)*step(0.94, hs)*pow(max(dot(nb,h),0.0), 70.0)*(0.55 + 0.45*sin(uTime*1.7 + hs*40.0))*0.9;
+  col += vec3(0.06,0.3,0.27)*pow(1.0-c, 3.0)*0.4;
+  vec3 sc = mix(vec3(0.22,1.0,0.86), vec3(1.0,0.84,0.55), heat);
+  col += sc*seam*(0.62 + 0.38*sin(uTime*1.1 + p.y*5.0))*(1.0 + heat*1.4);
+  col += vec3(1.0,0.66,0.32)*heat*heat*(0.18 + 0.5*fbm(p*6.0 + vec3(0.0, uTime*0.5, 0.0)))*0.55;
   return col;
 }
 
+// Where the coal has gone: the visitor's strokes are painted on the stone itself (a small map
+// wrapped around it), so the diamond stays where it was uncovered while the stone turns.
 vec3 shade(vec3 p, vec3 rd, vec3 n){
   if (inShard() || uReveal >= 0.999) return diamond(p, rd, n)*1.3;
   float s = abs(fbm(p*2.6 + vec3(0.0, uTime*0.025, 0.0)) - 0.5);
   float seam = smoothstep(0.02, 0.0, s);
   float q = 0.62*fbm(p*1.7 + 7.0) + 0.38*clamp(s*5.0, 0.0, 1.0);
-  float T = mix(-0.06, 1.02, uReveal);
-  float m = smoothstep(T+0.035, T-0.035, q);
+  vec3 dp = normalize(p);
+  vec2 mu = vec2(atan(dp.z, dp.x)*0.1591549 + 0.5, asin(clamp(dp.y,-1.0,1.0))*0.3183099 + 0.5);
+  float paint = texture2D(uMap, mu).r;
+  float T = mix(-0.08, 1.04, max(uReveal, paint));
+  float d = q - T;
+  float on = clamp((T + 0.05)*12.0, 0.0, 1.0);
+  float m = smoothstep(0.03, -0.03, d);
+  float heat = smoothstep(0.24, 0.0, d)*on;
   vec3 col = vec3(0.0);
-  if (m < 0.999) col += coal(p, rd, n, seam)*(1.0-m);
+  if (m < 0.999) col += coal(p, rd, n, seam, heat)*(1.0-m);
   if (m > 0.001) col += diamond(p, rd, n)*m*1.3;
-  float edge = smoothstep(0.07, 0.0, abs(q-T))*step(0.001, uReveal)*(1.0-step(0.999, uReveal));
-  col += vec3(0.5,1.0,0.92)*edge*edge*0.9;
+  // the front: a white-gold hairline, and a teal afterglow on the freshly cut side
+  float edge = smoothstep(0.045, 0.0, abs(d))*on;
+  col += vec3(1.0,0.93,0.8)*edge*edge*1.5;
+  col += vec3(0.4,1.0,0.9)*exp(-max(-d, 0.0)*16.0)*m*on*0.22;
   return col;
 }
 
@@ -285,7 +305,14 @@ void main(){
     float t; vec3 n;
     if (hitOuter(roO, rd, t, n)) { cov += 0.25; if (!hit) { hit = true; tBest = t; nBest = n; rdBest = rd; } }
   }
-  if (!hit) { gl_FragColor = vec4(0.0); return; }
+  // The finishing moment: one slow line of light crosses the stone and a star opens on the crown.
+  float star = 0.0;
+  if (uFlash > 0.0 && uFlash < 1.0) {
+    vec2 sd = uv - vec2(0.2, 0.34);
+    float k = sin(3.14159*clamp((uFlash - 0.3)/0.55, 0.0, 1.0));
+    star = (exp(-dot(sd,sd)*1400.0)*1.1 + exp(-abs(sd.x)*240.0 - abs(sd.y)*9.0)*0.5 + exp(-abs(sd.y)*240.0 - abs(sd.x)*9.0)*0.5)*k;
+  }
+  if (!hit) { star = min(star, 1.0); gl_FragColor = vec4(vec3(1.0,0.98,0.94)*star, star); return; }
   // The entrance: the stone fills from the bottom like poured water, with a soft lit surface.
   float lip = 0.0;
   if (uPour < 0.999) {
@@ -310,7 +337,13 @@ void main(){
     float sc = scratches(p);
     col += env(uEnv*reflect(rdBest, nBest))*sc*0.05*uFlaw + vec3(0.9)*sc*0.035*uFlaw;
   }
+  if (uFlash > 0.0 && uFlash < 1.0) {
+    float x = dot(uv, vec2(0.876, 0.482));
+    float b = exp(-pow((x - mix(-1.3, 1.3, uFlash))*3.4, 2.0))*sin(3.14159*uFlash);
+    col += col*b*1.5 + vec3(0.9,1.0,0.98)*b*0.1;
+  }
   col = vec3(1.0) - exp(-col*1.12);
+  col = min(col + vec3(1.0,0.98,0.94)*star/max(cov, 0.25), vec3(1.0));
   // A breath of grain, like a photograph, so the gradients never band.
   col += (hash(vec3(gl_FragCoord.xy, uTime)) - 0.5)/255.0;
   gl_FragColor = vec4(col*cov, cov);
@@ -402,6 +435,88 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
   const U = (n: string) => gl.getUniformLocation(prog, n)
   const uRes = U('uRes'), uTime = U('uTime'), uReveal = U('uReveal'), uSpin = U('uSpin'), uRot = U('uRot'), uEnv = U('uEnv')
   const uPour = U('uPour'), uK = U('uK'), uShard = U('uShard'), uFlaw = U('uFlaw'), uSRT = U('uSRT'), uSO = U('uSO'), uC = U('uC')
+  const uFlash = U('uFlash')
+
+  // ---------- the burn map: where the hand has uncovered the stone ----------
+  // 64 x 32 cells wrapped around the stone (longitude x latitude). 'want' is what the hand asked
+  // for, 'cur' follows it smoothly so every stroke opens like a slow burn, never a jump.
+  const MW = 64, MH = 32, MN = MW * MH
+  const want = new Float32Array(MN), cur = new Float32Array(MN)
+  const texel = new Uint8Array(MN)
+  const CD = new Float32Array(MN * 3)
+  const CW = new Float32Array(MN)
+  let cwSum = 0
+  for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) {
+    const lon = ((i + 0.5) / MW - 0.5) * Math.PI * 2, lat = ((j + 0.5) / MH - 0.5) * Math.PI
+    const o = (j * MW + i) * 3
+    CD[o] = Math.cos(lat) * Math.cos(lon); CD[o + 1] = Math.sin(lat); CD[o + 2] = Math.cos(lat) * Math.sin(lon)
+    CW[j * MW + i] = Math.cos(lat); cwSum += Math.cos(lat)
+  }
+  const tex = gl.createTexture()
+  gl.activeTexture(gl.TEXTURE0)
+  gl.bindTexture(gl.TEXTURE_2D, tex)
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, MW, MH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, texel)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  gl.uniform1i(U('uMap'), 0)
+  let mapLive = false // something painted that still has to settle
+  let coverage = 0
+  let lastWorld = mul(rotX(0.2), rotY(0.35))
+  let lastK = 0.325
+  /** Paint at a screen point (CSS px) over the active slot; amt is how much of a burn to add. */
+  const paint = (cx: number, cy: number, amt: number) => {
+    if (fly || !active || active.mode !== 'interactive' || gem.revealed) return
+    const r = active.el.getBoundingClientRect()
+    const half = 0.5 * Math.min(r.width, r.height)
+    if (half < 2) return
+    let u = (cx - (r.left + r.width / 2)) / half, v = -(cy - (r.top + r.height / 2)) / half
+    // a ray from the camera through the point, onto a sphere just inside the stone
+    const lim = 0.98 / (3.6 * lastK)
+    const ul = Math.hypot(u, v)
+    if (ul > lim * 1.35) return
+    if (ul > lim * 0.97) { u *= (lim * 0.97) / ul; v *= (lim * 0.97) / ul }
+    let dx = u * lastK, dy = v * lastK, dz = -1
+    const dl = Math.hypot(dx, dy, dz); dx /= dl; dy /= dl; dz /= dl
+    const R = 0.95, oz = 3.6
+    const bq = oz * dz, cq = oz * oz - R * R
+    const disc = Math.max(0, bq * bq - cq)
+    const t = -bq - Math.sqrt(disc)
+    const hv = [dx * t, dy * t, oz + dz * t]
+    const ho = mv(transpose(lastWorld), hv)
+    const hl = Math.hypot(ho[0], ho[1], ho[2]) || 1
+    const hx = ho[0] / hl, hy = ho[1] / hl, hz = ho[2] / hl
+    for (let i = 0; i < MN; i++) {
+      const dd = CD[i * 3] * hx + CD[i * 3 + 1] * hy + CD[i * 3 + 2] * hz
+      if (dd < 0.75) continue
+      const w = Math.exp((dd - 1) / 0.075)
+      want[i] = Math.min(1, want[i] + amt * w)
+    }
+    mapLive = true
+  }
+  const settleMap = (dt: number) => {
+    if (!mapLive) return
+    // the burn creeps a little on its own from where it was lit, and the shown map eases after it
+    let moving = false, cov = 0
+    const k = Math.min(1, dt * 3.2), creep = dt * 0.1
+    for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) {
+      const n = j * MW + i
+      const nb = Math.max(want[j * MW + ((i + 1) % MW)], want[j * MW + ((i + MW - 1) % MW)], j > 0 ? want[n - MW] : 0, j < MH - 1 ? want[n + MW] : 0)
+      if (nb > 0.35 && want[n] < nb * 0.92) want[n] = Math.min(nb * 0.92, want[n] + creep)
+      const c = cur[n] + (want[n] - cur[n]) * k
+      if (Math.abs(want[n] - c) > 0.002) moving = true
+      cur[n] = c
+      texel[n] = Math.round(c * 255)
+      cov += c * CW[n]
+    }
+    coverage = cov / cwSum
+    gl.bindTexture(gl.TEXTURE_2D, tex)
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, MW, MH, gl.LUMINANCE, gl.UNSIGNED_BYTE, texel)
+    if (!moving) mapLive = !gem.revealed && want.some((x) => x > 0.35 && x < 0.999)
+  }
+  let flashAt = -1
   gl.uniform4fv(U('uP'), P)
   gl.uniform3fv(U('uS'), new Float32Array(SEEDS.flat()))
   gl.uniform4fv(uC, cuts(0))
@@ -420,6 +535,8 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
   let lastMove = 0
   // A stage clock that only moves while frames are drawn, so a slow first frame never skips the pour.
   let clock = 0
+  let idle = 0 // like clock, but held while the visitor's hand is on the stone
+  let spin = 0, spinV = 0
   let lastFrame = 0
   let slow = 0, frames = 0, lazy = false
   const visible = new Map<HTMLElement, number>()
@@ -538,6 +655,7 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
       const d = Math.hypot(e.clientX - lx, e.clientY - ly)
       const near = Math.hypot(e.clientX - (sr.left + sr.width / 2), e.clientY - (sr.top + sr.height / 2)) < sr.width * 0.75 ? 1.6 : 0.7
       gem.nudge += Math.min(d, 80) * near
+      paint(e.clientX, e.clientY, Math.min(d, 60) / (e.pointerType === 'touch' ? 70 : 120))
       if (!gem.how) gem.how = e.pointerType === 'touch' ? 'touch' : 'pointer'
       lastMove = performance.now()
       if ((reduced || lazy) && !raf) raf = requestAnimationFrame(frame)
@@ -546,6 +664,26 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
     ly = e.clientY
   }
   window.addEventListener('pointermove', onMove, { passive: true })
+  let tl: { x: number; y: number } | null = null
+  const onTouch = (e: TouchEvent) => {
+    const t = e.touches[0]
+    if (!t || fly || !active || active.mode !== 'interactive') return
+    const r = active.el.getBoundingClientRect()
+    if (t.clientX < r.left || t.clientX > r.right || t.clientY < r.top || t.clientY > r.bottom) { tl = null; return }
+    if (e.type === 'touchstart') { tl = { x: t.clientX, y: t.clientY }; paint(t.clientX, t.clientY, 0.35); lastMove = performance.now(); if (!gem.how) gem.how = 'touch'; return }
+    if (tl) {
+      const d = Math.hypot(t.clientX - tl.x, t.clientY - tl.y)
+      paint(t.clientX, t.clientY, Math.min(d, 60) / 70)
+      gem.nudge += Math.min(d, 80) * 1.6
+      lastMove = performance.now()
+    }
+    tl = { x: t.clientX, y: t.clientY }
+    if ((reduced || lazy) && !raf && alive) raf = requestAnimationFrame(frame)
+  }
+  window.addEventListener('touchstart', onTouch, { passive: true })
+  window.addEventListener('touchmove', onTouch, { passive: true })
+  const onDown = (e: PointerEvent) => { if (e.pointerType === 'mouse') { paint(e.clientX, e.clientY, 0.35); lastMove = performance.now() } }
+  window.addEventListener('pointerdown', onDown, { passive: true })
   const onScroll = () => { if ((reduced || lazy || fly) && !raf && alive) raf = requestAnimationFrame(frame) }
   window.addEventListener('scroll', onScroll, { passive: true })
   const onVis = () => { if (!document.hidden && !raf && alive) raf = requestAnimationFrame(frame) }
@@ -556,11 +694,13 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
   const target = (now: number) => {
     void now
     const el = clock
-    const byHand = gem.nudge / (touch ? 1100 : 2600)
+    void el
+    // The hand paints the burn where it touches; once about half the stone is uncovered the rest
+    // follows on its own. Scrolling also turns it. If nobody touches it, it turns by itself after
+    // a quiet moment, slowly and evenly, and waits while a hand is at work.
+    const byHand = coverage > 0.24 ? 1 : Math.min(0.12, gem.nudge / (touch ? 9000 : 20000))
     const byScroll = Math.min(1, window.scrollY / (window.innerHeight * 0.75)) * 0.7
-    // After the pour, the coal turns to diamond on its own, slowly and evenly; the visitor's hand
-    // or the scroll only hurries it.
-    const auto = reduced ? 1 : ease(Math.min(1, Math.max(0, (el - 1.4) / 4.2)))
+    const auto = reduced ? 1 : ease(Math.min(1, Math.max(0, (idle - 3.4) / 6.5)))
     const t = Math.min(1, Math.max(byHand, byScroll, auto))
     if (t > gem.reveal) {
       if (byScroll >= t && byScroll > auto && !gem.how) gem.how = 'scroll'
@@ -644,27 +784,32 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
       const vis = P.y < window.innerHeight && P.y + P.h > 0 && P.w > 2
       if (!vis) { canvas.style.opacity = '0'; lastFrame = 0; return }
     } else if (!active || !visible.get(active.el)) { lastFrame = 0; return }
-    if (touch && now - lastFrame < 30) { raf = requestAnimationFrame(frame); return }
     const gap = lastFrame ? now - lastFrame : 16
     const dt = Math.min(0.1, gap / 1000)
     lastFrame = now
     clock += Math.min(dt, 0.034)
+    if (now - lastMove > 2200 || gem.nudge === 0) idle += Math.min(dt, 0.034)
+    settleMap(dt)
     const full = !fly && active!.mode === 'full'
     let goal = full ? 1 : target(now)
     if (P && (P.leg >= 1 || (P.leg === 0 && P.f > 0.25))) goal = 1 // once it leaves the first screen it travels as a diamond
-    shown += (goal - shown) * (reduced ? 1 : Math.min(1, dt * 2.2))
+    shown += (goal - shown) * (reduced ? 1 : Math.min(1, dt * (goal >= 1 && coverage > 0.24 ? 0.9 : 1.4)))
     if (full && shown > 0.98 && gem.reveal < 1) { gem.reveal = 1; if (!gem.how) gem.how = 'finale' }
     if (shown > 0.985 && !gem.revealed) {
       setRevealed()
+      flashAt = clock
       posthog.capture('home_gem_revealed', { how: gem.how || (P && P.leg >= 0 ? 'scroll' : 'auto'), seconds: Math.round((now - t0) / 1000) })
     }
     px += (tx - px) * Math.min(1, dt * 3)
     py += (ty - py) * Math.min(1, dt * 3)
     const time = reduced ? 0 : (now - t0) / 1000
-    const yaw = Number.isNaN(pinY) ? 0.35 + time * 0.2 + px * 0.55 : pinY
+    spinV += (0.2 - spinV) * Math.min(1, dt * 0.8)
+    spin += spinV * (reduced ? 0 : dt)
+    const yaw = Number.isNaN(pinY) ? 0.35 + spin + px * 0.55 : pinY
     const pitch = Number.isNaN(pinP) ? 0.2 - py * 0.16 : pinP
     if (!Number.isNaN(pinR)) shown = pinR
     const toWorld = mul(rotX(pitch), rotY(yaw))
+    lastWorld = toWorld
     const a = performance.now()
 
     let W = canvas.width, H = canvas.height, k = 0.325
@@ -687,6 +832,9 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
       k = P.k
     }
     setCommon(time, toWorld, k, W, H)
+    lastK = k
+    const flash = flashAt < 0 || reduced ? 0 : Math.min(1, (clock - flashAt) / 2.4)
+    gl.uniform1f(uFlash, flash)
     const pour = reduced ? 1 : ease(Math.min(1, clock / 1.6))
     gl.uniform1f(uPour, P && P.leg >= 1 ? 1 : pour)
     gl.uniform1f(uReveal, full ? 1 : shown)
@@ -730,7 +878,7 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
       frames = 0
       slow = 0
     }
-    const settling = Math.abs(goal - shown) > 0.002 || Math.abs(tx - px) > 0.002 || Math.abs(ty - py) > 0.002 || now - lastMove < 600
+    const settling = mapLive || (flashAt >= 0 && clock - flashAt < 2.5) || Math.abs(goal - shown) > 0.002 || Math.abs(tx - px) > 0.002 || Math.abs(ty - py) > 0.002 || now - lastMove < 600
     if ((!reduced && !lazy) || settling) raf = requestAnimationFrame(frame)
   }
 
@@ -746,6 +894,9 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
     offSlots()
     window.removeEventListener('resize', onResize)
     window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('touchstart', onTouch)
+    window.removeEventListener('touchmove', onTouch)
+    window.removeEventListener('pointerdown', onDown)
     window.removeEventListener('scroll', onScroll)
     document.removeEventListener('visibilitychange', onVis)
     for (const s of listSlots()) s.el.classList.remove('gl-on')
