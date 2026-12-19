@@ -17,6 +17,7 @@ import './styles/reveal.css'
 import './styles/launch.css'
 import './styles/noirglass.css'
 import './styles/glassteal.css'
+import { startGlassLight } from './lib/glassLight'
 import { initHighlights } from './lib/highlights'
 import './lib/posthog'
 import { initBehavior } from './lib/behavior'
@@ -35,6 +36,7 @@ setLang(store.get().lang)
 
 requestAnimationFrame(() => initHighlights())
 requestAnimationFrame(() => initBehavior())
+requestAnimationFrame(() => startGlassLight())
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
