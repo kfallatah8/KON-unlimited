@@ -33,7 +33,7 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
       const size = () => {
         const r = media.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1)
         const fitW = innerWidth <= 700 ? Math.max(r.width, r.height * 16 / 9) : Math.min(r.width, r.height * 16 / 9)
-        const w = Math.round(Math.min(2560, Math.max(960, fitW * dpr)))
+        const w = Math.round(Math.min(coarse ? 1600 : 2560, Math.max(960, fitW * dpr)))  // round 30: phones draw fewer pixels
         return { w, h: Math.round(w * 9 / 16) }
       }
       let s = size()
@@ -59,7 +59,7 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
       const Z = new THREE.Vector3(0, 0, 1), X = new THREE.Vector3(1, 0, 0)
       let vy = IDLE, vx = 0, tiltX = 0, hoverX = 0, hoverY = 0, glow = 0, last = 0
       let drag: { id: number; x: number; y: number; t: number; moved: number } | null = null
-      let seen = true, interacted = false
+      let seen = true, interacted = false, odd = false
       const mark = () => { if (!interacted) { interacted = true; setTouched(true) } }
       const rot = (axis: InstanceType<typeof THREE.Vector3>, a: number) => { qTmp.setFromAxisAngle(axis, a); q.premultiply(qTmp) }
 
@@ -79,7 +79,9 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
         const lean = new THREE.Quaternion().setFromEuler(new THREE.Euler(-hoverY * 0.12, 0, hoverX * 0.12))
         view.setRotation(lean.multiply(q.clone()))
         view.setGlow(glow)
-        view.render()
+        // round 30: on phones, while nobody touches it, 30 frames a second is plenty for a slow turn
+        odd = !odd
+        if (!(coarse && !drag && odd && glow < 0.02 && Math.abs(vx) < 0.05)) view.render()
         if (seen && !document.hidden) raf = requestAnimationFrame(frame)
       }
       const kick = () => { if (!raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(frame) } }

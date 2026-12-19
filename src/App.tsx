@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, startTransition, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContent } from './content/useContent'
@@ -279,7 +279,7 @@ function useAfterPaint(minDelay: number) {
   const [on, setOn] = useState(false)
   useEffect(() => {
     let done = false
-    const go = () => { if (!done) { done = true; setOn(true) } }
+    const go = () => { if (!done) { done = true; startTransition(() => setOn(true)) } }  // round 30: interruptible, so taps stay instant
     const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
     const later = () => window.setTimeout(() => (ric ? ric(go, { timeout: 1500 }) : go()), minDelay)
     if (document.readyState === 'complete') later()
@@ -299,7 +299,7 @@ function useStaged() {
   useEffect(() => {
     if (on) return
     let done = false
-    const go = () => { if (!done) { done = true; setOn(true) } }
+    const go = () => { if (!done) { done = true; startTransition(() => setOn(true)) } }  // round 30: interruptible, so taps stay instant
     const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
     const id = window.setTimeout(() => (ric ? ric(go, { timeout: 800 }) : go()), 60)
     const acts = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const
