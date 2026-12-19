@@ -202,18 +202,18 @@ function Header() {
       </div>
       <div id="mobile-menu" ref={menuRef} className="mobile-menu" hidden={!open}>
         <nav aria-label="Mobile">
+          {/* round 33: the firm first (large), then the sectors as a quiet two-column index */}
+          <div className="mm-main">
+            {L.nav.filter((n) => n.href !== '#/tools').map((n) => (
+              <a key={n.href} href={n.href} onClick={close}>{n.label}</a>
+            ))}
+          </div>
           <p className="mm-k">{L.doorsNav}</p>
-          {L.doors.map((d, i) => (
-            <a key={d.id} href={`#/${d.id}`} onClick={close}>
-              <span dir="ltr">{pad(i + 1)}</span>{d.n}
-            </a>
-          ))}
-          <p className="mm-k">KON</p>
-          {L.nav.filter((n) => n.href !== '#/tools').map((n, i) => (
-            <a key={n.href} href={n.href} onClick={close}>
-              <span dir="ltr">{pad(L.doors.length + i + 1)}</span>{n.label}
-            </a>
-          ))}
+          <div className="mm-doors">
+            {L.doors.map((d) => (
+              <a key={d.id} href={`#/${d.id}`} onClick={close}>{d.n}</a>
+            ))}
+          </div>
         </nav>
       </div>
     </header>
