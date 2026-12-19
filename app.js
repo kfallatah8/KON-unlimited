@@ -25,9 +25,9 @@ const T = {
 }[lang];
 
 /* ---------------- shared look ---------------- */
-function makeRenderer(canvas, alpha) {
-  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha, preserveDrawingBuffer: true });
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+function makeRenderer(canvas, alpha, maxDpr = 2) {
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  r.setPixelRatio(Math.min(devicePixelRatio, maxDpr));
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 1.05;
@@ -148,16 +148,20 @@ const tryon = (() => {
   const video = $('#cam');
   const still = $('#still');
   const canvas = $('#ar');
-  const renderer = makeRenderer(canvas, true);
+  const renderer = makeRenderer(canvas, true, 1.5);
   const scene = new THREE.Scene();
   scene.environment = envFor(renderer);
   const FOV = 52;
   const cam = new THREE.PerspectiveCamera(FOV, 1, 0.005, 5);
   const mat = goldMaterial();
+  mat.clearcoat = 0;
   let sizeK = 1;
+  // geometry cache: sizes are built once, then swapped instantly (no rebuild while tracking)
+  const geo = new Map();
+  const pieceFor = (k) => { const key = Math.round(k * 25) / 25; if (!geo.has(key)) { const g = buildCiro(mat, { scale: key, tubular: 150, radial: 40 }); g.userData.k = key; geo.set(key, g); } return geo.get(key); };
   const rig = new THREE.Group();          // follows the wrist
   scene.add(rig);
-  let piece = buildCiro(mat);
+  let piece = pieceFor(1);
   rig.add(piece);
   // occluder: an invisible forearm that hides the back half of the cuff
   const occMat = new THREE.MeshBasicMaterial({ colorWrite: false });
@@ -178,11 +182,9 @@ const tryon = (() => {
   function fitPiece(wristHalfW, wristHalfD) {
     // the cuff opens and closes a little to sit on the wrist; size buttons nudge it
     const k = THREE.MathUtils.clamp(((wristHalfW + CIRO.r * 1.05) / CIRO.a) * sizeK, 0.8, 1.35);
-    if (Math.abs(k - (piece.userData.k || 0)) > 0.025) {
-      rig.remove(piece);
-      piece = buildCiro(mat, { scale: k });
-      piece.userData.k = k;
-      rig.add(piece);
+    if (Math.abs(k - (piece.userData.k || 0)) > 0.035) {
+      const next = pieceFor(k);
+      if (next !== piece) { rig.remove(piece); piece = next; rig.add(piece); }
     }
     const { a, b, r } = piece.userData;
     occ.scale.set(a - r * 1.08, 0.22, b - r * 1.08);
@@ -193,16 +195,43 @@ const tryon = (() => {
   }
 
   let landmarker = null, running = false, facing = 'user', mode = 'live';
-  const fPos = new V3F(1.0, 6.0), fZ = new V3F(1.5, 4.0), fX = new V3F(1.5, 4.0);
+  const fPx = new OneEuro(2.2, 0.012), fPy = new OneEuro(2.2, 0.012), fD = new OneEuro(1.2, 1.5);
+  const fZ = new V3F(2.5, 6.0), fX = new V3F(2.5, 6.0);
+  const fPos = { reset() { fPx.reset(); fPy.reset(); fD.reset(); } };
   const fW = new OneEuro(0.6, 0.0);
   let lost = 99, visible = 0;
 
-  async function ensureModel() {
+  // download progress (model ~5.9 MB + engine ~2.8 MB compressed), shown on the button and the stage
+  const prog = [0, 0], total = [7.8e6, 10.1e6];
+  function showProgress() {
+    const pct = Math.min(99, Math.round(((prog[0] + prog[1]) / (total[0] + total[1])) * 100));
+    const el = $('#status');
+    if (el.classList.contains('on')) el.innerHTML = `${T.load}<div class="pbar"><i style="width:${pct}%"></i></div>`;
+    $('#btn-try').style.setProperty('--p', pct + '%');
+  }
+  async function fetchWithProgress(url, i) {
+    const res = await fetch(url);
+    const len = +res.headers.get('content-length') || 0;
+    if (len) total[i] = len;
+    if (!res.body || !res.body.getReader) { const b = new Uint8Array(await res.arrayBuffer()); prog[i] = total[i]; showProgress(); return b; }
+    const reader = res.body.getReader(); const parts = []; let got = 0;
+    for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; prog[i] = Math.min(got, total[i]); showProgress(); }
+    const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+    prog[i] = total[i]; showProgress();
+    return out;
+  }
+  let modelPromise = null;
+  function ensureModel() { return modelPromise || (modelPromise = loadModel().then((l) => { document.body.classList.add('ready'); return l; }, (e) => { modelPromise = null; throw e; })); }
+  async function loadModel() {
     if (landmarker) return landmarker;
     const { FilesetResolver, HandLandmarker } = await import('./vendor/vision_bundle.mjs');
+    const [buf] = await Promise.all([
+      fetchWithProgress('./vendor/hand_landmarker.task', 0),
+      fetchWithProgress('./vendor/wasm/vision_wasm_internal.wasm', 1),   // warms the cache for the loader below
+    ]);
     const files = await FilesetResolver.forVisionTasks(new URL('./vendor/wasm', location.href).href);
     const make = (delegate, runningMode) => HandLandmarker.createFromOptions(files, {
-      baseOptions: { modelAssetPath: './vendor/hand_landmarker.task', delegate },
+      baseOptions: { modelAssetBuffer: buf, delegate },
       runningMode, numHands: 1, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
     });
     try { landmarker = await make('GPU', 'VIDEO'); } catch (e) { landmarker = await make('CPU', 'VIDEO'); }
@@ -244,7 +273,7 @@ const tryon = (() => {
     }
     if (sw < 1e-4) return false;
     const focal = (H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-    const depth = THREE.MathUtils.clamp(focal * sw / sp, 0.12, 1.6);
+    const depth = fD.f(THREE.MathUtils.clamp(focal * sw / sp, 0.12, 1.6), t);
 
     const w0 = wv(Wd[0]), w5 = wv(Wd[5]), w9 = wv(Wd[9]), w17 = wv(Wd[17]);
     let fwd = w0.clone().sub(w9).normalize();               // toward the elbow
@@ -266,11 +295,10 @@ const tryon = (() => {
     const half = fW.f(THREE.MathUtils.clamp(palmW * 0.34, 0.02, 0.034), t);
 
     // position: the wrist landmark, slid a little toward the elbow (where a cuff rests)
-    const p = px(0);
-    let pos = toWorld(p.x, p.y, depth);
+    const p0 = px(0);
+    let pos = toWorld(fPx.f(p0.x, t), fPy.f(p0.y, t), depth);
     pos.add(Z.clone().multiplyScalar(0.009));
     pos.add(Y.clone().multiplyScalar(palm.dot(Y) > 0 ? 0.003 : -0.003));
-    pos = fPos.f3(pos, t);
 
     rig.position.copy(pos);
     rig.quaternion.setFromRotationMatrix(m);
@@ -297,17 +325,24 @@ const tryon = (() => {
   }
 
   let lastVideoTime = -1, raf = 0;
+  const useRVFC = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
+  function detect(t) {
+    if (!landmarker || video.readyState < 2 || video.currentTime === lastVideoTime) return;
+    lastVideoTime = video.currentTime;
+    let res = null;
+    try { res = landmarker.detectForVideo(video, t); } catch (e) {}
+    solve(res, t);
+    estimateLight(video, t);
+  }
+  function onVideoFrame(now) {
+    if (running && mode === 'live') detect(performance.now());
+    if (video.srcObject) video.requestVideoFrameCallback(onVideoFrame);
+  }
   function frame() {
     raf = requestAnimationFrame(frame);
     if (!running) return;
     const t = performance.now();
-    if (mode === 'live' && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
-      lastVideoTime = video.currentTime;
-      let res = null;
-      try { res = landmarker.detectForVideo(video, t); } catch (e) {}
-      solve(res, t);
-      estimateLight(video, t);
-    }
+    if (mode === 'live' && !useRVFC) detect(t);
     const show = lost < 6;
     visible += ((show ? 1 : 0) - visible) * 0.25;
     rig.visible = visible > 0.03;
@@ -320,10 +355,11 @@ const tryon = (() => {
     if (video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } },
+      video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60, max: 60 } },
     });
     video.srcObject = stream;
     await video.play();
+    if (useRVFC) video.requestVideoFrameCallback(onVideoFrame);
     srcW = video.videoWidth; srcH = video.videoHeight;
     stage.classList.toggle('mirror', facing === 'user');
     [fPos, fZ, fX].forEach((f) => f.reset()); fW.reset();
@@ -337,10 +373,11 @@ const tryon = (() => {
     mode = 'live'; still.hidden = true; video.hidden = false;
     try {
       facing = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'environment' : 'user';
-      await Promise.all([ensureModel(), startCamera()]);
-      $('#status').classList.remove('on');
+      await startCamera();             // the picture shows right away
       running = true;
       if (!raf) frame();
+      if (!landmarker) { showProgress(); await ensureModel(); }
+      $('#status').classList.remove('on');
     } catch (e) {
       console.warn(e);
       $('#status').textContent = T.denied;
@@ -409,7 +446,7 @@ const tryon = (() => {
   window.__tryon = { photoFromUrl: async (u) => photo(await (await fetch(u)).blob()) };
   // warm the tracker up quietly so the try-on button opens instantly
   const warm = () => ensureModel().catch(() => {});
-  ('requestIdleCallback' in window) ? requestIdleCallback(() => setTimeout(warm, 800)) : setTimeout(warm, 2000);
+  setTimeout(warm, 300);
   return { open, close, flip, photo, snapshot, setSize };
 })();
 
@@ -428,12 +465,32 @@ document.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('clic
   const k = CIRO.sizes[b.dataset.size];
   studio.setSize(k); tryon.setSize(k);
 }));
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let mvReady = null;
+function loadViewer() {
+  return mvReady || (mvReady = new Promise((ok, no) => {
+    if (customElements.get('model-viewer')) return ok();
+    const s = document.createElement('script'); s.type = 'module'; s.src = './vendor/model-viewer.min.js';
+    s.onload = () => customElements.whenDefined('model-viewer').then(ok); s.onerror = no; document.head.appendChild(s);
+  }));
+}
+if (isMobile) setTimeout(loadViewer, 1500);   // ready before the tap, so AR opens in the same gesture
 $('#btn-room').addEventListener('click', async () => {
-  const dlg = $('#room');
-  if (!customElements.get('model-viewer')) {
-    await new Promise((ok, no) => { const s = document.createElement('script'); s.type = 'module'; s.src = './vendor/model-viewer.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const dlg = $('#room'), mv = $('#room model-viewer');
+  $('#room').classList.toggle('desk', !isMobile);
+  if (!isMobile) {
+    // desktops can't place objects in a room: show the 3D piece + a QR to open AR on the phone
+    if (!$('#qr').dataset.done && window.qrcode) {
+      const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname + '#room'); q.make();
+      $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('#qr').dataset.done = 1;
+    }
+    dlg.showModal(); await loadViewer(); return;
   }
-  dlg.showModal();
+  if (customElements.get('model-viewer')) {
+    dlg.showModal();
+    if (mv.canActivateAR) { mv.activateAR(); return; }
+  } else { dlg.showModal(); await loadViewer(); }
 });
+if (location.hash === '#room' && isMobile) { setTimeout(() => toast(lang === 'ar' ? 'اضغطي «شوفيه في مكانك»' : 'Tap “See it in your space”'), 800); }
 $('#room-close').addEventListener('click', () => $('#room').close());
 if (new URLSearchParams(location.search).get('test')) tryon.photo && window.__tryon.photoFromUrl(new URLSearchParams(location.search).get('test'));

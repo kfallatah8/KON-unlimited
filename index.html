@@ -6,8 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>The Ciro · تجربة افتراضية · تصوّر من كُن</title>
 <meta name="theme-color" content="#ece6db">
+<link rel="modulepreload" href="./vendor/three.module.min.js">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M44 14a22 22 0 1 0 0 36' fill='none' stroke='%23c9963f' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <style>
 :root{--ink:#141210;--linen:#ece6db;--sand:#e2d9ca;--gold:#c9963f;--mute:#6f675c}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -69,11 +70,19 @@ body.trying{overflow:hidden}
 #hint svg{display:block;margin:0 auto 6px;width:44px;height:44px}
 #toast{position:fixed;z-index:40;bottom:120px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
 #toast.on{opacity:1}
-dialog#room{border:0;padding:0;width:min(560px,94vw);height:min(640px,86vh);border-radius:22px;background:var(--linen)}
+dialog#room{margin:auto;border:0;padding:0;width:min(560px,94vw);height:min(640px,86vh);border-radius:22px;background:var(--linen)}
 dialog#room::backdrop{background:rgba(20,18,16,.55)}
 model-viewer{width:100%;height:100%;--poster-color:transparent}
 #room-close{position:absolute;top:12px;inset-inline-start:12px;z-index:2}
 .arbtn{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);border:0;border-radius:999px;padding:14px 22px;font:700 15px/1 inherit;background:var(--ink);color:var(--linen)}
+.pbar{height:4px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:10px;overflow:hidden}.pbar i{display:block;height:100%;background:#e9c27a;transition:width .2s}
+#btn-try{position:relative;overflow:hidden}#btn-try:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--gold);transition:width .3s}
+body.ready #btn-try:after{width:100%;opacity:0;transition:opacity .6s}
+dialog#room .qrbox{display:none}
+dialog#room.desk{width:min(820px,94vw)}dialog#room.desk[open]{display:grid;grid-template-columns:1.4fr 1fr}
+dialog#room.desk .qrbox{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px;text-align:center;font-size:14px;color:var(--mute)}
+dialog#room.desk .arbtn{display:none}
+#qr{width:200px;height:200px;background:#fff;padding:8px;border-radius:14px}#qr svg{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -146,10 +155,12 @@ model-viewer{width:100%;height:100%;--poster-color:transparent}
 
 <dialog id="room">
   <button class="ic" id="room-close" aria-label="إغلاق" style="background:rgba(20,18,16,.75)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <model-viewer src="./ciro.glb" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls auto-rotate shadow-intensity="1" exposure="1.1" environment-image="neutral" alt="The Ciro">
+  <model-viewer src="./ciro.glb" ios-src="./ciro.usdz" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls auto-rotate shadow-intensity="1" exposure="1.1" environment-image="neutral" alt="The Ciro">
     <button slot="ar-button" class="arbtn">ضعيه على الطاولة بمقاسه الحقيقي</button>
   </model-viewer>
+  <div class="qrbox"><div id="qr"></div><p>امسحي الرمز بجوالك لتشوفي السوار على طاولتك بمقاسه الحقيقي</p></div>
 </dialog>
+<script src="./vendor/qrcode.js" defer></script>
 
 <script>document.querySelector('#hint span').textContent='وجّهي الكاميرا إلى معصمك، وراحة اليد مفتوحة';</script>
 <script type="module" src="./app.js"></script>

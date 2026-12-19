@@ -20,7 +20,7 @@ class EllipseArc extends THREE.Curve {
 }
 
 // End cap profile: a fine groove, a short collar and a softened flat face (as on the product).
-function capGeometry(r) {
+function capGeometry(r, seg = 56) {
   const p = [];
   const g = r * 0.93, c = r * 0.965, f = r * 0.9;
   p.push(new THREE.Vector2(r, 0));
@@ -33,7 +33,7 @@ function capGeometry(r) {
     p.push(new THREE.Vector2(f + (c - f) * Math.cos(ang), r * 0.3 + r * 0.07 * Math.sin(ang)));
   }
   p.push(new THREE.Vector2(0, r * 0.37));
-  return new THREE.LatheGeometry(p, 64);
+  return new THREE.LatheGeometry(p, seg);
 }
 
 export function buildCiro(material, opts = {}) {
@@ -46,11 +46,11 @@ export function buildCiro(material, opts = {}) {
   const group = new THREE.Group();
   group.name = 'TheCiro';
 
-  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 260, r, 64, false), material);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, opts.tubular ?? 220, r, opts.radial ?? 56, false), material);
   tube.name = 'tube';
   group.add(tube);
 
-  const cap = capGeometry(r);
+  const cap = capGeometry(r, opts.radial ?? 56);
   for (const end of [0, 1]) {
     const pos = curve.getPoint(end);
     const tan = curve.getTangent(end).normalize();
