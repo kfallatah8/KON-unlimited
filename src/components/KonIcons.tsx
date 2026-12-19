@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react'
 type Glyph = { d: string; f: [number, number, number?] }   // d: line drawing, f: facet centre x, y, size
 
 export const KON_ICONS = {
-  // sectors (the 14 doors)
+  // sectors (the 15 doors)
   realestate: { d: 'M3 21h18M5.5 21V10.5L12 5l6.5 5.5V21M10 21v-4.5h4V21', f: [12, 10.4] },
   investors: { d: 'M3.5 20.5h17M4.5 16.5l4.8-4.3 3.7 2.2 4.4-5.1M4.5 20.5v-1.5M9.3 20.5v-4M13 20.5v-2.6', f: [18.6, 7.4, 1.7] },
   companies: { d: 'M3 21h18M5 21V8.5h8V21M13 12h6v9M7.6 12h2.8M7.6 15.4h2.8M7.6 18.6h2.8M15.4 15.4h1.8M15.4 18.6h1.8', f: [9, 4.6] },
@@ -17,6 +17,7 @@ export const KON_ICONS = {
   restaurants: { d: 'M3 17.5h18M5 17.5a7 7 0 0114 0M12 10.5V9M6.5 20.5h11', f: [12, 5.6, 1.4] },
   clinics: { d: 'M12 3.8a8.2 8.2 0 110 16.4 8.2 8.2 0 010-16.4zM12 8.6v6.8M8.6 12h6.8', f: [17.8, 6.2, 1.35] },
   salons: { d: 'M12 3.2c-2.9 0-5 2.6-5 5.9S9.1 15 12 15s5-2.6 5-5.9-2.1-5.9-5-5.9zM12 15v5.8M9.3 20.8h5.4', f: [13.8, 7.2, 1.25] },
+  nurseries: { d: 'M12 9.4a2.6 2.6 0 100-5.2 2.6 2.6 0 000 5.2zM7 20.5v-2.8a5 5 0 0110 0v2.8M4 20.5h16', f: [18.2, 6.4, 1.3] },
   factories: { d: 'M3 21h18M4 21v-9l4.6 3v-3l4.6 3v-3l4.4 3V6.5h2.4V21M8 18h.8M12.2 18h.8M16.4 18h.8', f: [18.4, 3, 1.25] },
   retail: { d: 'M5.2 8.5h13.6l-1 12.5H6.2zM9 8.5V7a3 3 0 016 0v1.5', f: [12, 14.6, 1.7] },
   perfume: { d: 'M7 11a2.5 2.5 0 012.5-2.5h5A2.5 2.5 0 0117 11v8a2 2 0 01-2 2H9a2 2 0 01-2-2zM10 8.5V6h4v2.5M9.2 3.4h5.6V6H9.2zM7 15.3h10', f: [19.6, 4.2, 1.2] },
