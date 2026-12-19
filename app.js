@@ -219,7 +219,7 @@ function resetFilters() { Object.assign(A.f, { status: 'all', usage: 'all', corn
 function normalizeAr(s) { return s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/ـ/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase(); }
 function numUnit(n, u) { let v = parseFloat(String(n).replace(/,/g, '')); if (/مليون|مليو|m/.test(u || '')) v *= 1e6; else if (/الف|k/.test(u || '')) v *= 1e3; else if (v < 50) v *= 1e6; else if (v < 5000) v *= 1e3; return v; }
 function smartSearch(raw) {
-  const s = normalizeAr(raw); const f = A.f; resetFiltersSilent(); f.status = /مباع|محجوز|الكل/.test(s) ? 'all' : 'available';
+  let s = normalizeAr(raw); s = s.replace(/مليونين/g, '2 مليون').replace(/(نص|نصف) مليون/g, '0.5 مليون').replace(/(تحت|اقل من|ما يتجاوز|حدود|بحدود|ميزانيتي|ميزانيه|الي)\s+(مليون|الف)/g, '$1 1 $2'); const f = A.f; resetFiltersSilent(); f.status = /مباع|محجوز|الكل/.test(s) ? 'all' : 'available';
   if (/زاوي|ركني|زاويه|راس/.test(s)) f.corner = true;
   if (/شمال/.test(s)) f.north = true;
   if (/غرب/.test(s)) f.west = true;
@@ -238,6 +238,7 @@ function smartSearch(raw) {
   A.tab = 'explore'; A.selected = null; render();
   const n = A.visible.length; toast(n ? `وجدنا ${n} قطعة تناسب طلبك` : 'ما فيه قطعة تطابق كل الشروط، خفّف شرط واحد');
   if (n) fitTo(A.visible);
+  if (IS_MOBILE()) { try { $('#q').blur(); } catch (e) {} setSheet('half'); setTimeout(() => { const sc = document.querySelector(n ? '#plotList' : '#clearF'); if (sc) { sc.classList.remove('shut'); sc.scrollIntoView({ block: n ? 'start' : 'center', behavior: 'smooth' }); } }, 350); }
 }
 function resetFiltersSilent() { Object.assign(A.f, { status: 'all', usage: 'all', corner: false, north: false, west: false, street20: false, park: false, mosque: false, partner: false, install: false, maxTotal: 0, minArea: 0, maxPpm: 0, fav: false }); }
 function fitTo(list) {
@@ -350,7 +351,7 @@ function renderExplore() {
       <div class="range"><input type="range" id="fBudget" min="900000" max="${maxT}" step="50000" value="${f.maxTotal || maxT}"><output>${f.maxTotal ? N(money(f.maxTotal)) : 'بدون حد'}</output></div></div>
     <div class="sec"><div class="sec-t"><span>أقل مساحة</span></div>
       <div class="range"><input type="range" id="fArea" min="600" max="1600" step="50" value="${f.minArea || 600}"><output>${N(fmt(f.minArea || 600))} م²</output></div></div>
-    <div class="sec"><div class="sec-t"><span>القطع</span>
+    <div class="sec keep" id="plotList"><div class="sec-t"><span>القطع</span>
       <select class="inp" id="sort" style="width:auto;height:32px;font-size:12.5px">
         <option value="best" ${A.sort === 'best' ? 'selected' : ''}>الأنسب أولاً</option><option value="price" ${A.sort === 'price' ? 'selected' : ''}>الأقل سعراً</option>
         <option value="ppm" ${A.sort === 'ppm' ? 'selected' : ''}>أقل سعر للمتر</option><option value="area" ${A.sort === 'area' ? 'selected' : ''}>الأكبر مساحة</option></select></div>

@@ -5,10 +5,10 @@ window.View3D = (() => {
   const toM = (ll, O) => [(ll[0] - O[0]) * 111320 * Math.cos(O[1] * Math.PI / 180), (ll[1] - O[1]) * 110574];
   let busy = false;
   async function open(spec) {
-    if (busy) return; busy = true; toast('نجهّز المشهد الواقعي…'); if (window.stopSpin) stopSpin();
+    if (busy) return; busy = true; if (window.Busy) Busy.show('نجهز المشهد الواقعي'); else toast('نجهّز المشهد الواقعي…'); if (window.stopSpin) stopSpin();
     try { const m = await import('./view3d.js?v=' + VER); await m.ready; m.open(spec, { toast, plot: id => { A.byId[id] && open(fromPlot(A.byId[id])); }, scene: id => scene(id) }); track('view3d', { k: spec.file }); }
     catch (e) { console.error(e); toast('تعذر فتح المعاينة الواقعية على هذا المتصفح'); }
-    busy = false;
+    if (window.Busy) setTimeout(() => Busy.hide(), 250); busy = false;
   }
   function fromPlot(p) {
     const O = [p.lon, p.lat], fr = (p.fronts || []).slice().sort((a, b) => b.w - a.w), fs = fr[0] ? fr[0].side : 'جنوب', sb = p.setbacks || {};
