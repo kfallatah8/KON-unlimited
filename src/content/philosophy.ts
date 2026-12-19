@@ -71,3 +71,92 @@ export const innovations: Record<'ar' | 'en', InnovationsCopy> = {
     note: 'And if your challenge has no tool yet, we design one for it',
   },
 }
+
+export interface ShieldCopy {
+  k: string; name: string; title: [string, string]; lede: string
+  gates: { t: string; b: string }[]; go: string
+  engine: { k: string; b: string }; align: { k: string; b: string }
+  mindK: string; minds: [string, string][]
+  exitK: string; exitT: string; exits: { k: string; t: string; b: string }[]; exitNote: string
+  disclaimer: string
+}
+// Round 47: «درع كُن», the KON investor protection system (public-safe part of
+// /mnt/project-files/kon-investor-protection/system.md section 9). Home shows the seven shields; #/investors shows all.
+export const shield: Record<'ar' | 'en', ShieldCopy> = {
+  ar: {
+    k: 'درع كُن · نظام حماية المستثمر',
+    name: 'درع كُن',
+    title: ['نحمي رأس المال أول', 'وبعدين ننمّيه'],
+    lede: 'سبع دروع تمر عليها كل فرصة قبل ما يدخلها ريال واحد',
+    gates: [
+      { t: 'اقرأ الإنسان قبل الصفقة', b: 'نقرأ تحيزات القرار ودوافع الطرف الثاني قبل الأرقام' },
+      { t: 'الحقيقة قبل الحماس', b: 'كل معلومة في العرض نوثّقها من مصدرها أو نعلن إنها غير موثّقة' },
+      { t: 'الطلب قبل الريال', b: 'نثبت إن فيه أحد بيدفع قبل ما يدفع المستثمر' },
+      { t: 'الأرقام تحت الضغط', b: 'نختبر كل فرصة في أسوأ سنة لها، ماهو في أحسنها' },
+      { t: 'هيكل يحمي رأس المال', b: 'الدفعات على مراحل، والمستثمر أول من يرجع له العائد' },
+      { t: 'عين ما تنام', b: 'مؤشرات حية وإنذار مبكر وتقارير منتظمة' },
+      { t: 'المخرج قبل المدخل', b: 'الخطة ب والخطة ج مكتوبة قبل التوقيع' },
+    ],
+    go: 'شوف درع كُن كامل',
+    engine: { k: 'محرك القيمة', b: 'نلقى أفضل استخدام للفرصة، ونربط معها العميل والتمويل والتوقيت' },
+    align: { k: 'أجرنا من النتيجة', b: 'جزء من أجرنا يرتبط بالنتيجة، فمصلحتنا من مصلحتك' },
+    mindK: 'أدوات القرار اللي نستخدمها',
+    minds: [
+      ['تحليل ما قبل الفشل', 'نتخيل إن الصفقة فشلت، ونكتب ليش، قبل ما تبدأ'],
+      ['التفكير العكسي', 'نسأل وش اللي يضمن الخسارة، ونبعد عنه'],
+      ['النظرة من الخارج', 'نقارن الفرصة بمئات مثلها، ماهو بقصتها لحالها'],
+      ['الفريق المعارض', 'فريق مهمته يهدم الفرضية قبل ما يهدمها السوق'],
+      ['تهدئة 48 ساعة', 'ما فيه قرار كبير في نفس يوم الحماس'],
+      ['شروط الإيقاف المسبقة', 'نكتب متى نوقف قبل ما نبدأ'],
+      ['سجل القرار', 'كل قرار مكتوب بسببه، نرجع له ونتعلم'],
+      ['خريطة الدوافع', 'وش يبي الطرف الثاني فعلًا، ووش يخاف منه'],
+    ],
+    exitK: 'المخرج مكتوب قبل الدخول',
+    exitT: 'ثلاث خطط لكل فرصة',
+    exits: [
+      { k: 'الخطة أ', t: 'المسار المستهدف', b: 'الطريق اللي بنينا عليه الفرصة' },
+      { k: 'الخطة ب', t: 'نفس الأصل بطريقة ثانية', b: 'إذا تغيّر الطلب، يتغيّر الاستخدام' },
+      { k: 'الخطة ج', t: 'خروج محسوب', b: 'خروج منظم بأقل خسارة ممكنة' },
+    ],
+    exitNote: 'نقاط الانتقال بين الخطط أرقام متفق عليها قبل التوقيع',
+    disclaimer: 'نعرض العوائد كسيناريوهات ماهي وعود، وأي استثمار جماعي يتم عبر جهة مرخصة من هيئة السوق المالية',
+  },
+  en: {
+    k: 'KON Shield · investor protection',
+    name: 'KON Shield',
+    title: ['We protect the capital first', 'then we grow it'],
+    lede: 'Seven shields every opportunity passes before a single riyal goes in',
+    gates: [
+      { t: 'Read the people before the deal', b: 'We read decision biases and the other side’s motive before the numbers' },
+      { t: 'Facts before excitement', b: 'Every claim in the offer is verified at the source or flagged' },
+      { t: 'Prove demand before the riyal', b: 'We prove someone will pay before the investor pays' },
+      { t: 'Numbers under pressure', b: 'We test every deal in its worst year, not its best' },
+      { t: 'A structure that guards the capital', b: 'Money in stages, the investor paid first' },
+      { t: 'An eye that never sleeps', b: 'Live indicators, early warnings, regular reports' },
+      { t: 'Write the exit before the entry', b: 'Plans B and C are written before signing' },
+    ],
+    go: 'See the full KON Shield',
+    engine: { k: 'The value engine', b: 'We find the best use of the opportunity and connect the client, the funding and the timing to it' },
+    align: { k: 'Our fee follows the result', b: 'Part of our fee is tied to the result, so our interest is yours' },
+    mindK: 'The decision tools we use',
+    minds: [
+      ['Pre-mortem', 'We imagine the deal failed and write down why, before it starts'],
+      ['Inversion', 'We ask what would guarantee a loss, and stay away from it'],
+      ['The outside view', 'We compare the deal with hundreds like it, not with its own story'],
+      ['Red team', 'A team whose job is to break the thesis before the market does'],
+      ['48-hour cooling rule', 'No big decision on the day of the excitement'],
+      ['Kill criteria', 'We write down when we stop before we start'],
+      ['Decision journal', 'Every decision written with its reason, to revisit and learn'],
+      ['Motive map', 'What the other side really wants, and what it fears'],
+    ],
+    exitK: 'The exit is written before the entry',
+    exitT: 'Three plans for every opportunity',
+    exits: [
+      { k: 'Plan A', t: 'The target path', b: 'The route the opportunity was built on' },
+      { k: 'Plan B', t: 'The same asset, another way', b: 'If demand changes, the use changes' },
+      { k: 'Plan C', t: 'A controlled exit', b: 'An orderly exit with the smallest possible loss' },
+    ],
+    exitNote: 'The triggers between plans are numbers agreed before signing',
+    disclaimer: 'Returns are shown as scenarios, not promises; any pooled investment goes through an entity licensed by the Capital Market Authority',
+  },
+}

@@ -6,6 +6,7 @@ import { sendLead } from '../lib/lead'
 import { launch, type DoorId, type DoorPage as DP } from '../content/launch'
 import { useStore } from '../state/store'
 import { EDITION } from '../edition'
+import { KonShieldFull } from './Philosophy'
 
 const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Solutions })))
 
@@ -256,6 +257,29 @@ function After90({ p }: { p: DP }) {
   )
 }
 
+/** Round 47 (khalid: every sector shows real problem solving and results as a service): the one result we
+ *  commit to in this sector, how it is measured, and how part of the fee is tied to it. No prices here. */
+function Raas({ p }: { p: DP }) {
+  const r = useLaunch().raas
+  if (!p.raas) return null
+  return (
+    <section className="band lx-raas" aria-labelledby={`raas-${p.id}`}>
+      <div className="wrap">
+        <div className="lx-raas-card" data-reveal>
+          <p className="rv-eyebrow">{r.k}</p>
+          <h2 id={`raas-${p.id}`} className="rv-h2">{r.t}</h2>
+          <dl className="lx-raas-dl">
+            <div><dt>{r.rK}</dt><dd>{p.raas.r}</dd></div>
+            <div><dt>{r.mK}</dt><dd>{p.raas.m}</dd></div>
+          </dl>
+          <ol className="lx-raas-steps">{r.steps.map((x, k) => <li key={x}><span dir="ltr">{pad(k + 1)}</span>{x}</li>)}</ol>
+          <p className="lx-raas-note">{r.note}</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
   const l = useLaunch()
   const p: DP = l.pages[id]
@@ -296,7 +320,9 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
             </section>
           )}
 
+          {id === 'investors' && <KonShieldFull />}
           {(p.after || p.proof) && <After90 p={p} />}
+          {p.raas && <Raas p={p} />}
 
           {id === 'realestate' && (
             <Suspense fallback={<div className="page-wait" aria-busy="true" />}>

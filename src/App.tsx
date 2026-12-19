@@ -1,5 +1,5 @@
 import { lazy, startTransition, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { KonPhilosophy, KonInnovations } from './components/Philosophy'
+import { KonPhilosophy, KonInnovations, KonShield } from './components/Philosophy'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContent } from './content/useContent'
@@ -1201,6 +1201,7 @@ export default function App() {
             {staged && (
               <>
                 <KonPhilosophy />
+                <KonShield />
                 <RevealMethod />
                 {/* round 34: the proof strip repeated the case numbers right below it; the cases carry them now */}
                 <RevealWork />

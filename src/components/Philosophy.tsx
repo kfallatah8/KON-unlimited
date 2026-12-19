@@ -1,7 +1,7 @@
 // Round 45: «فلسفة كُن» and «ابتكاراتنا» on the home page (dark)
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../state/store'
-import { philosophy, innovations } from '../content/philosophy'
+import { philosophy, innovations, shield, type ShieldCopy } from '../content/philosophy'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -108,5 +108,111 @@ function Constellation({ words, core }: { words: string[]; core: string }) {
       ))}
       <span className="kc-core">{core}</span>
     </div>
+  )
+}
+
+/** Round 47: «درع كُن» (KON Shield). Home: seven rings close around the stone, one per shield.
+ *  Full: the same plus the value engine, the fee rule, the decision tools and the A/B/C exits (#/investors). */
+function useSeen<T extends Element>(th = 0.3) {
+  const ref = useRef<T>(null)
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect() } }, { threshold: th })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [th])
+  return [ref, on] as const
+}
+
+function ShieldArt({ n }: { n: number }) {
+  const rings = Array.from({ length: n }, (_, k) => 156 - k * 17)
+  return (
+    <svg className="ks-art" viewBox="0 0 340 340" aria-hidden="true">
+      {rings.map((r, k) => {
+        const c = 2 * Math.PI * r
+        return (
+          <g key={r} style={{ ['--d' as string]: `${0.3 + k * 0.28}s` }}>
+            <circle className="ks-ring" cx="170" cy="170" r={r} style={{ strokeDasharray: `${c * 0.88} ${c}`, strokeDashoffset: c, transform: `rotate(${-90 + k * 51}deg)` }} />
+          </g>
+        )
+      })}
+      <g className="ks-gem" transform="translate(170 170)">
+        <path d="M0 -22 L19 -6 L0 24 L-19 -6 Z" />
+        <path d="M-19 -6 L19 -6 M-9 -6 L0 -22 L9 -6 M-9 -6 L0 24 L9 -6" className="ks-facets" />
+      </g>
+    </svg>
+  )
+}
+
+function ShieldGates({ on, gates }: { on: boolean; gates: ShieldCopy['gates'] }) {
+  return (
+    <ol className="ks-gates">
+      {gates.map((g, k) => (
+        <li key={g.t} style={{ ['--d' as string]: `${0.3 + k * 0.28}s` }}>
+          <span dir="ltr">{String(k + 1).padStart(2, '0')}</span>
+          <div><h3>{g.t}</h3><p>{g.b}</p></div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+export function KonShield() {
+  const lang = useStore((s) => s.lang)
+  const v = shield[lang]
+  const [box, on] = useSeen<HTMLDivElement>()
+  return (
+    <section id="protection" className="band kp-shield" aria-labelledby="shield-title">
+      <div className="wrap">
+        <header className="rv-head" data-reveal>
+          <p className="rv-eyebrow">{v.k}</p>
+          <h2 id="shield-title" className="rv-h2"><span>{v.title[0]}</span> <span className="kp-t2">{v.title[1]}</span></h2>
+          <p className="rv-lede">{v.lede}</p>
+        </header>
+        <div ref={box} className={`ks${on ? ' is-on' : ''}`}>
+          <ShieldArt n={v.gates.length} />
+          <ShieldGates on={on} gates={v.gates} />
+        </div>
+        <p className="kp-note" data-reveal><a href="#/investors" className="link-btn">{v.go} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a></p>
+      </div>
+    </section>
+  )
+}
+
+export function KonShieldFull() {
+  const lang = useStore((s) => s.lang)
+  const v = shield[lang]
+  const [box, on] = useSeen<HTMLDivElement>(0.2)
+  return (
+    <section id="shield" className="band kp-shield kp-shield-full" aria-labelledby="shieldf-title">
+      <div className="wrap">
+        <header className="rv-head" data-reveal>
+          <p className="rv-eyebrow">{v.k}</p>
+          <h2 id="shieldf-title" className="rv-h2"><span>{v.title[0]}</span> <span className="kp-t2">{v.title[1]}</span></h2>
+          <p className="rv-lede">{v.lede}</p>
+        </header>
+        <div ref={box} className={`ks${on ? ' is-on' : ''}`}>
+          <ShieldArt n={v.gates.length} />
+          <ShieldGates on={on} gates={v.gates} />
+        </div>
+        <div className="ks-pair" data-reveal>
+          <div><p className="ks-pk">{v.engine.k}</p><p>{v.engine.b}</p></div>
+          <div><p className="ks-pk">{v.align.k}</p><p>{v.align.b}</p></div>
+        </div>
+        <div className="ks-minds" data-reveal>
+          <p className="rv-eyebrow">{v.mindK}</p>
+          <ul>{v.minds.map(([t, b]) => <li key={t}><b>{t}</b><span>{b}</span></li>)}</ul>
+        </div>
+        <div className="ks-exits" data-reveal>
+          <p className="rv-eyebrow">{v.exitK}</p>
+          <h3 className="ks-exits-t">{v.exitT}</h3>
+          <ol>{v.exits.map((x) => <li key={x.k}><span>{x.k}</span><b>{x.t}</b><p>{x.b}</p></li>)}</ol>
+          <p className="ks-exit-note">{v.exitNote}</p>
+        </div>
+        <p className="ks-disc">{v.disclaimer}</p>
+      </div>
+    </section>
   )
 }
