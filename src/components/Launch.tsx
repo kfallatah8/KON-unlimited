@@ -1,5 +1,6 @@
 // Official launch pieces: the solution doors on the home page, the solution pages behind them,
 // the team, the founder's current role, and the waypoints the travelling stone passes (edition b).
+import { KonIcon } from './KonIcons'
 import { lazy, Suspense, useState } from 'react'
 import { sendLead } from '../lib/lead'
 import { launch, type DoorId, type DoorPage as DP } from '../content/launch'
@@ -23,28 +24,8 @@ export function GemWay({ side = 'end' }: { side?: 'end' | 'start' }) {
 }
 
 function DoorMark({ id }: { id: DoorId }) {
-  // One line drawing per door, drawn with the same hairline as the rest of the page.
-  const d: Record<DoorId, string> = {
-    realestate: 'M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5',
-    investors: 'M4 18l5-5 4 3 7-8M15 8h5v5',
-    companies: 'M4 20h16M6 20V6h7v14M13 10h5v10M8.5 9h2M8.5 12h2M8.5 15h2',
-    people: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3.5 19c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5M16 10.5a2.5 2.5 0 100-5M17 13.6c2.1.5 3.5 2.4 3.5 4.9',
-    founders: 'M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z',
-    salons: 'M3.5 6.5a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0zM3.5 17.5a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0zM8.2 7.7L20 17M8.2 16.3L20 7',
-    restaurants: 'M7 3v7a2 2 0 002 2v9M5 3v5M9 3v5M16 21V3c-2.2 1.3-3.5 4-3.5 7.5S14 15 16 15',
-    clinics: 'M12 21s-7-4.4-7-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 017 3.5C19 16.6 12 21 12 21zM12 10v5M9.5 12.5h5',
-    factories: 'M3 21h18M4 21V11l5 3v-3l5 3v-3l5 3V4h-3v7M8 17h1M12 17h1M16 17h1',
-    retail: 'M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M5.5 12v9h13v-9M10 21v-5h4v5',
-    perfume: 'M9 3h6v3H9zM10.5 6v2M13.5 6v2M7.5 9.5A2 2 0 019.5 8h5a2 2 0 012 1.5l1 9A2.2 2.2 0 0115.3 21H8.7a2.2 2.2 0 01-2.2-2.5zM9.5 14.5h5',
-    jewellery: 'M7 4h10l3 5-8 11-8-11zM4 9h16M9.5 4L12 9l2.5-5M12 9v11',
-    law: 'M12 4v16M5 20h14M6 8h12M6 8l-2.5 6h5zM18 8l-2.5 6h5z',
-    tools: 'M6.5 3h11a1.5 1.5 0 011.5 1.5v15a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 19.5v-15A1.5 1.5 0 016.5 3zM8.5 6.5h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 16.5h.01M12 16.5h.01M15 16.5h.01',
-  }
-  return (
-    <svg className="door-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d={d[id]} fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
+  // Round 29: the KON icon family (KonIcons.tsx), with its facet signature
+  return <KonIcon id={id} className="door-mark" />
 }
 
 export function RevealDoors() {
