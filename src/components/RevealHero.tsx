@@ -1,7 +1,7 @@
 // «الكشف» first screen: a kicker, khalid's line as the headline, one sentence, one action, and the
 // stone. Nothing else. No browser-only imports, so scripts/prerender.mjs can render it to static
 // HTML and the headline paints before any JavaScript arrives.
-import { LIVE_GEM } from '../liveGem'
+import { LIVE_GEM, COAL_GEM } from '../liveGem'
 import { Gem3D } from './Gem3D'
 import { useEffect, useRef, useState } from 'react'
 import type { RevealCopy } from '../content/reveal'
@@ -141,6 +141,26 @@ function HeroPhoto({ label, r }: { label: string; r: RevealCopy['hero'] }) {
 }
 
 export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
+  if (EDITION === 'a' && COAL_GEM) {
+    return (
+      <section id="top" className="rv-hero hx hx-coal" aria-labelledby="hero-title">
+        <div className="hx-coal-stage">
+          <GemSlot mode="interactive" label={r.gemLabel} />
+          <Hint r={r} />
+        </div>
+        <div className="rv-hero-in hx-in">
+          <div className="rv-hero-copy">
+            <p className="rv-kicker">{r.kicker}</p>
+            <h1 id="hero-title" className="rv-title">
+              <span className="rv-t1">{r.title[0]}</span>
+              <span className="rv-t2">{r.title[1]}</span>
+            </h1>
+            <p className="rv-sub">{r.sub}</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
   if (EDITION === 'a') {
     return (
       <section id="top" className="rv-hero hx" aria-labelledby="hero-title">

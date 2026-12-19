@@ -59,7 +59,7 @@ const ar: RevealCopy = {
     hintPointer: 'حرّك المؤشر على الحجر',
     turnHint: 'امسك الألماسة ولفّها بأي اتجاه',
     turnHintTouch: 'المس الألماسة ولفّها بإصبعك',
-    hintTouch: 'مرّر إصبعك على الحجر',
+    hintTouch: 'حرّك إصبعك على الحجر',
     hintDone: 'كانت هنا من البداية',
     scroll: 'انزل',
     gemLabel: 'حجر فحم يتكشّف عن ألماسة كلما حرّكته',

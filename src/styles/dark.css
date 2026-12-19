@@ -194,3 +194,12 @@ main .rv-tab { color: #a6a8a2 !important; }
 @keyframes hxIn { from { opacity: 0; scale: 1.02; } to { opacity: 1; scale: 1; } }
 .hx-gem { transition: opacity 2.4s cubic-bezier(.4, 0, .2, 1), transform 1.2s cubic-bezier(.2, .7, .1, 1) !important; }
 @media (pointer: coarse) { .hx-vid { -webkit-mask-image: none !important; mask-image: none !important; background: #050707 !important; } }
+
+/* Round 41: the «الكشف» stone back in the hero: centred in the upper room, the hint under it,
+   khalid's line below. The stone sits on the room colour, no photograph behind it */
+.rv-hero.hx.hx-coal { justify-content: center; gap: clamp(1.6rem, 4vh, 3rem); padding: calc(5rem + env(safe-area-inset-top, 0px)) 0 clamp(3rem, 7vh, 5rem); background: radial-gradient(60rem 40rem at 50% 34%, rgba(95, 227, 210, 0.045), transparent 70%), #070909 !important; }
+.hx-coal-stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.hx-coal .gem-slot { width: min(26rem, 42vh, 80vw); }
+.hx-coal .rv-hint { margin: 0; color: #c9c6bb; font-size: 0.86rem; }
+.hx-coal .rv-hero-in { text-align: center; }
+@media (max-width: 700px) { .hx-coal .gem-slot { width: min(78vw, 20rem, 38vh); } .rv-hero.hx.hx-coal { gap: 1.4rem; } }

@@ -23,6 +23,7 @@ import { HeroView, HeroWhy } from './components/HeroView'
 import { RevealHeroView } from './components/RevealHero'
 import { DoorPage, DoorsMenu, RevealDoors, Team, useLaunch, DOOR_IDS } from './components/Launch'
 import { EDITION } from './edition'
+import { COAL_GEM } from './liveGem'
 import type { DoorId } from './content/launch'
 import { RevealFinale, RevealFounder, RevealLens, RevealMethod, RevealTalent, RevealWork, useRv } from './components/RevealHome'
 import { Offer as KonOffer } from './components/Offer'
@@ -1162,7 +1163,7 @@ export default function App() {
   const home = !route || !['solutions', 'talent', 'work', ...DOOR_IDS].includes(route.split('/')[0])
   const stageOn = useAfterPaint(caps.touch ? 1800 : 900)
   const gemOn = useAfterPaint(caps.touch ? 700 : 250)
-  useDiamond(EDITION === 'b' && webgl && gemOn && home, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high', edition: EDITION })
+  useDiamond((EDITION === 'b' || COAL_GEM) && webgl && gemOn && home, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high', edition: EDITION === 'b' ? 'b' : 'a' })
   const staged = useStaged()
   return (
     <div className={`app${ready ? ' is-ready' : ''}${home ? ' rv-home' : ''}`}>
