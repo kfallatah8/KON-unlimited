@@ -3,7 +3,7 @@
 // no Arabic full stop at the end of display lines. Nothing here promises a feature KON doesn't
 // deliver; tools that exist are linked, everything else is a service KON builds and runs.
 
-export type DoorId = 'realestate' | 'investors' | 'companies' | 'people' | 'founders' | 'restaurants' | 'clinics' | 'salons' | 'nurseries' | 'factories' | 'retail' | 'perfume' | 'jewellery' | 'law' | 'tools'
+export type DoorId = 'realestate' | 'investors' | 'companies' | 'people' | 'founders' | 'restaurants' | 'clinics' | 'salons' | 'nurseries' | 'factories' | 'retail' | 'perfume' | 'jewellery' | 'agencies' | 'law' | 'tools'
 
 export interface Door {
   id: DoorId
@@ -89,6 +89,7 @@ const ar: LaunchCopy = {
     { id: 'retail', n: 'الجملة والتجزئة', line: 'بضاعة تتحرك، وعملاء يرجعون' },
     { id: 'perfume', n: 'شركات العطور', line: 'عطرك في اليد الصح، والأثر بالأرقام' },
     { id: 'jewellery', n: 'الذهب والمجوهرات', line: 'تجرّبها على نفسها قبل ما تشتريها' },
+    { id: 'agencies', n: 'وكالات التسويق والإعلان', line: 'قسم تقني باسمك، وعملاء يجددون' },
     { id: 'law', n: 'مكاتب المحاماة', line: 'وقتك للقضايا، ماهو للمكالمات' },
     { id: 'tools', n: 'الأدوات والحاسبات', line: 'احسبها بنفسك، مجانًا' },
   ],
@@ -440,6 +441,44 @@ const ar: LaunchCopy = {
       },
       cta: 'خلّنا نشوف قطعك',
     },
+    agencies: {
+      id: 'agencies',
+      eyebrow: 'وكالات التسويق والإعلان',
+      title: ['العميل ما يشتري لايكات', 'يشتري نتيجة يشوفها'],
+      lede: 'نصير قسمك التقني من الخلف، ونربط شغلك بمبيعات عميلك، ونخفف عنك الإنتاج والتعديلات، وعميلك يبقى عميلك',
+      gainsK: 'حلولنا لوكالات التسويق والإعلان',
+      gains: [
+        { t: 'العميل اللي يمشي بعد ثالث شهر', b: 'العميل يشوف لايكات ويبي مبيعات. لوحة تربط الإعلان بالليد بالبيعة، وتقرير شهري يتكلم بلغة صاحب القرار' },
+        { t: 'يقولون الليدز سيئة', b: 'الليد يوصل وما أحد يرد عليه، والملامة عليك. رد فوري بالواتساب وتأهيل وتتبع للمكالمات، ويبان وين يضيع العميل بالضبط' },
+        { t: 'العميل يطلب شي ما تقدّمه', b: 'يطلب موقع أو تطبيق أو أتمتة أو تجربة ثلاثية الأبعاد، وتعتذر أو تسلّمه لغيرك. نصير قسمك التقني من الخلف باسم وكالتك، والعميل يبقى عميلك' },
+        { t: 'التعديل اللي ما يخلص', b: 'جولات تعديل على تصميم واحد تاكل الأسبوع. بوابة اعتماد للعميل بملاحظات في مكانها، وخط إنتاج بالذكاء الاصطناعي يطلع البدائل في ساعات' },
+        { t: 'الريتينر اللي ياكل ربحك', b: 'الساعات تزيد والسعر ثابت. ربحية كل عميل قدامك كل أسبوع، وحدود نطاق واضحة قبل ما يتوسع الشغل بلا مقابل' },
+        { t: 'العرض اللي تخسره بعد أسبوعين شغل', b: 'تتعب على العرض ويروح لغيرك. ندخل معك بقراءة فجوات للعميل ونموذج حي قبل الاجتماع، والعرض يتكلم عن نتيجته ماهو عنك' },
+      ],
+      stepsK: 'وشلون نشتغل',
+      steps: [
+        { t: 'قراءة مجانية', b: 'نقرأ حساب عميلين من عملائك ونوريك وين تضيع النتيجة' },
+        { t: 'نرتّب الأساس', b: 'التتبع واللوحة والرد على الليدز' },
+        { t: 'نشغّل ونقيس', b: 'كل أسبوع: ليدز ومبيعات وساعات وربحية' },
+        { t: 'نكبر معك', b: 'التقنية باسمك لكل عملائك' },
+      ],
+      partner: {
+        k: 'شراكة الوكالات',
+        t: 'كُن من خلف علامتك',
+        b: 'تبيع لعملائك مواقع وتطبيقات وأتمتة وتجارب ثلاثية الأبعاد باسم وكالتك، ونحن ننفذ من الخلف، والتسعير متفق عليه كتابيًا',
+        list: ['اتفاقية سرية، وما نتواصل مع عملائك', 'تسعير جملة يترك لك هامشك', 'فريق تقني جاهز بدون توظيف'],
+      },
+      rules: ['أي إعلان مع مؤثر يكون بترخيص موثوق ساري', 'بيانات عملائك وعملائهم محمية حسب نظام حماية البيانات الشخصية', 'ما نتواصل مع عملائك مباشرة إلا بطلبك'],
+      tools: { sector: 'all', cta: 'أدوات لكل الأعمال' },
+      waitlist: {
+        k: 'قائمة الانتظار',
+        t: 'احجز مكانك في أول دفعة',
+        b: 'عرّفنا بوكالتك وأولويتك وميزانيتك، ونرجع لك بخطة تناسبها',
+        interests: ['عملاء يجددون', 'ليدز تتحول مبيعات', 'قسم تقني باسمي', 'إنتاج أسرع'],
+        budgets: ['أقل من 5,000 ريال شهريًا', '5,000 – 15,000 ريال', '15,000 – 40,000 ريال', 'أكثر من 40,000 ريال'],
+      },
+      cta: 'خلّنا نشوف وكالتك',
+    },
     law: {
       id: 'law',
       eyebrow: 'مكاتب المحاماة',
@@ -537,6 +576,7 @@ const en: LaunchCopy = {
     { id: 'retail', n: 'Wholesale and retail', line: 'Stock that moves, customers who return' },
     { id: 'perfume', n: 'Perfume houses', line: 'Your scent in the right hands, the effect in numbers' },
     { id: 'jewellery', n: 'Gold and jewellery', line: 'She tries it on before she buys it' },
+    { id: 'agencies', n: 'Marketing agencies', line: 'A tech team under your name, and clients who renew' },
     { id: 'law', n: 'Law firms', line: 'Your time for cases, not for calls' },
     { id: 'tools', n: 'Tools and calculators', line: 'Work it out yourself, free' },
   ],
@@ -887,6 +927,44 @@ const en: LaunchCopy = {
         budgets: ['Under 10,000 SAR', '10,000 – 30,000 SAR', '30,000 – 100,000 SAR', 'Over 100,000 SAR'],
       },
       cta: 'Let us see your pieces',
+    },
+    agencies: {
+      id: 'agencies',
+      eyebrow: 'Marketing and advertising agencies',
+      title: ['Clients don’t buy likes', 'they buy a result they can see'],
+      lede: 'We become your tech department behind the scenes, tie your work to your client’s sales, and take production and revisions off your plate. Your client stays your client',
+      gainsK: 'Our solutions for marketing agencies',
+      gains: [
+        { t: 'The client who leaves after month three', b: 'The client sees likes and wants sales. A board that ties the ad to the lead to the sale, and a monthly report in the decision maker’s language' },
+        { t: '"The leads are bad"', b: 'The lead arrives, nobody answers, and you take the blame. Instant WhatsApp reply, qualification and call tracking show exactly where the customer is lost' },
+        { t: 'The client asks for what you don’t offer', b: 'A website, an app, automation or a 3D experience, and you decline or hand it to someone else. We become your tech team behind the scenes under your agency’s name, and the client stays yours' },
+        { t: 'Revisions that never end', b: 'Rounds of changes on one design eat the week. An approval portal with notes in place, and an AI production line that delivers alternatives in hours' },
+        { t: 'The retainer that eats your margin', b: 'Hours grow and the fee stays the same. Profit per client in front of you every week, and clear scope limits before work grows unpaid' },
+        { t: 'The pitch you lose after two weeks of work', b: 'You work hard on the pitch and it goes elsewhere. We join you with a gap reading of the client and a live prototype before the meeting, so the pitch is about their result, not about you' },
+      ],
+      stepsK: 'How we work',
+      steps: [
+        { t: 'A free reading', b: 'We read two of your client accounts and show you where the result is lost' },
+        { t: 'We set the base', b: 'Tracking, the board and replies to leads' },
+        { t: 'We run and measure', b: 'Every week: leads, sales, hours and margin' },
+        { t: 'We grow with you', b: 'Tech under your name for all your clients' },
+      ],
+      partner: {
+        k: 'Agency partnership',
+        t: 'KON behind your brand',
+        b: 'Sell websites, apps, automation and 3D experiences to your clients under your agency’s name. We deliver behind the scenes, with pricing agreed in writing',
+        list: ['NDA, and we never contact your clients', 'Trade pricing that keeps your margin', 'A ready tech team without hiring'],
+      },
+      rules: ['Any influencer ad runs with a valid Mawthooq licence', 'Your data and your clients’ data are protected under the Personal Data Protection Law', 'We contact your clients directly only when you ask'],
+      tools: { sector: 'all', cta: 'Tools for every business' },
+      waitlist: {
+        k: 'Waitlist',
+        t: 'Save your place in the first group',
+        b: 'Tell us about your agency, your priority and budget, and we’ll come back with a plan that fits',
+        interests: ['Clients who renew', 'Leads that turn into sales', 'A tech team under my name', 'Faster production'],
+        budgets: ['Under SAR 5,000 a month', 'SAR 5,000 – 15,000', 'SAR 15,000 – 40,000', 'Over SAR 40,000'],
+      },
+      cta: 'Let’s look at your agency',
     },
     law: {
       id: 'law',
