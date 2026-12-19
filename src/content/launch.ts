@@ -3,7 +3,7 @@
 // no Arabic full stop at the end of display lines. Nothing here promises a feature KON doesn't
 // deliver; tools that exist are linked, everything else is a service KON builds and runs.
 
-export type DoorId = 'realestate' | 'investors' | 'companies' | 'people' | 'founders' | 'restaurants' | 'clinics' | 'salons' | 'factories' | 'retail' | 'perfume' | 'jewellery' | 'law' | 'tools'
+export type DoorId = 'realestate' | 'investors' | 'companies' | 'people' | 'founders' | 'restaurants' | 'clinics' | 'salons' | 'nurseries' | 'factories' | 'retail' | 'perfume' | 'jewellery' | 'law' | 'tools'
 
 export interface Door {
   id: DoorId
@@ -83,6 +83,7 @@ const ar: LaunchCopy = {
     { id: 'restaurants', n: 'المطاعم والكافيهات', line: 'إعلانات بالقطعة، منيو ثلاثي الأبعاد، وأرقام التوصيل' },
     { id: 'clinics', n: 'العيادات ومراكز التجميل', line: 'مراجع يرجع، وواتساب يشتغل لحاله' },
     { id: 'salons', n: 'الصالونات والأندية', line: 'للسيدات: موقعك، حجوزاتك، وعميلات يرجعون' },
+    { id: 'nurseries', n: 'الحضانات ورعاية الأطفال', line: 'مقاعد ممتلئة، وأم مطمئنة طول اليوم' },
     { id: 'factories', n: 'المصانع', line: 'إنتاج أكثر من نفس الآلات' },
     { id: 'retail', n: 'الجملة والتجزئة', line: 'بضاعة تتحرك، وعملاء يرجعون' },
     { id: 'perfume', n: 'شركات العطور', line: 'عطرك في اليد الصح، والأثر بالأرقام' },
@@ -293,6 +294,44 @@ const ar: LaunchCopy = {
       },
       cta: 'خلّنا نشوف عيادتك',
     },
+    nurseries: {
+      id: 'nurseries',
+      eyebrow: 'الحضانات ومراكز ضيافة الأطفال',
+      title: ['الأم تختار بقلبها', 'بس تبحث بجوالها'],
+      lede: 'نخلّي مركزك يوصل للأم من أول بحث، ونطمّنها طول اليوم، ونجهّزك للضوابط الجديدة، ونوصّلك بكوادر سعودية جاهزة',
+      gainsK: 'حلولنا للحضانات ومراكز الضيافة',
+      gains: [
+        { t: 'مقاعد ممتلئة', b: 'ملف قوقل مرتب، تقييمات تكبر، وصفحة حجز زيارة توضّح للأم كم تدفع بعد دعم قرة' },
+        { t: 'رد ما يتأخر', b: 'واتساب يرد بالعربي في دقيقة ويحجز الزيارة، حتى بعد الدوام' },
+        { t: 'عين الأم', b: 'تقرير يومي للأهل عن الأكل والنوم والنشاط، وحضور وانصراف واستلام آمن ودفع الرسوم' },
+        { t: 'جاهزية الضوابط', b: 'نراجع معك الكاميرات والمساحة ونسب المسؤولات وسياسات حماية الطفل، ونرتب خطة واضحة قبل نهاية المهلة' },
+        { t: 'كوادر سعودية', b: 'مربيات سعوديات مرشّحات ومقيّمات من حاضنة مواهب كُن، قريبات من مركزك' },
+        { t: 'محتوى بلا وجوه أطفال', b: 'صور وفيديو بالذكاء الاصطناعي تعكس مكانك، وخصوصية الأطفال محفوظة' },
+      ],
+      stepsK: 'وشلون نشتغل',
+      steps: [
+        { t: 'قراءة مجانية', b: 'نوصل لمركزك مثل أي أم، ونعطيك الأرقام كما هي' },
+        { t: 'نرتّب الأساس', b: 'قوقل والصفحة والواتساب ودعم قرة' },
+        { t: 'نشغّل ونقيس', b: 'كل أسبوع: زيارات وتسجيلات وسرعة رد' },
+        { t: 'نكبر معك', b: 'عين الأم، الكوادر، والفرع الجاي' },
+      ],
+      partner: {
+        k: 'لجهات العمل والمطورين',
+        t: 'حضانة داخل مقر العمل أو المشروع',
+        b: 'نقيس احتياج موظفاتك أو سكان مشروعك، ونختار مشغّل مرخص، ونربط دعم قرة للمؤهلات، وأنت ما تشغّل شي بنفسك',
+        list: ['دراسة احتياج ونموذج مالي', 'اختيار مشغّل مرخص', 'وين نفتح: خريطة الطلب في الأحياء'],
+      },
+      rules: ['صورة أي طفل ما تنشر إلا بموافقة مكتوبة من ولي أمره', 'بيانات الأطفال والأهالي محمية حسب نظام حماية البيانات الشخصية', 'الترخيص والتصنيف ودعم قرة قرارها للجهات الرسمية، ودورنا التجهيز'],
+      tools: { sector: 'all', cta: 'أدوات لكل الأعمال' },
+      waitlist: {
+        k: 'قائمة الانتظار',
+        t: 'احجز مكانك في أول دفعة',
+        b: 'عرّفنا بمركزك وأولويتك وميزانيتك، ونرجع لك بخطة تناسبها',
+        interests: ['مقاعد ممتلئة', 'عين الأم', 'جاهزية الضوابط', 'كوادر سعودية'],
+        budgets: ['أقل من 1,500 ريال شهريًا', '1,500 – 4,000 ريال', '4,000 – 10,000 ريال', 'أكثر من 10,000 ريال'],
+      },
+      cta: 'خلّنا نشوف مركزك',
+    },
     factories: {
       id: 'factories',
       eyebrow: 'المصانع',
@@ -485,6 +524,7 @@ const en: LaunchCopy = {
     { id: 'restaurants', n: 'Restaurants and cafés', line: 'Ads by the piece, a 3D menu, and delivery numbers' },
     { id: 'clinics', n: 'Clinics and beauty centres', line: 'Patients who return, WhatsApp that runs itself' },
     { id: 'salons', n: 'Salons and gyms', line: 'For women: your own site, your bookings, clients who return' },
+    { id: 'nurseries', n: 'Nurseries and childcare', line: 'Full places, and a mother at ease all day' },
     { id: 'factories', n: 'Factories', line: 'More output from the same machines' },
     { id: 'retail', n: 'Wholesale and retail', line: 'Stock that moves, customers who return' },
     { id: 'perfume', n: 'Perfume houses', line: 'Your scent in the right hands, the effect in numbers' },
@@ -694,6 +734,44 @@ const en: LaunchCopy = {
         budgets: ['Under 3,000 SAR a month', '3,000 – 8,000 SAR', '8,000 – 20,000 SAR', 'Over 20,000 SAR'],
       },
       cta: 'Let us see your clinic',
+    },
+    nurseries: {
+      id: 'nurseries',
+      eyebrow: 'Nurseries and childcare centres',
+      title: ['A mother chooses with her heart', 'but she searches on her phone'],
+      lede: 'We help mothers find your centre from the first search, keep them at ease all day, prepare you for the new rules, and connect you with ready Saudi caregivers',
+      gainsK: 'Our solutions for nurseries and childcare centres',
+      gains: [
+        { t: 'Full places', b: 'A tidy Google profile, growing reviews, and a visit booking page that shows what a mother pays after Qurrah support' },
+        { t: 'Replies that never wait', b: 'WhatsApp answers in Arabic within a minute and books the visit, even after hours' },
+        { t: 'A mother’s eye', b: 'A daily report on meals, naps and activities, safe check-in and pickup, and fee payments' },
+        { t: 'Ready for the new rules', b: 'We review cameras, space, caregiver ratios and child protection policies with you, and lay out a clear plan before the deadline' },
+        { t: 'Saudi caregivers', b: 'Shortlisted, assessed Saudi caregivers from the KON talent incubator, close to your centre' },
+        { t: 'Content without children’s faces', b: 'AI photos and video that reflect your place while children’s privacy stays protected' },
+      ],
+      stepsK: 'How we work',
+      steps: [
+        { t: 'A free reading', b: 'We reach your centre the way any mother would, and give you the numbers as they are' },
+        { t: 'We set the base', b: 'Google, the page, WhatsApp and Qurrah support' },
+        { t: 'We run and measure', b: 'Every week: visits, enrolments and reply speed' },
+        { t: 'We grow with you', b: 'A mother’s eye, caregivers, and your next branch' },
+      ],
+      partner: {
+        k: 'For employers and developers',
+        t: 'A nursery inside your workplace or project',
+        b: 'We measure what your employees or residents need, choose a licensed operator, and connect Qurrah support for those who qualify. You run nothing yourself',
+        list: ['Needs study and financial model', 'Choosing a licensed operator', 'Where to open: a demand map by district'],
+      },
+      rules: ['No child’s photo is published without written consent from a guardian', 'Children’s and parents’ data is protected under the Personal Data Protection Law', 'Licences, ratings and Qurrah support are decided by the official bodies. Our part is getting you ready'],
+      tools: { sector: 'all', cta: 'Tools for every business' },
+      waitlist: {
+        k: 'Waitlist',
+        t: 'Save your place in the first group',
+        b: 'Tell us about your centre, your priority and budget, and we’ll come back with a plan that fits',
+        interests: ['Full places', 'A mother’s eye', 'Ready for the new rules', 'Saudi caregivers'],
+        budgets: ['Under SAR 1,500 a month', 'SAR 1,500 – 4,000', 'SAR 4,000 – 10,000', 'Over SAR 10,000'],
+      },
+      cta: 'Let’s look at your centre',
     },
     factories: {
       id: 'factories',
