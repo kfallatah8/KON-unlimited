@@ -213,7 +213,7 @@ const tryon = (() => {
   let srcW = 1280, srcH = 720, W = 1, H = 1, sc = 1, ox = 0, oy = 0;
   function layout() {
     W = stage.clientWidth; H = stage.clientHeight;
-    sc = Math.max(W / srcW, H / srcH);
+    sc = mode === 'photo' ? Math.min(W / srcW, H / srcH) : Math.max(W / srcW, H / srcH);
     ox = (W - srcW * sc) / 2; oy = (H - srcH * sc) / 2;
     renderer.setSize(W, H, false);
     cam.aspect = W / H; cam.fov = FOV; cam.updateProjectionMatrix();
