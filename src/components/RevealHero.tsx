@@ -92,13 +92,13 @@ function HeroPhoto({ label, r }: { label: string; r: RevealCopy['hero'] }) {
   }, [])
   // the coal reforms around the diamond once, then the 4K still takes over
   const vid = useRef<HTMLVideoElement>(null)
-  const [morph, setMorph] = useState(false)
+  // round 30: the intro's first frame is in the prerendered page, so it is the first thing that paints
+  // (a 9 KB image), instead of waiting for the script; the still stays hidden under it until the end
+  const [morph, setMorph] = useState(true)
   const [done, setDone] = useState(false)
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    if (c?.saveData) return
-    setMorph(true)
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || c?.saveData) setMorph(false)
   }, [])
   useEffect(() => {
     const v = vid.current
@@ -119,11 +119,14 @@ function HeroPhoto({ label, r }: { label: string; r: RevealCopy['hero'] }) {
     <div ref={ref} className={'hx-media' + (morph && !done ? ' is-morph' : '')} role="img" aria-label={label}>
       <picture>
         <source type="image/avif" srcSet="/hero/desk-1920.avif 1920w, /hero/desk-2880.avif 2880w, /hero/desk-3840.avif 3840w" sizes="(max-width: 700px) 270vw, 100vw" />
-        <img src="/hero/desk-1920.webp" srcSet="/hero/desk-1920.webp 1920w, /hero/desk-2880.webp 2880w, /hero/desk-3840.webp 3840w" sizes="(max-width: 700px) 270vw, 100vw" alt="" fetchPriority="high" decoding="async" width={3840} height={2160} />
+        <img src="/hero/desk-1920.webp" srcSet="/hero/desk-1920.webp 1920w, /hero/desk-2880.webp 2880w, /hero/desk-3840.webp 3840w" sizes="(max-width: 700px) 270vw, 100vw" alt="" fetchPriority={morph ? 'low' : 'high'} decoding="async" width={3840} height={2160} />
       </picture>
       {morph && (
-        <video ref={vid} className={'hx-vid' + (done ? ' is-done' : '')} muted playsInline preload="auto" poster="/hero/morph-poster.webp" aria-hidden="true" tabIndex={-1}
+        <video ref={vid} className={'hx-vid' + (done ? ' is-done' : '')} muted playsInline preload="none" poster="/hero/morph-poster.webp" aria-hidden="true" tabIndex={-1}
           onEnded={() => setDone(true)} onError={() => setDone(true)}>
+          {/* round 30: phones get a square crop of the same film (the only part a phone shows), half the bytes */}
+          <source src="/hero/morph-s.webm" type="video/webm" media="(max-width: 700px)" />
+          <source src="/hero/morph-s.mp4" type="video/mp4" media="(max-width: 700px)" />
           <source src="/hero/morph.webm" type="video/webm" />
           <source src="/hero/morph.mp4" type="video/mp4" />
         </video>
