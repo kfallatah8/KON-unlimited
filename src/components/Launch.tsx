@@ -176,6 +176,17 @@ function Rules({ list }: { list: string[] }) {
 }
 
 /** One solution page: what changes for you, how we go, and the related tools. */
+/** Round 36 (khalid: "in each sector highlight a حل مميز with a soft subtle glow"): the one solution
+ *  per sector that best shows what KON does there. It leads the list and carries a quiet glow. */
+const STAR: Partial<Record<string, number>> = {
+  realestate: 4, investors: 3, companies: 1, people: 3, founders: 0, salons: 0, restaurants: 1,
+  clinics: 1, nurseries: 2, factories: 0, retail: 0, perfume: 0, jewellery: 2, law: 1,
+}
+function starFirst<T>(list: T[], star?: number): [T, boolean][] {
+  const all = list.map((g, i) => [g, i === star] as [T, boolean])
+  return star == null || star >= list.length ? all : [all[star], ...all.filter((_, i) => i !== star)]
+}
+
 export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
   const l = useLaunch()
   const p: DP = l.pages[id]
@@ -206,8 +217,9 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
                   <h2 id="sol-title" className="rv-h2">{p.gainsK}</h2>
                 </header>
                 <ol className="lx-sol-grid">
-                  {p.gains.map((g, k) => (
-                    <li key={g.t} className="lx-sol-card" data-reveal style={{ transitionDelay: `${(k % 3) * 70}ms` }}>
+                  {starFirst(p.gains, STAR[id]).map(([g, star], k) => (
+                    <li key={g.t} className={'lx-sol-card' + (star ? ' is-star' : '')} data-reveal style={{ transitionDelay: `${(k % 3) * 70}ms` }}>
+                      {star && <span className="lx-sol-star">{lang === 'ar' ? 'حل مميز' : 'Signature solution'}</span>}
                       <span className="lx-sol-n" dir="ltr">{pad(k + 1)}</span>
                       <h3>{g.t}</h3>
                       <p>{g.b}</p>

@@ -138,3 +138,28 @@ html body main .start-offer .offer-list li {
 }
 html body main .start-offer .li-check { display: none !important; }
 html body main .start-offer .offer-list li::before { content: ''; flex: none; width: 0.9rem; height: 1px; background: var(--lx-brass); opacity: 0.8; }
+
+/* Round 36b: «حل مميز», one per sector. A warm light from within, a brass hairline and a slow
+   breath, nothing louder than that */
+.lx-sol-card.is-star {
+  position: relative; isolation: isolate;
+  border-color: rgba(185, 165, 122, 0.32) !important;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(220, 196, 140, 0.075), transparent 62%),
+    var(--gl-bg) !important;
+  box-shadow: 0 0 0 1px rgba(185, 165, 122, 0.06), 0 0 42px -12px rgba(214, 188, 130, 0.22), var(--gl-sh) !important;
+}
+.lx-sol-card.is-star::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; z-index: -1; pointer-events: none;
+  box-shadow: 0 0 60px -14px rgba(214, 188, 130, 0.28);
+  opacity: 0.55; animation: solStar 6.5s ease-in-out infinite;
+}
+@keyframes solStar { 50% { opacity: 1; } }
+.lx-sol-star {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem;
+  font-size: 0.74rem; letter-spacing: 0.06em; color: var(--lx-brass);
+}
+.lx-sol-star::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #d9c48f; box-shadow: 0 0 10px 2px rgba(217, 196, 143, 0.45); }
+.lx-sol-card.is-star h3 { color: #f1ebdc !important; }
+.lx-sol-card.is-star .lx-sol-n { color: var(--lx-brass) !important; border-color: rgba(185, 165, 122, 0.4) !important; }
+@media (prefers-reduced-motion: reduce) { .lx-sol-card.is-star::before { animation: none; opacity: 0.8; } }
