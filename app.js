@@ -21,7 +21,7 @@ const A = window.A = {
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2400); }
 function track(ev, p) { try { const k = 'atlas.ev'; const o = JSON.parse(localStorage.getItem(k) || '{}'); o[ev] = (o[ev] || 0) + 1; localStorage.setItem(k, JSON.stringify(o)); } catch (e) { } if (window.posthog) posthog.capture(ev, p); }
 function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('atlas.' + k) || 'null'); localStorage.setItem('atlas.' + k, JSON.stringify(v)); } catch (e) { return null; } }
-function linkFor(id, rep) { return location.origin + location.pathname + '#' + (rep ? 'r=' : 'p=') + id; }
+function linkFor(id, rep) { return location.origin + location.pathname + (window.Daily && Daily.code ? '?s=' + Daily.code : '') + '#' + (rep ? 'r=' : 'p=') + id; }
 async function copy(txt, msg) { try { await navigator.clipboard.writeText(txt); toast(msg || 'تم النسخ'); } catch (e) { prompt('انسخ:', txt); } }
 function ppmLabel(p) { return fmt(p.price) + ' ر.س/م²'; }
 function walk(m) { return Math.max(1, Math.round(m / 80)); }
@@ -213,12 +213,12 @@ function applyFilters(silent) {
   if (!silent && A.tab === 'explore' && !A.selected) renderExplore();
 }
 function filtersActive() { const f = A.f; return f.status !== 'all' || f.usage !== 'all' || f.corner || f.north || f.west || f.street20 || f.park || f.mosque || f.partner || f.install || f.maxTotal || f.minArea || f.maxPpm || f.fav; }
-function resetFilters() { Object.assign(A.f, { status: 'all', usage: 'all', corner: false, north: false, west: false, street20: false, park: false, mosque: false, partner: false, install: false, maxTotal: 0, minArea: 0, maxPpm: 0, fav: false }); $('#q').value = ''; applyFilters(); }
+function resetFilters() { A.lastQ = ''; Object.assign(A.f, { status: 'all', usage: 'all', corner: false, north: false, west: false, street20: false, park: false, mosque: false, partner: false, install: false, maxTotal: 0, minArea: 0, maxPpm: 0, fav: false }); $('#q').value = ''; applyFilters(); }
 
 /* ---------- smart search (Arabic NL → filters) ---------- */
 function normalizeAr(s) { return s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/ـ/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase(); }
 function numUnit(n, u) { let v = parseFloat(String(n).replace(/,/g, '')); if (/مليون|مليو|m/.test(u || '')) v *= 1e6; else if (/الف|k/.test(u || '')) v *= 1e3; else if (v < 50) v *= 1e6; else if (v < 5000) v *= 1e3; return v; }
-function smartSearch(raw) {
+function parseQuery(raw) {
   let s = normalizeAr(raw); s = s.replace(/مليونين/g, '2 مليون').replace(/(نص|نصف) مليون/g, '0.5 مليون').replace(/(تحت|اقل من|ما يتجاوز|حدود|بحدود|ميزانيتي|ميزانيه|الي)\s+(مليون|الف)/g, '$1 1 $2'); const f = A.f; resetFiltersSilent(); f.status = /مباع|محجوز|الكل/.test(s) ? 'all' : 'available';
   if (/زاوي|ركني|زاويه|راس/.test(s)) f.corner = true;
   if (/شمال/.test(s)) f.north = true;
@@ -234,6 +234,10 @@ function smartSearch(raw) {
   m = s.match(/(تحت|اقل من|ما يتجاوز|حدود|بحدود|ميزانيتي|ميزانيه|الي|إلى|ب)\s*(\d[\d.,]*)\s*(مليون|الف|k|m)?/);
   if (m && !f.maxPpm) f.maxTotal = numUnit(m[2], m[3]);
   m = s.match(/(\d{3,4})\s*(م2|م²|متر|م\b)/); if (m && !/للمتر|المتر/.test(s)) f.minArea = Math.round(+m[1] * 0.92);
+}
+function queryIds(raw) { const keep = Object.assign({}, A.f); parseQuery(raw); const ids = A.plots.filter(passes).map(p => p.id); Object.assign(A.f, keep); return ids; }
+function smartSearch(raw) {
+  parseQuery(raw); A.lastQ = raw;
   applyFilters(); track('smart_search', { q: raw });
   A.tab = 'explore'; A.selected = null; render();
   const n = A.visible.length; toast(n ? `وجدنا ${n} قطعة تناسب طلبك` : 'ما فيه قطعة تطابق كل الشروط، خفّف شرط واحد');
@@ -343,7 +347,7 @@ function renderExplore() {
       <div class="kpi"><b>${N(fmt(A.avgPpm))}</b><span>متوسط ر.س/م² سكني</span></div>
       <div class="kpi g"><b>${N(money(minT))}</b><span>أقل سعر قطعة</span></div>
     </div>
-    ${filtersActive() ? `<div class="sec"><div class="sec-t"><span>النتائج: ${N(list.length)} قطعة</span><button class="chip x" id="clearF">مسح الفلاتر ✕</button></div></div>` : ''}
+    ${filtersActive() ? `<div class="sec"><div class="sec-t"><span>النتائج: ${N(list.length)} قطعة</span>${A.lastQ ? `<button class="chip" id="saveQ">${window.Daily && Daily.saved(A.lastQ) ? "محفوظ ✓" : "☆ احفظ البحث"}</button>` : ""}<button class="chip x" id="clearF">مسح الفلاتر ✕</button></div></div>` : ''}
     <div class="sec"><div class="sec-t">فلترة سريعة</div>${chipsHTML()}</div>
     <div class="sec"><div class="sec-t">الاستخدام</div><div class="chips">
       ${['all', 'سكني', 'سكني تجاري', 'تجاري'].map(u => `<button class="chip ${f.usage === u ? 'on' : ''}" data-us="${u}">${u === 'all' ? 'الكل' : u}</button>`).join('')}</div></div>
