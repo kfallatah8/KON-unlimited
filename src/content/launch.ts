@@ -64,10 +64,11 @@ const ar: LaunchCopy = {
   doorsLede: 'اختر الباب اللي يشبه يومك',
   doorsNav: 'الحلول',
   nav: [
-    { href: '#offer', label: 'العمل معنا' },
-    { href: '#work', label: 'أعمالنا' },
     { href: '#approach', label: 'طريقتنا' },
+    { href: '#work', label: 'أعمالنا' },
     { href: '#team', label: 'الفريق' },
+    { href: '#talent', label: 'المواهب' },
+    { href: '#offer', label: 'العمل معنا' },
     { href: '#founder', label: 'المؤسس' },
   ],
   more: [
@@ -505,10 +506,11 @@ const en: LaunchCopy = {
   doorsLede: 'Pick the door that looks like your day',
   doorsNav: 'Solutions',
   nav: [
-    { href: '#offer', label: 'Work with us' },
-    { href: '#work', label: 'Work' },
     { href: '#approach', label: 'Approach' },
+    { href: '#work', label: 'Work' },
     { href: '#team', label: 'Team' },
+    { href: '#talent', label: 'Talent' },
+    { href: '#offer', label: 'Work with us' },
     { href: '#founder', label: 'Founder' },
   ],
   more: [

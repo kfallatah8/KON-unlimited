@@ -231,3 +231,40 @@ export function RevealFinale() {
     </section>
   )
 }
+
+/* Round 34: KON Talent on the home page. People come after the team: the bench that staffs
+   our work. Two quiet doors (talent / companies) into the existing #/talent flow. */
+export function RevealTalent() {
+  const m = useContent().more
+  const lang = useStore((s) => s.lang)
+  const ar = lang === 'ar'
+  const plain = (t: string) => t.replace(/\*\*/g, '')
+  const steps = ar
+    ? ['نقرأ طريقة تفكيرك', 'نختبرها على فرصة تناسبك', 'نوصلك بالمكان اللي يليق فيك']
+    : ['We read the way you think', 'We test it on an opportunity that fits', 'We place you where you add the most']
+  return (
+    <section id="talent" className="band rv-talent" aria-labelledby="talent-title">
+      <div className="wrap">
+        <header className="rv-head" data-reveal>
+          <p className="rv-eyebrow">{ar ? 'حاضنة مواهب كُن' : 'KON Talent'}</p>
+          <h2 id="talent-title" className="rv-h2">{m.title}</h2>
+          {m.lede && <p className="rv-lede">{plain(m.lede)}</p>}
+        </header>
+        <ol className="tl-steps" data-reveal>
+          {steps.map((s, i) => <li key={s}><i aria-hidden="true">{i + 1}</i><span>{s}</span></li>)}
+        </ol>
+        <div className="tl-doors">
+          {m.items.map((it) => (
+            <a key={it.side} href={it.href} className="tl-door" data-reveal
+              onClick={() => { (window as unknown as { __konTalentSide?: string }).__konTalentSide = it.side; posthog.capture('talent_door', { side: it.side }) }}>
+              <span className="tl-k">{it.k}</span>
+              <h3>{it.title}</h3>
+              <p>{plain(it.body)}</p>
+              <span className="tl-cta">{it.cta} <i aria-hidden="true">{ar ? '←' : '→'}</i></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
