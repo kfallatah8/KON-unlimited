@@ -1455,3 +1455,8 @@ html body .mobile-menu .mm-doors a {
 }
 html body .mobile-menu a:active, html body .mobile-menu a:hover { color: var(--lx-champ, #8cc9bd) !important; }
 @media (prefers-reduced-motion: reduce) { html body .mobile-menu { animation: none; } }
+
+/* ---------- Nurseries door (2026-12-19): 15 doors, so on two-column layouts the last door spans both columns ---------- */
+@media (max-width: 1100px) {
+  html body .lx-door-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
