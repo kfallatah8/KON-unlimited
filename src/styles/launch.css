@@ -1524,3 +1524,10 @@ html body .mobile-menu a:active, html body .mobile-menu a:hover { color: var(--l
 .rv-talent .tl-door { align-items: center; text-align: center; }
 .rv-talent .tl-door p { max-width: 30rem; }
 @media (max-width: 700px) { .rv-talent .tl-steps { width: fit-content; max-width: 100%; } }
+
+/* Round 35 (khalid: the diamond still felt heavy on his iPhone): on touch screens the live canvas
+   is drawn without a CSS mask. Its own black pool already fades out softly, and a mask over a canvas
+   that changes every frame makes Safari recomposite it the slow way. */
+@media (pointer: coarse) {
+  .hx-gem { -webkit-mask-image: none; mask-image: none; }
+}

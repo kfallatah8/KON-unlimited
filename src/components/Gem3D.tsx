@@ -38,7 +38,7 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
       }
       let s = size()
       let view: ReturnType<typeof mod.createGem>
-      try { view = mod.createGem(c, { bounces: coarse ? 4 : 6, w: s.w, h: s.h }) } catch { return }
+      try { view = mod.createGem(c, { bounces: coarse ? 4 : 6, w: s.w, h: s.h, cube: /[?&]gemraw/.test(location.search) ? 0 : coarse ? 384 : 512 }) } catch { return }
 
       // the stone's box on screen (object-fit contain on desktop, cover on phones, like the still)
       const hit = document.createElement('div'); hit.className = 'hx-grab'; hit.setAttribute('aria-hidden', 'true')
@@ -59,7 +59,10 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
       const Z = new THREE.Vector3(0, 0, 1), X = new THREE.Vector3(1, 0, 0)
       let vy = IDLE, vx = 0, tiltX = 0, hoverX = 0, hoverY = 0, glow = 0, last = 0
       let drag: { id: number; x: number; y: number; t: number; moved: number } | null = null
-      let seen = true, interacted = false, odd = false
+      let seen = true, interacted = false
+      // round 35: the finger's movement is gathered between frames and applied in the frame itself,
+      // and its speed is smoothed over several events, so a swipe glides instead of stepping
+      let pdx = 0, pdy = 0, svx = 0, svy = 0
       const mark = () => { if (!interacted) { interacted = true; setTouched(true) } }
       const rot = (axis: InstanceType<typeof THREE.Vector3>, a: number) => { qTmp.setFromAxisAngle(axis, a); q.premultiply(qTmp) }
 
@@ -67,7 +70,11 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
         raf = 0
         if (dead) return
         const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now
-        if (!drag) {
+        if (drag) {
+          const k = 0.0105
+          if (pdx || pdy) { rot(Z, pdx * k); rot(X, -pdy * k); tiltX -= pdy * k; pdx = 0; pdy = 0 }
+          vy = svy; vx = svx
+        } else {
           vy += (IDLE - vy) * (1 - Math.exp(-dt * 1.1))
           vx *= Math.exp(-dt * 2.2)
           rot(Z, vy * dt); rot(X, vx * dt); tiltX += vx * dt
@@ -79,21 +86,22 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
         const lean = new THREE.Quaternion().setFromEuler(new THREE.Euler(-hoverY * 0.12, 0, hoverX * 0.12))
         view.setRotation(lean.multiply(q.clone()))
         view.setGlow(glow)
-        // round 30: on phones, while nobody touches it, 30 frames a second is plenty for a slow turn
-        odd = !odd
-        if (!(coarse && !drag && odd && glow < 0.02 && Math.abs(vx) < 0.05)) view.render()
+        // round 35: every frame is drawn (round 30 skipped every other one on phones, which in Low Power
+        // Mode, where iPhones run at 30 frames a second, left the turn at 15)
+        view.render()
         if (seen && !document.hidden) raf = requestAnimationFrame(frame)
       }
       const kick = () => { if (!raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(frame) } }
 
-      const onDown = (e: PointerEvent) => { drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 }; hit.setPointerCapture?.(e.pointerId); hit.classList.add('is-grab') }
+      const onDown = (e: PointerEvent) => { pdx = 0; pdy = 0; svx = 0; svy = vy * 0.5; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 }; hit.setPointerCapture?.(e.pointerId); hit.classList.add('is-grab') }
       const onMove = (e: PointerEvent) => {
         if (drag && e.pointerId === drag.id) {
           const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dts = Math.max(0.008, (now - drag.t) / 1000)
           drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; drag.t = now
           const k = 0.0105
-          rot(Z, dx * k); rot(X, -dy * k); tiltX -= dy * k
-          vy = THREE.MathUtils.clamp(dx * k / dts, -7, 7); vx = THREE.MathUtils.clamp(-dy * k / dts, -7, 7)
+          pdx += dx; pdy += dy
+          const a = 1 - Math.exp(-dts * 18)
+          svy += (THREE.MathUtils.clamp(dx * k / dts, -7, 7) - svy) * a; svx += (THREE.MathUtils.clamp(-dy * k / dts, -7, 7) - svx) * a
           if (drag.moved > 6) mark()
           kick(); return
         }
@@ -105,6 +113,10 @@ export function Gem3D({ start, hint, hintTouch }: { start: boolean; hint: string
       const onUp = (e: PointerEvent) => {
         if (!drag || e.pointerId !== drag.id) return
         const tap = drag.moved < 6
+        // a finger that rested before lifting lets go gently, not with the speed of its last swipe
+        const still = Math.exp(-(performance.now() - drag.t) / 90)
+        if (pdx || pdy) { const k = 0.0105; rot(Z, pdx * k); rot(X, -pdy * k); tiltX -= pdy * k; pdx = 0; pdy = 0 }
+        vy = svy * still + IDLE * (1 - still); vx = svx * still
         drag = null; hit.classList.remove('is-grab')
         if (tap) { vy += 3.2; glow = 1; mark() }
         kick()

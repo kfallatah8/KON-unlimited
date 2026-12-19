@@ -29,21 +29,8 @@ void main() {
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }`
 
-const FRAG = /* glsl */ `
-precision highp float;
-in vec3 vPos;
-in vec3 vNrm;
-out vec4 outColor;
-uniform vec4 planes[64];
-uniform int count;
-uniform vec3 camObj;     // camera position in the stone's own space
-uniform mat3 toWorld;    // stone space -> world (the studio stays put while the stone turns)
-uniform float exposure;
-uniform float glow;      // 0..1, a soft breath of light used by the tap
+const STUDIO = /* glsl */ `
 #define PI 3.14159265
-const float IOR = 2.417;
-const float DISP = 0.03;
-
 float box(vec3 w, vec3 c, float rx, float ry) {      // soft rectangular light seen in direction c
   vec3 up = abs(c.z) > 0.95 ? vec3(1, 0, 0) : vec3(0, 0, 1);
   vec3 x = normalize(cross(up, c)), y = cross(c, x);
@@ -51,9 +38,8 @@ float box(vec3 w, vec3 c, float rx, float ry) {      // soft rectangular light s
   vec2 q = vec2(dot(w, x), dot(w, y)) / d;
   return smoothstep(rx, rx * 0.55, abs(q.x)) * smoothstep(ry, ry * 0.8, abs(q.y));
 }
-vec3 env(vec3 w, bool inner) {
-  // dome: only rays that travelled through the stone see it (like the Cycles still)
-  vec3 col = inner ? mix(vec3(0.004, 0.008, 0.009), vec3(0.62, 0.70, 0.70), smoothstep(-0.12, 0.62, w.z)) : vec3(0.0);
+vec3 lights(vec3 w) {
+  vec3 col = vec3(0.0);
   const vec3 WHITE = vec3(1.0, 0.98, 0.95), GOLD = vec3(1.0, 0.86, 0.66), TEAL = vec3(0.45, 1.0, 0.92);
   for (int i = 0; i < 12; i++) {
     float a = 2.0 * PI * float(i) / 12.0 + 0.2;
@@ -70,6 +56,35 @@ vec3 env(vec3 w, bool inner) {
   col += WHITE * box(w, normalize(vec3(0.0, -1.2, 4.55)), 0.04, 0.4) * 5.0;
   return col;
 }
+`
+
+const FRAG = /* glsl */ `
+precision highp float;
+in vec3 vPos;
+in vec3 vNrm;
+out vec4 outColor;
+uniform vec4 planes[64];
+uniform int count;
+uniform vec3 camObj;     // camera position in the stone's own space
+uniform mat3 toWorld;    // stone space -> world (the studio stays put while the stone turns)
+uniform float exposure;
+uniform float glow;      // 0..1, a soft breath of light used by the tap
+#ifdef BAKED
+uniform samplerCube studio;  // round 35: the strip lights baked once into a cube, one fetch instead of 17 lights
+#endif
+STUDIO_CODE
+vec3 env(vec3 w, bool inner) {
+  // dome: only rays that travelled through the stone see it (like the Cycles still)
+  vec3 col = inner ? mix(vec3(0.004, 0.008, 0.009), vec3(0.62, 0.70, 0.70), smoothstep(-0.12, 0.62, w.z)) : vec3(0.0);
+#ifdef BAKED
+  return col + texture(studio, w).rgb;
+#else
+  return col + lights(w);
+#endif
+}
+const float IOR = 2.417;
+const float DISP = 0.03;
+
 float fres(float c) { float f0 = 0.172; return f0 + (1.0 - f0) * pow(1.0 - clamp(c, 0.0, 1.0), 5.0); }
 
 void main() {
@@ -123,9 +138,10 @@ export type GemView = {
   resize: (w: number, h: number) => void
   dispose: () => void
   base: THREE.Quaternion
+  baked: boolean
 }
 
-export function createGem(canvas: HTMLCanvasElement, opts: { bounces: number; w: number; h: number }): GemView {
+export function createGem(canvas: HTMLCanvasElement, opts: { bounces: number; w: number; h: number; cube?: number }): GemView {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, premultipliedAlpha: false, powerPreference: 'high-performance' })
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace
   renderer.setClearColor(0x000000, 0)
@@ -154,10 +170,35 @@ export function createGem(canvas: HTMLCanvasElement, opts: { bounces: number; w:
   }
   while (planes.length < 64) planes.push(new THREE.Vector4(0, 0, 1, 1e3))
 
+  // Round 35: bake the studio's strip lights once into a cube map (HDR, half float). The stone then
+  // reads its light with one texture fetch per ray instead of adding up 17 lights, which is most of
+  // the shader's cost. If the GPU can't render to half float, the analytic studio stays.
+  let studio: THREE.WebGLCubeRenderTarget | null = null
+  try {
+    const gl = renderer.getContext() as WebGL2RenderingContext
+    const canHalf = renderer.capabilities.isWebGL2 && (renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'))
+    if (canHalf && gl && opts.cube !== 0) {
+      studio = new THREE.WebGLCubeRenderTarget(opts.cube ?? 512, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.NoColorSpace, depthBuffer: false })
+      const bakeScene = new THREE.Scene()
+      const bakeMat = new THREE.ShaderMaterial({
+        glslVersion: THREE.GLSL3, side: THREE.BackSide, depthTest: false, depthWrite: false,
+        vertexShader: 'out vec3 vDir; void main() { vDir = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }',
+        fragmentShader: 'precision highp float;\nin vec3 vDir;\nout vec4 outColor;\n' + STUDIO + '\nvoid main() { outColor = vec4(lights(normalize(vDir)), 1.0); }',
+      })
+      const bakeBox = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), bakeMat)
+      bakeScene.add(bakeBox)
+      const cc = new THREE.CubeCamera(0.1, 50, studio)
+      cc.update(renderer, bakeScene)
+      bakeBox.geometry.dispose(); bakeMat.dispose()
+      if (gl.getError() !== gl.NO_ERROR) { studio.dispose(); studio = null }
+    }
+  } catch { studio?.dispose(); studio = null }
+
   const mat = new THREE.ShaderMaterial({
-    glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG.replace('BOUNCES', String(opts.bounces)),
+    glslVersion: THREE.GLSL3, vertexShader: VERT, defines: studio ? { BAKED: '' } : {},
+    fragmentShader: FRAG.replace('BOUNCES', String(opts.bounces)).replace('STUDIO_CODE', STUDIO),
     uniforms: { planes: { value: planes }, count: { value: Math.min(64, planes.filter(p => p.w < 100).length) }, camObj: { value: new THREE.Vector3() },
-      toWorld: { value: new THREE.Matrix3() }, exposure: { value: 0.92 }, glow: { value: 0 } },
+      toWorld: { value: new THREE.Matrix3() }, exposure: { value: 0.92 }, glow: { value: 0 }, studio: { value: studio?.texture ?? null } },
   })
   const gem = new THREE.Mesh(geo, mat)
   gem.position.set(0, 0.02, 1.45)
@@ -184,6 +225,7 @@ export function createGem(canvas: HTMLCanvasElement, opts: { bounces: number; w:
     setGlow: (g) => { mat.uniforms.glow.value = g },
     render,
     resize: (w, h) => { renderer.setSize(w, h, false); cam.aspect = w / h; applyShift() },
-    dispose: () => { geo.dispose(); mat.dispose(); renderer.dispose() },
+    dispose: () => { geo.dispose(); mat.dispose(); studio?.dispose(); renderer.dispose() },
+    baked: !!studio,
   }
 }
