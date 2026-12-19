@@ -1,6 +1,7 @@
 // Round 19: the core offer. KON as the company's external development department, monthly.
 // Order follows the value equation: the dream outcome (title), the anchor (cost in-house vs KON),
 // what arrives every month, three sizes, then risk reversal (guarantee), the budget bonus and one CTA.
+import { useState } from 'react'
 import { offer } from '../content/offer'
 import { useStore } from '../state/store'
 import { posthog } from '../lib/posthog'
@@ -11,6 +12,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 export function Offer() {
   const lang = useStore((s) => s.lang)
   const o = offer[lang]
+  const [open, setOpen] = useState(-1)
   const go = (tier: string) => posthog.capture('home_offer_cta', { tier, lang })
   return (
     <section id="offer" className="band of" aria-labelledby="of-title">
@@ -25,14 +27,23 @@ export function Offer() {
         {/* Round 23: the in-house cost comparison (o.anchor) is kept in the copy but no longer shown: the page doesn't argue */}
         <div className="of-stack" data-reveal>
           <p className="of-k">{o.stackK}</p>
-          <ol>
-            {o.stack.map((s, k) => (
-              <li key={s.t}>
-                <span className="of-n" dir="ltr">{pad(k + 1)}</span>
-                <b>{s.t}</b>
-                <span>{s.b}</span>
-              </li>
-            ))}
+          {/* round 28 (khalid): each monthly item opens to a short brief, one at a time */}
+          <ol className="of-acc">
+            {o.stack.map((s, k) => {
+              const on = open === k
+              return (
+                <li key={s.t} className={on ? 'is-open' : undefined}>
+                  <button type="button" className="of-q" aria-expanded={on} aria-controls={`of-a-${k}`} id={`of-q-${k}`} onClick={() => setOpen(on ? -1 : k)}>
+                    <span className="of-n" dir="ltr">{pad(k + 1)}</span>
+                    <b>{s.t}</b>
+                    <i aria-hidden="true" />
+                  </button>
+                  <div className="of-a" id={`of-a-${k}`} role="region" aria-labelledby={`of-q-${k}`} inert={!on}>
+                    <div><p className="of-a-b">{s.b}</p><p>{s.more}</p></div>
+                  </div>
+                </li>
+              )
+            })}
           </ol>
         </div>
 
