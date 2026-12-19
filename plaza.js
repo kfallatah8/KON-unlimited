@@ -172,10 +172,21 @@ function cardHTML(u) {
     <div class="plz-acts"><a class="btn o s" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(wa)}">واتساب</a><button class="btn o s" data-copy="${esc(link)}">انسخ رابط الوحدة</button><button class="btn o s" data-face>شاهد الواجهة</button></div>`;
 }
 function paint() { if (!P) return; P.b.U.forEach(u => { u.pick.visible = P.tint || (P.sel === u.id); u.pick.material.opacity = u.dim && P.sel !== u.id ? 0.08 : P.sel === u.id ? 0.3 : 0.4; u.edge.visible = P.sel === u.id; }); P.dirty = true; }
-function render() { const el = P.el.querySelector('#plzBody'), u = P.sel && P.b.U.find(x => x.id === P.sel); el.innerHTML = u ? cardHTML(u) : panelHTML(); el.scrollTop = 0; paint(); }
+function render() { const el = P.el.querySelector('#plzBody'), u = P.sel && P.b.U.find(x => x.id === P.sel); el.innerHTML = u ? cardHTML(u) : panelHTML(); el.scrollTop = 0; paint(); head(); }
+function head() {
+  if (!P) return; const el = P.el, t = el.querySelector('#plzHt'); if (!t) return; const u = P.sel && P.b.U.find(x => x.id === P.sel), f = P.f;
+  const L = P.b.U.filter(x => x.status !== 'leased' && (f.st === 'all' || x.status === f.st) && (f.act === 'all' || x.act === f.act)).sort((a, b) => a.rent - b.rent);
+  t.textContent = u ? `وحدة ${u.id} · ${u.tenant || ACT[u.act]}` : `${L.length} وحدة للتأجير`;
+  el.querySelector('#plzHs').textContent = u ? `${u.status === 'leased' ? 'مؤجرة' : money(u.rent) + ' سنوياً'} · ${nf(u.area)} م²` : (P.snap ? 'اختر وحدة من القائمة أو اضغط عليها في المجسم' : 'اسحب للأعلى أو اختر وحدة من الشريط');
+  const qk = el.querySelector('#plzQuick'); qk.innerHTML = L.map(x => `<button class="plz-q${x.id === P.sel ? ' on' : ''}" data-u="${x.id}"><i class="plz-dot plz-${x.status}"></i><b>${x.id}</b><small>${nf(Math.round(x.rent / 1000))} ألف</small></button>`).join('');
+  const on = qk.querySelector('.on'); if (on) qk.scrollLeft = on.offsetLeft - qk.clientWidth / 2 + on.offsetWidth / 2;
+  el.querySelector('#plzTg').setAttribute('aria-expanded', P.snap ? 'true' : 'false');
+}
+function sheetH(i) { const el = P.el, pn = el.querySelector('.plz-panel'), H = el.clientHeight, pad = parseFloat(getComputedStyle(pn).paddingBottom) || 0; return [el.querySelector('#plzHead').offsetHeight + pad, Math.round(H * 0.52), Math.max(Math.round(H * 0.52), H - 148)][i]; }
+function snap(i) { if (!P) return; P.snap = i; P.el.dataset.snap = i; P.el.querySelector('.plz-panel').classList.remove('plz-drag'); head(); P.size(); }
 function fly(pos, tgt, ms = 1300) { P.tw = { p0: P.camera.position.clone(), t0: P.controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), ms }; }
 function face(u, ms) { const up = u.floor === 1, n = u.rot ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1), c = new THREE.Vector3(u.x, (up ? 5.6 : 0) + u.h / 2, u.z), dist = (MOB() ? 28 : 17) + u.w * 0.55; fly(c.clone().addScaledVector(n, dist).add(new THREE.Vector3(u.rot ? 0 : 5, up ? 5 : 4.5, u.rot ? 5 : 0)), c, ms); }
-function select(id, quiet) { const u = P.b.U.find(x => x.id === id); P.sel = u ? u.id : null; render(); if (u) { face(u); P.el.classList.remove('plz-fold'); P.size(); } if (!quiet) try { history.replaceState(null, '', u ? '#plaza=' + u.id : '#plaza'); } catch (e) {} try { window.track && u && track('plaza_unit', { id: u.id }); } catch (e) {} }
+function select(id, quiet) { const u = P.b.U.find(x => x.id === id); P.sel = u ? u.id : null; render(); if (u) { face(u); if (MOB() && !P.snap) snap(1); } if (!quiet) try { history.replaceState(null, '', u ? '#plaza=' + u.id : '#plaza'); } catch (e) {} try { window.track && u && track('plaza_unit', { id: u.id }); } catch (e) {} }
 const VIEWS = { hero: [[44, 34, 74], [-2, 3, -6]], front: [[-2, 13, 58], [-2, 5, -18]], top: [[-2, 128, 8], [-2, 0, -4]], west: [[36, 16, 4], [-30, 5, 1]] };
 
 let inMod = null;
@@ -201,7 +212,7 @@ export function open(unit) {
   const el = document.getElementById('plz') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'plz' })); el.className = 'v3d plz'; el.hidden = false; document.body.classList.add('v3d-on');
   el.innerHTML = `<canvas id="plzCanvas"></canvas>
     <div class="v3-top"><div class="v3-ttl glass"><b>${PLAZA.name} · معرض التأجير</b><span>${PLAZA.place} · نموذج تجريبي</span></div><button class="v3-x glass" id="plzX" aria-label="إغلاق">✕</button></div>
-    <aside class="plz-panel glass"><button class="plz-grip" id="plzGrip" aria-label="إظهار أو إخفاء القائمة"><i></i></button><div id="plzBody"></div></aside>
+    <aside class="plz-panel glass"><div class="plz-head" id="plzHead"><i class="plz-handle"></i><div class="plz-hrow"><div class="plz-ht"><b id="plzHt"></b><span id="plzHs"></span></div><button class="plz-tg" id="plzTg" aria-label="توسيع أو طي القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div><div class="plz-quick" id="plzQuick"></div></div><div id="plzBody"></div></aside>
     <div class="plz-inui" id="plzIn" hidden></div>
     <div class="plz-bar glass"><button class="chip on" data-v="hero">عام</button><button class="chip" data-v="front">الواجهة</button><button class="chip" data-v="west">الجناح الغربي</button><button class="chip" data-v="top">علوي</button><i></i><button class="chip" id="plzTint">ألوان الحالة</button><button class="chip" id="plzDims">الأبعاد والمساحات</button><button class="chip" id="plzEve">مساءً</button></div>`;
   const canvas = el.querySelector('#plzCanvas'), mob = MOB();
@@ -212,10 +223,12 @@ export function open(unit) {
   const hemi = new THREE.HemisphereLight(0xd6e6ff, 0xb9a686, 0.5); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 5); sun.castShadow = true; sun.shadow.mapSize.setScalar(mob ? 2048 : 4096); const sc = sun.shadow.camera; sc.left = -90; sc.right = 90; sc.top = 70; sc.bottom = -70; sc.near = 20; sc.far = 400; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06; scene.add(sun, sun.target);
   const b = buildScene(units()); scene.add(b.R);
-  P = { el, renderer, scene, camera, controls, hemi, sun, b, pmrem: new THREE.PMREMGenerator(renderer), f: { st: 'all', act: 'all' }, sel: null, tint: false, dirty: true, q: 0 };
-  const size = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, [1.5, 1.25, 1][P.q])); renderer.setSize(w, h, false); camera.aspect = w / h; if (P.in) camera.clearViewOffset(); else if (w > 820) camera.setViewOffset(w, h, Math.min(200, w * 0.14), 0, w, h); else if (!el.classList.contains('plz-fold')) camera.setViewOffset(w, h, 0, h * 0.26, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); P.dirty = true; }; P.size = size; addEventListener('resize', size); size();
+  P = { el, renderer, scene, camera, controls, hemi, sun, b, pmrem: new THREE.PMREMGenerator(renderer), f: { st: 'all', act: 'all' }, sel: null, tint: false, dirty: true, q: 0, snap: 0, vis: 0 };
+  const size = () => { const w = el.clientWidth, h = el.clientHeight, pn = el.querySelector('.plz-panel'); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, [1.5, 1.25, 1][P.q])); renderer.setSize(w, h, false); camera.aspect = w / h;
+    if (w > 820) { pn.style.height = ''; P.vis = 0; } else if (!pn.classList.contains('plz-drag')) { P.vis = sheetH(P.snap); pn.style.height = P.vis + 'px'; }
+    if (P.in) camera.clearViewOffset(); else if (w > 820) camera.setViewOffset(w, h, Math.min(200, w * 0.14), 0, w, h); else camera.setViewOffset(w, h, 0, Math.min(P.vis, h * 0.56) * 0.46, w, h); camera.updateProjectionMatrix(); P.dirty = true; }; P.size = size; addEventListener('resize', size); size();
   controls.addEventListener('change', () => { P.dirty = true; }); controls.addEventListener('start', () => { P.tw = null; });
-  light('day'); render(); fly(new THREE.Vector3(...VIEWS.hero[0]), new THREE.Vector3(...VIEWS.hero[1]), 2600); if (mob) el.classList.add('plz-fold');
+  light('day'); render(); fly(new THREE.Vector3(...VIEWS.hero[0]), new THREE.Vector3(...VIEWS.hero[1]), 2600); el.dataset.snap = 0; size();
   // picking
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(); let dn = null;
   canvas.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY]; });
@@ -226,7 +239,6 @@ export function open(unit) {
     if (q('[data-out]')) return exitIn();
     if ((x = q('[data-iv]'))) { const V = P.in.b.views[x.dataset.iv]; P.el.querySelectorAll('[data-iv]').forEach(c => c.classList.toggle('on', c === x)); return fly(new THREE.Vector3(...V[0]), new THREE.Vector3(...V[1]), 1500); }
     if (q('#plzX')) return P.in ? exitIn() : close();
-    if (q('#plzGrip')) { el.classList.toggle('plz-fold'); return size(); }
     if ((x = q('[data-u]'))) return select(x.dataset.u);
     if (q('[data-back]')) return select(null);
     if ((x = q('[data-f]'))) { const [k, v] = x.dataset.f.split(':'); P.f[k] = v; if (!P.tint && (P.f.st !== 'all' || P.f.act !== 'all')) { P.tint = true; el.querySelector('#plzTint').classList.add('on'); } return render(); }
@@ -234,9 +246,14 @@ export function open(unit) {
     if ((x = q('#plzTint'))) { P.tint = !P.tint; x.classList.toggle('on', P.tint); return paint(); }
     if ((x = q('#plzDims'))) { b.tags.visible = !b.tags.visible; x.classList.toggle('on', b.tags.visible); P.dirty = true; return; }
     if ((x = q('#plzEve'))) { const eve = P.mode !== 'eve'; x.classList.toggle('on', eve); return light(eve ? 'eve' : 'day'); }
-    if (q('[data-face]')) { const u = b.U.find(z => z.id === P.sel); u && face(u); if (MOB()) { el.classList.add('plz-fold'); size(); } return; }
+    if (q('[data-face]')) { const u = b.U.find(z => z.id === P.sel); u && face(u); if (MOB()) snap(0); return; }
     if ((x = q('[data-copy]'))) { const s = x.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => window.toast && toast('نسخنا رابط الوحدة')).catch(() => window.prompt && 0); return; }
   });
+  { const hd = el.querySelector('#plzHead'), pn = el.querySelector('.plz-panel'); let d = null;
+    hd.addEventListener('pointerdown', e => { if (!MOB() || e.target.closest('.plz-quick')) return; d = { y: e.clientY, h: pn.offsetHeight, t: performance.now(), mv: 0, ly: e.clientY, lt: performance.now(), v: 0 }; try { hd.setPointerCapture(e.pointerId); } catch (er) {} });
+    hd.addEventListener('pointermove', e => { if (!d) return; const dy = d.y - e.clientY; d.mv = Math.max(d.mv, Math.abs(dy)); if (d.mv < 6) return; const now = performance.now(); d.v = (d.ly - e.clientY) / Math.max(1, now - d.lt); d.ly = e.clientY; d.lt = now; pn.classList.add('plz-drag'); P.vis = Math.max(sheetH(0), Math.min(sheetH(2), d.h + dy)); pn.style.height = P.vis + 'px'; size(); });
+    const end = e => { if (!d) return; const g = d; d = null; if (g.mv < 6) { if (e.type === 'pointerup') snap(P.snap ? 0 : 1); return; } const hs = [0, 1, 2].map(sheetH); let i = hs.reduce((b, v, k) => Math.abs(v - P.vis) < Math.abs(hs[b] - P.vis) ? k : b, 0); if (Math.abs(g.v) > 0.45) i = Math.max(0, Math.min(2, (g.v > 0 ? hs.findIndex(v => v > P.vis + 4) : hs.length - 1 - [...hs].reverse().findIndex(v => v < P.vis - 4)))); if (i < 0 || i > 2 || isNaN(i)) i = g.v > 0 ? 2 : 0; snap(i); };
+    hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end); }
   el.addEventListener('submit', e => { const f = e.target.closest('[data-lead]'); if (!f) return; e.preventDefault(); try { const L = JSON.parse(localStorage.getItem('atlas.plazaLeads') || '[]'); L.push({ unit: f.dataset.lead, n: f.n.value.trim(), p: f.p.value.trim(), at: new Date().toISOString() }); localStorage.setItem('atlas.plazaLeads', JSON.stringify(L)); } catch (er) {} f.innerHTML = '<p class="plz-ok">سجّلنا طلبك لهذه الوحدة. في النسخة الفعلية يصل الطلب مباشرة لفريق التأجير.</p>'; try { window.track && track('plaza_lead', { id: f.dataset.lead }); } catch (er) {} });
   P.key = e => { if (e.key === 'Escape') { P.in ? exitIn() : P.sel ? select(null) : close(); } }; addEventListener('keydown', P.key);
   let ema = 16, last = performance.now(), cnt = 0;
