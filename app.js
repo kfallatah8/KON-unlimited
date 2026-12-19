@@ -396,16 +396,32 @@ const tryon = (() => {
     video.srcObject = stream;
     video.play().catch(() => {});            // do not await: on iPhone this promise can stay pending
     if (!(await framesFlowing(2500))) {
-      // iPhone in Low Power Mode (or strict autoplay): the picture only starts from a direct tap
+      // iPhone in Low Power Mode: video only plays from a real tap (click/touchend, not touchstart)
       const st = $('#status');
-      st.textContent = lang === 'ar' ? 'اضغطي على الشاشة لتشغيل الكاميرا' : 'Tap the screen to start the camera';
-      st.classList.add('on', 'tap');
-      await new Promise((ok) => {
-        const go = () => { video.play().catch(() => {}); stage.removeEventListener('pointerdown', go); ok(); };
-        stage.addEventListener('pointerdown', go);
-      });
-      st.classList.remove('tap'); st.textContent = T.load;
-      if (!(await framesFlowing(5000))) throw new Error(lang === 'ar' ? 'الكاميرا ما أعطت صورة. أغلقي الصفحة وافتحيها من جديد' : 'the camera gave no picture');
+      let ok = false;
+      for (let round = 0; round < 3 && !ok; round++) {
+        st.textContent = lang === 'ar' ? 'اضغطي هنا لتشغيل الكاميرا' : 'Tap here to start the camera';
+        st.classList.add('on', 'tap');
+        await new Promise((go) => {
+          const h = () => {
+            stage.removeEventListener('click', h); stage.removeEventListener('touchend', h);
+            video.muted = true; video.play().catch(() => {});      // inside the tap: allowed even in Low Power Mode
+            go();
+          };
+          stage.addEventListener('click', h); stage.addEventListener('touchend', h);
+        });
+        st.classList.remove('tap'); st.textContent = T.load;
+        const tr = video.srcObject && video.srcObject.getVideoTracks()[0];
+        if (!tr || tr.readyState === 'ended') {           // camera was stopped by the system: reopen it
+          video.srcObject = await getStream(); video.play().catch(() => {});
+        }
+        ok = await framesFlowing(4000);
+      }
+      if (!ok) {
+        const tr = video.srcObject && video.srcObject.getVideoTracks()[0];
+        const diag = `[${tr ? tr.readyState + (tr.muted ? '/muted' : '') : 'no-track'} · v${video.readyState}${video.paused ? '/paused' : ''}]`;
+        throw new Error((lang === 'ar' ? 'الكاميرا ما أعطت صورة. جرّبي إيقاف وضع توفير الطاقة ثم أعيدي فتح الصفحة ' : 'the camera gave no picture. Turn off Low Power Mode and reopen the page ') + diag);
+      }
     }
     if (useRVFC) video.requestVideoFrameCallback(onVideoFrame);
     srcW = video.videoWidth || 1280; srcH = video.videoHeight || 720;
