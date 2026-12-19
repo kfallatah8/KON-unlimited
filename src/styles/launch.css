@@ -1417,3 +1417,26 @@ main .of .of-acc .of-n { display: inline !important; font-size: 0.72rem; letter-
   .of-a > div { padding-inline: 1.9rem 0.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .of-a, .of-a > div, .of-q i, .of-q i::after { transition: none; } }
+
+/* =====================================================================
+   Round 29: the KON icon family. One hairline, round ends, and a small
+   brass facet in every icon: the diamond hiding in plain sight.
+   ===================================================================== */
+.kon-ic { display: block; overflow: visible; }
+.kon-ic .kon-ic-l { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+html body .door-mark path.kon-ic-l { stroke-width: 1.15; }
+.kon-ic .kon-ic-f path { fill: rgba(198, 179, 134, 0.22); stroke: var(--lx-brass, #c6b386); stroke-width: 0.9; stroke-linejoin: round; }
+.kon-ic .kon-ic-f path.kon-ic-fx { fill: none; stroke-width: 0.6; opacity: 0.7; }
+.kon-ic .kon-ic-f { transform-box: view-box; transition: transform 0.9s cubic-bezier(.2, .7, .1, 1), filter 0.9s ease; }
+.kon-ic.is-armed .kon-ic-l { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.kon-ic.is-armed .kon-ic-f { opacity: 0; transform: scale(0.3) rotate(-45deg); }
+.kon-ic.is-armed.is-drawn .kon-ic-l { stroke-dashoffset: 0; transition: stroke-dashoffset 1.7s cubic-bezier(.45, 0, .2, 1) 0.15s; }
+.kon-ic.is-armed.is-drawn .kon-ic-f { opacity: 1; transform: none; transition: opacity 0.8s ease 1.25s, transform 1.1s cubic-bezier(.2, .7, .1, 1) 1.25s; }
+.lx-door:hover .kon-ic-f, .lx-door:focus-visible .kon-ic-f, .nav-sol-panel a:hover .kon-ic-f, .of-q:hover .kon-ic-f, .is-open .kon-ic-f {
+  transform: rotate(90deg) scale(1.18) !important; filter: drop-shadow(0 0 3px rgba(240, 222, 178, 0.85)); transition-delay: 0s !important;
+}
+/* the monthly list: icon instead of the number */
+.of-q .of-ic { width: 1.7rem; height: 1.7rem; color: var(--lx-champ, #8cc9bd); }
+@media (max-width: 700px) { .of-q .of-ic { width: 1.5rem; height: 1.5rem; } .of-a > div { padding-inline: 2.3rem 0.2rem; } }
+.of-a > div { padding-inline: 2.8rem 0.4rem; }
+@media (prefers-reduced-motion: reduce) { .kon-ic .kon-ic-f { transition: none; } }
