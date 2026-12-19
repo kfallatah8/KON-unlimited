@@ -73,7 +73,7 @@ const ar: RevealCopy = {
   lens: {
     eyebrow: 'وين ربحك مختبي؟',
     title: 'نفس المشروع، قراءتين',
-    lede: 'اختر مكان، وشف الفرق',
+    lede: 'اختر مكان، وشف الفرق لما نقراه بعين سلوك المستهلك',
     seeLabel: 'اللي يبان',
     readLabel: 'اللي نقراه',
     places: [
@@ -95,7 +95,7 @@ const ar: RevealCopy = {
     eyebrow: 'طريقتنا',
     title: 'نقرأ، نربط، نشغّل',
     steps: [
-      { k: 'نقرأ', title: 'نبدأ من الإنسان', body: 'ورا كل رقم قرار إنسان. نقراه بعين أخصائي نفسي، ونعالج السبب ماهو العَرَض' },
+      { k: 'نقرأ', title: 'نبدأ من الإنسان', body: 'ورا كل رقم قرار إنسان. نقراه بعين أخصائي نفسي، بأدوات علم النفس التسويقي وسلوك المستهلك، ونعالج السبب ماهو العَرَض' },
       { k: 'نربط', title: 'نوصّل القطع ببعض', body: 'الفرصة، والناس، والفلوس، والتوقيت. نربطها ببعض لين تمشي كأنها قطعة وحدة' },
       { k: 'نشغّل', title: 'ننزل الميدان معك', body: 'ما نسلّمك تقرير ونختفي. نبني وندرّب ونتابع معك، لين يصير الجديد عادة تكمل حتى بعدنا' },
     ],
@@ -131,7 +131,7 @@ const en: RevealCopy = {
   lens: {
     eyebrow: 'Where is your profit hiding?',
     title: 'One business, two readings',
-    lede: 'Pick a place, see the difference',
+    lede: 'Pick a place, and see the difference through the lens of consumer behaviour',
     seeLabel: 'What shows',
     readLabel: 'What we read',
     places: [
@@ -153,7 +153,7 @@ const en: RevealCopy = {
     eyebrow: 'How we work',
     title: 'Read. Connect. Run.',
     steps: [
-      { k: 'Read', title: 'We start with people', body: 'Behind every number is a human decision. We read it with a psychologist’s eye and treat the cause, not the symptom' },
+      { k: 'Read', title: 'We start with people', body: 'Behind every number is a human decision. We read it with a psychologist’s eye, through marketing psychology and consumer behaviour, and treat the cause, not the symptom' },
       { k: 'Connect', title: 'We plug the pieces together', body: 'Opportunity, people, money and timing. We connect them until they work as one piece' },
       { k: 'Run', title: 'We work on the ground with you', body: 'No report and goodbye. We build, train and follow through until the new way is a habit that lasts after we leave' },
     ],

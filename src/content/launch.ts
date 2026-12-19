@@ -28,11 +28,13 @@ export interface DoorPage {
   prices?: { k: string; title: string; items: { n: string; price: string; unit: string; b: string; hot?: boolean }[]; note: string }
   partner?: { k: string; t: string; b: string; list: string[] }
   waitlist?: { k: string; t: string; b: string; interests: string[]; budgets: string[] }
+  mind?: [string, string] // the psychology under this sector: a named idea + one line
   cta: string
 }
 
 export interface LaunchCopy {
   doorsK: string
+  mindK: string
   doorsTitle: string
   doorsLede: string
   doorsNav: string
@@ -60,6 +62,7 @@ export interface LaunchCopy {
 
 const ar: LaunchCopy = {
   doorsK: 'ادخل من بابك',
+  mindK: 'القراءة النفسية',
   doorsTitle: 'كل قطاع له قراءته',
   doorsLede: 'اختر الباب اللي يشبه يومك',
   doorsNav: 'الحلول',
@@ -99,6 +102,7 @@ const ar: LaunchCopy = {
       eyebrow: 'العقار والتطوير',
       title: ['كل أرض فيها قيمة', 'بس ماهو كل أحد يشوفها'],
       lede: 'نقرأ الأرض والسوق والتوقيت، ونطلّع لك أفضل استخدام وأفضل نموذج عمل قبل ما تصرف ريال واحد',
+      mind: ['انحياز الخسارة', 'المشتري يخاف يخسر أكثر مما يفرح يكسب. نبيع له الطمأنينة قبل المتر'],
       gainsK: 'حلولنا العقارية',
       gains: [
         { t: 'الجدوى اللي يصدقها البنك', b: 'أغلب الدراسات تنرد لأنها متفائلة. نحسبها على الحالة المحافظة، بأرقام يراجعها البنك أو الشريك ويوقّع عليها' },
@@ -123,6 +127,7 @@ const ar: LaunchCopy = {
       eyebrow: 'للمستثمرين وصناديق الاستثمار',
       title: ['نكتشف الفرصة', 'قبل ما تنعرض على الكل'],
       lede: 'نلقى الأصول والفجوات اللي محد انتبه لها، نصمم لها نموذج عمل بمؤشراتها، نثبت الطلب، ونوصلها للمستثمر المناسب',
+      mind: ['الانحياز التأكيدي', 'المستثمر يدوّر اللي يأكد قناعته. نعطيه الرأي الثاني اللي يختبرها قبل التوقيع'],
       gainsK: 'حلولنا للمستثمرين',
       gains: [
         { t: 'فرصة قبل السوق', b: 'الفرصة إذا وصلت للكل صار سعرها سعر سوق. نجيب لك أصول ما انعرضت، من الميدان ومن شبكتنا' },
@@ -146,6 +151,7 @@ const ar: LaunchCopy = {
       eyebrow: 'الشركات',
       title: ['نفس الفريق ونفس الموارد', 'بنتيجة مختلفة'],
       lede: 'نبدأ من احتياجك وأهدافك، ونشتغل على اللي يحرّك الأرقام فعلًا: الكفاءة، الربحية، تجربة العميل، والمخاطر',
+      mind: ['الاقتصاد السلوكي', 'الربح يتسرّب من عادات صغيرة. نغيّر البيئة حول القرار، فيتغيّر السلوك بلا أوامر'],
       gainsK: 'حلولنا للشركات',
       gains: [
         { t: 'الربح اللي يتسرّب', b: 'الخسارة الكبيرة ماهي في قرار واحد، هي في تفاصيل يومية صغيرة. نلقاها ونسكّرها، ونرفع عائد كل ريال' },
@@ -168,6 +174,7 @@ const ar: LaunchCopy = {
       eyebrow: 'تجربة الموظف واستقطاب المواهب',
       title: ['الموظف المرتاح', 'هو أول تجربة عميل'],
       lede: 'في الضيافة فرق كثيرة تشتغل تحت ضغط يستنزفها، والعميل يحس فيه قبل الإدارة. حنا في كُن نعطي تجربة الموظف نفس أهمية تجربة العميل، لأن الموظف هو الأساس',
+      mind: ['الأمان النفسي', 'الموظف اللي يحس بالأمان يعطي العميل شي ما ينكتب في أي وصف وظيفي'],
       gainsK: 'حلولنا لتجربة الموظف',
       gains: [
         { t: 'أول 90 يوم', b: 'أغلب الاستقالات تتقرر في أول ثلاث شهور. استقبال وتدريب ومتابعة تخلّيه يحس إنه بمكانه' },
@@ -191,6 +198,7 @@ const ar: LaunchCopy = {
       eyebrow: 'روّاد الأعمال',
       title: ['الفكرة حلوة', 'بس فيه أحد بيدفع فيها؟'],
       lede: 'نختبر فكرتك في السوق قبل ما تصرف عليها، ونبني معك نموذج عمل يوصلك لأول عميل يدفع، وبعدها للمستثمر',
+      mind: ['سلوك المستهلك', 'الناس ما تشتري الفكرة، تشتري التغيير اللي تحسه. نختبره عليهم قبل ما تبني'],
       gainsK: 'حلولنا لروّاد الأعمال',
       gains: [
         { t: 'قبل ما تصرف ريال', b: 'أغلب المشاريع تموت لأنها بنت شي ما أحد طلبه. نختبر الفكرة مع السوق قبل البناء' },
@@ -207,6 +215,7 @@ const ar: LaunchCopy = {
       eyebrow: 'الصالونات والأندية الرياضية النسائية',
       title: ['مكانك يستاهل موقع باسمه', 'ماهو صفحة بين المنافسين'],
       lede: 'نبني لصالونك أو ناديك الرياضي موقعه الخاص بحجوزاته ودفعه وإدارة فريقه، ونشتغل معك على اللي بعده: عميلات يرجعون، ونمو مدروس',
+      mind: ['الولاء العاطفي', 'العميلة ترجع للمكان اللي يتذكرها، ماهو للأرخص'],
       gainsK: 'حلولنا للصالونات والأندية النسائية',
       gains: [
         { t: 'الواتساب اللي ما يسكت', b: 'نص يومك ردود على أسعار ومواعيد. العميلة تحجز وتدفع من موقعك في أي وقت، والواتساب يرجع للكلام المهم' },
@@ -235,6 +244,7 @@ const ar: LaunchCopy = {
       eyebrow: 'المطاعم والكافيهات',
       title: ['خلّ الناس تشوف طبقك', 'قبل ما تذوقه'],
       lede: 'إعلانات بالذكاء الاصطناعي تدفع عليها بالقطعة، منيو ثلاثي الأبعاد يشوف فيه الضيف طبقه بحجمه الحقيقي، وأرقام تطبيقات التوصيل واضحة لآخر ريال',
+      mind: ['الأكل بالعين', 'الضيف يقرر قبل ما يذوق. نخلّيه يشوف طبقه قبل ما يطلبه'],
       gainsK: 'حلولنا للمطاعم والكافيهات',
       gains: [
         { t: 'تصوير بلا استوديو', b: 'كل طبق جديد يحتاج مصوّر وأيام وميزانية. صور وفيديو بجودة استوديو وبهويتك، بالقطعة' },
@@ -276,6 +286,7 @@ const ar: LaunchCopy = {
       eyebrow: 'العيادات ومراكز التجميل',
       title: ['أغلى إيراد عندك', 'مكتوب في ملفاتك'],
       lede: 'كل يوم يطلع مراجع بخطة علاج ما كمّلها، وموعد يتأجل وما يرجع، وكرسي يفضى ساعة. نبني لعيادتك نظام واحد يمسك المراجع من أول سؤال لين آخر جلسة، ويقول لك كل صباح وين راح الإيراد وكيف يرجع',
+      mind: ['الفجوة بين النية والفعل', 'المراجع ناوي يكمّل خطته، والحياة تشغله. نذكّره في اللحظة الصح بالأسلوب الصح'],
       gainsK: 'نظام مسار المراجع',
       gains: [
         { t: 'خطط علاج تكتمل', b: 'كل خطة يكتبها الطبيب تصير مسار له مواعيد. النظام يلحق اللي وقف في نصها بكلام طبيبه نفسه، ويقيس نسبة الإكمال لكل طبيب ولكل خدمة' },
@@ -307,6 +318,7 @@ const ar: LaunchCopy = {
       eyebrow: 'الحضانات ومراكز ضيافة الأطفال',
       title: ['الأم تختار بقلبها', 'بس تبحث بجوالها'],
       lede: 'نخلّي مركزك يوصل للأم من أول بحث، ونطمّنها طول اليوم، ونجهّزك للضوابط الجديدة، ونوصّلك بكوادر سعودية جاهزة',
+      mind: ['قرار القلب', 'قرار الأم عاطفي قبل ما يكون منطقي. نبني الطمأنينة قبل ما نتكلم عن السعر'],
       gainsK: 'حلولنا للحضانات ومراكز الضيافة',
       gains: [
         { t: 'الأم اللي ما لقتك', b: 'الأم تبحث في قوقل قبل ما تزور. ملف مرتب وتقييمات وصفحة زيارة توضّح كم تدفع بعد دعم قرة' },
@@ -345,6 +357,7 @@ const ar: LaunchCopy = {
       eyebrow: 'المصانع',
       title: ['مصنعك ينتج أكثر', 'من نفس الآلات'],
       lede: 'حلول صناعية جاهزة مبنية على أنظمة مفتوحة المصدر مجرّبة عالميًا، نخصّصها لخطوطك ونشغّلها معك، بلا رسوم ترخيص لكل مستخدم',
+      mind: ['مقاومة التغيير', 'الفريق ما يرفض النظام الجديد، يرفض الغموض. نوضّح وندرّب لين يصير عادة'],
       gainsK: 'حلولنا للمصانع',
       gains: [
         { t: 'السعر اللي يخسّرك وانت ما تدري', b: 'منتجات كثيرة تنباع بأقل من تكلفتها الحقيقية. قوائم مواد وتكلفة كل دفعة، فتسعّر بالأرقام' },
@@ -376,6 +389,7 @@ const ar: LaunchCopy = {
       eyebrow: 'الجملة والتجزئة',
       title: ['بضاعتك تتحرك', 'وفلوسك ما تنام على الرف'],
       lede: 'مخزون واحد للمحل والمتجر الإلكتروني، طلبات جملة تدخل النظام لحالها، وعملاء يرجعون بلا خصومات',
+      mind: ['رحلة العميل', 'العميل يتردد في لحظات صغيرة بين الرف والدفع. نلقاها ونسهّلها'],
       gainsK: 'حلولنا للجملة والتجزئة',
       gains: [
         { t: 'القطعة اللي انباعت مرتين', b: 'نفس القطعة تنباع في المحل والمتجر وتكتشف إنها خالصة. مخزون واحد لكل القنوات' },
@@ -400,6 +414,7 @@ const ar: LaunchCopy = {
       eyebrow: 'شركات العطور',
       title: ['العطر ما ينشم من الشاشة', 'خلّه يوصل لليد الصح'],
       lede: 'بدل ما تدفع لمشهور وتنتظر شهر عشان تعرف الأثر، نوصل عطرك للشخص الصح في المكان الصح، ونرجّع لك رأيه بالأرقام',
+      mind: ['الذاكرة الحسية', 'الريحة أقصر طريق للذاكرة. نوصلها للأنف قبل ما توصل للإعلان'],
       gainsK: 'حلولنا لشركات العطور',
       gains: [
         { t: 'قبل ما يدفع', b: 'أغلب العطور تنشرى على الوصف وتنتهي في الدرج. عيّنات مرقّمة توصل لجمهورك المستهدف يجرّب قبل يشتري' },
@@ -423,6 +438,7 @@ const ar: LaunchCopy = {
       eyebrow: 'الذهب والمجوهرات والإكسسوارات',
       title: ['خلّها تلبسها', 'قبل ما تشتريها'],
       lede: 'نصوّر قطعك بكاميرا 360، نحوّلها لمجسّم ثلاثي الأبعاد، وتجرّبها العميلة على نفسها بفلتر أو من موقعك. حنا نسوّق، ونأخذ نسبة من المبيعات',
+      mind: ['أثر التملّك', 'اللي تلبس القطعة وتشوفها على نفسها تحس إنها صارت لها. التجربة تختصر قرار الشراء'],
       gainsK: 'حلولنا للذهب والمجوهرات',
       gains: [
         { t: 'الصورة اللي تظلم القطعة', b: 'الجوال ما ينقل لمعة الذهب. تصوير 360 لكل قطعة بتفاصيلها ولمعتها' },
@@ -446,6 +462,7 @@ const ar: LaunchCopy = {
       eyebrow: 'وكالات التسويق والإعلان',
       title: ['العميل ما يشتري لايكات', 'يشتري نتيجة يشوفها'],
       lede: 'نصير قسمك التقني من الخلف، ونربط شغلك بمبيعات عميلك، ونخفف عنك الإنتاج والتعديلات، وعميلك يبقى عميلك',
+      mind: ['علم النفس التسويقي', 'المحتوى الجميل يلفت، واللي يبيع هو اللي يفهم المحفّز والتردد والثقة. نبني الحملة على سلوك المستهلك ماهو على الذوق'],
       gainsK: 'حلولنا لوكالات التسويق والإعلان',
       gains: [
         { t: 'العميل اللي يمشي بعد ثالث شهر', b: 'العميل يشوف لايكات ويبي مبيعات. لوحة تربط الإعلان بالليد بالبيعة، وتقرير شهري يتكلم بلغة صاحب القرار' },
@@ -484,6 +501,7 @@ const ar: LaunchCopy = {
       eyebrow: 'مكاتب المحاماة',
       title: ['وقتك للقضايا', 'ماهو للمكالمات'],
       lede: 'نبني لمكتبك موقعه الخاص بحجز ودفع ومواعيد مرتبة، ونخلّي تحديثات القضايا توصل لعميلك من غير ما ترفع السماعة',
+      mind: ['الطمأنينة', 'العميل يقلق من الصمت أكثر من الخبر نفسه. تحديث بسيط في وقته يبني الثقة'],
       gainsK: 'حلولنا لمكاتب المحاماة',
       gains: [
         { t: 'المكتب اللي ما يبان', b: 'العميل يبحث قبل ما يتصل. موقع رسمي باسم مكتبك يوصّله للخدمة الصح' },
@@ -547,6 +565,7 @@ const ar: LaunchCopy = {
 
 const en: LaunchCopy = {
   doorsK: 'Find your door',
+  mindK: 'The human reading',
   doorsTitle: 'Every sector has its own reading',
   doorsLede: 'Pick the door that looks like your day',
   doorsNav: 'Solutions',
@@ -586,6 +605,7 @@ const en: LaunchCopy = {
       eyebrow: 'Real estate and development',
       title: ['Every plot holds value', 'not everyone can see it'],
       lede: 'We read the land, the market and the timing, and find the best use and the best business model before you spend a riyal',
+      mind: ['Loss aversion', 'Buyers fear losing more than they enjoy winning. We sell peace of mind before square metres'],
       gainsK: 'Our real estate solutions',
       gains: [
         { t: 'A study the bank believes', b: 'Most studies get turned down because they are optimistic. We build yours on the conservative case, in numbers a bank or partner can check and sign' },
@@ -610,6 +630,7 @@ const en: LaunchCopy = {
       eyebrow: 'For investors and funds',
       title: ['We find the opportunity', 'before everyone sees it'],
       lede: 'We find the assets and gaps nobody noticed, design a business model with its KPIs, prove demand, and match it to the right investor',
+      mind: ['Confirmation bias', 'Investors look for what confirms their view. We give them the second opinion that tests it before they sign'],
       gainsK: 'Our solutions for investors',
       gains: [
         { t: 'Before the market sees it', b: 'Once an opportunity reaches everyone it is priced like everything else. We bring assets that were never listed, from the field and our network' },
@@ -633,6 +654,7 @@ const en: LaunchCopy = {
       eyebrow: 'Companies',
       title: ['Same team, same resources', 'a different result'],
       lede: 'We start from your needs and goals and work on what actually moves the numbers: efficiency, profitability, customer experience and risk',
+      mind: ['Behavioural economics', 'Profit leaks through small habits. We change the setting around the decision, and behaviour changes without orders'],
       gainsK: 'Our solutions for companies',
       gains: [
         { t: 'Profit that leaks', b: 'The big loss is rarely one decision. It hides in small daily details. We find them, close them and raise the return on every riyal' },
@@ -655,6 +677,7 @@ const en: LaunchCopy = {
       eyebrow: 'Employee experience and talent',
       title: ['A cared-for employee', 'is your first customer experience'],
       lede: 'In hospitality many teams work under pressure that wears them out, and guests feel it before management does. At KON we give employee experience the same weight as customer experience, because the employee is the foundation',
+      mind: ['Psychological safety', 'An employee who feels safe gives customers something no job description can write'],
       gainsK: 'Our employee experience solutions',
       gains: [
         { t: 'The first 90 days', b: 'Most resignations are decided in the first three months. Onboarding, training and follow-up that make them feel they belong' },
@@ -678,6 +701,7 @@ const en: LaunchCopy = {
       eyebrow: 'Founders',
       title: ['It’s a beautiful idea', 'but will anyone pay for it?'],
       lede: 'We test your idea in the market before you spend on it, and build a business model with you that gets you to the first paying customer, then to investors',
+      mind: ['Consumer behaviour', 'People don’t buy the idea, they buy the change they feel. We test it on them before you build'],
       gainsK: 'Our solutions for founders',
       gains: [
         { t: 'Before you spend a riyal', b: 'Most startups die because they built something nobody asked for. We test the idea with the market before building' },
@@ -694,6 +718,7 @@ const en: LaunchCopy = {
       eyebrow: 'Women’s salons and gyms',
       title: ['Your place deserves its own site', 'not a page among competitors'],
       lede: 'We build your salon or gym its own site with bookings, payments and team management, then work with you on what comes next: clients who return and growth that’s planned',
+      mind: ['Emotional loyalty', 'She returns to the place that remembers her, not the cheapest one'],
       gainsK: 'Our solutions for women’s salons and gyms',
       gains: [
         { t: 'The WhatsApp that never stops', b: 'Half your day goes on prices and times. Clients book and pay on your site at any hour, and WhatsApp goes back to what matters' },
@@ -722,6 +747,7 @@ const en: LaunchCopy = {
       eyebrow: 'Restaurants and cafés',
       title: ['Let people see your dish', 'before they taste it'],
       lede: 'AI ads you pay for by the piece, a 3D menu where guests see the dish at its real size, and delivery-app numbers clear to the last riyal',
+      mind: ['We eat with our eyes', 'Guests decide before they taste. We let them see the dish before they order'],
       gainsK: 'Our solutions for restaurants and cafés',
       gains: [
         { t: 'A shoot without a studio', b: 'Every new dish needs a photographer, days and budget. Studio-quality images and video in your identity, priced per piece' },
@@ -763,6 +789,7 @@ const en: LaunchCopy = {
       eyebrow: 'Clinics and beauty centres',
       title: ['Your most valuable revenue', 'is already in your files'],
       lede: 'Every day a patient leaves with a treatment plan they never finish, an appointment slips and never comes back, a chair sits empty for an hour. We build your clinic one system that holds each patient from the first question to the last session, and tells you every morning where revenue went and how it comes back',
+      mind: ['The intention–action gap', 'Patients mean to finish their plan, then life gets busy. We remind them at the right moment, in the right way'],
       gainsK: 'The patient path system',
       gains: [
         { t: 'Treatment plans that finish', b: 'Every plan a doctor writes becomes a path with appointments. The system follows up whoever stopped halfway, in their own doctor\'s words, and measures completion for each doctor and service' },
@@ -794,6 +821,7 @@ const en: LaunchCopy = {
       eyebrow: 'Nurseries and childcare centres',
       title: ['A mother chooses with her heart', 'but she searches on her phone'],
       lede: 'We help mothers find your centre from the first search, keep them at ease all day, prepare you for the new rules, and connect you with ready Saudi caregivers',
+      mind: ['A decision of the heart', 'A mother decides with feeling before logic. We build peace of mind before we talk about price'],
       gainsK: 'Our solutions for nurseries and childcare centres',
       gains: [
         { t: 'The mother who never found you', b: 'Mothers search Google before they visit. A tidy profile, reviews and a visit page that shows the fee after Qurrah support' },
@@ -832,6 +860,7 @@ const en: LaunchCopy = {
       eyebrow: 'Factories',
       title: ['More output', 'from the same machines'],
       lede: 'Ready industrial solutions built on proven open-source systems, tailored to your lines and run with you, with no licence fee per user',
+      mind: ['Resistance to change', 'Teams don’t reject the new system, they reject uncertainty. We explain and train until it becomes habit'],
       gainsK: 'Our solutions for factories',
       gains: [
         { t: 'The price that loses quietly', b: 'Many products sell below their true cost. Bills of materials and the cost of every batch, so you price from numbers' },
@@ -863,6 +892,7 @@ const en: LaunchCopy = {
       eyebrow: 'Wholesale and retail',
       title: ['Stock that moves', 'and money that doesn’t sleep on the shelf'],
       lede: 'One stock for the shop and the online store, wholesale orders that enter the system by themselves, and customers who return without discounts',
+      mind: ['The customer journey', 'Customers hesitate in small moments between the shelf and the till. We find them and make them easy'],
       gainsK: 'Our solutions for wholesale and retail',
       gains: [
         { t: 'The item sold twice', b: 'The same item sells in the shop and online, then you find it is gone. One stock for every channel' },
@@ -887,6 +917,7 @@ const en: LaunchCopy = {
       eyebrow: 'Perfume houses',
       title: ['A scent can’t cross a screen', 'so put it in the right hands'],
       lede: 'Instead of paying a celebrity and waiting a month to learn the effect, we bring your scent to the right person in the right place, and bring their opinion back to you in numbers',
+      mind: ['Scent memory', 'Scent is the shortest road to memory. We bring it to the nose before the ad'],
       gainsK: 'Our solutions for perfume houses',
       gains: [
         { t: 'Before they pay', b: 'Most perfumes are bought on a description and end up in a drawer. Numbered samples reach your target audience to try before they buy' },
@@ -910,6 +941,7 @@ const en: LaunchCopy = {
       eyebrow: 'Gold, jewellery and accessories',
       title: ['Let her wear it', 'before she buys it'],
       lede: 'We shoot your pieces in 360, turn them into 3D models, and let customers try them on with a filter or on your site. We market them, and take a share of sales',
+      mind: ['The endowment effect', 'Once she wears the piece and sees it on herself, it already feels hers. Trying on shortens the decision'],
       gainsK: 'Our solutions for gold and jewellery',
       gains: [
         { t: 'The photo that dims the piece', b: 'A phone camera does not carry the shine of gold. 360 photography of every piece, with its detail and sparkle' },
@@ -933,6 +965,7 @@ const en: LaunchCopy = {
       eyebrow: 'Marketing and advertising agencies',
       title: ['Clients don’t buy likes', 'they buy a result they can see'],
       lede: 'We become your tech department behind the scenes, tie your work to your client’s sales, and take production and revisions off your plate. Your client stays your client',
+      mind: ['Marketing psychology', 'Beautiful content gets attention; what sells understands triggers, hesitation and trust. We build campaigns on consumer behaviour, not on taste'],
       gainsK: 'Our solutions for marketing agencies',
       gains: [
         { t: 'The client who leaves after month three', b: 'The client sees likes and wants sales. A board that ties the ad to the lead to the sale, and a monthly report in the decision maker’s language' },
@@ -971,6 +1004,7 @@ const en: LaunchCopy = {
       eyebrow: 'Law firms',
       title: ['Your time for cases', 'not for calls'],
       lede: 'We build your firm its own site with bookings, payments and orderly appointments, and get case updates to your client without you picking up the phone',
+      mind: ['Peace of mind', 'Clients worry more about silence than about the news itself. A short update on time builds trust'],
       gainsK: 'Our solutions for law firms',
       gains: [
         { t: 'The office nobody finds', b: 'Clients search before they call. An official site in your firm\'s name that leads them to the right service' },

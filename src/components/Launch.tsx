@@ -197,6 +197,12 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
           <p className="rv-kicker">{p.eyebrow}</p>
           <h1 className="lx-ptitle"><span>{p.title[0]}</span><span>{p.title[1]}</span></h1>
           <p className="rv-sub">{p.lede}</p>
+          {p.mind && (
+            <aside className="lx-mind">
+              <p className="lx-mind-k"><span>{l.mindK}</span><b>{p.mind[0]}</b></p>
+              <p className="lx-mind-b">{p.mind[1]}</p>
+            </aside>
+          )}
           {/* round 36 (khalid: "too distracting"): the cloud of 15 sector pills under the title is gone;
               the other sectors sit quietly in the footer and the menu */}
         </div>
