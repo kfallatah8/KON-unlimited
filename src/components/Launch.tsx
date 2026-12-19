@@ -1,7 +1,7 @@
 // Official launch pieces: the solution doors on the home page, the solution pages behind them,
 // the team, the founder's current role, and the waypoints the travelling stone passes (edition b).
 import { KonIcon } from './KonIcons'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { sendLead } from '../lib/lead'
 import { launch, type DoorId, type DoorPage as DP } from '../content/launch'
 import { useStore } from '../state/store'
@@ -285,6 +285,14 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
   const l = useLaunch()
   const p: DP = l.pages[id]
   const lang = useStore((s) => s.lang)
+  // Each page gets its own tab title and description (search results and shared links).
+  useEffect(() => {
+    const md = document.querySelector('meta[name="description"]')
+    const prevT = document.title, prevD = md?.getAttribute('content') ?? ''
+    document.title = `${p.eyebrow.split(' · ')[0]} · ${lang === 'ar' ? 'كُن KON Unlimited' : 'KON Unlimited'}`
+    md?.setAttribute('content', `${p.title.join(' ')}. ${p.lede}`)
+    return () => { document.title = prevT; md?.setAttribute('content', prevD) }
+  }, [p, lang])
   return (
     <article className={`lx-page lx-page-${id}`}>
       <header className="lx-phero">

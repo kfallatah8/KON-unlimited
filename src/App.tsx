@@ -731,7 +731,7 @@ function Work({ full }: { full?: boolean }) {
       <section id="work" className="band work" aria-labelledby="work-title">
         <div className="wrap">
           <p className="eyebrow" data-reveal>{w.eyebrow}</p>
-          <SplitReveal as="h2" id="work-title" className="display" text={w.title} />
+          <SplitReveal as={full ? 'h1' : 'h2'} id="work-title" className="display" text={w.title} />
           <p className="body-lg" data-reveal>{w.lede}</p>
           <div className="case-grid">
             {w.featured.map((it) => <CaseCard key={it.title} it={it} mark={w.confirmMark} big />)}
@@ -745,7 +745,7 @@ function Work({ full }: { full?: boolean }) {
     <section id="work" className="band work" aria-labelledby="work-title">
       <div className="wrap">
         <p className="eyebrow" data-reveal>{w.eyebrow}</p>
-        <SplitReveal as="h2" id="work-title" className="display" text={w.title} />
+        <SplitReveal as={full ? 'h1' : 'h2'} id="work-title" className="display" text={w.title} />
         <p className="body-lg" data-reveal>{w.lede}</p>
         <div className="case-grid">
           {w.featured.map((it) => <CaseCard key={it.title} it={it} mark={w.confirmMark} big />)}
