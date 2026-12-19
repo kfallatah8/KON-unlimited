@@ -10,7 +10,7 @@ const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Sol
 
 const ReShowcase = lazy(() => import('./ReShowcase').then((m) => ({ default: m.ReShowcase })))
 const pad = (n: number) => String(n).padStart(2, '0')
-export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'people', 'founders', 'restaurants', 'clinics', 'salons', 'factories', 'retail', 'perfume', 'jewellery', 'law', 'tools']
+export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'people', 'founders', 'restaurants', 'clinics', 'salons', 'nurseries', 'factories', 'retail', 'perfume', 'jewellery', 'law', 'tools']
 
 export function useLaunch() {
   return launch[useStore((s) => s.lang)]
@@ -33,6 +33,7 @@ function DoorMark({ id }: { id: DoorId }) {
     salons: 'M3.5 6.5a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0zM3.5 17.5a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0zM8.2 7.7L20 17M8.2 16.3L20 7',
     restaurants: 'M7 3v7a2 2 0 002 2v9M5 3v5M9 3v5M16 21V3c-2.2 1.3-3.5 4-3.5 7.5S14 15 16 15',
     clinics: 'M12 21s-7-4.4-7-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 017 3.5C19 16.6 12 21 12 21zM12 10v5M9.5 12.5h5',
+    nurseries: 'M12 4.5a2.5 2.5 0 100 5 2.5 2.5 0 100-5zM7.5 20v-3.5a4.5 4.5 0 019 0V20M4.5 20h15M5 12.5l2.5-1.5M19 12.5l-2.5-1.5',
     factories: 'M3 21h18M4 21V11l5 3v-3l5 3v-3l5 3V4h-3v7M8 17h1M12 17h1M16 17h1',
     retail: 'M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M5.5 12v9h13v-9M10 21v-5h4v5',
     perfume: 'M9 3h6v3H9zM10.5 6v2M13.5 6v2M7.5 9.5A2 2 0 019.5 8h5a2 2 0 012 1.5l1 9A2.2 2.2 0 0115.3 21H8.7a2.2 2.2 0 01-2.2-2.5zM9.5 14.5h5',
