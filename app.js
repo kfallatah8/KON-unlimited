@@ -9,7 +9,7 @@ const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platf
 function showErr(e) {
   console.warn(e);
   const el = document.querySelector('#status'); if (!el) return;
-  el.textContent = (lang === 'ar' ? 'تعذّر التشغيل على هذا الجهاز: ' : 'Could not start on this device: ') + ((e && (e.name || e.message)) || e);
+  el.textContent = (lang === 'ar' ? 'تعذّر التشغيل على هذا الجهاز: ' : 'Could not start on this device: ') + ((e && (e.message || e.name)) || e);
   el.classList.add('on');
 }
 addEventListener('unhandledrejection', (ev) => { if (document.body.classList.contains('trying')) showErr(ev.reason); });
@@ -392,14 +392,20 @@ const tryon = (() => {
   async function startCamera() {
     if (video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
     video.muted = true; video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('autoplay', '');
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const stream = await getStream();
-      video.srcObject = stream;
-      video.play().catch(() => {});            // do not await: on iPhone this promise can stay pending
-      if (await framesFlowing(4000)) break;
-      // no picture yet: restart the camera once with the simplest settings
-      stream.getTracks().forEach((t) => t.stop()); video.srcObject = null; await wait(150);
-      if (attempt === 1) throw new Error('camera gave no picture');
+    const stream = await getStream();
+    video.srcObject = stream;
+    video.play().catch(() => {});            // do not await: on iPhone this promise can stay pending
+    if (!(await framesFlowing(2500))) {
+      // iPhone in Low Power Mode (or strict autoplay): the picture only starts from a direct tap
+      const st = $('#status');
+      st.textContent = lang === 'ar' ? 'اضغطي على الشاشة لتشغيل الكاميرا' : 'Tap the screen to start the camera';
+      st.classList.add('on', 'tap');
+      await new Promise((ok) => {
+        const go = () => { video.play().catch(() => {}); stage.removeEventListener('pointerdown', go); ok(); };
+        stage.addEventListener('pointerdown', go);
+      });
+      st.classList.remove('tap'); st.textContent = T.load;
+      if (!(await framesFlowing(5000))) throw new Error(lang === 'ar' ? 'الكاميرا ما أعطت صورة. أغلقي الصفحة وافتحيها من جديد' : 'the camera gave no picture');
     }
     if (useRVFC) video.requestVideoFrameCallback(onVideoFrame);
     srcW = video.videoWidth || 1280; srcH = video.videoHeight || 720;
@@ -409,6 +415,7 @@ const tryon = (() => {
   }
 
   async function open() {
+    try { video.play().catch(() => {}); } catch (e) {}   // still inside the tap: lets iPhone play the camera later
     document.body.classList.add('trying');
     studio.pause(true);
     $('#status').textContent = T.load; $('#status').classList.add('on');
@@ -434,7 +441,7 @@ const tryon = (() => {
     document.body.classList.remove('trying');
     studio.pause(false);
   }
-  async function flip() { facing = facing === 'user' ? 'environment' : 'user'; mode = 'live'; still.hidden = true; video.hidden = false; await startCamera(); }
+  async function flip() { try { video.play().catch(() => {}); } catch (e) {} facing = facing === 'user' ? 'environment' : 'user'; mode = 'live'; still.hidden = true; video.hidden = false; await startCamera(); }
 
   // photo mode: try it on a picture of your wrist (no camera needed)
   async function photo(file) {
