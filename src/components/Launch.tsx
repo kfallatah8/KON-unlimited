@@ -11,7 +11,7 @@ const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Sol
 
 const ReShowcase = lazy(() => import('./ReShowcase').then((m) => ({ default: m.ReShowcase })))
 const pad = (n: number) => String(n).padStart(2, '0')
-export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'people', 'founders', 'restaurants', 'clinics', 'salons', 'factories', 'retail', 'perfume', 'jewellery', 'law', 'tools']
+export const DOOR_IDS: DoorId[] = ['realestate', 'investors', 'companies', 'people', 'founders', 'restaurants', 'clinics', 'salons', 'nurseries', 'factories', 'retail', 'perfume', 'jewellery', 'law', 'tools']
 
 export function useLaunch() {
   return launch[useStore((s) => s.lang)]
