@@ -59,7 +59,7 @@ function render(items){
   $('#list').innerHTML=items.map((it,i)=>{const a=it.answers||{};
     const att=a.attend==='confirmed'?'<span class="tag ok">أكد الحضور</span>':a.attend==='reschedule'?`<span class="tag">يطلب موعد ثاني: ${e(a.reschedule)}</span>`:'';
     const when=new Date(it.submittedAt).toLocaleString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'});
-    return `<div class="card"><div class="top"><div><div class="name">${e(a.nameAr||a.nameEn||'بدون اسم')}</div><div class="meta">${e(it.role)} · ${e(it.round)} · ${e(when)}</div></div><div>${att}<span class="tag">${it.files.length} مرفقات</span></div></div>
+    return `<div class="card"><div class="top"><div><div class="name">${e(a.nameAr||a.nameEn||'بدون اسم')}</div><div class="meta">${e(it.role)} · ${e(it.round)} · ${e(when)}</div></div><div>${att}<span class="tag">${it.files.length} مرفقات</span><button class="btn g noprint" style="padding:4px 10px;font-size:12px" data-del="${e(it.slug)}|${e(it.sid)}" data-nm="${e(a.nameAr||'')}">حذف</button></div></div>
     <h3>البيانات</h3>${dl(a,['nameEn','mobile','email','nid','dob','nationality','city','naddr','linkedin'])}
     <h3>الخبرة</h3>${dl(a,['current','years','team','budget','parallel','methods','tools','certs','certsOther','sectors'])}
     <h3>الإجابات</h3>${Object.keys(Q).filter(k=>a[k]).map(k=>`<div class="q"><b>${Q[k]}</b><p>${e(a[k])}</p></div>`).join('')}
@@ -74,7 +74,9 @@ async function load(){
 $('#lf').onsubmit=ev=>{ev.preventDefault();key=$('#key').value.trim();load()};
 $('#out').onclick=()=>{sessionStorage.removeItem('kon-inbox');location.reload()};
 $('#print').onclick=()=>print();
-$('#list').addEventListener('click',async ev=>{const b=ev.target.closest('button[data-p]');if(!b)return;
+$('#list').addEventListener('click',async ev=>{const d=ev.target.closest('button[data-del]');
+  if(d){if(!confirm('حذف ملف '+(d.dataset.nm||'المرشح')+' ومرفقاته نهائيا؟'))return;const[sl,si]=d.dataset.del.split('|');const r=await fetch(`/api/inbox?slug=${sl}&sid=${si}`,{method:'DELETE',headers:{'x-key':key}});if(r.ok)load();return}
+  const b=ev.target.closest('button[data-p]');if(!b)return;
   const w=window.open('','_blank');b.disabled=true;
   try{const r=await fetch('/api/file?p='+encodeURIComponent(b.dataset.p),{headers:{'x-key':key}});const bl=await r.blob();const u=URL.createObjectURL(bl);
     if(w)w.location=u;else{const a=document.createElement('a');a.href=u;a.download=b.dataset.n;a.click()}}catch{w&&w.close();alert('تعذر فتح الملف')}

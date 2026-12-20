@@ -1,4 +1,4 @@
-import { list, get } from '@vercel/blob';
+import { list, get, del } from '@vercel/blob';
 import { json, isAdmin, PREFIX, TOKEN } from './_lib/util.js';
 async function readJson(pathname) {
   const r = await get(pathname, { access: 'private', token: TOKEN, useCache: false });
@@ -7,6 +7,13 @@ async function readJson(pathname) {
 }
 export default async function handler(req, res) {
   if (!isAdmin(req)) return json(res, 401, { error: 'key' });
+  if (req.method === 'DELETE') {
+    const u = new URL(req.url, 'http://x'); const slug = u.searchParams.get('slug') || '', sid = u.searchParams.get('sid') || '';
+    if (!/^[a-z0-9-]{1,40}$/.test(slug) || !/^[a-zA-Z0-9]{16,40}$/.test(sid)) return json(res, 400, { error: 'bad_params' });
+    const r = await list({ prefix: `${PREFIX}${slug}/${sid}/`, limit: 1000, token: TOKEN });
+    if (r.blobs.length) await del(r.blobs.map(b => b.url), { token: TOKEN });
+    return json(res, 200, { ok: true, deleted: r.blobs.length });
+  }
   const subs = []; let cursor;
   try {
     do {
