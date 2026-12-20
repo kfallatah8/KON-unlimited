@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "regions": ["dxb1"],
+  "functions": {
+    "api/router.js": { "includeFiles": "fonts/**", "maxDuration": 60, "memory": 1024 }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/router?path=:path*" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "camera=(self), microphone=(), geolocation=()" }
+    ]},
+    { "source": "/(vendor|fonts|assets)/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=86400" } ] }
+  ]
+}

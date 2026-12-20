@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F3EC"><title>التحقق من مستند موقع · توقيع كُن</title><link rel="icon" href="/assets/icon.svg">
+<meta name="description" content="تحقق من أصالة مستند موقع عبر توقيع كُن بدون رفع الملف">
+<link rel="stylesheet" href="/assets/ks.css">
+<style>main{max-width:640px;margin:0 auto;padding:28px 16px 60px}.res{margin-top:16px}.ok{color:var(--ok)}.bad{color:var(--bad)}.big{display:flex;gap:14px;align-items:center}.big .i{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none}.big .i svg{width:28px;height:28px}.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:14px}.kv:last-child{border:0}.kv span:first-child{color:var(--mut)}</style></head>
+<body><main>
+<a href="/" class="brandmark" style="margin-bottom:22px"><div class="lg">ك</div><div><b style="color:var(--ink)">توقيع كُن</b><div class="tiny mut">التحقق من المستندات</div></div></a>
+<h1 class="display" style="font-size:30px">هل هذا المستند أصلي</h1>
+<p class="mut">اختر ملف PDF الموقع. نحسب بصمته على جهازك ولا نرفع الملف ثم نطابقها مع سجل المنصة المختوم</p>
+<div class="drop card" id="drop" tabindex="0" role="button" style="border:1.5px dashed #d3cab7;padding:30px;text-align:center;cursor:pointer"><b>اختر الملف أو اسحبه هنا</b><div class="small mut">لا يغادر الملف جهازك</div><input type="file" id="fi" accept="application/pdf" class="hide"></div>
+<div id="res" class="res"></div>
+<p class="tiny mut" style="margin-top:28px">مفتاح الختم العام متاح على <a href="/api/seal-key" class="ltr">/api/seal-key</a> لمن يريد التحقق المستقل من التوقيع الرقمي على السجل</p>
+</main>
+<script type="module">
+import { $, h, api, sha256Hex, fmtDate, ICON, STATUS, pill } from '/assets/ks.js';
+const P = new URLSearchParams(location.search); const res = $('#res');
+function show(r, hash) {
+  if (!r.found) { res.replaceChildren(h('div', { class: 'card pad-l big' }, h('div', { class: 'i', style: 'background:var(--badbg);color:var(--bad)', html: ICON.x }), h('div', {}, h('h2', {}, 'لا يطابق أي مستند مكتمل لدينا'), h('p', { class: 'small mut', style: 'margin:4px 0 0' }, 'إما أن الملف عدل بعد التوقيع أو أنه ليس النسخة النهائية الصادرة من المنصة. اطلب النسخة الأصلية من المرسل')))); return; }
+  const good = hash ? r.matchesFinal : null;
+  const head = good === true ? h('div', { class: 'big' }, h('div', { class: 'i', style: 'background:var(--okbg);color:var(--ok)', html: ICON.shield }), h('div', {}, h('h2', {}, 'المستند أصلي ولم يعدل'), h('p', { class: 'small mut', style: 'margin:4px 0 0' }, 'بصمته تطابق النسخة النهائية المختومة')))
+    : h('div', { class: 'big' }, h('div', { class: 'i', style: 'background:var(--infobg);color:var(--info)', html: ICON.doc }), h('div', {}, h('h2', {}, 'سجل المعاملة'), h('p', { class: 'small mut', style: 'margin:4px 0 0' }, 'لمطابقة ملف معك اختره بالأعلى')));
+  const kv = (k, v, ltr) => h('div', { class: 'kv' }, h('span', {}, k), h('span', { class: ltr ? 'ltr' : '', style: ltr ? 'word-break:break-all;font-size:12px' : '' }, v));
+  res.replaceChildren(h('div', { class: 'card pad-l col' }, head, h('div', { class: 'hr' }),
+    kv('المستند', r.title), kv('الجهة', r.ws.name), kv('الحالة', pill(STATUS, r.status)), kv('رقم المعاملة', r.id, 1), kv('اكتمل', fmtDate(r.completedAt)),
+    kv('الختم الرقمي', r.seal ? (r.seal.valid ? `سليم · ${r.seal.alg}` : 'غير صالح') : '—'),
+    h('div', { style: 'margin-top:8px' }, h('b', { class: 'small' }, 'الأطراف'), ...r.signers.map((s) => kv(`${s.name}${s.role ? ' · ' + s.role : ''}`, s.signedAt ? `وقع ${fmtDate(s.signedAt)}` : s.status))),
+    r.final ? kv('بصمة النسخة النهائية', r.final, 1) : null, kv('بصمة الأصل قبل التوقيع', r.original, 1)));
+}
+async function byFile(f) { if (!f) return; res.replaceChildren(h('div', { class: 'row' }, h('span', { class: 'spin' }), 'نحسب البصمة')); const hash = await sha256Hex(await f.arrayBuffer()); show(await api('/api/verify?hash=' + hash), hash); }
+$('#drop').onclick = () => $('#fi').click(); $('#fi').onchange = (e) => byFile(e.target.files[0]);
+$('#drop').ondragover = (e) => e.preventDefault(); $('#drop').ondrop = (e) => { e.preventDefault(); byFile(e.dataTransfer.files[0]); };
+if (P.get('id')) api('/api/verify?id=' + encodeURIComponent(P.get('id'))).then((r) => show(r)).catch(() => {});
+</script></body></html>

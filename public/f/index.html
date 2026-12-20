@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F3EC"><title>تعبئة وتوقيع · توقيع كُن</title><link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/ks.css">
+<style>main{max-width:520px;margin:0 auto;padding:28px 16px 60px}.hd{display:flex;align-items:center;gap:12px;margin-bottom:22px}</style></head>
+<body><main id="app"><div class="skel" style="height:300px"></div></main>
+<script type="module">
+import { $, h, api, toast, applyBrand, ICON } from '/assets/ks.js';
+const F = new URLSearchParams(location.search).get('f') || '';
+const app = $('#app');
+try {
+  const i = await api('/api/form/' + encodeURIComponent(F)); applyBrand(i.ws);
+  const name = h('input', { class: 'in', autocomplete: 'name', placeholder: 'الاسم الكامل' });
+  const phone = h('input', { class: 'in ltr', inputmode: 'tel', autocomplete: 'tel', placeholder: '05xxxxxxxx' });
+  const email = h('input', { class: 'in ltr', inputmode: 'email', autocomplete: 'email', placeholder: 'name@example.com' });
+  const btn = h('button', { class: 'btn acc block' }, 'متابعة للتوقيع');
+  btn.onclick = async () => { btn.disabled = true; try { const r = await api(`/api/form/${F}/start`, { method: 'POST', body: { name: name.value, phone: phone.value, email: email.value } }); location.href = r.link; } catch (e) { toast(e.message, 4000); btn.disabled = false; } };
+  app.replaceChildren(
+    h('div', { class: 'hd' }, h('div', { class: 'brandmark' }, h('div', { class: 'lg', style: `background:${i.ws.color}` }, i.ws.logo ? h('img', { src: i.ws.logo }) : i.ws.name[0]), h('div', {}, h('b', {}, i.ws.name), h('div', { class: 'tiny mut' }, 'تعبئة وتوقيع إلكتروني')))),
+    h('div', { class: 'card pad-l col' }, h('h1', { class: 'display', style: 'font-size:26px' }, i.title), i.intro ? h('p', { class: 'mut', style: 'margin:0;white-space:pre-wrap' }, i.intro) : null,
+      h('label', { class: 'field' }, h('span', {}, 'الاسم كما في الهوية'), name), h('label', { class: 'field' }, h('span', {}, 'رقم الجوال'), phone), i.askEmail ? h('label', { class: 'field' }, h('span', {}, 'البريد الإلكتروني'), email) : null,
+      btn, h('p', { class: 'tiny mut', style: 'margin:0' }, `يستغرق دقيقة · ${i.pages} صفحة · تحصل على نسخة موقعة ومختومة`)),
+    h('div', { class: 'tiny mut', style: 'text-align:center;margin-top:16px', html: `${ICON.shield.replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px"')} محمي بختم رقمي وسجل تدقيق · توقيع كُن` }));
+} catch (e) { app.replaceChildren(h('div', { class: 'card pad-l', style: 'text-align:center' }, h('h1', { class: 'display', style: 'font-size:24px' }, 'الرابط غير متاح'), h('p', { class: 'mut' }, e.message))); }
+</script></body></html>

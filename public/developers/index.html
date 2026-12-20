@@ -1,0 +1,73 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>دليل المطورين · توقيع كُن</title><link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/ks.css">
+<style>main{max-width:860px;margin:0 auto;padding:28px 18px 80px}h2{font-size:20px;margin:34px 0 10px}h3{font-size:16px;margin:22px 0 8px}p,li{color:var(--ink2)}.code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;direction:ltr;text-align:left;background:#0E1A1C;color:#E6E0D3;border-radius:12px;padding:14px;overflow:auto;white-space:pre}.m{font-family:ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate;background:var(--line2);padding:1px 6px;border-radius:6px;font-size:13px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:right;vertical-align:top}</style></head>
+<body><main>
+<a href="/" class="brandmark"><div class="lg">ك</div><div><b style="color:var(--ink)">توقيع كُن</b><div class="tiny mut">دليل المطورين</div></div></a>
+<h1 class="display" style="font-size:34px;margin-top:22px">اربط التوقيع بنظامك</h1>
+<p>كل جهة لها مساحة مستقلة · أنشئ مفتاح ربط من «الربط بالأنظمة» في لوحة التوقيع ثم استخدمه من الخادم فقط ولا تضعه في كود المتصفح</p>
+
+<h2>المصادقة</h2>
+<div class="code">Authorization: Bearer ksk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div>
+
+<h2>إنشاء مستند للتوقيع</h2>
+<p><span class="m">POST /api/v1/envelopes</span> · يرجع روابط التوقيع مباشرة</p>
+<div class="code">{
+  "title": "اتفاقية أتعاب · شركة الأفق",      // مطلوب
+  "tplId": "T8XXXXXXX",                      // قالب محفوظ بحقوله
+  "pdfBase64": "JVBERi0x…",                  // أو ملف PDF حتى 3 ميجابايت
+  "signers": [                               // مطلوب 1 إلى 20
+    { "key": "client", "name": "سارة العتيبي", "phone": "0551234567",
+      "email": "sara@example.com", "role": "العميل",
+      "code": "4821", "codeHint": "آخر 4 أرقام من الهوية", "lang": "ar" }
+  ],
+  "fields": [                                // اختياري مع pdfBase64
+    { "type": "signature", "signerIndex": 0, "page": 0,
+      "x": 0.55, "y": 0.80, "w": 0.30, "h": 0.06 }
+  ],
+  "order": "parallel",                        // أو sequential
+  "message": "نسعد بتوقيعكم",
+  "ref": "OF-2026-117", "value": 45000,
+  "expiresDays": 14,
+  "redirectUrl": "https://your-system.com/signed"
+}</div>
+<p>الإحداثيات نسب من عرض الصفحة وارتفاعها كما تظهر · البداية من أعلى يسار الصفحة · أنواع الحقول: <span class="m">signature initials name date text checkbox attach</span> · إن لم تحدد مكان توقيع لطرف نضيفه تلقائيا أسفل آخر صفحة · مع القالب يطابق <span class="m">key</span> أدوار القالب</p>
+<div class="code">201 Created
+{
+  "id": "KS-7Q2M-K8PD", "status": "sent", "expiresAt": "…",
+  "signers": [{ "id": "S…", "name": "سارة العتيبي", "status": "pending",
+                "url": "https://kon-sign.vercel.app/s/?t=…" }]
+}</div>
+
+<h2>القراءة والملفات</h2>
+<table>
+<tr><td><span class="m">GET /api/v1/envelopes</span></td><td>كل المستندات مع حالة كل طرف</td></tr>
+<tr><td><span class="m">GET /api/v1/envelopes/{id}</span></td><td>التفاصيل وسجل الأحداث وروابط الأطراف</td></tr>
+<tr><td><span class="m">GET /api/v1/envelopes/{id}/file?kind=final</span></td><td>النسخة الموقعة المختومة مع الشهادة · <span class="m">kind=original</span> للأصل</td></tr>
+<tr><td><span class="m">POST /api/v1/envelopes/{id}/void</span></td><td>إلغاء وإيقاف الروابط</td></tr>
+<tr><td><span class="m">GET /api/v1/templates</span></td><td>القوالب المتاحة وأدوارها</td></tr>
+</table>
+
+<h2>التضمين داخل صفحتك</h2>
+<div class="code">&lt;iframe src="{signer.url}&amp;embed=1" style="width:100%;height:90vh;border:0" allow="clipboard-write"&gt;&lt;/iframe&gt;
+&lt;script&gt;
+window.addEventListener('message', (e) =&gt; {
+  if (e.data?.source !== 'kon-sign') return;
+  // e.data.event: 'signed' | 'completed' | 'declined'
+});
+&lt;/script&gt;</div>
+
+<h2>الإشعارات</h2>
+<p>أضف رابط الإشعار من لوحة التوقيع · نرسل <span class="m">POST</span> عند <span class="m">signer.signed</span> و <span class="m">envelope.completed</span> و <span class="m">envelope.declined</span> و <span class="m">envelope.voided</span> مع ترويسة <span class="m">x-kon-signature</span></p>
+<div class="code">import crypto from 'node:crypto';
+export function verify(rawBody, header, secret) {
+  const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(header || ''));
+}</div>
+
+<h2>التحقق المستقل</h2>
+<p><span class="m">GET /api/verify?hash={sha256}</span> أو <span class="m">?id={envelope}</span> · المفتاح العام للختم على <span class="m">GET /api/seal-key</span></p>
+
+<h2>الحدود</h2>
+<ul><li>ملف PDF حتى 4 ميجابايت عبر اللوحة و3 عبر <span class="m">pdfBase64</span></li><li>20 طرفا للمستند · الملفات المحمية بكلمة مرور غير مقبولة</li><li>رمز التحقق يتوقف بعد 5 محاولات خاطئة ويصدر المرسل رابطا جديدا</li></ul>
+</main></body></html>
