@@ -8,6 +8,7 @@ import { useStore } from '../state/store'
 import { EDITION } from '../edition'
 import { KonShieldFull } from './Philosophy'
 import { InvestorOffer } from './InvestorOffer'
+import { SystemShowcase } from './SystemShowcase'
 
 const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Solutions })))
 
@@ -317,6 +318,7 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
         </Suspense>
       ) : (
         <>
+          {p.showcase && <SystemShowcase s={p.showcase} />}
           {p.gains.length > 0 && (
             <section className="band lx-sol" aria-labelledby="sol-title">
               <div className="wrap">

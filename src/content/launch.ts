@@ -12,6 +12,13 @@ export interface Door {
   line: string // one line on the door
 }
 
+export interface Showcase {
+  k: string; name: string; t: string; b: string
+  tabs: { tab: string; head: string; rows: [string, string][]; msg?: string; action?: string }[]
+  values: { t: string; b: string }[]
+  fine: string; cta: string; ctaHref: string
+}
+
 export interface DoorPage {
   id: DoorId
   eyebrow: string
@@ -32,6 +39,7 @@ export interface DoorPage {
   mind?: [string, string] // the psychology under this sector: a named idea + one line
   after?: string[] // round 44: what the client holds after 90 days (outcomes, no invented numbers)
   raas?: { r: string; m: string } // round 47: the result we commit to and how it is measured
+  showcase?: Showcase // round 51: a built-once KON system featured with its own section and live demo
   proof?: { n: string; l: string; s: string } // round 44: one real KON case from site.ts, only where the sector matches
   cta: string
 }
@@ -694,6 +702,31 @@ const ar: LaunchCopy = {
         { t: 'نبني', b: 'الموقع والحجز وملف القضية' },
         { t: 'نشغّل ونقيس', b: 'ملخصات الجلسات وساعات المتابعة' },
       ],
+      showcase: {
+        k: 'حل مميز · نظام جاهز للمكاتب',
+        name: 'ديوان كُن',
+        t: 'مكتبك يشتغل وانتِ نايمة',
+        b: 'نظام واحد يدير المكتب من أول حجز إلى آخر فاتورة: العميل يحجز ويدفع بنفسه في أي ساعة، كل قضية في ملف واحد، والتحديث يوصل للعميل بعد ما توافقين عليه',
+        tabs: [
+          { tab: 'الحجز', head: 'حجز جديد', rows: [['وقت الحجز', '3:12 فجرًا'], ['الموعد', 'الأحد 8:00 صباحًا'], ['النوع', 'استشارة أحوال شخصية'], ['الدفع', 'مدفوع']], msg: 'العميل اختار موعده من الأوقات اللي حددتيها، بدون ولا رسالة واتساب' },
+          { tab: 'الاستقبال', head: 'ملف استقبال', rows: [['نوع القضية', 'عمالية'], ['المستندات', 'عقد العمل وآخر مسير راتب'], ['فحص التعارض', 'لا يوجد تعارض'], ['الأولوية', 'عالية']], msg: 'القصة والمستندات جاهزة قبل أول دقيقة في الموعد' },
+          { tab: 'القضية', head: 'قضية عمالية', rows: [['المرحلة', 'قيد الجلسات'], ['الجلسة القادمة', '14 يناير'], ['المذكرة', 'مسودة جاهزة للمراجعة'], ['المهام', 'ثلاث مهام للفريق']], msg: 'الجلسات والمذكرات والمهام في ملف واحد' },
+          { tab: 'تحديث العميل', head: 'رسالة جاهزة للمراجعة', rows: [['إلى', 'العميل عبر قناته المفضلة'], ['الحالة', 'بانتظار موافقتك']], msg: 'انعقدت الجلسة اليوم وتأجلت إلى 14 يناير لتقديم المذكرة  ما يحتاج منك أي شي الحين', action: 'راجعي وأرسلي' },
+          { tab: 'المواعيد', head: 'موعد نهائي', rows: [['صدر الحكم', '2 يناير'], ['آخر يوم للاعتراض', 'محسوب ومسجّل'], ['التذكير', 'قبل عشرة أيام ثم يوميًا']], msg: 'ما يفوتك موعد نهائي واحد' },
+          { tab: 'الفاتورة', head: 'فاتورة ضريبية', rows: [['الخدمة', 'استشارة'], ['الحالة', 'مدفوعة'], ['الرمز', 'رمز QR متوافق مع الفوترة الإلكترونية']], msg: 'الفاتورة تطلع لحالها مع كل دفعة' },
+        ],
+        values: [
+          { t: 'حجز ودفع على مدار الساعة', b: 'العميل يحجز في الثالثة فجرًا، والموعد في الوقت اللي تختارينه' },
+          { t: 'ملف واحد لكل قضية', b: 'الجلسات والمذكرات والمستندات والمهام في مكان واحد' },
+          { t: 'العميل يعرف بدون ما يتصل', b: 'تحديث بلغة بسيطة بعد كل مرحلة، وما يطلع إلا بموافقتك' },
+          { t: 'ما يفوتك موعد', b: 'مواعيد الاعتراض والجلسات محسوبة ومذكّرة' },
+          { t: 'موقعك باسم مكتبك', b: 'موقع رسمي مربوط بالنظام، والحجز يدخل مباشرة في لوحتك' },
+          { t: 'خصوصية أولًا', b: 'القضايا الحساسة بدون رسائل تلقائية، والأسماء مخفية افتراضيًا' },
+        ],
+        fine: 'نظام تقني وتشغيلي للمكتب  اشتراك ثابت، وما نأخذ أي نسبة من أتعابك',
+        cta: 'اطلبي عرض حي لمكتبك',
+        ctaHref: '#start',
+      },
       after: ['موقع رسمي يحجز ويدفع فيه العميل بنفسه', 'ملف واحد لكل قضية بجلساتها ومستجداتها', 'ملخص بعد كل جلسة يراجعه المحامي ويرسله'],
       cta: 'خلّنا نرتب مكتبك',
     },
@@ -1374,6 +1407,31 @@ const en: LaunchCopy = {
         { t: 'Build', b: 'the site, booking and case file' },
         { t: 'Run and measure', b: 'hearing summaries and follow-up hours' },
       ],
+      showcase: {
+        k: 'Featured · a ready system for firms',
+        name: 'KON Diwan',
+        t: 'Your office runs while you sleep',
+        b: 'One system that runs the office from the first booking to the last invoice: clients book and pay by themselves at any hour, every case lives in one file, and updates reach the client after you approve them',
+        tabs: [
+          { tab: 'Booking', head: 'New booking', rows: [['Booked at', '3:12 am'], ['Appointment', 'Sunday 8:00 am'], ['Type', 'Family law consultation'], ['Payment', 'Paid']], msg: 'The client picked a slot from the hours you set, without a single WhatsApp message' },
+          { tab: 'Intake', head: 'Intake file', rows: [['Case type', 'Employment'], ['Documents', 'Contract and last payslip'], ['Conflict check', 'No conflict'], ['Priority', 'High']], msg: 'The story and documents are ready before the meeting starts' },
+          { tab: 'Case', head: 'Employment case', rows: [['Stage', 'In hearings'], ['Next hearing', '14 January'], ['Memo', 'Draft ready for review'], ['Tasks', 'Three tasks for the team']], msg: 'Hearings, memos and tasks in one file' },
+          { tab: 'Client update', head: 'Message ready for review', rows: [['To', 'The client, on their chosen channel'], ['Status', 'Waiting for your approval']], msg: 'Today’s hearing was held and adjourned to 14 January for the memo. Nothing is needed from you for now', action: 'Review and send' },
+          { tab: 'Deadlines', head: 'Deadline', rows: [['Judgment issued', '2 January'], ['Last day to appeal', 'Calculated and logged'], ['Reminders', 'Ten days before, then daily']], msg: 'Not a single deadline missed' },
+          { tab: 'Invoice', head: 'Tax invoice', rows: [['Service', 'Consultation'], ['Status', 'Paid'], ['Code', 'E-invoicing compliant QR']], msg: 'The invoice issues itself with every payment' },
+        ],
+        values: [
+          { t: 'Booking and payment around the clock', b: 'Clients book at 3 am, and meet at the hour you choose' },
+          { t: 'One file per case', b: 'Hearings, memos, documents and tasks in one place' },
+          { t: 'Clients know without calling', b: 'A plain update after every stage, sent only with your approval' },
+          { t: 'No missed deadline', b: 'Appeal and hearing dates calculated and reminded' },
+          { t: 'A website in your firm’s name', b: 'An official site connected to the system, bookings land straight in your dashboard' },
+          { t: 'Privacy first', b: 'No automatic messages on sensitive cases, names masked by default' },
+        ],
+        fine: 'A technical and operational system for the office. A flat subscription, never a share of your fees',
+        cta: 'Ask for a live demo for your firm',
+        ctaHref: '#start',
+      },
       after: ['An official site where clients book and pay by themselves', 'One file per case with its hearings and updates', 'A summary after every hearing that the lawyer reviews and sends'],
       cta: 'Let us put your firm in order',
     },
