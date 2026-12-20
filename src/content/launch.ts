@@ -676,7 +676,7 @@ const ar: LaunchCopy = {
       ],
       showcase: {
         k: 'حل مميز · نظام تشغيل جاهز للوكالات مع استوديو إعلانات بالذكاء الاصطناعي',
-        name: 'حملة كُن',
+        name: 'مرسم كُن',
         t: 'صورة المنتج تدخل وإعلان سينمائي يطلع',
         b: 'نظام واحد يدير الوكالة كلها: العملاء والمشاريع والاعتمادات والربحية  وفي قلبه استوديو يحوّل صورة المنتج وملف الهوية إلى إعلانات وفيديوهات بجودة 4K بدون ما يكتب أحد برومبت',
         tabs: [
@@ -705,9 +705,9 @@ const ar: LaunchCopy = {
         b: 'ترفع صورة المنتج وتختار الطابع والمقاس  الإعلان يطلع ويروح للعميل يعتمده  ويدخل في جدول الوكالة مع ربحية كل عميل',
         fine: 'مثال توضيحي ببيانات تجريبية  المخرجات الحقيقية تطلع بهوية كل علامة',
         caps: ['الاستوديو', 'صورة وحدة وطابع', 'ينزل في جدول الوكالة', 'ربحية كل عميل'],
-        site: { brand: 'استوديو حملة', tag: 'إعلانك السينمائي من صورة وحدة', menuK: 'اختر الطابع', menu: [['إطلاق عطر', 'غموض وتشويق'], ['جلسة تصوير', 'استوديو فاخر'], ['فيديو UGC', 'صوت حقيقي']] },
+        site: { brand: 'استوديو مرسم', tag: 'إعلانك السينمائي من صورة وحدة', menuK: 'اختر الطابع', menu: [['إطلاق عطر', 'غموض وتشويق'], ['جلسة تصوير', 'استوديو فاخر'], ['فيديو UGC', 'صوت حقيقي']] },
         book: { head: 'إعلان جديد', rows: [['المنتج', 'عطر عود الليل'], ['الهوية', 'ملف الهوية مرفوع'], ['النوع', 'إعلان سينمائي 4K']], slots: ['9:16', '1:1', '4:5', '16:9'], pick: 0, confirm: 'اصنع الإعلان', done: 'جاهز  وراح للعميل يعتمده' },
-        dash: { brand: 'حملة كُن · لوحة الوكالة', side: ['المشاريع', 'العملاء', 'الاستوديو', 'الاعتمادات', 'الليدز', 'الربحية'], kpis: [['عملاء نشطين', '14'], ['تسليمات الأسبوع', '32'], ['بانتظار الاعتماد', '5']],
+        dash: { brand: 'مرسم كُن · لوحة الوكالة', side: ['المشاريع', 'العملاء', 'الاستوديو', 'الاعتمادات', 'الليدز', 'الربحية'], kpis: [['عملاء نشطين', '14'], ['تسليمات الأسبوع', '32'], ['بانتظار الاعتماد', '5']],
           cols: ['دار عطور', 'مقهى', 'عيادة', 'متجر'], hours: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'],
           blocks: [{ c: 0, r: 0, h: 1, t: 'إعلان عطر · 4K', isNew: true }, { c: 1, r: 0, h: 2, t: 'منيو مصوّر' }, { c: 2, r: 1, h: 2, t: 'حملة رمضان' }, { c: 3, r: 0, h: 1, t: 'بنرات' }, { c: 0, r: 2, h: 2, t: 'فيديو UGC' }, { c: 3, r: 2, h: 2, t: 'ريلز' }, { c: 1, r: 3, h: 2, t: 'تقرير شهري' }],
           cards: [{ n: 'دار عطور', a: 'هامش 41%', b: '12 قطعة هذا الشهر', p: 62 }, { n: 'مقهى', a: 'هامش 35%', b: '8 قطع', p: 48 }, { n: 'عيادة', a: 'هامش 18%', b: 'ساعات زايدة', p: 96 }, { n: 'متجر', a: 'هامش 44%', b: '15 قطعة', p: 55 }], pLabel: 'ساعات الريتينر' },
@@ -1558,7 +1558,7 @@ const en: LaunchCopy = {
       ],
       showcase: {
         k: 'Featured · a ready agency operating system with an AI ad studio',
-        name: 'Hamla by KON',
+        name: 'Marsam by KON',
         t: 'A product photo goes in, a cinematic ad comes out',
         b: 'One system runs the whole agency: clients, projects, approvals and profitability. At its heart, a studio that turns a product photo and brand file into 4K ads and videos without anyone writing a prompt',
         tabs: [
@@ -1587,9 +1587,9 @@ const en: LaunchCopy = {
         b: 'Upload the product photo and pick the mood and size. The ad comes out and goes to the client for approval, then lands in the agency schedule with each client’s profitability',
         fine: 'Illustrative sample with test data. Real outputs carry each brand’s identity',
         caps: ['The studio', 'One photo and a mood', 'It lands in the agency schedule', 'Each client’s profitability'],
-        site: { brand: 'Hamla Studio', tag: 'Your cinematic ad from one photo', menuK: 'Pick a mood', menu: [['Perfume launch', 'Mystery and suspense'], ['Photo shoot', 'Luxury studio'], ['UGC video', 'A real voice']] },
+        site: { brand: 'Marsam Studio', tag: 'Your cinematic ad from one photo', menuK: 'Pick a mood', menu: [['Perfume launch', 'Mystery and suspense'], ['Photo shoot', 'Luxury studio'], ['UGC video', 'A real voice']] },
         book: { head: 'New ad', rows: [['Product', 'Oud Night perfume'], ['Brand', 'Identity file uploaded'], ['Type', 'Cinematic ad, 4K']], slots: ['9:16', '1:1', '4:5', '16:9'], pick: 0, confirm: 'Make the ad', done: 'Ready, and sent to the client for approval' },
-        dash: { brand: 'Hamla by KON · agency view', side: ['Projects', 'Clients', 'Studio', 'Approvals', 'Leads', 'Profit'], kpis: [['Active clients', '14'], ['Deliveries this week', '32'], ['Awaiting approval', '5']],
+        dash: { brand: 'Marsam by KON · agency view', side: ['Projects', 'Clients', 'Studio', 'Approvals', 'Leads', 'Profit'], kpis: [['Active clients', '14'], ['Deliveries this week', '32'], ['Awaiting approval', '5']],
           cols: ['Perfume house', 'Café', 'Clinic', 'Store'], hours: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'],
           blocks: [{ c: 0, r: 0, h: 1, t: 'Perfume ad · 4K', isNew: true }, { c: 1, r: 0, h: 2, t: 'Menu shoot' }, { c: 2, r: 1, h: 2, t: 'Ramadan campaign' }, { c: 3, r: 0, h: 1, t: 'Banners' }, { c: 0, r: 2, h: 2, t: 'UGC video' }, { c: 3, r: 2, h: 2, t: 'Reels' }, { c: 1, r: 3, h: 2, t: 'Monthly report' }],
           cards: [{ n: 'Perfume house', a: 'Margin 41%', b: '12 pieces this month', p: 62 }, { n: 'Café', a: 'Margin 35%', b: '8 pieces', p: 48 }, { n: 'Clinic', a: 'Margin 18%', b: 'Hours over', p: 96 }, { n: 'Store', a: 'Margin 44%', b: '15 pieces', p: 55 }], pLabel: 'Retainer hours' },
