@@ -63,10 +63,10 @@ export default async function handler(req, res) {
       }
       if (step === 'diag2') {
         const p = 'sys/diag2-' + Date.now() + '.json'; const out = { steps: [] };
-        const w = await S.putJSON(p, { n: 1 }, { overwrite: false }); out.steps.push(['create', w.etag]);
+        const pad = 'x'.repeat(+q('pad') || 0); const t0 = Date.now(); const w = await S.putJSON(p, { n: 1, pad }, { overwrite: false }); out.steps.push(['create', w.etag, Date.now() - t0]);
         for (let i = 0; i < 3; i++) {
-          const cur = await S.getJSONE(p); out.steps.push(['get', cur && cur.etag, cur && cur.data]);
-          try { const r = await S.putJSON(p, { n: i + 2 }, { overwrite: true, ifMatch: cur.etag }); out.steps.push(['put', r.etag]); } catch (e) { out.steps.push(['putErr', e.code, e.name, String(e.message).slice(0, 300)]); }
+          const t2 = Date.now(); const cur = await S.getJSONE(p); out.steps.push(['get', cur && cur.etag, cur && cur.data.n, Date.now() - t2]);
+          try { const t1 = Date.now(); const r = await S.putJSON(p, { n: i + 2, pad }, { overwrite: true, ifMatch: cur.etag }); out.steps.push(['put', r.etag, Date.now() - t1]); } catch (e) { out.steps.push(['putErr', e.code, e.name, String(e.message).slice(0, 300)]); }
         }
         try { await S.update(p, (d) => ({ ...d, u: 1 })); out.update = 'ok'; } catch (e) { out.update = String(e.message); }
         return send(res, 200, out, { 'cache-control': 'no-store' });
