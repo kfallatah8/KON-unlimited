@@ -103,7 +103,17 @@ function load(): DB {
   if (typeof window === "undefined") return seed();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const d = JSON.parse(raw) as DB; d.results ||= []; d.proofs ||= []; return d; }
+    if (raw) {
+      const d = JSON.parse(raw) as DB; d.proofs ||= [];
+      if (!d.results) { // upgrade from the first version: give the demo clients goals and measured results
+        const per = d.clients.find((c) => c.name === "دار عنبر للعطور"), cafe = d.clients.find((c) => c.name === "بن الحارة");
+        if (per && !per.goal) per.goal = { kind: "sales", target: 120000, aov: 420, margin: 62 };
+        if (cafe && !cafe.goal) cafe.goal = { kind: "bookings", target: 900, aov: 38, margin: 68 };
+        d.results = per && cafe ? demoResults(per.id, cafe.id) : [];
+        localStorage.setItem(KEY, JSON.stringify(d));
+      }
+      return d;
+    }
   } catch {}
   const s = seed();
   localStorage.setItem(KEY, JSON.stringify(s));
