@@ -9,6 +9,7 @@ import { EDITION } from '../edition'
 import { KonShieldFull } from './Philosophy'
 import { InvestorOffer } from './InvestorOffer'
 import { SystemShowcase } from './SystemShowcase'
+import { Crafted } from './Crafted'
 
 const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Solutions })))
 
@@ -185,7 +186,7 @@ function Rules({ list }: { list: string[] }) {
 /** Round 36 (khalid: "in each sector highlight a حل مميز with a soft subtle glow"): the one solution
  *  per sector that best shows what KON does there. It leads the list and carries a quiet glow. */
 const STAR: Partial<Record<string, number>> = {
-  realestate: 4, investors: 3, companies: 0, people: 0, founders: 0, salons: 0, restaurants: 1, clinics: 0, nurseries: 2, factories: 0, retail: 0, perfume: 0, jewellery: 2, agencies: 2, law: 1, auctions: 2, events: 1,
+  realestate: 4, investors: 3, companies: 0, people: 0, founders: 0, salons: 3, restaurants: 1, clinics: 0, nurseries: 2, factories: 0, retail: 0, perfume: 0, jewellery: 2, agencies: 2, law: 1, auctions: 2, events: 1,
 }
 function starFirst<T>(list: T[], star?: number): [T, boolean][] {
   const all = list.map((g, i) => [g, i === star] as [T, boolean])
@@ -331,6 +332,7 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
             </section>
           )}
 
+          {p.crafted && <Crafted c={p.crafted} />}
           {id === 'investors' && <InvestorOffer />}
           {id === 'investors' && <KonShieldFull />}
           {(p.after || p.proof) && <After90 p={p} />}

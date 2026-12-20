@@ -617,3 +617,31 @@ main .ss-body { font-size: var(--t-body) !important; line-height: var(--lh-body)
 .sx-values span { color: #bdbdb6; font-size: 0.93rem; line-height: 1.8; }
 .sx-fine { max-width: var(--m-read); margin: 1.4rem auto 0; text-align: center; color: #8d8f89; font-size: 0.85rem; }
 @media (prefers-reduced-motion: reduce) { .sx-panel, .sx-panel dl div, .sx-prog { animation: none !important; } }
+
+/* ── Round 52: 3D printed personalised pieces (salons «قطعة باسمها») ── */
+.cr-grid { max-width: var(--m-wide); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.cr .rv-head { text-align: start; margin-inline: 0; }
+.cr-list { list-style: none; margin: clamp(1.4rem, 4vh, 2.2rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.2rem, 3vw, 2.4rem); }
+.cr-list li { text-align: start; display: grid; grid-template-columns: auto 1fr; column-gap: 0.8rem; row-gap: 0.25rem; padding: 1rem 0; border-top: 1px solid var(--hair); }
+.cr-list li img { grid-column: 1 / -1; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--card-r); margin-bottom: 0.6rem; }
+.cr-n { grid-row: span 2; font-size: var(--t-lab); color: #c6b386; letter-spacing: 0.08em; padding-top: 0.2rem; }
+.cr-list b { font-size: var(--t-h3, 1.05rem); color: #efe9da; font-weight: 600; }
+.cr-list li > span:last-child { color: #a9aaa4; font-size: var(--t-body); line-height: var(--lh-body, 1.8); }
+.cr-fine { text-align: start; margin-top: 1.2rem; font-size: var(--t-lab); color: #8e8f89; }
+.cr .kp-note { text-align: start; margin-top: 1.2rem; }
+.cr-art { width: 100%; max-width: 22rem; justify-self: center; overflow: visible; filter: drop-shadow(0 0 40px rgba(214,188,130,0.12)); }
+.cr-l { opacity: 0.85; }
+.cr-name { font-size: 15px; fill: #f3e6c2; letter-spacing: 0.04em; opacity: 0.9; }
+.cr-head { stroke: rgba(243,230,194,0.55); stroke-width: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .cr-l { opacity: 0; animation: crIn 0.9s ease forwards; animation-play-state: paused; }
+  .cr:hover .cr-l, .cr.is-seen .cr-l, .cr .cr-art:not(:hover) .cr-l { animation-play-state: running; }
+  .cr-head { animation: crHead 2.4s ease-in-out forwards; }
+}
+@keyframes crIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 0.85; transform: none; } }
+@keyframes crHead { from { transform: translateY(220px); opacity: 0.9; } to { transform: translateY(0); opacity: 0; } }
+@media (max-width: 760px) {
+  .cr-grid { grid-template-columns: 1fr; }
+  .cr-art { order: -1; max-width: 14rem; }
+  .cr-list { grid-template-columns: 1fr; }
+}

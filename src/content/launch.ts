@@ -19,6 +19,12 @@ export interface Showcase {
   fine: string; cta: string; ctaHref: string
 }
 
+export interface Crafted {
+  k: string; t: string; b: string
+  items: { t: string; b: string; img?: string }[]
+  fine: string; cta: string; ctaHref: string
+}
+
 export interface DoorPage {
   id: DoorId
   eyebrow: string
@@ -39,6 +45,7 @@ export interface DoorPage {
   mind?: [string, string] // the psychology under this sector: a named idea + one line
   after?: string[] // round 44: what the client holds after 90 days (outcomes, no invented numbers)
   raas?: { r: string; m: string } // round 47: the result we commit to and how it is measured
+  crafted?: Crafted // round 52: 3D printed personalised branded pieces
   showcase?: Showcase // round 51: a built-once KON system featured with its own section and live demo
   proof?: { n: string; l: string; s: string } // round 44: one real KON case from site.ts, only where the sector matches
   cta: string
@@ -300,13 +307,14 @@ const ar: LaunchCopy = {
       id: 'salons',
       eyebrow: 'الصالونات والأندية الرياضية النسائية',
       title: ['مكانك يستاهل موقع باسمه', 'ماهو صفحة بين المنافسين'],
-      lede: 'نبني لصالونك أو ناديك الرياضي موقعه الخاص بحجوزاته ودفعه وإدارة فريقه، ونشتغل معك على اللي بعده: عميلات يرجعون، ونمو مدروس',
+      lede: 'نبني لصالونك أو ناديك أو مركزك نظام تشغيل كامل: موقع باسمك بحجوزاته ودفعه، باقات واشتراكات، ولاء في جوال العميلة، وإدارة فريقك  ونشتغل معك على اللي بعده: عميلات يرجعون ونمو مدروس',
       mind: ['الولاء العاطفي', 'العميلة ترجع للمكان اللي يتذكرها، ماهو للأرخص'],
       gainsK: 'نظام العميلة اللي ترجع',
       gains: [
         { t: 'الواتساب اللي ما يسكت', b: 'نص يومك ردود على أسعار ومواعيد. العميلة تحجز وتدفع من موقعك في أي وقت، والواتساب يرجع للكلام المهم' },
         { t: 'الكرسي الفاضي آخر لحظة', b: 'إلغاء آخر لحظة يعني كرسي فاضي وراتب مدفوع. العربون وقت الحجز وجدولة واضحة تقلل الفراغ' },
         { t: 'مين تجيب الشغل فعلًا؟', b: 'أداء كل موظفة بالأرقام: حجوزاتها وطلباتها وتقييماتها، فتكافئين على النتيجة' },
+        { t: 'تجي مرة وتختفي', b: 'خدمة وحدة ما تبني عادة. باقة أو اشتراك شهري بقيمة واضحة يخلّي موعدها القادم محجوز قبل ما تطلع' },
         { t: 'العميلة اللي راحت لغيرك', b: 'تواصل في وقته وتجربة تنتذكر، ترجّع العميلة لك ماهو للصالون الثاني' },
         { t: 'فرع ثاني بالأرقام', b: 'التوسع بالحماس يكلّف. تموضع وفروع واستثمار بخطة وأرقام' },
       ],
@@ -330,7 +338,48 @@ const ar: LaunchCopy = {
         { t: 'نرجّع', b: 'العميلات بتواصل في وقته، ونقيس كل شهر' },
       ],
       raas: { r: 'عميلات يرجعون', m: 'نسبة العودة خلال 60 يوم والكراسي الفاضية قبل وبعد' },
-      after: ['موقع باسمك تحجز منه العميلة وتدفع عربونها', 'أداء كل موظفة بالأرقام', 'عميلات راجعين برسالة في وقتها، بلا خصومات'],
+      showcase: {
+        k: 'حل مميز · نظام تشغيل جاهز للصالونات والمراكز',
+        name: 'زينة كُن',
+        t: 'صالونك يشتغل وانتِ مع عميلتك',
+        b: 'نظام واحد يدير المكان كله: موقع باسمك تحجز منه العميلة وتدفع، باقات واشتراكات تخلّي موعدها القادم محجوز، بطاقة ولاء في محفظة جوالها، وتنبيه في وقته يرجّعها لك بدون خصومات',
+        tabs: [
+          { tab: 'الحجز', head: 'حجز جديد', rows: [['وقت الحجز', '11:40 مساءً'], ['الخدمة', 'مناكير وبديكير'], ['الموظفة', 'من اختيارها'], ['العربون', 'مدفوع']], msg: 'حجزت من موقعك وانتِ نايمة  ولا رسالة واتساب وحدة' },
+          { tab: 'الاشتراك', head: 'اشتراك العناية الشهري', rows: [['يشمل', 'مناكير وبديكير وسشوار'], ['المتبقي هذا الشهر', 'جلستين من أربع'], ['التجديد', 'تلقائي مع إمكانية الإيقاف'], ['موعدها القادم', 'محجوز قبل ما تطلع']], msg: 'العميلة تدفع مرة وتعرف وش لها  وانتِ تعرفين دخل الشهر من أوله' },
+          { tab: 'بطاقة الولاء', head: 'بطاقة في محفظة الجوال', rows: [['المستوى', 'ذهب  والألماس بعد زيارتين'], ['هديتها القادمة', 'قطعة مطبوعة باسمها'], ['المكان', 'Apple Wallet وGoogle Wallet']], msg: 'بطاقة ما تضيع ولا تنسى  تطلع على جوالها لما تقرب من صالونك' },
+          { tab: 'التنبيه', head: 'تنبيه جاهز للمراجعة', rows: [['إلى', 'نورة'], ['السبب', 'مرّ خمس أسابيع على صبغتها'], ['الحالة', 'بانتظار موافقتك']], msg: 'موعد لمسة الصبغة قرب  عندنا الخميس 4:00 العصر مع نفس الموظفة، تبين نثبته لك؟', action: 'راجعي وأرسلي' },
+          { tab: 'يوم الفريق', head: 'جدول اليوم', rows: [['الكراسي', 'ممتلئة إلا ساعة وحدة'], ['إلغاء الساعة 2', 'انعرض على قائمة الانتظار'], ['النتيجة', 'انحجز خلال دقائق']], msg: 'الكرسي اللي يفضى ينعرض على عميلات ينتظرون  قبل ما يضيع' },
+          { tab: 'أرقام الصباح', head: 'صباح الخير', rows: [['حجوزات اليوم', 'من الموقع والاشتراكات'], ['عميلات راجعين', 'خلال 60 يوم'], ['اشتراكات تتجدد', 'هذا الأسبوع'], ['أفضل موظفة', 'بالحجوزات والتقييم']], msg: 'كل اللي تحتاجينه قبل ما تفتحين الباب' },
+        ],
+        values: [
+          { t: 'موقع باسمك', b: 'هويتك وخدماتك وأسعارك بدون منافسين جنبك ولا عمولة على عميلاتك' },
+          { t: 'باقات واشتراكات', b: 'قيمة واضحة للعميلة ودخل ثابت لك  والموعد القادم محجوز قبل ما تطلع' },
+          { t: 'ولاء في جوالها', b: 'بطاقة في المحفظة وهدايا تنتذكر بدل كروت الورق والخصومات' },
+          { t: 'تنبيه في وقته', b: 'كل خدمة لها دورة  والنظام يذكّرها لما يحين وقتها بعد موافقتك' },
+          { t: 'الكرسي ما يبرد', b: 'العربون وقائمة الانتظار يعبّون الإلغاء قبل ما يصير خسارة' },
+          { t: 'تشغيل كامل', b: 'تقويم كل أخصائية وملاحظات العميلات والعمولات والمخزون والفواتير في لوحة وحدة' },
+        ],
+        fine: 'نظام تقني وتشغيلي لمكانك  اشتراك ثابت وعميلاتك لك',
+        cta: 'اطلبي عرض حي لصالونك',
+        ctaHref: '#start',
+      },
+      crafted: {
+        k: 'هدايا تنطبع في الذاكرة',
+        t: 'قطعة باسمها من صالونك',
+        b: 'نصمم ونطبع بالطباعة ثلاثية الأبعاد قطع بهويتك وباسم كل عميلة  هدية الزيارة الثامنة أو ترحيب المشتركة الجديدة  شي تحطه على تسريحتها وتتذكرك فيه كل يوم',
+        items: [
+          { t: 'هدية الولاء', b: 'قطعة باسمها توصلها مع آخر ختم في بطاقتها' },
+          { t: 'ترحيب المشتركة', b: 'صندوق صغير بشعارك لأول اشتراك شهري' },
+          { t: 'حامل المنتجات', b: 'ستاند بهويتك لمنتجاتك على الكاونتر وفي بيتها' },
+          { t: 'مناسبات العروس', b: 'تذكار باسم العروس وتاريخها لها ولصديقاتها' },
+          { t: 'لمسات المكان', b: 'لوحات أسماء وقطع ديكور بشعارك تعطي المكان شخصيته' },
+          { t: 'تصميم بلا حدود', b: 'نشوف القطعة مصوّرة بواقعية قبل ما نطبع  فتختارين بثقة' },
+        ],
+        fine: 'كل قطعة تنصمم لهويتك وتنطبع بالكمية اللي تحتاجينها',
+        cta: 'خلّينا نصمم أول قطعة لك',
+        ctaHref: '#start',
+      },
+      after: ['موقع باسمك تحجز منه العميلة وتدفع عربونها', 'أداء كل موظفة بالأرقام', 'عميلات راجعين برسالة في وقتها، بلا خصومات', 'اشتراكات شهرية وبطاقة ولاء في جوال كل عميلة'],
       cta: 'خلّنا نشوف صالونك أو ناديك',
     },
     restaurants: {
@@ -1005,13 +1054,14 @@ const en: LaunchCopy = {
       id: 'salons',
       eyebrow: 'Women’s salons and gyms',
       title: ['Your place deserves its own site', 'not a page among competitors'],
-      lede: 'We build your salon or gym its own site with bookings, payments and team management, then work with you on what comes next: clients who return and growth that’s planned',
+      lede: 'We build your salon, gym or beauty centre a complete operating system: a site in your name with bookings and payments, packages and subscriptions, loyalty in her phone and team management. Then we work with you on what comes next: clients who return and growth that’s planned',
       mind: ['Emotional loyalty', 'She returns to the place that remembers her, not the cheapest one'],
       gainsK: 'The returning client system',
       gains: [
         { t: 'The WhatsApp that never stops', b: 'Half your day goes on prices and times. Clients book and pay on your site at any hour, and WhatsApp goes back to what matters' },
         { t: 'The chair empty at the last minute', b: 'A late cancellation means an empty chair and a paid salary. A deposit at booking and a clear schedule cut the gaps' },
         { t: 'Who really brings the work?', b: 'Each stylist\'s results in numbers: bookings, requests and reviews, so rewards follow results' },
+        { t: 'She comes once and disappears', b: 'One service doesn’t build a habit. A package or monthly plan with clear value keeps her next visit booked before she leaves' },
         { t: 'The client who went elsewhere', b: 'Timely contact and an experience worth remembering bring her back to you, not to the salon next door' },
         { t: 'A second branch in numbers', b: 'Growing on enthusiasm is expensive. Positioning, branches and investment on a plan with numbers' },
       ],
@@ -1035,7 +1085,48 @@ const en: LaunchCopy = {
         { t: 'Bring back', b: 'clients with timely contact, measured monthly' },
       ],
       raas: { r: 'Clients who come back', m: 'Return rate within 60 days and empty chairs, before and after' },
-      after: ['A site in your name where clients book and pay their deposit', 'Every stylist’s performance in numbers', 'Clients coming back with a well-timed message, with no discounts'],
+      showcase: {
+        k: 'Featured · a ready operating system for salons and beauty centres',
+        name: 'Zeena by KON',
+        t: 'Your salon runs while you’re with your client',
+        b: 'One system runs the whole place: a site in your name where clients book and pay, packages and subscriptions that keep the next visit booked, a loyalty card in her phone wallet, and a well-timed nudge that brings her back without discounts',
+        tabs: [
+          { tab: 'Booking', head: 'New booking', rows: [['Booked at', '11:40 pm'], ['Service', 'Manicure and pedicure'], ['Stylist', 'Her choice'], ['Deposit', 'Paid']], msg: 'She booked on your site while you slept. Not one WhatsApp message' },
+          { tab: 'Subscription', head: 'Monthly care plan', rows: [['Includes', 'Manicure, pedicure and blow-dry'], ['Left this month', '2 of 4 sessions'], ['Renewal', 'Automatic, can pause'], ['Next visit', 'Booked before she leaves']], msg: 'She pays once and knows what she gets. You know the month’s income from day one' },
+          { tab: 'Loyalty card', head: 'A card in her phone wallet', rows: [['Tier', 'Gold, Diamond in two visits'], ['Next gift', 'A printed piece with her name'], ['Where', 'Apple Wallet and Google Wallet']], msg: 'A card she can’t lose or forget. It appears on her phone as she nears your salon' },
+          { tab: 'Nudge', head: 'Message ready for review', rows: [['To', 'Noura'], ['Why', 'Five weeks since her colour'], ['Status', 'Waiting for your approval']], msg: 'Time for your colour touch-up. We have Thursday 4 pm with the same stylist. Shall we hold it for you?', action: 'Review and send' },
+          { tab: 'Team day', head: 'Today’s schedule', rows: [['Chairs', 'Full except one hour'], ['2 pm cancellation', 'Offered to the waitlist'], ['Result', 'Booked within minutes']], msg: 'A chair that opens up goes to clients who are waiting, before it’s lost' },
+          { tab: 'Morning numbers', head: 'Good morning', rows: [['Today’s bookings', 'From the site and plans'], ['Returning clients', 'Within 60 days'], ['Plans renewing', 'This week'], ['Top stylist', 'By bookings and ratings']], msg: 'Everything you need before you open the door' },
+        ],
+        values: [
+          { t: 'A site in your name', b: 'Your brand, services and prices, with no competitors beside you and no commission on your clients' },
+          { t: 'Packages and subscriptions', b: 'Clear value for her and steady income for you, with the next visit booked before she leaves' },
+          { t: 'Loyalty in her phone', b: 'A wallet card and gifts she remembers instead of paper cards and discounts' },
+          { t: 'A nudge on time', b: 'Every service has a cycle. The system reminds her when it’s due, after you approve' },
+          { t: 'Chairs never go cold', b: 'Deposits and a waitlist fill cancellations before they become losses' },
+          { t: 'The whole operation', b: 'Each specialist’s calendar, client notes, commissions, stock and invoices on one screen' },
+        ],
+        fine: 'A technology and operations system for your place. A fixed subscription, and your clients stay yours',
+        cta: 'Ask for a live demo for your salon',
+        ctaHref: '#start',
+      },
+      crafted: {
+        k: 'Gifts that stay in memory',
+        t: 'A piece with her name, from your salon',
+        b: 'We design and 3D print pieces in your brand with each client’s name: the eighth-visit gift or a welcome for a new subscriber. Something on her dressing table that reminds her of you every day',
+        items: [
+          { t: 'The loyalty gift', b: 'A piece with her name that arrives with the last stamp on her card' },
+          { t: 'Subscriber welcome', b: 'A small box in your brand for her first monthly plan' },
+          { t: 'Product stands', b: 'Branded stands for your products on the counter and at her home' },
+          { t: 'Bridal keepsakes', b: 'A keepsake with the bride’s name and date, for her and her friends' },
+          { t: 'Touches for the space', b: 'Name plates and décor pieces in your brand that give the place its character' },
+          { t: 'Design without limits', b: 'We show the piece as a realistic image before printing, so you choose with confidence' },
+        ],
+        fine: 'Every piece is designed for your brand and printed in the quantity you need',
+        cta: 'Let’s design your first piece',
+        ctaHref: '#start',
+      },
+      after: ['A site in your name where clients book and pay their deposit', 'Every stylist’s performance in numbers', 'Clients coming back with a well-timed message, with no discounts', 'Monthly plans and a loyalty card in every client’s phone'],
       cta: 'Let us see your salon or gym',
     },
     restaurants: {
