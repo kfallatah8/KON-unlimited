@@ -23,17 +23,30 @@ h4{font-size:13px;color:var(--brass);margin:10px 0 2px;font-weight:600}ul{paddin
 .one{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}.rk{color:var(--brass);font-weight:600;margin-left:6px}
 .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:13.5px;color:#cfc9bf}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#111;padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}.toast.on{opacity:1}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.kp div{background:#101214;border:1px solid var(--line);border-radius:10px;padding:7px;font-size:11.5px;color:var(--mut);text-align:center}.kp b{display:block;color:var(--ink);font-size:14px}
+@media(max-width:520px){.kp{grid-template-columns:1fr 1fr}}
+.dg{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.dg span{font-size:12px;border:1px solid var(--bad);color:var(--bad);border-radius:999px;padding:2px 9px}
+.tag.bad{color:var(--bad);border-color:var(--bad)}.tag.warn{color:var(--warn);border-color:var(--warn)}.tag.mut{color:var(--mut);border-color:var(--line)}
+.pp{font-size:13.5px;margin-top:5px}.pp a,.h a{color:var(--brass)}.bt.pri2{border-color:var(--brass);color:var(--brass)}
+textarea{width:100%;min-height:70px;background:#101214;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px;font:inherit;font-size:13.5px;margin-top:6px}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.fm label{font-size:12.5px;color:var(--mut)}.fm input,.fm select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;margin-top:3px}
+@media(max-width:520px){.fm{grid-template-columns:1fr}}
+.ob{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:13.5px}.tri{display:flex;flex:none;gap:4px}.tri button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:8px;padding:4px 8px;font:inherit;font-size:12px}.tri .on.y{background:var(--ok);color:#111;border-color:var(--ok)}.tri .on.n{background:var(--bad);color:#111;border-color:var(--bad)}.tri .on.u{background:var(--line);color:var(--ink)}
+.res{display:flex;gap:14px;align-items:center;margin:14px 0}.scr{flex:none;width:92px;height:92px;border-radius:50%;border:2px solid var(--brass);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.scr b{font-size:26px;color:var(--brass)}.scr span{font-size:10.5px;color:var(--mut);line-height:1.3}
+.lens{flex:1}.ln{display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0}.ln span{width:64px;color:var(--mut)}.ln i{flex:1;height:6px;background:#101214;border-radius:9px;overflow:hidden}.ln i b{display:block;height:100%;background:var(--brass)}.ln em{width:34px;font-style:normal;color:var(--mut);text-align:left}
+.sw ul{padding-right:14px;margin:0}.gt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}.gt th,.gt td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:right}.gt th{color:var(--brass);font-weight:600}
+.x{border:none;background:none;color:var(--brass);font:inherit;font-size:13px;padding:0 4px}
 </style></head><body>
 <header class="w"><h1>احجز <b>اليوم</b></h1><p class="sub" id="sub"></p></header>
 <nav><div class="w" id="tabs"></div></nav>
 <main class="w" id="m"></main>
 <div class="toast" id="toast">انسخت</div>
-<script src="data.js"></script>
+<script src="data.js"></script><script src="dm.js"></script><script src="engine.js"></script><script src="app2.js"></script>
 <script>
-const {L,X,SN,P,TOP}=window.KB;const TT={slot:'تختار الوقت بنفسك',paid:'استشارة مدفوعة',form:'نموذج طلب'};
+const {L,X,SN,P,TOP}=window.KB;window.KGO=t=>{S.tab=t;location.hash=t;render();scrollTo(0,0)};const TT={slot:'تختار الوقت بنفسك',paid:'استشارة مدفوعة',form:'نموذج طلب'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='kon_bt_v1';let ST=JSON.parse(localStorage.getItem(KEY)||'{}');
-const S={tab:location.hash.slice(1)||'start',t:'all',s:'all',q:'',pp:'all',ps:'all'};
+const S={tab:({people:'dm'})[location.hash.slice(1)]||location.hash.slice(1)||'pain',t:'all',s:'all',q:'',pp:'all',ps:'all'};
 const order={slot:0,paid:1,form:2};L.forEach((x,i)=>x.i=i);const LS=[...L].sort((a,b)=>order[a.t]-order[b.t]);
 const base=location.href.split('#')[0].replace(/index\.html$/,'');
 const rep=x=>base+'r/?i='+x.i;
@@ -64,8 +77,9 @@ function person(p){return `<article class="c"><div class="top"><div><div class="
 <p class="b">${esc(p.co)} · ${esc(p.city)} · ${PS[p.s]||p.s}</p>${p.note?`<p class="k">${esc(p.note)}</p>`:''}
 <div class="act">${p.ph?`<a class="bt pri" href="tel:${esc(p.ph.replace(/\s/g,''))}">اتصال بالشركة ${esc(p.ph)}</a>`:''}${p.em?`<a class="bt" href="mailto:${esc(p.em)}">${esc(p.em)}</a>`:''}${p.web?`<a class="bt" href="${esc(p.web.startsWith('http')?p.web:'https://'+p.web)}" target="_blank" rel="noopener">الموقع</a>`:''}${p.src?`<a class="bt" href="${esc(p.src)}" target="_blank" rel="noopener">المصدر</a>`:''}<a class="bt" href="https://kon-deciders.vercel.app" target="_blank" rel="noopener">ملف المكالمة حسب المنصب</a></div></article>`}
 function render(){
-document.getElementById('tabs').innerHTML=[['start','ابدأ هنا'],['book','احجز الآن ('+L.length+')'],['people','صناع القرار ('+P.length+')'],['how','طريقة الشغل']].map(([k,v])=>`<button class="tab ${S.tab==k?'on':''}" data-tab="${k}">${v}</button>`).join('');
+document.getElementById('tabs').innerHTML=[['pain','الأكثر احتياج ('+DM.PAIN.length+')'],['dm','صناع القرار ('+DM.DM.length+')'],['swot','محلل SWOT'],['start','ابدأ هنا'],['book','احجز الآن ('+L.length+')'],['how','طريقة الشغل']].map(([k,v])=>`<button class="tab ${S.tab==k?'on':''}" data-tab="${k}">${v}</button>`).join('');
 const m=document.getElementById('m');
+if(window.R2[S.tab]){window.R2[S.tab](m);return}
 if(S.tab=='start'){m.innerHTML=`<div class="note">الترتيب حسب أعلى احتمال تحويل وأقرب تطابق مع كُن. رقم 1 هو اللي تبدأ فيه الحين</div>`+TOP.map(([n,why,how],i)=>{const x=L.find(y=>y.n==n);return `<div class="note"><b>${i+1}. ${esc(n)}</b><br>ليش: ${esc(why)}<br>كيف: ${esc(how)}</div>`+card(x,i+1)}).join('');return}
 if(S.tab=='how'){m.innerHTML=`<div class="note"><b>اليوم</b><ol style="padding-right:18px"><li>ابدأ بتبويب «ابدأ هنا» من فوق لتحت</li><li>الأخضر تحجز وقتك بنفسك والصق «ملاحظة الحجز» في خانة الملاحظات</li><li>الرمادي ترسل النموذج وهم يتصلون، غالبا نفس اليوم</li><li>اللي عنده رقم او ايميل: أرسل «رسالة + التقرير» واتصل بعدها بساعة</li><li>في الاجتماع: السؤال الذهبي أول ثم الديمو من جوالك ثم العرض اللي ما ينرفض</li></ol></div>
 <div class="note"><b>التقرير</b><br>كل شركة لها صفحة تقرير قصيرة تقدر ترسلها لهم: نقطة قوة وثلاث فرص وخطوة أولى مجانية. ما فيها أسعار ولا نقاط ضعف بشكل جارح. راجعها قبل الإرسال وغير أي جملة ما تناسب</div>
@@ -79,9 +93,11 @@ m.innerHTML=`<div class="chips">${[['all','كل المناصب']].concat(Object.
 <div class="chips">${[['all','كل القطاعات']].concat(Object.entries(PS)).map(([k,v])=>`<button class="chip ${S.ps==k?'on':''}" data-ps="${k}">${v} (${P.filter(p=>p.s==k).length})</button>`).join('')}</div>
 <input id="q" placeholder="ابحث باسم او شركة" value="${esc(S.q)}"><div class="stats">${r.length} شخص · مرتبين جدة ومكة أول</div>`+r.map(person).join('')}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(!d.tab&&!d.c&&!d.k&&!d.t&&!d.s&&!d.pp&&!d.ps){const y=window.R2.scroll=scrollY;if(window.R2.click(t)){render();scrollTo(0,y)}return}
 if(d.tab){S.tab=d.tab;S.q='';location.hash=d.tab;render();scrollTo(0,0)}else if(d.t){S.t=d.t;render()}else if(d.s){S.s=d.s;render()}else if(d.pp){S.pp=d.pp;render()}else if(d.ps){S.ps=d.ps;render()}
 else if(d.c){const x=L[+d.i];cp(d.c=='n'?note(x):d.c=='o'?opener(x):msg(x))}
 else if(d.k){ST[d.id]=ST[d.id]==d.k?'':d.k;localStorage.setItem(KEY,JSON.stringify(ST));render()}});
-document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;const p=e.target.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(p,p)}});
+document.addEventListener('change',e=>{if(window.R2.change(e)){const y=scrollY;render();scrollTo(0,y)}});
+document.addEventListener('input',e=>{if(window.R2[S.tab]&&e.target.id!='q'){const el=e.target,id=el.id,p=el.selectionStart,y=scrollY;const r=window.R2.input(e);if(r){render();scrollTo(0,y);const n=id&&document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}}return}if(e.target.id=='q'){S.q=e.target.value;const p=e.target.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(p,p)}});
 render();
 </script></body></html>

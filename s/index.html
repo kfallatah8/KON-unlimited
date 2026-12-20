@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>قراءة كُن</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{background:#f6f2ea;color:#1b1b1b;font:16px/1.85 'IBM Plex Sans Arabic',system-ui,sans-serif}
+.w{max-width:720px;margin:auto;padding:36px 22px 60px}.br{color:#9a7b3f;font-weight:600;letter-spacing:.5px;font-size:14px}h1{font-size:26px;font-weight:600;margin-top:10px;line-height:1.5}.d{color:#6d675e;font-size:14px}
+.s{margin-top:22px;padding:18px;border-radius:16px;background:#fff;border:1px solid #e6dfd2;break-inside:avoid}.s h2{font-size:15px;color:#9a7b3f;font-weight:600;margin-bottom:6px}
+ul,ol{padding-right:20px}li{margin:6px 0}.f{margin-top:30px;color:#6d675e;font-size:13.5px}
+.btn{display:inline-block;margin-top:12px;margin-left:8px;background:#1b1b1b;color:#f6f2ea;text-decoration:none;padding:10px 18px;border-radius:12px;font-size:14.5px;border:none;font-family:inherit}.btn.l{background:transparent;color:#1b1b1b;border:1px solid #1b1b1b}
+.top{display:flex;gap:18px;align-items:center;margin-top:22px}.ring{flex:none;width:110px;height:110px;border-radius:50%;border:3px solid #9a7b3f;display:flex;flex-direction:column;align-items:center;justify-content:center}.ring b{font-size:32px;color:#9a7b3f;line-height:1.1}.ring span{font-size:11px;color:#6d675e;text-align:center;line-height:1.3}
+.ln{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}.ln span{width:70px;color:#6d675e}.ln i{flex:1;height:7px;background:#eee6d8;border-radius:9px;overflow:hidden}.ln i b{display:block;height:100%;background:#9a7b3f}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.g4 .s{margin:0}@media(max-width:560px){.g4{grid-template-columns:1fr}.top{flex-direction:column;align-items:stretch}.ring{margin:auto}}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee6d8;padding:8px 4px;vertical-align:top;text-align:right}th{color:#9a7b3f;font-weight:600;font-size:13px}
+@media print{.btn{display:none}body{background:#fff}.s{border-color:#ddd}}</style></head><body><div class="w" id="w"></div>
+<script src="../engine.js"></script><script>
+const K=window.KSWOT;const w=document.getElementById('w');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let o=null;try{o=K.dec(location.hash.slice(1))}catch(e){}
+if(!o){w.textContent='الرابط غير صحيح'}else{const a=K.analyze(o.sec,o.ans,o.nums);document.title='قراءة كُن · '+o.co;
+const S=[o.st,...a.S].filter(Boolean);const G=a.G.slice(0,5);
+w.innerHTML=`<div class="br">كُن أنليميتد · قراءة سريعة</div><h1>${esc(o.co)}</h1><p class="d">${o.pn?'إلى '+esc(o.pn)+(o.pt?' · '+esc(o.pt):'')+'<br>':''}${a.name}${o.city?' · '+esc(o.city):''} · ${new Date().toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'})}</p>
+<div class="top"><div class="ring"><b>${a.score==null?'—':a.score}</b><span>مؤشر الجاهزية<br>من 100</span></div><div style="flex:1">${Object.entries(a.lens).filter(([k,v])=>v.t).map(([k,v])=>`<div class="ln"><span>${K.LN[k]}</span><i><b style="width:${Math.round(v.y/v.t*100)}%"></b></i></div>`).join('')}<p class="d" style="margin-top:6px">مبني على ${a.known} مؤشر شفناه من الخارج ويكتمل بعد حديث قصير معكم</p></div></div>
+<div class="g4"><div class="s"><h2>نقاط قوة واضحة</h2>${S.length?`<ul>${S.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="d">نكملها معكم</p>'}</div>
+<div class="s"><h2>فرص في السوق الحين</h2><ul>${a.O.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+${G.length?`<div class="s"><h2>فرص تحسين سريعة</h2><table><tr><th>اللي لاحظناه</th><th>كيف يكون أقوى</th></tr>${G.map(g=>`<tr><td>${esc(g.w)}</td><td>${esc(g.soft)}</td></tr>`).join('')}</table></div>`:''}
+<div class="s"><h2>أشياء تستاهل الانتباه</h2><ul>${a.T.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+${a.plan.length?`<div class="s"><h2>خطة 30 يوم مقترحة</h2><ol>${a.plan.map(x=>`<li>${esc(x)}</li>`).join('')}<li>الأسبوع 4: نقيس النتيجة ونقرر الخطوة الجاية بالأرقام</li></ol></div>`:''}
+${a.Q.length?`<div class="s"><h2>أسئلة نكمل فيها الصورة معكم</h2><ul>${a.Q.slice(0,5).map(x=>`<li>${esc(x)}؟</li>`).join('')}</ul></div>`:''}
+<div class="s"><h2>خطوة أولى بدون تكلفة</h2><p>${esc(a.first)}</p><a class="btn" href="https://kon-unlimited.com">تعرف على كُن</a><button class="btn l" onclick="print()">حفظ PDF</button></div>
+<p class="f">كُن أنليميتد · جدة · kon-unlimited.com<br>قراءة أولية من معلومات عامة ومن ملاحظة خارجية لقنواتكم وتكتمل بعد حديث قصير معكم</p>`}
+</script></body></html>
