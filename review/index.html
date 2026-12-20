@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wasm: analysis and rethink</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#F3F5F7;color:#0E1B2E;line-height:1.7;font-size:17px}main{max-width:760px;margin:auto;padding:56px 22px 96px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin-bottom:12px}h2{font-size:24px;margin:52px 0 14px;line-height:1.3}p{margin:10px 0;color:#34425A}.lead{font-size:19px}
+.i{background:#fff;border:1px solid #DFE4EA;border-radius:14px;padding:20px 22px;margin:12px 0}.i b{display:block;font-size:17.5px;color:#0E1B2E}.i p{margin:4px 0 0;font-size:16px}.i .fx{color:#0B8457;font-weight:500}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #DFE4EA;border-radius:14px;overflow:hidden;font-size:15.5px}td,th{padding:12px 14px;text-align:left;border-top:1px solid #DFE4EA;vertical-align:top}th{background:#0E1B2E;color:#fff;border:0;font-weight:600}
+a{color:#1F5FE0}.links{display:grid;gap:10px;margin-top:14px}.links a{background:#0E1B2E;color:#fff;text-decoration:none;padding:14px 18px;border-radius:12px;font-weight:600}small{color:#7B879A}</style></head><body><main>
+<small>Internal note for khalid. Not for the partner or any agency.</small>
+<h1>Wasm: what was wrong, and what changed</h1>
+<p class="lead">The earlier versions were restyled several times, but the idea underneath stayed the same, and the idea had real weaknesses. This round changes the idea first and the design second.</p>
+
+<h2>What was wrong with the concept</h2>
+<div class="i"><b>1. The daily check before work was impractical</b><p>Asking about 200,000 couriers to verify identity, vehicle, contract and bank account every morning adds friction for the people who earn least, and one outage stops the whole sector. It also duplicates something that exists: since the January 2024 decisions, delivery apps are already required to run face verification on drivers.</p><p class="fx">Now: register once. The registry reads from the sources every night. A courier is asked for something only when something is actually wrong.</p></div>
+<div class="i"><b>2. It was sold as a card, and a card already exists</b><p>The Transport General Authority already issues an operating card. A "new mandatory card" invites the question "why another one" and puts the product in competition with the regulator.</p><p class="fx">Now: the product is one registry that sits on top of the existing card and existing links. The card is just what the courier sees.</p></div>
+<div class="i"><b>3. It described features, not the government's problem</b><p>Pages listed services and screens. They never said plainly what each agency cannot see today.</p><p class="fx">Now: the homepage opens with the gap. Transport knows the vehicle but not who drives it today. Labour knows the contract but not who really works the account. Financial oversight sees a transfer but not whether the wage reached the person who delivered.</p></div>
+<div class="i"><b>4. No link to rules that are already issued</b><p>Agencies fund things that help them enforce what they have already decided.</p><p class="fx">Now: the four January 2024 delivery decisions (face verification, non-Saudis working through licensed light transport companies, motorcycle controls, uniform) each map to a daily indicator.</p></div>
+<div class="i"><b>5. Enforcement first, people second</b><p>Suspension was the first response. That creates resistance from apps and couriers.</p><p class="fx">Now: early warning 14 days ahead, a grace period, suspension last, automatic reinstatement, and a right to object.</p></div>
+<div class="i"><b>6. Dashboards showed data, not decisions</b><p>Many panels, no clear answer, and numbers with no target next to them.</p><p class="fx">Now: each dashboard asks one question, answers it in one sentence, shows four indicators against their target, and proposes three decisions. Approving one moves the indicator.</p></div>
+<div class="i"><b>7. Privacy and feasibility were not addressed</b><p>A government reader asks two things early: who sees what, and what do I have to build.</p><p class="fx">Now: each agency sees only its remit, the registry stores the result of a check and not the document, every access is logged, and nothing new is built from zero.</p></div>
+<div class="i"><b>8. Too many pages, too little point</b><p>Login, a six step journey, a services catalogue, a live room. Impressive, but it hid the idea.</p><p class="fx">Now: five things only. Home, how it works, the courier's experience, public verification, and the dashboards.</p></div>
+
+<h2>The new framework in one line</h2>
+<p><b>Connect, match, warn and correct, measure.</b> One registry that updates itself and steps in only on exceptions.</p>
+<table><tr><th>Who</th><th>What is asked of them</th><th>What they get</th></tr>
+<tr><td>Government agency</td><td>No new system</td><td>Its decisions become measurable every day</td></tr>
+<tr><td>App or company</td><td>One integration</td><td>One check per courier, and it knows its standing before any violation</td></tr>
+<tr><td>Courier</td><td>About ten minutes, once</td><td>Works in every app, warned before trouble, wage reaches his own account</td></tr>
+<tr><td>Customer</td><td>Nothing</td><td>Can verify who is at the door in seconds</td></tr></table>
+
+<h2>What is still an assumption</h2>
+<div class="i"><b>Verify before any meeting</b><p>The current status of each 2024 decision at the end of 2026, since my sources are the 2024 announcements. Whether agencies will share insurance, inspection and wage data through a third party, or only through an existing government integrator. All figures on the site and in the deck are illustrative. The 90 day pilot at no cost to the agency, and its scope, are proposals you have not approved yet.</p></div>
+<div class="i"><b>One thing I could not confirm</b><p>You asked for one design to follow a specific homepage. I read that as the structure of a Saudi government portal. If you meant a particular site, send me the name or link and I will match its structure.</p></div>
+
+<h2>Links</h2>
+<div class="links"><a href="../a/">Design A: full creative control</a><a href="../b/">Design B: government portal structure</a><a href="../files/Wasm-Pitch-Deck-v4.pdf">Pitch deck (PDF, 15 slides)</a><a href="../files/Wasm-Pitch-Deck-v4.pptx">Pitch deck (PowerPoint)</a></div>
+</main></body></html>
