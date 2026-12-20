@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#010D0F">
+<title>كُن · قبل اللقاء</title>
+<meta property="og:title" content="كُن · قبل اللقاء">
+<meta property="og:description" content="مساحتك الخاصة لتجهيز لقائك مع فريق كُن">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23010D0F'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-weight='900' font-size='30' fill='%235FE3D2'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#010D0F;--deep:#04181B;--panel:rgba(10,34,38,.62);--line:rgba(168,245,234,.12);--line2:rgba(168,245,234,.22);
+  --teal:#12A596;--tealhi:#5FE3D2;--aqua:#A8F5EA;--gold:#D6C08F;--ink:#E9F4F2;--mute:#8FA9A6;--err:#F0A3A3;
+  --r:18px;--f:'IBM Plex Sans Arabic',system-ui,sans-serif;--h:'Readex Pro','IBM Plex Sans Arabic',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--abyss);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.75}
+body{min-height:100dvh;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(18,165,150,.20),transparent 60%),
+  radial-gradient(700px 500px at -10% 110%,rgba(214,192,143,.08),transparent 60%),var(--abyss)}
+.wrap{max-width:680px;margin:0 auto;padding:22px 18px 130px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 22px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:inherit}
+.kon{font-family:var(--h);font-weight:700;font-size:30px;line-height:1;background:linear-gradient(135deg,var(--aqua),var(--tealhi) 45%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font-family:var(--h);font-size:11px;letter-spacing:.22em;color:var(--mute);direction:ltr}
+.pill{font-size:12px;color:var(--gold);border:1px solid rgba(214,192,143,.35);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.progress{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--tealhi));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.steps{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:22px}
+.steps b{color:var(--tealhi);font-weight:500}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+section{display:none;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-family:var(--h);font-weight:600;font-size:28px;line-height:1.35;margin:0 0 8px}
+h2{font-family:var(--h);font-weight:600;font-size:21px;margin:0 0 4px}
+.lead{color:var(--mute);margin:0 0 22px}
+.gold{color:var(--gold)}
+.meet{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.meet div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(1,13,15,.45)}
+.meet div.full{grid-column:1/-1}
+.meet span{display:block;font-size:12px;color:var(--mute)}
+.meet strong{font-family:var(--h);font-weight:500;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{appearance:none;border:0;cursor:pointer;font:500 15px var(--h);border-radius:14px;padding:14px 20px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s,opacity .2s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,var(--tealhi),var(--teal));color:#012024}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.small{min-height:40px;padding:8px 14px;font-size:13px;border-radius:12px}
+.btn[disabled]{opacity:.5;cursor:default}
+.field{margin:0 0 18px}
+.field>label,.field>.lbl{display:block;font-family:var(--h);font-weight:500;font-size:15px;margin-bottom:7px}
+.field .hint{display:block;font-size:12.5px;color:var(--mute);margin:-3px 0 8px;line-height:1.6}
+.req::after{content:" *";color:var(--gold)}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=url],select,textarea{
+  width:100%;background:rgba(1,13,15,.6);border:1px solid var(--line2);border-radius:13px;color:var(--ink);
+  font:400 16px var(--f);padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--tealhi);box-shadow:0 0 0 3px rgba(95,227,210,.14)}
+input.ltr{direction:ltr;text-align:right}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:18px 22px,12px 22px;background-size:6px 6px;background-repeat:no-repeat}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer;transition:all .18s;user-select:none}
+.chip input:checked+span{background:rgba(95,227,210,.14);border-color:var(--tealhi);color:var(--aqua)}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(95,227,210,.25)}
+.count{font-size:12px;color:var(--mute);text-align:left;margin-top:4px}
+.drop{border:1px dashed var(--line2);border-radius:14px;padding:14px;background:rgba(1,13,15,.4)}
+.drop .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.drop .t{font-family:var(--h);font-weight:500;font-size:15px}
+.drop .s{font-size:12.5px;color:var(--mute)}
+.drop input[type=file]{display:none}
+.files{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.files li{display:flex;align-items:center;gap:10px;font-size:13.5px;background:rgba(95,227,210,.06);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.files li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}
+.files li .st{font-size:12px;color:var(--mute);white-space:nowrap}
+.files li .st.ok{color:var(--tealhi)}
+.files li .st.bad{color:var(--err)}
+.files li button{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer;padding:0 4px}
+.err{color:var(--err);font-size:13px;margin-top:6px;display:none}
+.invalid .err{display:block}
+.invalid input,.invalid select,.invalid textarea{border-color:var(--err)}
+.note{font-size:13px;color:var(--mute);border-right:2px solid var(--gold);padding:4px 12px;margin:18px 0}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;margin:10px 0;cursor:pointer}
+.consent input{width:20px;height:20px;margin-top:4px;accent-color:var(--teal);flex:none}
+nav.bar{position:fixed;inset:auto 0 0 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--abyss) 65%,rgba(1,13,15,0));z-index:5}
+nav.bar .in{max-width:680px;margin:0 auto;display:flex;gap:10px}
+nav.bar .btn.primary{flex:1}
+.saved{font-size:12px;color:var(--mute);text-align:center;margin-top:16px;min-height:18px}
+.done{text-align:center;padding:16px 0}
+.seal{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(214,192,143,.5);color:var(--gold);font-size:34px;box-shadow:0 0 60px rgba(95,227,210,.18) inset}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+footer{text-align:center;color:var(--mute);font-size:12px;margin-top:28px;direction:ltr;letter-spacing:.04em}
+@media (max-width:520px){h1{font-size:24px}.grid2{grid-template-columns:1fr}.card{padding:22px 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://kon-unlimited.com" target="_blank" rel="noopener"><span class="kon">كُن</span><small>KON UNLIMITED</small></a>
+    <span class="pill" id="rolePill">فرص العمل</span>
+  </header>
+
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <div class="steps" id="stepsLbl"></div>
+
+  <form id="f" class="card" novalidate autocomplete="on">
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <!-- 0 welcome -->
+    <section data-t="البداية">
+      <h1 id="hello">أهلا بك</h1>
+      <p class="lead" id="intro">هذي مساحتك الخاصة لتجهيز لقائك مع فريق كُن</p>
+      <div class="meet" id="meet"></div>
+      <div class="row" id="calRow"></div>
+      <p class="note">نطلب منك هنا بياناتك ومرفقاتك وبعض الأسئلة القصيرة عشان يكون وقت اللقاء للحوار نفسه<br>يأخذ منك تقريبا 12 دقيقة وكل شي يتحفظ تلقائيا على جهازك لين ترسل</p>
+      <div class="field" id="attendF">
+        <span class="lbl req">تأكيد الحضور</span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="attend" value="confirmed"><span>بحضر بإذن الله</span></label>
+          <label class="chip"><input type="radio" name="attend" value="reschedule"><span>أحتاج موعد ثاني</span></label>
+        </div>
+        <div class="err">اختر واحد</div>
+      </div>
+      <div class="field" id="resF" hidden>
+        <label for="reschedule">الوقت المناسب لك</label>
+        <input type="text" id="reschedule" name="reschedule" placeholder="مثال الثلاثاء بعد العصر">
+      </div>
+    </section>
+
+    <!-- 1 personal -->
+    <section data-t="بياناتك">
+      <h2>بياناتك</h2>
+      <p class="lead">نحتاجها لتجهيز ملفك والعقد عند القبول وتبقى سرية عند فريق كُن فقط</p>
+      <div class="grid2">
+        <div class="field"><label class="req" for="nameAr">الاسم الكامل بالعربي</label><input type="text" id="nameAr" name="nameAr" required autocomplete="name"><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="nameEn">الاسم بالإنجليزي</label><input type="text" id="nameEn" name="nameEn" class="ltr" required><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="mobile">الجوال</label><input type="tel" id="mobile" name="mobile" class="ltr" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"><div class="err">رقم جوال صحيح</div></div>
+        <div class="field"><label class="req" for="email">البريد الإلكتروني</label><input type="email" id="email" name="email" class="ltr" required autocomplete="email"><div class="err">بريد صحيح</div></div>
+        <div class="field"><label class="req" for="nid">رقم الهوية أو الإقامة</label><input type="text" id="nid" name="nid" class="ltr" required inputmode="numeric" maxlength="10"><div class="err">10 أرقام</div></div>
+        <div class="field"><label class="req" for="dob">تاريخ الميلاد</label><input type="date" id="dob" name="dob" required><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="nationality">الجنسية</label><input type="text" id="nationality" name="nationality" required value=""><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="city">المدينة والحي</label><input type="text" id="city" name="city" required placeholder="المدينة المنورة · الحي"><div class="err">مطلوب</div></div>
+        <div class="field"><label for="naddr">العنوان الوطني المختصر</label><span class="hint">من تطبيق سبل أو توكلنا مثل ABCD1234</span><input type="text" id="naddr" name="naddr" class="ltr" maxlength="8"></div>
+        <div class="field"><label for="linkedin">رابط لينكدإن</label><span class="hint">اختياري</span><input type="url" id="linkedin" name="linkedin" class="ltr" placeholder="https://linkedin.com/in/..."></div>
+      </div>
+    </section>
+
+    <!-- 2 experience -->
+    <section data-t="خبرتك">
+      <h2>خبرتك في إدارة المشاريع</h2>
+      <p class="lead">صورة سريعة نبني عليها أسئلة اللقاء</p>
+      <div class="field"><label class="req" for="current">وظيفتك الحالية أو الأخيرة والجهة</label><input type="text" id="current" name="current" required><div class="err">مطلوب</div></div>
+      <div class="grid2">
+        <div class="field"><label class="req" for="years">سنوات الخبرة في إدارة المشاريع</label>
+          <select id="years" name="years" required><option value="">اختر</option><option>أقل من سنتين</option><option>2 إلى 4</option><option>5 إلى 7</option><option>8 إلى 10</option><option>أكثر من 10</option></select><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="team">أكبر فريق قدته</label>
+          <select id="team" name="team" required><option value="">اختر</option><option>1 إلى 5</option><option>6 إلى 15</option><option>16 إلى 40</option><option>أكثر من 40</option></select><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="budget">أكبر ميزانية مشروع أدرتها</label>
+          <select id="budget" name="budget" required><option value="">اختر</option><option>أقل من 500 ألف ريال</option><option>500 ألف إلى 2 مليون</option><option>2 إلى 10 مليون</option><option>10 إلى 50 مليون</option><option>أكثر من 50 مليون</option><option>ما كانت عندي صلاحية ميزانية</option></select><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="parallel">أكثر عدد مشاريع أدرتها بنفس الوقت</label>
+          <select id="parallel" name="parallel" required><option value="">اختر</option><option>1</option><option>2 إلى 3</option><option>4 إلى 6</option><option>أكثر من 6</option></select><div class="err">مطلوب</div></div>
+      </div>
+      <div class="field"><span class="lbl">المنهجيات اللي اشتغلت فيها</span><div class="chips" data-name="methods">
+        <label class="chip"><input type="checkbox" value="Agile / Scrum"><span>Agile / Scrum</span></label>
+        <label class="chip"><input type="checkbox" value="Kanban"><span>Kanban</span></label>
+        <label class="chip"><input type="checkbox" value="Waterfall"><span>Waterfall</span></label>
+        <label class="chip"><input type="checkbox" value="PRINCE2"><span>PRINCE2</span></label>
+        <label class="chip"><input type="checkbox" value="Lean / Six Sigma"><span>Lean / Six Sigma</span></label>
+        <label class="chip"><input type="checkbox" value="Hybrid"><span>هجين</span></label>
+      </div></div>
+      <div class="field"><span class="lbl">الأدوات اللي تتقنها</span><div class="chips" data-name="tools">
+        <label class="chip"><input type="checkbox" value="MS Project"><span>MS Project</span></label>
+        <label class="chip"><input type="checkbox" value="Primavera P6"><span>Primavera P6</span></label>
+        <label class="chip"><input type="checkbox" value="Jira"><span>Jira</span></label>
+        <label class="chip"><input type="checkbox" value="Asana"><span>Asana</span></label>
+        <label class="chip"><input type="checkbox" value="ClickUp"><span>ClickUp</span></label>
+        <label class="chip"><input type="checkbox" value="Monday"><span>Monday</span></label>
+        <label class="chip"><input type="checkbox" value="Trello"><span>Trello</span></label>
+        <label class="chip"><input type="checkbox" value="Notion"><span>Notion</span></label>
+        <label class="chip"><input type="checkbox" value="Excel"><span>Excel متقدم</span></label>
+        <label class="chip"><input type="checkbox" value="Power BI"><span>Power BI</span></label>
+        <label class="chip"><input type="checkbox" value="AI tools"><span>أدوات الذكاء الاصطناعي</span></label>
+      </div></div>
+      <div class="field"><span class="lbl">الشهادات المهنية</span><div class="chips" data-name="certs">
+        <label class="chip"><input type="checkbox" value="PMP"><span>PMP</span></label>
+        <label class="chip"><input type="checkbox" value="CAPM"><span>CAPM</span></label>
+        <label class="chip"><input type="checkbox" value="PMI-ACP"><span>PMI-ACP</span></label>
+        <label class="chip"><input type="checkbox" value="PRINCE2"><span>PRINCE2</span></label>
+        <label class="chip"><input type="checkbox" value="Scrum Master"><span>Scrum Master</span></label>
+        <label class="chip"><input type="checkbox" value="Six Sigma"><span>Six Sigma</span></label>
+        <label class="chip"><input type="checkbox" value="None yet"><span>ما عندي للحين</span></label>
+      </div>
+      <input type="text" name="certsOther" placeholder="شهادات ثانية أو قيد الدراسة" style="margin-top:10px"></div>
+      <div class="field"><span class="lbl">القطاعات اللي اشتغلت فيها</span><div class="chips" data-name="sectors">
+        <label class="chip"><input type="checkbox" value="عقار وتطوير"><span>عقار وتطوير</span></label>
+        <label class="chip"><input type="checkbox" value="ضيافة وسياحة"><span>ضيافة وسياحة</span></label>
+        <label class="chip"><input type="checkbox" value="فعاليات"><span>فعاليات</span></label>
+        <label class="chip"><input type="checkbox" value="تجزئة"><span>تجزئة</span></label>
+        <label class="chip"><input type="checkbox" value="تقنية"><span>تقنية</span></label>
+        <label class="chip"><input type="checkbox" value="تشغيل ومرافق"><span>تشغيل ومرافق</span></label>
+        <label class="chip"><input type="checkbox" value="حكومي"><span>حكومي</span></label>
+        <label class="chip"><input type="checkbox" value="صحي"><span>صحي</span></label>
+        <label class="chip"><input type="checkbox" value="تعليم"><span>تعليم</span></label>
+        <label class="chip"><input type="checkbox" value="غير ربحي"><span>غير ربحي</span></label>
+      </div></div>
+    </section>
+
+    <!-- 3 questions -->
+    <section data-t="تفكيرك">
+      <h2>خمس أسئلة قبل اللقاء</h2>
+      <p class="lead">ما فيه إجابة صح أو غلط نبغى نشوف طريقة تفكيرك<br>اكتب بأسلوبك وباختصار</p>
+      <div class="field"><label class="req" for="q1">احك لنا عن مشروع قدته من البداية للنهاية</label><span class="hint">الهدف والفريق والمدة ووش كانت النتيجة بالأرقام</span><textarea id="q1" name="q1" required maxlength="2500"></textarea><div class="count"></div><div class="err">نحتاج إجابتك هنا</div></div>
+      <div class="field"><label class="req" for="q2">مشروع ما مشى زي ما خططت له</label><span class="hint">وش صار وكيف تصرفت ووش تغير في طريقتك بعده</span><textarea id="q2" name="q2" required maxlength="2500"></textarea><div class="count"></div><div class="err">نحتاج إجابتك هنا</div></div>
+      <div class="field"><label class="req" for="q3">عندك خمس مشاريع لعملاء مختلفين بنفس الأسبوع وكلها مستعجلة</label><span class="hint">كيف ترتبها وكيف تتواصل مع كل عميل</span><textarea id="q3" name="q3" required maxlength="2500"></textarea><div class="count"></div><div class="err">نحتاج إجابتك هنا</div></div>
+      <div class="field"><label class="req" for="q4">أول 90 يوم لك في كُن</label><span class="hint">وش أول ثلاث أشياء تسويها وكيف نقيس إنك نجحت</span><textarea id="q4" name="q4" required maxlength="2500"></textarea><div class="count"></div><div class="err">نحتاج إجابتك هنا</div></div>
+      <div class="field"><label class="req" for="q5">ليش كُن وليش الحين؟</label><textarea id="q5" name="q5" required maxlength="1500" style="min-height:90px"></textarea><div class="count"></div><div class="err">نحتاج إجابتك هنا</div></div>
+    </section>
+
+    <!-- 4 readiness -->
+    <section data-t="جاهزيتك">
+      <h2>جاهزيتك وتوقعاتك</h2>
+      <p class="lead">وضوح من البداية يوفر علينا وعليك</p>
+      <div class="grid2">
+        <div class="field"><label class="req" for="status">وضعك الوظيفي الحالي</label>
+          <select id="status" name="status" required><option value="">اختر</option><option>موظف بدوام كامل</option><option>موظف بدوام جزئي</option><option>عمل حر</option><option>متاح حاليا</option></select><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="start">متى تقدر تبدأ</label>
+          <select id="start" name="start" required><option value="">اختر</option><option>فورا</option><option>خلال أسبوعين</option><option>خلال شهر</option><option>أكثر من شهر</option></select><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="mode">طريقة العمل المناسبة لك</label>
+          <select id="mode" name="mode" required><option value="">اختر</option><option>دوام كامل</option><option>دوام جزئي</option><option>بالمشروع</option><option>مرن حسب الاحتياج</option></select><div class="err">مطلوب</div></div>
+        <div class="field"><label class="req" for="travel">التنقل بين المدن عند الحاجة</label>
+          <select id="travel" name="travel" required><option value="">اختر</option><option>متاح</option><option>أحيانا</option><option>صعب</option></select><div class="err">مطلوب</div></div>
+      </div>
+      <div class="field"><span class="lbl req">نموذج التعاقد اللي تميل له</span><span class="hint">كُن تبني الشراكة على النتيجة فنبغى نعرف وش يناسبك</span>
+        <div class="chips" id="modelF">
+          <label class="chip"><input type="radio" name="model" value="salary"><span>راتب ثابت</span></label>
+          <label class="chip"><input type="radio" name="model" value="percent"><span>نسبة من نتائج المشاريع</span></label>
+          <label class="chip"><input type="radio" name="model" value="mix"><span>مزيج بين الاثنين</span></label>
+          <label class="chip"><input type="radio" name="model" value="open"><span>منفتح للنقاش</span></label>
+        </div><div class="err">اختر واحد</div></div>
+      <div class="field"><label for="expect">توقعك المالي الشهري</label><span class="hint">اختياري ونتكلم فيه بالتفصيل في اللقاء</span><input type="text" id="expect" name="expect" inputmode="numeric" placeholder="بالريال"></div>
+    </section>
+
+    <!-- 5 files -->
+    <section data-t="مرفقاتك">
+      <h2>مرفقاتك</h2>
+      <p class="lead">PDF أو صورة أو Word وكل ملف حتى 4 ميقا<br>الصور نضغطها تلقائيا</p>
+      <div class="field" id="up-cv"></div>
+      <div class="field" id="up-id"></div>
+      <div class="field" id="up-certs"></div>
+      <div class="field" id="up-samples"></div>
+      <div class="field" id="up-letters"></div>
+      <div class="field" id="up-photo"></div>
+    </section>
+
+    <!-- 6 finish -->
+    <section data-t="الإرسال">
+      <h2>آخر خطوة</h2>
+      <p class="lead">راجع بياناتك وأرسل</p>
+      <div class="field"><label for="askUs">سؤال تحب تسأله لنا في اللقاء</label><textarea id="askUs" name="askUs" style="min-height:80px" maxlength="1500"></textarea></div>
+      <div class="field"><label for="notes">شي ثاني تحب نعرفه</label><textarea id="notes" name="notes" style="min-height:80px" maxlength="1500"></textarea></div>
+      <div class="field" id="consF">
+        <label class="consent"><input type="checkbox" id="c1"><span>أقر إن المعلومات والمرفقات صحيحة</span></label>
+        <label class="consent"><input type="checkbox" id="c2"><span>أوافق إن كُن تحفظ بياناتي وتستخدمها لغرض التوظيف فقط وفق نظام حماية البيانات الشخصية ولا تشاركها مع أي طرف</span></label>
+        <div class="err">نحتاج موافقتك على الإقرارين</div>
+      </div>
+      <div class="err" id="sendErr" style="display:none"></div>
+    </section>
+
+    <!-- 7 done -->
+    <section data-t="تم" id="doneS">
+      <div class="done">
+        <div class="seal">✓</div>
+        <h1>وصلتنا بياناتك</h1>
+        <p class="lead" id="doneTxt">شكرا لوقتك</p>
+        <div class="meet" id="meet2" style="text-align:right"></div>
+        <div class="row" style="justify-content:center" id="calRow2"></div>
+        <p class="note" style="text-align:right">تقدر ترجع لنفس الرابط وتعدل وترسل مرة ثانية قبل اللقاء وناخذ آخر نسخة</p>
+      </div>
+    </section>
+  </form>
+
+  <div class="saved" id="saved"></div>
+  <footer>Any challenge... Any way... Anywhere... We'll be there</footer>
+</div>
+
+<nav class="bar" id="nav"><div class="in">
+  <button type="button" class="btn ghost" id="back">رجوع</button>
+  <button type="button" class="btn primary" id="next">نبدأ</button>
+</div></nav>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const slug=(location.pathname.split('/').filter(Boolean)[0]||'open').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40)||'open';
+const KEY='kon-talent:'+slug;
+const sections=$$('#f section'); const LAST=sections.length-2; // index of finish step
+let step=0, cfg=null;
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{};
+if(!state.sid){const a=new Uint8Array(16);crypto.getRandomValues(a);state.sid=[...a].map(b=>b.toString(36).padStart(2,'0')).join('').replace(/[^a-z0-9]/gi,'').slice(0,24);}
+state.answers=state.answers||{}; state.files=state.files||[];
+const UPS=[
+ {k:'cv',t:'السيرة الذاتية',s:'آخر نسخة محدثة',req:true,multi:false},
+ {k:'id',t:'صورة الهوية الوطنية أو الإقامة',s:'لتجهيز العقد عند القبول',req:false,multi:false},
+ {k:'certs',t:'الشهادات',s:'الأكاديمية والمهنية',req:false,multi:true},
+ {k:'samples',t:'نماذج من شغلك',s:'خطة مشروع أو تقرير أو عرض تفتخر فيه بعد حذف أي معلومة سرية',req:false,multi:true},
+ {k:'letters',t:'خطابات الخبرة أو التوصية',s:'اختياري',req:false,multi:true},
+ {k:'photo',t:'صورة شخصية',s:'اختياري',req:false,multi:false}
+];
+let uploading=0;
+
+function save(){localStorage.setItem(KEY,JSON.stringify(state));const s=$('#saved');s.textContent='تم الحفظ على جهازك';clearTimeout(save.t);save.t=setTimeout(()=>s.textContent='',1600)}
+function collect(){
+  const f=$('#f'); const a={};
+  $$('#f input[name],#f select[name],#f textarea[name]').forEach(el=>{
+    if(el.name==='website')return;
+    if(el.type==='radio'){if(el.checked)a[el.name]=el.value;else if(!(el.name in a))a[el.name]='';}
+    else a[el.name]=el.value.trim();
+  });
+  $$('.chips[data-name]').forEach(g=>{a[g.dataset.name]=[...g.querySelectorAll('input:checked')].map(i=>i.value)});
+  state.answers=a;
+}
+function restore(){
+  const a=state.answers||{};
+  $$('#f input[name],#f select[name],#f textarea[name]').forEach(el=>{
+    if(!(el.name in a))return;
+    if(el.type==='radio')el.checked=(a[el.name]===el.value); else el.value=a[el.name];
+  });
+  $$('.chips[data-name]').forEach(g=>{const v=a[g.dataset.name]||[];g.querySelectorAll('input').forEach(i=>i.checked=v.includes(i.value))});
+  $('#resF').hidden=a.attend!=='reschedule';
+  $$('textarea[maxlength]').forEach(counter);
+}
+function counter(t){const c=t.parentElement.querySelector('.count');if(c)c.textContent=t.value.length+' / '+t.maxLength}
+
+function meetHTML(c){
+  if(!c.invited)return '';
+  const e=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  return `<div><span>اليوم</span><strong>${e(c.dayAr)}</strong></div><div><span>الوقت</span><strong>${e(c.timeAr)} بتوقيت الرياض</strong></div><div class="full"><span>المكان</span><strong>${e(c.placeAr)}</strong></div>`;
+}
+function calHTML(c){
+  if(!c.invited||!c.startUtc)return '';
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.round+' · '+c.role+' · كُن')+'&dates='+c.startUtc+'/'+c.endUtc+'&location='+encodeURIComponent(c.placeAr)+'&ctz=Asia/Riyadh';
+  let h=`<a class="btn ghost small" href="/api/ics?slug=${encodeURIComponent(c.slug)}">أضف للتقويم</a><a class="btn ghost small" href="${g}" target="_blank" rel="noopener">Google Calendar</a>`;
+  if(c.mapUrl)h+=`<a class="btn ghost small" href="${c.mapUrl}" target="_blank" rel="noopener">الموقع على الخريطة</a>`;
+  return h;
+}
+function applyCfg(c){
+  cfg=c;
+  $('#rolePill').textContent=c.invited?c.role:'فرص العمل';
+  if(c.invited){
+    $('#hello').innerHTML='أهلا '+c.first.replace(/[<>&]/g,'')+'<br><span class="gold">'+c.round+'</span>';
+    $('#intro').textContent='مبروك وصولك للمرحلة الثانية لدور '+c.role+' في كُن';
+    $('#doneTxt').textContent='شكرا '+c.first+' نشوفك في اللقاء';
+  } else {
+    $('#hello').textContent='انضم لفريق كُن';
+    $('#intro').textContent='عرفنا عليك وعلى طريقة تفكيرك';
+    $('#attendF').hidden=true;
+    $('#doneTxt').textContent='شكرا لك بنرجع لك قريب';
+  }
+  $('#meet').innerHTML=meetHTML(c); $('#meet2').innerHTML=meetHTML(c);
+  $('#calRow').innerHTML=calHTML(c); $('#calRow2').innerHTML=calHTML(c);
+  if(!$('#meet').innerHTML)$('#meet').remove();
+  if(!state.answers.nameAr&&c.full){$('#nameAr').value=c.full}
+}
+
+function buildUploads(){
+  UPS.forEach(u=>{
+    const box=$('#up-'+u.k);
+    box.innerHTML=`<div class="drop"><div class="top"><div><div class="t ${u.req?'req':''}">${u.t}</div><div class="s">${u.s}</div></div>
+    <label class="btn ghost small">${u.multi?'أضف ملفات':'اختر ملف'}<input type="file" ${u.multi?'multiple':''} accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx,.ppt,.pptx,application/pdf,image/*"></label></div><ul class="files"></ul></div><div class="err">ارفع سيرتك الذاتية</div>`;
+    box.querySelector('input').addEventListener('change',e=>{[...e.target.files].forEach(f=>addFile(u,f));e.target.value=''});
+    renderFiles(u.k);
+  });
+}
+function renderFiles(k){
+  const ul=$('#up-'+k+' .files'); ul.innerHTML='';
+  state.files.filter(f=>f.field===k).forEach(f=>{
+    const li=document.createElement('li');
+    const n=document.createElement('span');n.className='n';n.textContent=f.name;
+    const st=document.createElement('span');st.className='st'+(f.pathname?' ok':f.error?' bad':'');st.textContent=f.pathname?'تم الرفع ✓':f.error?f.error:'يرفع الحين...';
+    const x=document.createElement('button');x.type='button';x.ariaLabel='حذف';x.textContent='×';
+    x.onclick=()=>{state.files=state.files.filter(z=>z!==f);save();renderFiles(k)};
+    li.append(n,st,x);ul.append(li);
+  });
+}
+async function compress(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<1.2e6)return file;
+  try{
+    const bmp=await createImageBitmap(file);const m=2200;const sc=Math.min(1,m/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+    return b?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file;
+  }catch{return file}
+}
+function guessType(f){
+  if(f.type)return f.type;
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  return {pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',heic:'image/heic',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation'}[ext]||'application/octet-stream';
+}
+async function addFile(u,raw){
+  if(!u.multi)state.files=state.files.filter(f=>f.field!==u.k);
+  const entry={field:u.k,name:raw.name};state.files.push(entry);renderFiles(u.k);
+  uploading++;updateNav();
+  try{
+    const file=await compress(raw);
+    if(file.size>4.4*1024*1024)throw new Error('الملف أكبر من 4 ميقا');
+    let tries=0,r;
+    while(true){
+      try{
+        r=await fetch(`/api/upload?sid=${state.sid}&slug=${slug}&field=${u.k}`,{method:'POST',headers:{'Content-Type':guessType(file),'X-Filename':encodeURIComponent(file.name)},body:file});
+        if(r.status>=500&&tries<2){tries++;await new Promise(z=>setTimeout(z,800*tries));continue}
+        break;
+      }catch(e){if(tries<2){tries++;await new Promise(z=>setTimeout(z,800*tries));continue}throw new Error('تعذر الاتصال')}
+    }
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(r.status===415?'نوع الملف غير مدعوم':r.status===413?'الملف أكبر من 4 ميقا':'تعذر الرفع حاول مرة ثانية');
+    Object.assign(entry,{pathname:j.pathname,size:j.size,type:j.type,name:file.name});delete entry.error;
+  }catch(e){entry.error=e.message||'تعذر الرفع'}
+  uploading--;save();renderFiles(u.k);updateNav();$('#up-'+u.k).classList.remove('invalid');
+}
+
+function validate(i){
+  const sec=sections[i];let ok=true;
+  $$('.invalid').forEach(x=>x.classList.remove('invalid'));
+  sec.querySelectorAll('[required]').forEach(el=>{
+    let good=!!el.value.trim();
+    if(good&&el.type==='email')good=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    if(good&&el.name==='mobile')good=el.value.replace(/[^\d+]/g,'').length>=9;
+    if(good&&el.name==='nid')good=/^\d{10}$/.test(el.value.trim());
+    if(!good){el.closest('.field').classList.add('invalid');ok=false}
+  });
+  if(i===0&&cfg&&cfg.invited&&!state.answers.attend){$('#attendF').classList.add('invalid');ok=false}
+  if(i===4&&!state.answers.model){$('#modelF').closest('.field').classList.add('invalid');ok=false}
+  if(i===5&&!state.files.some(f=>f.field==='cv'&&f.pathname)){$('#up-cv').classList.add('invalid');ok=false}
+  if(i===LAST&&!($('#c1').checked&&$('#c2').checked)){$('#consF').classList.add('invalid');ok=false}
+  if(!ok){const f=sec.querySelector('.invalid');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}
+  return ok;
+}
+function show(i){
+  step=i;sections.forEach((s,k)=>s.classList.toggle('on',k===i));
+  const total=LAST;$('#bar').style.width=Math.min(100,(i/total)*100)+'%';
+  $('#stepsLbl').innerHTML=i<=LAST?`<span>${sections[i].dataset.t}</span><span><b>${i+1}</b> من ${LAST+1}</span>`:'';
+  updateNav();window.scrollTo({top:0,behavior:'smooth'});
+  state.step=i;save();
+}
+function updateNav(){
+  const nav=$('#nav');nav.style.display=step>LAST?'none':'';
+  $('#back').style.display=step===0?'none':'';
+  const n=$('#next');
+  n.textContent=step===0?'نبدأ':step===LAST?'أرسل':'التالي';
+  n.disabled=uploading>0;
+  if(uploading>0)n.textContent='ننتظر رفع الملفات...';
+}
+async function submit(){
+  const n=$('#next');n.disabled=true;n.textContent='نرسل...';
+  const err=$('#sendErr');err.style.display='none';
+  const body={sid:state.sid,slug,answers:state.answers,files:state.files.filter(f=>f.pathname),hp:$('input[name=website]').value};
+  for(let t=0;t<3;t++){
+    try{
+      const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(r.ok){state.sentAt=new Date().toISOString();save();show(LAST+1);return}
+    }catch{}
+    await new Promise(z=>setTimeout(z,1000*(t+1)));
+  }
+  err.textContent='ما قدرنا نرسل الحين تأكد من الإنترنت وجرب مرة ثانية وبياناتك محفوظة';err.style.display='block';
+  updateNav();
+}
+
+$('#next').onclick=()=>{collect();save();if(!validate(step))return;if(step===LAST)return submit();show(step+1)};
+$('#back').onclick=()=>{collect();save();show(Math.max(0,step-1))};
+$('#f').addEventListener('input',e=>{collect();save();if(e.target.tagName==='TEXTAREA')counter(e.target);const fl=e.target.closest('.field');fl&&fl.classList.remove('invalid')});
+$('#f').addEventListener('change',e=>{collect();save();if(e.target.name==='attend')$('#resF').hidden=e.target.value!=='reschedule';const fl=e.target.closest('.field');fl&&fl.classList.remove('invalid')});
+$('#f').addEventListener('submit',e=>e.preventDefault());
+
+buildUploads();restore();
+fetch('/api/cfg?slug='+encodeURIComponent(slug)).then(r=>r.json()).then(applyCfg).catch(()=>applyCfg({slug,invited:false,role:'فرص العمل',round:'طلب انضمام'}));
+show(Math.min(state.step||0,LAST));
+})();
+</script>
+</body>
+</html>

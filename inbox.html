@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#010D0F">
+<title>كُن · ملفات المرشحين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#010D0F;--panel:rgba(10,34,38,.7);--line:rgba(168,245,234,.13);--teal:#12A596;--tealhi:#5FE3D2;--aqua:#A8F5EA;--gold:#D6C08F;--ink:#E9F4F2;--mute:#8FA9A6;--f:'IBM Plex Sans Arabic',system-ui,sans-serif;--h:'Readex Pro','IBM Plex Sans Arabic',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 90% -10%,rgba(18,165,150,.18),transparent 60%),var(--abyss);color:var(--ink);font-family:var(--f);line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding:24px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.kon{font-family:var(--h);font-weight:700;font-size:28px;background:linear-gradient(135deg,var(--aqua),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:var(--h);font-size:20px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+input{width:100%;background:rgba(1,13,15,.6);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:16px var(--f);padding:12px 14px;direction:ltr}
+.btn{border:0;cursor:pointer;font:500 14px var(--h);border-radius:12px;padding:10px 16px;background:linear-gradient(135deg,var(--tealhi),var(--teal));color:#012024}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.name{font-family:var(--h);font-size:20px;font-weight:600}
+.meta{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;border:1px solid rgba(214,192,143,.4);color:var(--gold);border-radius:99px;padding:2px 10px;margin-inline-end:6px}
+.tag.ok{border-color:rgba(95,227,210,.5);color:var(--tealhi)}
+dl{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;margin:16px 0 0}
+dt{color:var(--mute);font-size:13.5px}dd{margin:0;white-space:pre-wrap;word-break:break-word}
+h3{font-family:var(--h);font-size:15px;color:var(--gold);margin:22px 0 6px;font-weight:500;border-top:1px solid var(--line);padding-top:14px}
+.q{margin:10px 0}.q b{display:block;font-family:var(--h);font-weight:500;font-size:14px;color:var(--aqua)}.q p{margin:2px 0 0;white-space:pre-wrap}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files button{font:13px var(--f);background:rgba(95,227,210,.07);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+@media(max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+@media print{body{background:#fff;color:#111}.card{border:1px solid #ccc;background:#fff;page-break-after:always}.noprint,header .btn{display:none}.kon{color:#12A596;-webkit-text-fill-color:#12A596}dt,.meta{color:#555}.q b,h3{color:#0b6f66}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div style="display:flex;gap:12px;align-items:baseline"><span class="kon">كُن</span><h1>ملفات المرشحين</h1></div>
+<div class="noprint" style="display:flex;gap:8px"><button class="btn g" id="print" hidden>طباعة</button><button class="btn g" id="out" hidden>خروج</button></div></header>
+<div class="card noprint" id="login"><p style="margin-top:0">اكتب رمز الدخول</p><form id="lf" style="display:flex;gap:10px"><input id="key" type="password" autocomplete="current-password"><button class="btn">دخول</button></form><p class="meta" id="lerr"></p></div>
+<div id="list"></div>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let key=sessionStorage.getItem('kon-inbox')||'';
+const L={nameAr:'الاسم',nameEn:'الاسم بالإنجليزي',mobile:'الجوال',email:'البريد',nid:'الهوية أو الإقامة',dob:'تاريخ الميلاد',nationality:'الجنسية',city:'المدينة والحي',naddr:'العنوان الوطني',linkedin:'لينكدإن',
+current:'الوظيفة الحالية',years:'سنوات الخبرة',team:'أكبر فريق',budget:'أكبر ميزانية',parallel:'مشاريع متزامنة',methods:'المنهجيات',tools:'الأدوات',certs:'الشهادات',certsOther:'شهادات أخرى',sectors:'القطاعات',
+status:'الوضع الحالي',start:'متى يبدأ',mode:'طريقة العمل',travel:'التنقل',model:'نموذج التعاقد',expect:'التوقع المالي'};
+const Q={q1:'مشروع قاده من البداية للنهاية',q2:'مشروع ما مشى زي الخطة',q3:'خمس مشاريع مستعجلة بنفس الأسبوع',q4:'أول 90 يوم في كُن',q5:'ليش كُن وليش الحين',askUs:'سؤاله لنا',notes:'ملاحظات إضافية'};
+const MODEL={salary:'راتب ثابت',percent:'نسبة من النتائج',mix:'مزيج',open:'منفتح للنقاش'};
+const FN={cv:'السيرة الذاتية',id:'الهوية',certs:'شهادة',samples:'نموذج عمل',letters:'خطاب',photo:'صورة شخصية'};
+function v(k,x){if(Array.isArray(x))return x.join(' · ');if(k==='model')return MODEL[x]||x;return x}
+function dl(a,keys){return '<dl>'+keys.filter(k=>a[k]&&(a[k].length??1)).map(k=>`<dt>${L[k]}</dt><dd>${e(v(k,a[k]))}</dd>`).join('')+'</dl>'}
+function render(items){
+  if(!items.length){$('#list').innerHTML='<div class="empty">ما وصل شي للحين</div>';return}
+  $('#list').innerHTML=items.map((it,i)=>{const a=it.answers||{};
+    const att=a.attend==='confirmed'?'<span class="tag ok">أكد الحضور</span>':a.attend==='reschedule'?`<span class="tag">يطلب موعد ثاني: ${e(a.reschedule)}</span>`:'';
+    const when=new Date(it.submittedAt).toLocaleString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'});
+    return `<div class="card"><div class="top"><div><div class="name">${e(a.nameAr||a.nameEn||'بدون اسم')}</div><div class="meta">${e(it.role)} · ${e(it.round)} · ${e(when)}</div></div><div>${att}<span class="tag">${it.files.length} مرفقات</span></div></div>
+    <h3>البيانات</h3>${dl(a,['nameEn','mobile','email','nid','dob','nationality','city','naddr','linkedin'])}
+    <h3>الخبرة</h3>${dl(a,['current','years','team','budget','parallel','methods','tools','certs','certsOther','sectors'])}
+    <h3>الإجابات</h3>${Object.keys(Q).filter(k=>a[k]).map(k=>`<div class="q"><b>${Q[k]}</b><p>${e(a[k])}</p></div>`).join('')}
+    <h3>الجاهزية</h3>${dl(a,['status','start','mode','travel','model','expect'])}
+    <h3>المرفقات</h3><div class="files">${it.files.map(f=>`<button data-p="${e(f.pathname)}" data-n="${e(f.name)}">${e(FN[f.field]||f.field)} · ${e(f.name)}</button>`).join('')||'<span class="meta">لا يوجد</span>'}</div></div>`}).join('');
+}
+async function load(){
+  const r=await fetch('/api/inbox',{headers:{'x-key':key}});
+  if(r.status===401){sessionStorage.removeItem('kon-inbox');$('#login').hidden=false;$('#lerr').textContent=key?'الرمز غير صحيح':'';return}
+  const j=await r.json();sessionStorage.setItem('kon-inbox',key);$('#login').hidden=true;$('#print').hidden=$('#out').hidden=false;render(j.items||[]);
+}
+$('#lf').onsubmit=ev=>{ev.preventDefault();key=$('#key').value.trim();load()};
+$('#out').onclick=()=>{sessionStorage.removeItem('kon-inbox');location.reload()};
+$('#print').onclick=()=>print();
+$('#list').addEventListener('click',async ev=>{const b=ev.target.closest('button[data-p]');if(!b)return;
+  const w=window.open('','_blank');b.disabled=true;
+  try{const r=await fetch('/api/file?p='+encodeURIComponent(b.dataset.p),{headers:{'x-key':key}});const bl=await r.blob();const u=URL.createObjectURL(bl);
+    if(w)w.location=u;else{const a=document.createElement('a');a.href=u;a.download=b.dataset.n;a.click()}}catch{w&&w.close();alert('تعذر فتح الملف')}
+  b.disabled=false});
+if(key)load();
+})();
+</script>
+</body></html>
