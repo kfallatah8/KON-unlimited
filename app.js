@@ -1,8 +1,9 @@
 /* وسم — app (router + views). Demo data only. */
 (function(){
 const W=WSM,F=CH.f,$=s=>document.querySelector(s),app=()=>$('#app');
-const CL={road:'#1F5BA8',work:'#13805E',gold:'#A2690F',ink:'#0B3D33',sand:'#0B3D33',red:'#B4372F',amber:'#B8740A',ok:'#13805E'};
+const CL={road:'#175CD3',work:'#6D428F',gold:'#B87B02',ink:'#14573A',sand:'#14573A',red:'#B42318',amber:'#B54708',ok:'#067647'};
 const I={
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
  road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-6.5A2 2 0 0 1 9.4 9h5.2a2 2 0 0 1 1.9 1.5L18 17"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/></svg>',
  work:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>',
  gold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg>',
@@ -42,7 +43,7 @@ function licCard(c,mini){const co=c.co?W.co(c.co).n:W.app(c.app).n;const url=bas
    <div class="ph" aria-hidden="true"><span>${ini(c.name)}</span></div>
    <div class="lic-f"><div class="nm">${c.name}</div><div class="rl">${c.emp==='حر'?'عمل حر':'موظف لدى منشأة'}</div>
     <dl><div><dt>رقم البطاقة</dt><dd class="num" dir="ltr">${c.id}</dd></div>${mini?'':`<div><dt>الجهة</dt><dd>${co}</dd></div><div><dt>المركبة</dt><dd>${c.veh.type} ${c.veh.make}</dd></div><div><dt>تنتهي</dt><dd class="num">${exp}</dd></div>`}</dl></div>
-   <div class="qr">${qr(url,'#0B3D33')}</div>
+   <div class="qr">${qr(url,'#14573A')}</div>
   </div>
   <div class="lic-mz" aria-hidden="true">${'وسم '.repeat(60)}</div>
  </div>
@@ -52,7 +53,200 @@ function licCard(c,mini){const co=c.co?W.co(c.co).n:W.app(c.app).n;const url=bas
   <div class="lic-mz" aria-hidden="true">${'وسم '.repeat(60)}</div>
  </div></div></div>`}
 
-/* ---------- landing ---------- */
+/* ---------- portal (launched-product voice, concept disclaimer kept) ---------- */
+const SV=[
+ {id:'issue',a:'c',ic:'card',t:'إصدار بطاقة ترخيص مندوب',d:'احصل على بطاقتك الرقمية وابدأ استقبال الطلبات في التطبيقات المرتبطة',who:'المندوب السعودي المستقل أو المندوب المتعاقد مع منشأة مرخصة',req:['هوية وطنية أو إقامة سارية','رخصة قيادة سارية','مركبة بفحص دوري وتأمين ساريين','حساب بنكي باسم المندوب','اجتياز دورة السلامة'],steps:['الدخول الموحد بالهوية','مراجعة بيانات المركبة المسحوبة من مصادرها','تحديد طبيعة العمل','توثيق الحساب البنكي','إكمال دورة السلامة','مطابقة الوجه واستلام البطاقة'],fee:'150 ريالا في السنة تتحملها المنشأة ويعفى المندوب السعودي المستقل في سنته الأولى',time:'فوري بعد اكتمال المتطلبات',ch:'تطبيق وسم والمنصة الإلكترونية'},
+ {id:'renew',a:'c',ic:'check',t:'تجديد بطاقة الترخيص',d:'جدد بطاقتك قبل انتهائها حتى لا تتوقف طلباتك',who:'حامل بطاقة وسم',req:['بطاقة سارية أو منتهية منذ أقل من 90 يوما','فحص وتأمين ساريان'],steps:['الدخول الموحد','مراجعة البيانات','سداد الرسوم إن وجدت','مطابقة الوجه'],fee:'150 ريالا في السنة',time:'فوري',ch:'تطبيق وسم'},
+ {id:'vehicle',a:'c',ic:'road',t:'تحديث بيانات المركبة',d:'أضف مركبة جديدة أو حدث فحصها وتأمينها',who:'حامل بطاقة وسم',req:['مركبة مسجلة باسمك أو مفوض باستخدامها'],steps:['اختيار المركبة','سحب بياناتها من مصادرها','التأكيد'],fee:'بلا رسوم',time:'فوري',ch:'تطبيق وسم'},
+ {id:'appeal',a:'c',ic:'warn',t:'الاعتراض على إيقاف البطاقة',d:'إن أوقفت بطاقتك وترى أن السبب غير صحيح قدم اعتراضك هنا',who:'حامل بطاقة موقوفة',req:['رقم البطاقة','سبب الاعتراض ومستنداته'],steps:['تقديم الاعتراض','المراجعة خلال يومي عمل','الإشعار بالقرار'],fee:'بلا رسوم',time:'يوما عمل',ch:'المنصة الإلكترونية'},
+ {id:'tamkeen',a:'c',ic:'gold',t:'طلب دعم تمكين',d:'دعم شهري للمندوب السعودي يصرف على الوقود والصيانة والتأمين',who:'المندوب السعودي النشط',req:['بطاقة وسم سارية','30 ساعة عمل في الأسبوع على الأقل'],steps:['تقديم الطلب','التحقق من النشاط','إصدار بطاقة تمكين'],fee:'بلا رسوم',time:'5 أيام عمل',ch:'تطبيق وسم'},
+ {id:'est',a:'o',ic:'co',t:'تسجيل منشأة أو تطبيق توصيل',d:'اربط منشأتك أو تطبيقك بالمنصة لتصدر بطاقات موظفيك وتتحقق قبل كل إسناد',who:'منشآت النقل الخفيف وتطبيقات التوصيل المرخصة',req:['سجل تجاري ساري','ترخيص النشاط من الجهة المختصة','مفوض بالدخول الموحد'],steps:['تسجيل المنشأة','توقيع اتفاقية الخدمة','إضافة المفوضين','تفعيل الربط'],fee:'بلا رسوم تسجيل',time:'يوم عمل واحد',ch:'بوابة المنشآت'},
+ {id:'bulk',a:'o',ic:'card',t:'طلب بطاقات لموظفي المنشأة',d:'أصدر بطاقات مناديبك دفعة واحدة وتابع حالتها في لوحة واحدة',who:'المنشآت المسجلة',req:['عقود موثقة للمناديب','حماية الأجور مفعلة'],steps:['رفع قائمة المناديب','دعوة كل مندوب لإكمال رحلته','متابعة الإصدار'],fee:'150 ريالا لكل بطاقة في السنة',time:'بحسب إكمال المندوب لرحلته',ch:'بوابة المنشآت'},
+ {id:'api',a:'o',ic:'grid',t:'الربط البرمجي للتحقق',d:'اسأل وسم عن حالة المندوب قبل إسناد كل طلب في أقل من عشر ثانية',who:'تطبيقات التوصيل المسجلة',req:['منشأة مسجلة','بيئة اختبار مفعلة'],steps:['طلب مفاتيح الربط','الاختبار','الاعتماد والتشغيل'],fee:'ضمن رسم الحوكمة لكل طلب',time:'3 أيام عمل',ch:'بوابة المطورين'},
+ {id:'cert',a:'o',ic:'check',t:'شهادة الامتثال',d:'شهادة دورية بمؤشر امتثال منشأتك تفتح لك الحوافز',who:'المنشآت المسجلة',req:['ثلاثة أشهر تشغيل على المنصة'],steps:['طلب الشهادة','احتساب المؤشر','الإصدار'],fee:'بلا رسوم',time:'فوري',ch:'بوابة المنشآت'},
+ {id:'verify',a:'p',ic:'check',t:'التحقق من مندوب',d:'امسح رمز البطاقة أو اكتب رقمها لتعرف هل يحق له العمل الآن',who:'العملاء والتجار ورجال الأمن',req:['رقم البطاقة أو رمزها'],steps:['إدخال الرقم','عرض الحالة'],fee:'بلا رسوم',time:'فوري',ch:'المنصة وتطبيق وسم',href:'#/verify'},
+ {id:'report',a:'p',ic:'warn',t:'بلاغ عن مندوب أو مركبة',d:'بلغ عن سلوك أو مركبة أو استخدام بطاقة لغير صاحبها',who:'الجميع',req:['رقم البطاقة أو لوحة المركبة إن توفر'],steps:['وصف البلاغ','إرفاق ما يدعمه','متابعة البلاغ برقمه'],fee:'بلا رسوم',time:'متابعة خلال يومي عمل',ch:'المنصة وتطبيق وسم'},
+ {id:'b2b',a:'p',ic:'co',t:'خدمة التحقق للجهات الخاصة',d:'للبنوك وشركات التأمين والتجار الذين يحتاجون التحقق من المناديب على نطاق واسع',who:'الجهات الخاصة',req:['سجل تجاري','اتفاقية استخدام'],steps:['طلب الاشتراك','الاعتماد','الربط'],fee:'اشتراك سنوي بحسب الحجم',time:'5 أيام عمل',ch:'بوابة المطورين'}];
+const AUD={c:'المناديب',o:'المنشآت والتطبيقات',p:'الأفراد والتجار'};
+const sv=id=>SV.find(s=>s.id===id);
+const GBAR=`<div class="gbar"><div class="in"><span class="gb-i" aria-hidden="true"></span><span>منصة وسم نموذج مقترح من <b>كُن</b> وشريكها للعرض على الجهات المعنية وليست موقعا حكوميا رسميا</span><button class="gb-t" onclick="this.closest('.gbar').classList.toggle('open')" aria-expanded="false">كيف تتحقق</button></div><div class="gb-x"><div class="in"><p>المواقع الحكومية الرسمية في المملكة تنتهي بالنطاق gov.sa وهذه المنصة ليست منها</p><p>الأرقام والأسماء داخل المنصة بيانات توضيحية لأغراض العرض ولا تخص أشخاصا حقيقيين</p></div></div></div>`;
+function HDR(on){const L=[['','الرئيسية'],['services','الخدمات'],['about','عن المنصة'],['faq','الأسئلة الشائعة']];
+ return `${GBAR}<header class="hd"><div class="in">${BRAND()}<nav class="hnav" id="nav" aria-label="القائمة الرئيسية">${L.map(([h,t])=>`<a href="#/${h}" class="${on===h?'on':''}">${t}</a>`).join('')}<a href="#/verify" class="${on==='verify'?'on':''}">تحقق من مندوب</a><a class="btn pri sm hlog" href="#/login">${I.work}تسجيل الدخول</a></nav><button class="menu-b" aria-label="القائمة" onclick="document.getElementById('nav').classList.toggle('open')">${I.menu}</button></div></header>`}
+const FTR=`<section class="fb"><div class="wrap"><span>هل وجدت ما تبحث عنه في هذه الصفحة</span><div><button class="btn gh sm" onclick="this.closest('.fb').innerHTML='<div class=&quot;wrap&quot;><span>شكرا لك وصلتنا ملاحظتك</span></div>'">نعم</button><button class="btn gh sm" onclick="this.closest('.fb').innerHTML='<div class=&quot;wrap&quot;><span>شكرا لك سنعمل على تحسين الصفحة</span></div>'">لا</button></div></div></section>
+<footer class="ftr"><div class="wrap"><div class="fg">
+ <div class="fc">${BRAND()}<p>المنصة الموحدة لترخيص مناديب التوصيل والتحقق منهم وحوكمة القطاع بعدسات المركبة والعمل والمال</p></div>
+ <div class="fc"><h4>الخدمات</h4><a href="#/service/issue">إصدار بطاقة ترخيص</a><a href="#/service/est">تسجيل منشأة</a><a href="#/verify">التحقق من مندوب</a><a href="#/services">جميع الخدمات</a></div>
+ <div class="fc"><h4>المنصة</h4><a href="#/about">عن المنصة</a><a href="#/faq">الأسئلة الشائعة</a><a href="#/login">بوابة الجهات الحكومية</a><a href="plan/">الخطة التفصيلية</a></div>
+ <div class="fc"><h4>الدعم</h4><span>المحادثة المباشرة في تطبيق وسم</span><span>متاحة كل أيام الأسبوع على مدار الساعة</span><a href="#/faq">مركز المساعدة</a></div>
+</div><div class="fbot"><span>جميع الحقوق محفوظة لمنصة وسم 2026</span><span>نموذج مقترح من كُن وشريكها وليس خدمة حكومية رسمية والبيانات توضيحية</span></div></div></footer>`;
+function page(on,html){app().innerHTML=HDR(on)+`<main id="main">${html}</main>`+FTR;window.scrollTo(0,0);document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')))}
+const svCard=s=>`<a class="svc" href="${s.href||'#/service/'+s.id}"><span class="ic">${I[s.ic]}</span><b>${s.t}</b><p>${s.d}</p><span class="go">${s.href?'استخدم الخدمة':'تفاصيل الخدمة'} ${I.arrow}</span></a>`;
+function home(){
+ const hc=W.C.find(c=>c.saudi&&!c.female&&c.card>200&&c.emp==='حر'&&!c.flags.length)||W.C[0];
+ page('',`
+ <section class="phero"><div class="wrap ph-g">
+  <div class="ph-t">
+   <h1>منصة وسم<br>لترخيص مناديب التوصيل</h1>
+   <p>بطاقة رقمية واحدة لكل مندوب تتحقق كل صباح من هويته ومركبته وعقده وحسابه البنكي وتعمل بها في كل التطبيقات المرتبطة</p>
+   <form class="srch" id="srch" role="search" autocomplete="off"><label class="sr" for="sq">ابحث عن خدمة</label><input id="sq" placeholder="ابحث عن خدمة مثل إصدار بطاقة أو التحقق من مندوب"><button class="btn pri" aria-label="بحث">بحث</button></form>
+   <div class="pop"><span>الأكثر طلبا</span><a href="#/service/issue">إصدار بطاقة</a><a href="#/verify">التحقق من مندوب</a><a href="#/service/est">تسجيل منشأة</a></div>
+  </div>
+  <div class="ph-c">${licCard(hc)}</div>
+ </div></section>
+
+ <section class="qa"><div class="wrap qa-g">
+  <a href="#/service/issue" class="qi"><span class="ic">${I.card}</span><span><b>أنا مندوب</b><small>أصدر بطاقتك وتابع دخلك ودعمك</small></span>${I.arrow}</a>
+  <a href="#/service/est" class="qi"><span class="ic">${I.co}</span><span><b>أمثل منشأة أو تطبيقا</b><small>سجل منشأتك وأصدر بطاقات مناديبك</small></span>${I.arrow}</a>
+  <a href="#/verify" class="qi"><span class="ic">${I.check}</span><span><b>أريد التحقق من مندوب</b><small>امسح الرمز أو اكتب رقم البطاقة</small></span>${I.arrow}</a>
+ </div></section>
+
+ <section class="ps"><div class="wrap">
+  <div class="ps-h"><div><h2>الخدمات الإلكترونية</h2><p>كل ما يحتاجه المندوب والمنشأة والعميل في مكان واحد</p></div><a class="btn gh sm" href="#/services">جميع الخدمات</a></div>
+  <div class="tabs" role="tablist">${Object.entries(AUD).map(([k,v],i)=>`<button role="tab" data-a="${k}" class="${i?'':'on'}" aria-selected="${!i}">${v}</button>`).join('')}</div>
+  <div class="svg" id="svg"></div>
+ </div></section>
+
+ <section class="ps alt"><div class="wrap">
+  <div class="ps-h"><div><h2>كيف تحصل على بطاقتك</h2><p>رحلة واحدة على الجوال تنتهي ببطاقة تعمل بها في كل التطبيقات المرتبطة</p></div><a class="btn pri sm" href="#/service/issue">ابدأ الآن</a></div>
+  <ol class="jy">${SV[0].steps.map((s,i)=>`<li><span class="n">${i+1}</span><b>${s}</b></li>`).join('')}</ol>
+ </div></section>
+
+ <section class="ps"><div class="wrap">
+  <div class="ps-h"><div><h2>المنصة بالأرقام</h2><p>صورة القطاع كما تراها المنصة اليوم</p></div><span class="tag">أرقام توضيحية</span></div>
+  <div class="stt"><div><b class="num">${F(W.NAT.couriers)}</b><span>مندوب يحمل بطاقة سارية</span></div><div><b class="num">${F(214)}</b><span>منشأة وتطبيق مرتبط</span></div><div><b class="num">1.3<small>مليون</small></b><span>عملية تحقق في اليوم</span></div><div><b class="num">11<small>دقيقة</small></b><span>متوسط زمن إصدار البطاقة</span></div></div>
+ </div></section>
+
+ <section class="ps vfy"><div class="wrap vfy-g">
+  <div><h2>تحقق من المندوب قبل أن تفتح الباب</h2><p>كل بطاقة وسم تحمل رمزا يدلك على حالة صاحبها في هذه اللحظة دون أن يكشف بياناته الخاصة</p></div>
+  <form class="vq" id="vq" autocomplete="off"><label for="vqi">رقم البطاقة</label><div><input id="vqi" dir="ltr" placeholder="WSM-0000-0000"><button class="btn pri">تحقق</button></div><div id="vqo" aria-live="polite"></div></form>
+ </div></section>
+
+ <section class="ps"><div class="wrap">
+  <div class="ps-h"><div><h2>بوابة الجهات الحكومية</h2><p>كل جهة ترى من السجل الموحد ما يخص اختصاصها فقط</p></div></div>
+  <div class="gv">
+   <a href="#/d/road" class="gvc g-road"><span class="ic">${I.road}</span><b>لوحة النقل</b><p>حالة كل مركبة لحظة العمل والفحص والتأمين والحوادث</p><small>مصممة لاختصاص وزارة النقل والخدمات اللوجستية والهيئة العامة للنقل</small></a>
+   <a href="#/d/work" class="gvc g-work"><span class="ic">${I.work}</span><b>لوحة العمل والتوطين</b><p>التوطين الفعلي والدخل والحماية والدعم الموجه</p><small>مصممة لاختصاص وزارة الموارد البشرية والتنمية الاجتماعية</small></a>
+   <a href="#/d/money" class="gvc g-money"><span class="ic">${I.gold}</span><b>لوحة النزاهة المالية</b><p>مسار الأجور والحسابات المؤجرة والنقد غير المورد</p><small>مصممة لاختصاص هيئة الرقابة ومكافحة الفساد والجهات الشريكة</small></a>
+  </div>
+ </div></section>
+
+ <section class="ps alt"><div class="wrap">
+  <div class="ps-h"><div><h2>الأسئلة الشائعة</h2></div><a class="btn gh sm" href="#/faq">كل الأسئلة</a></div>
+  ${faqList(4)}
+ </div></section>`);
+ const draw=a=>{$('#svg').innerHTML=SV.filter(s=>s.a===a).map(svCard).join('');document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.a===a);b.setAttribute('aria-selected',b.dataset.a===a)})};
+ document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.a)};draw('c');
+ $('#srch').onsubmit=e=>{e.preventDefault();location.hash='#/services?q='+encodeURIComponent($('#sq').value.trim())};
+ $('#vq').onsubmit=e=>{e.preventDefault();const c=W.byCard($('#vqi').value),o=$('#vqo');
+  if(!c){o.innerHTML=`<div class="vline bad">${I.x}<div><b>لا توجد بطاقة بهذا الرقم</b><span>لا تسلم الطلب وأبلغ التطبيق</span></div></div>`;return}
+  const ok=c.card>=0&&c.veh.ins>=0&&c.veh.insp>=0;o.innerHTML=`<div class="vline ${ok?'ok':'bad'}">${ok?I.check:I.warn}<div><b>${ok?'مندوب موثق يحق له العمل الآن':'البطاقة موقوفة حاليا'}</b><span>${c.name.split(' ')[0]} ${c.veh.type} ${c.veh.make}</span></div></div>`};
+ $('#vqi').value=hc.id;
+ faqBind();
+}
+const FAQ=[['من يحتاج بطاقة وسم','كل مندوب يستقبل طلبات عبر تطبيق توصيل مرتبط بالمنصة سواء كان سعوديا يعمل عملا حرا أو متعاقدا مع منشأة مرخصة'],
+ ['كم تستغرق رحلة الإصدار','نحو إحدى عشرة دقيقة في المتوسط إذا كانت بيانات المركبة والتأمين سارية في مصادرها'],
+ ['ماذا يحدث إذا انتهى تأمين مركبتي','تتوقف البطاقة مؤقتا ويصلك تنبيه قبل الانتهاء بثلاثين يوما وتعود فور تجديد التأمين دون أي إجراء منك'],
+ ['هل يرى العميل بياناتي الشخصية','لا يرى العميل إلا اسمك الأول ونوع مركبتك وحالة بطاقتك في لحظة التحقق'],
+ ['هل أحتاج بطاقة لكل تطبيق','لا فالبطاقة واحدة وتنتقل معك بين كل التطبيقات المرتبطة'],
+ ['من يدفع رسوم البطاقة','تتحملها المنشأة عن موظفها ويعفى المندوب السعودي المستقل في سنته الأولى'],
+ ['كيف تحمى بياناتي','تستضاف البيانات داخل المملكة ولا ترى كل جهة إلا ما يخص اختصاصها وفق نظام حماية البيانات الشخصية']];
+function faqList(n){return `<div class="faq">${FAQ.slice(0,n||FAQ.length).map(([q,a])=>`<div class="fq"><button aria-expanded="false"><span>${q}</span><i aria-hidden="true">+</i></button><p>${a}</p></div>`).join('')}</div>`}
+function faqBind(){document.querySelectorAll('.fq button').forEach(b=>b.onclick=()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)})}
+
+/* ---------- services catalogue ---------- */
+const crumbs=a=>`<nav class="bc" aria-label="مسار التنقل"><a href="#/">الرئيسية</a>${a.map(([h,t])=>h?`<span>/</span><a href="${h}">${t}</a>`:`<span>/</span><b>${t}</b>`).join('')}</nav>`;
+const pghead=(a,t,p)=>`<section class="pgh"><div class="wrap">${crumbs(a)}<h1>${t}</h1>${p?`<p>${p}</p>`:''}</div></section>`;
+function services(q){
+ q=(q||'').trim();
+ page('services',`${pghead([[0,'الخدمات']],'الخدمات الإلكترونية','اختر الخدمة التي تحتاجها أو ابحث عنها باسمها')}
+ <section class="ps"><div class="wrap">
+  <div class="sbar2"><form id="sf" role="search"><span aria-hidden="true">${I.search||''}</span><input id="sfi" value="${q.replace(/"/g,'')}" placeholder="ابحث في الخدمات" aria-label="ابحث في الخدمات"></form>
+   <div class="tabs" role="tablist"><button data-a="" class="on">كل الخدمات</button>${Object.entries(AUD).map(([k,v])=>`<button data-a="${k}">${v}</button>`).join('')}</div></div>
+  <p class="cnt" id="cnt" aria-live="polite"></p>
+  <div class="svg" id="svg"></div>
+ </div></section>`);
+ let A='';const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+ const draw=()=>{const t=norm($('#sfi').value.trim());const L=SV.filter(s=>(!A||s.a===A)&&(!t||norm(s.t+' '+s.d+' '+s.who).includes(t)));
+  $('#svg').innerHTML=L.length?L.map(svCard).join(''):`<div class="empty"><b>لا توجد خدمة بهذا الاسم</b><p>جرب كلمة أقصر مثل بطاقة أو منشأة أو تحقق</p><button class="btn gh sm" id="clr">عرض كل الخدمات</button></div>`;
+  $('#cnt').textContent=L.length?`${L.length} ${L.length>10||L.length<3?'خدمة':'خدمات'}`:'';const c=$('#clr');if(c)c.onclick=()=>{$('#sfi').value='';A='';sync();draw()}};
+ const sync=()=>document.querySelectorAll('.sbar2 .tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.a===A);b.setAttribute('aria-selected',b.dataset.a===A)});
+ document.querySelector('.sbar2 .tabs').onclick=e=>{const b=e.target.closest('button');if(b){A=b.dataset.a;sync();draw()}};
+ $('#sfi').oninput=draw;$('#sf').onsubmit=e=>e.preventDefault();draw();
+}
+/* ---------- service detail ---------- */
+function service(id){
+ const s=sv(id);if(!s)return services();
+ const rel=SV.filter(x=>x.a===s.a&&x.id!==s.id).slice(0,3);
+ const start=s.id==='issue'?'#/apply':s.href||'#/login';
+ page('services',`${pghead([['#/services','الخدمات'],[0,s.t]],s.t,s.d)}
+ <section class="ps"><div class="wrap sd">
+  <div class="sd-m">
+   <div class="sd-b"><h2>من يستفيد من الخدمة</h2><p>${s.who}</p></div>
+   <div class="sd-b"><h2>المتطلبات</h2><ul class="req">${s.req.map(r=>`<li>${I.check}<span>${r}</span></li>`).join('')}</ul></div>
+   <div class="sd-b"><h2>خطوات الخدمة</h2><ol class="stp">${s.steps.map((r,i)=>`<li><span class="n">${i+1}</span><span>${r}</span></li>`).join('')}</ol></div>
+  </div>
+  <aside class="sd-a">
+   <dl><div><dt>الرسوم</dt><dd>${s.fee}</dd></div><div><dt>مدة التنفيذ</dt><dd>${s.time}</dd></div><div><dt>قناة الخدمة</dt><dd>${s.ch}</dd></div><div><dt>الفئة</dt><dd>${AUD[s.a]}</dd></div></dl>
+   <a class="btn pri blk" href="${start}">ابدأ الخدمة</a>
+   <p class="nt">الدخول عبر النفاذ الوطني الموحد</p>
+  </aside>
+ </div></section>
+ ${rel.length?`<section class="ps alt"><div class="wrap"><div class="ps-h"><div><h2>خدمات ذات صلة</h2></div></div><div class="svg">${rel.map(svCard).join('')}</div></div></section>`:''}`);
+}
+/* ---------- login ---------- */
+function login(){
+ const T=[['c','فرد أو مندوب','بطاقتك ودخلك وطلباتك','#/apply','#/d/courier','work'],['o','منشأة أو تطبيق','مناديبك وامتثالك والربط البرمجي','#/d/operator','#/d/operator','co'],['g','جهة حكومية','لوحة جهتك بحسب اختصاصها','#/d/command','#/d/command','grid']];
+ page('login',`<section class="lg"><div class="lg-c">
+  <h1>تسجيل الدخول</h1><p class="sub">اختر نوع الحساب ثم ادخل عبر النفاذ الوطني الموحد</p>
+  <div class="lgt" role="radiogroup" aria-label="نوع الحساب">${T.map((t,i)=>`<button role="radio" aria-checked="${!i}" class="${i?'':'on'}" data-i="${i}"><span class="ic">${I[t[5]]}</span><span><b>${t[1]}</b><small>${t[2]}</small></span></button>`).join('')}</div>
+  <div id="lgg" class="lgg" hidden><label for="ent">الجهة</label><select id="ent"><option value="#/d/command">لجنة الإشراف المشتركة</option><option value="#/d/road">النقل</option><option value="#/d/work">العمل والتوطين</option><option value="#/d/money">النزاهة المالية</option></select></div>
+  <form id="lgf"><label for="nid">رقم الهوية الوطنية أو الإقامة</label><input id="nid" inputmode="numeric" dir="ltr" maxlength="10" placeholder="1xxxxxxxxx" autocomplete="off"><p class="err" id="nerr" hidden>اكتب رقما من عشرة أرقام يبدأ بالرقم 1 أو 2</p>
+  <button class="btn pri blk">الدخول عبر النفاذ الوطني</button></form>
+  <div id="nf" class="nf" hidden aria-live="polite"></div>
+  <p class="nt">في هذا العرض يكفي أي رقم من عشرة أرقام يبدأ بالرقم 1 أو 2 ولا ترسل البيانات إلى أي جهة</p>
+ </div></section>`);
+ let k=0;document.querySelector('.lgt').onclick=e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.i;document.querySelectorAll('.lgt button').forEach((x,i)=>{x.classList.toggle('on',i===k);x.setAttribute('aria-checked',i===k)});$('#lgg').hidden=k!==2};
+ $('#lgf').onsubmit=e=>{e.preventDefault();const v=$('#nid').value.trim();if(!/^[12]\d{9}$/.test(v)){$('#nerr').hidden=false;$('#nid').focus();return}$('#nerr').hidden=true;
+  const n=10+Math.floor(Math.random()*89);$('#lgf').hidden=true;const f=$('#nf');f.hidden=false;
+  f.innerHTML=`<div class="nfn">${n}</div><b>افتح تطبيق نفاذ واختر الرقم ${n}</b><p>بانتظار التأكيد</p><div class="bar"><i></i></div>`;
+  setTimeout(()=>{location.hash=k===2?$('#ent').value:T[k][4]},2200)};
+}
+/* ---------- FAQ page ---------- */
+function faqPage(){
+ page('faq',`${pghead([[0,'الأسئلة الشائعة']],'الأسئلة الشائعة','إجابات مختصرة عن البطاقة والرسوم والخصوصية')}
+ <section class="ps"><div class="wrap nar">${faqList()}
+ <div class="hlp"><div><b>لم تجد إجابتك</b><p>تواصل معنا عبر المحادثة المباشرة في تطبيق وسم</p></div><a class="btn gh sm" href="#/services">تصفح الخدمات</a></div></div></section>`);
+ faqBind();const f=document.querySelector('.fq');if(f){f.classList.add('open');f.querySelector('button').setAttribute('aria-expanded',true)}
+}
+/* ---------- issuance journey ---------- */
+function apply(){
+ const c=W.C.find(c=>c.saudi&&!c.female&&c.card>200&&c.emp==='حر'&&!c.flags.length)||W.C[0];
+ const st={i:0,emp:'حر',q:{}};
+ const S=['الدخول','المركبة','طبيعة العمل','الحساب البنكي','دورة السلامة','مطابقة الوجه'];
+ page('services',`${pghead([['#/services','الخدمات'],['#/service/issue','إصدار بطاقة ترخيص مندوب'],[0,'تقديم الطلب']],'إصدار بطاقة ترخيص مندوب','')}
+ <section class="ps"><div class="wrap ap"><ol class="apn" id="apn"></ol><div class="apb" id="apb" aria-live="polite"></div></div></section>`);
+ const nav=()=>{$('#apn').innerHTML=S.map((s,i)=>`<li class="${i<st.i?'dn':i===st.i?'on':''}"><span class="n">${i<st.i?I.check:i+1}</span><span>${s}</span></li>`).join('')};
+ const foot=(next='التالي',back=true)=>`<div class="apf">${back&&st.i?'<button class="btn gh" data-b>السابق</button>':'<span></span>'}<button class="btn pri" data-n>${next}</button></div>`;
+ const V=[
+  ()=>`<h2>تأكيد الهوية</h2><p class="sub">بياناتك مسحوبة من النفاذ الوطني الموحد</p><dl class="kv2"><div><dt>الاسم</dt><dd>${c.name}</dd></div><div><dt>الجنسية</dt><dd>سعودي</dd></div><div><dt>رخصة القيادة</dt><dd>سارية</dd></div><div><dt>العمر</dt><dd><span class="num">27</span> سنة</dd></div></dl>${foot('تأكيد ومتابعة')}`,
+  ()=>`<h2>المركبة</h2><p class="sub">وجدنا مركبة مسجلة باسمك</p><div class="vc"><span class="ic">${I.road}</span><div><b>${c.veh.make} ${c.veh.model}</b><span>${plate(c.veh.plate)}</span></div></div><ul class="req"><li>${I.check}<span>الفحص الدوري ساري ${c.veh.insp} يوما</span></li><li>${I.check}<span>التأمين ساري ${c.veh.ins} يوما</span></li></ul>${foot()}`,
+  ()=>`<h2>طبيعة العمل</h2><p class="sub">تحدد من يتحمل رسوم البطاقة ومن يحميك</p><div class="opt">${[['حر','عمل حر بوثيقة','تعمل لحسابك ويعفى المندوب السعودي المستقل من الرسوم في سنته الأولى'],['منشأة','موظف في منشأة مرخصة','عقدك موثق والمنشأة تتحمل الرسوم وأجرك يمر بحماية الأجور']].map(([k,t,d])=>`<label class="${st.emp===k?'on':''}"><input type="radio" name="emp" value="${k}" ${st.emp===k?'checked':''}><b>${t}</b><small>${d}</small></label>`).join('')}</div>${foot()}`,
+  ()=>`<h2>الحساب البنكي</h2><p class="sub">يجب أن يكون الحساب باسمك وحدك حتى يصلك أجرك مباشرة</p><label class="fl" for="iban">رقم الآيبان</label><input id="iban" class="in1" dir="ltr" value="SA03 8000 0000 6080 1016 7519" autocomplete="off"><div class="vline ok">${I.check}<div><b>الحساب باسم ${c.name.split(' ')[0]} ${c.name.split(' ').slice(-1)}</b><span>تمت المطابقة مع البنك</span></div></div>${foot()}`,
+  ()=>`<h2>دورة السلامة</h2><p class="sub">سؤالان قصيران قبل الإصدار</p>${[['ما السرعة القصوى داخل الأحياء السكنية','q1',['30 كم في الساعة','60 كم في الساعة'],0],['انتهى تأمين مركبتك اليوم فماذا يحدث لبطاقتك','q2',['تبقى سارية حتى آخر الشهر','تتوقف مؤقتا حتى التجديد'],1]].map(([q,n,o,a])=>`<fieldset class="qz"><legend>${q}</legend>${o.map((x,i)=>`<label><input type="radio" name="${n}" value="${i}" data-a="${a}" ${st.q[n]==i?'checked':''}><span>${x}</span></label>`).join('')}</fieldset>`).join('')}<p class="err" id="qerr" hidden>راجع إجابتك على السؤال المحدد</p>${foot()}`,
+  ()=>`<h2>مطابقة الوجه</h2><p class="sub">انظر إلى الكاميرا في مكان مضاء</p><div class="fscan" id="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 8"/><circle cx="60" cy="48" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 98c6-18 20-26 32-26s26 8 32 26" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>${foot('التقط الصورة')}`,
+  ()=>`<div class="done">${I.check}<h2>صدرت بطاقتك</h2><p class="sub">رقم الطلب <bdi class="num">REQ-${String(Date.now()).slice(-7)}</bdi> وتعمل بطاقتك الآن في كل التطبيقات المرتبطة</p><div class="dcard">${licCard({...c,emp:st.emp==='حر'?'حر':c.emp})}</div><div class="dcta"><a class="btn pri" href="#/d/courier">افتح حسابك</a><a class="btn gh" href="#/v/${c.id}">جرب التحقق من بطاقتك</a></div></div>`];
+ const draw=()=>{nav();$('#apb').innerHTML=V[Math.min(st.i,6)]();$('#apn').hidden=st.i>5;const n=$('[data-n]'),b=$('[data-b]');
+  if(b)b.onclick=()=>{st.i--;draw()};
+  document.querySelectorAll('.opt input').forEach(x=>x.onchange=()=>{st.emp=x.value;draw()});
+  document.querySelectorAll('.qz input').forEach(x=>x.onchange=()=>{st.q[x.name]=x.value});
+    if(n)n.onclick=()=>{
+   if(st.i===4){const bad=['q1','q2'].filter(k=>{const r=document.querySelector(`.qz input[name=${k}]:checked`);return !r||r.value!==r.dataset.a});document.querySelectorAll('.qz').forEach((f,i)=>f.classList.toggle('bad',bad.includes('q'+(i+1))));if(bad.length){$('#qerr').hidden=false;return}}
+   if(st.i===5){$('#face').classList.add('scan');n.disabled=true;n.textContent='جار المطابقة';setTimeout(()=>{st.i++;draw();window.scrollTo({top:0,behavior:'smooth'})},1600);return}
+   st.i++;draw();$('#apb').scrollIntoView({block:'nearest'})}};
+ draw();
+}
+
+/* ---------- about (proposal story) ---------- */
 const LENS={
  all:{t:'السجل كاملا',ag:'لجنة الإشراف المشتركة',now:'كل جهة تجمع بياناتها وحدها فتختلف الأرقام بين جهة وأخرى ويضيع الوقت في المطابقة',with:'سجل واحد يكتب مرة ويقرأ منه الجميع وكل جهة لا ترى إلا ما يخصها بحكم النظام',href:'#/d/command',go:'افتح غرفة القيادة'},
  road:{t:'النقل',ag:'وزارة النقل والخدمات اللوجستية والهيئة العامة للنقل',now:'تتحقق الجهة من المركبة يوم التسجيل ثم ينتهي التأمين أو الفحص بصمت والمركبة ما زالت تستقبل الطلبات',with:'حالة كل مركبة تعرف لحظة العمل لا لحظة التسجيل وتتوقف الطلبات تلقائيا عند أول خلل وتعود فور إصلاحه',href:'#/d/road',go:'افتح لوحة النقل'},
@@ -65,8 +259,7 @@ function landing(){
   ['المركبة واللوحة',`${hc.veh.make} ${hc.veh.model} ${plate(hc.veh.plate)}`,'road'],['الفحص الدوري',`ساري ${hc.veh.insp} يوما`,'road'],['تأمين المركبة',`ساري ${hc.veh.ins} يوما`,'road'],['رخصة القيادة','سارية','road'],
   ['طبيعة العمل',hc.emp==='حر'?'عمل حر بوثيقة':'عقد موثق مع منشأة','work'],['التأمينات الاجتماعية',hc.gosi?'مشمول':'غير مشمول','work'],['ساعات الأسبوع',`<span class="num">${hc.hours}</span> ساعة`,'work'],['دخل الشهر',`<span class="num">${F(hc.earn)}</span> ريال`,'work'],
   ['الحساب البنكي','باسمه وحده','money'],['مسار الأجر','من تطبيقين إلى حسابه مباشرة','money'],['النقد المحصل','مورد خلال 24 ساعة','money'],['الأجهزة المرتبطة','جهاز واحد','money']];
- app().innerHTML=`${RIB}
- <header class="top"><div class="in">${BRAND()}<nav class="nav" id="nav" aria-label="أقسام الصفحة"><a href="#idea">الفكرة</a><a href="#lens">كيف تعمل</a><a href="#card">البطاقة</a><a href="#value">القيمة</a><a href="#revenue">العائد</a><a href="#/verify">تحقق من مندوب</a><a class="btn pri sm" href="#/gate">ادخل اللوحات</a></nav><button class="menu-b" aria-label="القائمة" onclick="document.getElementById('nav').classList.toggle('open')">${I.menu}</button></div></header>
+ app().innerHTML=HDR('about')+`
  <main>
  <section class="hero"><div class="wrap">
   <div class="hero-t">
@@ -191,7 +384,7 @@ function landing(){
 
  <section class="close"><div class="wrap">${MARK(64)}<p class="cl">كل مندوب له وسم<br>وكل وسم له أثر يرى</p><div class="cta"><a class="btn pri" href="#/gate">ادخل اللوحات</a><a class="btn gh" href="plan/">اقرأ الخطة الكاملة</a></div></div></section>
  </main>
- <footer class="foot"><div class="wrap"><div>${MARK(20)}<span>وسم نموذج مقترح من <b>كُن</b> وشريكها ديسمبر 2026</span></div><p>هذا العرض لا يمثل أي جهة حكومية ولا يستخدم شعاراتها والأرقام داخل اللوحات توضيحية</p></div></footer>`;
+ </main>`+FTR;window.scrollTo(0,0);
  const upd=()=>{const n=+$('#c1').value,fee=+$('#c2').value,h=+$('#c3').value,o=+$('#c4').value;
   $('#o1').textContent=F(n);$('#o2').textContent=F(fee);$('#o3').textContent=F(h);$('#o4').textContent=F(o);
   const a=n*fee,b=o*1e6*h/100,c=(a+b)*.12;$('#r1').textContent=F(a/1e6,1)+' مليون';$('#r2').textContent=F(b/1e6,1)+' مليون';$('#r3').textContent=F(c/1e6,1)+' مليون';$('#r4').textContent=F((a+b+c)/1e6,1)+' مليون ريال'};
@@ -226,8 +419,8 @@ const NAV=[['command','غرفة القيادة','grid'],['road','لوحة الن
 const ENT={command:'لجنة الإشراف المشتركة',road:'وزارة النقل والخدمات اللوجستية',money:'هيئة الرقابة ومكافحة الفساد',work:'وزارة الموارد البشرية والتنمية الاجتماعية',operator:'تطبيق ميل منشأة مرخصة',courier:'تجربة المندوب',verify:'تحقق عام'};
 function shell(key,html){
  const lensOf={road:'road',money:'money',work:'work'}[key]||'ink';
- app().innerHTML=`${RIB}<div class="mtop"><button onclick="document.querySelector('.side').classList.add('open');document.querySelector('.scrim').classList.add('on')" aria-label="القائمة">${I.menu}</button>${BRAND(false)}<span class="me">${ENT[key]}</span></div>
- <div class="dash l-${lensOf}"><aside class="side">${BRAND()}<div class="ent"><small>تعمل الآن باسم</small><b>${ENT[key]}</b></div><nav aria-label="اللوحات">${NAV.map(n=>n[0]==='sep'?`<div class="sep">${n[1]}</div>`:`<a href="#/${n[0]==='verify'?'verify':'d/'+n[0]}" class="${n[0]===key?'on':''}">${I[n[2]]}<span>${n[1]}</span></a>`).join('')}<div class="sep">عن المقترح</div><a href="#/">${I.home}<span>صفحة وسم</span></a><a href="plan/">${I.plan}<span>الخطة الكاملة</span></a></nav><p class="sfoot">نموذج مقترح من <b>كُن</b> وشريكها</p></aside>
+ app().innerHTML=`${GBAR}<div class="mtop"><button onclick="document.querySelector('.side').classList.add('open');document.querySelector('.scrim').classList.add('on')" aria-label="القائمة">${I.menu}</button>${BRAND(false)}<span class="me">${ENT[key]}</span></div>
+ <div class="dash l-${lensOf}"><aside class="side">${BRAND()}<div class="ent"><small>تعمل الآن باسم</small><b>${ENT[key]}</b></div><nav aria-label="اللوحات">${NAV.map(n=>n[0]==='sep'?`<div class="sep">${n[1]}</div>`:`<a href="#/${n[0]==='verify'?'verify':'d/'+n[0]}" class="${n[0]===key?'on':''}">${I[n[2]]}<span>${n[1]}</span></a>`).join('')}<div class="sep">المنصة</div><a href="#/">${I.home}<span>الصفحة الرئيسية</span></a><a href="plan/">${I.plan}<span>الخطة الكاملة</span></a></nav><p class="sfoot">نموذج مقترح من <b>كُن</b> وشريكها</p></aside>
  <main class="main" id="main">${html}</main></div>
  <div class="scrim" onclick="WSMUI.close()"></div><div class="drawer" id="drawer" role="dialog" aria-modal="true"></div>`;
  window.scrollTo(0,0);
@@ -253,7 +446,7 @@ function road(){
  shell('road',head('لوحة النقل','كل مركبة تعمل في التوصيل وحالتها في هذه اللحظة')+
  `<div class="kpis">${kpi('مركبات عاملة',F(W.NAT.vehicles),'<span class="up">▲ 2.1%</span>',S.orders,CL.road)}${kpi('فحص دوري ساري',pct(last(S.inspOk)),delta(S.inspOk,1,'%'),S.inspOk,CL.road)}${kpi('تأمين ساري',pct(last(S.insOk)),delta(S.insOk,1,'%'),S.insOk,CL.road)}${kpi('حوادث لكل مليون طلب',F(last(S.accidents),1),delta(S.accidents,-1),S.accidents,CL.red)}</div>
  <div class="g g21">${pn('امتثال المركبات خلال 2026',CH.line([{n:'فحص دوري ساري',data:S.inspOk,c:CL.road},{n:'تأمين ساري',data:S.insOk,c:CL.ok},{n:'بطاقة وسم سارية',data:S.cardOk,c:CL.sand}],W.M,{unit:'%',min:60,max:100})+legend([['فحص دوري',CL.road],['تأمين',CL.ok],['بطاقة وسم',CL.sand]]),'نسبة المركبات المكتملة من بين ما نفذ طلبا في الشهر')}
-  ${pn('نوع المركبة',`<div class="chart">${CH.donut([{l:'سيارات',v:C.length-bikes,c:CL.road},{l:'دراجات آلية',v:bikes,c:'#93B4DB'}],{center:Math.round(100*bikes/C.length)+'%',sub:'دراجات آلية'})}</div>${legend([['سيارات',CL.road],['دراجات آلية','#93B4DB']])}<div class="kv"><div>متوسط عمر المركبة<b class="num">${avgAge} سنة</b></div><div>مملوكة للشركات<b class="num">${Math.round(100*C.filter(c=>c.veh.owner==='الشركة').length/C.length)}%</b></div></div>`)}</div>
+  ${pn('نوع المركبة',`<div class="chart">${CH.donut([{l:'سيارات',v:C.length-bikes,c:CL.road},{l:'دراجات آلية',v:bikes,c:'#84ADFF'}],{center:Math.round(100*bikes/C.length)+'%',sub:'دراجات آلية'})}</div>${legend([['سيارات',CL.road],['دراجات آلية','#84ADFF']])}<div class="kv"><div>متوسط عمر المركبة<b class="num">${avgAge} سنة</b></div><div>مملوكة للشركات<b class="num">${Math.round(100*C.filter(c=>c.veh.owner==='الشركة').length/C.length)}%</b></div></div>`)}</div>
  <div class="g g2">${pn('الامتثال حسب المنطقة',tmap('comp',CL.road),'نسبة المركبات المكتملة الفحص والتأمين والبطاقة')}
   ${pn('الحوادث لكل مليون طلب',`<div class="chart">${CH.bars(W.M.map((m,i)=>({l:m,s:m.slice(0,3),v:S.accidents[i]})),{c:CL.road,dec:1,hl:11})}</div>`,'تنخفض كلما ارتبط التأمين والفحص بحق العمل')}</div>
  <div class="g g12">${pn('تنبيهات المركبات',`<div class="feed" id="ral">${al.slice(0,6).map(([c,f])=>alertRow(c,f,`<button class="btn gh sm" data-stop="${c.id}">إيقاف الطلبات</button>`)).join('')}</div><div class="more"><span>${al.length} تنبيها نشطا في العينة</span></div>`,'تتولد كل ليلة من مطابقة السجلات بمصادرها')}
@@ -281,7 +474,7 @@ WSMUI.toast=toast;
 /* ---------- MONEY (Nazaha) ---------- */
 function money(){
  const S=W.S,cs=W.cases;const open=cs.filter(x=>x.stage!=='مغلق').length;
- const flowCols=[{l:'ما دفعه العملاء',items:[{l:'إجمالي قيمة الطلبات',v:2630,c:CL.ink}]},{l:'أين ذهب',items:[{l:'حصة التجار',v:1885,c:'#7C8C97'},{l:'أجور المناديب',v:331,c:CL.gold,focus:1},{l:'عمولات التطبيقات',v:296,c:CL.road},{l:'ضرائب ورسوم',v:118,c:CL.work}]},{l:'أين وصلت أجور المناديب',items:[{l:'حسابات موثقة باسم المندوب',v:309,c:CL.ok},{l:'حسابات مشتركة مشبوهة',v:13,c:CL.red},{l:'نقد غير مورد',v:9,c:CL.amber}]}];
+ const flowCols=[{l:'ما دفعه العملاء',items:[{l:'إجمالي قيمة الطلبات',v:2630,c:CL.ink}]},{l:'أين ذهب',items:[{l:'حصة التجار',v:1885,c:'#9DA4AE'},{l:'أجور المناديب',v:331,c:CL.gold,focus:1},{l:'عمولات التطبيقات',v:296,c:CL.road},{l:'ضرائب ورسوم',v:118,c:CL.work}]},{l:'أين وصلت أجور المناديب',items:[{l:'حسابات موثقة باسم المندوب',v:309,c:CL.ok},{l:'حسابات مشتركة مشبوهة',v:13,c:CL.red},{l:'نقد غير مورد',v:9,c:CL.amber}]}];
  const sig=cs.slice(0,7);
  const leaves=Array.from({length:9},(_,i)=>{const c=W.C[(i*53+7)%W.C.length];return{s:ini(c.name),t:c.name+' | '+c.id,c:i<6?CL.red:CL.gold}});
  shell('money',head('لوحة النزاهة المالية','أين يذهب كل ريال في القطاع وأين يختبئ التستر')+
@@ -305,7 +498,7 @@ function work(){
  shell('work',head('لوحة العمل والتوطين','من يعمل في التوصيل فعلا وكم يكسب ومن يحميه')+
  `<div class="kpis">${kpi('مناديب نشطون',F(W.NAT.couriers),'<span class="up">▲ 1.9%</span>',S.orders,CL.work)}${kpi('نسبة السعوديين',pct(last(S.saudi)),delta(S.saudi,1,'%'),S.saudi,CL.work)}${kpi('سعوديون انضموا هذا الشهر',F(last(S.newSaudi)),delta(S.newSaudi),S.newSaudi,CL.work)}${kpi('متوسط دخل السعودي',F(avgSa),'<span class="up">▲ 4.2%</span>',S.gmv,CL.work,'ريال شهريا')}</div>
  <div class="g g21">${pn('التوطين الفعلي خلال 2026',CH.line([{n:'نسبة السعوديين',data:S.saudi,c:CL.work}],W.M,{unit:'%'}),'يحسب من الطلبات المنفذة فعلا لا من التسجيل')}
-  ${pn('طبيعة العلاقة',`<div class="chart">${CH.donut([{l:'سعودي عمل حر',v:fr,c:CL.work},{l:'سعودي موظف',v:se,c:'#69B79F'},{l:'غير سعودي عبر منشأة',v:fx,c:'#C9D3DA'}],{center:F(W.NAT.women),sub:'امرأة تعمل مندوبة'})}</div>${legend([['سعودي حر',CL.work],['سعودي موظف','#69B79F'],['غير سعودي','#C9D3DA']])}`)}</div>
+  ${pn('طبيعة العلاقة',`<div class="chart">${CH.donut([{l:'سعودي عمل حر',v:fr,c:CL.work},{l:'سعودي موظف',v:se,c:'#88D8AD'},{l:'غير سعودي عبر منشأة',v:fx,c:'#D2D6DB'}],{center:F(W.NAT.women),sub:'امرأة تعمل مندوبة'})}</div>${legend([['سعودي حر',CL.work],['سعودي موظف','#88D8AD'],['غير سعودي','#D2D6DB']])}`)}</div>
  <div class="g g2">${pn('التوطين حسب المنطقة',tmap('saudi',CL.work),'نسبة السعوديين من الطلبات المنفذة')}
   ${pn('توزيع دخل المندوب السعودي',`<div class="chart">${CH.bars(bins,{c:CL.work})}</div>`,'بالريال شهريا ويكشف من يكفيه عمله ومن يحتاج سندا')}</div>
  <div class="g g2">${pn('بطاقة تمكين للدعم',`<div class="kv"><div>بطاقات صادرة<b class="num">${F(W.SUPPORT.issued)}</b></div><div>نشطة<b class="num">${F(W.SUPPORT.active)}</b></div><div>متوسط الدعم<b class="num">${F(W.SUPPORT.avg)} ريال</b></div><div>تصرف فقط على<b>ما يخدم العمل</b></div></div>${CH.hlist(W.SUPPORT.spendSplit.map(([l,v])=>({l,v})),{c:CL.work,unit:'%'})}`,'دعم موجه بدل التحويل النقدي المفتوح ويتوقف تلقائيا إذا توقف العمل')}
@@ -348,7 +541,7 @@ function operator(){
   ${pn('عالج هذه يرتفع مؤشرك',`<div class="feed">${bad.slice(0,5).map(c=>`<div class="al"><div class="ic" style="background:var(--amb-s);color:var(--amber)">${I.warn}</div><div><b>${W.SIG[c.flags[0]].t}</b><span><bdi>${c.name}</bdi><i class="sp"></i><bdi>${c.id}</bdi></span></div><div class="act"><button class="btn gh sm" onclick="this.outerHTML='<span class=&quot;pill p-ok&quot;>تمت المعالجة</span>';WSMUI.toast('أرسل للمندوب رابط الإصلاح')">معالجة</button></div></div>`).join('')}</div><div class="more"><span>${bad.length} سجل يحتاج معالجة من ${mine.length}</span></div>`)}</div>
  <div class="g g3">${pn('الدعم المتاح لك',`<div class="kv"><div>مناديب مؤهلون لتمكين<b class="num">${mine.filter(c=>c.saudi).length}</b></div><div>دعم متوقع شهريا<b class="num">${F(mine.filter(c=>c.saudi).length*960)} ريال</b></div></div><button class="btn pri sm" style="margin-top:12px" onclick="WSMUI.toast('قدم طلب الدعم وسيصل الرد خلال 5 أيام عمل')">التقديم على الدعم</button>`)}
   ${pn('الرسوم',`<div class="kv"><div>بطاقات هذا العام<b class="num">${F(mine.length*104)}</b></div><div>رسوم الحوكمة الشهرية<b class="num">${F(a.orders*1e6*.05)} ريال</b></div></div><button class="btn gh sm" style="margin-top:12px" onclick="WSMUI.toast('صدرت الفاتورة الإلكترونية')">عرض الفواتير</button>`)}
-  ${pn('التكامل البرمجي',`<pre style="background:#0B3D33;color:#E5F3EC;border-radius:10px;padding:12px;font-size:11.5px;margin-top:10px;direction:ltr;text-align:left;overflow:auto">GET /v1/couriers/{card}/status
+  ${pn('التكامل البرمجي',`<pre style="background:#14573A;color:#DFF6E7;border-radius:10px;padding:12px;font-size:11.5px;margin-top:10px;direction:ltr;text-align:left;overflow:auto">GET /v1/couriers/{card}/status
 → { "active": true,
     "checks": 8, "lens": {
       "vehicle":"ok","work":"ok",
@@ -381,11 +574,11 @@ function courier(){
 /* ---------- VERIFY ---------- */
 function verify(id){
  const samples=[W.C.find(c=>!c.flags.length&&c.card>0),W.C.find(c=>c.card<0),W.C.find(c=>c.flags.includes('insExpired')&&c.card>=0)].filter(Boolean);
- const standalone=!!id;
+ const standalone=true;
  const body=`<div class="vbox"><div class="vh">${MARK(44)}<h1 class="h">تحقق من مندوب</h1><p class="sub">امسح الرمز من بطاقة المندوب أو اكتب رقمها لتعرف حالته الآن</p></div>
  <div class="vform"><input id="vi" dir="ltr" aria-label="رقم البطاقة" placeholder="WSM-0000-0000" value="${id||''}" autocomplete="off"><button class="btn pri" id="vb">تحقق</button></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">${samples.map((c,i)=>`<button class="chip" data-s="${c.id}">${['بطاقة سارية','بطاقة موقوفة','تأمين منته'][i]}</button>`).join('')}</div><div id="vr" aria-live="polite"></div></div>`;
- if(standalone){app().innerHTML=`${RIB}<header class="top"><div class="in">${BRAND()}<a class="btn gh sm" style="margin-inline-start:auto" href="#/">عن وسم</a></div></header>${body}`}else shell('verify',body);
+ if(standalone)page('verify',`<section class="vpg">${body}</section>`);else shell('verify',body);
  const go=()=>{const v=$('#vi').value,c=W.byCard(v);const r=$('#vr');
   if(!c){r.innerHTML=`<div class="vres"><div class="st"><div class="big" style="background:var(--red-s);color:var(--red)">${I.x}</div><div><b style="font-size:18px">لا توجد بطاقة بهذا الرقم</b><div class="cap">لا تسلم الطلب وأبلغ التطبيق</div></div></div></div>`;return}
   const ok=c.card>=0&&c.veh.ins>=0&&c.veh.insp>=0&&!c.flags.some(f=>['faceMismatch','rented'].includes(f));
@@ -396,10 +589,12 @@ function verify(id){
 }
 
 /* ---------- router ---------- */
-const routes={'':landing,'gate':gate,'verify':()=>verify()};
-function route(){const h=location.hash.replace(/^#\/?/,'');window.WSMUI.close&&WSMUI.close();
+const routes={'':home,'about':landing,'gate':login,'login':login,'services':services,'faq':faqPage,'apply':apply,'verify':()=>verify('')};
+function route(){const raw=location.hash.replace(/^#\/?/,''),h=raw.split('?')[0],qs=new URLSearchParams(raw.split('?')[1]||'');
+ if(h==='services'){services(qs.get('q')||'');document.title='الخدمات | وسم';return}
+ if(h.startsWith('service/')){service(h.slice(8));document.title=((sv(h.slice(8))||{}).t||'الخدمات')+' | وسم';return}window.WSMUI.close&&WSMUI.close();
  if(!h.startsWith('d/')&&!h.startsWith('v/')&&h&&!routes[h]){const el=document.getElementById(h);if(el){el.scrollIntoView({behavior:'smooth'});return}}
- if(h.startsWith('d/')){const k=h.slice(2);({road,money,work,command,operator,courier}[k]||gate)();document.title=(ENT[k]||'وسم')+' | وسم';return}
+ if(h.startsWith('d/')){const k=h.slice(2);({road,money,work,command,operator,courier}[k]||login)();document.title=(ENT[k]||'وسم')+' | وسم';return}
  if(h.startsWith('v/')){verify(decodeURIComponent(h.slice(2)));document.title='تحقق من مندوب | وسم';return}
  (routes[h]||landing)();document.title='وسم | منصة حوكمة قطاع التوصيل';if(!h)window.scrollTo(0,0)}
 addEventListener('hashchange',route);addEventListener('DOMContentLoaded',route);
