@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     if (m === 'GET' && p.startsWith('pub/')) return send(res, 200, await C.getPub(p.slice(4)), 'public, max-age=0, s-maxage=15, stale-while-revalidate=300');
     if (m === 'POST' && p === 'ev') return send(res, 200, await C.event(body(req), req.headers));
     if (m === 'POST' && p === 'lead') return send(res, 200, await C.lead(body(req), req.headers));
-    if (m === 'GET' && p === 'health') return send(res, 200, { ok: true, t: Date.now() });
+    if (m === 'GET' && p === 'health') return send(res, 200, { ok: true, t: Date.now(), ...(q.deep === '1' ? await (await import('../lib/store.js')).selfTest() : {}) });
 
     // studio (auth)
     const key = req.headers['x-ayan-key'] || '';
