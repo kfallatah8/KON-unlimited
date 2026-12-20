@@ -379,7 +379,7 @@ WSMUI.toast=toast;
 function money(){
  const S=W.S,cs=W.cases;const open=cs.filter(x=>x.stage!=='مغلق').length;
  const flowCols=[{l:'ما دفعه العملاء',items:[{l:'إجمالي قيمة الطلبات',v:2630,c:CL.ink}]},{l:'أين ذهب',items:[{l:'حصة التجار',v:1885,c:'#5E7A6F'},{l:'أجور المناديب',v:331,c:CL.gold,focus:1},{l:'عمولات التطبيقات',v:296,c:CL.road},{l:'ضرائب ورسوم',v:118,c:CL.work}]},{l:'أين وصلت أجور المناديب',items:[{l:'حسابات موثقة باسم المندوب',v:309,c:CL.ok},{l:'حسابات مشتركة مشبوهة',v:13,c:CL.red},{l:'نقد غير مورد',v:9,c:CL.amber}]}];
- const sig=cs.slice(0,7);
+ const sig=cs.slice(0,4);
  const leaves=Array.from({length:9},(_,i)=>{const c=W.C[(i*53+7)%W.C.length];return{s:ini(c.name),t:c.name+' | '+c.id,c:i<6?CL.red:CL.gold}});
  shell('money',head('لوحة النزاهة المالية','أين يذهب كل ريال في القطاع وأين يختبئ التستر')+
  `<div class="kpis">${kpi('قيمة الطلبات الشهرية','2.63','<span class="up">▲ 3.4%</span>',S.gmv,CL.gold,'مليار ريال')}${kpi('أجور المناديب',F(331),'<span class="up">▲ 2.8%</span>',S.gmv,CL.gold,'مليون ريال')}${kpi('حصة الدفع النقدي',pct(last(S.codShare)),delta(S.codShare,-1,'%'),S.codShare,CL.amber)}${kpi('ملفات مفتوحة',F(last(S.cases)),delta(S.cases,-1),S.cases,CL.red)}</div>
@@ -445,7 +445,7 @@ function operator(){
   ${pn('عالج هذه يرتفع مؤشرك',`<div class="feed">${bad.slice(0,5).map(c=>`<div class="al"><div class="ic" style="background:var(--amb-s);color:var(--amber)">${I.warn}</div><div><b>${W.SIG[c.flags[0]].t}</b><span><bdi>${c.name}</bdi><i class="sp"></i><bdi>${c.id}</bdi></span></div><div class="act"><button class="btn gh sm" onclick="this.outerHTML='<span class=&quot;pill p-ok&quot;>تمت المعالجة</span>';WSMUI.toast('أرسل للمندوب رابط الإصلاح')">معالجة</button></div></div>`).join('')}</div><div class="more"><span>${bad.length} سجل يحتاج معالجة من ${mine.length}</span></div>`)}</div>
  <div class="g g3">${pn('الدعم المتاح لك',`<div class="kv"><div>مناديب مؤهلون لتمكين<b class="num">${mine.filter(c=>c.saudi).length}</b></div><div>دعم متوقع شهريا<b class="num">${F(mine.filter(c=>c.saudi).length*960)} ريال</b></div></div><button class="btn pri sm" style="margin-top:12px" onclick="WSMUI.toast('قدم طلب الدعم وسيصل الرد خلال 5 أيام عمل')">التقديم على الدعم</button>`)}
   ${pn('الرسوم',`<div class="kv"><div>بطاقات هذا العام<b class="num">${F(mine.length*104)}</b></div><div>رسوم الحوكمة الشهرية<b class="num">${F(a.orders*1e6*.05)} ريال</b></div></div><button class="btn gh sm" style="margin-top:12px" onclick="WSMUI.toast('صدرت الفاتورة الإلكترونية')">عرض الفواتير</button>`)}
-  ${pn('التكامل البرمجي',`<pre style="background:#14573A;color:#16443A;border-radius:10px;padding:12px;font-size:11.5px;margin-top:10px;direction:ltr;text-align:left;overflow:auto">GET /v1/couriers/{card}/status
+  ${pn('التكامل البرمجي',`<pre style="background:#041812;color:#B9CCC3;border:1px solid #1E4A3C;border-radius:6px;line-height:1.8;padding:12px;font-size:11.5px;margin-top:10px;direction:ltr;text-align:left;overflow:auto">GET /v1/couriers/{card}/status
 → { "active": true,
     "checks": 8, "lens": {
       "vehicle":"ok","work":"ok",

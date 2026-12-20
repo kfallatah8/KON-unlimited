@@ -42,7 +42,7 @@ function flow(rows,{w=MW()?400:680}={}){
     if(prevFocus){s+=`<path d="M${prevFocus[0]} ${prevFocus[2]} L${prevFocus[1]} ${prevFocus[2]} L${pad} ${y-2} L${w-pad} ${y-2}Z" fill="${prevFocus[3]}" opacity=".12"/>`}
     let focus=null,lg=[];
     row.items.forEach(it=>{const sw=Math.max(iw*it.v/tot,2);s+=`<rect x="${x-sw}" y="${y}" width="${sw-1.5}" height="${bh}" rx="4" fill="${it.c}" data-tip="${esc(it.l+' · '+f(it.v,0)+' مليون ريال · '+f(100*it.v/tot,1)+'%')}"/>`;
-      if(sw>80)s+=`<text x="${x-8}" y="${y+18}" font-size="11.5" fill="#fff" text-anchor="start" class="num">${f(it.v,0)}</text>`;
+      if(sw>80)s+=`<text x="${x-8}" y="${y+18}" font-size="11.5" fill="#06211A" text-anchor="start" class="num">${f(it.v,0)}</text>`;
       if(it.focus)focus=[x,x-sw,y+bh,it.c];lg.push(it);x-=sw});
     let lx=w-pad,ly=y+bh+17;lg.forEach(it=>{const t=it.l+' '+f(it.v,0),tw=t.length*6.1+30;if(lx-tw<0){lx=w-pad;ly+=20}s+=`<circle cx="${lx-5}" cy="${ly}" r="4.5" fill="${it.c}"/><text x="${lx-14}" y="${ly+4}" font-size="11.5" fill="#F3F0E7" text-anchor="start">${esc(t)}</text>`;lx-=tw});
     prevFocus=focus});
@@ -51,8 +51,8 @@ function flow(rows,{w=MW()?400:680}={}){
 /* small network graph: hub IBAN linked to couriers */
 function net(hub,leaves,{w=360,h=230}={}){const cx=w/2,cy=h/2;let s='';
   leaves.forEach((l,i)=>{const a=2*Math.PI*i/leaves.length,r=88,x=cx+Math.cos(a)*r*1.35,y=cy+Math.sin(a)*r*.95;
-    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#5A4A22" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${l.c||'#B87B02'}" stroke-width="2" data-tip="${esc(l.t)}"/><text x="${x}" y="${y+4}" font-size="10" text-anchor="middle" fill="#F3F0E7">${l.s}</text>`});
-  s+=`<circle cx="${cx}" cy="${cy}" r="30" fill="#B87B02"/><text x="${cx}" y="${cy-2}" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">IBAN</text><text x="${cx}" y="${cy+12}" font-size="9" text-anchor="middle" fill="#2A2A1C">${hub}</text>`;
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#5A4A22" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="14" fill="#0B2C23" stroke="${l.c||'#B87B02'}" stroke-width="2" data-tip="${esc(l.t)}"/><text x="${x}" y="${y+4}" font-size="10" text-anchor="middle" fill="#F3F0E7">${l.s}</text>`});
+  s+=`<circle cx="${cx}" cy="${cy}" r="30" fill="#B87B02"/><text x="${cx}" y="${cy-2}" font-size="10" text-anchor="middle" fill="#06211A" font-weight="700">IBAN</text><text x="${cx}" y="${cy+12}" font-size="9" text-anchor="middle" fill="#2A2A1C">${hub}</text>`;
   return `<svg viewBox="0 0 ${w} ${h}">${s}</svg>`}
 window.CH={line,bars,donut,spark,ring,hlist,flow,net,f};
 // tooltips
