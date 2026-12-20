@@ -47,12 +47,13 @@ export const innovations: Record<'ar' | 'en', InnovationsCopy> = {
   ar: {
     k: 'ابتكاراتنا',
     title: ['إذا ما لقينا الأداة', 'نبنيها'],
-    lede: 'أدوات صممناها في كُن لمشاكل حقيقية في السوق السعودي',
+    lede: 'أدوات بنيناها في كُن لمشاكل حقيقية في السوق السعودي، وبعضها تقدر تجرّبه الحين',
     items: [
       { n: 'مُجسِّم كُن', status: 'يعمل الآن', live: true, b: 'المخطط الورقي للشقة يصير مجسّم ثلاثي الأبعاد يتجوّل فيه المشتري من جواله، والمطور يبيع على الخارطة بثقة', href: 'https://kon-3d.vercel.app', cta: 'جرّبه' },
       { n: 'أطلس كُن', status: 'نسخة تجريبية', live: true, b: 'خريطة ثلاثية الأبعاد للمخطط كامل: كل قطعة بحالتها وسعرها، والأرض الخام تنقرأ بالأرقام قبل الشراء', href: 'https://kon-atlas.vercel.app', cta: 'شوف النسخة' },
+      { n: 'زينة كُن', status: 'نسخة تجريبية', live: true, b: 'نظام كامل للصالونات والأندية النسائية: موقع باسم الصالون، حجز من الجوال، وتذكير يرجّع العميلة', href: 'https://kon-zeena.vercel.app/site/?t=lujain', cta: 'شوف النسخة' },
       { n: 'مِرآة كُن', status: 'نسخة تجريبية', b: 'العميلة تجرّب القطعة على نفسها بالواقع المعزز قبل ما تشتريها، من موقع المحل أو فلتر في جوالها' },
-      { n: 'سينما العطر', status: 'قيد البناء', b: 'محرك يحوّل مكونات العطر لإعلان بصورة وحركة وضوء، بهوية العلامة' },
+      { n: 'مرسم كُن', status: 'قيد البناء', b: 'صورة منتجك وهوية علامتك تصير إعلان سينمائي بجودة استوديو، بدون تصوير ولا مصوّر' },
       { n: 'نظام مسار المراجع', status: 'قيد البناء', b: 'نظام للعيادات يلحق خطط العلاج اللي وقفت في نصها، ويقول للمدير كل صباح وين راح الإيراد' },
     ],
     note: 'ونبتكر حل على مقاس تحديك إذا ما كان موجود',
@@ -60,12 +61,13 @@ export const innovations: Record<'ar' | 'en', InnovationsCopy> = {
   en: {
     k: 'Our innovations',
     title: ['When we can’t find the tool', 'we build it'],
-    lede: 'Tools we designed at KON for real problems in the Saudi market',
+    lede: 'Tools we built at KON for real problems in the Saudi market, and some you can try now',
     items: [
       { n: 'KON Mujassim', status: 'Live now', live: true, b: 'A paper floor plan becomes a 3D apartment buyers walk through on their phones, so developers sell off-plan with confidence', href: 'https://kon-3d.vercel.app', cta: 'Try it' },
       { n: 'KON Atlas', status: 'Demo', live: true, b: 'A 3D map of a whole subdivision: every plot with its status and price, and raw land read in numbers before purchase', href: 'https://kon-atlas.vercel.app', cta: 'See the demo' },
+      { n: 'Zeena by KON', status: 'Demo', live: true, b: 'A full system for women’s salons and clubs: a site in the salon’s name, booking from the phone, and reminders that bring clients back', href: 'https://kon-zeena.vercel.app/site/?t=lujain', cta: 'See the demo' },
       { n: 'KON Mirror', status: 'Demo', b: 'She tries the piece on herself in augmented reality before buying, on the shop’s site or as a filter on her phone' },
-      { n: 'Scent Cinema', status: 'In progress', b: 'An engine that turns a perfume’s notes into an ad of image, motion and light in the brand’s identity' },
+      { n: 'Marsam by KON', status: 'In progress', b: 'Your product photo and brand file become a studio-grade cinematic ad, with no shoot and no photographer' },
       { n: 'Patient Path', status: 'In progress', b: 'A clinic system that follows up treatment plans stopped halfway and tells the manager every morning where revenue went' },
     ],
     note: 'And if your challenge has no tool yet, we design one for it',
