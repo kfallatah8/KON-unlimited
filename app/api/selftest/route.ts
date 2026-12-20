@@ -34,6 +34,14 @@ export async function GET(req: Request) {
     const steps = await Promise.all(r.blobs.sort((a, b) => a.pathname.localeCompare(b.pathname)).map(async (b) => (await fetch(b.url, { cache: "no-store" })).json()));
     return Response.json({ id: read, steps });
   }
+  // proof-only check (no AI spend): builds a proof page from an existing output
+  const only = u.searchParams.get("proof");
+  if (only && /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\//i.test(only)) {
+    const r = await fetch(u.origin + "/api/proof", { method: "POST", headers: { "content-type": "application/json", "x-marsam-key": process.env.ENGINE_KEY || "" },
+      body: JSON.stringify({ items: [{ kind: "still", url: only, title: "لقطة تجريبية" }], mode: u.searchParams.get("mode") === "gift" ? "gift" : "paid", brand: "AMBAR", note: "نسخة تجريبية من مرسم كُن" }) });
+    const j = await r.json().catch(() => ({}));
+    return Response.json(r.ok ? { url: u.origin + j.path } : { error: j.error || r.status }, { status: r.ok ? 200 : 502 });
+  }
   const sector = u.searchParams.get("sector") === "perfume" ? "perfume" : "jewelry";
   const goal = u.searchParams.get("goal") || "launch";
   const video = u.searchParams.get("video") !== "0";
