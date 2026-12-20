@@ -19,6 +19,8 @@ export interface RevealCopy {
     cta: string
     micro: string
     hintPointer: string
+    turnHint: string
+    turnHintTouch: string
     hintTouch: string
     hintDone: string
     scroll: string
@@ -51,11 +53,13 @@ const ar: RevealCopy = {
   hero: {
     kicker: 'القراءة الثانية لمشروعك',
     title: ['مو كل قيمة', 'تبان من أول نظرة'],
-    sub: 'قسم تطوير خارجي لشركتك، يقرأ عميلك وفريقك وأرقامك قراءة ثانية، ويطلّع لك ربح كان قدّامك',
+    sub: 'تشتغل أكثر، والنتيجة ما تشبه تعبك؟ الجواب غالبًا قدّامك، ويبي له قراءة ثانية',
     cta: 'احجز جلستك المجانية',
     micro: '30 دقيقة · مجانًا · وبلا أي التزام',
     hintPointer: 'حرّك المؤشر على الحجر',
-    hintTouch: 'مرّر إصبعك على الحجر',
+    turnHint: 'امسك الألماسة ولفّها بأي اتجاه',
+    turnHintTouch: 'المس الألماسة ولفّها بإصبعك',
+    hintTouch: 'حرّك إصبعك على الحجر',
     hintDone: 'كانت هنا من البداية',
     scroll: 'انزل',
     gemLabel: 'حجر فحم يتكشّف عن ألماسة كلما حرّكته',
@@ -67,9 +71,9 @@ const ar: RevealCopy = {
     { n: '+161%', l: 'نمو في 30 يومًا', s: 'Games Club' },
   ],
   lens: {
-    eyebrow: 'وين ربحك مختبي؟',
+    eyebrow: 'وين ربحك مختفي؟',
     title: 'نفس المشروع، قراءتين',
-    lede: 'اختر وين تبي، وشف الفرق بين النظرة الأولى والثانية',
+    lede: 'اختر مكان، وشف الفرق لما نقراه بعين سلوك المستهلك',
     seeLabel: 'اللي يبان',
     readLabel: 'اللي نقراه',
     places: [
@@ -77,23 +81,23 @@ const ar: RevealCopy = {
       { id: 'team', label: 'الفريق', see: 'الفريق مشغول طول اليوم', read: 'الانشغال ماهو إنتاجية. نشيل اللي يعطّله، ونخلّي الجديد عادة يومية', key: 'عادة يومية' },
       { id: 'ops', label: 'التشغيل', see: 'المبيعات تزيد، والربح واقف مكانه', read: 'الربح يتسرّب من تفاصيل صغيرة تتكرر كل يوم. نلقاها ونسكّرها', key: 'تفاصيل صغيرة تتكرر كل يوم' },
       { id: 'decision', label: 'القرار', see: 'القرار واضح، بس محد ينفّذه', read: 'الفريق ما يعاند التغيير، يعاند الغموض. نوضّح القرار لين يصير كل واحد جزء منه', key: 'يعاند الغموض' },
-      { id: 'chance', label: 'الفرصة', see: 'السوق زحمة، والفرص كلها مأخوذة', read: 'الفرص موجودة بس ماهي معروضة. نكتشفها، ونشبكها بالناس والفلوس والتوقيت الصح', key: 'ماهي معروضة' },
+      { id: 'chance', label: 'الفرصة', see: 'السوق زحمة، والفرص كلها مأخوذة', read: 'الفرص موجودة بس ماهي معروضة. نكتشفها، ونربطها بالناس والفلوس والتوقيت الصح', key: 'ماهي معروضة' },
     ],
     cta: 'خلّنا نقرأ مشروعك',
   },
   work: {
     eyebrow: 'أعمالنا',
-    title: 'أرقام من الميدان، ماهي من العروض',
-    lede: 'كل رقم هنا صار فعلًا، وكل مشروع مكتوب بحالته مثل ما هي',
+    title: 'أرقام من الميدان',
+    lede: 'كل رقم هنا صار فعلًا',
     all: 'كل أعمالنا، وجولة افتراضية داخل واحد منها',
   },
   method: {
     eyebrow: 'طريقتنا',
-    title: 'نقرأ، نشبك، نشغّل',
+    title: 'نقرأ، نربط، نشغّل',
     steps: [
-      { k: 'نقرأ', title: 'نبدأ من الإنسان', body: 'ورا كل رقم قرار إنسان. نقراه بعين أخصائي نفسي، ونعالج السبب ماهو العَرَض' },
-      { k: 'نشبك', title: 'نوصّل القطع ببعض', body: 'الفرصة، والناس، والفلوس، والتوقيت. نشبكها ببعض لين تمشي كأنها قطعة وحدة' },
-      { k: 'نشغّل', title: 'ننزل الميدان معك', body: 'ما نسلّمك تقرير ونختفي. نبني وندرّب ونتابع معك، لين يصير الجديد عادة تكمل حتى بعدنا' },
+      { k: 'نقرأ', title: 'نبدأ من الإنسان', body: 'ورا كل رقم قرار إنسان. نقراه بعين أخصائي نفسي، بأدوات علم النفس التسويقي وسلوك المستهلك، ونعالج السبب ماهو العَرَض' },
+      { k: 'نربط', title: 'نوصّل القطع ببعض', body: 'الفرصة، والناس، والفلوس، والتوقيت. نربطها ببعض لين تمشي كأنها قطعة وحدة' },
+      { k: 'نشغّل', title: 'ننزل الميدان معك', body: 'ما نسلّمك تقرير ونختفي. نبني الأنظمة اللي تقفل الثغرات، وندرّب فريقك، ونتابع بمسؤولية لين يصير الجديد عادة تكمل حتى بعدنا' },
     ],
     promise: 'ونربح يوم تربح',
     fine: 'أتعابنا مربوطة بالنتائج اللي نحققها لك، ونتفق على طريقة الربط كتابيًا قبل ما نبدأ',
@@ -107,10 +111,12 @@ const en: RevealCopy = {
   hero: {
     kicker: 'A second reading of your business',
     title: ['Not all value', 'shows at first glance'],
-    sub: 'Your external development department. We take a second reading of your customers, team and numbers, and bring out the profit in front of you',
+    sub: 'Working harder, and the results don\'t reflect it? The answer is usually in front of you. It needs a second reading',
     cta: 'Book your free diagnosis',
     micro: '30 minutes · Free · No commitment',
     hintPointer: 'Move your cursor over the stone',
+    turnHint: 'Hold the diamond and turn it any way',
+    turnHintTouch: 'Touch the diamond and turn it',
     hintTouch: 'Run your finger over the stone',
     hintDone: 'It was there all along',
     scroll: 'Scroll',
@@ -125,7 +131,7 @@ const en: RevealCopy = {
   lens: {
     eyebrow: 'Where is your profit hiding?',
     title: 'One business, two readings',
-    lede: 'Pick a place and see the difference between the first look and the second',
+    lede: 'Pick a place, and see the difference through the lens of consumer behaviour',
     seeLabel: 'What shows',
     readLabel: 'What we read',
     places: [
@@ -140,16 +146,16 @@ const en: RevealCopy = {
   work: {
     eyebrow: 'Work',
     title: 'Numbers from the field',
-    lede: 'Every number here is real, and every project is labeled as it stands',
+    lede: 'Every number here happened',
     all: 'All our work, and a virtual tour inside one of them',
   },
   method: {
     eyebrow: 'How we work',
     title: 'Read. Connect. Run.',
     steps: [
-      { k: 'Read', title: 'We start with people', body: 'Behind every number is a human decision. We read it with a psychologist’s eye and treat the cause, not the symptom' },
+      { k: 'Read', title: 'We start with people', body: 'Behind every number is a human decision. We read it with a psychologist’s eye, through marketing psychology and consumer behaviour, and treat the cause, not the symptom' },
       { k: 'Connect', title: 'We plug the pieces together', body: 'Opportunity, people, money and timing. We connect them until they work as one piece' },
-      { k: 'Run', title: 'We work on the ground with you', body: 'No report and goodbye. We build, train and follow through until the new way is a habit that lasts after we leave' },
+      { k: 'Run', title: 'We work on the ground with you', body: 'No report and goodbye. We build the systems that close the gaps, train your team and follow through responsibly until the new way is a habit that lasts after we leave' },
     ],
     promise: 'And we win when you win',
     fine: 'Our fees are tied to the results we deliver, and we agree how in writing before we start',

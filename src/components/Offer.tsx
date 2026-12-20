@@ -1,16 +1,20 @@
 // Round 19: the core offer. KON as the company's external development department, monthly.
 // Order follows the value equation: the dream outcome (title), the anchor (cost in-house vs KON),
 // what arrives every month, three sizes, then risk reversal (guarantee), the budget bonus and one CTA.
+import { useState } from 'react'
+import { KonIcon, type KonIconId } from './KonIcons'
 import { offer } from '../content/offer'
 import { useStore } from '../state/store'
 import { posthog } from '../lib/posthog'
 import { GemWay } from './Launch'
 
 const pad = (n: number) => String(n).padStart(2, '0')
+const STACK_ICONS: KonIconId[] = ['decision', 'plan', 'dashboard', 'team', 'content', 'impact']
 
 export function Offer() {
   const lang = useStore((s) => s.lang)
   const o = offer[lang]
+  const [open, setOpen] = useState(-1)
   const go = (tier: string) => posthog.capture('home_offer_cta', { tier, lang })
   return (
     <section id="offer" className="band of" aria-labelledby="of-title">
@@ -22,29 +26,26 @@ export function Offer() {
           <p className="rv-lede">{o.lede}</p>
         </header>
 
-        <div className="of-anchor" data-reveal>
-          {([o.anchor.them, o.anchor.us] as const).map((a, k) => (
-            <div key={a.k} className={`of-side${k ? ' is-us' : ''}`}>
-              <p className="of-side-k">{a.k}</p>
-              <h3>{a.t}</h3>
-              <ul>{a.rows.map((r) => <li key={r}>{r}</li>)}</ul>
-              <p className="of-total" dir="auto">{a.total}</p>
-              <p className="of-note">{a.note}</p>
-            </div>
-          ))}
-          <span className="of-vs" aria-hidden="true">VS</span>
-        </div>
-
+        {/* Round 23: the in-house cost comparison (o.anchor) is kept in the copy but no longer shown: the page doesn't argue */}
         <div className="of-stack" data-reveal>
           <p className="of-k">{o.stackK}</p>
-          <ol>
-            {o.stack.map((s, k) => (
-              <li key={s.t}>
-                <span className="of-n" dir="ltr">{pad(k + 1)}</span>
-                <b>{s.t}</b>
-                <span>{s.b}</span>
-              </li>
-            ))}
+          {/* round 28 (khalid): each monthly item opens to a short brief, one at a time */}
+          <ol className="of-acc">
+            {o.stack.map((s, k) => {
+              const on = open === k
+              return (
+                <li key={s.t} className={on ? 'is-open' : undefined}>
+                  <button type="button" className="of-q" aria-expanded={on} aria-controls={`of-a-${k}`} id={`of-q-${k}`} onClick={() => setOpen(on ? -1 : k)}>
+                    <KonIcon id={STACK_ICONS[k] ?? 'decision'} className="of-ic" />
+                    <b>{s.t}</b>
+                    <i aria-hidden="true" />
+                  </button>
+                  <div className="of-a" id={`of-a-${k}`} role="region" aria-labelledby={`of-q-${k}`} inert={!on}>
+                    <div><p className="of-a-b">{s.b}</p><p>{s.more}</p></div>
+                  </div>
+                </li>
+              )
+            })}
           </ol>
         </div>
 
@@ -53,6 +54,7 @@ export function Offer() {
           {o.tiers.map((t, k) => (
             <li key={t.n} className={`of-tier${t.hot ? ' is-hot' : ''}`} data-reveal style={{ transitionDelay: `${k * 80}ms` }}>
               {t.hot && <span className="of-hot">{t.hot}</span>}
+              <img className="of-obj" src={`/hero/tier-${['rough', 'half', 'cut'][k]}.webp`} alt="" width={600} height={600} loading="lazy" decoding="async" />
               <p className="of-tier-n">{t.n}</p>
               <p className="of-price"><b dir="ltr">{t.price}</b><span>{t.unit}</span></p>
               <p className="of-for">{t.for}</p>
@@ -82,7 +84,7 @@ export function Offer() {
           </div>
         </div>
 
-        <p className="of-seats" data-reveal>{o.seats}</p>
+        {/* Round 23: the limited-seats line (o.seats) is kept in the copy, not shown: no scarcity pressure */}
         <p className="of-fine">{o.fine}</p>
       </div>
     </section>

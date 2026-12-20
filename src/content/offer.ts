@@ -12,7 +12,7 @@ export interface OfferCopy {
     us: { k: string; t: string; rows: string[]; total: string; note: string }
   }
   stackK: string
-  stack: { t: string; b: string }[]
+  stack: { t: string; b: string; more: string }[]
   tiersK: string
   tiers: { n: string; price: string; unit: string; for: string; list: string[]; min: string; hot?: string }[]
   guarantee: { k: string; t: string; b: string }
@@ -23,9 +23,9 @@ export interface OfferCopy {
 }
 
 const ar: OfferCopy = {
-  k: 'العرض',
-  title: ['قسم تطوير كامل لشركتك', 'بدون ما توظّف أحد'],
-  lede: 'فريق بخبرة +11 قطاعًا يشتغل لك كل شهر كأنه داخل شركتك. انت تعتمد القرار، واحنا ننفّذ ونقيس',
+  k: 'العمل معنا',
+  title: ['نكون قسم التطوير', 'اللي يكبر مع شركتك'],
+  lede: 'اشتراك شهري واحد يعطيك قسم تطوير كامل: المؤسس على طاولة قرارك، فريق ينفّذ، وتقرير يقول لك بالريال وش رجع لك',
   anchor: {
     them: {
       k: 'لو بنيته داخل الشركة',
@@ -44,29 +44,29 @@ const ar: OfferCopy = {
   },
   stackK: 'وش تاخذ كل شهر',
   stack: [
-    { t: 'جلسة قرار مع المؤسس', b: 'نراجع الأرقام ونقرر الخطوة الجاية سوا' },
-    { t: 'خطة 90 يوم', b: 'وش نسوي، ومتى، ومين، وكيف نقيس' },
-    { t: 'لوحة مؤشرات حيّة', b: 'تشوف المبيعات والتكلفة والعملاء في مكان واحد' },
-    { t: 'فريق تنفيذ', b: 'تسويق، مبيعات، تشغيل، وتقنية' },
-    { t: 'إعلانات ومحتوى', b: 'صور وفيديو بالذكاء الاصطناعي كل شهر' },
-    { t: 'تقرير أثر بالريال', b: 'كم وفّرنا لك، وكم زاد ربحك، وكم رجع لك على كل ريال' },
+    { t: 'جلسة القرار مع خالد', b: 'قرار واحد واضح كل شهر: وش نسوي، مين ينفّذ، ومتى', more: "تجلس مع المؤسس نفسه، مو مع مندوب. نفتح أرقام الشهر قدامك، نحدد وش اللي جاب فلوس ووش اللي أكلها، ونطلع بقرار مكتوب له مسؤول وموعد. 4 أو 8 أو 14 ساعة حسب الباقة" },
+    { t: 'خطة 90 يوم بالأرقام', b: 'كل خطوة لها رقم ومسؤول وتاريخ', more: "مو عرض تقديمي يتخزّن في الإيميل. ورقة عمل: الهدف بالريال، الخطوات أسبوع بأسبوع، مين يسوي إيش، والرقم اللي يقول لنا نجحنا ولا لا. كل شهر نعدّلها على اللي صار فعلًا، مو على اللي توقعناه" },
+    { t: 'أرقامك على جوالك', b: 'المبيعات والتكلفة والعملاء في شاشة وحدة', more: "بدل ما تسأل المحاسب وتنتظر آخر الشهر، تفتح جوالك وتعرف: كم بعت، كم صرفت، ومين العميل اللي يرجع. القرار يصير على رقم اليوم، مو على الإحساس" },
+    { t: 'فريق ينفّذ، مو يكتب توصيات', b: 'تسويق، مبيعات، تشغيل، وتقنية بساعات محسوبة', more: "20 أو 50 أو 110 ساعة تنفيذ كل شهر حسب الباقة. 110 ساعة قريبة من دوام موظف متفرّغ، لكن بخبرة +11 قطاعًا، وبدون توظيف ولا تأمينات ولا فترة تجربة" },
+    { t: 'إعلانات بدون تصوير', b: 'صور وفيديو بهوية علامتك كل شهر', more: "صور وفيديوهات إعلانية بهوية علامتك، نصنعها بالذكاء الاصطناعي بجودة استوديو. بدون حجز استوديو ولا مصوّر ولا انتظار أسبوعين على المونتاج. من باقة النمو وفوق" },
+    { t: 'تقرير الريال', b: 'كم دفعت لنا، وكم رجع لك', more: "آخر كل شهر صفحة وحدة: كم وفّرنا لك، كم زاد ربحك، وكم رجع لك على كل ريال دفعته. وإذا الرقم ما يبرّر الاشتراك، بتشوفه قبلنا" },
   ],
-  tiersK: 'اختر حجم قسمك',
+  tiersK: 'ثلاث طرق نمشي فيها معك',
   tiers: [
     {
       n: 'الأساس',
       price: '8,800',
       unit: 'ريال شهريًا',
-      for: 'لشركة تبي ترتّب أرقامها وتبدأ صح',
-      list: ['4 ساعات مع المؤسس', '20 ساعة من الفريق', 'خطة 90 يوم ولوحة مؤشرات', 'تحسين سريع كل ربع'],
+      for: 'لشركة قرارها بالإحساس. بعد 90 يوم تعرف وين يضيع ربحك، وأي عميل يستاهل، ووش أول قرار',
+      list: ['4 ساعات قرار مع خالد كل شهر', '20 ساعة تنفيذ من الفريق', 'خطة 90 يوم بالأرقام وأرقامك على جوالك', 'تحسين واحد تقيسه بالريال كل ربع'],
       min: 'أقل مدة 3 شهور',
     },
     {
       n: 'النمو',
       price: '18,500',
       unit: 'ريال شهريًا',
-      for: 'لشركة تبي تكبر بسرعة وبدون فوضى',
-      list: ['8 ساعات مع المؤسس', '50 ساعة من الفريق', 'تسويق ومبيعات وتشغيل', 'إعلانات ومحتوى كل شهر'],
+      for: 'لشركة عندها طلب وتبي تبيع أكثر، بقسم تسويق ومبيعات ما احتاجت توظّفه',
+      list: ['8 ساعات قرار مع خالد كل شهر', '50 ساعة تنفيذ: تسويق ومبيعات وتشغيل', 'إعلانات ومحتوى بهويتك كل شهر بدون تصوير', 'كل اللي في الأساس'],
       min: 'أقل مدة 6 شهور',
       hot: 'ننصحك فيه',
     },
@@ -74,8 +74,8 @@ const ar: OfferCopy = {
       n: 'الشريك',
       price: '34,000',
       unit: 'ريال شهريًا + 10% من الربح الإضافي',
-      for: 'لشركة تبينا شريك استراتيجي في النتيجة',
-      list: ['14 ساعة مع المؤسس', '110 ساعة من الفريق', 'نشاركك الربح اللي نضيفه فعلًا', 'سقف المشاركة بقيمة الاشتراك'],
+      for: 'لشركة تبينا نشيل النتيجة معها. نتفق على رقم البداية كتابة، وما ناخذ إلا من اللي زاد فوقه',
+      list: ['14 ساعة قرار مع خالد كل شهر', '110 ساعة تنفيذ، قريب من موظف متفرّغ', '10% من الربح الإضافي فقط', 'سقف المشاركة قيمة الاشتراك، ولا ريال فوقه'],
       min: 'أقل مدة 6 شهور',
     },
   ],
@@ -95,9 +95,9 @@ const ar: OfferCopy = {
 }
 
 const en: OfferCopy = {
-  k: 'The offer',
-  title: ['A full development department', 'without a single hire'],
-  lede: 'A team with experience in 11+ sectors works for you every month, as if it sat inside your company. You approve the decisions; we deliver and measure',
+  k: 'Work with us',
+  title: ['Your development department', 'that grows with your company'],
+  lede: 'One monthly fee buys you a whole development department: the founder at your decision table, a team that delivers, and a report that shows in riyals what came back',
   anchor: {
     them: {
       k: 'Built in-house',
@@ -116,18 +116,18 @@ const en: OfferCopy = {
   },
   stackK: 'What you get every month',
   stack: [
-    { t: 'A decision session with the founder', b: 'We review the numbers and decide the next move together' },
-    { t: 'A 90-day plan', b: 'What, when, who, and how we measure it' },
-    { t: 'A live KPI dashboard', b: 'Sales, cost and customers in one place' },
-    { t: 'A delivery team', b: 'Marketing, sales, operations and tech' },
-    { t: 'Ads and content', b: 'AI images and video every month' },
-    { t: 'An impact report in riyals', b: 'What we saved, what we added, and the return on every riyal' },
+    { t: 'The decision session with Khalid', b: 'One clear decision a month: what we do, who does it, and by when', more: "You sit with the founder himself, not an account manager. We open the month's numbers in front of you, find what brought money in and what ate it, and leave with a written decision that has an owner and a date. 4, 8 or 14 hours depending on the plan." },
+    { t: 'A 90-day plan in numbers', b: 'Every step has a number, an owner and a date', more: "Not a slide deck that dies in your inbox. A working sheet: the goal in riyals, the steps week by week, who does what, and the number that tells us whether it worked. Every month we adjust it to what actually happened, not to what we expected." },
+    { t: 'Your numbers on your phone', b: 'Sales, cost and customers on one screen', more: "Instead of asking the accountant and waiting for month end, you open your phone and know: what you sold, what you spent, and which customers come back. Decisions run on today's number, not on a feeling." },
+    { t: 'A team that delivers, not one that writes recommendations', b: 'Marketing, sales, operations and tech, in counted hours', more: "20, 50 or 110 delivery hours a month depending on the plan. 110 hours is close to one full-time employee, with experience across 11+ sectors and no hiring, payroll or probation." },
+    { t: 'Ads without a shoot', b: 'Images and video in your brand, every month', more: "Ad images and video in your brand's identity, made with AI at studio quality. No studio booking, no photographer, no two-week wait for the edit. From the Growth plan up." },
+    { t: 'The riyal report', b: 'What you paid us, and what came back', more: "At the end of every month, one page: what we saved you, how much your profit grew, and what came back on every riyal you paid. If the number doesn't justify the fee, you will see it before we do." },
   ],
-  tiersK: 'Choose the size of your department',
+  tiersK: 'Three ways to walk together',
   tiers: [
-    { n: 'Core', price: '8,800', unit: 'SAR a month', for: 'To get your numbers in order and start right', list: ['4 hours with the founder', '20 team hours', '90-day plan and KPI dashboard', 'One quick win every quarter'], min: '3-month minimum' },
-    { n: 'Growth', price: '18,500', unit: 'SAR a month', for: 'To grow fast without the chaos', list: ['8 hours with the founder', '50 team hours', 'Marketing, sales and operations', 'Ads and content every month'], min: '6-month minimum', hot: 'Recommended' },
-    { n: 'Partner', price: '34,000', unit: 'SAR a month + 10% of added profit', for: 'For a strategic partner in the result', list: ['14 hours with the founder', '110 team hours', 'We share only the profit we add', 'Share capped at the fee'], min: '6-month minimum' },
+    { n: 'Core', price: '8,800', unit: 'SAR a month', for: 'For a company deciding on gut feel. In 90 days you know where your profit leaks, which customers are worth it, and your first move', list: ['4 decision hours with Khalid a month', '20 delivery hours from the team', '90-day plan in numbers, your numbers on your phone', 'One improvement a quarter, measured in riyals'], min: '3-month minimum' },
+    { n: 'Growth', price: '18,500', unit: 'SAR a month', for: 'For a company with demand that wants to sell more, with a marketing and sales department it never had to hire', list: ['8 decision hours with Khalid a month', '50 delivery hours: marketing, sales, operations', 'Ads and content in your brand monthly, no shoot', 'Everything in Core'], min: '6-month minimum', hot: 'Recommended' },
+    { n: 'Partner', price: '34,000', unit: 'SAR a month + 10% of added profit', for: 'For a company that wants us to carry the result with it. We agree the starting number in writing and only share what grows above it', list: ['14 decision hours with Khalid a month', '110 delivery hours, close to a full-time hire', '10% of the added profit only', 'Share capped at the fee, not a riyal more'], min: '6-month minimum' },
   ],
   guarantee: {
     k: 'The KON guarantee',

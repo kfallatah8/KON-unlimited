@@ -15,6 +15,8 @@ import './styles/hl.css'
 import './styles/fast.css'
 import './styles/reveal.css'
 import './styles/launch.css'
+import './styles/dark.css'
+import { startLamp } from './lib/lamp'
 import { initHighlights } from './lib/highlights'
 import './lib/posthog'
 import { initBehavior } from './lib/behavior'
@@ -39,3 +41,5 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+startLamp()

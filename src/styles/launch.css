@@ -1066,3 +1066,468 @@ main .lx-prices .re-price-grid { margin-top: 0; }
   html body .rv-step-k { font-size: 1.9rem; margin-bottom: 0.2rem; }
   html body .rv-steps { gap: var(--g3); }
 }
+
+/* ── Round 20: photoreal hero (edition A) ─────────────────────────────────────────────────────
+   The render fills the first screen; the copy sits on the obsidian below the stone. The image
+   drifts in very slowly, follows the pointer by a few pixels, and a soft light crosses the stone. */
+.rv-hero.hx { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 clamp(4.5rem, 9vh, 7rem); overflow: hidden; background: #010d0f; isolation: isolate; }
+.rv-hero.hx::before, .rv-hero.hx::after { content: none; }
+.hx-media { position: absolute; inset: 0; z-index: 0; --px: 0; --py: 0; }
+.hx-media picture, .hx-media img { display: block; width: 100%; height: 100%; }
+.hx-media img {
+  object-fit: cover; object-position: 50% 42%;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0) scale(1.06);
+  animation: hxIn 2.6s cubic-bezier(.2, .7, .1, 1) both, hxDrift 24s ease-in-out 2.6s infinite alternate;
+  transition: transform 1.2s cubic-bezier(.2, .7, .1, 1);
+}
+@keyframes hxIn { from { opacity: 0; filter: brightness(0.4) blur(6px); scale: 1.04; } to { opacity: 1; filter: none; scale: 1; } }
+@keyframes hxDrift { to { scale: 1.035; } }
+.hx-media::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(1, 13, 15, 0.55) 0%, rgba(1, 13, 15, 0) 16%, rgba(1, 13, 15, 0) 46%, rgba(1, 13, 15, 0.72) 74%, #010d0f 100%),
+    radial-gradient(ellipse 80% 70% at 50% 40%, transparent 55%, rgba(1, 13, 15, 0.6) 100%);
+}
+.hx-sweep {
+  position: absolute; inset: 8% 25% 40%; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(214, 240, 236, 0.16) 48%, rgba(255, 236, 200, 0.1) 52%, transparent 62%);
+  background-size: 260% 100%; animation: hxSweep 9s ease-in-out 3.2s infinite;
+  -webkit-mask-image: radial-gradient(ellipse 40% 50% at 50% 45%, #000, transparent 75%); mask-image: radial-gradient(ellipse 40% 50% at 50% 45%, #000, transparent 75%);
+}
+@keyframes hxSweep { 0% { background-position: 120% 0; opacity: 0; } 12% { opacity: 1; } 40% { background-position: -20% 0; opacity: 1; } 52%, 100% { background-position: -20% 0; opacity: 0; } }
+.hx-in { position: relative; z-index: 1; width: 100%; max-width: 62rem; margin-inline: auto; padding-inline: var(--gutter); }
+.hx .rv-hero-copy { animation: hxCopy 1.6s cubic-bezier(.2, .7, .1, 1) 0.5s both; }
+@keyframes hxCopy { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hx .rv-sub { max-width: 38rem; text-shadow: 0 2px 24px rgba(1, 13, 15, 0.9); }
+.hx .rv-cue { z-index: 1; }
+@media (max-width: 700px) {
+  .rv-hero.hx { padding-bottom: clamp(3.2rem, 7vh, 4.5rem); }
+  .hx-media img { object-position: 50% 30%; }
+  .hx-sweep { inset: 6% 10% 45%; }
+  .hx-media::after { background: linear-gradient(180deg, rgba(1, 13, 15, 0.5) 0%, rgba(1, 13, 15, 0) 14%, rgba(1, 13, 15, 0) 40%, rgba(1, 13, 15, 0.8) 64%, #010d0f 86%); }
+}
+@media (prefers-reduced-motion: reduce) { .hx-media img, .hx-sweep, .hx .rv-hero-copy { animation: none; } .hx-sweep { display: none; } }
+/* Round 20: each size carries its stage of the stone: raw coal, split open, cut diamond */
+.of-obj { width: clamp(7rem, 9vw, 9.5rem); height: auto; aspect-ratio: 1; margin: calc(-1 * var(--g2)) auto var(--g1); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55)); transition: transform 0.8s var(--ease); }
+.of-tier:hover .of-obj { transform: translateY(-4px) rotate(-2deg); }
+@media (max-width: 700px) { .of-obj { width: 7rem; } }
+/* Round 20 fit: the render owns the upper part of the screen, the words sit on clean dark below it */
+.hx-media { inset: 0 0 auto; height: 74svh; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+.hx-media img { object-position: 50% 30%; }
+.hx-media::after { background: linear-gradient(180deg, rgba(1, 13, 15, 0.5) 0%, rgba(1, 13, 15, 0) 18%), radial-gradient(ellipse 75% 80% at 50% 38%, transparent 55%, rgba(1, 13, 15, 0.85) 100%); }
+.rv-hero.hx { padding-bottom: clamp(5.5rem, 11vh, 8rem); }
+.hx .rv-title { margin-top: 0.2rem; }
+@media (min-width: 701px) and (max-aspect-ratio: 4/3) { .hx-media { height: 62svh; } }
+@media (max-width: 700px) {
+  .hx-media { height: 70svh; }
+  .hx-media::after { background: linear-gradient(180deg, rgba(1, 13, 15, 0.45) 0%, rgba(1, 13, 15, 0) 16%), radial-gradient(ellipse 90% 80% at 50% 36%, transparent 60%, rgba(1, 13, 15, 0.8) 100%); }
+  .rv-hero.hx { padding-bottom: clamp(4.5rem, 9vh, 6rem); }
+}
+.hx-media img { object-fit: contain; object-position: 50% 40%; }
+@media (max-width: 700px) { .hx-media img { object-fit: cover; object-position: 50% 30%; } }
+/* the render's black is the hero's black; the hero hands over to the page's abyss at its foot */
+.rv-hero.hx { background: linear-gradient(180deg, #000201 0%, #000201 62%, var(--abyss) 100%); }
+.hx-media { -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000 68%, transparent 100%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+.hx-media::after { background: linear-gradient(180deg, rgba(0, 2, 1, 0.5) 0%, rgba(0, 2, 1, 0) 18%); }
+.hx-media { -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%); mask-image: linear-gradient(180deg, #000 68%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
+.hx-media picture { -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); }
+@media (max-width: 700px) { .hx-media picture { -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); } }
+
+/* =====================================================================
+   Round 21: one rhythm for type, one geometry for cards, quiet glass
+   ===================================================================== */
+:root {
+  /* line height by role. Arabic needs room above and below the line; English is tighter */
+  --lh-d: 1.3; --lh-2: 1.42; --lh-3: 1.55; --lh-p: 1.85; --lh-lede: 1.8; --lh-s: 1.6; --lh-k: 1.5;
+  /* one geometry */
+  --r-s: 14px; --r-m: 22px; --r-l: 28px;
+  /* glass */
+  --gl-bg: linear-gradient(158deg, rgba(168, 245, 234, 0.075) 0%, rgba(168, 245, 234, 0.022) 42%, rgba(2, 18, 20, 0.34) 100%);
+  --gl-bd: rgba(190, 248, 240, 0.13);
+  --gl-blur: blur(18px) saturate(145%);
+  --gl-sh: inset 0 1px 0 rgba(255, 255, 255, 0.075), inset 0 0 0 1px rgba(255, 255, 255, 0.012), 0 30px 60px -34px rgba(0, 0, 0, 0.85);
+  --gl-gold-bg: linear-gradient(158deg, rgba(214, 192, 143, 0.13) 0%, rgba(214, 192, 143, 0.035) 45%, rgba(2, 18, 20, 0.36) 100%);
+  --gl-gold-bd: rgba(214, 192, 143, 0.5);
+  --gl-teal-bg: linear-gradient(158deg, rgba(95, 227, 210, 0.14) 0%, rgba(95, 227, 210, 0.04) 45%, rgba(2, 18, 20, 0.36) 100%);
+  --gl-teal-bd: rgba(95, 227, 210, 0.36);
+}
+:root[lang='en'] { --lh-d: 1.06; --lh-2: 1.14; --lh-3: 1.3; --lh-p: 1.62; --lh-lede: 1.55; --lh-s: 1.5; --lh-k: 1.4; }
+
+/* ---- type rhythm ---- */
+html body main :is(.rv-title, .rv-t1, .rv-t2, .rv-step-k, .of-total, .lx-seal, .rv-promise-t, .ded-line, .lx-pcta-t, .hl-line) { line-height: var(--lh-d) !important; }
+html body main :is(h2, .rv-h2, .of-title, .of-title-1, .of-title-2, .display, .wi) { line-height: var(--lh-2) !important; }
+html body main :is(h3, .of-k, .lx-door b, .lx-member h3, .of-tier-n, .re-pn, .lx-sol-card h3) { line-height: var(--lh-3) !important; }
+html body main :is(.rv-sub, .rv-lede, .ss-body, .ob-lede) { line-height: var(--lh-lede) !important; }
+html body main :is(p, li, .rv-case-b, .rv-promise-b, .lx-mb, .lx-door-l, .re-pb, .of-for, .of-note, .lx-sol-card p) { line-height: var(--lh-p); }
+html body main :is(.rv-case-b, .rv-promise-b, .lx-mb, .lx-door-l, .re-pb, .of-for, .of-note, .lx-sol-card p, .rv-sub, .rv-lede) { line-height: var(--lh-p) !important; }
+html body main :is(.rv-sub, .rv-lede) { line-height: var(--lh-lede) !important; }
+html body :is(.rv-eyebrow, .eyebrow, .rv-kicker, .lx-role, .of-side-k, .of-min, .of-fine, .of-seats, .lx-note, .lx-wl-note, .rv-case-tag, .lx-purpose-k, .offer-meta, .lx-frole-k, .lx-frole-s, .of-hot, .lx-door-n, .mm-k, .fs-line) { line-height: var(--lh-k) !important; }
+html body :is(.btn, .of-go, .link-btn, button, .persona) { line-height: var(--lh-k) !important; }
+html body main :is(.lx-door b) { margin-bottom: 0.1em; }
+/* the eyebrow sits one beat above its title, everywhere */
+html body main .rv-eyebrow + :is(h2, .rv-h2) { margin-top: var(--g1, 0.618rem); }
+
+/* ---- ambient light: soft pools under the page so the glass has something to bend ---- */
+body::before {
+  content: ''; position: fixed; inset: -10vh -10vw; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 12% 18%, rgba(46, 170, 158, 0.13), transparent 70%),
+    radial-gradient(34vmax 28vmax at 88% 62%, rgba(214, 192, 143, 0.075), transparent 70%),
+    radial-gradient(44vmax 26vmax at 50% 108%, rgba(95, 227, 210, 0.08), transparent 70%);
+}
+
+/* ---- glass cards ---- */
+html body main :is(.of-side, .of-tier, .lx-member, .start-card, .ob, .lx-sol-card, .re-price, .lx-wl-form, .tl-form, .tl-insight, .sol-panel, .sol-next, .lx-table, .lx-extra-card, .re-film, .rv-case, .lx-door-grid > li) {
+  background: var(--gl-bg);
+  border: 1px solid var(--gl-bd);
+  -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur);
+  box-shadow: var(--gl-sh);
+}
+html body main :is(.of-side, .of-tier, .lx-member, .lx-sol-card, .re-price, .lx-extra-card, .lx-door-grid > li, .rv-case, .tl-form, .tl-insight, .of-g) { border-radius: var(--r-m); }
+html body main :is(.start-card, .ob, .sol-panel, .sol-next, .lx-wl-form, .lx-partner-card, .rv-promise, .lx-table, .re-film) { border-radius: var(--r-l); }
+html body main :is(.persona, .ti-row) { border-radius: var(--r-s); }
+/* accents keep their colour, now as tinted glass */
+html body main :is(.of-tier.is-hot, .re-price.re-hot, .lx-partner-card, .of-g, .lx-sol-more) { background: var(--gl-gold-bg); border-color: var(--gl-gold-bd); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: var(--gl-sh), 0 0 0 1px rgba(214, 192, 143, 0.06), 0 40px 80px -40px rgba(214, 192, 143, 0.18); }
+html body main :is(.of-g, .lx-sol-more) { border-color: rgba(214, 192, 143, 0.3); box-shadow: var(--gl-sh); }
+html body main :is(.of-side.is-us, .rv-promise, .tl-result) { background: var(--gl-teal-bg); border: 1px solid var(--gl-teal-bd); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: var(--gl-sh), 0 40px 80px -40px rgba(95, 227, 210, 0.16); }
+/* the start card reads as the one solid object at the end */
+html body main .start-card { background: linear-gradient(165deg, rgba(168, 245, 234, 0.09), rgba(4, 26, 28, 0.62) 40%, rgba(2, 16, 18, 0.78)); }
+
+/* doors: from a hairline table to a field of glass tiles, same size, same gaps */
+.lx-door-grid { border: 0 !important; gap: clamp(0.6rem, 0.4rem + 0.6vw, 1rem); }
+.lx-door-grid > li { border: 1px solid var(--gl-bd) !important; overflow: hidden; transition: border-color 0.5s var(--ease), transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+.lx-door-grid > li:hover, .lx-door-grid > li:focus-within { border-color: rgba(214, 192, 143, 0.42) !important; transform: translateY(-3px); box-shadow: var(--gl-sh), 0 36px 70px -36px rgba(0, 0, 0, 0.9); }
+.lx-door { border-radius: inherit; }
+.lx-door-top { align-items: center; }
+.door-mark { flex: none; display: block; }
+.lx-door-grid li:last-child .lx-door { background: none; }
+.lx-door-grid li:last-child { background: var(--gl-gold-bg); border-color: rgba(214, 192, 143, 0.3) !important; }
+
+/* team: monogram, role, name and text on one centre line */
+.lx-member { align-items: center; text-align: center; }
+.lx-mono { margin-inline: auto; }
+
+/* tiers: equal height, the button always on the same baseline */
+.of-tiers { align-items: stretch; }
+.of-tier { display: flex; flex-direction: column; }
+.of-tier .of-go { margin-top: auto; }
+
+/* icons sit on the text's optical centre */
+html body main :is(.lx-door-go, .of-seal, .door-mark) svg, html body main svg.door-mark { vertical-align: middle; }
+
+/* phones: lighter blur, same geometry */
+@media (max-width: 700px) {
+  :root { --gl-blur: blur(12px) saturate(140%); --r-m: 18px; --r-l: 22px; }
+  body::before { background: radial-gradient(60vmax 40vmax at 10% 14%, rgba(46, 170, 158, 0.14), transparent 70%), radial-gradient(50vmax 36vmax at 95% 70%, rgba(214, 192, 143, 0.08), transparent 70%); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body main :is(.of-side, .of-tier, .lx-member, .lx-sol-card, .re-price, .lx-door-grid > li) { background-color: rgba(4, 24, 26, 0.82); }
+}
+/* tier lists: one column of bullets, centred as a block, each line starting on the same edge */
+.of-tier ul { grid-template-columns: minmax(0, max-content); justify-content: center; text-align: start; }
+.of-tier ul li { display: flex; align-items: baseline; gap: 0.55rem; }
+.of-tier ul li::before { margin-inline-end: 0; flex: none; transform: translateY(-0.15em); vertical-align: 0; }
+/* Round 21 hero: the coal reforms and wraps itself into the diamond once, then hands over to the 4K still */
+.hx-vid {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000201;
+  object-fit: contain; object-position: 50% 40%; pointer-events: none;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0) scale(1.06);
+  transition: opacity 1.4s cubic-bezier(.4, 0, .2, 1), transform 1.2s cubic-bezier(.2, .7, .1, 1);
+  -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%);
+}
+.hx-vid.is-done { opacity: 0; }
+.hx-media.is-morph .hx-sweep { animation: none; opacity: 0; }
+.hx-media.is-morph img { animation: none; }
+@media (max-width: 700px) {
+  .hx-vid { object-fit: cover; object-position: 50% 30%; -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .hx-vid { display: none; } }
+.hx-media.is-morph picture { opacity: 0; }
+.hx-media picture { transition: opacity 1.4s cubic-bezier(.4, 0, .2, 1); }
+/* Round 22: a slower, silkier hand-over from the last frame to the 4K still */
+.hx-vid, .hx-media picture { transition-duration: 2.2s; transition-timing-function: cubic-bezier(.45, 0, .2, 1); }
+/* the still appears instantly under the opaque last frame, then the video dissolves away: no dip in brightness */
+.hx-media picture { transition: none; }
+
+/* =====================================================================
+   Round 23: calm, old money. Nothing argues, nothing glows for attention.
+   Muted teal and brass, slower motion, more air between every idea.
+   ===================================================================== */
+:root {
+  --lx-champ: #8cc9bd;          /* sage teal: the same hue, without the neon */
+  --lx-champ-hi: #cfe7e1;
+  --lx-brass: #c6b386;
+  --lx-ivory: #ece9e1;          /* warm ivory instead of cold white */
+  --lx-mute: #a3b3ae;
+  --lx-hair: rgba(214, 204, 176, 0.1);
+  --lx-hair-2: rgba(214, 204, 176, 0.18);
+  --gl-bd: rgba(220, 210, 184, 0.11);
+  --gl-bg: linear-gradient(160deg, rgba(236, 233, 225, 0.05) 0%, rgba(236, 233, 225, 0.014) 45%, rgba(2, 16, 18, 0.32) 100%);
+  --gl-teal-bg: linear-gradient(160deg, rgba(140, 201, 189, 0.09) 0%, rgba(140, 201, 189, 0.025) 45%, rgba(2, 16, 18, 0.34) 100%);
+  --gl-teal-bd: rgba(140, 201, 189, 0.24);
+  --gl-gold-bg: linear-gradient(160deg, rgba(198, 179, 134, 0.1) 0%, rgba(198, 179, 134, 0.025) 45%, rgba(2, 16, 18, 0.34) 100%);
+  --gl-gold-bd: rgba(198, 179, 134, 0.36);
+  --sec: clamp(6rem, 4rem + 7vw, 11rem);
+}
+/* labels speak in brass, quietly; no glowing dots */
+html body .rv-eyebrow, html body .rv-kicker, html body .lx-role, html body .of-side-k, html body .lx-purpose-k { color: var(--lx-brass) !important; letter-spacing: 0.02em; }
+:root[lang='en'] body :is(.rv-eyebrow, .rv-kicker) { letter-spacing: 0.18em; }
+.rv-eyebrow::before { background: var(--lx-brass) !important; box-shadow: none !important; }
+.rv-kicker::before { background: linear-gradient(90deg, var(--lx-brass), transparent) !important; }
+:root[dir='rtl'] .rv-kicker::before { background: linear-gradient(-90deg, var(--lx-brass), transparent) !important; }
+html body main :is(p, li) { color: inherit; }
+html body main .rv-lede, html body main .rv-sub { color: #c3ccc8; max-width: 36rem; margin-inline: auto; }
+.rv-t1 { color: #aeb9b5 !important; }
+.rv-key, html body main .of-title-2 { color: var(--lx-champ-hi) !important; }
+
+/* one rhythm of air: sections breathe, heads sit further from their content */
+main .band, .rv-proof, main section.band { padding-block: var(--sec) !important; }
+html body main .rv-head { margin-bottom: clamp(3rem, 2rem + 3vw, 5.5rem) !important; }
+html body main .rv-h2 { font-weight: 300 !important; letter-spacing: -0.005em; }
+:root[lang='en'] body main .rv-h2 { font-weight: 400 !important; }
+
+/* buttons: brass hairline, ivory words, no glow; the one primary action is filled in soft ivory */
+html body .btn-primary { background: rgba(236, 233, 225, 0.92) !important; color: #0b1514 !important; box-shadow: none !important; transition: background 0.6s var(--ease), transform 0.6s var(--ease) !important; }
+html body .btn-primary span { color: #0b1514 !important; }
+html body .btn-primary:hover { background: #fff !important; transform: translateY(-1px); }
+html body .of-go { border-color: rgba(198, 179, 134, 0.38); }
+html body .of-go:hover, html body .of-go:focus-visible { background: rgba(198, 179, 134, 0.08); border-color: var(--lx-brass); }
+html body .of-go.is-hot { background: rgba(236, 233, 225, 0.92); color: #0b1514; }
+html body .of-hot { background: transparent !important; color: var(--lx-brass) !important; border: 1px solid rgba(198, 179, 134, 0.45); }
+html body main .of-tier.is-hot { box-shadow: var(--gl-sh) !important; }
+html body main :is(.of-side.is-us, .rv-promise, .tl-result) { box-shadow: var(--gl-sh) !important; }
+
+/* light under the page: lower, warmer, like lamplight in a large room */
+body::before {
+  background:
+    radial-gradient(40vmax 30vmax at 14% 16%, rgba(60, 130, 120, 0.09), transparent 70%),
+    radial-gradient(36vmax 28vmax at 86% 64%, rgba(198, 179, 134, 0.06), transparent 70%),
+    radial-gradient(46vmax 26vmax at 50% 110%, rgba(140, 201, 189, 0.05), transparent 70%) !important;
+}
+
+/* motion: slower, shorter travel, nothing snaps */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] { transform: translate3d(0, 14px, 0); transition: opacity 1.8s cubic-bezier(.22, .61, .2, 1), transform 2s cubic-bezier(.22, .61, .2, 1) !important; }
+  [data-reveal].is-in { transform: none; }
+  .lx-door-grid > li, .of-tier, .lx-member { transition-duration: 0.9s !important; }
+  .lx-door-grid > li:hover, .lx-door-grid > li:focus-within { transform: translateY(-2px); }
+}
+/* the doors carry a brass mark, not a neon one */
+html body .door-mark { color: var(--lx-brass); }
+html body .lx-door-grid li:hover .door-mark { color: var(--lx-champ-hi); }
+/* the footer mark: polished stone, not neon */
+.kon-foot .kl-glass-top, .kon-foot svg { filter: saturate(0.45) brightness(0.92) contrast(1.04); }
+/* the room's light pools sit under the page: body stays clear so they show through (html carries the colour) */
+html { background: var(--abyss); }
+body { background: transparent !important; }
+
+/* =====================================================================
+   Round 25: a clean homepage. One idea per screen, fewer words on each
+   card, more empty space around everything. Details live one click deeper.
+   ===================================================================== */
+/* sector doors on the home: mark and name only, wider gaps */
+.rv-home .lx-door-l, .rv-home .lx-door-n, main .lx-doors .lx-door-l, main .lx-doors .lx-door-n { display: none !important; }
+main .lx-doors .lx-door { min-height: 0 !important; align-items: center; justify-content: center; text-align: center; gap: var(--g2, 1rem); padding-block: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem) !important; }
+main .lx-doors .lx-door-top { margin: 0 !important; padding: 0 !important; justify-content: center; }
+main .lx-doors .lx-door-grid { gap: clamp(0.8rem, 0.5rem + 1vw, 1.4rem); }
+/* work: the number, the client, one line; the long story stays on the work page */
+main .rv-work .rv-case-b { display: none; }
+main .rv-work .rv-case { gap: 0.5rem !important; padding-block: clamp(2rem, 1.6rem + 1.6vw, 3rem) !important; }
+/* the offer: what arrives each month as titles only, no numbering */
+main .of .of-stack li > span:last-child, main .of .of-n { display: none; }
+main .of .of-stack li { padding-block: 1.4rem !important; }
+main .of .of-trust { margin-top: var(--g5, 4rem) !important; }
+/* the side rail of dashes is decoration the eye does not need */
+.chapter-rail, .ch-rail, nav[aria-label='chapters'] { display: none !important; }
+/* more room above each section head, and a narrower measure for every lede */
+html body main .rv-head .rv-lede { max-width: 30rem; }
+@media (max-width: 700px) {
+  main .lx-doors .lx-door { padding-block: 1.3rem !important; }
+}
+main .of .of-stack ol, main .of .of-stack li { border: 0 !important; }
+main .of .of-stack ol { row-gap: 0.4rem; }
+
+/* =====================================================================
+   Round 26: the diamond you can turn (concept branches, src/liveGem.ts).
+   The canvas sits exactly on the still (same fit, drift and mask) and only
+   paints the stone, so the hand-over from the photograph is invisible.
+   ===================================================================== */
+.hx-gem {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+  object-fit: contain; object-position: 50% 40%;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0) scale(1.06);
+  animation: hxDrift 24s ease-in-out 2.6s infinite alternate;
+  transition: opacity 1.2s cubic-bezier(.4, 0, .2, 1), transform 1.2s cubic-bezier(.2, .7, .1, 1);
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 62% at 50% 42%, #000 62%, transparent 100%);
+}
+.hx-gem.is-live { opacity: 1; }
+@media (max-width: 700px) {
+  .hx-gem { object-fit: cover; object-position: 50% 30%; -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 80% 60% at 50% 36%, #000 60%, transparent 100%); }
+}
+.hx-turn {
+  position: absolute; inset-inline: 0; top: 21%; margin: 0; z-index: 1; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+  font-size: 0.78rem; letter-spacing: 0.04em; color: var(--lx-brass, #c6b386);
+  opacity: 0; transform: translateY(6px); transition: opacity 1.6s ease, transform 1.6s ease;
+}
+.hx-turn i { width: 1.6rem; height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+.hx-turn.is-on { opacity: 0.78; transform: none; transition-delay: 1.2s; }
+@media (max-width: 700px) { .hx-turn { top: 14%; font-size: 0.74rem; } }
+@media (prefers-reduced-motion: reduce) { .hx-gem, .hx-turn { display: none; } }
+
+/* Round 27: a short, soft intro, then a diamond you can hold */
+.hx-vid { animation: hxVidIn 1.1s cubic-bezier(.2, .7, .1, 1) both; }
+@keyframes hxVidIn { from { opacity: 0; scale: 0.94; filter: blur(4px); } to { opacity: 1; scale: 1; filter: none; } }
+.hx-vid, .hx-media picture { transition-duration: 1.3s; }
+.hx-media picture { transition: none; }
+.hx-gem { transition: opacity 0.9s cubic-bezier(.4, 0, .2, 1), transform 1.2s cubic-bezier(.2, .7, .1, 1); }
+.hx-grab { position: absolute; z-index: 2; cursor: grab; touch-action: none; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.hx-grab.is-grab { cursor: grabbing; }
+
+/* Round 28 (khalid): the monthly list opens, one item at a time, to a short brief */
+main .of .of-stack ol.of-acc { display: block; max-width: 40rem; margin-inline: auto; border: 0 !important; }
+main .of .of-acc li { display: block; padding: 0 !important; border: 0 !important; border-bottom: 1px solid rgba(198, 179, 134, 0.16) !important; text-align: start; }
+main .of .of-acc li:first-child { border-top: 1px solid rgba(198, 179, 134, 0.16) !important; }
+.of-q {
+  appearance: none; background: none; border: 0; margin: 0; font: inherit; color: inherit; text-align: inherit;
+  box-sizing: border-box; width: 100%; cursor: pointer;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.1rem;
+  padding: 1.35rem 0.4rem; -webkit-tap-highlight-color: transparent;
+}
+.of-q:focus-visible { outline: 1px solid var(--lx-brass, #c6b386); outline-offset: 4px; border-radius: 6px; }
+main .of .of-acc .of-n { display: inline !important; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--lx-brass, #c6b386); opacity: 0.75; }
+.of-q b { font-family: var(--display); font-weight: 400; font-size: 1.18rem; color: var(--lx-ivory, #ece9e1); transition: color 0.4s ease; }
+:root[lang='en'] .of-q b { font-family: var(--body); font-weight: 500; font-size: 1.05rem; }
+.of-q i { position: relative; width: 0.9rem; height: 0.9rem; opacity: 0.7; transition: opacity 0.4s ease; }
+.of-q i::before, .of-q i::after { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--lx-brass, #c6b386); }
+.of-q i::after { transform: rotate(90deg); transition: transform 0.6s cubic-bezier(.2, .7, .1, 1); }
+.of-q:hover b, .is-open .of-q b { color: #fff; }
+.is-open .of-q i { opacity: 1; }
+.is-open .of-q i::after { transform: rotate(0deg); }
+.of-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s cubic-bezier(.2, .7, .1, 1); }
+.of-a > div { overflow: hidden; padding-inline: 2.5rem 0.4rem; opacity: 0; transition: opacity 0.5s ease; }
+.is-open .of-a { grid-template-rows: 1fr; }
+.is-open .of-a > div { opacity: 1; transition-delay: 0.12s; }
+.of-a p { margin: 0 0 1.3rem; color: var(--lx-mute, #9fb3ae); font-size: 0.95rem; line-height: var(--lh-p, 1.85); max-width: 34rem; }
+.of-a p.of-a-b { margin-bottom: 0.45rem; color: var(--lx-champ, #8cc9bd); font-size: 0.9rem; }
+@media (max-width: 700px) {
+  .of-q { gap: 0.8rem; padding: 1.15rem 0.2rem; }
+  .of-q b { font-size: 1.06rem; }
+  .of-a > div { padding-inline: 1.9rem 0.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .of-a, .of-a > div, .of-q i, .of-q i::after { transition: none; } }
+
+/* =====================================================================
+   Round 29: the KON icon family. One hairline, round ends, and a small
+   brass facet in every icon: the diamond hiding in plain sight.
+   ===================================================================== */
+.kon-ic { display: block; overflow: visible; }
+.kon-ic .kon-ic-l { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+html body .door-mark path.kon-ic-l { stroke-width: 1.15; }
+.kon-ic .kon-ic-f path { fill: rgba(198, 179, 134, 0.22); stroke: var(--lx-brass, #c6b386); stroke-width: 0.9; stroke-linejoin: round; }
+.kon-ic .kon-ic-f path.kon-ic-fx { fill: none; stroke-width: 0.6; opacity: 0.7; }
+.kon-ic .kon-ic-f { transform-box: view-box; transition: transform 0.9s cubic-bezier(.2, .7, .1, 1), filter 0.9s ease; }
+.kon-ic.is-armed .kon-ic-l { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.kon-ic.is-armed .kon-ic-f { opacity: 0; transform: scale(0.3) rotate(-45deg); }
+.kon-ic.is-armed.is-drawn .kon-ic-l { stroke-dashoffset: 0; transition: stroke-dashoffset 1.7s cubic-bezier(.45, 0, .2, 1) 0.15s; }
+.kon-ic.is-armed.is-drawn .kon-ic-f { opacity: 1; transform: none; transition: opacity 0.8s ease 1.25s, transform 1.1s cubic-bezier(.2, .7, .1, 1) 1.25s; }
+.lx-door:hover .kon-ic-f, .lx-door:focus-visible .kon-ic-f, .nav-sol-panel a:hover .kon-ic-f, .of-q:hover .kon-ic-f, .is-open .kon-ic-f {
+  transform: rotate(90deg) scale(1.18) !important; filter: drop-shadow(0 0 3px rgba(240, 222, 178, 0.85)); transition-delay: 0s !important;
+}
+/* the monthly list: icon instead of the number */
+.of-q .of-ic { width: 1.7rem; height: 1.7rem; color: var(--lx-champ, #8cc9bd); }
+@media (max-width: 700px) { .of-q .of-ic { width: 1.5rem; height: 1.5rem; } .of-a > div { padding-inline: 2.3rem 0.2rem; } }
+.of-a > div { padding-inline: 2.8rem 0.4rem; }
+@media (prefers-reduced-motion: reduce) { .kon-ic .kon-ic-f { transition: none; } }
+
+/* Round 30 (speed): first-screen fades start at a trace of opacity, never 0, so the browser counts
+   the headline and the intro frame as painted the moment they appear (Largest Contentful Paint) */
+@keyframes hxCopy { from { opacity: 0.01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes hxVidIn { from { opacity: 0.01; scale: 0.94; filter: blur(4px); } to { opacity: 1; scale: 1; filter: none; } }
+@keyframes hxIn { from { opacity: 0.01; filter: brightness(0.4) blur(6px); scale: 1.04; } to { opacity: 1; filter: none; scale: 1; } }
+
+/* =====================================================================
+   Round 33: the phone menu. It used --ink, which later rounds turned into
+   ivory, so it opened as a pale mint sheet with faded words. Now: the
+   brand's own dark room, the firm's pages large, the sectors as a quiet
+   two-column index, top aligned so nothing is cut off, header kept solid.
+   ===================================================================== */
+html body .mobile-menu {
+  background: radial-gradient(130% 55% at 100% 0%, rgba(140, 201, 189, 0.09), transparent 62%), radial-gradient(90% 45% at 0% 100%, rgba(198, 179, 134, 0.06), transparent 60%), var(--abyss, #030405) !important;
+  color: var(--lx-ivory, #eeece6);
+  align-items: flex-start; padding-top: calc(5.6rem + env(safe-area-inset-top, 0px));
+  animation: mmIn 0.55s cubic-bezier(.2, .7, .1, 1);
+}
+@keyframes mmIn { from { opacity: 0; } to { opacity: 1; } }
+html.menu-open .site-header { background: var(--abyss, #030405) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body .mobile-menu nav { display: block; width: 100%; padding-bottom: 2rem; }
+html body .mobile-menu a { border: 0; text-decoration: none; padding: 0; min-height: 0; }
+html body .mobile-menu .mm-main { display: grid; gap: 0.15rem; margin-bottom: 2.2rem; }
+html body .mobile-menu .mm-main a {
+  font-family: var(--display); font-weight: 400 !important; font-size: clamp(1.6rem, 7.4vw, 2.1rem) !important; line-height: 1.55;
+  color: var(--lx-ivory, #eeece6) !important; padding-block: 0.35rem; min-height: 48px; display: flex; align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+html body .mobile-menu .mm-k { margin: 0 0 0.9rem; font-size: 0.78rem; letter-spacing: 0; color: var(--lx-brass, #c6b386); opacity: 0.9; }
+html body .mobile-menu .mm-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 1.2rem; }
+html body .mobile-menu .mm-doors a {
+  font-family: var(--sans, inherit); font-weight: 400 !important; font-size: 1rem !important; line-height: 1.4;
+  color: rgba(238, 236, 230, 0.78) !important; padding-block: 0.7rem; min-height: 44px; display: flex; align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+html body .mobile-menu a:active, html body .mobile-menu a:hover { color: var(--lx-champ, #8cc9bd) !important; }
+@media (prefers-reduced-motion: reduce) { html body .mobile-menu { animation: none; } }
+
+/* ---------- Nurseries door (2026-12-19): 15 doors, so on two-column layouts the last door spans both columns ---------- */
+@media (max-width: 1100px) {
+  html body .lx-door-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* =====================================================================
+   Round 34: KON Talent on the home page. Same rhythm as the other chapters:
+   centred head, a quiet three-step line, two glass doors side by side.
+   ===================================================================== */
+.rv-talent .tl-steps {
+  list-style: none; margin: 0 auto var(--g4, 2.6rem); padding: 0; max-width: 56rem;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+}
+.rv-talent .tl-steps li { display: flex; align-items: center; gap: 0.75rem; justify-content: center; text-align: start; color: var(--lx-mute, #9fb3ae); font-size: 0.95rem; line-height: 1.6; }
+.rv-talent .tl-steps i {
+  flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 0.8rem;
+  color: var(--lx-brass, #c6b386); border: 1px solid rgba(198, 179, 134, 0.4);
+}
+.rv-talent .tl-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; max-width: 62rem; margin: 0 auto; }
+.rv-talent .tl-door {
+  position: relative; display: flex; flex-direction: column; gap: 0.7rem; text-decoration: none; color: inherit;
+  padding: clamp(1.5rem, 3vw, 2.3rem); border-radius: var(--r-l, 22px);
+  background: var(--gl-bg, rgba(255, 255, 255, 0.04)); border: 1px solid var(--gl-bd, rgba(255, 255, 255, 0.1));
+  -webkit-backdrop-filter: var(--gl-blur, blur(20px)); backdrop-filter: var(--gl-blur, blur(20px)); box-shadow: var(--gl-sh, none);
+  transition: transform 0.7s cubic-bezier(.2, .7, .1, 1), border-color 0.7s ease;
+}
+.rv-talent .tl-k { font-size: 0.8rem; color: var(--lx-brass, #c6b386); }
+.rv-talent .tl-door h3 { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.5; font-weight: 500; color: var(--lx-ivory, #eeece6); }
+.rv-talent .tl-door p { margin: 0; color: var(--lx-mute, #9fb3ae); line-height: var(--lh-p, 1.85); font-size: 0.98rem; }
+.rv-talent .tl-cta { margin-top: auto; padding-top: 0.6rem; color: var(--lx-champ, #8cc9bd); font-size: 0.95rem; display: inline-flex; gap: 0.5rem; align-items: center; }
+.rv-talent .tl-cta i { font-style: normal; transition: transform 0.6s cubic-bezier(.2, .7, .1, 1); }
+@media (hover: hover) {
+  .rv-talent .tl-door:hover { transform: translateY(-3px); border-color: rgba(198, 179, 134, 0.35); }
+  .rv-talent .tl-door:hover .tl-cta i { transform: translateX(-4px); }
+  [dir="ltr"] .rv-talent .tl-door:hover .tl-cta i { transform: translateX(4px); }
+}
+.rv-talent .tl-door:focus-visible { outline: 1px solid var(--lx-champ, #8cc9bd); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .rv-talent .tl-steps { grid-template-columns: 1fr; gap: 0.7rem; max-width: 22rem; }
+  .rv-talent .tl-steps li { justify-content: flex-start; }
+  .rv-talent .tl-doors { grid-template-columns: 1fr; gap: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .rv-talent .tl-door, .rv-talent .tl-cta i { transition: none; } }
+.rv-talent .tl-door { align-items: center; text-align: center; }
+.rv-talent .tl-door p { max-width: 30rem; }
+@media (max-width: 700px) { .rv-talent .tl-steps { width: fit-content; max-width: 100%; } }
+
+/* Round 35 (khalid: the diamond still felt heavy on his iPhone): on touch screens the live canvas
+   is drawn without a CSS mask. Its own black pool already fades out softly, and a mask over a canvas
+   that changes every frame makes Safari recomposite it the slow way. */
+@media (pointer: coarse) {
+  .hx-gem { -webkit-mask-image: none; mask-image: none; }
+}

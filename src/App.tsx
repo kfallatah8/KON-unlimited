@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, startTransition, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { KonPhilosophy, KonInnovations, KonShield } from './components/Philosophy'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContent } from './content/useContent'
@@ -23,8 +24,9 @@ import { HeroView, HeroWhy } from './components/HeroView'
 import { RevealHeroView } from './components/RevealHero'
 import { DoorPage, DoorsMenu, RevealDoors, Team, useLaunch, DOOR_IDS } from './components/Launch'
 import { EDITION } from './edition'
+import { COAL_GEM } from './liveGem'
 import type { DoorId } from './content/launch'
-import { RevealFinale, RevealFounder, RevealMethod, RevealProof, RevealWork, useRv } from './components/RevealHome'
+import { RevealFinale, RevealFounder, RevealLens, RevealMethod, RevealTalent, RevealWork, useRv } from './components/RevealHome'
 import { Offer as KonOffer } from './components/Offer'
 import { KonMark } from './components/KonMark'
 import { SafeBoundary } from './components/SafeBoundary'
@@ -144,8 +146,16 @@ function Header() {
       const max = document.documentElement.scrollHeight - window.innerHeight
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`
     }
+    // round 36: the bar steps out of the way while reading down and returns on the first scroll up,
+    // so headings never slide under it
+    let lastY = window.scrollY
     const on = () => {
-      setScrolled(window.scrollY > 40)
+      const y = window.scrollY
+      setScrolled(y > 40)
+      if (Math.abs(y - lastY) > 6) {
+        document.documentElement.classList.toggle('hdr-away', y > lastY && y > 320 && !document.documentElement.classList.contains('menu-open'))
+        lastY = y
+      }
       if (!frame) frame = requestAnimationFrame(paint)
     }
     on()
@@ -202,18 +212,18 @@ function Header() {
       </div>
       <div id="mobile-menu" ref={menuRef} className="mobile-menu" hidden={!open}>
         <nav aria-label="Mobile">
+          {/* round 33: the firm first (large), then the sectors as a quiet two-column index */}
+          <div className="mm-main">
+            {L.nav.filter((n) => n.href !== '#/tools').map((n) => (
+              <a key={n.href} href={n.href} onClick={close}>{n.label}</a>
+            ))}
+          </div>
           <p className="mm-k">{L.doorsNav}</p>
-          {L.doors.map((d, i) => (
-            <a key={d.id} href={`#/${d.id}`} onClick={close}>
-              <span dir="ltr">{pad(i + 1)}</span>{d.n}
-            </a>
-          ))}
-          <p className="mm-k">KON</p>
-          {L.nav.filter((n) => n.href !== '#/tools').map((n, i) => (
-            <a key={n.href} href={n.href} onClick={close}>
-              <span dir="ltr">{pad(L.doors.length + i + 1)}</span>{n.label}
-            </a>
-          ))}
+          <div className="mm-doors">
+            {L.doors.map((d) => (
+              <a key={d.id} href={`#/${d.id}`} onClick={close}>{d.n}</a>
+            ))}
+          </div>
         </nav>
       </div>
     </header>
@@ -279,7 +289,7 @@ function useAfterPaint(minDelay: number) {
   const [on, setOn] = useState(false)
   useEffect(() => {
     let done = false
-    const go = () => { if (!done) { done = true; setOn(true) } }
+    const go = () => { if (!done) { done = true; startTransition(() => setOn(true)) } }  // round 30: interruptible, so taps stay instant
     const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
     const later = () => window.setTimeout(() => (ric ? ric(go, { timeout: 1500 }) : go()), minDelay)
     if (document.readyState === 'complete') later()
@@ -299,7 +309,7 @@ function useStaged() {
   useEffect(() => {
     if (on) return
     let done = false
-    const go = () => { if (!done) { done = true; setOn(true) } }
+    const go = () => { if (!done) { done = true; startTransition(() => setOn(true)) } }  // round 30: interruptible, so taps stay instant
     const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
     const id = window.setTimeout(() => (ric ? ric(go, { timeout: 800 }) : go()), 60)
     const acts = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const
@@ -721,7 +731,7 @@ function Work({ full }: { full?: boolean }) {
       <section id="work" className="band work" aria-labelledby="work-title">
         <div className="wrap">
           <p className="eyebrow" data-reveal>{w.eyebrow}</p>
-          <SplitReveal as="h2" id="work-title" className="display" text={w.title} />
+          <SplitReveal as={full ? 'h1' : 'h2'} id="work-title" className="display" text={w.title} />
           <p className="body-lg" data-reveal>{w.lede}</p>
           <div className="case-grid">
             {w.featured.map((it) => <CaseCard key={it.title} it={it} mark={w.confirmMark} big />)}
@@ -735,7 +745,7 @@ function Work({ full }: { full?: boolean }) {
     <section id="work" className="band work" aria-labelledby="work-title">
       <div className="wrap">
         <p className="eyebrow" data-reveal>{w.eyebrow}</p>
-        <SplitReveal as="h2" id="work-title" className="display" text={w.title} />
+        <SplitReveal as={full ? 'h1' : 'h2'} id="work-title" className="display" text={w.title} />
         <p className="body-lg" data-reveal>{w.lede}</p>
         <div className="case-grid">
           {w.featured.map((it) => <CaseCard key={it.title} it={it} mark={w.confirmMark} big />)}
@@ -918,10 +928,21 @@ function Footer() {
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </p>
         </div>
-        <nav aria-label="Footer" className="footer-nav">
-          {L.doors.map((d) => <a key={d.id} href={`#/${d.id}`}>{d.n}</a>)}
-          {[...L.nav.filter((n) => n.href !== '#/tools'), ...L.more].map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
-          <a href="#start">{c.headerCta}</a>
+        {/* round 36: two quiet, aligned lists instead of one wrapped cloud of 25 links */}
+        <nav aria-label="Footer" className="footer-nav ft-cols">
+          <div className="ft-col">
+            <p className="ft-k">{L.doorsNav}</p>
+            <ul className="ft-list ft-doors">{L.doors.map((d) => <li key={d.id}><a href={`#/${d.id}`}>{d.n}</a></li>)}</ul>
+          </div>
+          <div className="ft-col">
+            <p className="ft-k">KON</p>
+            <ul className="ft-list">
+              {[...L.nav.filter((n) => n.href !== '#/tools'), ...L.more]
+                .filter((n, i, a) => a.findIndex((x) => x.label === n.label) === i)
+                .map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}
+              <li><a href="#start">{c.headerCta}</a></li>
+            </ul>
+          </div>
         </nav>
       </div>
       <div className="wrap footer-base">
@@ -1143,7 +1164,7 @@ export default function App() {
   const home = !route || !['solutions', 'talent', 'work', ...DOOR_IDS].includes(route.split('/')[0])
   const stageOn = useAfterPaint(caps.touch ? 1800 : 900)
   const gemOn = useAfterPaint(caps.touch ? 700 : 250)
-  useDiamond(webgl && gemOn && home, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high', edition: EDITION })
+  useDiamond((EDITION === 'b' || COAL_GEM) && webgl && gemOn && home, { reduced: caps.reducedMotion, touch: caps.touch, high: caps.tier === 'high', edition: EDITION === 'b' ? 'b' : 'a' })
   const staged = useStaged()
   return (
     <div className={`app${ready ? ' is-ready' : ''}${home ? ' rv-home' : ''}`}>
@@ -1175,14 +1196,19 @@ export default function App() {
         ) : (
           <>
             <RevealHero />
-            <RevealProof />
-            <KonOffer />
+            <RevealLens />
             <RevealDoors />
             {staged && (
               <>
-                <RevealWork />
+                <KonPhilosophy />
+                <KonShield />
                 <RevealMethod />
+                {/* round 34: the proof strip repeated the case numbers right below it; the cases carry them now */}
+                <RevealWork />
+                <KonInnovations />
                 <Team />
+                <RevealTalent />
+                <KonOffer />
                 <RevealFounder />
                 <Start />
                 {EDITION === 'b' && <RevealFinale />}
