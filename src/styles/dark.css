@@ -791,3 +791,9 @@ html body .hx-coal .gem-canvas.is-live { opacity: 1; transform: none; }
   .hx-coal .gem-slot::before, .hx-coal .rv-hint { animation: none; opacity: 1; }
   html body .hx-coal .gem-canvas { transition: opacity 0.6s; transform: none; }
 }
+/* Round 55: real print photos + demo links */
+.cr-photo { width: 100%; max-width: 26rem; justify-self: center; aspect-ratio: 4 / 5; object-fit: cover; border-radius: calc(var(--card-r) + 4px); border: 1px solid var(--hair-s); box-shadow: 0 40px 80px -40px rgba(0,0,0,0.8); background: #111; }
+.cr-list li img { aspect-ratio: 4 / 3; background: #141414; border: 1px solid var(--hair); }
+.sx-ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
+@media (max-width: 760px) { .cr-photo { order: -1; max-width: 18rem; aspect-ratio: 1; } }
+.cr-list li { align-content: start; }

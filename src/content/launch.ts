@@ -17,6 +17,7 @@ export interface Showcase {
   tabs: { tab: string; head: string; rows: [string, string][]; msg?: string; action?: string }[]
   values: { t: string; b: string }[]
   fine: string; cta: string; ctaHref: string
+  demo?: { href: string; label: string }[]
 }
 
 export interface Reel {
@@ -31,6 +32,7 @@ export interface Crafted {
   k: string; t: string; b: string
   items: { t: string; b: string; img?: string }[]
   fine: string; cta: string; ctaHref: string
+  art?: string; artAlt?: string
 }
 
 export interface DoorPage {
@@ -372,6 +374,7 @@ const ar: LaunchCopy = {
         fine: 'نظام تقني وتشغيلي لمكانك  اشتراك ثابت وعميلاتك لك',
         cta: 'اطلبي عرض حي لصالونك',
         ctaHref: '#start',
+        demo: [{ href: 'https://kon-zeena.vercel.app/site/?t=lujain', label: 'جربي موقع صالون تجريبي' }, { href: 'https://kon-zeena.vercel.app/app/?t=lujain', label: 'شوفي لوحة المالكة' }],
       },
       reel: {
         k: 'شوفيه يشتغل · مثال من تصميم كُن',
@@ -387,16 +390,16 @@ const ar: LaunchCopy = {
           cards: [{ n: 'ريم', a: 'تقييم 4.9', b: 'انطلبت بالاسم 38 مرة', p: 82 }, { n: 'سارة', a: 'تقييم 4.8', b: 'انطلبت بالاسم 29 مرة', p: 66 }, { n: 'هيا', a: 'تقييم 4.7', b: 'انطلبت بالاسم 21 مرة', p: 48 }, { n: 'جود', a: 'تقييم 4.9', b: 'انطلبت بالاسم 17 مرة', p: 40 }], pLabel: 'حافز الشهر' },
       },
       crafted: {
-        k: 'هدايا تنطبع في الذاكرة',
-        t: 'قطعة باسمها من صالونك',
-        b: 'نصمم ونطبع بالطباعة ثلاثية الأبعاد قطع بهويتك وباسم كل عميلة  هدية الزيارة الثامنة أو ترحيب المشتركة الجديدة  شي تحطه على تسريحتها وتتذكرك فيه كل يوم',
+        k: 'هوية تنلمس · طباعة ثلاثية الأبعاد',
+        t: 'مكانك بهويتك في كل تفصيلة',
+        b: 'نصمم ونطبع بالطباعة ثلاثية الأبعاد قطع بهويتك للاستقبال والطاولات والسبا  وقطع باسم كل عميلة تحطها على تسريحتها وتتذكرك فيها كل يوم  ونوريك القطعة مصوّرة بواقعية قبل ما نطبع',
         items: [
-          { t: 'هدية الولاء', b: 'قطعة باسمها توصلها مع آخر ختم في بطاقتها' },
-          { t: 'ترحيب المشتركة', b: 'صندوق صغير بشعارك لأول اشتراك شهري' },
-          { t: 'حامل المنتجات', b: 'ستاند بهويتك لمنتجاتك على الكاونتر وفي بيتها' },
-          { t: 'مناسبات العروس', b: 'تذكار باسم العروس وتاريخها لها ولصديقاتها' },
-          { t: 'لمسات المكان', b: 'لوحات أسماء وقطع ديكور بشعارك تعطي المكان شخصيته' },
-          { t: 'تصميم بلا حدود', b: 'نشوف القطعة مصوّرة بواقعية قبل ما نطبع  فتختارين بثقة' },
+          { t: 'استقبال يحمل هويتك من أول نظرة', b: 'حامل كروت ومنصة منتجات وقوس حجز بالباركود بلون مكانك', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/beauty-reception-1797742240845-1200.jpg' },
+          { t: 'منظم ألوان الأظافر بشكل علامتك', b: 'رف ألوان ومسند يد وعجلة درجات تخلي الطاولة مرتبة وتشبهك', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/beauty-nails-1797742241819-1200.jpg' },
+          { t: 'أدوات الشعر مرتبة وبلون مكانك', b: 'حوامل السشوار والمكواة والفرش بدل الأسلاك والفوضى', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/beauty-hair-1797742242863-1200.jpg' },
+          { t: 'تفاصيل السبا بهوية المكان', b: 'حامل مناشف ورف زيوت وصينية أحجار تكمل التجربة', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/beauty-spa-1797742243789-1200.jpg' },
+          { t: 'هدية الولاء باسمها', b: 'قطعة باسم العميلة تنطبع طبقة طبقة وتوصلها مع آخر ختم في بطاقتها', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/studio-print-1797742246918-1200.jpg' },
+          { t: 'علبة العينات قبل أي قرار', b: 'تلمسين الخامات والتشطيبات قبل ما نطبع الكمية', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/sample-kit-1797742247946-1200.jpg' },
         ],
         fine: 'كل قطعة تنصمم لهويتك وتنطبع بالكمية اللي تحتاجينها',
         cta: 'خلّينا نصمم أول قطعة لك',
@@ -1253,6 +1256,7 @@ const en: LaunchCopy = {
         fine: 'A technology and operations system for your place. A fixed subscription, and your clients stay yours',
         cta: 'Ask for a live demo for your salon',
         ctaHref: '#start',
+        demo: [{ href: 'https://kon-zeena.vercel.app/site/?t=lujain', label: 'Try a sample salon site' }, { href: 'https://kon-zeena.vercel.app/app/?t=lujain', label: 'See the owner dashboard' }],
       },
       reel: {
         k: 'See it work · a KON design sample',
@@ -1268,16 +1272,16 @@ const en: LaunchCopy = {
           cards: [{ n: 'Reem', a: 'Rating 4.9', b: 'Asked for by name 38 times', p: 82 }, { n: 'Sara', a: 'Rating 4.8', b: 'Asked for by name 29 times', p: 66 }, { n: 'Haya', a: 'Rating 4.7', b: 'Asked for by name 21 times', p: 48 }, { n: 'Jood', a: 'Rating 4.9', b: 'Asked for by name 17 times', p: 40 }], pLabel: 'Monthly bonus' },
       },
       crafted: {
-        k: 'Gifts that stay in memory',
-        t: 'A piece with her name, from your salon',
-        b: 'We design and 3D print pieces in your brand with each client’s name: the eighth-visit gift or a welcome for a new subscriber. Something on her dressing table that reminds her of you every day',
+        k: 'A brand you can touch · 3D printing',
+        t: 'Your place, in your brand, down to every detail',
+        b: 'We design and 3D print pieces in your brand for reception, stations and spa, and pieces with each client’s name for her dressing table that remind her of you every day. You see each piece as a realistic image before we print',
         items: [
-          { t: 'The loyalty gift', b: 'A piece with her name that arrives with the last stamp on her card' },
-          { t: 'Subscriber welcome', b: 'A small box in your brand for her first monthly plan' },
-          { t: 'Product stands', b: 'Branded stands for your products on the counter and at her home' },
-          { t: 'Bridal keepsakes', b: 'A keepsake with the bride’s name and date, for her and her friends' },
-          { t: 'Touches for the space', b: 'Name plates and décor pieces in your brand that give the place its character' },
-          { t: 'Design without limits', b: 'We show the piece as a realistic image before printing, so you choose with confidence' },
+          { t: 'A reception that carries your brand', b: 'Card holder, product riser and a QR booking arch in your colours', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/beauty-reception-1797742240845-1200.jpg' },
+          { t: 'A nail colour organiser in your shape', b: 'Polish rack, hand rest and swatch wheel that keep the table tidy and on brand', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/beauty-nails-1797742241819-1200.jpg' },
+          { t: 'Hair tools in order, in your colour', b: 'Holders for dryer, irons and brushes instead of cables and clutter', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/beauty-hair-1797742242863-1200.jpg' },
+          { t: 'Spa details in the brand of the place', b: 'Towel stand, oil rack and hot-stone tray that complete the experience', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/beauty-spa-1797742243789-1200.jpg' },
+          { t: 'The loyalty gift with her name', b: 'A piece with her name, printed layer by layer, that arrives with the last stamp on her card', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/studio-print-1797742246918-1200.jpg' },
+          { t: 'A sample box before any decision', b: 'Touch the materials and finishes before we print the quantity', img: 'https://epza6pe9b3k0ir9d.public.blob.vercel-storage.com/print/web/sample-kit-1797742247946-1200.jpg' },
         ],
         fine: 'Every piece is designed for your brand and printed in the quantity you need',
         cta: 'Let’s design your first piece',

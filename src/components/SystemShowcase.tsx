@@ -54,7 +54,10 @@ export function SystemShowcase({ s }: { s: Showcase }) {
           {s.values.map((x) => <li key={x.t} data-reveal><b>{x.t}</b><span>{x.b}</span></li>)}
         </ul>
         <p className="sx-fine" data-reveal>{s.fine}</p>
-        <p className="kp-note" data-reveal><a href={s.ctaHref} className="btn btn-primary"><span>{s.cta}</span></a></p>
+        <p className="kp-note sx-ctas" data-reveal>
+          <a href={s.ctaHref} className="btn btn-primary"><span>{s.cta}</span></a>
+          {s.demo?.map((d) => <a key={d.href} href={d.href} className="btn btn-ghost" target="_blank" rel="noopener"><span>{d.label}</span></a>)}
+        </p>
       </div>
     </section>
   )

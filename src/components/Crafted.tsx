@@ -57,7 +57,7 @@ export function Crafted({ c }: { c: C }) {
           <p className="cr-fine">{c.fine}</p>
           <p className="kp-note"><a className="btn btn-ghost" href={c.ctaHref}><span>{c.cta}</span></a></p>
         </div>
-        <PrintArt />
+        {c.art ? <img className="cr-photo" src={c.art} alt={c.artAlt ?? ''} loading="lazy" decoding="async" /> : <PrintArt />}
       </div>
     </section>
   )
