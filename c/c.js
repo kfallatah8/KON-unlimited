@@ -1,12 +1,12 @@
 (()=>{const W=WSM,{I,MARK,DIS,L,$,$$}=W;
-const NAV=[['','الرئيسية'],['how','كيف يعمل'],['card','تجربة المندوب'],['verify','تحقق من مندوب']];
+const NAV=[['','الرئيسية'],['how','كيف يعمل'],['card','البطاقة الرقمية'],['verify','التحقق']];
 const top=p=>`<header class="hd${p===''?' over':''}"><div class="wrap hd-in"><a class="brand" href="#/" aria-label="وسم الرئيسية">${MARK}<b>وسم</b></a><nav aria-label="التنقل">${NAV.map(n=>`<a href="#/${n[0]}" class="${p===n[0]?'on':''}">${n[1]}</a>`).join('')}</nav><a class="btn sm" href="#/d/overview">لوحات الجهات</a></div></header>`;
 const foot=`<footer class="ft"><div class="wrap"><div class="ft-t"><a class="brand" href="#/">${MARK}<b>وسم</b></a><nav aria-label="روابط">${NAV.concat([['d/overview','لوحات الجهات']]).map(n=>`<a href="#/${n[0]}">${n[1]}</a>`).join('')}</nav></div><p class="dis">${DIS}</p></div></footer>`;
 const SHIFT=[['حملات تفتيش ميدانية متفرقة','مطابقة آلية كل ليلة من المصدر'],['المندوب يثبت نظاميته لكل تطبيق على حدة','يسجل مرة واحدة وتعمل بطاقته في كل التطبيقات'],['الخلل يكتشف بعد الحادث أو الشكوى','تنبيه قبل انتهاء التأمين بأربعة عشر يوما'],['قرارات يصعب قياس الالتزام بها','مؤشر يومي لكل قرار وأثر كل إجراء']];
 const sparkP=(a,b)=>{const n=12,pts=[];for(let i=0;i<n;i++){const t=i/(n-1),e=1-Math.pow(1-t,1.6);pts.push(`${(t*100).toFixed(1)},${(34-e*28+Math.sin(i*1.7)*1.6).toFixed(1)}`)}return pts.join(' ')};
 function home(){const ks=['road','work','money'];
  return `<main><section class="hero"><canvas id="cv" aria-hidden="true"></canvas><div class="wrap hero-in"><h1>سجل واحد<br>يرى قطاع التوصيل كله</h1><p>وسم يربط كل مندوب بمركبته وعقده وأجره ويحدث نفسه من المصادر  لا يطلب من أحد شيئا إلا حين يظهر خلل</p>
- <div class="hero-c"><a class="btn" href="#/d/overview">شاهد لوحات الجهات</a><a class="btn gh" href="#/how">كيف يعمل</a></div></div>
+ <div class="hero-c"><a class="btn" href="#/d/overview">لوحات الجهات</a><a class="btn gh" href="#/card">البطاقة الرقمية</a></div></div>
  <div class="wrap src"><span class="l-road"><i></i>المركبة</span><span class="l-work"><i></i>المندوب</span><span class="l-money"><i></i>الأجر</span><em>ثلاثة مصادر تصير سجلا واحدا</em></div></section>
  <section class="say1"><div class="wrap"><p><span class="l-road">النقل يعرف المركبة</span> <span class="l-work">وسوق العمل يعرف العقد</span> <span class="l-money">والرقابة المالية ترى الحوالة</span> ولا أحد يرى الصورة كاملة</p><small>وسم لا يستبدل أنظمة هذه الجهات  يجمع ما تعرفه كل منها ثم يعيد لكل جهة الصورة في حدود اختصاصها</small></div></section>
  <section class="sec"><div class="wrap"><h2>من التفتيش إلى الاستثناء</h2><div class="shift">${SHIFT.map(s=>`<div class="sh"><span>${s[0]}</span><i>${I('arrow')}</i><b>${s[1]}</b></div>`).join('')}</div></div></section>
