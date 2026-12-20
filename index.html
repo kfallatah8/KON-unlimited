@@ -96,7 +96,8 @@ nav.bar .btn.primary{flex:1}
 .saved{font-size:12px;color:var(--mute);text-align:center;margin-top:16px;min-height:18px}
 .done{text-align:center;padding:16px 0}
 .seal{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(214,192,143,.5);color:var(--gold);font-size:34px;box-shadow:0 0 60px rgba(95,227,210,.18) inset}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hp{position:absolute;top:0;right:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+html,body{overflow-x:clip}
 footer{text-align:center;color:var(--mute);font-size:12px;margin-top:28px;direction:ltr;letter-spacing:.04em}
 @media (max-width:520px){h1{font-size:24px}.grid2{grid-template-columns:1fr}.card{padding:22px 16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -112,7 +113,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:28px;direct
   <div class="progress" aria-hidden="true"><i id="bar"></i></div>
   <div class="steps" id="stepsLbl"></div>
 
-  <form id="f" class="card" novalidate autocomplete="on">
+  <form id="f" class="card" novalidate autocomplete="on" style="position:relative">
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
     <!-- 0 welcome -->
