@@ -128,6 +128,8 @@ function intro() {
   document.documentElement.style.setProperty('--ar', ar);
   const art = X.type === 'image' && t?.img
     ? `<div class="targetCard"><img src="${esc(safeUrl(t.img))}" alt=""></div>`
+    : X.type === 'face' && X.layers?.find(l => l.kind === 'image' && l.src)
+    ? `<div class="faceArt"><img src="${esc(safeUrl(X.layers.find(l => l.kind === 'image' && l.src).src))}" alt=""></div>`
     : `<div class="mark">${X.brand.logo ? `<img src="${esc(safeUrl(X.brand.logo))}" alt="">` : icon('face', 40)}</div>`;
   const verb = X.type === 'face' ? 'جرّبها على وجهك' : 'ابدأ التجربة';
   const lede = X.intro || (X.type === 'face' ? 'شغّل الكاميرا الأمامية وشاهد القطعة عليك مباشرة' : 'وجّه الكاميرا نحو الصورة وشاهدها تتحرك أمامك');
