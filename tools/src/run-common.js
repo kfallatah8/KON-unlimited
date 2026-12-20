@@ -99,3 +99,19 @@ export function attachRuntime({ X, renderer, scene, camera, group, ready, T, ui,
   };
   return { onFound, onLost };
 }
+
+/** iPhone safety net: if the camera video did not start (Low Power Mode, autoplay rules), ask for one tap */
+export function ensureCameraPlaying(video, T) {
+  if (!video) return;
+  const tryPlay = () => video.play().catch(e => T?.fail?.('cam_play', e));
+  tryPlay();
+  setTimeout(() => {
+    if (!video.paused && video.readyState >= 2) { T?.mark?.('cam_live'); return; }
+    T?.mark?.('cam_tap');
+    const b = document.createElement('button');
+    b.textContent = 'اضغط هنا لتشغيل الكاميرا';
+    b.style.cssText = 'position:fixed;inset:0;z-index:60;background:rgba(1,13,15,.72);color:#F3EEE4;font:500 18px "Readex Pro",sans-serif;border:0';
+    b.onclick = () => { video.muted = true; video.play().then(() => { b.remove(); T?.mark?.('cam_live'); }).catch(e => { T?.fail?.('cam_tap', e); b.textContent = 'تعذر تشغيل الكاميرا أغلق وضع توفير الطاقة ثم حدّث الصفحة'; }); };
+    document.body.append(b);
+  }, 1800);
+}

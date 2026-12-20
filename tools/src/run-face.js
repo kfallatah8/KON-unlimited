@@ -1,5 +1,5 @@
 import { MindARThree } from 'mind-ar/dist/mindar-face-three.prod.js';
-import { prepareLayers, attachRuntime } from './run-common.js';
+import { prepareLayers, attachRuntime, ensureCameraPlaying } from './run-common.js';
 import { THREE } from './scene.js';
 
 let prepared = null;
@@ -23,7 +23,8 @@ export async function run(X, { stage, ready, T, ui, onIntroDone }) {
   let was = false;
   const watch = () => { const v = anchor.group.visible; if (v !== was) { was = v; v ? rt.onFound() : rt.onLost(); } requestAnimationFrame(watch); };
   anchor.group.visible = false;
-  await mind.start();
+  try { await mind.start(); } catch (e) { throw e || new Error('camera_start_failed'); }
+  ensureCameraPlaying(mind.video, T);
   requestAnimationFrame(watch);
   T.mark('cam'); T.send();
   onIntroDone();

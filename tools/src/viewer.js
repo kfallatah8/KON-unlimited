@@ -12,18 +12,29 @@ const MOBILE = IOS || ANDROID;
 const qs = new URLSearchParams(location.search);
 const slug = (location.pathname.split('/')[2] || qs.get('e') || '').toLowerCase();
 const PREVIEW = qs.get('preview') === '1';
+const DEBUG = qs.has('debug');
+let dbgBox = null;
+function dbg(m) {
+  if (!DEBUG) return;
+  if (!dbgBox) { dbgBox = document.createElement('pre'); dbgBox.style.cssText = 'position:fixed;left:6px;right:6px;bottom:6px;max-height:38vh;overflow:auto;z-index:999;background:rgba(0,0,0,.78);color:#9f9;font:11px/1.4 ui-monospace,monospace;padding:8px;border-radius:8px;direction:ltr;text-align:left;white-space:pre-wrap;pointer-events:none'; document.body.append(dbgBox); }
+  dbgBox.textContent += ((performance.now() / 1000).toFixed(1) + 's ' + m + '\n'); dbgBox.scrollTop = 1e9;
+}
+window.__ayanDbg = dbg;
+addEventListener('error', e => T?.fail?.('js', e.error || e.message));
+addEventListener('unhandledrejection', e => T?.fail?.('promise', e.reason));
 
 /* ---------- analytics ---------- */
 const T = {
   sid: Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4),
-  t0: Date.now(), steps: {}, acts: [], found: 0, foundAt: 0, active: 0,
+  t0: Date.now(), steps: {}, acts: [], found: 0, foundAt: 0, active: 0, err: '',
   src: qs.get('s') || (document.referrer ? 'ref' : 'link'),
-  mark(k) { if (this.steps[k] == null) this.steps[k] = Date.now() - this.t0; },
+  mark(k) { if (this.steps[k] == null) this.steps[k] = Date.now() - this.t0; dbg('step ' + k); },
+  fail(where, e) { const m = where + ': ' + (e?.name || '') + ' ' + (e?.message || String(e ?? 'unknown')); this.err = (this.err ? this.err + ' | ' : '') + m.slice(0, 160); dbg('ERR ' + m); this.send(); },
   act(k) { this.acts.push(k); this.send(); },
   send(final) {
     if (PREVIEW || !slug) return;
     const dur = Math.round(this.active + (this.foundAt ? Date.now() - this.foundAt : 0));
-    const body = JSON.stringify({ slug, sid: this.sid, t0: this.t0, src: this.src, steps: this.steps, acts: this.acts, found: this.found, dur: final ? Math.round((Date.now() - this.t0)) : dur,
+    const body = JSON.stringify({ slug, sid: this.sid, t0: this.t0, src: this.src, steps: this.steps, acts: this.acts, found: this.found, err: this.err, ua: ua.slice(0, 160), dur: final ? Math.round((Date.now() - this.t0)) : dur,
       os: IOS ? 'ios' : ANDROID ? 'android' : /Mac/.test(ua) ? 'mac' : /Win/.test(ua) ? 'windows' : 'other', br: /CriOS|Chrome/.test(ua) ? 'chrome' : /Safari/.test(ua) ? 'safari' : 'other', lang: navigator.language?.slice(0, 5) });
     try { fetch('/api/ev', { method: 'POST', body, keepalive: true, headers: { 'content-type': 'text/plain' } }); } catch {}
   }
@@ -147,8 +158,13 @@ function intro() {
   // warm the engine while the user reads
   const engine = X.type === 'face' ? import('./run-face.js') : import('./run-image.js');
   let mod = null;
-  const prep = engine.then(m => { mod = m; return m.prepare(X); }).catch(e => { console.error(e); return null; });
+  const prep = engine.then(m => { mod = m; return m.prepare(X); }).catch(e => { console.error(e); T.fail('prepare', e); return null; });
   $('#go').onclick = async () => {
+    // iPhone (and Low Power Mode): the camera <video> must be created and play() called inside the tap
+    const cam = document.createElement('video');
+    cam.setAttribute('autoplay', ''); cam.setAttribute('muted', ''); cam.setAttribute('playsinline', ''); cam.muted = true; cam.playsInline = true;
+    try { cam.play().catch(() => {}); } catch {}
+    window.__ayanCam = cam;
     mod?.unlock(); // must run inside the tap so video sound is allowed on iPhone
     T.mark('start'); T.send();
     const btn = $('#go'); btn.disabled = true; btn.querySelector('span').textContent = 'نجهّز الكاميرا';
@@ -156,7 +172,7 @@ function intro() {
       const m = await engine; const ready = await prep;
       await m.run(X, { stage, ready, T, ui: buildHud(), onIntroDone: () => { el.classList.add('out'); setTimeout(() => el.remove(), 500); } });
     } catch (e) {
-      console.error(e);
+      console.error(e); T.fail('run', e);
       btn.disabled = false; btn.querySelector('span').textContent = verb;
       cameraHelp(e);
     }
@@ -235,6 +251,9 @@ async function place() {
       p.querySelector('button').onclick = () => p.remove(); p.onclick = e => { if (e.target === p) p.remove(); };
       document.body.append(p); return;
     }
+    const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const usdz = mv.getAttribute('ios-src');
+    if (IOS && usdz) { const a = document.createElement('a'); a.rel = 'ar'; a.href = new URL(usdz, location.href).href + '#allowsContentScaling=' + (P.scale === 'auto' ? 1 : 0); a.appendChild(document.createElement('img')); document.body.append(a); a.click(); setTimeout(() => a.remove(), 1500); T.mark('ar'); T.found++; T.send(); return; }
     if (mv.canActivateAR) mv.activateAR();
     else alertBox('جهازك لا يدعم الواقع المعزز من المتصفح');
   };

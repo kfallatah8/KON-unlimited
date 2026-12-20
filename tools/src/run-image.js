@@ -1,5 +1,5 @@
 import { MindARThree } from 'mind-ar/dist/mindar-image-three.prod.js';
-import { prepareLayers, attachRuntime } from './run-common.js';
+import { prepareLayers, attachRuntime, ensureCameraPlaying } from './run-common.js';
 
 let prepared = null;
 export async function prepare(X) {
@@ -23,7 +23,8 @@ export async function run(X, { stage, ready, T, ui, onIntroDone }) {
   const rt = attachRuntime({ X, renderer, scene, camera, group: anchor.group, ready, T, ui, container: stage, stick: X.settings?.stick !== false });
   anchor.onTargetFound = rt.onFound;
   anchor.onTargetLost = rt.onLost;
-  await mind.start();
+  try { await mind.start(); } catch (e) { throw e || new Error('camera_start_failed'); }
+  ensureCameraPlaying(mind.video, T);
   T.mark('cam'); T.send();
   onIntroDone();
   document.addEventListener('visibilitychange', () => {

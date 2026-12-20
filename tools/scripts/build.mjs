@@ -13,6 +13,10 @@ const selfHost = {
       let s = await fs.promises.readFile(a.path, 'utf8');
       s = s.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/@mediapipe\/tasks-vision@[^/"'`]+\/wasm/g, '/vendor/mediapipe')
            .replace(/https:\/\/storage\.googleapis\.com\/mediapipe-models\/face_landmarker\/face_landmarker\/float16\/1\/face_landmarker\.task/g, '/vendor/face_landmarker.task');
+      // iPhone: reuse the camera <video> that was unlocked inside the user's tap, force muted + explicit play()
+      s = s.replace('this.video = document.createElement("video")', 'this.video = (window.__ayanCam || document.createElement("video"))');
+      s = s.replace(/this\.video\.srcObject = ([a-z]);/g, 'this.video.muted = true, this.video.srcObject = $1, this.video.play().catch(() => {});');
+      s = s.replace(/delegate: ?"GPU"/g, 'delegate: (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "CPU" : "GPU")');
       return { contents: s, loader: 'js' };
     });
   }
