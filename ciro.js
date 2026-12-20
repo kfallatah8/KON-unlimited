@@ -75,3 +75,34 @@ export function goldMaterial() {
     envMapIntensity: 1.0,
   });
 }
+
+// ---------------- The Ciro earrings ----------------
+// Same family, small and very thick: a chunky "C" hoop hung from a post through the lobe.
+// Local frame (as worn): X = forward (towards the face), Y = up, Z = out of the ear.
+// The origin is the lobe (where the post passes), so the hoop hangs below it.
+export const CIRO_EAR = { R: 0.0108, r: 0.0050, gapDeg: 78, gapAtDeg: 128, post: 0.0105 };
+
+export function buildCiroEarring(material, opts = {}) {
+  const { R, r, post } = CIRO_EAR;
+  const gap = THREE.MathUtils.degToRad(CIRO_EAR.gapDeg), at = THREE.MathUtils.degToRad(CIRO_EAR.gapAtDeg);
+  const start = at + gap / 2, span = Math.PI * 2 - gap;          // from the back end, round the bottom, to the front-top end
+  const curve = new EllipseArc(R, R, start, span);
+  const g = new THREE.Group(); g.name = 'TheCiroEarring';
+  const inner = new THREE.Group(); g.add(inner);
+  inner.add(new THREE.Mesh(new THREE.TubeGeometry(curve, opts.tubular ?? 120, r, opts.radial ?? 40, false), material));
+  const cap = capGeometry(r, opts.radial ?? 40);
+  for (const end of [0, 1]) {
+    const pos = curve.getPoint(end), tan = curve.getTangent(end).normalize();
+    if (end === 0) tan.negate();
+    const m = new THREE.Mesh(cap, material); m.position.copy(pos);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan); inner.add(m);
+  }
+  // post through the lobe, at the front-top end
+  const top = curve.getPoint(1);
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0004, 0.0004, post, 16), material);
+  pin.rotation.x = Math.PI / 2; pin.position.set(top.x, top.y + r * 0.2, 0); inner.add(pin);
+  // hang: the lobe sits a little inside the top end
+  inner.position.set(-top.x, -(top.y + r * 0.2), 0);
+  g.userData = { R, r };
+  return g;
+}

@@ -1,7 +1,18 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildCiro, goldMaterial, CIRO } from './ciro.js';
+import { buildCiro, buildCiroEarring, goldMaterial, CIRO, CIRO_EAR } from './ciro.js';
+
+// ---------------- catalogue: each piece knows its body anchor ----------------
+const PRODUCTS = {
+  bracelet: { id: 'bracelet', anchor: 'wrist', name: 'The Ciro', kind: { ar: 'سوار', en: 'Bracelet' }, price: '٢٬٤٥٠ ر.س', sizes: true,
+              line: { ar: 'سوار مفتوح صلب. شوفيه على معصمك قبل لا تطلبينه.', en: 'A solid open cuff. See it on your wrist before you order.' },
+              cta: { ar: 'جرّبيه على معصمك الآن', en: 'Try it on your wrist' }, glb: './ciro.glb', usdz: './ciro.usdz' },
+  earrings: { id: 'earrings', anchor: 'ears', name: 'The Ciro', kind: { ar: 'أقراط', en: 'Earrings' }, price: '١٬٩٥٠ ر.س', sizes: false,
+              line: { ar: 'أقراط ممتلئة مستوحاة من مشبك حقيبة Valérie. شوفيها على أذنك الحين.', en: 'Chunky hoops inspired by the Valérie bag clasp. See them on you now.' },
+              cta: { ar: 'جرّبيها على أذنك الآن', en: 'Try them on now' }, glb: './ciro-earrings.glb', usdz: './ciro-earrings.usdz' },
+};
+let PROD = PRODUCTS[new URLSearchParams(location.search).get('p') === 'earrings' ? 'earrings' : 'bracelet'];
 
 const $ = (s) => document.querySelector(s);
 const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -14,6 +25,9 @@ function showErr(e) {
 }
 addEventListener('unhandledrejection', (ev) => { if (document.body.classList.contains('trying')) showErr(ev.reason); });
 const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar';
+const HINT = () => (PROD.anchor === 'ears'
+  ? (lang === 'ar' ? 'وجّهي الكاميرا لوجهك، ولفّي رأسك قليلاً لتشوفي القرط' : 'Face the camera and turn your head a little to see the earring')
+  : (lang === 'ar' ? 'وجّهي الكاميرا إلى معصمك، وراحة اليد مفتوحة' : 'Point the camera at your wrist, hand open'));
 const T = {
   ar: {
     hint: 'وجّهي الكاميرا إلى معصمك، وراحة اليد مفتوحة',
@@ -112,21 +126,34 @@ const studio = (() => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();
-    cam.position.setLength(w < h ? 0.26 : 0.22);
+    const k = PROD.id === 'earrings' ? 1.0 : 1;
+    controls.target.set(0, PROD.id === 'earrings' ? 0.016 : 0.004, 0);
+    cam.position.setLength((w < h ? 0.26 : 0.22) * k);
+    controls.minDistance = 0.12 * k; controls.maxDistance = 0.4 * k;
+  }
+  function pair() {
+    // two earrings standing on the table, hoops facing the viewer, like the product shot
+    const g = new THREE.Group();
+    for (const sx of [-1, 1]) {
+      const e = buildCiroEarring(mat); const w = new THREE.Group(); w.add(e);
+      e.position.y += CIRO_EAR.R + CIRO_EAR.r + 0.0002;       // lowest point on the table
+      w.rotation.y = sx * 0.35 + (sx < 0 ? Math.PI : 0); w.position.x = sx * 0.021; g.add(w);
+    }
+    return g;
+  }
+  function show(next) {
+    holder.remove(piece); piece = next;
+    if (PROD.id === 'bracelet') { piece.rotation.set(-Math.PI / 2, 0, Math.PI / 2); piece.position.y = CIRO.r; }
+    piece.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+    holder.add(piece);
   }
   addEventListener('resize', size); size();
   let running = true;
   (function loop() { requestAnimationFrame(loop); if (!running) return; controls.update(); renderer.render(scene, cam); })();
   return {
     pause: (p) => (running = !p),
-    setSize(k) {
-      holder.remove(piece);
-      piece = buildCiro(mat, { scale: k });
-      piece.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
-      piece.position.y = CIRO.r;
-      piece.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-      holder.add(piece);
-    },
+    setSize(k) { if (PROD.id === 'bracelet') show(buildCiro(mat, { scale: k })); },
+    setProduct() { show(PROD.id === 'bracelet' ? buildCiro(mat) : pair()); size(); },
   };
 })();
 
@@ -188,6 +215,12 @@ const tryon = (() => {
     new THREE.MeshBasicMaterial({ map: shadeTex, transparent: true, depthWrite: false, opacity: 0.45 }));
   rig.add(shade);
 
+  // earrings: one anchor per ear, plus an invisible head + neck that hide the far earring
+  const ears = [0, 1].map(() => { const g = new THREE.Group(); g.add(buildCiroEarring(mat, { tubular: 90, radial: 32 })); scene.add(g); g.visible = false; return g; });
+  const head = new THREE.Group(); scene.add(head); head.visible = false;
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), occMat); skull.renderOrder = -1; skull.scale.set(0.074, 0.105, 0.098); skull.position.set(0, 0.012, -0.045); head.add(skull);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 32), occMat); neck.renderOrder = -1; neck.scale.set(0.052, 0.2, 0.05); neck.position.set(0, -0.13, -0.05); head.add(neck);
+
   function fitPiece(wristHalfW, wristHalfD) {
     // the cuff opens and closes a little to sit on the wrist; size buttons nudge it
     const k = THREE.MathUtils.clamp(((wristHalfW + CIRO.r * 1.05) / CIRO.a) * sizeK, 0.8, 1.35);
@@ -229,26 +262,33 @@ const tryon = (() => {
     prog[i] = total[i]; showProgress();
     return out;
   }
-  let modelPromise = null, remake = null, detectErrors = 0, switching = false;
-  function ensureModel() { return modelPromise || (modelPromise = loadModel().then((l) => { document.body.classList.add('ready'); return l; }, (e) => { modelPromise = null; throw e; })); }
-  async function loadModel() {
-    if (landmarker) return landmarker;
-    const { FilesetResolver, HandLandmarker } = await import('./vendor/vision_bundle.mjs');
-    const [buf] = await Promise.all([
-      fetchWithProgress('./vendor/hand_landmarker.task', 0),
-      fetchWithProgress('./vendor/wasm/vision_wasm_internal.wasm', 1),   // warms the cache for the loader below
-    ]);
-    const files = await FilesetResolver.forVisionTasks(new URL('./vendor/wasm', location.href).href);
-    const make = (delegate, runningMode) => HandLandmarker.createFromOptions(files, {
-      baseOptions: { modelAssetBuffer: buf, delegate },
-      runningMode, numHands: 1, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
-    });
-    // iPhone/iPad: the WebGL (GPU) path of the tracker is unreliable in WebKit, the CPU path is solid and fast enough
-    remake = () => make('CPU', 'VIDEO');
-    if (IS_IOS) landmarker = await make('CPU', 'VIDEO');
-    else { try { landmarker = await make('GPU', 'VIDEO'); } catch (e) { landmarker = await make('CPU', 'VIDEO'); } }
-    return landmarker;
+  const MODELS = { wrist: './vendor/hand_landmarker.task', ears: './vendor/face_landmarker.task' };
+  const SIZE = { wrist: 7.8e6, ears: 3.76e6 };
+  const bufs = {}, lmk = {}, lmkP = {};
+  let vision = null, files = null, detectErrors = 0, switching = false;
+  const engineBuf = () => bufs.engine || (bufs.engine = fetchWithProgress('./vendor/wasm/vision_wasm_internal.wasm', 1).catch((e) => { bufs.engine = null; throw e; }));
+  const modelBuf = (a) => bufs[a] || (bufs[a] = (total[0] = SIZE[a], prog[0] = 0, fetchWithProgress(MODELS[a], 0)).catch((e) => { bufs[a] = null; throw e; }));
+  function prefetch(a) { engineBuf().catch(() => {}); modelBuf(a).catch(() => {}); }   // download only, no CPU work
+  async function make(a, delegate, runningMode) {
+    const opt = { baseOptions: { modelAssetBuffer: await modelBuf(a), delegate }, runningMode };
+    if (a === 'wrist') return vision.HandLandmarker.createFromOptions(files, { ...opt, numHands: 1, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
+    return vision.FaceLandmarker.createFromOptions(files, { ...opt, numFaces: 1, minFaceDetectionConfidence: 0.5, minFacePresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
   }
+  function ensureModel(a = PROD.anchor) {
+    return lmkP[a] || (lmkP[a] = (async () => {
+      if (!vision) vision = await import('./vendor/vision_bundle.mjs');
+      await engineBuf();
+      if (!files) files = await vision.FilesetResolver.forVisionTasks(new URL('./vendor/wasm', location.href).href);
+      // iPhone/iPad: WebKit's GPU path for the tracker is unreliable; the CPU path is solid
+      let l;
+      if (IS_IOS) l = await make(a, 'CPU', 'VIDEO');
+      else { try { l = await make(a, 'GPU', 'VIDEO'); } catch (e) { l = await make(a, 'CPU', 'VIDEO'); } }
+      lmk[a] = l; if (a === PROD.anchor) landmarker = l;
+      document.body.classList.add('ready');
+      return l;
+    })().catch((e) => { lmkP[a] = null; throw e; }));
+  }
+  const remake = () => make(PROD.anchor, 'CPU', 'VIDEO').then((l) => (lmk[PROD.anchor] = l));
 
   // layout: map source pixels -> stage pixels (object-fit: cover)
   let srcW = 1280, srcH = 720, W = 1, H = 1, sc = 1, ox = 0, oy = 0;
@@ -319,6 +359,44 @@ const tryon = (() => {
     return true;
   }
 
+  // ---- ears: face landmarks -> head frame -> lobe anchors ----
+  const fE = [[new OneEuro(2.0, 0.01), new OneEuro(2.0, 0.01)], [new OneEuro(2.0, 0.01), new OneEuro(2.0, 0.01)]];
+  const fFD = new OneEuro(1.0, 1.5), fUp = new V3F(2.5, 6.0), fLat = new V3F(2.5, 6.0);
+  const FACE_W = 0.142;            // metres between the face-edge points 234 and 454 (adult average)
+  function solveFace(res, t) {
+    const F = res && (res.faceLandmarks || [])[0];
+    if (!F) { lost++; return false; }
+    const P = (i) => new THREE.Vector3(F[i].x * srcW, -F[i].y * srcH, -F[i].z * srcW);
+    const a = P(234), b = P(454);
+    let lat = b.clone().sub(a); const wpx = lat.length(); lat.normalize();     // towards the subject's left
+    let up = P(10).sub(P(152)).normalize();
+    lat = fLat.f3(lat, t).normalize(); up = fUp.f3(up, t);
+    up.sub(lat.clone().multiplyScalar(up.dot(lat))).normalize();
+    const fwd = new THREE.Vector3().crossVectors(lat, up).normalize();        // out of the face
+    const mpp = FACE_W / wpx;                                                   // metres per source pixel
+    const focal = (H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+    const depth = fFD.f(THREE.MathUtils.clamp(focal * FACE_W / (wpx * sc), 0.15, 1.5), t);
+    const zMid = (F[234].z + F[454].z) / 2;
+    const rot = new THREE.Matrix4().makeBasis(fwd, up, new THREE.Vector3().crossVectors(fwd, up));
+    [234, 454].forEach((i, k) => {
+      const sx = fE[k][0].f(ox + F[i].x * srcW * sc, t), sy = fE[k][1].f(oy + F[i].y * srcH * sc, t);
+      const p = toWorld(sx, sy, depth + (F[i].z - zMid) * srcW * mpp);
+      const out = k === 0 ? -1 : 1;
+      // from the face-edge point to the lobe: down, a little back, a little out
+      p.add(up.clone().multiplyScalar(-0.027)).add(fwd.clone().multiplyScalar(-0.012)).add(lat.clone().multiplyScalar(out * 0.006));
+      ears[k].position.copy(p); ears[k].quaternion.setFromRotationMatrix(rot);
+    });
+    const mid = toWorld(ox + (F[234].x + F[454].x) / 2 * srcW * sc, oy + (F[234].y + F[454].y) / 2 * srcH * sc, depth);
+    head.position.copy(mid); head.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lat, up, fwd));
+    lost = 0;
+    return true;
+  }
+  const solveAny = (res, t) => (PROD.anchor === 'ears' ? solveFace(res, t) : solve(res, t));
+  function showAnchors(v) {
+    rig.visible = v && PROD.anchor === 'wrist';
+    ears.forEach((e) => (e.visible = v && PROD.anchor === 'ears')); head.visible = PROD.anchor === 'ears';
+  }
+
   // light estimate from the camera picture: exposure + warmth follow the room
   const lc = document.createElement('canvas'); lc.width = lc.height = 12;
   const lg = lc.getContext('2d', { willReadFrequently: true });
@@ -339,6 +417,7 @@ const tryon = (() => {
   let lastVideoTime = -1, raf = 0;
   const useRVFC = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
   function detect(t) {
+    landmarker = lmk[PROD.anchor] || null;
     if (!landmarker || video.readyState < 2 || video.currentTime === lastVideoTime) return;
     lastVideoTime = video.currentTime;
     let res = null;
@@ -347,11 +426,11 @@ const tryon = (() => {
       // if the GPU path fails on this device, switch to the CPU path once instead of failing silently
       if (++detectErrors > 3 && remake && !switching) {
         switching = true; console.warn('tracker: switching to CPU', e);
-        const old = landmarker; landmarker = null;
-        remake().then((l) => { landmarker = l; try { old.close(); } catch (_) {} }, (err) => showErr(err)).finally(() => { switching = false; detectErrors = 0; });
+        const old = landmarker; landmarker = null; lmk[PROD.anchor] = null;
+        remake().then(() => { try { old.close(); } catch (_) {} }, (err) => showErr(err)).finally(() => { switching = false; detectErrors = 0; });
       }
     }
-    solve(res, t);
+    solveAny(res, t);
     estimateLight(video, t);
   }
   function onVideoFrame(now) {
@@ -365,7 +444,7 @@ const tryon = (() => {
     if (mode === 'live' && !useRVFC) detect(t);
     const show = lost < 6;
     visible += ((show ? 1 : 0) - visible) * 0.25;
-    rig.visible = visible > 0.03;
+    showAnchors(visible > 0.03);
     mat.opacity = 1;
     $('#hint').classList.toggle('on', !show);
     renderer.render(scene, cam);
@@ -437,13 +516,13 @@ const tryon = (() => {
     $('#status').textContent = T.load; $('#status').classList.add('on');
     mode = 'live'; still.hidden = true; video.hidden = false;
     try {
-      facing = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'environment' : 'user';
-      const model = landmarker ? null : ensureModel();   // tracker and camera start together
-      if (model) { showProgress(); model.catch(() => {}); }
-      await startCamera();             // the picture shows right away
+      facing = PROD.anchor === 'ears' ? 'user' : (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'environment' : 'user');
+      $('#hint span').textContent = HINT();
+      if (!lmk[PROD.anchor]) { prefetch(PROD.anchor); showProgress(); }   // download runs while the camera opens
+      await startCamera();             // camera first: nothing heavy runs until the picture is live
       running = true;
       if (!raf) frame();
-      if (model) { showProgress(); await model; }
+      if (!lmk[PROD.anchor]) { $('#status').classList.add('on'); showProgress(); await ensureModel(); }
       $('#status').classList.remove('on');
     } catch (e) {
       if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) { console.warn(e); $('#status').textContent = T.denied; $('#status').classList.add('on'); }
@@ -464,7 +543,7 @@ const tryon = (() => {
     document.body.classList.add('trying');
     studio.pause(true);
     $('#status').textContent = T.load; $('#status').classList.add('on');
-    let lmk; try { if (!landmarker) showProgress(); lmk = await ensureModel(); } catch (e) { showErr(e); return; }
+    let l; try { if (!lmk[PROD.anchor]) showProgress(); l = await ensureModel(); } catch (e) { showErr(e); return; }
     const img = new Image();
     img.src = URL.createObjectURL(file);
     await img.decode();
@@ -472,12 +551,13 @@ const tryon = (() => {
     mode = 'photo'; video.hidden = true; still.hidden = false; still.src = img.src;
     stage.classList.remove('mirror');
     srcW = img.naturalWidth; srcH = img.naturalHeight; layout();
-    await lmk.setOptions({ runningMode: 'IMAGE' });
-    const res = lmk.detect(img);
-    await lmk.setOptions({ runningMode: 'VIDEO' });
+    await l.setOptions({ runningMode: 'IMAGE' });
+    const res = l.detect(img);
+    await l.setOptions({ runningMode: 'VIDEO' });
     [fPos, fZ, fX].forEach((f) => f.reset()); fW.reset();
     lastLight = 0; estimateLight(img, 1e9);
-    const ok = solve(res, performance.now());
+    [fFD, fUp, fLat].forEach((f) => f.reset()); fE.flat().forEach((f) => f.reset());
+    const ok = solveAny(res, performance.now());
     $('#status').textContent = ok ? '' : T.nohand;
     $('#status').classList.toggle('on', !ok);
     visible = ok ? 1 : 0;
@@ -509,17 +589,31 @@ const tryon = (() => {
     }, 'image/png');
   }
   function setSize(k) { sizeK = k; piece.userData.k = 0; }
+  function setProduct() { lost = 99; visible = 0; if (running && video.srcObject) { facing = PROD.anchor === 'ears' ? 'user' : facing; } prefetch(PROD.anchor); }
   // test hook: window.__tryon.detectUrl(url)
   window.__tryon = { photoFromUrl: async (u) => photo(await (await fetch(u)).blob()) };
   // warm the tracker up quietly so the try-on button opens instantly
-  const warm = () => ensureModel().catch(() => {});
+  // warm-up = download only (no CPU/GPU work on the phone until the camera is live)
+  const warm = () => prefetch(PROD.anchor);
   setTimeout(warm, 300);
-  return { open, close, flip, photo, snapshot, setSize };
+  return { open, close, flip, photo, snapshot, setSize, setProduct };
 })();
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
 
 /* ---------------- wiring ---------------- */
+function applyProduct(id) {
+  PROD = PRODUCTS[id];
+  document.body.classList.toggle('p-earrings', id === 'earrings');
+  document.querySelectorAll('[data-prod]').forEach((b) => b.classList.toggle('sel', b.dataset.prod === id));
+  $('#price').textContent = PROD.price; $('#line').textContent = PROD.line[lang]; $('#cta').textContent = PROD.cta[lang];
+  document.title = `The Ciro ${PROD.kind.en} · تجربة افتراضية · تصوّر من كُن`;
+  const mv = $('#room model-viewer'); if (mv) { mv.setAttribute('src', PROD.glb); mv.setAttribute('ios-src', PROD.usdz); }
+  studio.setProduct(); tryon.setProduct();
+  const u = new URL(location.href); if (id === 'earrings') u.searchParams.set('p', 'earrings'); else u.searchParams.delete('p'); history.replaceState(null, '', u);
+}
+document.querySelectorAll('[data-prod]').forEach((b) => b.addEventListener('click', () => applyProduct(b.dataset.prod)));
+applyProduct(PROD.id);
 $('#btn-try').addEventListener('click', () => tryon.open());
 $('#btn-close').addEventListener('click', () => tryon.close());
 $('#btn-flip').addEventListener('click', () => tryon.flip());
@@ -547,9 +641,9 @@ const abs = (f) => new URL(f, location.href).href.split('#')[0];
 function show3D() {
   const dlg = $('#room');
   dlg.classList.toggle('desk', !isMobile);
-  if (!isMobile && !$('#qr').dataset.done && window.qrcode) {
-    const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname + '#room'); q.make();
-    $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('#qr').dataset.done = 1;
+  if (!isMobile && window.qrcode && $('#qr').dataset.done !== PROD.id) {
+    const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname + (PROD.id === 'earrings' ? '?p=earrings' : '') + '#room'); q.make();
+    $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('#qr').dataset.done = PROD.id;
   }
   if (!dlg.open) dlg.showModal();
   loadViewer();
@@ -558,17 +652,17 @@ $('#btn-room').addEventListener('click', () => {
   // iPhone / iPad: open Apple's AR Quick Look directly, inside the tap (no 3D library needed)
   if (IS_IOS && QUICK_LOOK) {
     const a = document.createElement('a');
-    a.rel = 'ar'; a.href = abs('./ciro.usdz') + '#allowsContentScaling=0';
+    a.rel = 'ar'; a.href = abs(PROD.usdz) + '#allowsContentScaling=0';
     a.appendChild(document.createElement('img'));
     document.body.appendChild(a); a.click(); a.remove();
     return;
   }
   // Android: Google Scene Viewer (ARCore), falls back to the 3D view on this page
   if (IS_ANDROID) {
-    const glb = abs('./ciro.glb');
+    const glb = abs(PROD.glb);
     const back = location.origin + location.pathname + '#view3d';
     location.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(glb) +
-      '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent('The Ciro') +
+      '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent('The Ciro ' + PROD.kind.en) +
       '#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(back) + ';end;';
     return;
   }

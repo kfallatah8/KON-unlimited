@@ -32,6 +32,10 @@ header{position:relative;z-index:2;padding:46px 22px 0;display:flex;justify-cont
 .sizes{display:flex;gap:8px;justify-content:center;margin:8px 0 14px}
 .sizes button{border:1px solid var(--ink);background:transparent;padding:9px 18px;border-radius:999px;font:600 13px/1 inherit;direction:ltr;color:var(--ink);cursor:pointer}
 .sizes button.sel{background:var(--ink);color:var(--linen)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:rgba(20,18,16,.07);margin:6px auto 4px;max-width:340px}
+.pick button{border:0;background:transparent;padding:11px 10px;border-radius:999px;font:700 14px/1 inherit;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.pick button.sel{background:var(--ink);color:var(--linen)}
+body.p-earrings .sizes{visibility:hidden}
 .cta{display:grid;gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:17px 22px;font:700 16px/1 inherit;cursor:pointer;color:var(--linen);background:var(--ink);transition:transform .15s}
 .btn:active{transform:scale(.98)}
@@ -90,19 +94,23 @@ dialog#room.desk .arbtn{display:none}
 
 <header>
   <div class="brand">JACQUEMUS · THE CIRO</div>
-  <div class="price">٢٬٤٥٠ ر.س · ذهبي</div>
+  <div class="price"><span id="price">٢٬٤٥٠ ر.س</span> · ذهبي</div>
 </header>
 
 <section class="hero">
   <div class="title">
     <h1>The Ciro</h1>
-    <p>سوار مفتوح صلب. شوفيه على معصمك قبل لا تطلبينه.</p>
+    <p id="line">سوار مفتوح صلب. شوفيه على معصمك قبل لا تطلبينه.</p>
   </div>
   <canvas id="studio" aria-label="مجسم ثلاثي الأبعاد للسوار، اسحبي لتدويره"></canvas>
   <div class="drag">اسحبي لتدويره ٣٦٠°</div>
 </section>
 
 <section class="panel">
+  <div class="pick" role="tablist" aria-label="القطعة">
+    <button data-prod="bracelet" class="sel">السوار</button>
+    <button data-prod="earrings">الأقراط</button>
+  </div>
   <div class="sizes" role="group" aria-label="المقاس">
     <button data-size="S/M" class="sel">S/M</button>
     <button data-size="M/L">M/L</button>
@@ -110,14 +118,14 @@ dialog#room.desk .arbtn{display:none}
   <div class="cta">
     <button class="btn" id="btn-try">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>
-      جرّبيه على معصمك الآن
+      <span id="cta">جرّبيه على معصمك الآن</span>
     </button>
     <div class="row">
       <button class="btn ghost" id="btn-photo">جرّبيه على صورة</button>
       <button class="btn ghost" id="btn-room">شوفيه في مكانك (AR)</button>
     </div>
   </div>
-  <p class="note">تتبّع المعصم يعمل داخل المتصفح على جهازك، بدون تطبيق وبدون رفع أي صورة.</p>
+  <p class="note">التتبّع يعمل داخل المتصفح على جهازك، بدون تطبيق وبدون رفع أي صورة.</p>
 </section>
 
 <section class="how">
