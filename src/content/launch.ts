@@ -4,7 +4,7 @@ import { SHIELD_NAME } from './shieldName'
 // no Arabic full stop at the end of display lines. Nothing here promises a feature KON doesn't
 // deliver; tools that exist are linked, everything else is a service KON builds and runs.
 
-export type DoorId = 'realestate' | 'auctions' | 'investors' | 'companies' | 'people' | 'founders' | 'restaurants' | 'clinics' | 'salons' | 'nurseries' | 'factories' | 'retail' | 'perfume' | 'jewellery' | 'agencies' | 'events' | 'law' | 'tools'
+export type DoorId = 'realestate' | 'auctions' | 'investors' | 'charities' | 'companies' | 'people' | 'founders' | 'restaurants' | 'clinics' | 'salons' | 'nurseries' | 'factories' | 'retail' | 'perfume' | 'jewellery' | 'agencies' | 'events' | 'law' | 'tools'
 
 export interface Door {
   id: DoorId
@@ -17,6 +17,14 @@ export interface Showcase {
   tabs: { tab: string; head: string; rows: [string, string][]; msg?: string; action?: string }[]
   values: { t: string; b: string }[]
   fine: string; cta: string; ctaHref: string
+}
+
+export interface Reel {
+  k: string; t: string; b: string; fine: string
+  caps: [string, string, string, string]
+  site: { brand: string; tag: string; img?: string[]; menuK: string; menu: [string, string][] }
+  book: { head: string; rows: [string, string][]; slots: string[]; pick: number; confirm: string; done: string }
+  dash: { brand: string; side: string[]; kpis: [string, string][]; cols: string[]; hours: string[]; blocks: { c: number; r: number; h: number; t: string; isNew?: boolean }[]; cards: { n: string; a: string; b: string; p: number }[]; pLabel: string }
 }
 
 export interface Crafted {
@@ -45,6 +53,7 @@ export interface DoorPage {
   mind?: [string, string] // the psychology under this sector: a named idea + one line
   after?: string[] // round 44: what the client holds after 90 days (outcomes, no invented numbers)
   raas?: { r: string; m: string } // round 47: the result we commit to and how it is measured
+  reel?: Reel // round 53: client site → booking → admin dashboard loop
   crafted?: Crafted // round 52: 3D printed personalised branded pieces
   showcase?: Showcase // round 51: a built-once KON system featured with its own section and live demo
   proof?: { n: string; l: string; s: string } // round 44: one real KON case from site.ts, only where the sector matches
@@ -114,6 +123,7 @@ const ar: LaunchCopy = {
     { id: 'clinics', n: 'العيادات ومراكز التجميل', line: 'خطط علاج تكتمل، وكرسي ما يبرد' },
     { id: 'salons', n: 'الصالونات والأندية', line: 'للسيدات: موقعك، حجوزاتك، وعميلات يرجعون' },
     { id: 'nurseries', n: 'الحضانات ورعاية الأطفال', line: 'مقاعد ممتلئة، وأم مطمئنة طول اليوم' },
+    { id: 'charities', n: 'الجمعيات الخيرية', line: 'كل ريال يوصل  وكل متبرع يرجع' },
     { id: 'factories', n: 'المصانع', line: 'إنتاج أكثر من نفس الآلات' },
     { id: 'retail', n: 'الجملة والتجزئة', line: 'بضاعة تتحرك، وعملاء يرجعون' },
     { id: 'perfume', n: 'شركات العطور', line: 'عطرك في اليد الصح، والأثر بالأرقام' },
@@ -362,6 +372,19 @@ const ar: LaunchCopy = {
         fine: 'نظام تقني وتشغيلي لمكانك  اشتراك ثابت وعميلاتك لك',
         cta: 'اطلبي عرض حي لصالونك',
         ctaHref: '#start',
+      },
+      reel: {
+        k: 'شوفيه يشتغل · مثال من تصميم كُن',
+        t: 'من موقعك إلى لوحتك في دقيقة',
+        b: 'العميلة تتصفح موقعك وتحجز وتدفع  والحجز ينزل في جدول الفريق قدامك  وانتِ تشوفين مين تنطلب بالاسم ومين قربت من حافزها',
+        fine: 'مثال توضيحي ببيانات تجريبية  التصميم يتفصّل على هويتك',
+        caps: ['موقعك باسمك', 'تحجز وتدفع', 'ينزل في جدول الفريق', 'تقييم كل موظفة وحافزها'],
+        site: { brand: 'دار لين', tag: 'مكانك اللي يتذكرك', img: ['/reel/lounge.webp', '/reel/manicure.webp', '/reel/waves.webp', '/reel/nails.webp'], menuK: 'الخدمات والباقات', menu: [['مناكير وبديكير', '75 دقيقة'], ['سشوار وتصفيف', '45 دقيقة'], ['اشتراك العناية الشهري', 'أربع جلسات']] },
+        book: { head: 'احجزي موعدك', rows: [['الخدمة', 'مناكير وبديكير'], ['الموظفة', 'ريم'], ['اليوم', 'الخميس']], slots: ['2:00', '3:30', '4:00', '5:30'], pick: 2, confirm: 'تأكيد ودفع العربون', done: 'انحجز موعدك  شفناك الخميس' },
+        dash: { brand: 'زينة كُن · لوحة المالكة', side: ['الجدول', 'العميلات', 'الفريق', 'الباقات', 'المخزون', 'التقارير'], kpis: [['حجوزات اليوم', '18'], ['نسبة العودة', '64%'], ['اشتراكات نشطة', '42']],
+          cols: ['ريم', 'سارة', 'هيا', 'جود'], hours: ['2:00', '3:00', '4:00', '5:00', '6:00'],
+          blocks: [{ c: 0, r: 0, h: 1, t: 'صبغة' }, { c: 1, r: 0, h: 2, t: 'سشوار' }, { c: 2, r: 1, h: 2, t: 'بروتين' }, { c: 3, r: 0, h: 1, t: 'حواجب' }, { c: 0, r: 2, h: 2, t: 'نورة · مناكير', isNew: true }, { c: 3, r: 2, h: 2, t: 'اشتراك' }, { c: 1, r: 3, h: 2, t: 'تصفيف عروس' }],
+          cards: [{ n: 'ريم', a: 'تقييم 4.9', b: 'انطلبت بالاسم 38 مرة', p: 82 }, { n: 'سارة', a: 'تقييم 4.8', b: 'انطلبت بالاسم 29 مرة', p: 66 }, { n: 'هيا', a: 'تقييم 4.7', b: 'انطلبت بالاسم 21 مرة', p: 48 }, { n: 'جود', a: 'تقييم 4.9', b: 'انطلبت بالاسم 17 مرة', p: 40 }], pLabel: 'حافز الشهر' },
       },
       crafted: {
         k: 'هدايا تنطبع في الذاكرة',
@@ -674,6 +697,75 @@ const ar: LaunchCopy = {
       after: ['لوحة تربط إعلان عميلك ببيعته', 'قسم تقني باسم وكالتك بدون توظيف', 'ربحية كل عميل قدامك كل أسبوع'],
       cta: 'خلّنا نشوف وكالتك',
     },
+    charities: {
+      id: 'charities',
+      eyebrow: 'الجمعيات الخيرية والقطاع غير الربحي',
+      title: ['كل ريال يوصل', 'وكل متبرع يرجع'],
+      lede: 'نبني لجمعيتك نظام تشغيل كامل: موقع جمع تبرعات إلكتروني يشتغل بعد موافقة الجهة المرخصة، متبرع يشوف أثر تبرعه فيرجع، ملف مستفيد يحفظ كرامته، تقارير جاهزة للمانح، وحوكمة مرتبة قبل ما يطلبها أحد',
+      mind: ['أثر الضحية المعروفة', 'الناس تعطي لأثر تشوفه أكثر من رقم عام  نوري المتبرع وش صار بتبرعه بدون ما نكشف المستفيد'],
+      gainsK: 'نظام الأثر اللي ينشاف',
+      gains: [
+        { t: 'أعطى مرة واختفى', b: 'أغلب المتبرعين ما يسمعون شي بعد تبرعهم. رسالة أثر قصيرة بعد كل تبرع وتذكير في المواسم يرجّعه ويحوّله لاستقطاع شهري' },
+        { t: 'المانح يطلب تقرير وانتم تجمعون من الأوراق', b: 'أيام تضيع في تجميع أرقام لكل منحة. كل مشروع بمؤشراته من أول يوم والتقرير يطلع جاهز للمانح' },
+        { t: 'منح تمر بدون ما أحد يتقدم', b: 'فرص دعم من مانحين ومؤسسات وبرامج مسؤولية اجتماعية تفوتكم. رادار منح يطابق مشاريعكم ويجهز المسودة للمراجعة' },
+        { t: 'المستفيد يعيد قصته عند كل باب', b: 'ملف واحد لكل أسرة بموافقتها، تحقق مرة وحدة، وتنسيق يمنع التكرار بين البرامج' },
+        { t: 'متطوعين كثير وتنظيم قليل', b: 'قروبات واتساب ما تحفظ ساعات ولا مهارات. تسجيل وجدولة وساعات وشهادات في مكان واحد' },
+        { t: 'الحوكمة قبل الزيارة', b: 'المحاضر والسياسات والإفصاحات تنجمع في آخر لحظة. كل شي موثّق أول بأول وجاهز لأي طلب' },
+      ],
+      showcase: {
+        k: 'حل مميز · نظام تشغيل جاهز للجمعيات',
+        name: 'أثر كُن',
+        t: 'جمعيتك تشتغل وفريقك في الميدان',
+        b: 'نظام واحد يربط المتبرع والمستفيد والمانح والمتطوع: التبرع يدخل قنوات الجمعية المعتمدة مباشرة، الأثر يوصل للمتبرع، والتقارير تطلع جاهزة',
+        tabs: [
+          { tab: 'التبرع', head: 'تبرع جديد', rows: [['الوقت', '2:10 فجرًا'], ['المشروع', 'سلال رمضان'], ['النوع', 'استقطاع شهري'], ['القناة', 'بوابة الجمعية المعتمدة']], msg: 'التبرع دخل حساب الجمعية مباشرة  ووصل للمتبرع إيصاله' },
+          { tab: 'رسالة الأثر', head: 'رسالة جاهزة للمراجعة', rows: [['إلى', 'المتبرع'], ['الحالة', 'بانتظار موافقتكم']], msg: 'تبرعك هذا الشهر كان جزء من سلال وصلت لأسر في حيكم  شكرًا لأنك كنت هناك', action: 'راجعوا وأرسلوا' },
+          { tab: 'المستفيد', head: 'ملف أسرة', rows: [['التحقق', 'مكتمل'], ['الموافقة', 'موقّعة'], ['البرامج', 'سلة شهرية وكفالة تعليم'], ['تكرار بين البرامج', 'لا يوجد']], msg: 'الاسم مخفي افتراضيًا  ويظهر لمن له صلاحية بس' },
+          { tab: 'المنح', head: 'رادار المنح', rows: [['الفرصة', 'منحة مؤسسة مانحة'], ['المطابقة', 'عالية مع مشروع السقيا'], ['آخر موعد', 'بعد 18 يوم'], ['المسودة', 'جاهزة للمراجعة']], msg: 'ما تفوتكم فرصة دعم تناسب مشاريعكم' },
+          { tab: 'المتطوعين', head: 'توزيع السبت', rows: [['المطلوب', '24 متطوع'], ['المسجلين', '21'], ['الساعات', 'تنحسب تلقائيًا'], ['الشهادات', 'تطلع بعد الفعالية']], msg: 'رسالة تذكير للمسجلين قبل يوم' },
+          { tab: 'الحوكمة', head: 'جاهزية الحوكمة', rows: [['محضر الجمعية العمومية', 'موثّق'], ['السياسات', 'محدّثة'], ['التقرير السنوي', 'مسودة جاهزة']], msg: 'كل شي مرتب قبل ما يطلبه أحد' },
+        ],
+        values: [
+          { t: 'موقع جمع تبرعات باسمكم', b: 'هويتكم ومشاريعكم وقنواتكم المعتمدة بعد موافقة الجهة المرخصة' },
+          { t: 'متبرع يرجع', b: 'رسالة أثر بعد كل تبرع واستقطاع شهري بدل تبرع مرة' },
+          { t: 'كرامة المستفيد', b: 'ملف واحد بموافقته وأسماء مخفية وتحقق مرة وحدة' },
+          { t: 'تقارير جاهزة', b: 'مؤشرات كل مشروع من أول يوم للمانح ولمجلس الإدارة' },
+          { t: 'فرص ما تضيع', b: 'رادار منح ومسؤولية اجتماعية يطابق مشاريعكم' },
+          { t: 'حوكمة مرتبة', b: 'محاضر وسياسات وإفصاحات موثقة أول بأول' },
+        ],
+        fine: 'نظام تقني وتشغيلي للجمعية  اشتراك ثابت وما نأخذ أي نسبة من التبرعات',
+        cta: 'اطلبوا عرض حي لجمعيتكم',
+        ctaHref: '#start',
+      },
+      reel: {
+        k: 'شوفوه يشتغل · مثال من تصميم كُن',
+        t: 'من موقع الجمعية إلى لوحة الأثر',
+        b: 'المتبرع يقرأ المشروع ويتبرع من قناة الجمعية المعتمدة  التبرع ينزل في خطة البرنامج قدامكم  وتشوفون تمويل كل مشروع وأثره',
+        fine: 'مثال توضيحي ببيانات تجريبية  التصميم يتفصّل على هوية الجمعية',
+        caps: ['موقع الجمعية', 'يتبرع من القناة المعتمدة', 'ينزل في خطة البرامج', 'تمويل كل مشروع وأثره'],
+        site: { brand: 'جمعية نما الأهلية', tag: 'أثر تشوفه بعينك', menuK: 'المشاريع', menu: [['سلال رمضان', 'لأسر الحي'], ['كفالة تعليم', 'سنة دراسية'], ['سقيا', 'مساجد ومدارس']] },
+        book: { head: 'تبرع لمشروع', rows: [['المشروع', 'سلال رمضان'], ['النوع', 'استقطاع شهري'], ['القناة', 'بوابة الجمعية']], slots: ['50', '100', '300', '500'], pick: 1, confirm: 'تبرع الآن', done: 'وصل تبرعك  وبيوصلك أثره' },
+        dash: { brand: 'أثر كُن · لوحة الجمعية', side: ['البرامج', 'المتبرعين', 'المستفيدين', 'المنح', 'المتطوعين', 'الحوكمة'], kpis: [['متبرعين متكررين', '412'], ['تبرعات الشهر', '186K'], ['أسر مخدومة', '930']],
+          cols: ['السلال', 'الكفالة', 'السقيا', 'المتطوعين'], hours: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'],
+          blocks: [{ c: 0, r: 0, h: 1, t: 'تبرع جديد · استقطاع', isNew: true }, { c: 1, r: 0, h: 2, t: 'دفعة كفالات' }, { c: 2, r: 1, h: 2, t: 'تركيب برادة' }, { c: 3, r: 0, h: 1, t: 'تدريب' }, { c: 0, r: 2, h: 2, t: 'توزيع' }, { c: 3, r: 2, h: 2, t: 'توزيع السبت' }, { c: 1, r: 3, h: 2, t: 'زيارة أسرة' }],
+          cards: [{ n: 'سلال رمضان', a: '310 أسرة', b: '128 متبرع متكرر', p: 82 }, { n: 'كفالة تعليم', a: '64 طالب', b: 'تقرير المانح جاهز', p: 66 }, { n: 'سقيا', a: '12 موقع', b: 'منحة قيد المراجعة', p: 48 }, { n: 'المتطوعين', a: '21 من 24', b: 'ساعات الشهر 380', p: 88 }], pLabel: 'نسبة التمويل' },
+      },
+      stepsK: 'وشلون نمشي',
+      steps: [
+        { t: 'نقرأ', b: 'قنواتكم ومتبرعيكم وتقاريركم' },
+        { t: 'نبني', b: 'الموقع والنظام وربط قنواتكم المعتمدة' },
+        { t: 'نقيس', b: 'عودة المتبرعين وساعات التقارير كل شهر' },
+      ],
+      rules: [
+        'التبرعات تدخل حسابات الجمعية وقنواتها المعتمدة مباشرة  كُن ما تستلم ولا تمسك أي ريال',
+        'أي قناة جمع إلكترونية تشتغل بعد موافقة الجهة المرخصة  ونسميها موقع جمع تبرعات ماهو متجر',
+        'بيانات المستفيدين بموافقتهم ومحمية حسب نظام حماية البيانات الشخصية',
+        'التبرعات من خارج المملكة بعد موافقة الجهة المختصة',
+        'اشتراك ثابت  ولا نأخذ نسبة من التبرعات',
+      ],
+      after: ['موقع جمع تبرعات باسمكم بقنواتكم المعتمدة', 'متبرعين يرجعون برسالة أثر واستقطاع شهري', 'تقارير مانحين وحوكمة جاهزة بدون سهر'],
+      cta: 'خلّونا نشوف جمعيتكم',
+    },
     events: {
       id: 'events',
       eyebrow: 'المعارض والفعاليات · مدار كُن',
@@ -776,6 +868,19 @@ const ar: LaunchCopy = {
         cta: 'اطلبي عرض حي لمكتبك',
         ctaHref: '#start',
       },
+      reel: {
+        k: 'شوفيه يشتغل · مثال من تصميم كُن',
+        t: 'من موقع مكتبك إلى لوحتك',
+        b: 'العميل يقرأ عن مكتبك ويحجز استشارته ويدفع  والموعد ينزل في تقويم الفريق مع ملف الاستقبال  وانتِ تشوفين حمل كل محامي ومواعيده النهائية',
+        fine: 'مثال توضيحي ببيانات تجريبية  التصميم يتفصّل على هوية مكتبك',
+        caps: ['موقع مكتبك', 'يحجز ويدفع', 'ينزل في تقويم الفريق', 'حمل كل محامي ومواعيده'],
+        site: { brand: 'مكتب الريم للمحاماة', tag: 'نسمعك أول  وبعدين نخطط', menuK: 'مجالات الممارسة', menu: [['القضايا العمالية', 'استشارة وترافع'], ['الأحوال الشخصية', 'بسرية تامة'], ['العقود التجارية', 'صياغة ومراجعة']] },
+        book: { head: 'احجز استشارتك', rows: [['النوع', 'عمالية'], ['المدة', '45 دقيقة'], ['اليوم', 'الأحد']], slots: ['8:00', '9:30', '11:00', '1:00'], pick: 0, confirm: 'تأكيد ودفع', done: 'انحجزت استشارتك  وصلك رابط ملف الاستقبال' },
+        dash: { brand: 'ديوان كُن · لوحة المكتب', side: ['التقويم', 'القضايا', 'الاستقبال', 'المهام', 'الفواتير', 'التقارير'], kpis: [['قضايا نشطة', '37'], ['جلسات الأسبوع', '9'], ['مواعيد نهائية قريبة', '3']],
+          cols: ['ريم', 'عبدالله', 'لمى', 'فهد'], hours: ['8:00', '9:00', '10:00', '11:00', '12:00'],
+          blocks: [{ c: 0, r: 0, h: 1, t: 'عميل جديد · عمالية', isNew: true }, { c: 1, r: 0, h: 2, t: 'جلسة' }, { c: 2, r: 1, h: 2, t: 'مذكرة' }, { c: 3, r: 0, h: 1, t: 'عقد' }, { c: 0, r: 2, h: 2, t: 'استشارة' }, { c: 3, r: 2, h: 2, t: 'جلسة' }, { c: 1, r: 3, h: 2, t: 'صلح' }],
+          cards: [{ n: 'ريم', a: '12 قضية', b: 'موعد نهائي بعد 6 أيام', p: 75 }, { n: 'عبدالله', a: '9 قضايا', b: 'جلستين هذا الأسبوع', p: 60 }, { n: 'لمى', a: '8 قضايا', b: 'مذكرة بانتظار المراجعة', p: 52 }, { n: 'فهد', a: '8 قضايا', b: 'لا مواعيد قريبة', p: 38 }], pLabel: 'حمل العمل' },
+      },
       after: ['موقع رسمي يحجز ويدفع فيه العميل بنفسه', 'ملف واحد لكل قضية بجلساتها ومستجداتها', 'ملخص بعد كل جلسة يراجعه المحامي ويرسله'],
       cta: 'خلّنا نرتب مكتبك',
     },
@@ -861,6 +966,7 @@ const en: LaunchCopy = {
     { id: 'clinics', n: 'Clinics and beauty centres', line: 'Treatment plans that finish, chairs that stay full' },
     { id: 'salons', n: 'Salons and gyms', line: 'For women: your own site, your bookings, clients who return' },
     { id: 'nurseries', n: 'Nurseries and childcare', line: 'Full places, and a mother at ease all day' },
+    { id: 'charities', n: 'Charities and nonprofits', line: 'Every riyal arrives, every donor returns' },
     { id: 'factories', n: 'Factories', line: 'More output from the same machines' },
     { id: 'retail', n: 'Wholesale and retail', line: 'Stock that moves, customers who return' },
     { id: 'perfume', n: 'Perfume houses', line: 'Your scent in the right hands, the effect in numbers' },
@@ -1109,6 +1215,19 @@ const en: LaunchCopy = {
         fine: 'A technology and operations system for your place. A fixed subscription, and your clients stay yours',
         cta: 'Ask for a live demo for your salon',
         ctaHref: '#start',
+      },
+      reel: {
+        k: 'See it work · a KON design sample',
+        t: 'From your site to your dashboard in a minute',
+        b: 'She browses your site, books and pays. The booking lands in your team’s schedule, and you see who gets asked for by name and who is close to her bonus',
+        fine: 'Illustrative sample with test data. The design is tailored to your brand',
+        caps: ['Your own site', 'She books and pays', 'It lands in the team schedule', 'Each stylist’s rating and bonus'],
+        site: { brand: 'Dar Leen', tag: 'The place that remembers you', img: ['/reel/lounge.webp', '/reel/manicure.webp', '/reel/waves.webp', '/reel/nails.webp'], menuK: 'Services and plans', menu: [['Manicure and pedicure', '75 min'], ['Blow-dry and styling', '45 min'], ['Monthly care plan', '4 sessions']] },
+        book: { head: 'Book your visit', rows: [['Service', 'Manicure and pedicure'], ['Stylist', 'Reem'], ['Day', 'Thursday']], slots: ['2:00', '3:30', '4:00', '5:30'], pick: 2, confirm: 'Confirm and pay deposit', done: 'Booked. See you Thursday' },
+        dash: { brand: 'Zeena by KON · owner view', side: ['Schedule', 'Clients', 'Team', 'Plans', 'Stock', 'Reports'], kpis: [['Bookings today', '18'], ['Return rate', '64%'], ['Active plans', '42']],
+          cols: ['Reem', 'Sara', 'Haya', 'Jood'], hours: ['2:00', '3:00', '4:00', '5:00', '6:00'],
+          blocks: [{ c: 0, r: 0, h: 1, t: 'Colour' }, { c: 1, r: 0, h: 2, t: 'Blow-dry' }, { c: 2, r: 1, h: 2, t: 'Keratin' }, { c: 3, r: 0, h: 1, t: 'Brows' }, { c: 0, r: 2, h: 2, t: 'Noura · Manicure', isNew: true }, { c: 3, r: 2, h: 2, t: 'Plan' }, { c: 1, r: 3, h: 2, t: 'Bridal' }],
+          cards: [{ n: 'Reem', a: 'Rating 4.9', b: 'Asked for by name 38 times', p: 82 }, { n: 'Sara', a: 'Rating 4.8', b: 'Asked for by name 29 times', p: 66 }, { n: 'Haya', a: 'Rating 4.7', b: 'Asked for by name 21 times', p: 48 }, { n: 'Jood', a: 'Rating 4.9', b: 'Asked for by name 17 times', p: 40 }], pLabel: 'Monthly bonus' },
       },
       crafted: {
         k: 'Gifts that stay in memory',
@@ -1421,6 +1540,75 @@ const en: LaunchCopy = {
       after: ['A dashboard linking your client’s ad to the sale', 'A tech team in your agency’s name, with no hiring', 'Every client’s profitability in front of you weekly'],
       cta: 'Let’s look at your agency',
     },
+    charities: {
+      id: 'charities',
+      eyebrow: 'Charities and nonprofits',
+      title: ['Every riyal arrives', 'every donor returns'],
+      lede: 'We build your charity a complete operating system: an online fundraising site that runs once the licensing authority approves it, donors who see their impact and return, a beneficiary file that protects dignity, reports ready for funders, and governance in order before anyone asks',
+      mind: ['The identifiable victim effect', 'People give to impact they can see more than to a general number. We show donors what their gift did, without exposing the beneficiary'],
+      gainsK: 'The visible impact system',
+      gains: [
+        { t: 'Gave once and vanished', b: 'Most donors hear nothing after they give. A short impact note after each gift and a seasonal reminder bring them back and turn them into monthly givers' },
+        { t: 'The funder wants a report and you dig through paper', b: 'Days go into collecting numbers for each grant. Every project carries its indicators from day one and the report is ready for the funder' },
+        { t: 'Grants pass with no one applying', b: 'Support from funders, foundations and CSR programmes slips by. A grant radar matches your projects and drafts the application for review' },
+        { t: 'Beneficiaries retell their story at every door', b: 'One file per family with consent, verified once, and coordination that prevents duplication across programmes' },
+        { t: 'Many volunteers, little order', b: 'WhatsApp groups keep no hours or skills. Sign-up, scheduling, hours and certificates in one place' },
+        { t: 'Governance before the visit', b: 'Minutes, policies and disclosures get gathered at the last minute. Everything is documented as you go and ready for any request' },
+      ],
+      showcase: {
+        k: 'Featured · a ready operating system for charities',
+        name: 'Athar by KON',
+        t: 'Your charity runs while your team is in the field',
+        b: 'One system connects donor, beneficiary, funder and volunteer: gifts go straight into the charity’s approved channels, impact reaches the donor, and reports come out ready',
+        tabs: [
+          { tab: 'Donation', head: 'New gift', rows: [['Time', '2:10 am'], ['Project', 'Ramadan food baskets'], ['Type', 'Monthly gift'], ['Channel', 'The charity’s approved gateway']], msg: 'The gift went straight into the charity’s account and the donor got a receipt' },
+          { tab: 'Impact note', head: 'Message ready for review', rows: [['To', 'The donor'], ['Status', 'Waiting for your approval']], msg: 'This month your gift was part of baskets that reached families in your neighbourhood. Thank you for being there', action: 'Review and send' },
+          { tab: 'Beneficiary', head: 'Family file', rows: [['Verification', 'Complete'], ['Consent', 'Signed'], ['Programmes', 'Monthly basket and education sponsorship'], ['Duplication', 'None']], msg: 'Names are hidden by default and shown only to those with access' },
+          { tab: 'Grants', head: 'Grant radar', rows: [['Opportunity', 'A foundation grant'], ['Match', 'High with the water project'], ['Deadline', 'In 18 days'], ['Draft', 'Ready for review']], msg: 'No support that fits your projects slips by' },
+          { tab: 'Volunteers', head: 'Saturday distribution', rows: [['Needed', '24 volunteers'], ['Signed up', '21'], ['Hours', 'Counted automatically'], ['Certificates', 'Issued after the event']], msg: 'A reminder goes to everyone signed up the day before' },
+          { tab: 'Governance', head: 'Governance readiness', rows: [['General assembly minutes', 'Documented'], ['Policies', 'Up to date'], ['Annual report', 'Draft ready']], msg: 'Everything in order before anyone asks' },
+        ],
+        values: [
+          { t: 'A fundraising site in your name', b: 'Your brand, projects and approved channels, once the licensing authority approves' },
+          { t: 'Donors who return', b: 'An impact note after every gift and monthly giving instead of one-off gifts' },
+          { t: 'Beneficiary dignity', b: 'One file with consent, hidden names and verification done once' },
+          { t: 'Reports ready', b: 'Each project’s indicators from day one, for funders and the board' },
+          { t: 'Opportunities not missed', b: 'A grant and CSR radar that matches your projects' },
+          { t: 'Governance in order', b: 'Minutes, policies and disclosures documented as you go' },
+        ],
+        fine: 'A technology and operations system for your charity. A fixed subscription, and we take no share of donations',
+        cta: 'Ask for a live demo for your charity',
+        ctaHref: '#start',
+      },
+      reel: {
+        k: 'See it work · a KON design sample',
+        t: 'From the charity’s site to the impact dashboard',
+        b: 'A donor reads about a project and gives through the charity’s approved channel. The gift lands in the programme plan, and you see each project’s funding and impact',
+        fine: 'Illustrative sample with test data. The design is tailored to your charity',
+        caps: ['The charity’s site', 'They give through the approved channel', 'It lands in the programme plan', 'Each project’s funding and impact'],
+        site: { brand: 'Nama Charity', tag: 'Impact you can see', menuK: 'Projects', menu: [['Ramadan food baskets', 'For local families'], ['Education sponsorship', 'One school year'], ['Water', 'Mosques and schools']] },
+        book: { head: 'Give to a project', rows: [['Project', 'Ramadan baskets'], ['Type', 'Monthly gift'], ['Channel', 'Charity gateway']], slots: ['50', '100', '300', '500'], pick: 1, confirm: 'Give now', done: 'Gift received. Its impact will follow' },
+        dash: { brand: 'Athar by KON · charity view', side: ['Programmes', 'Donors', 'Beneficiaries', 'Grants', 'Volunteers', 'Governance'], kpis: [['Repeat donors', '412'], ['Gifts this month', '186K'], ['Families served', '930']],
+          cols: ['Baskets', 'Sponsorship', 'Water', 'Volunteers'], hours: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'],
+          blocks: [{ c: 0, r: 0, h: 1, t: 'New gift · monthly', isNew: true }, { c: 1, r: 0, h: 2, t: 'Sponsorship run' }, { c: 2, r: 1, h: 2, t: 'Cooler install' }, { c: 3, r: 0, h: 1, t: 'Training' }, { c: 0, r: 2, h: 2, t: 'Distribution' }, { c: 3, r: 2, h: 2, t: 'Saturday run' }, { c: 1, r: 3, h: 2, t: 'Family visit' }],
+          cards: [{ n: 'Ramadan baskets', a: '310 families', b: '128 repeat donors', p: 82 }, { n: 'Education', a: '64 students', b: 'Funder report ready', p: 66 }, { n: 'Water', a: '12 sites', b: 'Grant under review', p: 48 }, { n: 'Volunteers', a: '21 of 24', b: '380 hours this month', p: 88 }], pLabel: 'Funded' },
+      },
+      stepsK: 'How we go',
+      steps: [
+        { t: 'Read', b: 'your channels, donors and reports' },
+        { t: 'Build', b: 'the site, the system and your approved channels' },
+        { t: 'Measure', b: 'donor return and report hours, every month' },
+      ],
+      rules: [
+        'Donations go straight into the charity’s accounts and approved channels. KON never receives or holds a riyal',
+        'Any online fundraising channel runs only after the licensing authority approves it, and is called a fundraising site, not a store',
+        'Beneficiary data is held with consent and protected under the Personal Data Protection Law',
+        'Donations from outside the Kingdom only after approval from the competent authority',
+        'A fixed subscription. We take no share of donations',
+      ],
+      after: ['A fundraising site in your name on your approved channels', 'Donors who return through impact notes and monthly giving', 'Funder reports and governance ready without late nights'],
+      cta: 'Let us see your charity',
+    },
     events: {
       id: 'events',
       eyebrow: 'Exhibitions and events · KON Orbit',
@@ -1522,6 +1710,19 @@ const en: LaunchCopy = {
         fine: 'A technical and operational system for the office. A flat subscription, never a share of your fees',
         cta: 'Ask for a live demo for your firm',
         ctaHref: '#start',
+      },
+      reel: {
+        k: 'See it work · a KON design sample',
+        t: 'From your firm’s site to your dashboard',
+        b: 'A client reads about your firm, books a consultation and pays. It lands in the team calendar with the intake file, and you see each lawyer’s load and deadlines',
+        fine: 'Illustrative sample with test data. The design is tailored to your firm',
+        caps: ['Your firm’s site', 'They book and pay', 'It lands in the team calendar', 'Each lawyer’s load and deadlines'],
+        site: { brand: 'Al Reem Law Firm', tag: 'We listen first, then we plan', menuK: 'Practice areas', menu: [['Labour cases', 'Advice and court'], ['Family matters', 'In full confidence'], ['Commercial contracts', 'Drafting and review']] },
+        book: { head: 'Book your consultation', rows: [['Type', 'Labour'], ['Length', '45 min'], ['Day', 'Sunday']], slots: ['8:00', '9:30', '11:00', '1:00'], pick: 0, confirm: 'Confirm and pay', done: 'Booked. Your intake link is on its way' },
+        dash: { brand: 'KON Diwan · firm view', side: ['Calendar', 'Matters', 'Intake', 'Tasks', 'Invoices', 'Reports'], kpis: [['Active matters', '37'], ['Hearings this week', '9'], ['Deadlines soon', '3']],
+          cols: ['Reem', 'Abdullah', 'Lama', 'Fahad'], hours: ['8:00', '9:00', '10:00', '11:00', '12:00'],
+          blocks: [{ c: 0, r: 0, h: 1, t: 'New client · Labour', isNew: true }, { c: 1, r: 0, h: 2, t: 'Hearing' }, { c: 2, r: 1, h: 2, t: 'Brief' }, { c: 3, r: 0, h: 1, t: 'Contract' }, { c: 0, r: 2, h: 2, t: 'Consultation' }, { c: 3, r: 2, h: 2, t: 'Hearing' }, { c: 1, r: 3, h: 2, t: 'Settlement' }],
+          cards: [{ n: 'Reem', a: '12 matters', b: 'Deadline in 6 days', p: 75 }, { n: 'Abdullah', a: '9 matters', b: 'Two hearings this week', p: 60 }, { n: 'Lama', a: '8 matters', b: 'Brief awaiting review', p: 52 }, { n: 'Fahad', a: '8 matters', b: 'No deadlines soon', p: 38 }], pLabel: 'Workload' },
       },
       after: ['An official site where clients book and pay by themselves', 'One file per case with its hearings and updates', 'A summary after every hearing that the lawyer reviews and sends'],
       cta: 'Let us put your firm in order',
