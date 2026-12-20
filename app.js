@@ -10,7 +10,7 @@ const TABS=[['today','ابدأ اليوم'],['marketing','مدراء التسو�
 let tab=(location.hash||'#today').slice(1);if(!TABS.find(t=>t[0]===tab))tab='today';
 let q='',fCity='',fConf='';
 
-$('#stats').innerHTML=[['اسم',P.length],['في جدة ومكة',P.filter(p=>p.jed).length],['مؤكد',P.filter(p=>p.ok).length],['مديرة',P.filter(p=>p.list==='women'||p.g==='f').length],['قطاع منسي',O.length],['شركة في القطاعات المنسية',O.reduce((a,s)=>a+s.companies.length,0)]].map(([l,v])=>`<span class="stat"><b>${v}</b>${l}</span>`).join('');
+$('#stats').innerHTML=[['اسم',P.length],['في جدة ومكة',P.filter(p=>p.jed).length],['معه رقم شركة',P.filter(p=>p.cph).length],['مؤكد',P.filter(p=>p.ok).length],['مديرة',P.filter(p=>p.list==='women'||p.g==='f').length],['قطاع منسي',O.length],['شركة في القطاعات المنسية',O.reduce((a,s)=>a+s.companies.length,0)]].map(([l,v])=>`<span class="stat"><b>${v}</b>${l}</span>`).join('');
 function drawTabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;location.hash=t;drawTabs();draw();scrollTo(0,0)};
 
@@ -33,10 +33,10 @@ function card(p){
    <div class="acts">
     <button class="btn pri" data-a="brief" data-k="${esc(k)}">ملف المكالمة</button>
     <button class="btn t" data-a="lamha" data-k="${esc(k)}">لمحة بضغطة</button>
-    ${p.ph?`<a class="btn" href="tel:${esc(p.ph)}">اتصال</a>`:''}
+    ${p.ph?`<a class="btn" href="tel:${esc(p.ph)}">اتصال</a>`:''}${p.cph?`<a class="btn" href="tel:${esc(p.cph.replace(/[^+\d]/g,''))}">اتصل بالشركة ${esc(p.cph)}</a>`:''}${p.cem?`<a class="btn" href="mailto:${esc(p.cem)}">${esc(p.cem)}</a>`:''}
     ${p.em?`<a class="btn" href="mailto:${esc(p.em)}">إيميل</a>`:''}
     ${p.li?`<a class="btn" target="_blank" rel="noopener" href="${esc(p.li.startsWith('http')?p.li:'https://'+p.li)}">لينكدإن</a>`:`<a class="btn" target="_blank" rel="noopener" href="${liq(p)}">ابحث لينكدإن</a>`}
-    <a class="btn" target="_blank" rel="noopener" href="${gq((p.coa||p.co)+' الرقم الموحد تواصل')}">رقم الشركة</a>
+    ${p.cph?'':`<a class="btn" target="_blank" rel="noopener" href="${gq((p.coa||p.co)+' الرقم الموحد تواصل')}">ابحث رقم الشركة</a>`}
     ${p.src?`<a class="btn" target="_blank" rel="noopener" href="${esc(p.src)}">المصدر</a>`:''}
    </div>
    <div class="st">${['اتصلت','موعد','لاحقا','لا'].map(s=>`<button class="btn ${st===s?'on':''}" data-a="st" data-s="${s}" data-k="${esc(k)}">${s}</button>`).join('')}</div>
@@ -63,7 +63,7 @@ function draw(){
   const m=$('#main');let h='';
   if(tab==='today'){
     const top=P.filter(p=>p.jed).sort((a,b)=>b.sc-a.sc);
-    h=`<div class="sec"><h2>ابدأ اليوم من هنا</h2><div class="note">أسماء جدة ومكة مرتبة: المؤكد والأحدث أول. الخطوة: افتح «ملف المكالمة» ← اتصل على رقم الشركة واطلب مكتب الاسم ← إذا وصلت له استخدم سطر الافتتاح ← أرسل «لمحة بضغطة» واتساب أو إيميل ← احجز ٢٠ دقيقة<br><span style="color:var(--warn)">قائمة الاتصال المباشر اليوم بأرقام الهواتف في صفحة «احجز اجتماعات جدة» المنفصلة</span></div></div>`+people(top);
+    h=`<div class="sec"><h2>ابدأ اليوم من هنا</h2><div class="note">أسماء جدة ومكة مرتبة: المؤكد والأحدث أول. الخطوة: افتح «ملف المكالمة» ← اتصل على رقم الشركة واطلب مكتب الاسم ← إذا وصلت له استخدم سطر الافتتاح ← أرسل «لمحة بضغطة» واتساب أو إيميل ← احجز ٢٠ دقيقة<br><span style="color:var(--warn)">قائمة الاتصال المباشر اليوم بأرقام الهواتف: <a target="_blank" rel="noopener" href="https://kon-jeddah-today.vercel.app">اجتماعات جدة اليوم</a></span></div></div>`+people(top);
   }else if(['marketing','sales','investment','development','operations'].includes(tab)){
     h=people(P.filter(p=>p.p===tab&&p.list!=='women'),roleIntro(tab))+(P.some(p=>p.p===tab&&p.list==='women')?`<div class="sec" style="margin-top:12px"><h2>مديرات في نفس المنصب</h2></div><div class="grid">${apply(P.filter(p=>p.p===tab&&p.list==='women')).map(card).join('')}</div>`:'');
   }else if(tab==='women'){
@@ -104,7 +104,7 @@ function draw(){
     <h4>بوابات جماعية</h4><ul><li>غرفة جدة ولجانها ومجالسها (مركز خديجة بنت خويلد للسيدات)</li><li>معارض ومؤتمرات: Cityscape وFuture Hospitality Summit ومعرض جدة للتجميل وسوق العقار</li><li>جوائز Effie السعودية ومحكميها لمدراء التسويق</li><li>منتدى العمرة والزيارة لشركات العمرة</li></ul>
     <h4>المتابعة</h4><div class="note">يوم ١ رسالة إذن ← يوم ٤ متابعة بقيمة جديدة ← يوم ١٠ إغلاق لطيف. وقف فورا عند «لا»</div></div>`;
   }else if(tab==='lists'){
-    const L=[['قائمة الاتصال اليوم: 232 نشاط بدون موقع','https://kon-callnow.vercel.app'],['المكاتب الهندسية: 290 مكتب','https://kon-eng-leads.vercel.app'],['المطورين المتعثرة مبيعاتهم: 61 مطور','https://kon-stalled-devs.vercel.app'],['صناديق الريت مرتبة بالحاجة','https://kon-funds.vercel.app'],['الاتصال المؤسسي: 22 جهة','https://kon-comms.vercel.app'],['طلبات اعتماد وخمسات المفتوحة','https://kon-requests.vercel.app'],['أطلس: أول 10 مطورين','https://kon-atlas-outreach.vercel.app'],['لمحة كُن: صانع التقرير','https://kon-lamha.vercel.app'],['عرض الشركات والصناديق','https://kon-offer.vercel.app'],['أول حملة مدفوعة','https://kon-campaign.vercel.app']];
+    const L=[['قائمة الاتصال اليوم: 232 نشاط بدون موقع','https://kon-callnow.vercel.app'],['المكاتب الهندسية: 290 مكتب','https://kon-eng-leads.vercel.app'],['المطورين المتعثرة مبيعاتهم: 61 مطور','https://kon-stalled-devs.vercel.app'],['صناديق الريت مرتبة بالحاجة','https://kon-funds.vercel.app'],['الاتصال المؤسسي: 22 جهة','https://kon-comms.vercel.app'],['طلبات اعتماد وخمسات المفتوحة','https://kon-requests.vercel.app'],['أطلس: أول 10 مطورين','https://kon-atlas-outreach.vercel.app'],['اجتماعات جدة اليوم: 58 شركة بأرقامها','https://kon-jeddah-today.vercel.app'],['لمحة كُن: صانع التقرير','https://kon-lamha.vercel.app'],['عرض الشركات والصناديق','https://kon-offer.vercel.app'],['أول حملة مدفوعة','https://kon-campaign.vercel.app']];
     h=`<div class="sec"><h2>قوائمنا الجاهزة</h2><div class="note">كل القوائم اللي بنيناها في مكان واحد</div><ul>${L.map(([a,b])=>`<li><a target="_blank" rel="noopener" href="${b}">${a}</a></li>`).join('')}</ul></div>`;
   }else{h=people(P)}
   m.innerHTML=h;
@@ -121,7 +121,7 @@ function brief(p){
    <h4>كيف يفكر</h4><div class="note">${r.thinks}</div>
    <h4>أوجاعه المتوقعة</h4><ul>${r.pains.slice(0,4).map(x=>`<li>${x}</li>`).join('')}${sec[1]?`<li><b>قطاعه:</b> ${sec[1]}</li>`:''}</ul>
    <h4>حلنا الأنسب</h4><ul><li><b>للقطاع:</b> ${sec[2]}</li>${r.kon.slice(0,3).map(([a,b])=>`<li><b>${a}</b>: ${b}</li>`).join('')}</ul>
-   <h4>الطريق إليه</h4><ol><li>رقم الشركة واطلب مكتبه بالاسم <a target="_blank" rel="noopener" href="${gq((p.coa||p.co)+' الرقم الموحد')}">ابحث الرقم</a></li><li>${p.li?`<a target="_blank" rel="noopener" href="${esc(p.li.startsWith('http')?p.li:'https://'+p.li)}">لينكدإن الشخصي</a>`:`<a target="_blank" rel="noopener" href="${liq(p)}">ابحث عنه في لينكدإن</a>`}</li><li>إيميل القسم باسمه في العنوان${p.em?`: <a href="mailto:${esc(p.em)}">${esc(p.em)}</a>`:''}</li></ol>
+   <h4>الطريق إليه</h4><ol><li>رقم الشركة واطلب مكتبه بالاسم ${p.cph?`<a href="tel:${esc(p.cph.replace(/[^+\d]/g,''))}"><b>${esc(p.cph)}</b></a> ${p.cok?'(من مصدر رسمي)':'(من دليل: تأكد)'} `:''}${p.cem?`· <a href="mailto:${esc(p.cem)}">${esc(p.cem)}</a> `:''}<a target="_blank" rel="noopener" href="${gq((p.coa||p.co)+' الرقم الموحد')}">ابحث الرقم</a></li><li>${p.li?`<a target="_blank" rel="noopener" href="${esc(p.li.startsWith('http')?p.li:'https://'+p.li)}">لينكدإن الشخصي</a>`:`<a target="_blank" rel="noopener" href="${liq(p)}">ابحث عنه في لينكدإن</a>`}</li><li>إيميل القسم باسمه في العنوان${p.em?`: <a href="mailto:${esc(p.em)}">${esc(p.em)}</a>`:''}</li></ol>
    ${blk('افتتاح المكالمة',fill(r.call,p))}
    ${blk('واتساب (رسالة إذن)',wa)}
    ${blk('إيميل',`العنوان: ${fill(em.s,p)}\n\n${fill(em.b,p)}`)}
