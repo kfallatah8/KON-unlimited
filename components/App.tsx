@@ -51,7 +51,7 @@ export default function App() {
         {tab === "about" && <About />}
       </main>
       <nav className="tabbar">
-        {(["today", "studio", "clients", "projects", "billing"] as Tab[]).map((k) => (
+        {(["today", "studio", "clients", "projects", "review", "billing"] as Tab[]).map((k) => (
           <button key={k} className={tab === k ? "on" : ""} onClick={() => go(k)}><Icon k={k} />{LABEL[k]}</button>
         ))}
       </nav>

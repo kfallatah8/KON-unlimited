@@ -31,6 +31,7 @@ async function upload(file: File): Promise<Up> {
   return { url: j.url, type: j.type, preview: j.type === "application/pdf" ? "" : URL.createObjectURL(blob) };
 }
 
+const SAMPLE = "https://nz7sg5yuhjnbxhhw.public.blob.vercel-storage.com/inputs/samples/sample-rezy2O9jPR10PqbzubRg9W6MQ5z5ex.png";
 const STEP = ["المادة", "قراءة المنتج", "الأفكار", "الإنتاج"];
 
 export default function Studio({ db, save, notify, clientId: initialClient }: Props) {
@@ -130,7 +131,7 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
         notify("الفيديو جاهز"); refreshSpend(); return;
       }
       if (r.state === "error" || Date.now() - t0 > 16 * 60e3) {
-        setShots((p) => ({ ...p, [key]: { ...p[key], video: { status: "error", err: "تعذر إنتاج الفيديو. جرب جودة أخرى" } } })); return;
+        setShots((p) => ({ ...p, [key]: { ...p[key], video: { status: "error", err: r.message === "رصيد التوليد انتهى" ? "رصيد التوليد انتهى. اشحن الرصيد" : "تعذر إنتاج الفيديو. جرب جودة أخرى" } } })); return;
       }
       setTimeout(tick, 6000);
     };
@@ -168,6 +169,7 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
               <b>صورة المنتج</b><div className="muted" style={{ fontSize: 13 }}>العبوة أو الكرتون أو المنتج نفسه. حتى 4 صور من زوايا مختلفة</div>
               <input ref={pIn} hidden type="file" accept="image/*" multiple onChange={(e) => addFiles(e.target.files, "product")} />
             </div>
+            {!product.length && <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={() => { setProduct([{ url: SAMPLE, type: "image/png", preview: SAMPLE }]); setBrandName("AMBAR"); setSector("perfume"); setNotes("عود كمبودي وورد طائفي. الإطلاق الخميس القادم"); }}>ما عندك صورة؟ جرب بعطر تجريبي</button>}
             {!!product.length && <div className="thumbs">{product.map((p) => <img key={p.url} src={p.preview || p.url} alt="" />)}<button className="btn ghost sm" onClick={() => setProduct([])}>مسح</button></div>}
           </div>
           <div>

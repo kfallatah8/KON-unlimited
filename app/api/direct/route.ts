@@ -1,6 +1,6 @@
 import { generateText, Output } from "ai";
 import { isAuthed, deny } from "@/lib/auth";
-import { guard, record } from "@/lib/ledger";
+import { guard, record, friendly } from "@/lib/ledger";
 import { BriefSchema, DIRECTOR_SYSTEM, directorPrompt, BRIEF_USD, SECTORS, GOALS, type Sector, type Goal } from "@/lib/doctrine";
 
 export const maxDuration = 300;
@@ -19,11 +19,11 @@ export async function POST(req: Request) {
   if (blocked) return blocked;
 
   const content: any[] = [];
-  product.forEach((u, i) => content.push({ type: "text", text: `PRODUCT PHOTO ${i + 1}:` }, { type: "image", image: new URL(u) }));
+  product.forEach((u, i) => content.push({ type: "text", text: `PRODUCT PHOTO ${i + 1}:` }, { type: "file", data: new URL(u), mediaType: "image" }));
   brand.forEach((x, i) => {
     content.push({ type: "text", text: `BRAND FILE ${i + 1}:` });
     if (x.type === "application/pdf") content.push({ type: "file", data: new URL(x.url), mediaType: "application/pdf" });
-    else content.push({ type: "image", image: new URL(x.url) });
+    else content.push({ type: "file", data: new URL(x.url), mediaType: "image" });
   });
   content.push({
     type: "text",
@@ -47,6 +47,6 @@ export async function POST(req: Request) {
     return Response.json({ brief: r.output, usd });
   } catch (e: any) {
     console.error("direct failed", e?.message);
-    return Response.json({ error: "تعذر قراءة المنتج الآن. جرب صورة أوضح أو أعد المحاولة" }, { status: 502 });
+    return Response.json(friendly(e, "تعذر قراءة المنتج الآن. جرب صورة أوضح أو أعد المحاولة"), { status: 502 });
   }
 }

@@ -53,7 +53,7 @@ export async function POST(req: Request) {
       await mark(id, "done", { url: blob.url, tier, usd: est });
     } catch (e: any) {
       console.error("video failed", tier, e?.message);
-      await mark(id, "error", { message: String(e?.message || e).slice(0, 300) });
+      await mark(id, "error", { message: /credit|Token Pass|balance/i.test(String(e?.message)) ? "رصيد التوليد انتهى" : String(e?.message || e).slice(0, 200) });
     }
   });
   return Response.json({ id, est });

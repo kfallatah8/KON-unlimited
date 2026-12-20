@@ -36,3 +36,9 @@ export async function record(kind: string, usd: number, meta: Record<string, unk
     access: "public", addRandomSuffix: true, contentType: "application/json",
   });
 }
+
+export function friendly(e: unknown, fallback: string) {
+  const m = String((e as any)?.message || e || "");
+  if (/credit|Token Pass|insufficient|balance|402/i.test(m)) return { error: "رصيد التوليد في Vercel AI Gateway انتهى. اشحن الرصيد ثم أعد المحاولة", code: "credit" };
+  return { error: fallback };
+}

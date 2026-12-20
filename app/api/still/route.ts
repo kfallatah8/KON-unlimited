@@ -1,7 +1,7 @@
 import { generateText, generateImage } from "ai";
 import { put } from "@vercel/blob";
 import { isAuthed, deny } from "@/lib/auth";
-import { guard, record } from "@/lib/ledger";
+import { guard, record, friendly } from "@/lib/ledger";
 import { stillPrompt, STILL_TIERS, type StillTier } from "@/lib/doctrine";
 
 export const maxDuration = 300;
@@ -13,7 +13,7 @@ async function viaNanoBananaPro(prompt: string, refs: string[], aspect: string, 
     messages: [{
       role: "user",
       content: [
-        ...refs.map((u) => ({ type: "image" as const, image: new URL(u) })),
+        ...refs.map((u) => ({ type: "file" as const, data: new URL(u), mediaType: "image" })),
         { type: "text" as const, text: prompt },
       ],
     }],
@@ -41,7 +41,9 @@ export async function POST(req: Request) {
   if (b.sample && typeof b.sample === "string") {
     const blocked0 = await guard(0.14);
     if (blocked0) return blocked0;
-    const out0 = await viaNanoBananaPro(String(b.sample).slice(0, 1500), [], "4:5", "2K");
+    let out0;
+    try { out0 = await viaNanoBananaPro(String(b.sample).slice(0, 1500), [], "4:5", "2K"); }
+    catch (e) { return Response.json(friendly(e, "تعذر تجهيز المنتج التجريبي"), { status: 502 }); }
     const bl = await put(`inputs/samples/sample.png`, Buffer.from(out0.bytes), { access: "public", addRandomSuffix: true, contentType: out0.type });
     await record("sample", 0.14);
     return Response.json({ url: bl.url });
@@ -54,15 +56,15 @@ export async function POST(req: Request) {
   if (blocked) return blocked;
 
   const prompt = stillPrompt(String(b.lock || ""), String(b.world || ""), b.shot, b.palette);
-  let out: { bytes: Uint8Array; type: string } | null = null, engine = "nano-banana-pro";
+  let out: { bytes: Uint8Array; type: string } | null = null, engine = "nano-banana-pro", lastErr: unknown;
   try {
     out = await viaNanoBananaPro(prompt, refs, aspect, size);
   } catch (e: any) {
     console.error("nano banana failed, falling back", e?.message);
     try { out = await viaGptImage(prompt, refs, aspect); engine = "gpt-image-2"; }
-    catch (e2: any) { console.error("gpt-image failed", e2?.message); }
+    catch (e2: any) { lastErr = e2; console.error("gpt-image failed", e2?.message); }
   }
-  if (!out) return Response.json({ error: "تعذر إنتاج الصورة. أعد المحاولة" }, { status: 502 });
+  if (!out) return Response.json(friendly(lastErr, "تعذر إنتاج الصورة. أعد المحاولة"), { status: 502 });
   const ext = out.type.includes("png") ? "png" : out.type.includes("webp") ? "webp" : "jpg";
   const blob = await put(`stills/${new Date().toISOString().slice(0, 10)}/still.${ext}`, Buffer.from(out.bytes), {
     access: "public", addRandomSuffix: true, contentType: out.type,

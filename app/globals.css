@@ -60,7 +60,7 @@ textarea.in{min-height:84px;resize:vertical}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .card.flat{background:transparent}
-.kpi .n{font-size:28px;font-weight:300;letter-spacing:-.02em}
+.kpi .n{font-size:clamp(20px,5.4vw,28px);white-space:nowrap;font-weight:300;letter-spacing:-.02em}
 .kpi .l{font-size:13px;color:var(--mute)}
 .row{display:flex;align-items:center;gap:10px}
 .between{justify-content:space-between}
@@ -136,7 +136,7 @@ table.t th{color:var(--mute);font-weight:500;font-size:13px}
   .main{padding:18px 14px 110px}
   .g2{grid-template-columns:1fr}
   .tabbar{display:flex;position:fixed;bottom:0;inset-inline:0;background:#0b0c0dee;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around}
-  .tabbar button{background:none;border:0;display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--dim);padding:4px 6px;min-width:52px}
+  .tabbar button{background:none;border:0;display:grid;justify-items:center;gap:2px;font-size:10.5px;color:var(--dim);padding:4px 2px;min-width:0;flex:1}
   .tabbar button.on{color:var(--gold2)}
   .tabbar svg{width:20px;height:20px}
   .shots{gap:8px}
