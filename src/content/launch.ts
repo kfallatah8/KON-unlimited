@@ -1,4 +1,5 @@
 import { SHIELD_NAME } from './shieldName'
+import { clear } from './clear'
 // Official launch copy (branch kon-launch-a / kon-launch-b): solution doors, the solution pages,
 // the team, and the founder's current role. White dialect, short lines, benefits before features,
 // no Arabic full stop at the end of display lines. Nothing here promises a feature KON doesn't
@@ -94,22 +95,12 @@ export interface LaunchCopy {
 }
 
 const ar: LaunchCopy = {
-  doorsK: 'ادخل من بابك',
+  doorsK: clear.ar.doors.k,
   mindK: 'القراءة النفسية',
-  doorsTitle: 'كل قطاع له قراءته',
-  doorsLede: 'اختر الباب اللي يشبه يومك',
+  doorsTitle: clear.ar.doors.title,
+  doorsLede: clear.ar.doors.lede,
   doorsNav: 'الحلول',
-  nav: [
-    { href: '#philosophy', label: 'فلسفتنا' },
-    { href: '#protection', label: SHIELD_NAME.ar.name },
-    { href: '#approach', label: 'طريقتنا' },
-    { href: '#work', label: 'أعمالنا' },
-    { href: '#innovations', label: 'ابتكاراتنا' },
-    { href: '#team', label: 'الفريق' },
-    { href: '#talent', label: 'المواهب' },
-    { href: '#offer', label: 'العمل معنا' },
-    { href: '#founder', label: 'المؤسس' },
-  ],
+  nav: clear.ar.nav,
   more: [
     { href: '#/talent', label: 'المواهب' },
     { href: '#/work', label: 'كل الأعمال' },
@@ -976,22 +967,12 @@ const ar: LaunchCopy = {
 }
 
 const en: LaunchCopy = {
-  doorsK: 'Find your door',
+  doorsK: clear.en.doors.k,
   mindK: 'The human reading',
-  doorsTitle: 'Every sector has its own reading',
-  doorsLede: 'Pick the door that looks like your day',
+  doorsTitle: clear.en.doors.title,
+  doorsLede: clear.en.doors.lede,
   doorsNav: 'Solutions',
-  nav: [
-    { href: '#philosophy', label: 'Philosophy' },
-    { href: '#protection', label: SHIELD_NAME.en.name },
-    { href: '#approach', label: 'Approach' },
-    { href: '#work', label: 'Work' },
-    { href: '#innovations', label: 'Innovations' },
-    { href: '#team', label: 'Team' },
-    { href: '#talent', label: 'Talent' },
-    { href: '#offer', label: 'Work with us' },
-    { href: '#founder', label: 'Founder' },
-  ],
+  nav: clear.en.nav,
   more: [
     { href: '#/talent', label: 'Talent' },
     { href: '#/work', label: 'All work' },

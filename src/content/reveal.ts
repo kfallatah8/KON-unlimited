@@ -3,6 +3,8 @@
 // founder's words come from site.ts unchanged; only the framing around them is new here.
 // White dialect, short lines, no full stop at the end of display lines.
 
+import { clear } from './clear'
+
 export interface RevealPlace {
   id: string
   label: string
@@ -51,9 +53,9 @@ export interface RevealCopy {
 
 const ar: RevealCopy = {
   hero: {
-    kicker: 'القراءة الثانية لمشروعك',
-    title: ['مو كل قيمة', 'تبان من أول نظرة'],
-    sub: 'تشتغل أكثر، والنتيجة ما تشبه تعبك؟ الجواب غالبًا قدّامك، ويبي له قراءة ثانية',
+    kicker: clear.ar.hero.kicker,
+    title: clear.ar.hero.title,
+    sub: clear.ar.hero.sub,
     cta: 'احجز جلستك المجانية',
     micro: '30 دقيقة · مجانًا · وبلا أي التزام',
     hintPointer: 'حرّك المؤشر على الحجر',
@@ -61,7 +63,7 @@ const ar: RevealCopy = {
     turnHintTouch: 'المس الألماسة ولفّها بإصبعك',
     hintTouch: 'حرّك إصبعك على الحجر',
     hintDone: 'كانت هنا من البداية',
-    scroll: 'انزل',
+    scroll: clear.ar.hero.cue,
     gemLabel: 'حجر فحم يتكشّف عن ألماسة كلما حرّكته',
   },
   proof: [
@@ -109,9 +111,9 @@ const ar: RevealCopy = {
 
 const en: RevealCopy = {
   hero: {
-    kicker: 'A second reading of your business',
-    title: ['Not all value', 'shows at first glance'],
-    sub: 'Working harder, and the results don\'t reflect it? The answer is usually in front of you. It needs a second reading',
+    kicker: clear.en.hero.kicker,
+    title: clear.en.hero.title,
+    sub: clear.en.hero.sub,
     cta: 'Book your free diagnosis',
     micro: '30 minutes · Free · No commitment',
     hintPointer: 'Move your cursor over the stone',
@@ -119,7 +121,7 @@ const en: RevealCopy = {
     turnHintTouch: 'Touch the diamond and turn it',
     hintTouch: 'Run your finger over the stone',
     hintDone: 'It was there all along',
-    scroll: 'Scroll',
+    scroll: clear.en.hero.cue,
     gemLabel: 'A piece of coal that turns into a diamond as you move it',
   },
   proof: [

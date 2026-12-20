@@ -1,5 +1,6 @@
 import { lazy, startTransition, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { KonPhilosophy, KonInnovations, KonShield } from './components/Philosophy'
+import { KonInnovations } from './components/Philosophy'
+import { ClearBrief, ClearLike, ClearSigns, ClearWhat, ClearHow, ClearExample, ClearFaq } from './components/Clear'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContent } from './content/useContent'
@@ -26,7 +27,7 @@ import { DoorPage, DoorsMenu, RevealDoors, Team, useLaunch, DOOR_IDS } from './c
 import { EDITION } from './edition'
 import { COAL_GEM } from './liveGem'
 import type { DoorId } from './content/launch'
-import { RevealFinale, RevealFounder, RevealLens, RevealMethod, RevealTalent, RevealWork, useRv } from './components/RevealHome'
+import { RevealFinale, RevealFounder, RevealWork, useRv } from './components/RevealHome'
 import { Offer as KonOffer } from './components/Offer'
 import { KonMark } from './components/KonMark'
 import { SafeBoundary } from './components/SafeBoundary'
@@ -1196,20 +1197,22 @@ export default function App() {
         ) : (
           <>
             <RevealHero />
-            <RevealLens />
-            <RevealDoors />
+            {/* kon-clear: the home explains KON in plain steps before anything poetic */}
+            <ClearBrief />
+            <ClearLike />
             {staged && (
               <>
-                <KonPhilosophy />
-                <KonShield />
-                <RevealMethod />
-                {/* round 34: the proof strip repeated the case numbers right below it; the cases carry them now */}
+                <ClearSigns />
+                <ClearWhat />
+                <ClearHow />
+                <ClearExample />
+                <RevealDoors />
                 <RevealWork />
                 <KonInnovations />
                 <Team />
-                <RevealTalent />
                 <KonOffer />
                 <RevealFounder />
+                <ClearFaq />
                 <Start />
                 {EDITION === 'b' && <RevealFinale />}
               </>
