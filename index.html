@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#010D0F">
+<title>استوديو فلو كُن · Google Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#010D0F;--deep:#04181B;--card:#071F23;--line:rgba(168,245,234,.12);--teal:#12A596;--hi:#5FE3D2;--aqua:#A8F5EA;--gold:#D6C08F;--ink:#E9F3F1;--mute:#8FA9A5;--r:14px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--abyss);color:var(--ink);font:400 16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--hi)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.top{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+header.top .bg{position:absolute;inset:0;background:url(hero/kon-clouds-16x9.jpg) center 70%/cover;opacity:.55}
+header.top .wrap{position:relative;padding:56px 20px 40px}
+.kick{color:var(--gold);font-size:13px;letter-spacing:.02em;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.kick:before{content:"";width:28px;height:1px;background:var(--gold);opacity:.7}
+h1{font-weight:600;font-size:clamp(28px,5.4vw,44px);line-height:1.25;margin:0 0 14px}
+.lede{color:#c8dbd8;max-width:640px;margin:0}
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(1,13,15,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding-top:0;padding-bottom:0}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{color:var(--mute);text-decoration:none;white-space:nowrap;padding:14px 0;font-size:14.5px;border-bottom:1px solid transparent}
+nav.tabs a.on{color:var(--ink);border-bottom-color:var(--gold)}
+section{padding:46px 0 10px;scroll-margin-top:52px}
+h2{font-size:clamp(22px,3.6vw,30px);font-weight:600;margin:0 0 8px;line-height:1.35}
+h3{font-size:18.5px;font-weight:600;margin:28px 0 8px}
+.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h4{margin:0 0 6px;font-size:16.5px;font-weight:600}
+.card p{margin:0;color:#c3d6d3;font-size:15px}
+.num{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:12.5px;letter-spacing:.06em}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 46px 18px 0;border-right:1px solid var(--line);margin-right:14px}
+ol.steps>li:last-child{border-right-color:transparent}
+ol.steps>li:before{content:counter(s);position:absolute;right:-15px;top:0;width:29px;height:29px;border-radius:50%;background:var(--abyss);border:1px solid var(--gold);color:var(--gold);font:500 13px/27px "IBM Plex Mono";text-align:center}
+ol.steps b{color:var(--ink);font-weight:600}
+ol.steps li p{margin:2px 0 0;color:#c3d6d3}
+.k{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:13px;direction:ltr;background:rgba(95,227,210,.08);border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--aqua);white-space:nowrap}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.frames figure{margin:0}
+.frames img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#000}
+.frames figcaption{font-size:13px;color:var(--mute);margin-top:6px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.frames .tall{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.dl{font-size:13px;text-decoration:none;color:var(--hi)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:999px;padding:9px 18px;font:500 14.5px "IBM Plex Sans Arabic";text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--gold);color:var(--abyss)}
+.prompt{background:#031316;border:1px solid var(--line);border-radius:var(--r);margin:12px 0 18px;overflow:hidden}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.prompt .ph strong{font-weight:600;font-size:15.5px}
+.prompt .meta{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0}
+.prompt .meta span{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.prompt pre{margin:0;padding:12px 14px 14px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font:400 13.6px/1.65 "IBM Plex Mono",monospace;color:#d8ecea}
+.prompt .why{padding:0 14px 14px;color:var(--mute);font-size:14px}
+.copy{border:1px solid var(--line);background:rgba(95,227,210,.06);color:var(--aqua);border-radius:8px;padding:5px 12px;font:500 13px "IBM Plex Sans Arabic";cursor:pointer}
+.copy.ok{color:var(--abyss);background:var(--hi)}
+.note{border-right:2px solid var(--gold);padding:4px 14px;color:#d9cfb5;background:rgba(214,192,143,.05);border-radius:0 0 0 0;margin:16px 0}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:10px 0 4px}
+.flow div{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.flow div b{display:block;font-weight:600;font-size:14.5px}
+.flow div span{color:var(--mute);font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td b{font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.sector{display:flex;gap:8px;margin:6px 0 4px;flex-wrap:wrap}
+.sector button{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:7px 16px;font:500 14.5px "IBM Plex Sans Arabic";cursor:pointer}
+.sector button.on{border-color:var(--gold);color:var(--gold)}
+.tester{display:grid;gap:12px}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.stage.tall{aspect-ratio:9/16;max-height:70vh;margin:0 auto}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity var(--xf,.8s) linear}
+.stage .hint{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row label{font-size:14px;color:var(--mute)}
+input[type=range]{accent-color:var(--gold)}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 40px;color:var(--mute);font-size:13.5px}
+.small{font-size:13.5px;color:var(--mute)}
+.pill{display:inline-block;font-size:12px;color:var(--gold);border:1px solid rgba(214,192,143,.4);border-radius:999px;padding:0 9px;margin-inline-start:6px;vertical-align:middle}
+.msg{background:#031316;border:1px solid var(--line);border-radius:var(--r);padding:14px;white-space:pre-wrap;font-size:15px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kick">استوديو فلو كُن · دليل عمل لـ Google Flow</p>
+    <h1>خلفية الموقع المتحركة<br>وأفلام منتجات للعلامات</h1>
+    <p class="lede">كل اللي تحتاجه عشان تطلع الشغل بنفسك من حسابك في Google Flow: الصور اللي تبدأ منها، الأوامر جاهزة للنسخ، الخطوات بالترتيب، والتكلفة. بعدها ترسل لي المقاطع وأنا أركبها في الموقع</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="أقسام الصفحة"><div class="wrap">
+  <a href="#start" class="on">ابدأ هنا</a>
+  <a href="#hero">خلفية الموقع</a>
+  <a href="#films">أفلام المنتجات</a>
+  <a href="#cost">الرصيد والتكلفة</a>
+  <a href="#after">بعد التحميل</a>
+  <a href="#tester">جرب اللوب</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= START ================= -->
+<section id="start">
+  <h2>ابدأ هنا</h2>
+  <p class="sub">ست قواعد تختصر عليك نص الرصيد. راجعتها على صفحات مساعدة Google Flow اليوم ٢٠ ديسمبر ٢٠٢٦</p>
+  <div class="grid g2">
+    <div class="card"><span class="num">01</span><h4>اشتغل من الكمبيوتر</h4><p>ميزة البداية والنهاية (Frames to Video) متاحة الآن في فلو على الويب فقط. افتح <a href="https://labs.google/flow" target="_blank" rel="noopener">labs.google/flow</a> من المتصفح</p></div>
+    <div class="card"><span class="num">02</span><h4>ابدأ من صورة مو من كلام</h4><p>لما تعطيه صورة البداية يحافظ على الشكل والألوان والزاوية. الكلام وحده يعطيك شيء جميل بس مو حقك</p></div>
+    <div class="card"><span class="num">03</span><h4>جرب رخيص وصدّر غالي</h4><p>جرب بدقة 360p (ثلث السعر) واطلب نسختين أو أربع. الأحسن فيها ترفعه لـ 1080p مجانا لأي مقطع لحد ١٠ ثواني إذا عندك اشتراك</p></div>
+    <div class="card"><span class="num">04</span><h4>اكتب الأمر بالإنجليزي</h4><p>قوقل نفسها تنصح بالإنجليزي للجودة. الأوامر تحت جاهزة وتنسخها بضغطة. حركة وحدة لكل مقطع</p></div>
+    <div class="card"><span class="num">05</span><h4>الكتابة العربية والشعار بعدين</h4><p>الذكاء الاصطناعي يخرب الحروف العربية. أي نص أو شعار نضيفه في المونتاج أو في مرسم كُن، مو في فلو</p></div>
+    <div class="card"><span class="num">06</span><h4>وقت الزحمة</h4><p>بدون اشتراك ممكن يوقف توليد الفيديو من ٥ لـ ٨ المسا بتوقيت الرياض. اشتغل الصبح أو بعد العشا</p></div>
+  </div>
+
+  <h3>النموذج اللي تختاره</h3>
+  <div class="tbl"><table>
+    <tr><th>النموذج</th><th>متى تستخدمه</th><th>الطول والدقة</th><th>الرصيد</th></tr>
+    <tr><td><b>Omni Flash 1.2</b><span class="pill">الأساسي</span></td><td>كل شيء هنا: أعلى جودة وثبات، ويقبل التمديد والرفع لـ 1080p</td><td>٣ لـ ١٠ ثواني مجانا، لحد ١٥ بالاشتراك · 360p أو 720p</td><td>360p: ١ لكل ثانية<br>720p: ٣ لكل ثانية</td></tr>
+    <tr><td><b>Veo 3.1 Lite</b></td><td>بديل رخيص ومضمون بصورة بداية ونهاية</td><td>٤ أو ٦ أو ٨ ثواني · 720p</td><td>١٠ للمقطع (٥ مع Ultra)</td></tr>
+    <tr><td><b>Nano Banana 3</b></td><td>تنظيف صورة البداية قبل التحريك، وصور المنتج</td><td>صور 1K أو 2K · لحد ١٤ صورة مرجع</td><td>من حصة الصور اليومية</td></tr>
+  </table></div>
+  <p class="small">ملاحظة: قوقل تغير الأسماء والأسعار كثير. قبل التوليد اضغط إعدادات صندوق الأمر وتأكد من النموذج والدقة والتكلفة</p>
+</section>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <h2>خلفية الموقع: الفحم اللي يصير ألماس، وبحر الغيوم</h2>
+  <p class="sub">الصور تحت مأخوذة من الموقع الحي نفسه، نفس الحجر ونفس الغيوم ونفس الألوان. ارفعها في فلو كصورة بداية ونهاية وتطلع لك حركة تشبه الموقع بالضبط</p>
+
+  <h3>الفكرة: ثلاث مقاطع تشتغل مثل الحجر الحي</h3>
+  <div class="flow">
+    <div><b>١ · الفحم ينتظر</b><span>لوب ٨ ثواني، الشقوق التيل تنبض بهدوء. يشتغل لين يلمس الزائر الشاشة أو ينزل</span></div>
+    <div><b>٢ · الكشف</b><span>مقطع ٦ ثواني مرة وحدة: القشرة تحترق وينكشف الألماس</span></div>
+    <div><b>٣ · الألماس</b><span>لوب ٨ ثواني، الضوء يمشي على الأوجه. يبقى بعد الكشف</span></div>
+    <div><b>٤ · الغيوم</b><span>لوب ١٠ ثواني خلف كل شيء، بديل للصورة الثابتة اليوم</span></div>
+  </div>
+  <div class="note">ليش يستاهل: على الآيفون اشتكيت إن الحجر يعلّق. المقطع المصور يمشي ناعم على أي جوال حتى بوضع توفير الطاقة، ونخلي الحجر الحي للكمبيوتر اللي يتحمله. ونفس القصة تبقى: الزائر هو اللي يكشف القيمة</div>
+
+  <h3>صور البداية</h3>
+  <p class="small">اضغط الصورة أو «تحميل» عشان تاخذ النسخة الكاملة بجودة عالية. العريضة للكمبيوتر والطويلة للجوال</p>
+  <div class="frames">
+    <figure><a href="hero/kon-coal-16x9.png" download><img src="hero/kon-coal-16x9.jpg" alt="الحجر فحم بشقوق تيل" loading="lazy"></a><figcaption>فحم · عريض <a class="dl" href="hero/kon-coal-16x9.png" download>تحميل</a></figcaption></figure>
+    <figure><a href="hero/kon-diamond-16x9.png" download><img src="hero/kon-diamond-16x9.jpg" alt="الحجر ألماس" loading="lazy"></a><figcaption>ألماس · عريض <a class="dl" href="hero/kon-diamond-16x9.png" download>تحميل</a></figcaption></figure>
+    <figure><a href="hero/kon-clouds-16x9.png" download><img src="hero/kon-clouds-16x9.jpg" alt="بحر الغيوم" loading="lazy"></a><figcaption>غيوم · عريض <a class="dl" href="hero/kon-clouds-16x9.png" download>تحميل</a></figcaption></figure>
+  </div>
+  <div class="frames" style="margin-top:10px">
+    <figure><a href="hero/kon-coal-9x16.png" download><img src="hero/kon-coal-9x16.jpg" alt="فحم للجوال" loading="lazy"></a><figcaption>فحم · جوال <a class="dl" href="hero/kon-coal-9x16.png" download>تحميل</a></figcaption></figure>
+    <figure><a href="hero/kon-diamond-9x16.png" download><img src="hero/kon-diamond-9x16.jpg" alt="ألماس للجوال" loading="lazy"></a><figcaption>ألماس · جوال <a class="dl" href="hero/kon-diamond-9x16.png" download>تحميل</a></figcaption></figure>
+    <figure><a href="hero/kon-clouds-9x16.png" download><img src="hero/kon-clouds-9x16.jpg" alt="غيوم للجوال" loading="lazy"></a><figcaption>غيوم · جوال <a class="dl" href="hero/kon-clouds-9x16.png" download>تحميل</a></figcaption></figure>
+  </div>
+  <p style="margin-top:14px"><a class="btn" href="kon-flow-hero-frames.zip" download>تحميل الست صور مرة وحدة (zip)</a></p>
+
+  <h3>الخطوات في فلو</h3>
+  <ol class="steps">
+    <li><b>افتح مشروع جديد</b> سمّه <span class="k">KON Hero</span> وارفع الست صور فيه</li>
+    <li><b>نظّف الصورة أول (اختياري بس يفرق)</b><p>الصور مرسومة بالمتصفح فحواف الأوجه فيها خشونة بسيطة. اختر Image ثم Nano Banana 3، اسحب صورة الفحم وانسخ أمر «تنظيف صورة البداية» تحت. سوّ نفس الشي للألماس. الغيوم ما تحتاج</p></li>
+    <li><b>اختر Video ثم Frames</b><p>النموذج Omni Flash 1.2، النسبة 16:9، الطول ٨ ثواني (الغيوم ١٠)، الدقة 360p، عدد النتائج ٢ أو ٤</p></li>
+    <li><b>للّوب: نفس الصورة في البداية والنهاية</b><p>اسحب الصورة على «Add start frame» واسحب نفسها على «Add end frame». هذا اللي يخلي آخر لقطة ترجع لأول لقطة. للكشف فقط: البداية فحم والنهاية ألماس</p></li>
+    <li><b>الصق الأمر واضغط Generate</b><p>اختر الأحسن. إذا الحجر تحرك من مكانه أو كبر، أعد نفس الأمر، لا تعدله كثير</p></li>
+    <li><b>ارفع الأحسن لـ 1080p</b><p>من المقطع اختر Upscale إلى 1080p (مجانا لحد ١٠ ثواني بالاشتراك). إذا طلع ناعم زيادة، أعد نفس المقطع بدقة 720p ثم ارفعه</p></li>
+    <li><b>كرر للجوال</b><p>نفس الخطوات بالصور الطويلة ونسبة 9:16</p></li>
+    <li><b>حمّل وأرسل لي</b><p>من القائمة اختر Download واختر أعلى دقة. ارفع الملفات هنا في المحادثة وأنا أسوي الباقي (تحت في «بعد التحميل»)</p></li>
+  </ol>
+
+  <h3>الأوامر</h3>
+  <div id="heroPrompts"></div>
+</section>
+
+<!-- ================= FILMS ================= -->
+<section id="films">
+  <h2>أفلام منتجات ٦ لـ ١٥ ثانية للعلامات</h2>
+  <p class="sub">عينة مجانية لكل علامة من <a href="https://kon-ai-ads.vercel.app" target="_blank" rel="noopener">قائمة العلامات</a>، تنرسل لهم هم بس كفكرة، ومنها يبدأ الطلب المدفوع في مرسم كُن. ابدأ بالفئة A، الحلويات والعطور والقهوة أعلى درجة</p>
+
+  <h3>الطريقة لكل علامة (٢٠ دقيقة تقريبا)</h3>
+  <ol class="steps">
+    <li><b>خذ أحسن صورة لمنتجهم</b><p>من انستقرامهم أو موقعهم. منتج واحد مشهور عندهم، العلبة أو الكوب أو الزجاجة واضحة</p></li>
+    <li><b>سوّ صورة البطل في Nano Banana 3</b><p>ارفع صورة المنتج كمرجع وانسخ أمر الصورة للوصفة اللي اخترتها. النسبة 9:16 للريلز والسناب والتيك توك. اطلب ٤ وخذ اللي الملصق فيه سليم</p></li>
+    <li><b>حرّكها في Video ثم Frames</b><p>صورة البطل في البداية بس، بدون نهاية. Omni Flash 1.2، ٨ ثواني، 360p، نتيجتين. إذا المنتج تغير شكله استخدم Ingredients بدل Frames وارفع صورة المنتج على خلفية سادة</p></li>
+    <li><b>ارفع الأحسن لـ 1080p وحمّله</b></li>
+    <li><b>للفيلم ١٥ ثانية</b><p>سوّ ٣ لقطات من نفس الوصفة، وفي Scenebuilder رتبها وقص البداية والنهاية ثم Download للمشهد كامل</p></li>
+    <li><b>أضف الشعار والكلام العربي</b><p>في مرسم كُن أو CapCut: آخر ثانية ونص لوحة نهاية فيها الشعار وسطر واحد. الصوت من فلو ممكن تخليه أو تحط موسيقى بدون حقوق</p></li>
+    <li><b>أرسلها لهم</b><p>عن طريق صفحة العرض في مرسم كُن (بعلامة مائية) أو واتساب. الرسالة تحت</p></li>
+  </ol>
+  <div class="note">قاعدة: المنتج حقهم والفيلم عينة خاصة لهم. ما ننشره بأي مكان قبل موافقتهم، وما نسوي وجوه أشخاص حقيقيين. الأيدي بدون وجه تمام</div>
+
+  <h3>الوصفات</h3>
+  <div class="sector" role="tablist">
+    <button class="on" data-s="cafe">مقاهي</button><button data-s="sweets">حلويات</button><button data-s="perfume">عطور</button>
+  </div>
+  <div id="filmPrompts"></div>
+
+  <h3>رسالة الإرسال</h3>
+  <div class="msg" id="waMsg">السلام عليكم
+معك خالد من كُن
+سوينا لـ [اسم العلامة] فيلم قصير لـ [اسم المنتج] كهدية بدون أي التزام
+تقدرون تشوفونه هنا: [الرابط]
+إذا عجبكم نسوي لكم مجموعة كاملة لرمضان قبل ما يبدأ الموسم</div>
+  <p style="margin-top:10px"><button class="copy" data-copy="waMsg">نسخ الرسالة</button></p>
+</section>
+
+<!-- ================= COST ================= -->
+<section id="cost">
+  <h2>الرصيد والتكلفة</h2>
+  <p class="sub">الأرقام من صفحة رصيد فلو الرسمية. الكل ياخذ ٥٠ رصيد يوميا ما تتجمع</p>
+  <div class="tbl"><table>
+    <tr><th>الشغلة</th><th>كيف</th><th>الرصيد</th></tr>
+    <tr><td>تجربة ٨ ثواني</td><td>Omni 360p</td><td><b>٨</b></td></tr>
+    <tr><td>نسخة نهائية ٨ ثواني</td><td>Omni 720p</td><td><b>٢٤</b></td></tr>
+    <tr><td>رفع لـ 1080p</td><td>لحد ١٠ ثواني، بالاشتراك</td><td><b>٠</b></td></tr>
+    <tr><td>رفع لـ 4K</td><td>Ultra فقط</td><td><b>٥٠</b></td></tr>
+    <tr><td>فيلم منتج ٨ ثواني</td><td>٤ تجارب 360p ورفع الأحسن</td><td><b>≈ ٣٢</b></td></tr>
+    <tr><td>فيلم منتج ١٥ ثانية</td><td>٣ لقطات بنفس الطريقة</td><td><b>≈ ٩٦</b></td></tr>
+    <tr><td>خلفية الموقع كاملة</td><td>٤ مقاطع × نسبتين × ٤ تجارب + إعادة لبعضها</td><td><b>≈ ٣٠٠</b></td></tr>
+  </table></div>
+
+  <h3>كم فيلم بالشهر</h3>
+  <div class="grid g3">
+    <div class="card"><span class="num">FREE</span><h4>بدون اشتراك</h4><p>٥٠ يوميا ≈ فيلم واحد في اليوم بدقة 360p فقط، بدون رفع للدقة. يكفي للتجربة</p></div>
+    <div class="card"><span class="num">AI PRO</span><h4>اقتراحي للبداية</h4><p>١٠٠٠ بالشهر + ٥٠ يوميا ≈ ٢٥٠٠. يعني خلفية الموقع ومعها ٦٠ فيلم عينة تقريبا، وفيها الرفع لـ 1080p</p></div>
+    <div class="card"><span class="num">ULTRA</span><h4>لما يمشي البيع</h4><p>١٠٠٠٠ أو ٢٥٠٠٠ بالشهر، والمقطع أرخص، و4K. منطقي لما يصير عندنا عملاء مرسم يدفعون كل شهر</p></div>
+  </div>
+  <p class="small">سعر الاشتراك نفسه بالريال شوفه في صفحة Google One عندك، يتغير حسب الدولة والعروض</p>
+</section>
+
+<!-- ================= AFTER ================= -->
+<section id="after">
+  <h2>بعد التحميل: أنا أكمل</h2>
+  <p class="sub">ترسل المقاطع هنا في المحادثة، وأنا أسوي التالي على نسخة تجريبية من الموقع. ما يتغير الموقع الحي إلا بكلمة منك</p>
+  <div class="grid g2">
+    <div class="card"><h4>ألحم اللوب</h4><p>أقص أي تعليق في البداية والنهاية وأدمج آخر نص ثانية في أولها، فما يبان مكان الرجعة أبدا</p></div>
+    <div class="card"><h4>أضغطه للجوال</h4><p>MP4 و WebM بدون صوت، المقطع العريض تحت ٣ ميقا والطويل تحت ٢، ونسخة خاصة للجوال تنزل تلقائيا على الشاشات الصغيرة</p></div>
+    <div class="card"><h4>بدون رمشة</h4><p>صورة الغلاف هي نفس صورة البداية، فالصفحة تفتح على نفس اللقطة والفيديو يكمل منها. والعنوان يظهر قبل الفيديو فما تبطأ الصفحة</p></div>
+    <div class="card"><h4>يحترم الجهاز</h4><p>إذا الجوال بوضع توفير الطاقة أو الزائر مقفل الحركة، تبقى الصورة ثابتة وجميلة. والفحم يتحول ألماس لما يلمس الزائر أو ينزل</p></div>
+  </div>
+</section>
+
+<!-- ================= TESTER ================= -->
+<section id="tester">
+  <h2>جرب اللوب قبل ما ترسله</h2>
+  <p class="sub">اختر مقطع من جوالك أو الكمبيوتر. يشتغل هنا بس على جهازك، ما ينرفع لأي مكان. شوف هل تبان الرجعة، وجرب الدمج</p>
+  <div class="tester">
+    <div class="row">
+      <label class="btn solid" for="vf">اختر المقطع</label>
+      <input id="vf" type="file" accept="video/*" hidden>
+      <label><input type="checkbox" id="xfOn" checked> دمج ناعم عند الرجعة</label>
+      <label>مدة الدمج <input type="range" id="xfLen" min="0.2" max="1.5" step="0.1" value="0.8"> <span id="xfVal">0.8</span> ث</label>
+    </div>
+    <div class="stage" id="stage"><div class="hint" id="hintTxt">المقطع يظهر هنا</div><video id="va" muted playsinline preload="auto"></video><video id="vb" muted playsinline preload="auto" style="opacity:0"></video></div>
+    <p class="small">بدون الدمج تشوف الرجعة الخام زي ما تطلع من فلو. مع الدمج تشوف كيف بتطلع في الموقع</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">كُن · دليل داخلي · المعلومات عن Google Flow من صفحات المساعدة الرسمية بتاريخ ٢٠ ديسمبر ٢٠٢٦ وممكن تتغير</div></footer>
+
+<script>
+const LOCK='Keep the exact framing, position, size and angle of the stone from the reference frame.';
+const HERO=[
+ {t:'تنظيف صورة البداية',m:['Image','Nano Banana 3','2K','نفس نسبة الصورة'],why:'يحول الرسم لصورة فوتوغرافية بنفس التكوين. استخدم الناتج بدل الصورة الأصلية في كل المقاطع',
+  p:`Re-render this exact image as a photoreal macro product photograph. Keep the composition, camera angle, stone position, stone size, background colours and cloud layer exactly the same. Replace the rough computer-graphics edges with crisp, physically accurate facets, soft studio reflections and fine film grain. Deep royal teal and near-black palette (#010D0F, #04181B, #12A596), soft white key light, faint teal rim light. No text, no logo, no extra objects.`},
+ {t:'١ · الفحم ينتظر (لوب)',m:['Frames','بداية = نهاية = الفحم','8s','16:9 ثم 9:16'],why:'يشتغل أول ما تفتح الصفحة. نبض هادي يدعو الزائر يلمس',
+  p:`A dark coal stone with the shape of a brilliant-cut diamond floats perfectly still in a deep royal-teal studio above a soft sea of clouds. Thin glowing teal seams across its black surface pulse slowly, like a calm heartbeat: the light brightens gently, then fades back. A faint teal haze breathes behind the stone. The clouds below drift very slowly. ${LOCK} Locked camera, no zoom, no rotation. Quiet, expensive, minimal. No text, no sparks, no flames, no people. The last frame matches the first frame exactly for a seamless loop. No music.`},
+ {t:'٢ · الكشف (مرة وحدة)',m:['Frames','بداية = الفحم · نهاية = الألماس','6s','16:9 ثم 9:16'],why:'لما يلمس الزائر أو ينزل. ينتهي على نفس لقطة الألماس فيكمل اللوب الثالث بدون قفزة',
+  p:`The dark coal stone floats in a deep royal-teal studio above a sea of clouds. Its teal seams brighten, light pours through the cracks, and the black coal crust burns away into fine glowing ash that drifts down and fades, revealing a flawless colourless brilliant-cut diamond underneath, catching white light and a touch of rainbow fire. ${LOCK} Locked camera, slow and elegant, high-end jewellery cinematography. No fire flames, no explosion, no hands, no text. Soft airy sound of embers, no music.`},
+ {t:'٣ · الألماس (لوب)',m:['Frames','بداية = نهاية = الألماس','8s','16:9 ثم 9:16'],why:'يبقى بعد الكشف. حركة ضوء بس، الحجر ثابت عشان ما يبان مكان الرجعة',
+  p:`A flawless colourless brilliant-cut diamond floats perfectly still in a deep royal-teal studio above a slow sea of clouds. Soft light travels slowly across its facets: white glints and a subtle sparkle of rainbow fire move from one side to the other. A gentle teal glow breathes behind it. The diamond stays in place, at most a tiny sway that returns to its starting pose. ${LOCK} Locked camera. Calm, quiet luxury. No text, no particles, no people. The last frame matches the first frame exactly for a seamless loop. No music.`},
+ {t:'٤ · بحر الغيوم (لوب)',m:['Frames','بداية = نهاية = الغيوم','10s','16:9 ثم 9:16'],why:'خلف كل الموقع. أبطأ حركة ممكنة، والنص فوق يبقى واضح',
+  p:`Locked-off wide shot above an endless sea of soft volumetric clouds at night, deep royal-teal atmosphere fading to near-black at the top, a faint teal glow behind the upper centre. The clouds drift very slowly from left to right and gently rise and settle, thin wisps forming and dissolving at the edges. Keep the upper two thirds of the frame dark, clean and empty. Weightless, calm, premium. The camera does not move. No sun, no moon, no stars, no birds, no lightning, no text. The last frame matches the first frame exactly for a seamless loop. No music.`}
+];
+const KEEP='Keep the product exactly as in the reference: same shape, colours, packaging, label and logo. Do not invent, change or add any text.';
+const FILMS={
+ cafe:[
+  {t:'الصبّة',d:'٨ ثواني · الأقوى للريلز',
+   img:`Vertical 9:16 photograph. The [PRODUCT] cup on a warm walnut café counter, morning window light from the side, soft steam, shallow depth of field, a few coffee beans out of focus in front. Premium editorial coffee photography, natural colours. ${KEEP}`,
+   vid:`Slow-motion macro: a stream of silky steamed milk pours into the espresso in the [PRODUCT] cup and blooms into a clean rosetta latte art, fine bubbles shimmer, steam curls up through the window light. Very slow push-in. ${KEEP} No faces. Soft café ambience, gentle pour sound.`},
+  {t:'أول ضوء',d:'٦ ثواني · هادي وفاخر',
+   img:`Vertical 9:16 photograph. The [PRODUCT] on a stone table by a tall window at sunrise, long warm light beams, a ceramic saucer and a single date beside it. Calm luxury, muted earthy palette. ${KEEP}`,
+   vid:`Golden sunrise light slowly sweeps across the table and onto the [PRODUCT]; steam rises and catches the light; dust particles float gently. The camera slowly orbits a few degrees. ${KEEP} No people. Quiet morning birds, soft room tone.`},
+  {t:'من الحبة للفنجان',d:'١٥ ثانية · ٣ لقطات في Scenebuilder',
+   img:`Vertical 9:16 photograph. Freshly roasted coffee beans and the [PRODUCT] on a dark slate surface, dramatic side light, glossy oils on the beans. ${KEEP}`,
+   vid:`Shot 1: roasted coffee beans fall in slow motion onto dark slate, bouncing and catching rim light.
+Shot 2: rich espresso extracts from a bottomless portafilter in thick golden-brown ribbons, macro.
+Shot 3: the finished [PRODUCT] drink, slow push-in, steam rising, ends on a calm still hero frame.
+(Generate each shot as its own clip, then join them in Scenebuilder.) ${KEEP}`},
+  {t:'دلّة وفنجال',d:'٨ ثواني · للقهوة السعودية',
+   img:`Vertical 9:16 photograph. The [PRODUCT] next to a brass dallah, small finjan cups and Khalas dates on a carved wooden tray, warm low evening light, majlis textures softly out of focus. ${KEEP}`,
+   vid:`A hand (no face visible) lifts the brass dallah and pours golden Saudi coffee in a thin arc into a small finjan; cardamom steam rises; the camera drifts slowly toward the [PRODUCT]. ${KEEP} Gentle pouring sound, soft oud ambience, no vocals.`}
+ ],
+ sweets:[
+  {t:'القطعة الأولى',d:'٨ ثواني · يحرك الشهية',
+   img:`Vertical 9:16 photograph. The [PRODUCT] whole on a marble board, warm soft key light, glossy finish, crumbs and a fork placed elegantly, shallow depth of field. Pastry-shop editorial style. ${KEEP}`,
+   vid:`A sharp knife slowly slices into the [PRODUCT] and lifts a piece away, revealing its soft inner layers; a slow glossy drizzle of syrup or sauce runs down the cut. Slow-motion macro, gentle push-in. ${KEEP} No faces. Soft crisp cutting sound.`},
+  {t:'علبة الهدية',d:'٦ ثواني · رمضان والعيد',
+   img:`Vertical 9:16 photograph. A closed premium gift box of [PRODUCT] on a dark velvet surface, a thin gold ribbon, warm lantern bokeh behind. Elegant festive mood. ${KEEP}`,
+   vid:`The lid of the gift box lifts slowly by itself and a warm glow rises from inside, revealing the [PRODUCT] pieces arranged neatly; tiny gold dust floats in the light. Slow push-in. ${KEEP} Soft magical chime, no music.`},
+  {t:'التمر والذهب',d:'٨ ثواني · للتمور والمعمول',
+   img:`Vertical 9:16 photograph. The [PRODUCT] arranged on an engraved brass tray with a small cup of Saudi coffee, warm candle light, deep green and gold palette, Ramadan lantern bokeh. ${KEEP}`,
+   vid:`The brass tray with the [PRODUCT] turns very slowly; candle light flickers softly on the brass and the glossy surface of the sweets; a wisp of coffee steam rises in the background. ${KEEP} Calm Ramadan night ambience, no vocals.`}
+ ],
+ perfume:[
+  {t:'ريح الصحرا',d:'٨ ثواني · للعطور العربية',
+   img:`Vertical 9:16 photograph. The [PRODUCT] bottle standing on the crest of a smooth sand dune at golden hour, long shadows, warm haze, sharp glass reflections. Luxury fragrance campaign style. ${KEEP}`,
+   vid:`A warm wind sweeps across the dune and lifts fine ribbons of golden sand that swirl around the [PRODUCT] bottle; sunlight flares through the glass and the liquid glows amber. Slow orbit of a few degrees. ${KEEP} Soft wind sound, no music.`},
+  {t:'دخون العود',d:'٨ ثواني · للعود والبخور',
+   img:`Vertical 9:16 photograph. The [PRODUCT] bottle on black stone in a dark studio, a brass mabkhara with glowing oud chips beside it, a single warm rim light. Mysterious, rich, minimal. ${KEEP}`,
+   vid:`Thick soft oud smoke rises from the mabkhara and curls slowly around the [PRODUCT] bottle, catching the warm rim light; embers glow and fade. The camera slowly pushes in. ${KEEP} Quiet crackle of embers, no music.`},
+  {t:'النوتة',d:'٦ ثواني · للعطور الحديثة',
+   img:`Vertical 9:16 photograph. The [PRODUCT] bottle on a reflective surface against a soft backlit gradient, a few rose petals and pieces of the fragrance's key ingredient floating around it. Clean, modern, airy. ${KEEP}`,
+   vid:`A fine spray of perfume mist bursts from the [PRODUCT] in slow motion and glitters in the backlight, while rose petals and the key ingredients float upward weightlessly. ${KEEP} No hands, no faces. Soft whoosh, no music.`},
+  {t:'على المعصم',d:'٦ ثواني · بدون وجه',
+   img:`Vertical 9:16 photograph. Close-up of an elegant wrist with a fine gold bracelet next to the [PRODUCT] bottle on silk, soft daylight. No face visible. ${KEEP}`,
+   vid:`The hand gently lifts the [PRODUCT] and sprays once onto the wrist; the mist sparkles in soft daylight; silk ripples slightly. Shallow depth of field. ${KEEP} No face visible. Soft spray sound.`}
+ ]
+};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let pid=0;
+function card(t,meta,text,why){const id='p'+(pid++);return `<div class="prompt"><div class="ph"><strong>${t}</strong><button class="copy" data-copy="${id}">نسخ</button></div>${meta?`<div class="meta">${meta.map(x=>`<span>${x}</span>`).join('')}</div>`:''}<pre id="${id}">${esc(text)}</pre>${why?`<div class="why">${why}</div>`:''}</div>`}
+document.getElementById('heroPrompts').innerHTML=HERO.map(h=>card(h.t,h.m,h.p,h.why)).join('');
+function films(s){document.getElementById('filmPrompts').innerHTML=FILMS[s].map(f=>`<h3 style="margin-top:22px">${f.t} <span class="pill">${f.d}</span></h3>`+card('١ · صورة البطل',['Image','Nano Banana 3','9:16','صورة المنتج كمرجع'],f.img)+card('٢ · الحركة',['Video','Frames أو Ingredients','Omni Flash 1.2','360p للتجربة'],f.vid)).join('')+`<p class="small">بدّل <span class="k">[PRODUCT]</span> باسم المنتج ووصفه بالإنجليزي، مثلا <span class="k">pistachio kunafa tray from Brand X</span></p>`}
+films('cafe');
+document.querySelectorAll('.sector button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sector button').forEach(x=>x.classList.toggle('on',x===b));films(b.dataset.s)});
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const el=document.getElementById(b.dataset.copy);const txt=el.innerText;try{await navigator.clipboard.writeText(txt)}catch{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}const o=b.textContent;b.textContent='تم النسخ';b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1400)});
+// tabs highlight
+const links=[...document.querySelectorAll('nav.tabs a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const on=links.find(a=>a.classList.contains('on'));on&&on.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&io.observe(s));
+// loop tester: two videos, crossfade at the seam
+const va=document.getElementById('va'),vb=document.getElementById('vb'),stage=document.getElementById('stage'),xfOn=document.getElementById('xfOn'),xfLen=document.getElementById('xfLen');
+let cur=va,nxt=vb,url=null,armed=false;
+xfLen.oninput=()=>{document.getElementById('xfVal').textContent=xfLen.value;stage.style.setProperty('--xf',xfLen.value+'s')};
+document.getElementById('vf').onchange=e=>{const f=e.target.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);document.getElementById('hintTxt').style.display='none';[va,vb].forEach(v=>{v.src=url;v.load()});va.style.opacity=1;vb.style.opacity=0;cur=va;nxt=vb;va.onloadedmetadata=()=>{stage.classList.toggle('tall',va.videoHeight>va.videoWidth);va.currentTime=0;va.play()}};
+function tick(){const d=cur.duration;if(d&&!cur.paused){const x=parseFloat(xfLen.value);if(xfOn.checked){if(!armed&&cur.currentTime>=d-x){armed=true;nxt.currentTime=0;nxt.play();nxt.style.opacity=1;cur.style.opacity=0;const old=cur;setTimeout(()=>{old.pause()},x*1000+50);cur=nxt;nxt=old;setTimeout(()=>armed=false,x*1000+100)}}else if(cur.currentTime>=d-0.04){cur.currentTime=0}}requestAnimationFrame(tick)}
+[va,vb].forEach(v=>v.addEventListener('ended',()=>{if(!xfOn.checked||v===cur){v.currentTime=0;v.play()}}));
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
