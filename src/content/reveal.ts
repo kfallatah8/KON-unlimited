@@ -97,7 +97,7 @@ const ar: RevealCopy = {
     steps: [
       { k: 'نقرأ', title: 'نبدأ من الإنسان', body: 'ورا كل رقم قرار إنسان. نقراه بعين أخصائي نفسي، بأدوات علم النفس التسويقي وسلوك المستهلك، ونعالج السبب ماهو العَرَض' },
       { k: 'نربط', title: 'نوصّل القطع ببعض', body: 'الفرصة، والناس، والفلوس، والتوقيت. نربطها ببعض لين تمشي كأنها قطعة وحدة' },
-      { k: 'نشغّل', title: 'ننزل الميدان معك', body: 'ما نسلّمك تقرير ونختفي. نبني وندرّب ونتابع معك، لين يصير الجديد عادة تكمل حتى بعدنا' },
+      { k: 'نشغّل', title: 'ننزل الميدان معك', body: 'ما نسلّمك تقرير ونختفي. نبني الأنظمة اللي تقفل الثغرات، وندرّب فريقك، ونتابع بمسؤولية لين يصير الجديد عادة تكمل حتى بعدنا' },
     ],
     promise: 'ونربح يوم تربح',
     fine: 'أتعابنا مربوطة بالنتائج اللي نحققها لك، ونتفق على طريقة الربط كتابيًا قبل ما نبدأ',
@@ -155,7 +155,7 @@ const en: RevealCopy = {
     steps: [
       { k: 'Read', title: 'We start with people', body: 'Behind every number is a human decision. We read it with a psychologist’s eye, through marketing psychology and consumer behaviour, and treat the cause, not the symptom' },
       { k: 'Connect', title: 'We plug the pieces together', body: 'Opportunity, people, money and timing. We connect them until they work as one piece' },
-      { k: 'Run', title: 'We work on the ground with you', body: 'No report and goodbye. We build, train and follow through until the new way is a habit that lasts after we leave' },
+      { k: 'Run', title: 'We work on the ground with you', body: 'No report and goodbye. We build the systems that close the gaps, train your team and follow through responsibly until the new way is a habit that lasts after we leave' },
     ],
     promise: 'And we win when you win',
     fine: 'Our fees are tied to the results we deliver, and we agree how in writing before we start',

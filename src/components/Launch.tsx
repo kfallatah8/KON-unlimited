@@ -187,7 +187,7 @@ function Rules({ list }: { list: string[] }) {
 /** Round 36 (khalid: "in each sector highlight a حل مميز with a soft subtle glow"): the one solution
  *  per sector that best shows what KON does there. It leads the list and carries a quiet glow. */
 const STAR: Partial<Record<string, number>> = {
-  realestate: 4, investors: 3, companies: 0, people: 0, founders: 0, salons: 3, charities: 0, restaurants: 1, clinics: 0, nurseries: 2, factories: 0, retail: 0, perfume: 0, jewellery: 2, agencies: 2, law: 1, auctions: 2, events: 1,
+  realestate: 4, investors: 3, companies: 0, people: 0, founders: 0, salons: 3, charities: 0, restaurants: 1, clinics: 0, nurseries: 2, factories: 0, retail: 0, perfume: 0, jewellery: 2, agencies: 3, law: 1, auctions: 2, events: 1,
 }
 function starFirst<T>(list: T[], star?: number): [T, boolean][] {
   const all = list.map((g, i) => [g, i === star] as [T, boolean])
