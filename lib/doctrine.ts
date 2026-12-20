@@ -146,7 +146,7 @@ export const BriefSchema = z.object({
   concepts: z.array(z.object({
     name_ar: z.string(),
     idea_ar: z.string(),
-    mechanism_ar: z.string().describe("persuasion mechanism and why it works"),
+    mechanism_ar: z.string().describe("start with exactly one of: رغبة حسية | فضول | مكانة | طقس يومي | انتماء | دليل اجتماعي | ندرة | قيمة وعرض, then why it works for this product and audience"),
     world_en: z.string().describe("English, art direction of this world: set, light, grade, props"),
     headline_ar: z.string().describe("short Arabic headline for the end card, no diacritics"),
     caption_ar: z.string().describe("social caption in Saudi white dialect, 1-3 lines"),

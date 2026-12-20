@@ -5,6 +5,7 @@ import { PRICE, uid } from "@/lib/store";
 import type { Brief } from "@/lib/doctrine";
 import { SECTORS, GOALS } from "@/lib/doctrine";
 import Compose from "./Compose";
+import { learningNote, winners } from "@/lib/results";
 import type { Tab } from "./App";
 
 type Props = { db: DB; save: (fn: (d: DB) => DB | void) => void; go: (t: Tab, c?: string) => void; notify: (s: string) => void; clientId?: string };
@@ -32,6 +33,8 @@ async function upload(file: File): Promise<Up> {
 }
 
 const SAMPLE = "https://nz7sg5yuhjnbxhhw.public.blob.vercel-storage.com/inputs/samples/sample-rezy2O9jPR10PqbzubRg9W6MQ5z5ex.png";
+const MECHS = ["رغبة حسية", "فضول", "مكانة", "طقس يومي", "انتماء", "دليل اجتماعي", "ندرة", "قيمة وعرض"];
+const mechOf = (t: string) => MECHS.find((m) => t.includes(m)) || (/فضول|تشويق/.test(t) ? "فضول" : /مكانة|فخامة/.test(t) ? "مكانة" : /طقس|روتين/.test(t) ? "طقس يومي" : /انتماء/.test(t) ? "انتماء" : /ندرة|محدود/.test(t) ? "ندرة" : /حس|رغبة/.test(t) ? "رغبة حسية" : "");
 const wearOf = (b: Brief) => (b.product.piece_type && b.product.piece_type !== "not_jewelry" ? `${b.product.piece_type}: ${b.product.wear_rule_en}` : "");
 const JEWEL_SAMPLE_PROMPT = "Professional e-commerce product photo of a single pair of fine jewellery drop earrings: 18k yellow gold, each earring has a small round brilliant diamond stud at the top and a pear-shaped emerald (about 8mm) hanging below in a thin gold bezel, lying flat side by side on a seamless warm off-white background, soft even light, sharp macro detail, realistic metal reflections, no text, no props, no hands.";
 const PIECE_AR: Record<string, string> = { earrings: "حلق", necklace: "عقد", pendant: "تعليقة", ring: "خاتم", bracelet: "إسوارة", bangle: "غوايش", watch: "ساعة", anklet: "خلخال", set: "طقم", brooch: "بروش", other_jewelry: "قطعة مجوهرات" };
@@ -73,7 +76,9 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
     setUploading(false);
   }
 
-  const brandText = client ? `Brand: ${client.name}\nPalette: ${client.palette.join(", ")}\nTone: ${client.tone}\nRules:\n${client.rules}` : "";
+  const learned = learningNote(db, clientId);
+  const brandText = client ? `Brand: ${client.name}\nPalette: ${client.palette.join(", ")}\nTone: ${client.tone}\nRules:\n${client.rules}${client.goal ? `\nClient goal: ${client.goal.kind}, average order ${client.goal.aov} SAR` : ""}${learned ? "\n" + learned : ""}` : "";
+  const win = clientId ? winners(db, { clientId }) : null;
 
   async function run() {
     setErr(""); setPhase(1); setBrief(null); setShots({});
@@ -102,7 +107,7 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || "تعذر إنتاج الصورة");
         setShots((p) => ({ ...p, [key]: { status: "done", url: j.url } }));
-        addAsset({ kind: "still", url: j.url, title: `${c.name_ar} · ${s.title}`, priceSar: size === "4K" ? PRICE.still4k : PRICE.still2k, costUsd: j.usd });
+        addAsset({ kind: "still", url: j.url, title: `${c.name_ar} · ${s.title}`, priceSar: size === "4K" ? PRICE.still4k : PRICE.still2k, costUsd: j.usd, concept: c.name_ar, mechanism: mechOf(c.mechanism_ar) });
         refreshSpend();
       }).catch((e) => setShots((p) => ({ ...p, [key]: { status: "error", err: e.message } })));
     });
@@ -132,7 +137,7 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
       const r = await fetch("/api/job?id=" + id).then((x) => x.json()).catch(() => ({}));
       if (r.state === "done") {
         setShots((p) => ({ ...p, [key]: { ...p[key], video: { status: "done", url: r.url, tier } } }));
-        addAsset({ kind: "video", url: r.url, title, priceSar: tier === "cinema" ? PRICE.videoCinema : tier === "motion" ? PRICE.videoMotion : PRICE.videoDraft, costUsd: r.usd || 0 });
+        addAsset({ kind: "video", url: r.url, title, concept: title.split(" · ")[0], priceSar: tier === "cinema" ? PRICE.videoCinema : tier === "motion" ? PRICE.videoMotion : PRICE.videoDraft, costUsd: r.usd || 0 });
         notify("الفيديو جاهز"); refreshSpend(); return;
       }
       if (r.state === "error" || Date.now() - t0 > 16 * 60e3) {
@@ -200,6 +205,7 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
               <option value="">بدون عميل</option>
               {db.clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
+            {win?.mechanism[0] && <p className="dim" style={{ fontSize: 12.5 }}>من نتائج {client?.name}: الأقوى «{win.mechanism[0].k}» بعائد {win.mechanism[0].roas.toFixed(1)} وأفضل فكرة «{win.concept[0]?.k}». المخرج سيبني عليها</p>}
           </div>
           <div>
             <div className={"drop" + (uploading ? " over" : "")} onClick={() => pIn.current?.click()}

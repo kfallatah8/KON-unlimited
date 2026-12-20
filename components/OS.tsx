@@ -4,6 +4,7 @@ import type { DB, Client, Project, Asset, Stage } from "@/lib/store";
 import { STAGES, PRICE, uid, RETAIL } from "@/lib/store";
 import { SECTORS } from "@/lib/doctrine";
 import type { Tab } from "./App";
+import { gaps, opportunities, agencyHealth, roleAr, agg, inLastDays, health, goalProgress, thisMonth, GOAL_LABEL } from "@/lib/results";
 
 type P = { db: DB; save: (fn: (d: DB) => DB | void) => void; go: (t: Tab, c?: string) => void; notify: (s: string) => void };
 const sar = (n: number) => n.toLocaleString("ar-SA-u-nu-latn") + " ريال";
@@ -17,70 +18,137 @@ function Thumb({ a }: { a: Asset }) {
     : <img src={a.url} alt={a.title} loading="lazy" style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover", borderRadius: 10 }} />;
 }
 
-/* ───────── Today ───────── */
-export function Today({ db, go }: P) {
-  const gaps = useMemo(() => {
-    const g: { t: string; d: string; act?: () => void }[] = [];
-    db.projects.forEach((p) => {
-      const d = days(p.due);
-      if (d <= 3 && !["approved", "live"].includes(p.stage)) g.push({ t: `${p.title} يسلم خلال ${Math.max(d, 0)} يوم وهو في مرحلة ${STAGES.find((s) => s.id === p.stage)?.label}`, d: cname(db, p.clientId), act: () => go("projects") });
-    });
-    db.assets.filter((a) => a.status === "sent" && Date.now() - new Date(a.at).getTime() > 48 * 36e5).forEach((a) => g.push({ t: `${a.title} عند العميل من أكثر من يومين بدون رد`, d: cname(db, a.clientId), act: () => go("review") }));
-    db.assets.filter((a) => a.status === "changes").forEach((a) => g.push({ t: `العميل طلب تعديل على ${a.title}`, d: a.comment || cname(db, a.clientId), act: () => go("review") }));
-    db.clients.filter((c) => c.plan !== "payg" && c.credits < 100).forEach((c) => g.push({ t: `رصيد ${c.name} قارب ينتهي`, d: `المتبقي ${sar(c.credits)}`, act: () => go("billing") }));
-    db.team.filter((m) => m.load > 80).forEach((m) => g.push({ t: `${m.name} محملة فوق طاقتها ${m.load}%`, d: m.role }));
-    db.clients.filter((c) => !db.assets.some((a) => a.clientId === c.id && a.at.startsWith(month))).forEach((c) => g.push({ t: `${c.name} ما استلم أي محتوى هذا الشهر`, d: "فرصة تجديد أو خطر خسارة", act: () => go("studio", c.id) }));
-    return g;
-  }, [db, go]);
-  const outputs = db.assets.filter((a) => a.at.startsWith(month));
-  const value = outputs.reduce((s, a) => s + a.priceSar, 0);
+/* ───────── Today: one home per role, built around that role's day ───────── */
+type Role = "owner" | "am" | "creative";
+const ROLES: Record<Role, { label: string; hello: string }> = {
+  owner: { label: "المالك", hello: "هذا وضع الوكالة اليوم والفلوس اللي تحتاج قرارك" },
+  am: { label: "مدير الحساب", hello: "عملاؤك ونتائجهم واللي ينتظر ردهم" },
+  creative: { label: "الإبداع والإنتاج", hello: "اللي يحتاج إنتاج أو تعديل اليوم" },
+};
+function useLocal<T>(key: string, init: T): [T, (v: T) => void] {
+  const [v, setV] = useState<T>(() => { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : init; } catch { return init; } });
+  return [v, (x: T) => { setV(x); try { localStorage.setItem(key, JSON.stringify(x)); } catch {} }];
+}
+const hour = () => Number(new Date().toLocaleString("en-US", { hour: "numeric", hour12: false, timeZone: "Asia/Riyadh" }));
+
+export function Today({ db, go, notify }: P) {
+  const [role, setRole] = useLocal<Role | "">("marsam-role", "");
+  const [snooze, setSnooze] = useLocal<Record<string, number>>("marsam-snooze", {});
+  const G = useMemo(() => gaps(db, snooze), [db, snooze]);
+  const O = useMemo(() => opportunities(db, snooze), [db, snooze]);
+  const [msg, setMsg] = useState<{ t: string; m: string } | null>(null);
+  const goStr = (g: string) => { const [t, c] = g.split(":"); go(t as Tab, c); };
+  const later = (k: string) => { setSnooze({ ...snooze, [k]: Date.now() + 864e5 }); notify("أخفيتها حتى بكرة"); };
+  if (!role) return (
+    <div className="welcome">
+      <div className="mark">كُن</div>
+      <h1>أهلا في مرسم كُن</h1>
+      <p className="muted">نظام الوكالة اللي يقيس نفسه بنتائج العملاء. اختر دورك ونرتب لك الصفحة الأولى على يومك</p>
+      <div className="grid g3" style={{ marginTop: 18, width: "100%" }}>
+        {(Object.keys(ROLES) as Role[]).map((r) => <button key={r} className="card role" onClick={() => setRole(r)}><b>{ROLES[r].label}</b><span className="muted" style={{ fontSize: 13 }}>{ROLES[r].hello}</span></button>)}
+      </div>
+      <p className="dim" style={{ fontSize: 12.5, marginTop: 14 }}>البيانات تجريبية ومحفوظة على هذا الجهاز فقط</p>
+    </div>
+  );
+  const mine = G.filter((g) => role === "owner" || g.who === role);
+  const h = agencyHealth(G), risk = G.reduce((s, g) => s + g.money, 0);
+  const res30 = agg(inLastDays(db.results || [], 30));
+  const outputs = db.assets.filter((a) => a.at.startsWith(thisMonth()));
   const mrr = db.clients.reduce((s, c) => s + c.retainer, 0);
+  const hero = mine[0];
+  const greet = hour() < 12 ? "صباح الخير" : "مساء الخير";
   return (
     <>
-      <div className="head"><div><h1>صباح الإنجاز</h1><p>كل ما يحتاج قرارك اليوم في مكان واحد</p></div>
-        <button className="btn gold" onClick={() => go("studio")}>إعلان جديد</button></div>
-      <div className="grid g4">
-        <div className="card kpi"><div className="n">{db.projects.filter((p) => p.stage !== "live").length}</div><div className="l">مشاريع شغالة</div></div>
-        <div className="card kpi"><div className="n">{db.assets.filter((a) => a.status === "sent").length}</div><div className="l">عند العميل للمراجعة</div></div>
-        <div className="card kpi"><div className="n">{outputs.length}</div><div className="l">مخرجات هذا الشهر</div></div>
-        <div className="card kpi"><div className="n">{sar(mrr + value)}</div><div className="l">دخل الشهر المتوقع</div></div>
+      <div className="head"><div><h1>{greet}</h1><p>{ROLES[role].hello}</p></div>
+        <div className="row wrap"><select className="in" style={{ width: "auto" }} value={role} onChange={(e) => setRole(e.target.value as Role)}>{(Object.keys(ROLES) as Role[]).map((r) => <option key={r} value={r}>{ROLES[r].label}</option>)}</select>
+          <button className="btn gold" onClick={() => go("studio")}>إعلان جديد</button></div></div>
+
+      {hero && (
+        <div className={"card hero s" + hero.sev}>
+          <div className="dim" style={{ fontSize: 12.5 }}>أهم شيء الآن</div>
+          <h2 style={{ margin: "4px 0" }}>{hero.t}</h2>
+          <p className="muted" style={{ fontSize: 14 }}>{hero.why}{hero.money ? ` · على المحك ${sar(hero.money)}` : ""}</p>
+          <div className="row wrap" style={{ marginTop: 10 }}>
+            <button className="btn gold sm" onClick={() => goStr(hero.go)}>{hero.fix}</button>
+            {hero.msg && <button className="btn sm" onClick={() => setMsg({ t: hero.t, m: hero.msg! })}>رسالة جاهزة</button>}
+            <button className="btn sm ghost" onClick={() => later(hero.key)}>لاحقا</button>
+          </div>
+        </div>
+      )}
+
+      <div className="grid g4" style={{ marginTop: 14 }}>
+        {role === "creative" ? <>
+          <div className="card kpi"><div className="n">{db.projects.filter((p) => ["concept", "production"].includes(p.stage)).length}</div><div className="l">في الإنتاج</div></div>
+          <div className="card kpi"><div className="n">{db.assets.filter((a) => a.status === "changes").length}</div><div className="l">تعديلات مطلوبة</div></div>
+          <div className="card kpi"><div className="n">{outputs.length}</div><div className="l">مخرجات هذا الشهر</div></div>
+          <div className="card kpi"><div className="n">{db.assets.length ? Math.round((db.assets.filter((a) => a.status === "approved").length / Math.max(1, db.assets.filter((a) => a.status !== "draft").length)) * 100) : 0}%</div><div className="l">نسبة الاعتماد</div></div>
+        </> : <>
+          <div className="card kpi"><div className="n">{sar(res30.revenue)}</div><div className="l">مبيعات حققناها للعملاء 30 يوم</div></div>
+          <div className="card kpi"><div className="n">{res30.spend ? (res30.revenue / res30.spend).toFixed(1) : "0"}</div><div className="l">متوسط عائد الريال الإعلاني</div></div>
+          <div className="card kpi"><div className="n">{h}%</div><div className="l">صحة الوكالة · على المحك {sar(risk)}</div></div>
+          <div className="card kpi"><div className="n">{sar(mrr + outputs.reduce((s, a) => s + a.priceSar, 0))}</div><div className="l">دخل الشهر المتوقع</div></div>
+        </>}
       </div>
+
       <div className="grid g2" style={{ marginTop: 14 }}>
         <div className="card">
-          <div className="row between"><h3>ثغرات تحتاجك</h3><span className="tag gold">{gaps.length}</span></div>
+          <div className="row between"><h3>ثغرات تحتاجك</h3><span className="tag gold">{mine.length}</span></div>
           <div className="list" style={{ marginTop: 8 }}>
-            {gaps.length === 0 && <p className="muted li">ما فيه شيء معلق. يوم هادئ</p>}
-            {gaps.slice(0, 8).map((g, i) => (
-              <div key={i} className="li"><div><div>{g.t}</div><div className="dim" style={{ fontSize: 13 }}>{g.d}</div></div>{g.act && <button className="btn sm" onClick={g.act}>افتح</button>}</div>
+            {!mine.length && <p className="muted li">ما فيه شيء معلق. يوم هادئ</p>}
+            {mine.slice(hero ? 1 : 0, 7).map((g) => (
+              <div key={g.key} className={"gap s" + g.sev}>
+                <div className="bd"><div>{g.t}</div><div className="dim" style={{ fontSize: 12.5 }}>{g.why}</div>
+                  <div className="row" style={{ gap: 6, marginTop: 4 }}><span className="tag">{roleAr(g.who)}</span>{g.money > 0 && <span className="tag">{sar(g.money)}</span>}</div></div>
+                <div className="ac"><button className="btn sm" onClick={() => goStr(g.go)}>{g.fix}</button>{g.msg && <button className="btn sm ghost" onClick={() => setMsg({ t: g.t, m: g.msg! })}>رسالة</button>}<button className="link" onClick={() => later(g.key)}>لاحقا</button></div>
+              </div>
             ))}
           </div>
         </div>
         <div className="card">
-          <h3>طاقة الفريق</h3>
+          <div className="row between"><h3>دخل من عملاء موجودين</h3><span className="dim" style={{ fontSize: 12.5 }}>بدون إعلان جديد</span></div>
           <div className="list" style={{ marginTop: 8 }}>
-            {db.team.map((m) => (
-              <div key={m.id} className="li" style={{ display: "grid", gap: 6 }}>
-                <div className="row between"><span>{m.name} <span className="dim" style={{ fontSize: 13 }}>{m.role}</span></span><span className="dim">{m.load}%</span></div>
-                <div className="bar"><i style={{ width: `${m.load}%`, background: m.load > 80 ? "var(--red)" : undefined }} /></div>
+            {!O.length && <p className="muted li">ما فيه فرص مفتوحة الآن</p>}
+            {O.slice(0, 6).map((o) => (
+              <div key={o.key} className="gap s0">
+                <div className="bd"><div>{o.t}</div><div className="dim" style={{ fontSize: 12.5 }}>{o.d}</div>{o.value > 0 && <span className="tag green" style={{ marginTop: 4 }}>{sar(o.value)}</span>}</div>
+                <div className="ac">{o.msg ? <button className="btn sm" onClick={() => setMsg({ t: o.t, m: o.msg })}>رسالة جاهزة</button> : <button className="btn sm" onClick={() => goStr(o.go)}>افتح</button>}<button className="link" onClick={() => later(o.key)}>لاحقا</button></div>
               </div>
             ))}
           </div>
         </div>
       </div>
-      {!!db.assets.length && (
-        <div className="card" style={{ marginTop: 14 }}>
-          <div className="row between"><h3>آخر المخرجات</h3><button className="btn sm ghost" onClick={() => go("review")}>المراجعة</button></div>
-          <div className="grid g4" style={{ marginTop: 10 }}>{db.assets.slice(0, 8).map((a) => <div key={a.id}><Thumb a={a} /><div className="dim" style={{ fontSize: 12, marginTop: 4 }}>{cname(db, a.clientId)}</div></div>)}</div>
+
+      <div className="card" style={{ marginTop: 14, overflowX: "auto" }}>
+        <div className="row between"><h3>صحة كل عميل</h3><button className="btn sm ghost" onClick={() => go("results")}>النتائج</button></div>
+        <table className="t nw" style={{ marginTop: 6 }}>
+          <thead><tr><th>العميل</th><th>الصحة</th><th>خطر الخسارة</th><th>العائد 30 يوم</th><th>الهدف</th><th></th></tr></thead>
+          <tbody>{db.clients.map((c) => { const hh = health(db, c), gp = goalProgress(db, c); return (
+            <tr key={c.id}><td>{c.name}</td><td><div className="bar" style={{ width: 90 }}><i style={{ width: `${hh.score}%`, background: hh.score < 45 ? "var(--red)" : hh.score < 70 ? "var(--gold)" : "var(--green)" }} /></div></td>
+              <td>{hh.risk}</td><td className={hh.be && hh.roas ? (hh.roas >= hh.be ? "okc" : "badc") : ""}>{hh.roas ? hh.roas.toFixed(1) : "لا قياس"}</td><td>{gp ? `${Math.round(gp.pct)}%` : "غير محدد"}</td>
+              <td><button className="btn sm" onClick={() => go("results", c.id)}>افتح</button></td></tr>); })}</tbody>
+        </table>
+      </div>
+
+      {msg && (
+        <div className="modal" onClick={(e) => e.target === e.currentTarget && setMsg(null)}>
+          <div className="box" style={{ width: "min(520px,100%)" }}>
+            <h3>{msg.t}</h3>
+            <textarea className="in" style={{ marginTop: 10, minHeight: 130 }} value={msg.m} onChange={(e) => setMsg({ ...msg, m: e.target.value })} />
+            <p className="dim" style={{ fontSize: 12.5, marginTop: 6 }}>مسودة. راجعها وأرسلها بنفسك. النظام ما يرسل شيء تلقائيا</p>
+            <div className="row" style={{ marginTop: 10 }}>
+              <button className="btn gold" onClick={() => { navigator.clipboard.writeText(msg.m); notify("نسختها. الصقها في واتساب العميل"); setMsg(null); }}>انسخ الرسالة</button>
+              <button className="btn ghost" onClick={() => setMsg(null)}>إغلاق</button>
+            </div>
+          </div>
         </div>
       )}
-      <p className="dim" style={{ fontSize: 13, marginTop: 16 }}>جديد على النظام؟ <a href="#about" onClick={(e) => { e.preventDefault(); go("about"); }}>اقرأ كيف يشتغل وكم يكلف</a></p>
     </>
   );
 }
 
 /* ───────── Clients ───────── */
-export function Clients({ db, save, go, notify }: P) {
-  const [edit, setEdit] = useState<Client | null>(null);
+export function Clients({ db, save, go, notify, clientId }: P & { clientId?: string }) {
+  const [edit, setEdit] = useState<Client | null>(() => (clientId ? structuredClone(db.clients.find((c) => c.id === clientId) || null) : null));
   const logoIn = useRef<HTMLInputElement>(null);
   function blank(): Client { return { id: uid(), name: "", sector: "other", contact: "", retainer: 0, palette: ["#111111", "#c8a96a"], tone: "", rules: "", products: [], plan: "payg", credits: 0 }; }
   function commit() {
@@ -112,7 +180,8 @@ export function Clients({ db, save, go, notify }: P) {
               <div className="row between" style={{ marginTop: 12 }}><span className="dim" style={{ fontSize: 13 }}>{n} مخرج · اشتراك {sar(c.retainer)}</span></div>
               <div className="row wrap" style={{ marginTop: 10 }}>
                 <button className="btn sm gold" onClick={() => go("studio", c.id)}>إعلان لهذا العميل</button>
-                <button className="btn sm" onClick={() => setEdit(structuredClone(c))}>تعديل الهوية</button>
+                <button className="btn sm" onClick={() => setEdit(structuredClone(c))}>الهوية والهدف</button>
+                <button className="btn sm ghost" onClick={() => go("results", c.id)}>النتائج</button>
               </div>
             </div>
           );
@@ -133,6 +202,16 @@ export function Clients({ db, save, go, notify }: P) {
               <div className="grid g2">
                 <div className="field"><label>الاشتراك الشهري مع الوكالة</label><input className="in" type="number" value={edit.retainer} onChange={(e) => setEdit({ ...edit, retainer: +e.target.value })} /></div>
                 <div className="field"><label>طريقة الدفع للمخرجات</label><select className="in" value={edit.plan} onChange={(e) => setEdit({ ...edit, plan: e.target.value as Client["plan"] })}><option value="payg">لكل مخرج</option><option value="studio">باقة استوديو</option><option value="agency">باقة وكالة</option></select></div>
+              </div>
+              <div className="card" style={{ background: "var(--bg2)" }}>
+                <b style={{ fontWeight: 500 }}>الهدف الشهري اللي يدفع عليه العميل</b>
+                <p className="dim" style={{ fontSize: 12.5 }}>كل النتائج والتقارير والثغرات تقاس عليه</p>
+                <div className="grid g2" style={{ marginTop: 8 }}>
+                  <div className="field"><label>نوع الهدف</label><select className="in" value={edit.goal?.kind || ""} onChange={(e) => setEdit({ ...edit, goal: e.target.value ? { kind: e.target.value as "sales", target: edit.goal?.target || 0, aov: edit.goal?.aov || 0, margin: edit.goal?.margin || 50 } : undefined })}><option value="">بدون هدف</option>{Object.entries(GOAL_LABEL).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></div>
+                  {edit.goal && <div className="field"><label>الرقم الشهري ({GOAL_LABEL[edit.goal.kind].unit})</label><input className="in" type="number" value={edit.goal.target} onChange={(e) => setEdit({ ...edit, goal: { ...edit.goal!, target: +e.target.value } })} /></div>}
+                  {edit.goal && <div className="field"><label>متوسط قيمة الطلب ريال</label><input className="in" type="number" value={edit.goal.aov} onChange={(e) => setEdit({ ...edit, goal: { ...edit.goal!, aov: +e.target.value } })} /></div>}
+                  {edit.goal && <div className="field"><label>هامش الربح الإجمالي %</label><input className="in" type="number" value={edit.goal.margin} onChange={(e) => setEdit({ ...edit, goal: { ...edit.goal!, margin: +e.target.value } })} /></div>}
+                </div>
               </div>
               <div className="row wrap">
                 <button className="btn" onClick={() => logoIn.current?.click()}>{edit.logo ? "غير الشعار" : "ارفع الشعار"}</button>

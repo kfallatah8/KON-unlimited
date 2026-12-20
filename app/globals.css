@@ -160,3 +160,58 @@ table.t th{color:var(--mute);font-weight:500;font-size:13px}
 .pcard figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:14px}
 .pbar{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;background:#0b0c0df0;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:30}
 .pf{text-align:center;font-size:12px;margin-top:40px}
+
+/* results layer */
+.kpi .n.ok{color:var(--green)} .kpi .n.bad{color:var(--red)}
+.okc{color:var(--green)} .badc{color:var(--red)}
+.link{background:none;border:0;color:var(--dim);font-size:12.5px;cursor:pointer;padding:4px}
+.link:hover{color:var(--ink)}
+.ringw{display:flex;align-items:center;gap:14px}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--gold) calc(var(--p)*1%),#ffffff12 0)}
+.ring i{font-style:normal;width:60px;height:60px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:15px}
+.gap{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:11px 12px;border-radius:12px;border:1px solid var(--line);border-inline-start:3px solid var(--line2);margin-top:8px}
+.gap.s3{border-inline-start-color:var(--red)} .gap.s2{border-inline-start-color:var(--gold)} .gap.s1{border-inline-start-color:var(--dim)} .gap.s0{border-inline-start-color:var(--green)}
+.gap .bd{min-width:0;font-size:14px}
+.gap .ac{display:flex;flex-direction:column;gap:4px;align-items:stretch;flex:none}
+.hero{border-inline-start:3px solid var(--gold);background:linear-gradient(135deg,#c8a96a10,transparent 60%),var(--card)}
+.hero.s3{border-inline-start-color:var(--red)}
+.welcome{min-height:70dvh;display:grid;justify-items:center;align-content:center;text-align:center;gap:8px;max-width:760px;margin:auto;animation:rise 1s var(--ease) both}
+.welcome .mark{font-size:52px;font-weight:300;color:var(--gold2);line-height:1}
+.card.role{display:grid;gap:6px;text-align:start;cursor:pointer;transition:.25s var(--ease)}
+.card.role:hover{border-color:var(--gold)}
+.seasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.season{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg2)}
+.season.hot{border-color:#c8a96a66;background:#c8a96a0c}
+.sheet{position:fixed;inset:0;background:#0008;z-index:70;display:flex;align-items:flex-end}
+.sheet-box{width:100%;background:var(--card);border-top:1px solid var(--line2);border-radius:18px 18px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom));display:grid;gap:2px;animation:rise .3s both}
+/* monthly report */
+.modal .box.report{width:min(820px,100%);background:#fbf8f2;color:#1c1a16;max-height:92dvh;overflow:auto}
+.report .muted,.report .dim{color:#6f6a60}
+.report h3{margin:22px 0 6px;font-size:15px}
+.report ul,.report ol{padding-inline-start:20px;font-size:14.5px}
+.rh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #1c1a1622;padding-bottom:14px}
+.rh h1{font-size:28px}
+.rmark{font-size:13px;color:#8a6d36}
+.rk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.rk div{border:1px solid #1c1a1618;border-radius:12px;padding:12px;display:grid;gap:2px}
+.rk b{font-size:22px;font-weight:500}
+.rk span{font-size:12.5px;color:#6f6a60}
+.rgoal{margin-top:12px;background:#8a6d3612;border-radius:10px;padding:8px 12px;font-size:14px}
+.rthumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.rthumbs img{aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.rf{margin-top:24px;font-size:11.5px;text-align:center}
+@media (max-width: 760px){.rk{grid-template-columns:repeat(2,1fr)} .rthumbs{grid-template-columns:repeat(3,1fr)} .gap{flex-direction:column} .gap .ac{flex-direction:row}}
+@media print{
+  body *{visibility:hidden}
+  .report,.report *{visibility:visible}
+  .report{position:absolute;inset:0;max-height:none;overflow:visible;width:100%;border:0;box-shadow:none}
+  .report-wrap{background:none!important;position:static}
+  .noprint{display:none!important}
+}
+.main{min-width:0}
+.shell{grid-template-columns:232px minmax(0,1fr)}
+@media (max-width: 760px){.shell{grid-template-columns:minmax(0,1fr)}}
+.kan{overflow-x:auto}
+.card{min-width:0}
+.t.nw td,.t.nw th{white-space:nowrap}
