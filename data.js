@@ -23,8 +23,8 @@ const COS=[
 
 const FN=['محمد','عبدالله','فهد','سلطان','خالد','نواف','تركي','بندر','ريم','نورة','سارة','فيصل','ماجد','يوسف','عمر','هند','سعود','راكان','مشاري','بدر','أحمد','لمى','حسن','زياد'];
 const LN=['العتيبي','القحطاني','الشهري','الغامدي','الزهراني','الحربي','المطيري','الدوسري','السبيعي','العنزي','الشمري','البقمي','المالكي','الجهني','الرشيدي','الأحمدي'];
-const XFN=['Rahim','Imran','Kamal','Bilal','Arif','Sajid','Nasir','Tariq','Hamid','Joseph','Ramesh','Anil','Samir','Yasin','Hassan','Ibrahim'];
-const XLN=['Ahmed','Khan','Uddin','Hossain','Malik','Ali','Kumar','Mia','Shah','Iqbal','Rahman','Islam'];
+const XFN=['رحيم','عمران','كمال','بلال','عارف','ساجد','ناصر','طارق','حامد','جوزيف','راميش','أنيل','سمير','ياسين','حسن','إبراهيم'];
+const XLN=['أحمد','خان','الدين','حسين','مالك','علي','كومار','ميا','شاه','إقبال','رحمن','إسلام'];
 const NATS=['بنغلاديش','باكستان','الهند','مصر','السودان','اليمن','الفلبين'];
 const MAKES=[['تويوتا','يارس'],['هيونداي','أكسنت'],['كيا','بيجاس'],['نيسان','صني'],['شيفروليه','سبارك'],['سوزوكي','ديزاير'],['ام جي','5']];
 const BIKES=[['هوندا','PCX 160'],['ياماها','NMAX'],['سوزوكي','Burgman'],['TVS','Apache'],['بجاج','Pulsar']];
@@ -88,8 +88,9 @@ const S={
 const regionStats=REGIONS.map(r=>{
   const cs=C.filter(c=>c.region===r.id), n=Math.max(cs.length,1);
   const ok=cs.filter(c=>c.veh.insp>=0&&c.veh.ins>=0&&c.card>=0).length;
-  return {...r,couriers:Math.round(NAT.couriers*r.w),saudi:Math.round(100*cs.filter(c=>c.saudi).length/n)||rint(30,55),
-    comp:Math.round(100*ok/n)||rint(70,90),risk:Math.round(100*cs.filter(c=>c.flags.some(f=>['faceMismatch','sharedIban','rented','cashHold'].includes(f))).length/n)}
+  const sm=(k,pr)=>Math.round(100*(k+pr*14)/(cs.length+14));
+  return {...r,couriers:Math.round(NAT.couriers*r.w),saudi:sm(cs.filter(c=>c.saudi).length,.42),comp:sm(ok,.8),
+    risk:sm(cs.filter(c=>c.flags.some(f=>['faceMismatch','sharedIban','rented','cashHold'].includes(f))).length,.11)}
 });
 const appStats=APPS.map(a=>{
   const cs=C.filter(c=>c.app===a.id),n=Math.max(cs.length,1);

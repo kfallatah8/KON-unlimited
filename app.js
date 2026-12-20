@@ -3,10 +3,19 @@
 const W=WSM,F=CH.f,$=s=>document.querySelector(s),app=()=>$('#app');
 const CL={road:'#175CD3',work:'#6D428F',gold:'#B87B02',ink:'#14573A',sand:'#14573A',red:'#B42318',amber:'#B54708',ok:'#067647'};
 const I={
+ renew:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.7M4 12a8 8 0 0 1 13.7-5.7"/><path d="M18 3v3.5h-3.5M6 21v-3.5h3.5"/></svg>',
+ scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/></svg>',
+ award:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.8 14.2 7.5 21l4.5-2.4 4.5 2.4-1.3-6.8"/></svg>',
+ flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 5h11l-2.2 3.5L17 12H6"/></svg>',
+ code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.2 5.5l-2.4 13"/></svg>',
+ bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 12 4l8 5.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19.5h16"/></svg>',
+ scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/></svg>',
+ spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18l-1.8-5.4L4.5 10.8 10.2 9z"/><path d="M18.5 16.5v4M16.5 18.5h4"/></svg>',
+
  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
  road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-6.5A2 2 0 0 1 9.4 9h5.2a2 2 0 0 1 1.9 1.5L18 17"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/></svg>',
  work:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>',
- gold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg>',
+ gold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.4"/><path d="M6.5 10v4M17.5 10v4"/></svg>',
  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
  co:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20V8l6-4v16M10 20h10V10l-6-2"/><path d="M7 10h.01M7 14h.01M14 13h3M14 16h3"/></svg>',
  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>',
@@ -56,17 +65,17 @@ function licCard(c,mini){const co=c.co?W.co(c.co).n:W.app(c.app).n;const url=bas
 /* ---------- portal (launched-product voice, concept disclaimer kept) ---------- */
 const SV=[
  {id:'issue',a:'c',ic:'card',t:'إصدار بطاقة ترخيص مندوب',d:'احصل على بطاقتك الرقمية وابدأ استقبال الطلبات في التطبيقات المرتبطة',who:'المندوب السعودي المستقل أو المندوب المتعاقد مع منشأة مرخصة',req:['هوية وطنية أو إقامة سارية','رخصة قيادة سارية','مركبة بفحص دوري وتأمين ساريين','حساب بنكي باسم المندوب','اجتياز دورة السلامة'],steps:['الدخول الموحد بالهوية','مراجعة بيانات المركبة المسحوبة من مصادرها','تحديد طبيعة العمل','توثيق الحساب البنكي','إكمال دورة السلامة','مطابقة الوجه واستلام البطاقة'],fee:'150 ريالا في السنة تتحملها المنشأة ويعفى المندوب السعودي المستقل في سنته الأولى',time:'فوري بعد اكتمال المتطلبات',ch:'تطبيق وسم والمنصة الإلكترونية'},
- {id:'renew',a:'c',ic:'check',t:'تجديد بطاقة الترخيص',d:'جدد بطاقتك قبل انتهائها حتى لا تتوقف طلباتك',who:'حامل بطاقة وسم',req:['بطاقة سارية أو منتهية منذ أقل من 90 يوما','فحص وتأمين ساريان'],steps:['الدخول الموحد','مراجعة البيانات','سداد الرسوم إن وجدت','مطابقة الوجه'],fee:'150 ريالا في السنة',time:'فوري',ch:'تطبيق وسم'},
+ {id:'renew',a:'c',ic:'renew',t:'تجديد بطاقة الترخيص',d:'جدد بطاقتك قبل انتهائها حتى لا تتوقف طلباتك',who:'حامل بطاقة وسم',req:['بطاقة سارية أو منتهية منذ أقل من 90 يوما','فحص وتأمين ساريان'],steps:['الدخول الموحد','مراجعة البيانات','سداد الرسوم إن وجدت','مطابقة الوجه'],fee:'150 ريالا في السنة',time:'فوري',ch:'تطبيق وسم'},
  {id:'vehicle',a:'c',ic:'road',t:'تحديث بيانات المركبة',d:'أضف مركبة جديدة أو حدث فحصها وتأمينها',who:'حامل بطاقة وسم',req:['مركبة مسجلة باسمك أو مفوض باستخدامها'],steps:['اختيار المركبة','سحب بياناتها من مصادرها','التأكيد'],fee:'بلا رسوم',time:'فوري',ch:'تطبيق وسم'},
- {id:'appeal',a:'c',ic:'warn',t:'الاعتراض على إيقاف البطاقة',d:'إن أوقفت بطاقتك وترى أن السبب غير صحيح قدم اعتراضك هنا',who:'حامل بطاقة موقوفة',req:['رقم البطاقة','سبب الاعتراض ومستنداته'],steps:['تقديم الاعتراض','المراجعة خلال يومي عمل','الإشعار بالقرار'],fee:'بلا رسوم',time:'يوما عمل',ch:'المنصة الإلكترونية'},
+ {id:'appeal',a:'c',ic:'scale',t:'الاعتراض على إيقاف البطاقة',d:'إن أوقفت بطاقتك وترى أن السبب غير صحيح قدم اعتراضك هنا',who:'حامل بطاقة موقوفة',req:['رقم البطاقة','سبب الاعتراض ومستنداته'],steps:['تقديم الاعتراض','المراجعة خلال يومي عمل','الإشعار بالقرار'],fee:'بلا رسوم',time:'يوما عمل',ch:'المنصة الإلكترونية'},
  {id:'tamkeen',a:'c',ic:'gold',t:'طلب دعم تمكين',d:'دعم شهري للمندوب السعودي يصرف على الوقود والصيانة والتأمين',who:'المندوب السعودي النشط',req:['بطاقة وسم سارية','30 ساعة عمل في الأسبوع على الأقل'],steps:['تقديم الطلب','التحقق من النشاط','إصدار بطاقة تمكين'],fee:'بلا رسوم',time:'5 أيام عمل',ch:'تطبيق وسم'},
  {id:'est',a:'o',ic:'co',t:'تسجيل منشأة أو تطبيق توصيل',d:'اربط منشأتك أو تطبيقك بالمنصة لتصدر بطاقات موظفيك وتتحقق قبل كل إسناد',who:'منشآت النقل الخفيف وتطبيقات التوصيل المرخصة',req:['سجل تجاري ساري','ترخيص النشاط من الجهة المختصة','مفوض بالدخول الموحد'],steps:['تسجيل المنشأة','توقيع اتفاقية الخدمة','إضافة المفوضين','تفعيل الربط'],fee:'بلا رسوم تسجيل',time:'يوم عمل واحد',ch:'بوابة المنشآت'},
  {id:'bulk',a:'o',ic:'card',t:'طلب بطاقات لموظفي المنشأة',d:'أصدر بطاقات مناديبك دفعة واحدة وتابع حالتها في لوحة واحدة',who:'المنشآت المسجلة',req:['عقود موثقة للمناديب','حماية الأجور مفعلة'],steps:['رفع قائمة المناديب','دعوة كل مندوب لإكمال رحلته','متابعة الإصدار'],fee:'150 ريالا لكل بطاقة في السنة',time:'بحسب إكمال المندوب لرحلته',ch:'بوابة المنشآت'},
- {id:'api',a:'o',ic:'grid',t:'الربط البرمجي للتحقق',d:'اسأل وسم عن حالة المندوب قبل إسناد كل طلب في أقل من عشر ثانية',who:'تطبيقات التوصيل المسجلة',req:['منشأة مسجلة','بيئة اختبار مفعلة'],steps:['طلب مفاتيح الربط','الاختبار','الاعتماد والتشغيل'],fee:'ضمن رسم الحوكمة لكل طلب',time:'3 أيام عمل',ch:'بوابة المطورين'},
- {id:'cert',a:'o',ic:'check',t:'شهادة الامتثال',d:'شهادة دورية بمؤشر امتثال منشأتك تفتح لك الحوافز',who:'المنشآت المسجلة',req:['ثلاثة أشهر تشغيل على المنصة'],steps:['طلب الشهادة','احتساب المؤشر','الإصدار'],fee:'بلا رسوم',time:'فوري',ch:'بوابة المنشآت'},
- {id:'verify',a:'p',ic:'check',t:'التحقق من مندوب',d:'امسح رمز البطاقة أو اكتب رقمها لتعرف هل يحق له العمل الآن',who:'العملاء والتجار ورجال الأمن',req:['رقم البطاقة أو رمزها'],steps:['إدخال الرقم','عرض الحالة'],fee:'بلا رسوم',time:'فوري',ch:'المنصة وتطبيق وسم',href:'#/verify'},
- {id:'report',a:'p',ic:'warn',t:'بلاغ عن مندوب أو مركبة',d:'بلغ عن سلوك أو مركبة أو استخدام بطاقة لغير صاحبها',who:'الجميع',req:['رقم البطاقة أو لوحة المركبة إن توفر'],steps:['وصف البلاغ','إرفاق ما يدعمه','متابعة البلاغ برقمه'],fee:'بلا رسوم',time:'متابعة خلال يومي عمل',ch:'المنصة وتطبيق وسم'},
- {id:'b2b',a:'p',ic:'co',t:'خدمة التحقق للجهات الخاصة',d:'للبنوك وشركات التأمين والتجار الذين يحتاجون التحقق من المناديب على نطاق واسع',who:'الجهات الخاصة',req:['سجل تجاري','اتفاقية استخدام'],steps:['طلب الاشتراك','الاعتماد','الربط'],fee:'اشتراك سنوي بحسب الحجم',time:'5 أيام عمل',ch:'بوابة المطورين'}];
+ {id:'api',a:'o',ic:'code',t:'الربط البرمجي للتحقق',d:'اسأل وسم عن حالة المندوب قبل إسناد كل طلب في أقل من عشر ثانية',who:'تطبيقات التوصيل المسجلة',req:['منشأة مسجلة','بيئة اختبار مفعلة'],steps:['طلب مفاتيح الربط','الاختبار','الاعتماد والتشغيل'],fee:'ضمن رسم الحوكمة لكل طلب',time:'3 أيام عمل',ch:'بوابة المطورين'},
+ {id:'cert',a:'o',ic:'award',t:'شهادة الامتثال',d:'شهادة دورية بمؤشر امتثال منشأتك تفتح لك الحوافز',who:'المنشآت المسجلة',req:['ثلاثة أشهر تشغيل على المنصة'],steps:['طلب الشهادة','احتساب المؤشر','الإصدار'],fee:'بلا رسوم',time:'فوري',ch:'بوابة المنشآت'},
+ {id:'verify',a:'p',ic:'scan',t:'التحقق من مندوب',d:'امسح رمز البطاقة أو اكتب رقمها لتعرف هل يحق له العمل الآن',who:'العملاء والتجار ورجال الأمن',req:['رقم البطاقة أو رمزها'],steps:['إدخال الرقم','عرض الحالة'],fee:'بلا رسوم',time:'فوري',ch:'المنصة وتطبيق وسم',href:'#/verify'},
+ {id:'report',a:'p',ic:'flag',t:'بلاغ عن مندوب أو مركبة',d:'بلغ عن سلوك أو مركبة أو استخدام بطاقة لغير صاحبها',who:'الجميع',req:['رقم البطاقة أو لوحة المركبة إن توفر'],steps:['وصف البلاغ','إرفاق ما يدعمه','متابعة البلاغ برقمه'],fee:'بلا رسوم',time:'متابعة خلال يومي عمل',ch:'المنصة وتطبيق وسم'},
+ {id:'b2b',a:'p',ic:'bank',t:'خدمة التحقق للجهات الخاصة',d:'للبنوك وشركات التأمين والتجار الذين يحتاجون التحقق من المناديب على نطاق واسع',who:'الجهات الخاصة',req:['سجل تجاري','اتفاقية استخدام'],steps:['طلب الاشتراك','الاعتماد','الربط'],fee:'اشتراك سنوي بحسب الحجم',time:'5 أيام عمل',ch:'بوابة المطورين'}];
 const AUD={c:'المناديب',o:'المنشآت والتطبيقات',p:'الأفراد والتجار'};
 const sv=id=>SV.find(s=>s.id===id);
 const GBAR=`<div class="gbar"><div class="in"><span class="gb-i" aria-hidden="true"></span><span>منصة وسم نموذج مقترح من <b>كُن</b> وشريكها للعرض على الجهات المعنية وليست موقعا حكوميا رسميا</span><button class="gb-t" onclick="this.closest('.gbar').classList.toggle('open')" aria-expanded="false">كيف تتحقق</button></div><div class="gb-x"><div class="in"><p>المواقع الحكومية الرسمية في المملكة تنتهي بالنطاق gov.sa وهذه المنصة ليست منها</p><p>الأرقام والأسماء داخل المنصة بيانات توضيحية لأغراض العرض ولا تخص أشخاصا حقيقيين</p></div></div></div>`;
@@ -76,7 +85,7 @@ const FTR=`<section class="fb"><div class="wrap"><span>هل وجدت ما تبح
 <footer class="ftr"><div class="wrap"><div class="fg">
  <div class="fc">${BRAND()}<p>المنصة الموحدة لترخيص مناديب التوصيل والتحقق منهم وحوكمة القطاع بعدسات المركبة والعمل والمال</p></div>
  <div class="fc"><h4>الخدمات</h4><a href="#/service/issue">إصدار بطاقة ترخيص</a><a href="#/service/est">تسجيل منشأة</a><a href="#/verify">التحقق من مندوب</a><a href="#/services">جميع الخدمات</a></div>
- <div class="fc"><h4>المنصة</h4><a href="#/about">عن المنصة</a><a href="#/faq">الأسئلة الشائعة</a><a href="#/login">بوابة الجهات الحكومية</a><a href="plan/">الخطة التفصيلية</a></div>
+ <div class="fc"><h4>المنصة</h4><a href="#/about">عن المنصة</a><a href="#/faq">الأسئلة الشائعة</a><a href="#/login">بوابة الجهات الحكومية</a><a href="room/">غرفة العمليات الحية</a><a href="plan/">الخطة التفصيلية</a></div>
  <div class="fc"><h4>الدعم</h4><span>المحادثة المباشرة في تطبيق وسم</span><span>متاحة كل أيام الأسبوع على مدار الساعة</span><a href="#/faq">مركز المساعدة</a></div>
 </div><div class="fbot"><span>جميع الحقوق محفوظة لمنصة وسم 2026</span><span>نموذج مقترح من كُن وشريكها وليس خدمة حكومية رسمية والبيانات توضيحية</span></div></div></footer>`;
 function page(on,html){app().innerHTML=HDR(on)+`<main id="main">${html}</main>`+FTR;window.scrollTo(0,0);document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')))}
@@ -101,17 +110,21 @@ function home(){
  </div></section>
 
  <section class="ps"><div class="wrap">
+  <div class="ps-h"><div><h2>ما الذي يتغير مع وسم</h2><p>القيمة التي يلمسها كل طرف من أول يوم</p></div><a class="btn gh sm" href="#/about">عن المنصة</a></div>${valGrid()}
+ </div></section>
+
+ <section class="ps alt"><div class="wrap">
   <div class="ps-h"><div><h2>الخدمات الإلكترونية</h2><p>كل ما يحتاجه المندوب والمنشأة والعميل في مكان واحد</p></div><a class="btn gh sm" href="#/services">جميع الخدمات</a></div>
   <div class="tabs" role="tablist">${Object.entries(AUD).map(([k,v],i)=>`<button role="tab" data-a="${k}" class="${i?'':'on'}" aria-selected="${!i}">${v}</button>`).join('')}</div>
   <div class="svg" id="svg"></div>
  </div></section>
 
- <section class="ps alt"><div class="wrap">
+ <section class="ps"><div class="wrap">
   <div class="ps-h"><div><h2>كيف تحصل على بطاقتك</h2><p>رحلة واحدة على الجوال تنتهي ببطاقة تعمل بها في كل التطبيقات المرتبطة</p></div><a class="btn pri sm" href="#/service/issue">ابدأ الآن</a></div>
   <ol class="jy">${SV[0].steps.map((s,i)=>`<li><span class="n">${i+1}</span><b>${s}</b></li>`).join('')}</ol>
  </div></section>
 
- <section class="ps"><div class="wrap">
+ <section class="ps alt"><div class="wrap">
   <div class="ps-h"><div><h2>المنصة بالأرقام</h2><p>صورة القطاع كما تراها المنصة اليوم</p></div><span class="tag">أرقام توضيحية</span></div>
   <div class="stt"><div><b class="num">${F(W.NAT.couriers)}</b><span>مندوب يحمل بطاقة سارية</span></div><div><b class="num">${F(214)}</b><span>منشأة وتطبيق مرتبط</span></div><div><b class="num">1.3<small>مليون</small></b><span>عملية تحقق في اليوم</span></div><div><b class="num">11<small>دقيقة</small></b><span>متوسط زمن إصدار البطاقة</span></div></div>
  </div></section>
@@ -143,7 +156,8 @@ function home(){
  $('#vqi').value=hc.id;
  faqBind();
 }
-const FAQ=[['من يحتاج بطاقة وسم','كل مندوب يستقبل طلبات عبر تطبيق توصيل مرتبط بالمنصة سواء كان سعوديا يعمل عملا حرا أو متعاقدا مع منشأة مرخصة'],
+const FAQ=[['ما علاقة وسم ببطاقة التشغيل الحالية','وسم لا تستبدل بطاقة التشغيل بل تبني عليها فتضيف التحقق اليومي وتجمع معها العمل والمال في سجل واحد تقرأ منه كل جهة ما يخصها'],
+ ['من يحتاج بطاقة وسم','كل مندوب يستقبل طلبات عبر تطبيق توصيل مرتبط بالمنصة سواء كان سعوديا يعمل عملا حرا أو متعاقدا مع منشأة مرخصة'],
  ['كم تستغرق رحلة الإصدار','نحو إحدى عشرة دقيقة في المتوسط إذا كانت بيانات المركبة والتأمين سارية في مصادرها'],
  ['ماذا يحدث إذا انتهى تأمين مركبتي','تتوقف البطاقة مؤقتا ويصلك تنبيه قبل الانتهاء بثلاثين يوما وتعود فور تجديد التأمين دون أي إجراء منك'],
  ['هل يرى العميل بياناتي الشخصية','لا يرى العميل إلا اسمك الأول ونوع مركبتك وحالة بطاقتك في لحظة التحقق'],
@@ -252,153 +266,30 @@ const LENS={
  road:{t:'النقل',ag:'وزارة النقل والخدمات اللوجستية والهيئة العامة للنقل',now:'تتحقق الجهة من المركبة يوم التسجيل ثم ينتهي التأمين أو الفحص بصمت والمركبة ما زالت تستقبل الطلبات',with:'حالة كل مركبة تعرف لحظة العمل لا لحظة التسجيل وتتوقف الطلبات تلقائيا عند أول خلل وتعود فور إصلاحه',href:'#/d/road',go:'افتح لوحة النقل'},
  work:{t:'الموارد البشرية',ag:'وزارة الموارد البشرية والتنمية الاجتماعية وصندوق تنمية الموارد البشرية',now:'التوطين يقاس بعدد المسجلين لا بعدد من يعمل فعلا والدعم يصل لمن سجل ولو لم يستلم طلبا واحدا',with:'التوطين يحسب من الطلبات المنفذة والدخل الحقيقي يرى بالمنطقة والتطبيق والدعم يصرف على العمل نفسه',href:'#/d/work',go:'افتح لوحة العمل والتوطين'},
  money:{t:'النزاهة',ag:'هيئة الرقابة ومكافحة الفساد بالتكامل مع وزارة التجارة وهيئة الزكاة والضريبة والجمارك',now:'حساب مؤجر يستقبل أجور عشرة مناديب ونقد يحصل ولا يورد وأنماط تستر لا تظهر إلا بالتفتيش الميداني',with:'مسار الريال مرئي من العميل حتى حساب المندوب وكل نمط مريب يتحول إلى ملف مدعوم بدليل رقمي من مصدرين',href:'#/d/money',go:'افتح لوحة النزاهة المالية'}};
+const VAL=[['card','المندوب','هوية مهنية واحدة تنتقل معه بين التطبيقات وأجر يصل إلى حسابه هو وتنبيه قبل أن تتوقف بطاقته'],
+ ['co','المنشأة والتطبيق','تحقق واحد قبل كل إسناد بدل ملفات متفرقة ومؤشر امتثال يفتح الحوافز ويختصر التفتيش'],
+ ['scan','العميل والتاجر','يعرف في ثانية أن من يقف عند بابه مندوب موثق دون أن يرى بياناته الخاصة'],
+ ['grid','الجهة الحكومية','ترى القطاع كما هو اليوم لا كما سجل قبل عام وتقرر بأرقام مصدرها واحد']];
+const valGrid=n=>`<div class="val">${VAL.slice(0,n||4).map(v=>`<div class="vl"><span class="ic">${I[v[0]]}</span><b>${v[1]}</b><p>${v[2]}</p></div>`).join('')}</div>`;
 function landing(){
- const hc=W.C.find(c=>c.saudi&&!c.female&&c.card>200&&c.emp==='حر'&&!c.flags.length)||W.C[0];
- const bad=W.C.find(c=>c.card<0)||W.C[3];
- const rec=[['الهوية والتحقق بالوجه','موثقة صباح اليوم','all'],['رقم البطاقة',`<bdi class="num">${hc.id}</bdi>`,'all'],
-  ['المركبة واللوحة',`${hc.veh.make} ${hc.veh.model} ${plate(hc.veh.plate)}`,'road'],['الفحص الدوري',`ساري ${hc.veh.insp} يوما`,'road'],['تأمين المركبة',`ساري ${hc.veh.ins} يوما`,'road'],['رخصة القيادة','سارية','road'],
-  ['طبيعة العمل',hc.emp==='حر'?'عمل حر بوثيقة':'عقد موثق مع منشأة','work'],['التأمينات الاجتماعية',hc.gosi?'مشمول':'غير مشمول','work'],['ساعات الأسبوع',`<span class="num">${hc.hours}</span> ساعة`,'work'],['دخل الشهر',`<span class="num">${F(hc.earn)}</span> ريال`,'work'],
-  ['الحساب البنكي','باسمه وحده','money'],['مسار الأجر','من تطبيقين إلى حسابه مباشرة','money'],['النقد المحصل','مورد خلال 24 ساعة','money'],['الأجهزة المرتبطة','جهاز واحد','money']];
- app().innerHTML=HDR('about')+`
- <main>
- <section class="hero"><div class="wrap">
-  <div class="hero-t">
-   <h1>لكل مندوب وسم</h1>
-   <p class="lead">بطاقة واحدة تتحقق كل صباح من المركبة والعمل والمال<br>ومنها ترى كل جهة حكومية ما يخصها من سجل واحد لا يتكرر</p>
-   <div class="cta"><a class="btn pri" href="#/gate">ادخل اللوحات</a><a class="btn gh" href="#lens">كيف تعمل المنصة</a></div>
-  </div>
-  <div class="hero-c">${licCard(hc)}<p class="hint">اضغط البطاقة لترى ظهرها</p></div>
-  <form class="hv" id="hv" autocomplete="off"><label for="hvi">جرب ما يفعله العميل عند بابه</label><div class="hvr"><input id="hvi" dir="ltr" value="${hc.id}" aria-label="رقم البطاقة"><button class="btn pri" type="submit">تحقق</button></div>
-   <div class="hvx"><button type="button" class="lk" data-v="${hc.id}">بطاقة سارية</button><button type="button" class="lk" data-v="${bad.id}">بطاقة موقوفة</button><button type="button" class="lk" data-v="WSM-0000-0000">رقم غير موجود</button></div><div id="hvo" class="hvo" aria-live="polite"></div></form>
+ const L=['road','work','money'].map(k=>[k,LENS[k]]);
+ page('about',`${pghead([[0,'عن المنصة']],'عن منصة وسم','سجل واحد لمندوب التوصيل تقرأ منه كل جهة ما يخصها')}
+ <section class="ps"><div class="wrap">
+  <div class="ps-h"><div><h2>ما الذي يتغير</h2><p>القيمة التي يلمسها كل طرف من أول يوم</p></div></div>${valGrid()}
  </div></section>
-
- <section class="s idea" id="idea"><div class="wrap">
-  <div class="idea-g">
-   <div class="idea-m" aria-hidden="true">${MARK(132)}</div>
-   <div><h2 class="h">من أين جاء الاسم</h2>
-    <p class="essay">الوسم في لسان العرب علامة توضع على الإبل فتعرف بها لمن تكون ومن أين جاءت أينما سارت في الصحراء<br>واليوم يجوب مدننا مئات الآلاف من المناديب كل يوم ولا تعرف الدولة عن أكثرهم إلا ما سجل يوم انضموا<br>وسم يعيد العلامة إلى مكانها فيعرف الطريق من يسير عليه ويعرف العمل من يقوم به ويعرف المال إلى أين يذهب</p></div>
-  </div>
-  <div class="qs">
-   <h3 class="h3">ثلاثة أسئلة لا تملك جهة واحدة جوابها اليوم</h3>
-   <ol class="ql">
-    <li class="q-road"><b>هل المركبة التي طرقت بابك قبل دقيقة مؤمنة</b><span>سؤال النقل</span></li>
-    <li class="q-work"><b>كم سعوديا يعمل في التوصيل فعلا وكم يكسب في آخر الشهر</b><span>سؤال الموارد البشرية</span></li>
-    <li class="q-money"><b>في حساب من استقر أجر هذا المشوار</b><span>سؤال النزاهة</span></li>
-   </ol>
-   <p class="qn">الجواب موجود لكنه موزع بين تسعة تطبيقات ومئات الشركات وثلاث جهات لا ترى إحداها الصورة كاملة</p>
-  </div>
+ <section class="ps alt"><div class="wrap">
+  <div class="ps-h"><div><h2>ثلاث عدسات على سجل واحد</h2><p>السؤال نفسه يطرح اليوم على ثلاث جهات وتختلف الإجابات</p></div></div>
+  <div class="lz">${L.map(([k,v])=>`<article class="lzc g-${k}"><h3>${v.t}</h3><small>${v.ag}</small><div class="nw"><h4>اليوم</h4><p>${v.now}</p></div><div class="ww"><h4>مع وسم</h4><p>${v.with}</p></div><a href="${v.href}">${v.go} ${I.arrow}</a></article>`).join('')}</div>
  </div></section>
-
- <section class="s alt" id="lens"><div class="wrap">
-  <h2 class="h">سجل واحد وثلاث عدسات</h2>
-  <p class="sub">هذا سجل مندوب حقيقي الشكل وتوضيحي البيانات اختر جهة لترى ما يظهر لها وحدها</p>
-  <div class="lx">
-   <div class="seg" role="tablist" aria-label="اختر الجهة">${Object.entries(LENS).map(([k,v],i)=>`<button role="tab" data-l="${k}" class="s-${k}${i?'':' on'}" aria-selected="${i?'false':'true'}">${v.t}</button>`).join('')}</div>
-   <div class="lx-g">
-    <div class="rec" id="rec"><div class="rec-h"><div><b>${hc.name}</b><small>${W.reg(hc.region).n}</small></div>${MARK(22)}</div>${rec.map(r=>`<div class="rr" data-k="${r[2]}"><span class="rd d-${r[2]}"></span><span class="rk">${r[0]}</span><span class="rv">${r[1]}</span></div>`).join('')}</div>
-    <div class="lx-t" id="lxt"></div>
-   </div>
-  </div>
+ <section class="ps"><div class="wrap">
+  <div class="ps-h"><div><h2>كيف تعمل</h2><p>أربع خطوات تتكرر كل يوم دون أن يطلب من المندوب شيء</p></div></div>
+  <ol class="jy j4">${['تسحب البيانات من مصادرها ولا يدخلها أحد بيده','تتحقق كل صباح من المركبة والعمل والمال','توقف الطلبات عند أول خلل وتعيدها فور إصلاحه','تعرض لكل جهة ما يخص اختصاصها فقط'].map((t,i)=>`<li><span class="n">${i+1}</span><b>${t}</b></li>`).join('')}</ol>
  </div></section>
-
- <section class="s" id="facts"><div class="wrap">
-  <h2 class="h">لماذا الآن</h2>
-  <p class="sub">القطاع يكبر أسرع من أدوات رؤيته والدولة بدأت التنظيم فعلا وما بقي هو أن ترى</p>
-  <div class="ft">
-   <div class="fr"><b class="num">408<small>مليون</small></b><p>طلب عبر تطبيقات التوصيل في 2025 بعد 228 مليونا في 2023</p><cite>الهيئة العامة للمنافسة</cite></div>
-   <div class="fr"><b class="num">60%</b><p>نمو الطلبات في الربع الأخير من 2025 بأكثر من 124 مليون طلب في ربع واحد</p><cite>تقارير السوق المنشورة</cite></div>
-   <div class="fr"><b>أبريل 2024</b><p>بدأ تنظيم القطاع فقصر العمل الحر على السعوديين وربط غيرهم بشركات النقل الخفيف المرخصة</p><cite><a href="https://www.aleqt.com/2024/04/02/article_2714826.html" target="_blank" rel="noopener">صحيفة الاقتصادية</a></cite></div>
-   <div class="fr"><b class="num">1,017</b><p>حالة اشتباه تستر رصدت من 35,280 زيارة تفتيش في 2025 في كل القطاعات</p><cite>البرنامج الوطني لمكافحة التستر</cite></div>
-  </div>
-  <p class="fn">وتصدر الهيئة العامة للنقل اليوم بطاقة تشغيل للمندوب ووسم لا يلغيها بل يجعلها حية تتحقق كل يوم</p>
+ <section class="ps alt"><div class="wrap two">
+  <div><h2>وسم وبطاقة التشغيل</h2><p>وسم لا تستبدل بطاقة التشغيل المعمول بها اليوم بل تبني عليها<br>تضيف إليها التحقق اليومي وتجمع معها العمل والمال في سجل واحد فلا يتكرر الإدخال ولا تختلف الأرقام بين جهة وأخرى</p></div>
+  <div><h2>البيانات والخصوصية</h2><ul class="req"><li>${I.check}<span>تستضاف البيانات داخل المملكة</span></li><li>${I.check}<span>كل جهة ترى ما يخص اختصاصها فقط وكل اطلاع مسجل</span></li><li>${I.check}<span>العميل لا يرى إلا الاسم الأول ونوع المركبة وحالة البطاقة</span></li></ul></div>
  </div></section>
-
- <section class="s dk" id="card"><div class="wrap">
-  <div class="cd-g">
-   <div><h2 class="h">البطاقة التي لا يعمل مندوب بدونها</h2>
-    <p class="sub">يحمل المندوب اليوم وثائق متفرقة من جهات متفرقة تفحص مرة ثم تنسى<br>بطاقة وسم تجمعها في هوية رقمية واحدة تتجدد صلاحيتها كل صباح وتتوقف وحدها عند أول خلل<br>وبدونها لا يستقبل المندوب طلبا في أي تطبيق مرخص</p></div>
-   <ol class="jr-l">
-    <li><b>الدخول الموحد</b><span>بالهوية الوطنية أو الإقامة عبر النفاذ الوطني</span></li>
-    <li><b>المركبة</b><span>بياناتها وفحصها وتأمينها تسحب من مصادرها دون رفع ورقة</span></li>
-    <li><b>العلاقة</b><span>عمل حر للسعودي أو عقد موثق مع منشأة مرخصة</span></li>
-    <li><b>الحساب البنكي</b><span>باسم المندوب وحده ولا يقبل غيره</span></li>
-    <li><b>دورة السلامة</b><span>خمس وأربعون دقيقة على الجوال يعقبها اختبار قصير</span></li>
-    <li><b>الإصدار</b><span>تصدر البطاقة رقميا وتفعل بمطابقة الوجه عند كل وردية</span></li>
-   </ol>
-  </div>
- </div></section>
-
- <section class="s" id="value"><div class="wrap">
-  <h2 class="h">كل طرف يعطي قليلا ويأخذ كثيرا</h2>
-  <p class="sub">المنصة لا تقوم على طرف واحد يدفع والباقي يستفيد بل على تبادل يجد فيه كل طرف ما يكفيه ليبقى</p>
-  <div class="vx" role="table" aria-label="تبادل القيمة بين الأطراف">
-   <div class="vh" role="row"><span role="columnheader">الطرف</span><span role="columnheader">ما يقدمه</span><span role="columnheader">ما يناله</span></div>
-   ${[['الدولة','الإطار النظامي والربط بالمصادر الرسمية','صورة يومية دقيقة للقطاع ومصدر دخل جديد دون كلفة تشغيل على الميزانية'],
-     ['المندوب','تحققا بالوجه في ثوان عند بدء الوردية','هوية مهنية تنتقل معه بين التطبيقات ودعم يصله مباشرة وأجر لا يمر بيد أحد'],
-     ['التطبيقات والشركات','سؤالا برمجيا واحدا قبل إسناد كل طلب','تحققا واحدا بدل التكرار ومؤشر امتثال يفتح الحوافز ويختصر التفتيش'],
-     ['العميل','مسح رمز عند الباب إن شاء','يعرف من يطرق بابه قبل أن يفتح'],
-     ['التاجر','لا شيء','مناديب موثوقون لبضاعته ونزاع أقل على النقد والمفقودات'],
-     ['المجتمع','لا شيء','طرق أكثر أمانا ووظائف حقيقية للشباب وسوق أنظف من التستر']].map(r=>`<div class="vr" role="row"><b role="cell">${r[0]}</b><span role="cell" class="${r[1]==='لا شيء'?'nil':''}">${r[1]}</span><span role="cell">${r[2]}</span></div>`).join('')}
-  </div>
- </div></section>
-
- <section class="s alt" id="revenue"><div class="wrap">
-  <div class="rv-g">
-   <div><h2 class="h">منصة تمول نفسها وتعود على الدولة</h2>
-    <p class="sub">رسوم يدفعها السوق لا المواطن ونموذج شراكة يبني ويشغل دون عبء على الميزانية</p>
-    <dl class="streams">
-     <div><dt>رسوم البطاقة</dt><dd>تدفعها المنشأة عن موظفها ويعفى السعودي المستقل في سنته الأولى</dd></div>
-     <div><dt>رسم حوكمة لكل طلب</dt><dd>هللات على التطبيق لا تلاحظ في الفاتورة وتكفي لتمويل الرقابة كلها</dd></div>
-     <div><dt>خدمة التحقق للجهات الخاصة</dt><dd>البنوك وشركات التأمين والتجار يتحققون من المندوب باشتراك</dd></div>
-     <div><dt>دعم لا يهدر</dt><dd>بطاقة تمكين تصرف على الوقود والصيانة والتأمين لمن يعمل فعلا</dd></div>
-    </dl></div>
-   <div class="calc"><h3>احسب العائد السنوي</h3>
-    <label><span>المناديب المرخصون</span><output class="num" id="o1"></output><input type="range" id="c1" min="100000" max="400000" step="5000" value="215000"></label>
-    <label><span>رسوم البطاقة السنوية بالريال</span><output class="num" id="o2"></output><input type="range" id="c2" min="0" max="400" step="10" value="150"></label>
-    <label><span>رسم الحوكمة لكل طلب بالهللة</span><output class="num" id="o3"></output><input type="range" id="c3" min="0" max="20" step="1" value="5"></label>
-    <label><span>الطلبات السنوية بالمليون</span><output class="num" id="o4"></output><input type="range" id="c4" min="300" max="900" step="10" value="460"></label>
-    <div class="out"><div><span>رسوم البطاقات</span><b class="num" id="r1"></b></div><div><span>رسوم الحوكمة</span><b class="num" id="r2"></b></div><div><span>خدمة التحقق</span><b class="num" id="r3"></b></div><div class="tot"><span>المجموع في السنة</span><b class="num" id="r4"></b></div></div>
-    <p class="note">أرقام افتراضية للنقاش تحدد قيمتها الجهة المالكة للترخيص</p></div>
-  </div>
- </div></section>
-
- <section class="s" id="road"><div class="wrap">
-  <h2 class="h">من منطقة واحدة إلى معيار وطني</h2>
-  <ol class="tl">
-   <li><span class="tw">الشهر الأول</span><b>الاعتماد</b><p>ورشة مع الجهات الثلاث وتحديد مالك الترخيص واتفاقيات تبادل البيانات</p></li>
-   <li><span class="tw">الشهر الثاني والثالث</span><b>تجربة محكومة</b><p>منطقة واحدة وتطبيقان وثلاث شركات وثلاثة آلاف مندوب وقياس قبل وبعد</p></li>
-   <li><span class="tw">الشهر الرابع حتى التاسع</span><b>التوسع</b><p>خمس مناطق رئيسية وإلزام متدرج عبر التطبيقات وإطلاق بطاقة تمكين</p></li>
-   <li><span class="tw">حتى الشهر الثامن عشر</span><b>المعيار الوطني</b><p>كل المناطق وكل التطبيقات وضم النقل الخفيف والبريد ونموذج قابل للتصدير خليجيا</p></li>
-  </ol>
- </div></section>
-
- <section class="s alt"><div class="wrap">
-  <h2 class="h">مبنية لتعيش داخل المنظومة الحكومية</h2>
-  <div class="tr4">
-   <div><b>استضافة وطنية</b><p>داخل المملكة وفق ضوابط الهيئة الوطنية للأمن السيبراني</p></div>
-   <div><b>خصوصية بحكم التصميم</b><p>كل جهة ترى ما يخصها فقط وفق نظام حماية البيانات الشخصية</p></div>
-   <div><b>تكامل لا استبدال</b><p>تقرأ من الأنظمة القائمة وتبني عليها ولا تنافس أحدا منها</p></div>
-   <div><b>بلا عبء على المندوب</b><p>تحقق بالوجه مرة في اليوم ويكفي</p></div>
-  </div>
- </div></section>
-
- <section class="close"><div class="wrap">${MARK(64)}<p class="cl">كل مندوب له وسم<br>وكل وسم له أثر يرى</p><div class="cta"><a class="btn pri" href="#/gate">ادخل اللوحات</a><a class="btn gh" href="plan/">اقرأ الخطة الكاملة</a></div></div></section>
- </main>
- </main>`+FTR;window.scrollTo(0,0);
- const upd=()=>{const n=+$('#c1').value,fee=+$('#c2').value,h=+$('#c3').value,o=+$('#c4').value;
-  $('#o1').textContent=F(n);$('#o2').textContent=F(fee);$('#o3').textContent=F(h);$('#o4').textContent=F(o);
-  const a=n*fee,b=o*1e6*h/100,c=(a+b)*.12;$('#r1').textContent=F(a/1e6,1)+' مليون';$('#r2').textContent=F(b/1e6,1)+' مليون';$('#r3').textContent=F(c/1e6,1)+' مليون';$('#r4').textContent=F((a+b+c)/1e6,1)+' مليون ريال'};
- ['#c1','#c2','#c3','#c4'].forEach(s=>$(s).addEventListener('input',upd));upd();
- const setL=k=>{const v=LENS[k];document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.l===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  $('#rec').dataset.l=k;document.querySelectorAll('.rr').forEach(r=>r.classList.toggle('dim',k!=='all'&&r.dataset.k!==k&&r.dataset.k!=='all'));
-  $('#lxt').className='lx-t t-'+k;$('#lxt').innerHTML=`<div class="ag">${v.ag}</div><div class="nw"><h4>اليوم</h4><p>${v.now}</p></div><div class="ww"><h4>مع وسم</h4><p>${v.with}</p></div><a class="btn pri" href="${v.href}">${v.go}</a>`};
- document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setL(b.dataset.l)});setL('all');
- const hv=()=>{const c=W.byCard($('#hvi').value),o=$('#hvo');
-  if(!c){o.innerHTML=`<div class="vline bad">${I.x}<div><b>لا توجد بطاقة بهذا الرقم</b><span>لا تسلم الطلب وأبلغ التطبيق</span></div></div>`;return}
-  const ok=c.card>=0&&c.veh.ins>=0&&c.veh.insp>=0;
-  o.innerHTML=`<div class="vline ${ok?'ok':'bad'}">${ok?I.check:I.warn}<div><b>${ok?'مندوب موثق يحق له العمل الآن':'البطاقة موقوفة حاليا'}</b><span>${c.name.split(' ')[0]} ${c.veh.type} ${c.veh.make} ${ok?'تحقق بوجهه صباح اليوم':'لا يحق له استلام الطلبات حتى المعالجة'}</span></div></div>`};
- $('#hv').addEventListener('submit',e=>{e.preventDefault();hv()});document.querySelectorAll('.hvx .lk').forEach(b=>b.onclick=()=>{$('#hvi').value=b.dataset.v;hv()});
- document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
+ <section class="ps"><div class="wrap"><div class="hlp"><div><b>الخطة التفصيلية</b><p>الاستراتيجية والنموذج المالي وخطة التجربة في تسعين يوما</p></div><div class="dcta"><a class="btn gh sm" href="plan/">اقرأ الخطة</a><a class="btn pri sm" href="#/login">دخول الجهات</a></div></div></div></section>`);
 }
 
 /* ---------- gate ---------- */
@@ -417,10 +308,17 @@ function gate(){
 /* ---------- dashboard shell ---------- */
 const NAV=[['command','غرفة القيادة','grid'],['road','لوحة النقل','road'],['money','النزاهة المالية','gold'],['work','العمل والتوطين','work'],['sep','قنوات المنظومة'],['operator','بوابة الشركات','co'],['courier','تطبيق المندوب','phone'],['verify','التحقق من بطاقة','check']];
 const ENT={command:'لجنة الإشراف المشتركة',road:'وزارة النقل والخدمات اللوجستية',money:'هيئة الرقابة ومكافحة الفساد',work:'وزارة الموارد البشرية والتنمية الاجتماعية',operator:'تطبيق ميل منشأة مرخصة',courier:'تجربة المندوب',verify:'تحقق عام'};
+const NS=n=>F(Math.round(n/W.C.length*W.NAT.couriers));
+const INS={
+ road:()=>{const x=W.C.filter(c=>c.veh.ins<0);const r={};x.forEach(c=>r[c.region]=(r[c.region]||0)+1);const top=Object.entries(r).sort((a,b)=>b[1]-a[1])[0];return [`<span class="num">${NS(x.length)}</span> مركبة تستقبل الطلبات الآن بتأمين منته وأكثرها في ${W.reg(top[0]).n}`,'الإيقاف الآلي يعيدها إلى العمل فور تجديد التأمين']},
+ money:()=>{const x=W.C.filter(c=>c.flags.includes('sharedIban')).length;return [`<span class="num">${NS(x)}</span> مندوب تصل أجورهم إلى حساب بنكي ليس باسمهم`,'هذا أوضح نمط للتستر وكل حالة مدعومة بدليل من مصدرين']},
+ work:()=>{const sa=W.C.filter(c=>c.saudi),ng=sa.filter(c=>!c.gosi).length;return [`<span class="num">${Math.round(100*ng/sa.length)}%</span> من السعوديين العاملين فعلا خارج مظلة التأمينات`,'أغلبهم يعمل عملا حرا ويكفي ربط الوثيقة بالاشتراك عند الإصدار']},
+ command:()=>{const a=[...W.appStats].sort((x,y)=>x.score-y.score)[0];const m=[['المركبة',a.road],['العامل',a.work],['المال',a.money]].sort((x,y)=>x[1]-y[1])[0];return [`${a.n} أضعف التطبيقات بمؤشر <span class="num">${a.score}</span> وسببه عدسة ${m[0]}`,'تحسين عدسة واحدة يرفعه فوق حد الحوافز']}};
 function shell(key,html){
+ if(INS[key]){const [t,d]=INS[key]();html=html.replace('</header>',`</header><div class="ins"><span class="ic">${I.spark}</span><div><small>أهم ما في اليوم</small><b>${t}</b><p>${d}</p></div></div>`)}
  const lensOf={road:'road',money:'money',work:'work'}[key]||'ink';
  app().innerHTML=`${GBAR}<div class="mtop"><button onclick="document.querySelector('.side').classList.add('open');document.querySelector('.scrim').classList.add('on')" aria-label="القائمة">${I.menu}</button>${BRAND(false)}<span class="me">${ENT[key]}</span></div>
- <div class="dash l-${lensOf}"><aside class="side">${BRAND()}<div class="ent"><small>تعمل الآن باسم</small><b>${ENT[key]}</b></div><nav aria-label="اللوحات">${NAV.map(n=>n[0]==='sep'?`<div class="sep">${n[1]}</div>`:`<a href="#/${n[0]==='verify'?'verify':'d/'+n[0]}" class="${n[0]===key?'on':''}">${I[n[2]]}<span>${n[1]}</span></a>`).join('')}<div class="sep">المنصة</div><a href="#/">${I.home}<span>الصفحة الرئيسية</span></a><a href="plan/">${I.plan}<span>الخطة الكاملة</span></a></nav><p class="sfoot">نموذج مقترح من <b>كُن</b> وشريكها</p></aside>
+ <div class="dash l-${lensOf}"><aside class="side">${BRAND()}<div class="ent"><small>تعمل الآن باسم</small><b>${ENT[key]}</b></div><nav aria-label="اللوحات">${NAV.map(n=>n[0]==='sep'?`<div class="sep">${n[1]}</div>`:`<a href="#/${n[0]==='verify'?'verify':'d/'+n[0]}" class="${n[0]===key?'on':''}">${I[n[2]]}<span>${n[1]}</span></a>`).join('')}<div class="sep">المنصة</div><a href="room/">${I.spark}<span>غرفة العمليات الحية</span></a><a href="#/">${I.home}<span>الصفحة الرئيسية</span></a><a href="plan/">${I.plan}<span>الخطة الكاملة</span></a></nav><p class="sfoot">نموذج مقترح من <b>كُن</b> وشريكها</p></aside>
  <main class="main" id="main">${html}</main></div>
  <div class="scrim" onclick="WSMUI.close()"></div><div class="drawer" id="drawer" role="dialog" aria-modal="true"></div>`;
  window.scrollTo(0,0);
@@ -509,7 +407,7 @@ function work(){
    <div class="res"><div><span>وظائف جديدة للسعوديين</span><b class="num" id="sr1"></b></div><div><span>أثر على البطالة</span><b class="num" id="sr2"></b></div><div><span>أجور سنوية تدخل الاقتصاد</span><b class="num" id="sr3"></b></div><div><span>كل ريال دعم يعود</span><b class="num" id="sr4"></b></div></div></div>
    <div class="cap" style="margin-top:8px">افتراضات قابلة للتعديل على قوة عمل سعودية قدرها 3.95 مليون</div>`)}</div>
  <div class="g g2">${pn('المنشآت وحماية الأجور',`<div class="tw"><table><thead><tr><th>المنشأة</th><th>حماية الأجور</th><th>التأمينات</th><th>سعوديون</th></tr></thead><tbody>${W.coStats.slice().sort((a,b)=>a.wps-b.wps).slice(0,8).map(c=>`<tr><td>${c.n}</td><td>${c.wps<80?`<span class="pill p-bad">${c.wps}%</span>`:`<span class="pill p-ok">${c.wps}%</span>`}</td><td class="num">${c.gosi}%</td><td class="num">${c.saudi}%</td></tr>`).join('')}</tbody></table></div>`)}
-  ${pn('تنبيهات العاملين',`<div class="feed">${C.filter(c=>c.flags.includes('overHours')).slice(0,4).map(c=>alertRow(c,'overHours','<button class="btn gh sm" onclick="WSMUI.toast(\'أرسل تنبيه للمنشأة\')">تنبيه</button>')).join('')}<div class="al"><div class="ic" style="background:var(--work-s);color:var(--work)">${I.work}</div><div><b>${F(1240)} باحث عن عمل تمت مواءمتهم</b><span>سعوديون مسجلون كباحثين عن عمل يملكون مركبة ورخصة ويسكنون قرب مناطق الطلب</span></div><div class="act"><button class="btn pri sm" onclick="WSMUI.toast('أرسلت دعوات الانضمام عبر قنوات التوظيف')">دعوة</button></div></div></div>`)}</div>`);
+  ${pn('تنبيهات العاملين',`<div class="feed">${(n=>`<div class="al"><div class="ic i-amber">${I.warn}</div><div><b><span class="num">${F(Math.round(n/C.length*W.NAT.couriers))}</span> مندوب تجاوزوا ساعات العمل الآمنة</b><span>أكثر من 12 ساعة متصلة سبعة أيام متتالية وأغلبهم في تطبيقين</span></div><button class="btn gh sm" onclick="WSMUI.toast('أرسل التنبيه إلى المنشآت المعنية')">تنبيه المنشآت</button></div>`)(C.filter(c=>c.flags.includes('overHours')).length)}<div class="al"><div class="ic" style="background:var(--work-s);color:var(--work)">${I.work}</div><div><b>${F(1240)} باحث عن عمل تمت مواءمتهم</b><span>سعوديون مسجلون كباحثين عن عمل يملكون مركبة ورخصة ويسكنون قرب مناطق الطلب</span></div><div class="act"><button class="btn pri sm" onclick="WSMUI.toast('أرسلت دعوات الانضمام عبر قنوات التوظيف')">دعوة</button></div></div></div>`)}</div>`);
  const u=()=>{const t=+$('#s1').value,sp=+$('#s2').value,m=+$('#s3').value;$('#s1o').textContent=t+'%';$('#s2o').textContent=F(sp);$('#s3o').textContent=m;
   const jobs=Math.max(0,Math.round(W.NAT.couriers*(t-last(S.saudi))/100));const un=jobs/3.95e6*100;const wages=jobs*5840*12;const cost=jobs*sp*m;const ret=cost?((wages*.2+jobs*2000*12*.35)/cost):0;
   $('#sr1').textContent=F(jobs);$('#sr2').textContent='-'+F(un,2)+' نقطة';$('#sr3').textContent=F(wages/1e9,2)+' مليار';$('#sr4').textContent=cost?F(ret,1)+' ريال':'بلا تكلفة'};
@@ -526,8 +424,8 @@ function command(){
  <div class="g g2">${pn('الأحداث اللحظية',`<div class="feed" id="ev"></div>`,'آخر ما رصدته المنظومة في كل العدسات')}
   ${pn('مخاطر النزاهة حسب المنطقة',tmap('risk',CL.gold),'نسبة السجلات التي تحمل إشارة مالية')}</div>
  <div class="g g3">${pn('ما يحتاج قرارا هذا الأسبوع',`<div class="feed"><div class="al"><div class="ic i-road">${I.road}</div><div><b>تعميم إيقاف آلي للدراجات بلا بطاقة</b><span>منطقتان تجاوزتا 6% دراجات غير مرخصة</span></div></div><div class="al"><div class="ic i-work">${I.work}</div><div><b>رفع دعم تمكين في الجنوب</b><span>دخل السعودي أقل من المتوسط ب 18%</span></div></div><div class="al"><div class="ic i-gold">${I.gold}</div><div><b>تدقيق تطبيقين</b><span>مؤشر المال دون 70 لشهرين متتاليين</span></div></div></div>`)}
-  ${pn('أثر المنصة منذ التجربة',`<div class="kv"><div>انخفاض الحوادث<b class="num">-33%</b></div><div>أجور محمية<b class="num">+18.5 نقطة</b></div><div>نقد غير مورد<b class="num">-41%</b></div><div>سعوديون جدد<b class="num">${F(W.S.newSaudi.reduce((a,b)=>a+b,0))}</b></div></div>`,'مقارنة توضيحية بين أول الفترة وآخرها')}
-  ${pn('العائد على الدولة',`<div class="kv"><div>رسوم البطاقات<b class="num">32.3 مليون</b></div><div>رسوم الحوكمة<b class="num">23.0 مليون</b></div><div>خدمات التحقق<b class="num">6.6 مليون</b></div><div>الإجمالي السنوي<b class="num">61.9 مليون</b></div></div>`,'بالافتراضات الأساسية في صفحة المقترح')}</div>`);
+  ${pn('مستهدفات السنة الأولى',`<div class="kv"><div>الحوادث لكل مليون طلب<b class="num">-30%</b></div><div>أجور تصل لأصحابها<b class="num">+15 نقطة</b></div><div>نقد غير مورد<b class="num">-40%</b></div><div>سعوديون جدد<b class="num">${F(W.S.newSaudi.reduce((a,b)=>a+b,0))}</b></div></div>`,'مستهدفات مقترحة تقاس من أول يوم تشغيل')}
+  ${pn('نموذج العائد السنوي',`<div class="kv"><div>رسوم البطاقات<b class="num">32.3 مليون</b></div><div>رسوم الحوكمة<b class="num">23.0 مليون</b></div><div>خدمات التحقق<b class="num">6.6 مليون</b></div><div>الإجمالي السنوي<b class="num">61.9 مليون</b></div></div>`,'تقدير مبني على افتراضات الخطة التفصيلية')}</div>`);
  const ev=$('#ev');const kinds=[['road','مركبة أوقفت تلقائيا بعد انتهاء التأمين'],['gold','نقد محصل ورد خلال 24 ساعة'],['work','مندوب سعودي جديد أكمل دورة السلامة'],['road','بطاقة جددت بعد إصلاح الفحص'],['gold','إشارة حساب مشترك أحيلت للتدقيق'],['work','بطاقة تمكين صرفت على صيانة'],['road','تحقق عام من بطاقة في الرياض'],['gold','أجر وصل لحساب المندوب نفسه']];
  const add=()=>{const k=W.pick(kinds),c=W.pick(W.C);const el=document.createElement('div');el.className='al new';el.innerHTML=`<div class="ic i-${k[0]}">${I[k[0]]}</div><div><b>${k[1]}</b><span><bdi>${c.id}</bdi><i class="sp"></i>${W.reg(c.region).n}<i class="sp"></i>الآن</span></div>`;ev.prepend(el);while(ev.children.length>6)ev.lastChild.remove()};
  for(let i=0;i<5;i++)add();clearInterval(window._ev);window._ev=setInterval(()=>{if(document.body.contains(ev))add();else clearInterval(window._ev)},3200);
