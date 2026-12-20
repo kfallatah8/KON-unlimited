@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عيان من كُن · واقع معزز بالعربي</title>
+<meta name="description" content="منصة واقع معزز عربية تحول البطاقة والقائمة والمنتج إلى تجربة يراها عميلك بكاميرا جواله بلا تطبيق">
+<meta name="theme-color" content="#010D0F">
+<meta property="og:title" content="عيان من كُن">
+<meta property="og:description" content="ليس الخبر كالعيان · واقع معزز بالعربي بلا تطبيق">
+<meta property="og:image" content="/demo/og.jpg">
+<link rel="preload" href="/fonts/readex-pro-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/base.css">
+<style>
+html,body{overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(1,13,15,.72);border-bottom:1px solid transparent;transition:border-color .3s}
+header.sc{border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{font-family:var(--h);font-weight:600;font-size:22px;letter-spacing:-.01em}
+.logo span{color:var(--faint);font-size:13px}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{text-decoration:none;color:var(--mute);font-size:14px;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ivory);background:rgba(243,238,228,.06)}
+.nav a.in{color:var(--ivory);border:1px solid var(--line2)}
+@media (max-width:640px){.nav a.hide{display:none}}
+
+.hero{position:relative;padding:72px 0 40px;display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
+.hero:before{content:"";position:absolute;inset:-200px 0 auto;height:760px;background:radial-gradient(50% 50% at 40% 40%,rgba(18,165,150,.13),transparent 70%);pointer-events:none;z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:14px;letter-spacing:.02em}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--gold);opacity:.7}
+h1{font-family:var(--h);font-weight:500;font-size:clamp(40px,6.2vw,74px);line-height:1.12;margin:18px 0 20px;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.85;color:var(--mute);max-width:30em;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-family:var(--h);font-weight:500;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .25s,border-color .25s}
+.btn.p{background:var(--ivory);color:#0A1314}
+.btn.p:hover{transform:translateY(-1px)}
+.btn.g{border:1px solid var(--line2);color:var(--ivory)}
+.btn.g:hover{border-color:var(--ivory)}
+.note{margin-top:18px;color:var(--faint);font-size:13px;display:flex;align-items:center;gap:8px}
+
+.stage{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;justify-self:center;perspective:1400px}
+.phone{position:absolute;inset:6% 18%;border-radius:44px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(11,30,33,.6),rgba(1,13,15,.9));box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 0 0 7px rgba(1,13,15,.9);overflow:hidden}
+.phone .cam{position:absolute;inset:7px;border-radius:37px;overflow:hidden;background:#11191a}
+.phone .cam:after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%,transparent,rgba(0,0,0,.45))}
+.desk{position:absolute;inset:0;background:linear-gradient(160deg,#2a2c28,#121514)}
+.card3d{position:absolute;left:8%;right:8%;top:30%;aspect-ratio:1620/900;transform-style:preserve-3d;transform:rotateX(38deg) rotateZ(-8deg);transition:transform 1.2s var(--ease)}
+.card3d img,.card3d video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.card3d img{box-shadow:0 18px 30px rgba(0,0,0,.5)}
+.card3d video{opacity:0;transition:opacity .8s var(--ease)}
+.stage.live .card3d video{opacity:1}
+.ret{position:absolute;inset:26% 6%;pointer-events:none}
+.ret i{position:absolute;width:22px;height:22px;border:2px solid rgba(243,238,228,.85);transition:opacity .5s}
+.ret i:nth-child(1){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.ret i:nth-child(2){top:0;left:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.ret i:nth-child(3){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.ret i:nth-child(4){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 8px}
+.stage.live .ret i{opacity:0}
+.dock{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:8px;opacity:0;transform:translateY(10px);transition:opacity .6s .5s,transform .6s .5s var(--ease)}
+.stage.live .dock{opacity:1;transform:none}
+.dock span{flex:1;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-family:var(--h);background:rgba(1,13,15,.66);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.dock span.w{background:var(--teal);border-color:transparent;color:#021514}
+.chip{position:absolute;top:16px;right:16px;font-size:12px;padding:6px 11px;border-radius:999px;background:rgba(1,13,15,.6);border:1px solid var(--line);display:flex;gap:6px;align-items:center}
+.chip:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+
+section{padding:96px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+h2{font-family:var(--h);font-weight:500;font-size:clamp(30px,3.8vw,44px);line-height:1.25;margin:0;letter-spacing:-.015em;max-width:15em}
+.sh p{color:var(--mute);margin:0;max-width:26em;line-height:1.8}
+.k{color:var(--gold);font-size:14px;margin-bottom:14px;display:block}
+
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.demo{position:relative;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--ink);display:flex;flex-direction:column;transition:border-color .3s,transform .4s var(--ease)}
+.demo:hover{border-color:var(--line2);transform:translateY(-3px)}
+.demo .v{aspect-ratio:4/3;position:relative;overflow:hidden;background:radial-gradient(70% 70% at 50% 60%,#12302f,#061416)}
+.demo .v img{position:absolute;inset:0;margin:auto;max-width:78%;max-height:78%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5));transition:transform .8s var(--ease)}
+.demo:hover .v img{transform:scale(1.04)}
+.demo .v .tag{position:absolute;top:14px;right:14px;font-size:12px;color:var(--gold);border:1px solid rgba(214,192,143,.35);padding:5px 10px;border-radius:999px;background:rgba(1,13,15,.5)}
+.demo .t{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.demo h3{font-family:var(--h);font-weight:500;font-size:22px;margin:0}
+.demo p{margin:0;color:var(--mute);line-height:1.8;font-size:15px;flex:1}
+.demo .go{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.demo .go a,.demo .go button{height:44px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-family:var(--h);font-size:15px;text-decoration:none}
+.demo .go .a{background:var(--ivory);color:#0A1314}
+.demo .go .b{border:1px solid var(--line2)}
+.place-v{display:flex}
+.place-v img{transition:opacity .5s}
+
+.vals{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+.val{padding:34px 0 34px 40px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start}
+.val:nth-child(even){padding-left:0;padding-right:40px;border-right:1px solid var(--line)}
+.val .ic{color:var(--gold);margin-top:4px}
+.val h3{font-family:var(--h);font-weight:500;font-size:21px;margin:0 0 8px}
+.val p{margin:0;color:var(--mute);line-height:1.85}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--r2);padding:28px;position:relative}
+.step:before{counter-increment:s;content:counter(s,arabic-indic);font-family:var(--h);font-size:15px;color:var(--gold);width:36px;height:36px;border:1px solid rgba(214,192,143,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.step h3{font-family:var(--h);font-weight:500;font-size:20px;margin:0 0 8px}
+.step p{margin:0;color:var(--mute);line-height:1.8;font-size:15px}
+
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who span{padding:12px 18px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:15px}
+
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;line-height:1.7}
+.cmp th{font-weight:400;color:var(--faint);font-size:13px}
+.cmp td:first-child{color:var(--ivory)}
+.cmp td{color:var(--mute)}
+.cmp td.y{color:var(--ivory)}
+.cmp td.y:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-left:10px;vertical-align:middle}
+
+.end{text-align:center;padding:120px 0}
+.end h2{margin:0 auto 18px}
+.end p{color:var(--mute);margin:0 auto 34px;max-width:30em;line-height:1.8}
+.end .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--faint);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--mute);text-decoration:none}
+
+.modal{position:fixed;inset:0;z-index:50;background:rgba(1,13,15,.8);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{background:var(--ink);border:1px solid var(--line2);border-radius:28px;padding:32px;display:grid;grid-template-columns:auto auto;gap:28px;align-items:center;max-width:720px;position:relative}
+.mbox .q{background:#fff;border-radius:18px;padding:12px;width:220px;height:220px}
+.mbox .q img{width:100%;height:100%;display:block}
+.mbox h3{font-family:var(--h);font-weight:500;font-size:24px;margin:0 0 10px}
+.mbox p{color:var(--mute);margin:0 0 6px;line-height:1.8}
+.mbox .tgt{max-width:260px;border-radius:10px;display:block;margin-top:12px}
+.mbox .x{position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center}
+.mbox a.o{color:var(--gold);font-size:14px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:36px;gap:28px}
+  .stage{max-width:420px}
+  .demos,.steps{grid-template-columns:1fr}
+  .vals{grid-template-columns:1fr}
+  .val,.val:nth-child(even){padding:28px 0;border-right:0}
+  section{padding:72px 0}
+  .mbox{grid-template-columns:1fr;text-align:center}
+  .mbox .q{margin:0 auto}
+  .cmp .hm{display:none}
+}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap bar">
+  <a class="logo" href="/"><b>عيان</b><span>من كُن</span></a>
+  <nav class="nav"><a class="hide" href="#demos">جربها</a><a class="hide" href="#how">كيف تعمل</a><a class="in" href="/studio">الاستوديو</a></nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">واقع معزز بالعربي</span>
+      <h1>ليس الخبر<br>كالعيان</h1>
+      <p class="lead">عميلك يوجه كاميرا جواله نحو بطاقتك أو قائمتك أو منتجك فيرى الفيديو والمجسم والعرض فوقها مباشرة بلا تطبيق ثم يضغط زر واتساب أو حجز</p>
+      <div class="cta">
+        <a class="btn p" href="#demos" data-demo-first>جرب التجربة الآن</a>
+        <a class="btn g" href="#how">كيف تعمل</a>
+      </div>
+      <div class="note"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>الكاميرا تعمل داخل جهاز العميل ولا نحفظ أي صورة</div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="phone"><div class="cam">
+        <div class="desk"></div>
+        <div class="card3d" id="c3"><img src="/demo/card.jpg" alt=""><video src="/demo/card.mp4" muted playsinline loop preload="none"></video></div>
+        <div class="ret"><i></i><i></i><i></i><i></i></div>
+        <div class="chip">كُن</div>
+        <div class="dock"><span>احفظ الرقم</span><span class="w">واتساب</span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<section id="demos"><div class="wrap">
+  <div class="sh rv"><div><span class="k">جربها بنفسك</span><h2>ثلاث طرق يرى بها عميلك ما تقوله</h2></div><p>كل تجربة هنا تعمل الآن على جوالك من المتصفح مباشرة</p></div>
+  <div class="demos">
+    <article class="demo rv">
+      <div class="v"><span class="tag">على الصورة</span><img src="/demo/card.jpg" alt="بطاقة أعمال كُن" style="max-width:72%;border-radius:6px"></div>
+      <div class="t"><h3>بطاقة تتكلم عن صاحبها</h3><p>يوجه العميل الكاميرا نحو البطاقة أو القائمة أو البوستر فيبدأ فيديو فوقها وتظهر أزرار التواصل وحفظ الرقم</p>
+        <div class="go"><a class="a" data-demo="kon-card" data-kind="image" data-title="بطاقة تتكلم عن صاحبها" href="/x/kon-card?s=home">افتح التجربة</a><a class="b" href="/demo/card.jpg" target="_blank" rel="noopener">اعرض البطاقة</a></div></div>
+    </article>
+    <article class="demo rv">
+      <div class="v place-v"><span class="tag">في مكانك</span><img id="pimg" src="/demo/chair.webp" alt="كرسي في المكان"></div>
+      <div class="t"><h3>ضعها في بيتك قبل أن تشتري</h3><p>كرسي أو طبق أو فانوس يظهر بمقاسه الحقيقي على أرضك أو طاولتك ويدور حوله العميل كأنه أمامه</p>
+        <div class="go"><a class="a" data-demo="majlis-chair" data-kind="place" data-title="كرسي في مجلسك" href="/x/majlis-chair?s=home">الكرسي</a><a class="b" data-demo="carrot-cake" data-kind="place" data-title="طبق على طاولتك" href="/x/carrot-cake?s=home">الطبق</a><a class="b" data-demo="ramadan-lantern" data-kind="place" data-title="فانوس رمضان" href="/x/ramadan-lantern?s=home">الفانوس</a></div></div>
+    </article>
+    <article class="demo rv">
+      <div class="v"><span class="tag">على الوجه</span><img src="/demo/glasses.png" alt="نظارة ذهبية" style="max-width:80%"></div>
+      <div class="t"><h3>جربها على وجهك</h3><p>نظارة أو قطعة يجربها العميل بالكاميرا الأمامية ويلتقط صورته ويشاركها مع من يستشيره</p>
+        <div class="go"><a class="a" data-demo="gold-frames" data-kind="face" data-title="جرب النظارة على وجهك" href="/x/gold-frames?s=home">افتح التجربة</a></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh rv"><div><span class="k">ما الذي يتغير لك</span><h2>كل مشاهدة تنتهي بخطوة تعرفها</h2></div></div>
+  <div class="vals">
+    <div class="val rv"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5Z"/></svg><div><h3>العميل لا يكتفي بالمشاهدة</h3><p>واتساب واتصال وحجز وموقع وحفظ الرقم ونموذج يترك فيه رقمه كلها داخل التجربة نفسها في لحظة اهتمامه</p></div></div>
+    <div class="val rv"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16V10M11 16V5M16 16v-7M21 16v-3"/></svg><div><h3>تعرف ما الذي نجح</h3><p>كم شخصا فتح التجربة ومن وجد الصورة وكم بقي وأي زر ضغط ومن أي مدينة وأي مصدر جاء منه البوستر أو البطاقة أو الإعلان</p></div></div>
+    <div class="val rv"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V7l-8-4Z"/></svg><div><h3>باسمك أنت</h3><p>شعارك ولونك ورابطك الخاص ولا يرى عميلك اسم أي منصة أخرى</p></div></div>
+    <div class="val rv"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg><div><h3>عربي من أول شاشة</h3><p>واجهة العميل ولوحة التحكم والنصوص فوق التجربة كلها مكتوبة للعميل السعودي من البداية وليست ترجمة</p></div></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sh rv"><div><span class="k">كيف تعمل</span><h2>من الفكرة إلى رابط يعمل في نفس اليوم</h2></div><p>لا يحتاج عميلك تطبيقا ولا يحتاج فريقك مبرمجا</p></div>
+  <div class="steps">
+    <div class="step rv"><h3>ارفع ما عندك</h3><p>صورة البطاقة أو القائمة وفيديو قصير أو مجسم للمنتج وتقيس المنصة جودة الصورة للتتبع قبل النشر</p></div>
+    <div class="step rv"><h3>رتب التجربة</h3><p>ضع المحتوى فوق الصورة بالسحب وأضف الأزرار التي تريد أن يضغطها العميل وجربها على جوالك قبل أي أحد</p></div>
+    <div class="step rv"><h3>انشر واطبع</h3><p>رابط ورمز QR جاهز للطباعة وملصق وكود للموقع ثم تتابع النتائج يوما بيوم</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh rv"><div><span class="k">لمن صنعت</span><h2>لكل من يطبع شيئا ويريد أن يتذكره الناس</h2></div></div>
+  <div class="who rv"><span>بطاقات الأعمال</span><span>المطاعم والمقاهي</span><span>معارض الأثاث</span><span>المطورون العقاريون</span><span>العطور والمجوهرات</span><span>النظارات</span><span>المعارض والمؤتمرات</span><span>الأعراس والمناسبات</span><span>تغليف المنتجات</span><span>الحملات الموسمية</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh rv"><div><span class="k">الفرق</span><h2>ما تجده هنا ولا تجده في المنصات العالمية</h2></div></div>
+  <table class="cmp rv">
+    <tr><th></th><th>عيان</th><th class="hm">المنصات العالمية المعتادة</th></tr>
+    <tr><td>اللغة</td><td class="y">عربية كاملة للعميل ولفريقك</td><td class="hm">إنجليزية غالبا</td></tr>
+    <tr><td>بعد المشاهدة</td><td class="y">واتساب وحجز وحفظ رقم ونموذج يصلك فورا</td><td class="hm">أزرار روابط عامة</td></tr>
+    <tr><td>الهوية</td><td class="y">باسمك ورابطك من البداية</td><td class="hm">اسم المنصة يظهر إلا في الباقات العليا</td></tr>
+    <tr><td>المشاهدات</td><td class="y">لا تتوقف حملتك عند سقف مشاهدات</td><td class="hm">سقف سنوي للمشاهدات</td></tr>
+    <tr><td>من يساعدك</td><td class="y">فريق كُن يبني معك التجربة الأولى</td><td class="hm">مقالات مساعدة</td></tr>
+  </table>
+</div></section>
+
+<div class="wrap end rv">
+  <h2>جرب أول تجربة على منتجك أنت</h2>
+  <p>أرسل لنا صورة البطاقة أو القائمة أو المنتج ونرسل لك رابطا يعمل تجربه على جوالك</p>
+  <div class="cta"><a class="btn p" href="https://wa.me/966562399592?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%B9%D9%8A%D8%A7%D9%86%20%D8%B9%D9%84%D9%89%20%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">اطلب تجربتك على واتساب</a><a class="btn g" href="/studio">دخول الاستوديو</a></div>
+</div>
+</main>
+
+<footer><div class="wrap"><span>عيان منصة من كُن</span><a href="https://kon-unlimited.com" target="_blank" rel="noopener">kon-unlimited.com</a></div></footer>
+
+<div class="modal" id="md" role="dialog" aria-modal="true"><div class="mbox">
+  <button class="x" id="mx" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="q"><img id="mq" alt="رمز QR"></div>
+  <div><h3 id="mt"></h3><p id="mp"></p><img class="tgt" id="mi" alt=""><p><a class="o" id="mo" target="_blank" rel="noopener">أو افتحها على هذا الجهاز</a></p></div>
+</div></div>
+
+<script type="module" src="/home.js"></script>
+</body>
+</html>
