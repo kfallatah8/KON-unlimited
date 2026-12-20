@@ -61,6 +61,16 @@ export default async function handler(req, res) {
         const g2 = await B.get(p, { access: 'private', useCache: false }); out.get2Etag = g2.blob.etag; out.get2Body = Buffer.from(await new Response(g2.stream).arrayBuffer()).toString();
         return send(res, 200, out, { 'cache-control': 'no-store' });
       }
+      if (step === 'diag2') {
+        const p = 'sys/diag2-' + Date.now() + '.json'; const out = { steps: [] };
+        const w = await S.putJSON(p, { n: 1 }, { overwrite: false }); out.steps.push(['create', w.etag]);
+        for (let i = 0; i < 3; i++) {
+          const cur = await S.getJSONE(p); out.steps.push(['get', cur && cur.etag, cur && cur.data]);
+          try { const r = await S.putJSON(p, { n: i + 2 }, { overwrite: true, ifMatch: cur.etag }); out.steps.push(['put', r.etag]); } catch (e) { out.steps.push(['putErr', e.code, e.name, String(e.message).slice(0, 300)]); }
+        }
+        try { await S.update(p, (d) => ({ ...d, u: 1 })); out.update = 'ok'; } catch (e) { out.update = String(e.message); }
+        return send(res, 200, out, { 'cache-control': 'no-store' });
+      }
       if (step === 'wipe') { const all = await S.list(''); for (const k of all) await S.del(k); return send(res, 200, { deleted: all.length }, { 'cache-control': 'no-store' }); }
       if (step === 'result') return send(res, 200, (await S.getJSON('sys/setup-result.json')) || {}, { 'cache-control': 'no-store' });
       if (step === 'lock') { await S.putJSON('sys/setup-lock.json', { t: new Date().toISOString() }, { overwrite: true }); await S.del('sys/setup-result.json'); return send(res, 200, { locked: true }); }
