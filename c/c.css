@@ -34,3 +34,18 @@ body{font-weight:300}b,strong{font-weight:600}
 .cardS{overflow:hidden}
 @media(max-width:640px){.hero h1{font-size:44px}}
 .hero-c .btn{white-space:nowrap}@media(max-width:640px){.hero-c .btn{padding-inline:14px;font-size:16px}}
+/* digital card: glass in the main identity */
+.lic,.cardV .lic{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%,rgba(255,255,255,.08));color:var(--ink);border:1px solid rgba(255,255,255,.17);border-radius:24px;overflow:visible;isolation:isolate;position:relative;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:0 30px 70px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05)}
+.lic:before{content:"";position:absolute;z-index:-1;inset:-16px -8px;border-radius:40px;background:radial-gradient(130px 95px at 12% 18%,rgba(91,155,255,.6),transparent 70%),radial-gradient(140px 100px at 90% 30%,rgba(176,140,255,.55),transparent 70%),radial-gradient(150px 90px at 55% 104%,rgba(240,180,84,.42),transparent 70%);filter:blur(26px);opacity:.8;pointer-events:none;transition:opacity .4s}
+.lic:has(em.warn):before{background:radial-gradient(150px 100px at 14% 20%,rgba(240,180,84,.6),transparent 70%),radial-gradient(140px 100px at 90% 30%,rgba(176,140,255,.4),transparent 70%),radial-gradient(150px 90px at 55% 104%,rgba(240,180,84,.4),transparent 70%)}
+.lic:has(em.bad):before{background:radial-gradient(150px 100px at 14% 20%,rgba(255,122,107,.6),transparent 70%),radial-gradient(140px 100px at 90% 30%,rgba(176,140,255,.35),transparent 70%),radial-gradient(150px 90px at 55% 104%,rgba(255,122,107,.35),transparent 70%)}
+.lic-t{background:none;color:var(--ink);padding:16px 18px 14px;position:relative}.lic-t:after{content:"";position:absolute;inset-inline:18px;bottom:0;height:1px;background:linear-gradient(90deg,var(--road),var(--work),var(--money));opacity:.75}
+.lic-t b{font-family:var(--fd);font-size:19px;font-weight:400}.lic-t small{color:var(--ink2);opacity:1}
+.lic-t em{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:inline-flex;align-items:center;gap:7px;padding:4px 12px}.lic-t em:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.lic-t em.ok{color:var(--ok)}.lic-t em.warn{color:var(--warn)}.lic-t em.bad{color:var(--bad)}
+.lic-b{padding:18px}.lic-av{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--ink)}
+.lic-i b{font-weight:500}.lic-i>span{color:var(--ink2)}.lic-i dt{color:var(--ink3)}.lic-i dd{color:var(--ink)}
+.lic-q{background:#fff;padding:6px;border-radius:12px;width:72px;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
+.cp-m{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);margin-top:26px}
+.cardp .cp>div:first-child{padding-top:10px}
+@media(max-width:640px){.lic-q{width:60px;padding:5px}.lic-b{padding:16px 14px}}
