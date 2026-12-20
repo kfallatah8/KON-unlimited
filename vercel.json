@@ -5,7 +5,7 @@
   "outputDirectory": "public",
   "regions": ["bom1"],
   "functions": {
-    "api/router.js": { "includeFiles": "fonts/**", "maxDuration": 60, "memory": 1024 }
+    "api/router.js": { "includeFiles": "{fonts/**,samples/*.pdf,samples/fields.json}", "maxDuration": 60, "memory": 1024 }
   },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/router?path=:path*" }

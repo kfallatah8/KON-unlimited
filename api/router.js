@@ -45,6 +45,17 @@ export default async function handler(req, res) {
     // ---- health / public ----
     if (a === 'health') return send(res, 200, { ok: true, storage: backend, t: new Date().toISOString() });
     if (a === 'seal-key') { const k = await sealKey(); return send(res, 200, { kid: k.kid, alg: 'Ed25519', publicKeyPem: k.pub }); }
+    if (a === 'setup' && M === 'GET') {
+      // One-time seeding on a fresh deployment, guarded by SETUP_HASH (sha256 of a one-time token). Refuses once done.
+      const { sha256 } = await import('../lib/util.js'); const S = await import('../lib/store.js');
+      if (!process.env.SETUP_HASH || sha256(q('token')) !== process.env.SETUP_HASH) throw C.err(404, 'not found');
+      if (await S.getJSON('sys/setup-done.json')) throw C.err(409, 'already done');
+      await S.putJSON('sys/setup-done.json', { t: new Date().toISOString() });
+      const path = await import('node:path'); const { seed } = await import('../lib/seed.js');
+      const base = process.env.PUBLIC_URL || `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
+      const r = await seed(base, path.join(process.cwd(), 'samples'));
+      return send(res, 200, { keys: r.keys, demo: r.demo.map((x) => x.url) }, { 'cache-control': 'no-store' });
+    }
     if (a === 'bootstrap' && M === 'POST') { const r = await C.bootstrap(); return send(res, 200, { ws: r.profile.id, adminKey: r.adminKey }); }
     if (a === 'qr' && M === 'GET') { const QR = (await import('qrcode')).default; const txt = q('text').slice(0, 600); if (!txt) throw C.err(400, 'text'); const png = await QR.toBuffer(txt, { type: 'png', margin: 1, width: 360, color: { dark: '#0E1A1C', light: '#FFFFFF' } }); res.statusCode = 200; res.setHeader('content-type', 'image/png'); res.setHeader('cache-control', 'public, max-age=86400'); return res.end(png); }
     if (a === 'demo' && M === 'GET') { const { getJSON } = await import('../lib/store.js'); return send(res, 200, (await getJSON('sys/demo.json')) || { items: [] }, { 'cache-control': 'public, max-age=300' }); }
