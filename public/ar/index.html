@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c0d">
+<title>كُن</title>
+<style>
+@font-face{font-family:'Readex Pro';font-weight:200 700;font-display:swap;src:url(/fonts/readex-pro-arabic-982df5.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Readex Pro';font-weight:200 700;font-display:swap;src:url(/fonts/readex-pro-latin-f0cddb.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+html,body{margin:0;height:100%;background:#0b0c0d;color:#efe9dc;font-family:'Readex Pro',system-ui,sans-serif;overflow:hidden}
+.intro{position:fixed;inset:0;display:grid;place-items:center;text-align:center;transition:opacity 1.2s ease}
+.intro.out{opacity:0;pointer-events:none}
+.mark{display:inline-block;padding:.12em .1em .3em;font-size:clamp(5rem,28vw,11rem);font-weight:500;line-height:1.1;color:#d6c08f;opacity:0;filter:blur(10px);animation:in 2.2s cubic-bezier(.2,.7,.2,1) .2s forwards;
+  background:linear-gradient(115deg,#8f7a4e 0%,#e9d8a6 45%,#fff5d8 50%,#c9b27c 58%,#8f7a4e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:in 2.2s cubic-bezier(.2,.7,.2,1) .2s forwards,sheen 3.4s ease-in-out 1.2s infinite}
+.line{width:0;height:1px;margin:1.6rem auto 1rem;background:linear-gradient(90deg,transparent,#d6c08f,transparent);animation:grow 1.8s ease 1s forwards}
+.sub{font-weight:300;font-size:.95rem;letter-spacing:.02em;color:#bdb5a3;opacity:0;animation:fade 1.4s ease 1.6s forwards}
+.en{display:block;margin-top:.45rem;font-size:.62rem;letter-spacing:.42em;color:#7d776b}
+@keyframes in{to{opacity:1;filter:blur(0)}}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes grow{to{width:min(42vw,220px)}}
+@keyframes fade{to{opacity:1}}
+.stage{position:fixed;inset:0;opacity:0;transition:opacity 1s ease .2s}
+.stage.on{opacity:1}
+.stage iframe{width:100%;height:100%;border:0;display:block;background:#0b0c0d}
+.enter{position:fixed;inset-inline:0;bottom:max(1.2rem,env(safe-area-inset-bottom));margin:auto;width:max-content;z-index:5;
+  font:500 .95rem 'Readex Pro',system-ui,sans-serif;color:#0b0c0d;background:#efe9dc;border:0;border-radius:999px;padding:.85rem 1.6rem;
+  text-decoration:none;box-shadow:0 10px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease}
+.enter.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro">
+  <div>
+    <div class="mark">كُن</div>
+    <div class="line"></div>
+    <div class="sub">مو كل قيمة تبان من أول نظرة<span class="en">KON UNLIMITED</span></div>
+  </div>
+</div>
+<div class="stage" id="stage"></div>
+<a class="enter" id="enter" href="/">ادخل إلى كُن</a>
+<script>
+/* QR on KON business cards points here (kon-unlimited.com/ar). Never change this URL.
+   To show an AR experience: put its full https link in AR_URL. Empty = KON intro, then the homepage.
+   When KON's own AR tool is ready, swap AR_URL for it. Printed cards keep working. */
+var AR_URL = '';
+var q = new URLSearchParams(location.search);
+var home = '/?src=' + encodeURIComponent(q.get('src') || 'card');
+var enter = document.getElementById('enter'); enter.href = home;
+var intro = document.getElementById('intro'), stage = document.getElementById('stage');
+if (AR_URL) {
+  setTimeout(function () {
+    var f = document.createElement('iframe');
+    f.src = AR_URL; f.title = 'KON';
+    f.allow = 'camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; autoplay; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f);
+    f.onload = function () { stage.classList.add('on'); intro.classList.add('out'); };
+    setTimeout(function () { stage.classList.add('on'); intro.classList.add('out'); }, 4000);
+    setTimeout(function () { enter.classList.add('on'); }, 3000);
+  }, 2600);
+} else {
+  setTimeout(function () { enter.classList.add('on'); }, 2400);
+  setTimeout(function () { location.replace(home); }, 5200);
+}
+</script>
+</body>
+</html>
