@@ -71,6 +71,26 @@ export default async function handler(req, res) {
         try { await S.update(p, (d) => ({ ...d, u: 1 })); out.update = 'ok'; } catch (e) { out.update = String(e.message); }
         return send(res, 200, out, { 'cache-control': 'no-store' });
       }
+      if (step === 'selftest') {
+        // Signs every demo form end to end through the public HTTP API and verifies the sealed result.
+        const base = process.env.PUBLIC_URL || `https://${req.headers.host}`; const out = [];
+        const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+        const J = async (u, o = {}) => { const t = Date.now(); const r = await fetch(base + u, { ...o, headers: { 'content-type': 'application/json', ...(o.headers || {}) } }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(u + ' ' + r.status + ' ' + JSON.stringify(j)); j._ms = Date.now() - t; return j; };
+        const demo = await J('/api/demo');
+        for (const it of demo.items.slice(0, +q('n') || 1)) {
+          const f = it.url.split('f=')[1]; const row = { form: it.title };
+          try {
+            const st = await J(`/api/form/${f}/start`, { method: 'POST', body: JSON.stringify({ name: 'اختبار النظام', phone: '0500000000' }) });
+            const t = st.link.split('t=')[1]; const v = await J(`/api/sign/${t}`);
+            const values = {}; for (const x of v.fields) { if (x.type === 'text') values[x.id] = '1234567890'; if (x.type === 'checkbox') values[x.id] = true; if (x.type === 'attach') values[x.id] = png; }
+            const sb = await J(`/api/sign/${t}/submit`, { method: 'POST', body: JSON.stringify({ consent: true, signature: png, initials: v.fields.some((x) => x.type === 'initials') ? png : undefined, values, method: 'draw', tz: 'Asia/Riyadh' }) });
+            const ver = await J(`/api/verify?id=${st.envelope}`);
+            Object.assign(row, { envelope: st.envelope, completed: sb.completed, submitMs: sb._ms, verify: { status: ver.status, seal: ver.sealValid ?? ver.seal?.valid, keys: Object.keys(ver).slice(0, 12) } });
+          } catch (e) { row.error = String(e.message).slice(0, 400); }
+          out.push(row);
+        }
+        return send(res, 200, { out }, { 'cache-control': 'no-store' });
+      }
       if (step === 'wipe') { const all = await S.list(''); for (const k of all) await S.del(k); return send(res, 200, { deleted: all.length }, { 'cache-control': 'no-store' }); }
       if (step === 'result') return send(res, 200, (await S.getJSON('sys/setup-result.json')) || {}, { 'cache-control': 'no-store' });
       if (step === 'lock') { await S.putJSON('sys/setup-lock.json', { t: new Date().toISOString() }, { overwrite: true }); await S.del('sys/setup-result.json'); return send(res, 200, { locked: true }); }
