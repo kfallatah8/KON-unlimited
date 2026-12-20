@@ -35,6 +35,18 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const inDays = (d: number) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
 
 export const PRICE = { still2k: 5, still4k: 9, videoDraft: 19, videoCinema: 49, videoMotion: 35, card: 0 };
+/** Done-for-you prices for brands on a proof page (proposals, SAR). The brand only pays for what it likes. */
+export const RETAIL = { still: 50, video: 80, video4k: 149, pack4: 170, campaign: 390, catalogPiece: 35 };
+/** Cheapest total for a selection: packs of 4 stills and a campaign bundle (4 stills + 2 videos) applied automatically. */
+export function retailTotal(stills: number, videos: number) {
+  let best = stills * RETAIL.still + videos * RETAIL.video;
+  for (let camp = 0; camp * 4 <= stills + 4 && camp * 2 <= videos + 2; camp++) {
+    const s = Math.max(0, stills - camp * 4), v = Math.max(0, videos - camp * 2);
+    const total = camp * RETAIL.campaign + Math.floor(s / 4) * RETAIL.pack4 + (s % 4) * RETAIL.still + v * RETAIL.video;
+    best = Math.min(best, total);
+  }
+  return best;
+}
 
 function seed(): DB {
   const c1 = uid(), c2 = uid(), c3 = uid();

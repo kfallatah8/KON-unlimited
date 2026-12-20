@@ -32,6 +32,9 @@ async function upload(file: File): Promise<Up> {
 }
 
 const SAMPLE = "https://nz7sg5yuhjnbxhhw.public.blob.vercel-storage.com/inputs/samples/sample-rezy2O9jPR10PqbzubRg9W6MQ5z5ex.png";
+const wearOf = (b: Brief) => (b.product.piece_type && b.product.piece_type !== "not_jewelry" ? `${b.product.piece_type}: ${b.product.wear_rule_en}` : "");
+const JEWEL_SAMPLE_PROMPT = "Professional e-commerce product photo of a single pair of fine jewellery drop earrings: 18k yellow gold, each earring has a small round brilliant diamond stud at the top and a pear-shaped emerald (about 8mm) hanging below in a thin gold bezel, lying flat side by side on a seamless warm off-white background, soft even light, sharp macro detail, realistic metal reflections, no text, no props, no hands.";
+const PIECE_AR: Record<string, string> = { earrings: "حلق", necklace: "عقد", pendant: "تعليقة", ring: "خاتم", bracelet: "إسوارة", bangle: "غوايش", watch: "ساعة", anklet: "خلخال", set: "طقم", brooch: "بروش", other_jewelry: "قطعة مجوهرات" };
 const STEP = ["المادة", "قراءة المنتج", "الأفكار", "الإنتاج"];
 
 export default function Studio({ db, save, notify, clientId: initialClient }: Props) {
@@ -52,6 +55,8 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
   const [err, setErr] = useState("");
   const [compose, setCompose] = useState<{ url: string; headline: string; cta: string } | null>(null);
   const [spend, setSpend] = useState<{ spentUsd: number; capUsd: number } | null>(null);
+  const [proof, setProof] = useState<{ mode: "paid" | "gift"; whatsapp: string; note: string; busy: boolean; url?: string; err?: string }>({ mode: "paid", whatsapp: "", note: "", busy: false });
+  const [sampling, setSampling] = useState(false);
   const pIn = useRef<HTMLInputElement>(null), bIn = useRef<HTMLInputElement>(null);
 
   useEffect(() => { if (client) { setBrandName(client.name); setSector(client.sector in SECTORS ? client.sector : "other"); } }, [clientId]); // eslint-disable-line
@@ -92,7 +97,7 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
       setShots((p) => ({ ...p, [key]: { status: "busy" } }));
       fetch("/api/still", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ refs: product.map((p) => p.url), shot: s, aspect: s.aspect, size, lock: b.product.visual_lock_en, world: c.world_en, palette: b.brand.palette.map((p) => p.hex) }),
+        body: JSON.stringify({ refs: product.map((p) => p.url), shot: s, aspect: s.aspect, size, lock: b.product.visual_lock_en, wear: wearOf(b), world: c.world_en, palette: b.brand.palette.map((p) => p.hex) }),
       }).then(async (r) => {
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || "تعذر إنتاج الصورة");
@@ -114,7 +119,7 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
     setShots((p) => ({ ...p, [key]: { ...p[key], video: { status: "busy", tier } } }));
     const r = await fetch("/api/video", {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ image: st.url, shot: s, aspect: s.aspect, tier, lock: brief.product.visual_lock_en }),
+      body: JSON.stringify({ image: st.url, shot: s, aspect: s.aspect, tier, lock: brief.product.visual_lock_en, wear: wearOf(brief) }),
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { setShots((p) => ({ ...p, [key]: { ...p[key], video: { status: "error", err: j.error } } })); return; }
@@ -136,6 +141,39 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
       setTimeout(tick, 6000);
     };
     setTimeout(tick, 8000);
+  }
+
+  async function makeProof() {
+    if (!brief) return;
+    const items: { kind: string; url: string; title: string }[] = [];
+    brief.concepts.forEach((c, ci) => c.shots.forEach((sh, si) => {
+      const st = shots[`${ci}-${si}`];
+      if (st?.url) items.push({ kind: "still", url: st.url, title: `${c.name_ar} · ${sh.title}` });
+      if (st?.video?.status === "done" && st.video.url) items.push({ kind: "video", url: st.video.url, title: `${c.name_ar} · ${sh.title}` });
+    }));
+    if (!items.length) { setProof((p) => ({ ...p, err: "صور لقطة واحدة على الأقل" })); return; }
+    setProof((p) => ({ ...p, busy: true, err: "", url: undefined }));
+    const r = await fetch("/api/proof", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ items, mode: proof.mode, whatsapp: proof.whatsapp, note: proof.note, brand: brandName || brief.product.name }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { setProof((p) => ({ ...p, busy: false, err: j.error || "تعذر إنشاء الصفحة" })); return; }
+    const url = location.origin + j.path;
+    setProof((p) => ({ ...p, busy: false, url }));
+    save((d) => { (d as any).proofs = [{ id: j.id, url, brand: brandName || brief.product.name, mode: proof.mode, n: items.length, at: new Date().toISOString() }, ...((d as any).proofs || [])]; });
+    navigator.clipboard?.writeText(url).catch(() => {});
+    notify("الرابط جاهز ونسخته");
+  }
+
+  async function jewelSample() {
+    const cached = localStorage.getItem("marsam-jewel-sample");
+    const set = (u: string) => { setProduct([{ url: u, type: "image/png", preview: u }]); setBrandName("LAYAN"); setSector("jewelry"); setGoal("launch"); setNotes("حلق ذهب أصفر عيار 18 بزمرد. مجموعة شبكة جديدة تنزل قبل موسم الأعراس"); };
+    if (cached) return set(cached);
+    setSampling(true); setErr("");
+    const r = await fetch("/api/still", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sample: JEWEL_SAMPLE_PROMPT }) });
+    const j = await r.json().catch(() => ({}));
+    setSampling(false);
+    if (!r.ok) { setErr(j.error || "تعذر تجهيز القطعة التجريبية"); return; }
+    localStorage.setItem("marsam-jewel-sample", j.url); set(j.url);
   }
 
   const concept = brief?.concepts[pick];
@@ -170,6 +208,7 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
               <input ref={pIn} hidden type="file" accept="image/*" multiple onChange={(e) => addFiles(e.target.files, "product")} />
             </div>
             {!product.length && <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={() => { setProduct([{ url: SAMPLE, type: "image/png", preview: SAMPLE }]); setBrandName("AMBAR"); setSector("perfume"); setNotes("عود كمبودي وورد طائفي. الإطلاق الخميس القادم"); }}>ما عندك صورة؟ جرب بعطر تجريبي</button>}
+            {!product.length && <button className="btn ghost sm" style={{ marginTop: 8, marginInlineStart: 6 }} disabled={sampling} onClick={jewelSample}>{sampling ? "يجهز القطعة" : "أو بحلق تجريبي"}</button>}
             {!!product.length && <div className="thumbs">{product.map((p) => <img key={p.url} src={p.preview || p.url} alt="" />)}<button className="btn ghost sm" onClick={() => setProduct([])}>مسح</button></div>}
           </div>
           <div>
@@ -218,7 +257,7 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
           <div className="grid g3">
             <div className="card">
               <h3>المنتج كما قرأه النظام</h3>
-              <p style={{ marginTop: 6 }}><b>{brief.product.name}</b> <span className="tag">{brief.product.category}</span></p>
+              <p style={{ marginTop: 6 }}><b>{brief.product.name}</b> <span className="tag">{brief.product.category}</span>{brief.product.piece_type && brief.product.piece_type !== "not_jewelry" && <span className="tag gold" style={{ marginInlineStart: 6 }}>{PIECE_AR[brief.product.piece_type] || brief.product.piece_type}</span>}</p>
               <p className="muted" style={{ fontSize: 14 }}>{brief.product.description_ar}</p>
               {brief.product.visible_text && <p className="dim" style={{ fontSize: 12, marginTop: 6 }}>النص على العبوة: {brief.product.visible_text}</p>}
             </div>
@@ -301,6 +340,27 @@ export default function Studio({ db, save, notify, clientId: initialClient }: Pr
                 ) : (
                   <div className="card"><h3>قواعد الهوية التي التزم بها</h3><ul style={{ marginTop: 8, paddingInlineStart: 18 }}>{brief.brand.rules_ar.map((r, i) => <li key={i} className="muted" style={{ fontSize: 14 }}>{r}</li>)}</ul></div>
                 )}
+              </div>
+              <div className="card" style={{ marginTop: 16 }}>
+                <div className="row between wrap">
+                  <div>
+                    <h3>صفحة عرض للعميل</h3>
+                    <p className="muted" style={{ fontSize: 13 }}>رابط واحد فيه كل ما صورته. بالدفع يشوف نسخ بعلامة مائية ويختار اللي يعجبه. كهدية يحمّل مباشرة</p>
+                  </div>
+                  <div className="chips">
+                    <button className={"chip" + (proof.mode === "paid" ? " on" : "")} onClick={() => setProof((p) => ({ ...p, mode: "paid" }))}>يدفع على اللي يعجبه</button>
+                    <button className={"chip" + (proof.mode === "gift" ? " on" : "")} onClick={() => setProof((p) => ({ ...p, mode: "gift" }))}>هدية للتعارف</button>
+                  </div>
+                </div>
+                <div className="grid g2" style={{ marginTop: 10 }}>
+                  <div className="field"><label>واتساب الطلب (اختياري)</label><input className="in" dir="ltr" inputMode="tel" value={proof.whatsapp} onChange={(e) => setProof((p) => ({ ...p, whatsapp: e.target.value }))} placeholder="9665xxxxxxxx" /></div>
+                  <div className="field"><label>كلمة للعميل (اختياري)</label><input className="in" value={proof.note} onChange={(e) => setProof((p) => ({ ...p, note: e.target.value }))} placeholder="مثال: جهزناها لموسم الأعراس" /></div>
+                </div>
+                <div className="row wrap" style={{ marginTop: 10, gap: 10 }}>
+                  <button className="btn gold" disabled={proof.busy} onClick={makeProof}>{proof.busy ? "يجهز الصفحة" : "أنشئ الرابط"}</button>
+                  {proof.url && <a href={proof.url} target="_blank" rel="noreferrer" dir="ltr">{proof.url}</a>}
+                </div>
+                {proof.err && <div className="err">{proof.err}</div>}
               </div>
             </>
           )}

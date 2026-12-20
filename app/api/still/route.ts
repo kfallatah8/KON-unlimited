@@ -55,7 +55,7 @@ export async function POST(req: Request) {
   const blocked = await guard(est);
   if (blocked) return blocked;
 
-  const prompt = stillPrompt(String(b.lock || ""), String(b.world || ""), b.shot, b.palette);
+  const prompt = stillPrompt(String(b.lock || ""), String(b.world || ""), b.shot, b.palette, b.wear ? String(b.wear).slice(0, 600) : undefined);
   let out: { bytes: Uint8Array; type: string } | null = null, engine = "nano-banana-pro", lastErr: unknown;
   try {
     out = await viaNanoBananaPro(prompt, refs, aspect, size);

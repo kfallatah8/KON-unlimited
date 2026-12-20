@@ -29,7 +29,7 @@ export async function POST(req: Request) {
 
   const id = randomUUID();
   await mark(id, "queued", { tier });
-  const prompt = motionPrompt(String(b.lock || ""), b.shot);
+  const prompt = motionPrompt(String(b.lock || ""), b.shot, b.wear ? String(b.wear).slice(0, 600) : undefined);
 
   after(async () => {
     try {

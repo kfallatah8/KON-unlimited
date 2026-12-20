@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import type { DB, Client, Project, Asset, Stage } from "@/lib/store";
-import { STAGES, PRICE, uid } from "@/lib/store";
+import { STAGES, PRICE, uid, RETAIL } from "@/lib/store";
 import { SECTORS } from "@/lib/doctrine";
 import type { Tab } from "./App";
 
@@ -295,6 +295,19 @@ export function Billing({ db, save, notify }: P) {
           </tbody>
         </table>
         <p className="dim" style={{ fontSize: 13, marginTop: 8 }}>أسعار مقترحة للاعتماد. الفاتورة الضريبية والدفع الإلكتروني في المرحلة الثانية</p>
+      </div>
+      <div className="card" style={{ marginTop: 14 }}>
+        <h3>صفحات العرض المرسلة للعلامات</h3>
+        <p className="muted" style={{ fontSize: 13 }}>العميل يختار اللي يعجبه ويدفع عليه فقط: صورة {RETAIL.still} · فيديو {RETAIL.video} · أربع صور {RETAIL.pack4} · حملة {RETAIL.campaign} ريال. افتح الرابط وأنت داخل النظام لتفعيل التحميل بعد الدفع</p>
+        {(((db as any).proofs || []) as { id: string; url: string; brand: string; mode: string; n: number; at: string }[]).length ? (
+          <table className="t" style={{ marginTop: 8 }}>
+            <thead><tr><th>العلامة</th><th>النوع</th><th>المخرجات</th><th>التاريخ</th><th></th></tr></thead>
+            <tbody>{((db as any).proofs as { id: string; url: string; brand: string; mode: string; n: number; at: string }[]).map((p) => (
+              <tr key={p.id}><td>{p.brand}</td><td>{p.mode === "gift" ? "هدية" : "دفع على المختار"}</td><td>{p.n}</td><td>{p.at.slice(0, 10)}</td>
+                <td><a className="btn sm" href={p.url} target="_blank" rel="noreferrer">افتح</a></td></tr>
+            ))}</tbody>
+          </table>
+        ) : <p className="dim" style={{ fontSize: 13, marginTop: 8 }}>ما أنشأت صفحة عرض بعد. من الاستوديو بعد التصوير اضغط أنشئ الرابط</p>}
       </div>
     </>
   );

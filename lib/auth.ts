@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 
 const COOKIE = "marsam_s";
 const DAYS = 30;
@@ -25,7 +25,16 @@ export function verifyToken(t?: string | null) {
   return Number.isFinite(exp) && exp > Date.now();
 }
 
+/** Server-to-server key (Aura platform, KON tools, self-test). Header x-marsam-key. */
+export function checkKey(k?: string | null) {
+  const want = process.env.ENGINE_KEY || "";
+  if (!want || !k || k.length !== want.length) return false;
+  return timingSafeEqual(Buffer.from(k), Buffer.from(want));
+}
+
 export async function isAuthed() {
+  const h = await headers();
+  if (checkKey(h.get("x-marsam-key"))) return true;
   const c = await cookies();
   return verifyToken(c.get(COOKIE)?.value);
 }

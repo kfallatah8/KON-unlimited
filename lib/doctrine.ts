@@ -26,6 +26,7 @@ export const GOALS = {
   ugc: "محتوى UGC واقعي",
   season: "حملة موسمية",
   always: "محتوى شهري ثابت",
+  catalog: "كتالوج المتجر لكل قطعة",
 } as const;
 
 export type Sector = keyof typeof SECTORS;
@@ -46,7 +47,11 @@ hard side light for texture, shallow depth of field, fresh ingredient flying sho
 ingredient stills (botanicals, minerals). Results told through light and texture, never before/after medical claims.`,
   fashion: `Fabric movement and silhouette: wind through an abaya, slow walk, detail of stitching and embroidery, desert or brutalist architecture backdrops, golden hour,
 modest Saudi styling respected, faces optional, editorial poses.`,
-  jewelry: `Sparkle discipline: dark velvet or stone, pin-point lights for fire in stones, macro on settings, slow rotation, reflections controlled, skin close-ups on neck/hands, black-and-gold restraint.`,
+  jewelry: `Jewellery is judged in millimetres, so the PIECE is the hero and its exact identity is sacred: metal colour (18k yellow, rose, white gold, 21k Saudi gold tone, platinum, silver), stone count, cut, setting style (prong, bezel, pave, channel), chain link type, clasp, engraving, proportions and real scale on the body.
+Light like a fine-jewellery photographer: black or deep-colour velvet, polished black stone, sand-blasted travertine, raw silk; small hard sources and strip lights for fire and scintillation in stones, a white card for clean metal reflections, caustic light patterns, dark negative space, 100mm macro at f/8-f/16 for edge-to-edge sharpness (focus stacking look).
+On-body placement must match the PIECE TYPE exactly: earrings on the earlobe in a 3/4 profile with hair tucked behind the ear; necklace or pendant on the collarbone; ring on the ring finger of a relaxed hand; bracelet or bangle on the wrist; watch on the left wrist; anklet on the ankle. Never move a piece to the wrong body part. Skin must be real (pores, fine texture), elegant hands, modest Gulf styling, faces cropped or turned away by default.
+Hero moves: slow 15-25 degree orbit, light sweep crossing a stone, rotation on a mirror plinth, macro rack focus from setting to stone, the piece lowered onto velvet, a gift box lid opening.
+Cues: Gulf wedding season (شبكة), Eid gifting, mother's day 21 March, anniversaries; quiet luxury, never cheap gold glitter, never rainbow CGI sparkles.`,
   food: `Packaging is the hero, made appetizing: product with its real ingredients exploding around it, splashes, crumbs in slow motion, clean color-blocked sets in brand colors, pantry and family moments.`,
   tech: `Precision and calm: dark seamless sets, light sweeps revealing edges, floating exploded details, glass and aluminum reflections, UI glow only if the product has a screen.`,
   home: `Space and light: product placed in an aspirational Saudi home, morning light through sheer curtains, material close-ups (wood grain, fabric weave), slow dolly.`,
@@ -62,6 +67,8 @@ lifestyle context shot, and a clean e-commerce style shot. Each must look shot b
 hands holding the product, unboxing, before-going-out moment. Diverse but culturally appropriate Gulf styling. Include a short spoken script in Saudi dialect for a human creator or voiceover.`,
   season: `SEASONAL campaign tuned to the nearest Saudi moment (Ramadan, Eid, Saudi National Day 23 Sep, Founding Day 22 Feb, White Friday, back to school, summer, winter Al-Ula season).
 Use the season's light, props and emotion with restraint and taste, product always the hero.`,
+  catalog: `E-COMMERCE CATALOG for one piece, identical across the whole store: shot 1 clean packshot on seamless off-white with a soft contact shadow (marketplace ready), shot 2 macro detail of the most precious part,
+shot 3 worn on a model in the correct body placement for the piece type at true scale, shot 4 lifestyle or gift-box moment. Consistent light, angle and background so the whole catalog looks like one shoot.`,
   always: `ALWAYS-ON monthly content: a reusable system of formats (hero, detail, routine, social proof style, offer plate) that can repeat weekly without fatigue.`,
 };
 
@@ -125,6 +132,9 @@ export const BriefSchema = z.object({
     description_ar: z.string(),
     visual_lock_en: z.string().describe("English, precise physical description of the product to lock identity across shots"),
     visible_text: z.string().describe("text printed on product exactly, or empty"),
+    piece_type: z.enum(["not_jewelry", "earrings", "necklace", "pendant", "ring", "bracelet", "bangle", "watch", "anklet", "set", "brooch", "other_jewelry"])
+      .describe("for jewellery: what the piece is, read carefully from the photo (a pair of studs or drops = earrings). not_jewelry otherwise"),
+    wear_rule_en: z.string().describe("for jewellery: exactly where and how it is worn and its real size in cm; else empty"),
   }),
   brand: z.object({
     palette: z.array(z.object({ hex: z.string(), role: z.string() })).max(6),
@@ -152,10 +162,11 @@ export const BriefSchema = z.object({
 export type Brief = z.infer<typeof BriefSchema>;
 
 /** The final prompt sent to the image model for one shot. */
-export function stillPrompt(lock: string, world: string, shot: { still_prompt: string; negative: string }, palette?: string[]) {
+export function stillPrompt(lock: string, world: string, shot: { still_prompt: string; negative: string }, palette?: string[], wear?: string) {
   return `Create a photorealistic high-end commercial advertising photograph.
 
 PRODUCT IDENTITY LOCK (most important): the product in the reference image(s) must appear IDENTICAL: same silhouette, proportions, cap, materials, label layout, logo, printed text and colors. Do not redesign, restyle, re-letter or add any text, logo or watermark. ${lock}
+${wear ? `JEWELLERY RULES: keep the exact metal colour, number and cut of stones, setting style, link pattern and proportions. Do not add or remove stones. If the shot shows the piece worn: ${wear}. Keep true-to-life scale.` : ""}
 
 ART DIRECTION: ${world}
 SHOT: ${shot.still_prompt}
@@ -165,8 +176,9 @@ Finish: shot on a medium-format commercial camera, true-to-life materials, crisp
 Avoid: ${shot.negative}; any new text or letters; extra products; distorted or duplicated bottles; plastic CGI look; oversaturation; watermark.`;
 }
 
-export function motionPrompt(lock: string, shot: { motion_prompt: string }) {
+export function motionPrompt(lock: string, shot: { motion_prompt: string }, wear?: string) {
   return `${shot.motion_prompt}
+${wear ? `Jewellery stays exactly as in the frame: same stones, metal and shape, no extra sparkle particles, no morphing. ${wear}.` : ""}
 The product stays perfectly intact and undistorted, label and logo unchanged, no morphing, no new text. ${lock}
 Cinematic commercial, 24fps, smooth stabilized camera, natural physics, premium subtle sound design, no music with lyrics, no voice-over.`;
 }
