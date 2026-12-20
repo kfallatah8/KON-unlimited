@@ -1,0 +1,36 @@
+(()=>{const W=WSM,{I,MARK,DIS,L,$,$$}=W;
+const NAV=[['','الرئيسية'],['how','كيف يعمل'],['card','تجربة المندوب'],['verify','تحقق من مندوب']];
+const top=p=>`<header class="hd${p===''?' over':''}"><div class="wrap hd-in"><a class="brand" href="#/" aria-label="وسم الرئيسية">${MARK}<b>وسم</b></a><nav aria-label="التنقل">${NAV.map(n=>`<a href="#/${n[0]}" class="${p===n[0]?'on':''}">${n[1]}</a>`).join('')}</nav><a class="btn sm" href="#/d/overview">لوحات الجهات</a></div></header>`;
+const foot=`<footer class="ft"><div class="wrap"><div class="ft-t"><a class="brand" href="#/">${MARK}<b>وسم</b></a><nav aria-label="روابط">${NAV.concat([['d/overview','لوحات الجهات']]).map(n=>`<a href="#/${n[0]}">${n[1]}</a>`).join('')}</nav></div><p class="dis">${DIS}</p></div></footer>`;
+const SHIFT=[['حملات تفتيش ميدانية متفرقة','مطابقة آلية كل ليلة من المصدر'],['المندوب يثبت نظاميته لكل تطبيق على حدة','يسجل مرة واحدة وتعمل بطاقته في كل التطبيقات'],['الخلل يكتشف بعد الحادث أو الشكوى','تنبيه قبل انتهاء التأمين بأربعة عشر يوما'],['قرارات يصعب قياس الالتزام بها','مؤشر يومي لكل قرار وأثر كل إجراء']];
+const sparkP=(a,b)=>{const n=12,pts=[];for(let i=0;i<n;i++){const t=i/(n-1),e=1-Math.pow(1-t,1.6);pts.push(`${(t*100).toFixed(1)},${(34-e*28+Math.sin(i*1.7)*1.6).toFixed(1)}`)}return pts.join(' ')};
+function home(){const ks=['road','work','money'];
+ return `<main><section class="hero"><canvas id="cv" aria-hidden="true"></canvas><div class="wrap hero-in"><h1>سجل واحد<br>يرى قطاع التوصيل كله</h1><p>وسم يربط كل مندوب بمركبته وعقده وأجره ويحدث نفسه من المصادر  لا يطلب من أحد شيئا إلا حين يظهر خلل</p>
+ <div class="hero-c"><a class="btn" href="#/d/overview">شاهد لوحات الجهات</a><a class="btn gh" href="#/how">كيف يعمل</a></div></div>
+ <div class="wrap src"><span class="l-road"><i></i>المركبة</span><span class="l-work"><i></i>المندوب</span><span class="l-money"><i></i>الأجر</span><em>ثلاثة مصادر تصير سجلا واحدا</em></div></section>
+ <section class="say1"><div class="wrap"><p><span class="l-road">النقل يعرف المركبة</span> <span class="l-work">وسوق العمل يعرف العقد</span> <span class="l-money">والرقابة المالية ترى الحوالة</span> ولا أحد يرى الصورة كاملة</p><small>وسم لا يستبدل أنظمة هذه الجهات  يجمع ما تعرفه كل منها ثم يعيد لكل جهة الصورة في حدود اختصاصها</small></div></section>
+ <section class="sec"><div class="wrap"><h2>من التفتيش إلى الاستثناء</h2><div class="shift">${SHIFT.map(s=>`<div class="sh"><span>${s[0]}</span><i>${I('arrow')}</i><b>${s[1]}</b></div>`).join('')}</div></div></section>
+ <section class="sec lensS"><div class="wrap"><div class="sec-h"><h2>لكل جهة لوحة تجيب عن سؤالها</h2><span class="tag">أرقام توضيحية</span></div>${ks.map(k=>{const D=L[k],d=D.kpi[0],v=W.val(k,d);return `<a class="lr l-${k}" href="#/d/${k}"><div class="lr-t"><small>${D.t}</small><b>${D.q}</b><span class="go">افتح اللوحة ${I('arrow')}</span></div><div class="lr-m"><span class="num">${W.num(v,d)}<i>${d.u}</i></span><p>${d.n}</p><span class="bar"><i style="width:${Math.round((v-d.from)/(d.target-d.from)*100)}%"></i></span><em>المستهدف <span class="num">${d.target}${d.u}</span></em></div><svg class="lr-s" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${sparkP()}" vector-effect="non-scaling-stroke"/></svg></a>`}).join('')}</div></section>
+ <section class="sec"><div class="wrap"><div class="sec-h"><h2>أربع خطوات والسجل يكمل وحده</h2><a class="more" href="#/how">الإطار كاملا ${I('arrow')}</a></div><ol class="tl">${W.STEPS.map((s,i)=>`<li><span class="num">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol></div></section>
+ <section class="sec cardS"><div class="wrap two"><div><h2>عشر دقائق ثم لا شيء</h2><p class="lead">هذا كل ما يطلب من المندوب عند التسجيل  بعدها لا تحقق يومي ولا ورق  البطاقة تحدث نفسها ويتدخل السجل فقط حين ينتهي تأمين أو يظهر اشتباه</p><a class="btn gh" href="#/card">جرب تجربة المندوب</a></div><div class="cardV">${W.licence('ok')}<ul><li><i></i>الهوية مطابقة</li><li><i></i>تأمين المركبة ساري</li><li><i></i>الفحص الدوري ساري</li><li><i></i>الحساب البنكي باسمه</li></ul></div></div></section>
+ <section class="sec"><div class="wrap"><h2>ما يكسبه كل طرف</h2><div class="pty">${W.PARTY.map(p=>`<div class="pt"><small>${p[0]}</small><b>${p[1]}</b><p>${p[2]}</p></div>`).join('')}</div></div></section>
+ <section class="sec"><div class="wrap"><div class="sec-h"><h2>يبدأ صغيرا ويتسع بعد أن يثبت</h2><span class="tag">مراحل مقترحة</span></div><div class="ph">${W.PHASE.map(p=>`<div class="ph1"><small>${p[1]}</small><b>${p[0]}</b><p>${p[2]}</p></div>`).join('')}</div></div></section>
+ <section class="wrap"><div class="cta"><h2>ابدأ من لوحة جهتك</h2><div>${ks.map(k=>`<a class="btn" href="#/d/${k}">${L[k].n}</a>`).join('')}<a class="btn gh" href="#/d/overview">المشهد العام</a></div></div></section></main>`}
+let raf;
+function afterHome(){cancelAnimationFrame(raf);const c=$('#cv');if(!c)return;const x=c.getContext('2d');let w,h,d=Math.min(devicePixelRatio||1,2);const COL=['#5B9BFF','#B08CFF','#F0B454'];
+ const size=()=>{w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+ /* three streams enter from the right edge and merge into one line that runs to the left edge */
+ const mob=()=>w<760;const my=()=>h*(mob()?.86:.8),mx=()=>w*(mob()?.5:.42);
+ const P=(s,t)=>{const sy=h*(mob()?[.7,.8,.92][s]:[.38,.62,.9][s]);if(t<.5){const u=t/.5,e=u*u*(3-2*u);return [w-(w-mx())*u,sy+(my()-sy)*e]}const u=(t-.5)/.5;return [mx()-mx()*u,my()]};
+ const N=mob()?70:150,pt=Array.from({length:N},(_,i)=>({s:i%3,t:Math.random(),v:.0016+Math.random()*.0016,o:(Math.random()-.5)*10}));
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function guide(){for(let s=0;s<3;s++){x.beginPath();for(let i=0;i<=60;i++){const [a,b]=P(s,i/120);i?x.lineTo(a,b):x.moveTo(a,b)}x.strokeStyle=COL[s]+'38';x.lineWidth=1.2;x.stroke()}x.beginPath();x.moveTo(mx(),my());x.lineTo(0,my());x.strokeStyle='rgba(242,244,248,.4)';x.lineWidth=1.4;x.stroke()}
+ function frame(){if(!document.body.contains(c))return;x.clearRect(0,0,w,h);guide();x.globalCompositeOperation='lighter';for(const p of pt){p.t+=p.v;if(p.t>1){p.t=0;p.s=(p.s+1)%3}const [a,b]=P(p.s,p.t);const merged=p.t>.5,k=merged?Math.max(0,1-(p.t-.5)*8):1,oy=p.o*k;const al=Math.min(1,p.t*6)*Math.min(1,(1-p.t)*5);
+  x.beginPath();x.arc(a,b+oy,merged?1.7:2,0,6.3);x.fillStyle=merged?`rgba(242,244,248,${.85*al})`:COL[p.s];x.globalAlpha=merged?1:al*.9;x.fill();x.globalAlpha=1}
+  x.globalCompositeOperation='source-over';if(!still)raf=requestAnimationFrame(frame)}
+ pt.forEach(p=>p.t=Math.random());frame()}
+const DT=[['overview','المشهد العام'],['road','النقل'],['work','العمل'],['money','المال']];
+W.mount({home,afterHome,
+ chrome:(b,p)=>top(p)+(p===''?b:`<main>${b}</main>`)+foot,
+ dchrome:(k,b)=>`<header class="hd dhd"><div class="wrap hd-in"><a class="brand" href="#/" aria-label="وسم الرئيسية">${MARK}<b>وسم</b></a><nav class="dt" aria-label="اللوحات">${DT.map(t=>`<a href="#/d/${t[0]}" class="${k===t[0]?'on':''} l-${t[0]==='overview'?'all':t[0]}"><i></i>${t[1]}</a>`).join('')}</nav><a class="btn gh sm" href="#/">الموقع</a></div></header><main class="wrap">${b}<p class="dis dd">${DIS}</p></main>`});
+})();
