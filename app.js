@@ -12,6 +12,11 @@ const PRODUCTS = {
               line: { ar: 'أقراط ممتلئة مستوحاة من مشبك حقيبة Valérie. شوفيها على أذنك الحين.', en: 'Chunky hoops inspired by the Valérie bag clasp. See them on you now.' },
               cta: { ar: 'جرّبيها على أذنك الآن', en: 'Try them on now' }, glb: './ciro-earrings.glb', usdz: './ciro-earrings.usdz' },
 };
+const CUSTOM = new URLSearchParams(location.search).has('custom');
+// a piece made in the lab (lab/): the mesh comes from IndexedDB on this device
+const CUSTOM_INFO = { a: CIRO.a, r: CIRO.r };
+let customProto = null;
+function customClone(k = 1) { const g = customProto.clone(true); g.scale.setScalar(k); return g; }
 let PROD = PRODUCTS[new URLSearchParams(location.search).get('p') === 'earrings' ? 'earrings' : 'bracelet'];
 
 const $ = (s) => document.querySelector(s);
@@ -126,8 +131,8 @@ const studio = (() => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();
-    const k = PROD.id === 'earrings' ? 1.0 : 1;
-    controls.target.set(0, PROD.id === 'earrings' ? 0.016 : 0.004, 0);
+    const k = 1;
+    controls.target.set(0, PROD.anchor === 'ears' ? 0.016 : 0.004, 0);
     cam.position.setLength((w < h ? 0.26 : 0.22) * k);
     controls.minDistance = 0.12 * k; controls.maxDistance = 0.4 * k;
   }
@@ -135,15 +140,15 @@ const studio = (() => {
     // two earrings standing on the table, hoops facing the viewer, like the product shot
     const g = new THREE.Group();
     for (const sx of [-1, 1]) {
-      const e = buildCiroEarring(mat); const w = new THREE.Group(); w.add(e);
-      e.position.y += CIRO_EAR.R + CIRO_EAR.r + 0.0002;       // lowest point on the table
+      const e = customProto ? customClone() : buildCiroEarring(mat); const w = new THREE.Group(); w.add(e);
+      e.position.y += customProto ? -new THREE.Box3().setFromObject(e).min.y + 0.0002 : CIRO_EAR.R + CIRO_EAR.r + 0.0002;   // lowest point on the table
       w.rotation.y = sx * 0.35 + (sx < 0 ? Math.PI : 0); w.position.x = sx * 0.021; g.add(w);
     }
     return g;
   }
   function show(next) {
     holder.remove(piece); piece = next;
-    if (PROD.id === 'bracelet') { piece.rotation.set(-Math.PI / 2, 0, Math.PI / 2); piece.position.y = CIRO.r; }
+    if (PROD.anchor === 'wrist') { piece.rotation.set(-Math.PI / 2, 0, Math.PI / 2); piece.position.y = customProto ? CUSTOM_INFO.r : CIRO.r; }
     piece.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     holder.add(piece);
   }
@@ -153,7 +158,7 @@ const studio = (() => {
   return {
     pause: (p) => (running = !p),
     setSize(k) { if (PROD.id === 'bracelet') show(buildCiro(mat, { scale: k })); },
-    setProduct() { show(PROD.id === 'bracelet' ? buildCiro(mat) : pair()); size(); },
+    setProduct() { show(PROD.anchor === 'wrist' ? (customProto ? customClone() : buildCiro(mat)) : pair()); size(); },
   };
 })();
 
@@ -194,7 +199,19 @@ const tryon = (() => {
   let sizeK = 1;
   // geometry cache: sizes are built once, then swapped instantly (no rebuild while tracking)
   const geo = new Map();
-  const pieceFor = (k) => { const key = Math.round(k * 25) / 25; if (!geo.has(key)) { const g = buildCiro(mat, { scale: key, tubular: 150, radial: 40 }); g.userData.k = key; geo.set(key, g); } return geo.get(key); };
+  const pieceFor = (k) => {
+    const key = Math.round(k * 25) / 25;
+    if (!geo.has(key)) {
+      let g;
+      if (customProto) {             // lab piece: scale the mesh, read its tube from the bounding box
+        g = new THREE.Group(); g.add(customClone(key));
+        const s = new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()).multiplyScalar(0.5);
+        const r = Math.max(0.0015, s.z); g.userData = { a: Math.max(r * 1.5, s.x - r), b: Math.max(r * 1.5, s.y - r), r };
+      } else g = buildCiro(mat, { scale: key, tubular: 150, radial: 40 });
+      g.userData.k = key; geo.set(key, g);
+    }
+    return geo.get(key);
+  };
   const rig = new THREE.Group();          // follows the wrist
   scene.add(rig);
   let piece = pieceFor(1);
@@ -223,7 +240,8 @@ const tryon = (() => {
 
   function fitPiece(wristHalfW, wristHalfD) {
     // the cuff opens and closes a little to sit on the wrist; size buttons nudge it
-    const k = THREE.MathUtils.clamp(((wristHalfW + CIRO.r * 1.05) / CIRO.a) * sizeK, 0.8, 1.35);
+    const base = customProto ? CUSTOM_INFO : CIRO;
+    const k = THREE.MathUtils.clamp(((wristHalfW + base.r * 1.05) / base.a) * sizeK, 0.8, 1.35);
     if (Math.abs(k - (piece.userData.k || 0)) > 0.035) {
       const next = pieceFor(k);
       if (next !== piece) { rig.remove(piece); piece = next; rig.add(piece); }
@@ -590,7 +608,7 @@ const tryon = (() => {
     g.restore();
     g.fillStyle = 'rgba(255,255,255,.85)';
     g.font = `${Math.round(13 * k)}px system-ui, sans-serif`;
-    g.fillText('THE CIRO · virtual try-on concept by KON', 16 * k, c.height - 18 * k);
+    g.fillText((PROD.id === 'custom' ? PROD.name.toUpperCase() : 'THE CIRO') + ' · virtual try-on concept by KON', 16 * k, c.height - 18 * k);
     c.toBlob(async (blob) => {
       const file = new File([blob], 'the-ciro-tryon.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -601,6 +619,10 @@ const tryon = (() => {
     }, 'image/png');
   }
   function setSize(k) { sizeK = k; piece.userData.k = 0; }
+  function useCustom() {
+    geo.clear(); rig.remove(piece); piece = pieceFor(1); rig.add(piece);
+    ears.forEach((g) => { g.clear(); g.add(customClone()); });
+  }
   function setProduct() { lost = 99; visible = 0; if (running && video.srcObject) { facing = PROD.anchor === 'ears' ? 'user' : facing; } prefetch(PROD.anchor); }
   // test hook: window.__tryon.detectUrl(url)
   window.__tryon = { photoFromUrl: async (u) => photo(await (await fetch(u)).blob()) };
@@ -608,7 +630,7 @@ const tryon = (() => {
   // warm-up = download only (no CPU/GPU work on the phone until the camera is live)
   const warm = () => prefetch(PROD.anchor);
   setTimeout(warm, 300);
-  return { open, close, flip, photo, snapshot, setSize, setProduct };
+  return { open, close, flip, photo, snapshot, setSize, setProduct, useCustom };
 })();
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
@@ -616,16 +638,38 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 /* ---------------- wiring ---------------- */
 function applyProduct(id) {
   PROD = PRODUCTS[id];
-  document.body.classList.toggle('p-earrings', id === 'earrings');
+  document.body.classList.toggle('p-earrings', PROD.anchor === 'ears');
+  document.body.classList.toggle('p-custom', id === 'custom');
   document.querySelectorAll('[data-prod]').forEach((b) => b.classList.toggle('sel', b.dataset.prod === id));
   $('#price').textContent = PROD.price; $('#line').textContent = PROD.line[lang]; $('#cta').textContent = PROD.cta[lang];
-  document.title = `The Ciro ${PROD.kind.en} · تجربة افتراضية · تصوّر من كُن`;
-  const mv = $('#room model-viewer'); if (mv) { mv.setAttribute('src', PROD.glb); mv.setAttribute('ios-src', PROD.usdz); }
+  document.title = `${PROD.name} ${PROD.kind.en} · تجربة افتراضية · تصوّر من كُن`;
+  if (id === 'custom') { document.querySelectorAll('.brand,.chip').forEach((el) => (el.textContent = el.classList.contains('brand') ? 'KON MIRROR LAB' : PROD.name)); const h = document.querySelector('h1'); if (h) h.textContent = PROD.name; }
+  const mv = $('#room model-viewer'); if (mv) { mv.setAttribute('src', PROD.glb); if (PROD.usdz) mv.setAttribute('ios-src', PROD.usdz); else mv.removeAttribute('ios-src'); }
   studio.setProduct(); tryon.setProduct();
+  if (id === 'custom') return;
   const u = new URL(location.href); if (id === 'earrings') u.searchParams.set('p', 'earrings'); else u.searchParams.delete('p'); history.replaceState(null, '', u);
 }
 document.querySelectorAll('[data-prod]').forEach((b) => b.addEventListener('click', () => applyProduct(b.dataset.prod)));
 applyProduct(PROD.id);
+async function loadCustom() {
+  const db = await new Promise((ok, no) => { const r = indexedDB.open('kon-mirror', 1); r.onupgradeneeded = () => r.result.createObjectStore('pieces'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const rec = await new Promise((ok, no) => { const q = db.transaction('pieces').objectStore('pieces').get('last'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+  if (!rec) { toast(lang === 'ar' ? 'ما فيه قطعة من المعمل على هذا الجهاز' : 'No lab piece on this device'); return; }
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const gltf = await new GLTFLoader().parseAsync(rec.glb, '');
+  customProto = gltf.scene;
+  const s = new THREE.Box3().setFromObject(customProto).getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  CUSTOM_INFO.r = Math.max(0.0015, s.z); CUSTOM_INFO.a = Math.max(CUSTOM_INFO.r * 1.5, s.x - CUSTOM_INFO.r);
+  const ears = rec.anchor === 'ears';
+  PRODUCTS.custom = { id: 'custom', anchor: rec.anchor, name: rec.name, kind: { ar: ears ? 'أقراط' : 'سوار', en: ears ? 'Earrings' : 'Bracelet' }, price: rec.price || '', sizes: false,
+    line: { ar: 'قطعة بُنيت في معمل المِرآة من صور المتجر. جرّبيها الآن.', en: 'Built in the Mirror Lab from shop photos. Try it on now.' },
+    cta: ears ? PRODUCTS.earrings.cta : PRODUCTS.bracelet.cta,
+    glb: URL.createObjectURL(new Blob([rec.glb], { type: 'model/gltf-binary' })),
+    usdz: rec.usdz ? URL.createObjectURL(new Blob([rec.usdz], { type: 'model/vnd.usdz+zip' })) : null };
+  tryon.useCustom();
+  applyProduct('custom');
+}
+if (CUSTOM) loadCustom().catch(showErr);
 $('#btn-try').addEventListener('click', () => tryon.open());
 $('#btn-close').addEventListener('click', () => tryon.close());
 $('#btn-flip').addEventListener('click', () => tryon.flip());
@@ -653,7 +697,7 @@ const abs = (f) => new URL(f, location.href).href.split('#')[0];
 function show3D() {
   const dlg = $('#room');
   dlg.classList.toggle('desk', !isMobile);
-  if (!isMobile && window.qrcode && $('#qr').dataset.done !== PROD.id) {
+  if (!isMobile && window.qrcode && PROD.id !== 'custom' && $('#qr').dataset.done !== PROD.id) {
     const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname + (PROD.id === 'earrings' ? '?p=earrings' : '') + '#room'); q.make();
     $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('#qr').dataset.done = PROD.id;
   }
@@ -662,7 +706,7 @@ function show3D() {
 }
 $('#btn-room').addEventListener('click', () => {
   // iPhone / iPad: open Apple's AR Quick Look directly, inside the tap (no 3D library needed)
-  if (IS_IOS && QUICK_LOOK) {
+  if (IS_IOS && QUICK_LOOK && PROD.usdz) {
     const a = document.createElement('a');
     a.rel = 'ar'; a.href = abs(PROD.usdz) + '#allowsContentScaling=0';
     a.appendChild(document.createElement('img'));
