@@ -106,3 +106,48 @@ export function buildCiroEarring(material, opts = {}) {
   g.userData = { R, r };
   return g;
 }
+
+// ---------------- generic "C" family (hoops, cuffs, bangles) ----------------
+// spec: { a, b, r } metres (centre-line semi-axes + tube radius), gapDeg (0 = closed), gapAtDeg (where the
+// opening is centred, 0 = +X, 90 = +Y), post (earring post length in metres, 0 = none)
+export function buildCTube(material, spec, opts = {}) {
+  const { a, b, r } = spec, gapDeg = spec.gapDeg || 0;
+  const g = new THREE.Group(); g.name = spec.name || 'CPiece';
+  const inner = new THREE.Group(); g.add(inner);
+  const radial = opts.radial ?? 40, tubular = opts.tubular ?? 160;
+  if (gapDeg < 2) {
+    const curve = new EllipseArc(a, b, 0, Math.PI * 2);
+    inner.add(new THREE.Mesh(new THREE.TubeGeometry(curve, tubular, r, radial, true), material));
+    g.userData = { ...spec, closed: true }; return g;
+  }
+  const gap = THREE.MathUtils.degToRad(gapDeg), at = THREE.MathUtils.degToRad(spec.gapAtDeg ?? -90);
+  const curve = new EllipseArc(a, b, at + gap / 2, Math.PI * 2 - gap);
+  inner.add(new THREE.Mesh(new THREE.TubeGeometry(curve, tubular, r, radial, false), material));
+  const cap = capGeometry(r, radial);
+  for (const end of [0, 1]) {
+    const pos = curve.getPoint(end), tan = curve.getTangent(end).normalize();
+    if (end === 0) tan.negate();
+    const m = new THREE.Mesh(cap, material); m.position.copy(pos);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan); inner.add(m);
+  }
+  if (spec.post) {
+    // earring: post at the end nearest the top, and the whole piece hangs from it (origin = lobe)
+    const e0 = curve.getPoint(0), e1 = curve.getPoint(1), top = e0.y > e1.y ? e0 : e1;
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0004, 0.0004, spec.post, 16), material);
+    pin.rotation.x = Math.PI / 2; pin.position.set(top.x, top.y + r * 0.2, 0); inner.add(pin);
+    inner.position.set(-top.x, -(top.y + r * 0.2), 0);
+  }
+  g.userData = { ...spec };
+  return g;
+}
+
+// metal presets (linear colours tuned for the studio light)
+export const METALS = {
+  gold: { color: [1.0, 0.71, 0.32], roughness: 0.07, label: 'ذهب أصفر' },
+  rose: { color: [0.98, 0.62, 0.52], roughness: 0.08, label: 'ذهب وردي' },
+  white: { color: [0.94, 0.93, 0.9], roughness: 0.06, label: 'فضة / ذهب أبيض' },
+};
+export function metalMaterial(kind = 'gold') {
+  const m = METALS[kind] || METALS.gold;
+  return new THREE.MeshPhysicalMaterial({ color: new THREE.Color(...m.color), metalness: 1, roughness: m.roughness, clearcoat: 0.3, clearcoatRoughness: 0.08, name: 'Metal_' + kind });
+}

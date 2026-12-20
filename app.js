@@ -453,7 +453,8 @@ const tryon = (() => {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   async function getStream() {
     // iPhone: no frame-rate constraint (it can make Safari pick a format that shows a black picture)
-    const v = IS_IOS ? { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } }
+    // iPhone: exactly what the working camera test page asks for (facing only), nothing else
+    const v = IS_IOS ? { facingMode: facing }
                      : { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60, max: 60 } };
     try { return await navigator.mediaDevices.getUserMedia({ audio: false, video: v }); }
     catch (e) { if (e && e.name === 'NotAllowedError') throw e; return navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing } }); }
@@ -468,12 +469,22 @@ const tryon = (() => {
       video.addEventListener('loadeddata', done); video.addEventListener('playing', done);
     });
   }
+  if (/[?&]debug/.test(location.search)) {
+    const pre = document.createElement('pre'); pre.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;z-index:99;background:rgba(0,0,0,.8);color:#9f9;font:11px/1.35 monospace;padding:8px;margin:0;direction:ltr;text-align:left';
+    document.body.appendChild(pre); const t0 = performance.now();
+    window.__dbg = (m) => { pre.textContent += ((performance.now() - t0) / 1000).toFixed(1) + 's ' + m + '\n'; pre.scrollTop = 1e9; };
+    ['loadedmetadata', 'loadeddata', 'playing', 'pause', 'suspend', 'waiting', 'emptied'].forEach((e) => video.addEventListener(e, () => window.__dbg('video ' + e + ' ' + video.videoWidth + 'x' + video.videoHeight + ' rs' + video.readyState)));
+  }
+  const dbg = (m) => { if (window.__dbg) window.__dbg(m); };
+  video.addEventListener('click', () => { video.play().catch(() => {}); });
   async function startCamera() {
     if (video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
     video.muted = true; video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('autoplay', '');
     const stream = await getStream();
+    const tr0 = stream.getVideoTracks()[0];
+    dbg('track ' + (tr0 && tr0.label) + ' ' + (tr0 && tr0.readyState) + (tr0 && tr0.muted ? '/muted' : '') + ' ' + JSON.stringify(tr0 && tr0.getSettings ? tr0.getSettings() : {}) + ' stage ' + stage.offsetWidth + 'x' + stage.offsetHeight + ' video ' + video.offsetWidth + 'x' + video.offsetHeight);
     video.srcObject = stream;
-    video.play().catch(() => {});            // do not await: on iPhone this promise can stay pending
+    video.play().then(() => dbg('play ok'), (e) => dbg('play rejected ' + e.name));   // not awaited: on iPhone it can stay pending
     if (!(await framesFlowing(2500))) {
       // iPhone in Low Power Mode: video only plays from a real tap (click/touchend, not touchstart)
       const st = $('#status');
@@ -510,8 +521,9 @@ const tryon = (() => {
   }
 
   async function open() {
-    try { video.play().catch(() => {}); } catch (e) {}   // still inside the tap: lets iPhone play the camera later
-    document.body.classList.add('trying');
+    document.body.classList.add('trying');              // show the stage FIRST: iPhone will not play a video that is display:none
+    void video.offsetWidth;                                // force layout so the video is in the render tree inside this tap
+    try { video.muted = true; video.play().catch(() => {}); } catch (e) {}   // still inside the tap: unlocks playback
     studio.pause(true);
     $('#status').textContent = T.load; $('#status').classList.add('on');
     mode = 'live'; still.hidden = true; video.hidden = false;
