@@ -46,14 +46,29 @@ export default async function handler(req, res) {
     if (a === 'health') return send(res, 200, { ok: true, storage: backend, t: new Date().toISOString() });
     if (a === 'seal-key') { const k = await sealKey(); return send(res, 200, { kid: k.kid, alg: 'Ed25519', publicKeyPem: k.pub }); }
     if (a === 'setup' && M === 'GET') {
-      // One-time seeding on a fresh deployment, guarded by SETUP_HASH (sha256 of a one-time token). Refuses once done.
+      // One-time admin setup for a fresh deployment, guarded by SETUP_HASH (sha256 of a one-time token). Refuses for good once locked.
       const { sha256 } = await import('../lib/util.js'); const S = await import('../lib/store.js');
       if (!process.env.SETUP_HASH || sha256(q('token')) !== process.env.SETUP_HASH) throw C.err(404, 'not found');
-      if (await S.getJSON('sys/setup-done.json')) throw C.err(409, 'already done');
-      await S.putJSON('sys/setup-done.json', { t: new Date().toISOString() });
+      if (await S.getJSON('sys/setup-lock.json')) throw C.err(410, 'locked');
+      const step = q('step');
+      if (step === 'diag') {
+        const B = await import('@vercel/blob'); const p = 'sys/diag.json'; const out = {};
+        const w1 = await B.put(p, JSON.stringify({ n: 1 }), { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/json', cacheControlMaxAge: 60 }); out.putEtag = w1.etag;
+        const g = await B.get(p, { access: 'private', useCache: false }); out.getEtag = g.blob.etag; out.getBody = Buffer.from(await new Response(g.stream).arrayBuffer()).toString();
+        const hd = await B.head(p); out.headEtag = hd.etag;
+        try { const w2 = await B.put(p, JSON.stringify({ n: 2 }), { access: 'private', addRandomSuffix: false, contentType: 'application/json', ifMatch: g.blob.etag }); out.ifMatchGet = 'ok ' + w2.etag; } catch (e) { out.ifMatchGet = 'ERR ' + e.name + ' ' + e.message; }
+        try { const hd2 = await B.head(p); const w3 = await B.put(p, JSON.stringify({ n: 3 }), { access: 'private', addRandomSuffix: false, contentType: 'application/json', ifMatch: hd2.etag }); out.ifMatchHead = 'ok ' + w3.etag; } catch (e) { out.ifMatchHead = 'ERR ' + e.name + ' ' + e.message; }
+        const g2 = await B.get(p, { access: 'private', useCache: false }); out.get2Etag = g2.blob.etag; out.get2Body = Buffer.from(await new Response(g2.stream).arrayBuffer()).toString();
+        return send(res, 200, out, { 'cache-control': 'no-store' });
+      }
+      if (step === 'wipe') { const all = await S.list(''); for (const k of all) await S.del(k); return send(res, 200, { deleted: all.length }, { 'cache-control': 'no-store' }); }
+      if (step === 'result') return send(res, 200, (await S.getJSON('sys/setup-result.json')) || {}, { 'cache-control': 'no-store' });
+      if (step === 'lock') { await S.putJSON('sys/setup-lock.json', { t: new Date().toISOString() }, { overwrite: true }); await S.del('sys/setup-result.json'); return send(res, 200, { locked: true }); }
       const path = await import('node:path'); const { seed } = await import('../lib/seed.js');
       const base = process.env.PUBLIC_URL || `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
-      const r = await seed(base, path.join(process.cwd(), 'samples'));
+      const prev = (await S.getJSON('sys/setup-result.json')) || {};
+      const r = await seed(base, path.join(process.cwd(), 'samples'), prev.keys || {}, (k) => S.putJSON('sys/setup-result.json', { keys: k }, { overwrite: true }));
+      await S.putJSON('sys/setup-result.json', { keys: r.keys, demo: r.demo.map((x) => x.url) }, { overwrite: true });
       return send(res, 200, { keys: r.keys, demo: r.demo.map((x) => x.url) }, { 'cache-control': 'no-store' });
     }
     if (a === 'bootstrap' && M === 'POST') { const r = await C.bootstrap(); return send(res, 200, { ws: r.profile.id, adminKey: r.adminKey }); }
