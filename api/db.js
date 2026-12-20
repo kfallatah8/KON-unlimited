@@ -1,6 +1,6 @@
 // Shared team data (leads tracking, weekly reports, saved opportunities). One private JSON blob per collection.
 import { put, get } from '@vercel/blob'
-const OK = new Set(['leads', 'leads_custom', 'weekly', 'analyses', 'kpis', 'models', 'tests'])
+const OK = new Set(['leads', 'leads_custom', 'weekly', 'analyses', 'kpis', 'models', 'tests', 'wclaims'])
 const ENV = process.env.VERCEL_ENV === 'production' ? 'prod' : 'preview'
 const P = c => `team-db/${ENV}/${c}.json`
 // Daily safety copy: the first save of each day (KSA date) keeps that collection's state from before the save.
