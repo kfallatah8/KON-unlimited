@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06161A">
+<title>أطلس كُن · مخططك كامل في رابط واحد</title>
+<meta name="description" content="أطلس كُن يعرض مخططك أو أرضك الخام على خريطة ثلاثية الأبعاد · كل قطعة بموقعها ومساحتها وسعرها وحالتها · 5 ريال للقطعة شهريا">
+<meta property="og:title" content="أطلس كُن · مخططك كامل في رابط واحد">
+<meta property="og:description" content="كل قطعة بموقعها ومساحتها وسعرها وحالتها على خريطة ثلاثية الأبعاد · 5 ريال للقطعة شهريا">
+<meta property="og:image" content="https://kon-atlas.vercel.app/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041215'/%3E%3Cpath d='M14 40l18-10 18 10-18 10z' fill='%2312A596'/%3E%3Cpath d='M14 30l18-10 18 10-18 10z' fill='%235FE3D2'/%3E%3Cpath d='M14 20l18-10 18 10-18 10z' fill='%23D6C08F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06161a;--bg2:#0a2024;--card:#0d272c;--line:rgba(255,255,255,.09);--txt:#eaf4f2;--mut:#9db4b1;--teal:#12a596;--aqua:#5fe3d2;--gold:#d6c08f;--gold2:#f0ddaa;--fh:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--fb:'IBM Plex Sans Arabic',system-ui,sans-serif;--w:1160px;--r:20px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt);line-height:1.9;font-size:16.5px;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.45;letter-spacing:0}
+h1{font-size:clamp(32px,5.6vw,58px)}
+h2{font-size:clamp(25px,3.6vw,38px)}
+h3{font-size:19px}
+.eyebrow{font:500 13.5px var(--fh);color:var(--gold);display:inline-flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+.lede{color:var(--mut);font-size:clamp(16.5px,1.6vw,19px);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:14px;font:600 15.5px var(--fh);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.g{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1d1608}
+.btn.o{border-color:rgba(255,255,255,.2);color:var(--txt);background:rgba(255,255,255,.03)}
+.btn.o:hover{border-color:var(--aqua)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(6,22,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px var(--fh)}
+.nav nav{display:flex;gap:26px;font-size:14.5px;color:var(--mut)}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--txt)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+/* hero */
+.hero{position:relative;padding:clamp(48px,8vw,96px) 0 clamp(36px,6vw,72px);background:radial-gradient(900px 520px at 80% -10%,rgba(18,165,150,.2),transparent 70%),radial-gradient(700px 420px at 0% 30%,rgba(214,192,143,.1),transparent 70%)}
+.hero-g{display:grid;grid-template-columns:1.02fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .tick{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--mut);font-size:14.5px;list-style:none;padding:0}
+.hero .tick li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--aqua);margin-inline-end:9px;vertical-align:middle}
+.shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,0,0,.8);background:#04262a}
+.hero-v{position:relative}
+.hero-v .ph{position:absolute;bottom:-26px;inset-inline-start:-18px;width:27%;min-width:120px;border-radius:22px;overflow:hidden;border:5px solid #0b1f23;box-shadow:0 24px 50px -18px rgba(0,0,0,.8)}
+section{padding:clamp(56px,8vw,104px) 0}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+/* pain */
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.pain div{padding:22px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.pain b{font:600 17px var(--fh);display:block;margin-bottom:6px}
+.pain span{color:var(--mut);font-size:15px}
+/* features */
+.feat{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,72px)}
+.feat:nth-of-type(even) .ft{order:2}
+.ft ul{list-style:none;padding:0;margin-top:18px;display:grid;gap:12px}
+.ft li{padding-inline-start:26px;position:relative;color:var(--mut)}
+.ft li b{color:var(--txt);font-weight:500}
+.ft li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:12px;height:2px;background:var(--gold)}
+.ft p{color:var(--mut);margin-top:10px}
+.tag{font:500 12.5px var(--fh);color:var(--aqua);border:1px solid rgba(95,227,210,.35);border-radius:999px;padding:3px 12px;display:inline-block;margin-bottom:12px}
+/* value grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.cell{padding:24px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.cell i{font:600 13px var(--fh);font-style:normal;color:var(--gold);display:block;margin-bottom:10px}
+.cell p{color:var(--mut);font-size:15px;margin-top:6px}
+/* who */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.who div{padding:22px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.who p{color:var(--mut);font-size:14.5px;margin-top:6px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;counter-reset:s}
+.steps div{padding:26px;border-radius:18px;border:1px solid var(--line);background:var(--card);counter-increment:s}
+.steps div::before{content:counter(s);font:600 15px var(--fh);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(214,192,143,.14);color:var(--gold2);margin-bottom:14px}
+.steps p{color:var(--mut);font-size:15px;margin-top:6px}
+/* price */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3.4vw,44px);margin-top:38px;align-items:stretch}
+.pcard{padding:clamp(24px,3vw,38px);border-radius:24px;border:1px solid rgba(214,192,143,.4);background:linear-gradient(160deg,rgba(214,192,143,.13),rgba(255,255,255,.02))}
+.pcard .big{font:700 clamp(54px,7vw,84px)/1.1 var(--fh);color:var(--gold2)}
+.pcard .big small{font:500 18px var(--fh);color:var(--txt);margin-inline-start:8px}
+.pcard ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:9px;color:var(--mut);font-size:15px}
+.pcard li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-inline-end:10px;vertical-align:middle}
+.calc{padding:clamp(24px,3vw,38px);border-radius:24px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:16px}
+.calc label{font:500 15px var(--fh)}
+.calc input[type=range]{width:100%;accent-color:var(--teal);height:32px}
+.calc .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.calc .row span{color:var(--mut);font-size:15px}
+.calc .row b{font:600 22px var(--fh);direction:ltr;unicode-bidi:isolate}
+.calc .row.t b{font-size:30px;color:var(--aqua)}
+.note{color:var(--mut);font-size:13.5px}
+/* raw */
+.raw4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.raw4 span{padding:12px 10px;text-align:center;border-radius:12px;border:1px solid var(--line);font:500 14px var(--fh);background:rgba(255,255,255,.02)}
+/* demo */
+.demo{margin-top:34px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#04262a;position:relative;aspect-ratio:16/9}
+.demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.demo button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:none;color:var(--txt)}
+.demo button img{width:100%;height:100%!important;object-fit:cover;filter:brightness(.62)}
+.demo button span{position:absolute;inset:auto 0 50% 0;transform:translateY(50%);margin:auto;width:max-content;max-width:86%;padding:14px 26px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1d1608;font:600 16px var(--fh)}
+/* faq */
+.faq{max-width:820px;margin:34px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;font:500 17px var(--fh);padding:16px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px var(--fh);color:var(--gold);flex-shrink:0;transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mut);padding:0 0 18px;max-width:68ch}
+/* end */
+.end{text-align:center}
+.end .lede{margin-inline:auto}
+.end .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+footer{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;text-align:center}
+.center{text-align:center}.center .lede{margin-inline:auto}
+@media (max-width:900px){
+  .hero-g,.feat,.price{grid-template-columns:1fr}
+  .feat:nth-of-type(even) .ft{order:0}
+  .pain,.grid,.steps{grid-template-columns:1fr}
+  .who{grid-template-columns:1fr 1fr}
+  .raw4{grid-template-columns:1fr 1fr}
+  .nav nav{display:none}
+  .hero-v{margin:8px 0 26px}.hero-v .ph{width:24%;min-width:92px;bottom:-20px;inset-inline-start:-6px}
+  .demo{aspect-ratio:3/4}
+  .btn{width:100%}
+  .nav .btn{width:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media print{.nav,.demo,.end .acts{display:none}body{background:#fff;color:#111}.lede,.ft li,.cell p,.pain span,.who p,.steps p{color:#333}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="أطلس كُن">
+    <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M8 42l24-13 24 13-24 13z" fill="#12A596"/><path d="M8 31l24-13 24 13-24 13z" fill="#5FE3D2" opacity=".85"/><path d="M8 20l24-13 24 13-24 13z" fill="#D6C08F"/></svg>
+    أطلس كُن</a>
+  <nav aria-label="أقسام الصفحة"><a href="#what">وش هو أطلس</a><a href="#value">القيمة لك</a><a href="#raw">الأراضي الخام</a><a href="#price">السعر</a><a href="#faq">أسئلة</a></nav>
+  <a class="btn g" data-cta href="https://kon-unlimited.com">اطلب عرض على مخططك</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hero-g">
+  <div>
+    <span class="eyebrow">لملاك المخططات والمطورين وملاك الأراضي الخام</span>
+    <h1>مخططك كامل في رابط واحد</h1>
+    <p class="lede">أطلس كُن يحول كروكي المخطط إلى خريطة حية ثلاثية الأبعاد على موقعه الحقيقي<br>المشتري يفتح الرابط من جواله ويشوف كل قطعة بموقعها ومساحتها وسعرها وحالتها<br>بدون تطبيق وبدون ما يتصل يسأل</p>
+    <div class="acts"><a class="btn g" href="./" target="_blank" rel="noopener">جرب أطلس الحين</a><a class="btn o" data-cta href="https://kon-unlimited.com">اطلب عرض على مخططك</a></div>
+    <ul class="tick"><li>5 ريال للقطعة شهريا</li><li>يشتغل من أي جوال</li><li>يتركب داخل موقعك بهويتك</li></ul>
+  </div>
+  <div class="hero-v">
+    <div class="shot"><img src="about-img/plot.webp" width="1600" height="1000" alt="مخطط سكني معروض في أطلس كُن بالأبعاد الثلاثة مع بطاقة تفاصيل القطعة"></div>
+    <div class="ph"><img src="about-img/phone.webp" width="640" height="1280" alt="أطلس كُن على الجوال" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="eyebrow">الوضع اليوم</span>
+  <h2>المخطط يستاهل أكثر من ملف PDF في الواتساب</h2>
+  <p class="lede">أغلب المخططات تنعرض بكروكي مصور وجدول أسعار<br>والنتيجة يعرفها كل فريق مبيعات</p>
+  <div class="pain">
+    <div><b>نفس الأسئلة كل يوم</b><span>وين القطعة بالضبط · كم مساحتها · على أي شارع · هل هي متاحة<br>وقت الفريق يروح في الرد بدل الإقفال</span></div>
+    <div><b>المشتري ما يتخيل الأرض</b><span>الكروكي ما يوري الموقع الحقيقي ولا القرب من المسجد والحديقة والطريق<br>فيتأخر القرار أو يروح لمخطط ثاني</span></div>
+    <div><b>معلومة قديمة تتداول</b><span>كل مسوق عنده نسخة مختلفة من الأسعار والحالات<br>وقطعة مباعة تنعرض على عميل جديد</span></div>
+  </div>
+</div></section>
+
+<section id="what"><div class="wrap">
+  <div class="center"><span class="eyebrow">وش هو أطلس</span>
+  <h2>خريطة حية لمخططك · يفهمها المشتري من أول نظرة</h2>
+  <p class="lede">نأخذ ملف المخطط من مكتبك الهندسي وكشف القطع<br>ونسلمك رابط واحد فيه كل شيء</p></div>
+
+  <div class="feat">
+    <div class="ft"><span class="tag">للمشتري</span><h3>كل قطعة لها بطاقتها</h3>
+      <p>يضغط على أي قطعة ويطلع له كل اللي يحتاجه عشان يقرر</p>
+      <ul><li><b>المساحة والأبعاد</b> وعرض الواجهة والعمق</li><li><b>السعر</b> وسعر المتر ومقارنته بمتوسط المخطط</li><li><b>الحالة</b> متاحة أو محجوزة أو مباعة بالألوان</li><li><b>الواجهة والشوارع</b> والقرب من المسجد والحديقة والمدرسة</li><li><b>بحث بالعربي</b> يكتب أرض زاوية شمالية تحت مليون ويطلع له المناسب</li></ul></div>
+    <div class="shot"><img src="about-img/home.webp" width="1600" height="1000" alt="خريطة المخطط كاملة مع فلاتر البحث" loading="lazy"></div>
+  </div>
+
+  <div class="feat">
+    <div class="ft"><span class="tag">للإقناع</span><h3>يشوف الحي قبل ما ينبني</h3>
+      <p>معاينة واقعية ثلاثية الأبعاد للحي كامل وللقطعة لحالها</p>
+      <ul><li><b>الحي بعد اكتمال البناء</b> فلل وشوارع ومسجد وحدائق</li><li><b>الفيلا على القطعة</b> بارتداداتها ونسبة البناء المسموحة</li><li><b>الشمس والظل</b> على مدار اليوم</li><li><b>صورة 4K وفيديو جاهز</b> للنشر في حساباتكم</li></ul>
+      <p class="note">المباني تصور معماري تقريبي يوضح الفكرة وليست تصميم معتمد</p></div>
+    <div class="shot"><img src="about-img/scene.webp" width="1600" height="1000" alt="معاينة واقعية ثلاثية الأبعاد للحي بعد اكتمال البناء" loading="lazy"></div>
+  </div>
+
+  <div class="feat">
+    <div class="ft"><span class="tag">للمسوقين</span><h3>تقرير ورابط لكل قطعة</h3>
+      <p>المسوق يرسل رابط القطعة نفسها · والعميل يفتحها مباشرة</p>
+      <ul><li><b>تقرير PDF</b> بالإحداثيات والارتدادات واشتراطات البناء</li><li><b>رمز QR</b> يفتح القطعة على الخريطة</li><li><b>رابط واتساب</b> بمعلومات القطعة جاهزة</li><li><b>مصدر واحد</b> للسعر والحالة عند كل المسوقين</li></ul></div>
+    <div class="shot"><img src="about-img/report.webp" width="1600" height="1000" alt="تقرير قطعة جاهز للطباعة مع رمز QR والإحداثيات" loading="lazy"></div>
+  </div>
+
+  <div class="feat">
+    <div class="ft"><span class="tag">للمالك</span><h3>لوحة توريك وين الطلب</h3>
+      <p>تعرف أي القطع تنشاف أكثر وأي الطلبات وصلت</p>
+      <ul><li><b>نسبة المباع والمحجوز والمتاح</b> في لمحة</li><li><b>خريطة الاهتمام</b> وين ينظر المشترون</li><li><b>طلبات المعاينة</b> توصلك مباشرة</li><li><b>تحديث حالة القطعة</b> بضغطة</li></ul></div>
+    <div class="shot"><img src="about-img/owner.webp" width="1600" height="1000" alt="لوحة مالك المخطط بالأرقام والتوصيات" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="alt" id="value"><div class="wrap">
+  <span class="eyebrow">القيمة لك</span>
+  <h2>وش يتغير عندك لما يصير مخططك على أطلس</h2>
+  <div class="grid">
+    <div class="cell"><i>01</i><h3>المشتري يوصلك فاهم</h3><p>شاف القطعة وموقعها وسعرها قبل ما يكلمك · فالمكالمة تبدأ من القرار مو من الشرح</p></div>
+    <div class="cell"><i>02</i><h3>فريقك يركز على الإقفال</h3><p>الأسئلة المتكررة يجاوبها الرابط · ووقت المبيعات يرجع للعميل الجاد</p></div>
+    <div class="cell"><i>03</i><h3>صورة تليق بالمشروع</h3><p>عرض ثلاثي الأبعاد على الموقع الحقيقي يعطي المخطط هيبته أمام المشتري والمستثمر</p></div>
+    <div class="cell"><i>04</i><h3>معلومة واحدة صحيحة</h3><p>السعر والحالة من مصدر واحد · ما فيه نسخ قديمة تدور بين المسوقين</p></div>
+    <div class="cell"><i>05</i><h3>داخل موقعك وبهويتك</h3><p>كود واحد تحطه في موقع شركتك ويطلع المخطط باسمك وألوانك · والطلبات توصل واتساب مبيعاتك</p></div>
+    <div class="cell"><i>06</i><h3>بدون تطبيق ولا تحميل</h3><p>رابط يفتح من أي جوال أو كمبيوتر · ويتشارك في الواتساب والإعلانات واللوحات برمز QR</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="center"><span class="eyebrow">جرب بنفسك</span>
+  <h2>هذا مخطط تجريبي · حركه واضغط على أي قطعة</h2>
+  <p class="lede">البيانات في العرض افتراضية للتوضيح · مخططك ينعرض ببياناته الحقيقية</p></div>
+  <div class="demo" id="demo"><button type="button" aria-label="شغل العرض الحي لأطلس"><img src="about-img/home.webp" alt="" loading="lazy"><span>شغل العرض الحي</span></button></div>
+  <p class="note center" style="margin-top:14px">أو افتحه في صفحة كاملة · <a href="./" target="_blank" rel="noopener" style="color:var(--aqua)">kon-atlas.vercel.app</a></p>
+</div></section>
+
+<section class="alt" id="raw"><div class="wrap">
+  <div class="feat" style="margin-top:0">
+    <div class="ft"><span class="eyebrow">لملاك الأراضي الخام</span>
+      <h2>عندك أرض خام · شوف وش تصير قبل ما تقرر</h2>
+      <p>ترسم حدود أرضك على الخريطة · وأطلس يقسمها مبدئيا إلى قطع وشوارع ومرافق ويقارن لك أربع طرق للتصرف فيها</p>
+      <div class="raw4"><span>تبيعها خام</span><span>تحتفظ بها</span><span>تطورها بنفسك</span><span>شراكة مع مطور</span></div>
+      <ul><li><b>عدد القطع والمساحات</b> المتوقعة ونسبة الشوارع والمرافق</li><li><b>تدفق نقدي</b> ومراحل البيع لكل طريقة</li><li><b>اختبار تحمل</b> لو نزل السوق أو تأخر البيع</li><li><b>دراسة مطبوعة</b> بنسخة للمالك ونسخة للمستثمر</li></ul>
+      <p class="note">الأرقام تقديرية للمقارنة واتخاذ القرار · والتقسيم النهائي يعتمده المكتب الهندسي والأمانة</p></div>
+    <div class="shot"><img src="about-img/raw.webp" width="1600" height="1000" alt="مخطط مبدئي لتقسيم أرض خام مع مقارنة السيناريوهات" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">لمن يناسب</span>
+  <h2>إذا عندك قطع تنباع · أطلس لك</h2>
+  <div class="who">
+    <div><h3>شركة تطوير عقاري</h3><p>عندها مخطط أو أكثر وتبي عرض موحد يليق باسمها داخل موقعها</p></div>
+    <div><h3>مالك مخطط</h3><p>يبي يبيع قطعه أسرع ويعرف وين الطلب بدون فريق تقني</p></div>
+    <div><h3>مكتب تسويق عقاري</h3><p>يسوق مخططات لملاكها ويبي أداة تميزه وتقارير جاهزة لكل قطعة</p></div>
+    <div><h3>مالك أرض خام</h3><p>يبي يفهم قيمة أرضه وخياراته قبل ما يبيع أو يدخل شراكة</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="price"><div class="wrap">
+  <span class="eyebrow">السعر</span>
+  <h2>سعر واضح · على قد مخططك</h2>
+  <div class="price">
+    <div class="pcard">
+      <div class="big">5<small>ريال للقطعة شهريا</small></div>
+      <p class="note" style="margin-top:6px">يدفع سنويا</p>
+      <ul><li>خريطة المخطط ثلاثية الأبعاد على موقعه الحقيقي</li><li>بطاقة وتقرير ورابط لكل قطعة</li><li>المعاينة الواقعية للحي والقطعة</li><li>لوحة المالك وتحديث حالات القطع</li><li>كود التركيب داخل موقعك بهويتك</li><li>يشتغل على الجوال والكمبيوتر بدون تطبيق</li></ul>
+    </div>
+    <div class="calc">
+      <label for="np">كم قطعة في مخططك</label>
+      <input id="np" type="range" min="50" max="2000" step="10" value="250" aria-describedby="npv">
+      <div class="row"><span>عدد القطع</span><b id="npv">250</b></div>
+      <div class="row"><span>شهريا</span><b id="pm">1,250</b></div>
+      <div class="row t"><span>سنويا</span><b id="py">15,000</b></div>
+      <p class="note">بالريال السعودي · دراسة الأرض الخام والمخططات الكبيرة جدا لها عرض خاص حسب الحجم</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">كيف نبدأ</span>
+  <h2>ثلاث خطوات · والباقي علينا</h2>
+  <div class="steps">
+    <div><h3>ترسل الملفات</h3><p>ملف المخطط من المكتب الهندسي بصيغة DXF وكشف القطع بالأسعار والحالات</p></div>
+    <div><h3>نجهز أطلس مخططك</h3><p>نرفع المخطط على موقعه الحقيقي ونربط كل قطعة ببياناتها ونراجعه معك</p></div>
+    <div><h3>تستلم رابطك</h3><p>رابط المخطط وروابط القطع ورموز QR وكود التركيب في موقعك · وتبدأ تشاركه</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap">
+  <div class="center"><span class="eyebrow">أسئلة تتكرر</span><h2>قبل ما تسأل</h2></div>
+  <div class="faq">
+    <details><summary>هل المشتري يحتاج يحمل تطبيق</summary><p>لا · أطلس رابط يفتح مباشرة في متصفح الجوال أو الكمبيوتر · وممكن يضيفه للشاشة الرئيسية لو حب</p></details>
+    <details><summary>هل أطلس يبيع الأراضي أو ياخذ نسبة</summary><p>لا · أطلس أداة عرض لمخططك · البيع والتواصل مع المشتري عن طريقك وعن طريق مسوقيك · والاشتراك مبلغ ثابت على عدد القطع</p></details>
+    <details><summary>وش أحتاج أجهز</summary><p>ملف المخطط من مكتبك الهندسي بصيغة DXF وكشف بالقطع فيه المساحة والسعر والحالة · لو ما عندك DXF كلمنا ونشوف المتوفر</p></details>
+    <details><summary>كيف تتحدث حالة القطع والأسعار</summary><p>من لوحة المالك تغير حالة القطعة من متاحة إلى محجوزة أو مباعة · أو ترسل لنا الكشف المحدث ونحدثه لك</p></details>
+    <details><summary>هل ينفع يكون داخل موقع شركتي</summary><p>نعم · كود واحد يضيفه مطور موقعك ويظهر المخطط باسم شركتك ولونها · وطلبات المعاينة تروح لواتساب مبيعاتك</p></details>
+    <details><summary>هل المباني في المعاينة الواقعية هي التصميم الفعلي</summary><p>لا · هي تصور معماري تقريبي مبني على مساحة القطعة والارتدادات عشان المشتري يتخيل النتيجة · ومكتوب هذا بوضوح داخل العرض</p></details>
+    <details><summary>عندي مجمع تجاري أو بلازا مو مخطط</summary><p>عندنا عرض مشابه للمجمعات التجارية يوري كل وحدة بمساحتها وإيجارها من الداخل والخارج · كلمنا ونوريك</p></details>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>خلنا نوريك مخططك على أطلس</h2>
+  <p class="lede">أرسل لنا اسم المخطط وعدد القطع · ونرجع لك بعرض واضح وموعد نوريك فيه النتيجة</p>
+  <div class="acts"><a class="btn g" data-cta href="https://kon-unlimited.com">اطلب عرض على مخططك</a><a class="btn o" href="./" target="_blank" rel="noopener">جرب أطلس الحين</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">أطلس كُن · من كُن أنلمتد · <a href="https://kon-unlimited.com" style="color:var(--aqua)">kon-unlimited.com</a><br>العرض التجريبي ببيانات افتراضية للتوضيح</div></footer>
+
+<script>
+(() => {
+  // حاسبة السعر: 5 ريال للقطعة شهريا تدفع سنويا
+  const np = document.getElementById('np'), f = n => Math.round(n).toLocaleString('en-US');
+  const up = () => { const n = +np.value; document.getElementById('npv').textContent = f(n); document.getElementById('pm').textContent = f(n * 5); document.getElementById('py').textContent = f(n * 5 * 12); };
+  np.addEventListener('input', up); up();
+  // العرض الحي يتحمل عند الطلب فقط
+  const d = document.getElementById('demo'); d.querySelector('button').addEventListener('click', () => { d.innerHTML = '<iframe src="./?embed=1" title="عرض حي لأطلس كُن" allow="fullscreen; clipboard-write"></iframe>'; });
+  // رابط مدير المبيعات: about?wa=9665XXXXXXXX يحول أزرار الطلب إلى واتسابه مباشرة
+  const m = /[?&]wa=(\d{9,15})\b/.exec(location.search);
+  if (m) { const t = encodeURIComponent('السلام عليكم\nأبغى عرض أطلس كُن على مخططي\nاسم المخطط:\nعدد القطع:'); document.querySelectorAll('[data-cta]').forEach(a => { a.href = 'https://wa.me/' + m[1] + '?text=' + t; a.target = '_blank'; a.rel = 'noopener'; }); }
+})();
+</script>
+</body>
+</html>
