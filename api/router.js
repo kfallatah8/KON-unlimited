@@ -84,8 +84,10 @@ export default async function handler(req, res) {
             const t = st.link.split('t=')[1]; const v = await J(`/api/sign/${t}`);
             const values = {}; for (const x of v.fields) { if (x.type === 'text') values[x.id] = '1234567890'; if (x.type === 'checkbox') values[x.id] = true; if (x.type === 'attach') values[x.id] = png; }
             const sb = await J(`/api/sign/${t}/submit`, { method: 'POST', body: JSON.stringify({ consent: true, signature: png, initials: v.fields.some((x) => x.type === 'initials') ? png : undefined, values, method: 'draw', tz: 'Asia/Riyadh' }) });
+            const t0 = Date.now(); let sealed = false;
+            for (let i = 0; i < 40 && !sealed; i++) { await new Promise((r) => setTimeout(r, 1000)); sealed = (await J(`/api/sign/${t}`)).completed; }
             const ver = await J(`/api/verify?id=${st.envelope}`);
-            Object.assign(row, { envelope: st.envelope, completed: sb.completed, submitMs: sb._ms, verify: { status: ver.status, seal: ver.sealValid ?? ver.seal?.valid, keys: Object.keys(ver).slice(0, 12) } });
+            Object.assign(row, { envelope: st.envelope, completed: sb.completed, startMs: st._ms, viewMs: v._ms, submitMs: sb._ms, sealMs: Date.now() - t0, verify: { status: ver.status, seal: ver.sealValid ?? ver.seal?.valid, keys: Object.keys(ver).slice(0, 12) } });
           } catch (e) { row.error = String(e.message).slice(0, 400); }
           out.push(row);
         }
