@@ -37,6 +37,15 @@ export async function POST(req: Request) {
   if (!(await isAuthed())) return deny();
   const b = await req.json();
   const refs: string[] = (b.refs || []).filter((u: string) => BLOB_HOST.test(u)).slice(0, 3);
+  // "sample" mode: no product photo yet, render a sample product from text (used for demos and new-product mockups)
+  if (b.sample && typeof b.sample === "string") {
+    const blocked0 = await guard(0.14);
+    if (blocked0) return blocked0;
+    const out0 = await viaNanoBananaPro(String(b.sample).slice(0, 1500), [], "4:5", "2K");
+    const bl = await put(`inputs/samples/sample.png`, Buffer.from(out0.bytes), { access: "public", addRandomSuffix: true, contentType: out0.type });
+    await record("sample", 0.14);
+    return Response.json({ url: bl.url });
+  }
   if (!refs.length || !b.shot?.still_prompt) return Response.json({ error: "ناقص صورة المنتج أو اللقطة" }, { status: 400 });
   const size: StillTier = b.size === "4K" ? "4K" : "2K";
   const aspect = ["4:5", "9:16", "1:1", "16:9"].includes(b.aspect) ? b.aspect : "4:5";
