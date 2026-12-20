@@ -1,7 +1,7 @@
 /* وسم — app (router + views). Demo data only. */
 (function(){
 const W=WSM,F=CH.f,$=s=>document.querySelector(s),app=()=>$('#app');
-const CL={road:'#175CD3',work:'#6D428F',gold:'#B87B02',ink:'#14573A',sand:'#14573A',red:'#B42318',amber:'#B54708',ok:'#067647'};
+const CL={road:'#7FB2FF',work:'#C2A8F5',gold:'#E8BE62',ink:'#DDB45C',sand:'#63D6A0',red:'#FF9482',amber:'#F0B26B',ok:'#63D6A0'};
 const I={
  renew:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.7M4 12a8 8 0 0 1 13.7-5.7"/><path d="M18 3v3.5h-3.5M6 21v-3.5h3.5"/></svg>',
  scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/></svg>',
@@ -29,6 +29,7 @@ const I={
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>',
  plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3-6 3V5a1 1 0 0 1 1-1z"/></svg>'
 };
+Object.keys(WI.P).forEach(k=>I[k]=WI.svg(k));
 let MK=0;const MARK=(s=32,c='currentColor')=>`<svg class="mark" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 38V23a12 12 0 0 1 24 0v15" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><path d="M24 18v4M24 27v4M24 36v2" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/></svg>`;
 const BRAND=(sub=true)=>`<a class="brand" href="#/" aria-label="وسم الصفحة الرئيسية">${MARK(30)}<span><b>وسم</b>${sub?'<small>منصة حوكمة قطاع التوصيل</small>':''}</span></a>`;
 const RIB=`<div class="ribbon"><span>نموذج مقترح من <b>كُن</b> وشريكها وليس خدمة حكومية رسمية</span><span>الأرقام داخل اللوحات بيانات توضيحية</span></div>`;
@@ -314,8 +315,13 @@ const INS={
  money:()=>{const x=W.C.filter(c=>c.flags.includes('sharedIban')).length;return [`<span class="num">${NS(x)}</span> مندوب تصل أجورهم إلى حساب بنكي ليس باسمهم`,'هذا أوضح نمط للتستر وكل حالة مدعومة بدليل من مصدرين']},
  work:()=>{const sa=W.C.filter(c=>c.saudi),ng=sa.filter(c=>!c.gosi).length;return [`<span class="num">${Math.round(100*ng/sa.length)}%</span> من السعوديين العاملين فعلا خارج مظلة التأمينات`,'أغلبهم يعمل عملا حرا ويكفي ربط الوثيقة بالاشتراك عند الإصدار']},
  command:()=>{const a=[...W.appStats].sort((x,y)=>x.score-y.score)[0];const m=[['المركبة',a.road],['العامل',a.work],['المال',a.money]].sort((x,y)=>x[1]-y[1])[0];return [`${a.n} أضعف التطبيقات بمؤشر <span class="num">${a.score}</span> وسببه عدسة ${m[0]}`,'تحسين عدسة واحدة يرفعه فوق حد الحوافز']}};
+const RECS={
+ road:[['أوقف الطلبات عن المركبات غير المؤمنة',c=>c.veh.ins<0,'مركبة','تعود البطاقة تلقائيا لحظة التجديد'],['أمهل أصحاب الفحص المنتهي أسبوعا',c=>c.veh.insp<0,'مركبة','موعد الفحص يحجز من داخل التطبيق']],
+ work:[['اربط السعوديين المستقلين بالتأمينات',c=>c.saudi&&!c.gosi,'سعودي','يتم عند أول تجديد دون إجراء إضافي'],['نبه المنشآت إلى ساعات العمل الخطرة',c=>c.flags.includes('overHours'),'مندوب','راحة إلزامية بعد الساعة الثانية عشرة']],
+ money:[['افتح ملفات الحسابات المشتركة',c=>c.flags.includes('sharedIban'),'مندوب','كل ملف مدعوم بدليل من مصدرين'],['طالب بتوريد النقد المعلق',c=>c.flags.includes('cashHold'),'مندوب','تنبيه آلي ثم تعليق الدفع عند الاستلام']]};
+const recsHTML=k=>RECS[k]?`<section class="recs"><div class="rch"><h3>توصيات السجل</h3><a href="room/">افتح غرفة العمليات ${I.arrow}</a></div>${RECS[k].map(r=>`<div class="rc"><div><b>${r[0]}</b><span><span class="num">${NS(W.C.filter(r[1]).length)}</span> ${r[2]}<i class="sp"></i>${r[3]}</span></div><button class="btn pri sm" onclick="this.closest('.rc').classList.add('ok');this.textContent='اعتمدت';this.disabled=true;WSMUI.toast('اعتمدت التوصية وبدأ التنفيذ الآلي')">اعتمد</button></div>`).join('')}</section>`:'';
 function shell(key,html){
- if(INS[key]){const [t,d]=INS[key]();html=html.replace('</header>',`</header><div class="ins"><span class="ic">${I.spark}</span><div><small>أهم ما في اليوم</small><b>${t}</b><p>${d}</p></div></div>`)}
+ if(INS[key]){const [t,d]=INS[key]();html=html.replace('</header>',`</header><div class="ins"><span class="ic">${I.spark}</span><div><small>أهم ما في اليوم</small><b>${t}</b><p>${d}</p></div></div>${recsHTML(key)}`)}
  const lensOf={road:'road',money:'money',work:'work'}[key]||'ink';
  app().innerHTML=`${GBAR}<div class="mtop"><button onclick="document.querySelector('.side').classList.add('open');document.querySelector('.scrim').classList.add('on')" aria-label="القائمة">${I.menu}</button>${BRAND(false)}<span class="me">${ENT[key]}</span></div>
  <div class="dash l-${lensOf}"><aside class="side">${BRAND()}<div class="ent"><small>تعمل الآن باسم</small><b>${ENT[key]}</b></div><nav aria-label="اللوحات">${NAV.map(n=>n[0]==='sep'?`<div class="sep">${n[1]}</div>`:`<a href="#/${n[0]==='verify'?'verify':'d/'+n[0]}" class="${n[0]===key?'on':''}">${I[n[2]]}<span>${n[1]}</span></a>`).join('')}<div class="sep">المنصة</div><a href="room/">${I.spark}<span>غرفة العمليات الحية</span></a><a href="#/">${I.home}<span>الصفحة الرئيسية</span></a><a href="plan/">${I.plan}<span>الخطة الكاملة</span></a></nav><p class="sfoot">نموذج مقترح من <b>كُن</b> وشريكها</p></aside>
@@ -344,7 +350,7 @@ function road(){
  shell('road',head('لوحة النقل','كل مركبة تعمل في التوصيل وحالتها في هذه اللحظة')+
  `<div class="kpis">${kpi('مركبات عاملة',F(W.NAT.vehicles),'<span class="up">▲ 2.1%</span>',S.orders,CL.road)}${kpi('فحص دوري ساري',pct(last(S.inspOk)),delta(S.inspOk,1,'%'),S.inspOk,CL.road)}${kpi('تأمين ساري',pct(last(S.insOk)),delta(S.insOk,1,'%'),S.insOk,CL.road)}${kpi('حوادث لكل مليون طلب',F(last(S.accidents),1),delta(S.accidents,-1),S.accidents,CL.red)}</div>
  <div class="g g21">${pn('امتثال المركبات خلال 2026',CH.line([{n:'فحص دوري ساري',data:S.inspOk,c:CL.road},{n:'تأمين ساري',data:S.insOk,c:CL.ok},{n:'بطاقة وسم سارية',data:S.cardOk,c:CL.sand}],W.M,{unit:'%',min:60,max:100})+legend([['فحص دوري',CL.road],['تأمين',CL.ok],['بطاقة وسم',CL.sand]]),'نسبة المركبات المكتملة من بين ما نفذ طلبا في الشهر')}
-  ${pn('نوع المركبة',`<div class="chart">${CH.donut([{l:'سيارات',v:C.length-bikes,c:CL.road},{l:'دراجات آلية',v:bikes,c:'#84ADFF'}],{center:Math.round(100*bikes/C.length)+'%',sub:'دراجات آلية'})}</div>${legend([['سيارات',CL.road],['دراجات آلية','#84ADFF']])}<div class="kv"><div>متوسط عمر المركبة<b class="num">${avgAge} سنة</b></div><div>مملوكة للشركات<b class="num">${Math.round(100*C.filter(c=>c.veh.owner==='الشركة').length/C.length)}%</b></div></div>`)}</div>
+  ${pn('نوع المركبة',`<div class="chart">${CH.donut([{l:'سيارات',v:C.length-bikes,c:CL.road},{l:'دراجات آلية',v:bikes,c:'#3D5F8F'}],{center:Math.round(100*bikes/C.length)+'%',sub:'دراجات آلية'})}</div>${legend([['سيارات',CL.road],['دراجات آلية','#3D5F8F']])}<div class="kv"><div>متوسط عمر المركبة<b class="num">${avgAge} سنة</b></div><div>مملوكة للشركات<b class="num">${Math.round(100*C.filter(c=>c.veh.owner==='الشركة').length/C.length)}%</b></div></div>`)}</div>
  <div class="g g2">${pn('الامتثال حسب المنطقة',tmap('comp',CL.road),'نسبة المركبات المكتملة الفحص والتأمين والبطاقة')}
   ${pn('الحوادث لكل مليون طلب',`<div class="chart">${CH.bars(W.M.map((m,i)=>({l:m,s:m.slice(0,3),v:S.accidents[i]})),{c:CL.road,dec:1,hl:11})}</div>`,'تنخفض كلما ارتبط التأمين والفحص بحق العمل')}</div>
  <div class="g g12">${pn('تنبيهات المركبات',`<div class="feed" id="ral">${al.slice(0,6).map(([c,f])=>alertRow(c,f,`<button class="btn gh sm" data-stop="${c.id}">إيقاف الطلبات</button>`)).join('')}</div><div class="more"><span>${al.length} تنبيها نشطا في العينة</span></div>`,'تتولد كل ليلة من مطابقة السجلات بمصادرها')}
@@ -372,7 +378,7 @@ WSMUI.toast=toast;
 /* ---------- MONEY (Nazaha) ---------- */
 function money(){
  const S=W.S,cs=W.cases;const open=cs.filter(x=>x.stage!=='مغلق').length;
- const flowCols=[{l:'ما دفعه العملاء',items:[{l:'إجمالي قيمة الطلبات',v:2630,c:CL.ink}]},{l:'أين ذهب',items:[{l:'حصة التجار',v:1885,c:'#9DA4AE'},{l:'أجور المناديب',v:331,c:CL.gold,focus:1},{l:'عمولات التطبيقات',v:296,c:CL.road},{l:'ضرائب ورسوم',v:118,c:CL.work}]},{l:'أين وصلت أجور المناديب',items:[{l:'حسابات موثقة باسم المندوب',v:309,c:CL.ok},{l:'حسابات مشتركة مشبوهة',v:13,c:CL.red},{l:'نقد غير مورد',v:9,c:CL.amber}]}];
+ const flowCols=[{l:'ما دفعه العملاء',items:[{l:'إجمالي قيمة الطلبات',v:2630,c:CL.ink}]},{l:'أين ذهب',items:[{l:'حصة التجار',v:1885,c:'#5E7A6F'},{l:'أجور المناديب',v:331,c:CL.gold,focus:1},{l:'عمولات التطبيقات',v:296,c:CL.road},{l:'ضرائب ورسوم',v:118,c:CL.work}]},{l:'أين وصلت أجور المناديب',items:[{l:'حسابات موثقة باسم المندوب',v:309,c:CL.ok},{l:'حسابات مشتركة مشبوهة',v:13,c:CL.red},{l:'نقد غير مورد',v:9,c:CL.amber}]}];
  const sig=cs.slice(0,7);
  const leaves=Array.from({length:9},(_,i)=>{const c=W.C[(i*53+7)%W.C.length];return{s:ini(c.name),t:c.name+' | '+c.id,c:i<6?CL.red:CL.gold}});
  shell('money',head('لوحة النزاهة المالية','أين يذهب كل ريال في القطاع وأين يختبئ التستر')+
@@ -396,7 +402,7 @@ function work(){
  shell('work',head('لوحة العمل والتوطين','من يعمل في التوصيل فعلا وكم يكسب ومن يحميه')+
  `<div class="kpis">${kpi('مناديب نشطون',F(W.NAT.couriers),'<span class="up">▲ 1.9%</span>',S.orders,CL.work)}${kpi('نسبة السعوديين',pct(last(S.saudi)),delta(S.saudi,1,'%'),S.saudi,CL.work)}${kpi('سعوديون انضموا هذا الشهر',F(last(S.newSaudi)),delta(S.newSaudi),S.newSaudi,CL.work)}${kpi('متوسط دخل السعودي',F(avgSa),'<span class="up">▲ 4.2%</span>',S.gmv,CL.work,'ريال شهريا')}</div>
  <div class="g g21">${pn('التوطين الفعلي خلال 2026',CH.line([{n:'نسبة السعوديين',data:S.saudi,c:CL.work}],W.M,{unit:'%'}),'يحسب من الطلبات المنفذة فعلا لا من التسجيل')}
-  ${pn('طبيعة العلاقة',`<div class="chart">${CH.donut([{l:'سعودي عمل حر',v:fr,c:CL.work},{l:'سعودي موظف',v:se,c:'#88D8AD'},{l:'غير سعودي عبر منشأة',v:fx,c:'#D2D6DB'}],{center:F(W.NAT.women),sub:'امرأة تعمل مندوبة'})}</div>${legend([['سعودي حر',CL.work],['سعودي موظف','#88D8AD'],['غير سعودي','#D2D6DB']])}`)}</div>
+  ${pn('طبيعة العلاقة',`<div class="chart">${CH.donut([{l:'سعودي عمل حر',v:fr,c:CL.work},{l:'سعودي موظف',v:se,c:'#3F7A62'},{l:'غير سعودي عبر منشأة',v:fx,c:'#1E4A3C'}],{center:F(W.NAT.women),sub:'امرأة تعمل مندوبة'})}</div>${legend([['سعودي حر',CL.work],['سعودي موظف','#3F7A62'],['غير سعودي','#1E4A3C']])}`)}</div>
  <div class="g g2">${pn('التوطين حسب المنطقة',tmap('saudi',CL.work),'نسبة السعوديين من الطلبات المنفذة')}
   ${pn('توزيع دخل المندوب السعودي',`<div class="chart">${CH.bars(bins,{c:CL.work})}</div>`,'بالريال شهريا ويكشف من يكفيه عمله ومن يحتاج سندا')}</div>
  <div class="g g2">${pn('بطاقة تمكين للدعم',`<div class="kv"><div>بطاقات صادرة<b class="num">${F(W.SUPPORT.issued)}</b></div><div>نشطة<b class="num">${F(W.SUPPORT.active)}</b></div><div>متوسط الدعم<b class="num">${F(W.SUPPORT.avg)} ريال</b></div><div>تصرف فقط على<b>ما يخدم العمل</b></div></div>${CH.hlist(W.SUPPORT.spendSplit.map(([l,v])=>({l,v})),{c:CL.work,unit:'%'})}`,'دعم موجه بدل التحويل النقدي المفتوح ويتوقف تلقائيا إذا توقف العمل')}
@@ -439,7 +445,7 @@ function operator(){
   ${pn('عالج هذه يرتفع مؤشرك',`<div class="feed">${bad.slice(0,5).map(c=>`<div class="al"><div class="ic" style="background:var(--amb-s);color:var(--amber)">${I.warn}</div><div><b>${W.SIG[c.flags[0]].t}</b><span><bdi>${c.name}</bdi><i class="sp"></i><bdi>${c.id}</bdi></span></div><div class="act"><button class="btn gh sm" onclick="this.outerHTML='<span class=&quot;pill p-ok&quot;>تمت المعالجة</span>';WSMUI.toast('أرسل للمندوب رابط الإصلاح')">معالجة</button></div></div>`).join('')}</div><div class="more"><span>${bad.length} سجل يحتاج معالجة من ${mine.length}</span></div>`)}</div>
  <div class="g g3">${pn('الدعم المتاح لك',`<div class="kv"><div>مناديب مؤهلون لتمكين<b class="num">${mine.filter(c=>c.saudi).length}</b></div><div>دعم متوقع شهريا<b class="num">${F(mine.filter(c=>c.saudi).length*960)} ريال</b></div></div><button class="btn pri sm" style="margin-top:12px" onclick="WSMUI.toast('قدم طلب الدعم وسيصل الرد خلال 5 أيام عمل')">التقديم على الدعم</button>`)}
   ${pn('الرسوم',`<div class="kv"><div>بطاقات هذا العام<b class="num">${F(mine.length*104)}</b></div><div>رسوم الحوكمة الشهرية<b class="num">${F(a.orders*1e6*.05)} ريال</b></div></div><button class="btn gh sm" style="margin-top:12px" onclick="WSMUI.toast('صدرت الفاتورة الإلكترونية')">عرض الفواتير</button>`)}
-  ${pn('التكامل البرمجي',`<pre style="background:#14573A;color:#DFF6E7;border-radius:10px;padding:12px;font-size:11.5px;margin-top:10px;direction:ltr;text-align:left;overflow:auto">GET /v1/couriers/{card}/status
+  ${pn('التكامل البرمجي',`<pre style="background:#14573A;color:#16443A;border-radius:10px;padding:12px;font-size:11.5px;margin-top:10px;direction:ltr;text-align:left;overflow:auto">GET /v1/couriers/{card}/status
 → { "active": true,
     "checks": 8, "lens": {
       "vehicle":"ok","work":"ok",

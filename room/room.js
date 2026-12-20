@@ -2,8 +2,7 @@
 (function(){
 const W=WSM,C=W.C,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const F=n=>Math.round(n).toLocaleString('en-US'),NS=n=>Math.round(n/C.length*W.NAT.couriers);
-const P={road:'M5 17h14M6 17l1.5-6.5A2 2 0 0 1 9.4 9h5.2a2 2 0 0 1 1.9 1.5L18 17M8 17.5v1.5M16 17.5v1.5',work:'M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5',money:'M5.5 6.5h13A2.5 2.5 0 0 1 21 9v6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 15V9a2.5 2.5 0 0 1 2.5-2.5M12 14.4a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8',play:'M8 5.5v13l10-6.5z',x:'M6 6l12 12M18 6 6 18',arrow:'M14 6l-6 6 6 6'};
-const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+const ic=k=>WI.svg(k==='money'?'gold':k).replace('class="wi"','class="i"');
 const MARK=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 38V23a12 12 0 0 1 24 0v15M24 18v4M24 27v4M24 36v2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>`;
 const LN={all:'الكل',road:'المركبة',work:'العمل',money:'المال'},COL={all:'#DDB45C',road:'#7FB2FF',work:'#C2A8F5',money:'#E8BE62'};
 const A=W.appStats,wavg=k=>Math.round(A.reduce((a,b)=>a+b[k]*b.share,0));
@@ -11,7 +10,7 @@ const SC={road:wavg('road'),work:wavg('work'),money:wavg('money')};SC.all=Math.r
 const POS={TB:[18,20],JF:[36,12],NB:[54,9],HA:[42,30],MD:[21,42],QS:[52,37],RY:[62,52],EP:[83,43],MK:[17,60],BA:[33,69],AS:[43,78],JZ:[31,90],NJ:[58,86]};
 const RS=W.regionStats.map(r=>({...r,road:r.comp,work:r.saudi,money:100-r.risk*2,get all(){return Math.round((this.road+this.work+this.money)/3)}}));
 const st={lens:'all',done:0,ord:Math.round(W.NAT.ordersMonth/30*.62)};
-const ring=(v,c,s=58)=>{const r=s/2-5,L=2*Math.PI*r;return `<svg class="rg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#1E4A3C" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${L*v/100} ${L}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#F3F0E7" font-size="${s*.3}" font-weight="600" font-family="inherit">${v}</text></svg>`};
+const ring=(v,c,s=64)=>`<span class="rg" style="position:relative;width:${s}px;height:${s}px;display:block">${WI.arch(v,c,s)}<b class="num" style="position:absolute;inset:0;display:grid;place-content:center;padding-top:24%;font-size:${s*.25}px">${v}</b></span>`;
 const cnt=f=>C.filter(f).length,has=k=>c=>c.flags.includes(k);
 const topBy=(f,key,names)=>{const m={};C.filter(f).forEach(c=>m[c[key]]=(m[c[key]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>[names(k),NS(v)])};
 const appN=id=>W.app(id).n.replace('تطبيق ',''),regN=id=>W.reg(id).n;
@@ -57,7 +56,7 @@ const sheet=h=>{$('#sh').innerHTML=`<button class="x" aria-label="إغلاق" id
 const close=()=>{$('#sh').classList.remove('on');$('#sc').classList.remove('on')};
 const tone=v=>v>=80?'#63D6A0':v>=62?'#DDB45C':'#FF9482';
 function drawMap(){const l=st.lens;$('#mapsub').textContent={all:'متوسط العدسات الثلاث في كل منطقة',road:'نسبة المركبات المكتملة الفحص والتأمين والبطاقة',work:'نسبة الطلبات التي ينفذها سعوديون',money:'سلامة مسار الأجور والنقد'}[l];
- const srt=[...new Set(RS.map(r=>r[l]))].sort((a,b)=>a-b);$('#map').innerHTML=`<svg viewBox="0 0 100 100" role="img" aria-label="خريطة المناطق">${RS.map(r=>{const [x,y]=POS[r.id],v=r[l],rad=3+Math.sqrt(r.w)*11.5;const rk=srt.indexOf(v)/(srt.length-1);const col=rk>=.67?'#63D6A0':rk>=.3?'#DDB45C':'#FF9482';return `<g class="rg" data-r="${r.id}" tabindex="0" role="button" aria-label="${r.n} ${v}"><circle class="b" cx="${x}" cy="${y}" r="${rad}" fill="${col}" opacity=".88"/><text class="v" x="${x}" y="${y+1.2}">${v}</text><text x="${x}" y="${y+rad+4}">${r.n}</text></g>`}).join('')}</svg>`}
+ const srt=[...new Set(RS.map(r=>r[l]))].sort((a,b)=>a-b);$('#map').innerHTML=`<svg viewBox="0 0 100 100" role="img" aria-label="خريطة المناطق">${RS.map(r=>{const [x,y]=POS[r.id],v=r[l],rad=3+Math.sqrt(r.w)*11.5;const rk=srt.indexOf(v)/(srt.length-1);const col=rk>=.67?'#63D6A0':rk>=.3?'#DDB45C':'#FF9482';return `<g class="rg" data-r="${r.id}" tabindex="0" role="button" aria-label="${r.n} ${v}"><path class="b" d="M${x-rad} ${y+rad}V${y}a${rad} ${rad} 0 0 1 ${2*rad} 0v${rad}z" fill="${col}" opacity=".9"/><text class="v" x="${x}" y="${y+1.2}">${v}</text><text x="${x}" y="${y+rad+4}">${r.n}</text></g>`}).join('')}</svg>`}
 function drawDec(){const l=st.lens;$('#dl').innerHTML=DEC.map((d,i)=>`<button class="dc ${d.ok?'done':''} ${l!=='all'&&d.l!==l?'hide':''}" data-i="${i}" data-l="${d.l}"><span class="ic">${ic(d.l)}</span><span><b>${d.t}</b><span><span class="num">${F(d.n)}</span> ${d.u}</span></span><em>${d.ok?'اعتمد':d.imp}</em></button>`).join('')}
 function openDec(i){const d=DEC[i],ex=C.filter(d.f).slice(0,4);
  sheet(`<div class="tagl" style="--c:${COL[d.l]}">${ic(d.l)}عدسة ${LN[d.l]}</div><h3>${d.t}</h3><p class="sub">${d.why}</p>
