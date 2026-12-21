@@ -1,0 +1,61 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>أرقام كُن المؤكدة</title>
+<style>
+:root{--bg:#0e0f0f;--card:#17191a;--ln:#2a2d2e;--tx:#ece7dc;--mu:#9a9488;--br:#c9a45c;--ok:#4fae7d;--one:#d6a84a;--no:#c8574d;--em:#6f9fd8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif}
+header{padding:22px 16px 10px;max-width:1100px;margin:auto}h1{margin:0 0 4px;font-size:22px;color:var(--br);font-weight:600}
+.sub{color:var(--mu);font-size:13px}
+.rule{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+.rule b{color:var(--br)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.st{flex:1 1 150px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;cursor:pointer}
+.st .n{font-size:22px;font-weight:600}.st .l{font-size:12.5px;color:var(--mu)}.st.on{outline:2px solid var(--br)}
+.f{position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 16px;max-width:1100px;margin:auto;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--ln)}
+select,input{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:9px;padding:9px 10px;font:inherit;font-size:14px;min-width:0;flex:1 1 140px}
+main{max-width:1100px;margin:auto;padding:10px 16px 60px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:8px 0}
+.c h3{margin:0;font-size:16px;font-weight:600}.gn{color:var(--mu);font-size:12.5px}
+.tag{display:inline-block;font-size:12px;border-radius:20px;padding:2px 9px;margin-inline-start:6px;border:1px solid}
+.k-v2{color:var(--ok);border-color:var(--ok)}.k-v1{color:var(--one);border-color:var(--one)}.k-none{color:var(--no);border-color:var(--no)}.k-nm{color:#e08a3c;border-color:#e08a3c}.k-em{color:var(--em);border-color:var(--em)}
+.meta{color:var(--mu);font-size:12.5px;margin:3px 0}
+.ph{font-size:19px;font-weight:600;letter-spacing:.5px;direction:ltr;display:inline-block;margin:6px 0 2px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.b{border:1px solid var(--ln);background:#202324;color:var(--tx);border-radius:9px;padding:7px 11px;font-size:13px;text-decoration:none;cursor:pointer}
+.b.g{border-color:var(--ok)}.src{font-size:12.5px}.src a{color:var(--br)}
+.nt{font-size:12.5px;color:#d9a39d;margin-top:4px}.em a{color:var(--em);direction:ltr;display:inline-block}
+.done{opacity:.45}.more{display:block;margin:16px auto;padding:10px 20px}
+</style></head><body>
+<header><h1>أرقام كُن المؤكدة</h1><div class="sub" id="sub"></div>
+<div class="rule"><b>قاعدة القائمة:</b> ما فيها رقم ولا إيميل مخترع. كل رقم انطابق اليوم مع صفحة المنشأة نفسها في قوقل ماب، وإذا عندهم موقع رسمي انطابق معه كمان. الإيميل يظهر فقط إذا كان منشور في موقعهم الرسمي نفسه. أي رقم قديم ما انطابق انحذف ومكتوب تحت البطاقة.
+<br><b>✅ مؤكد من مصدرين</b> صفحة قوقل ماب + موقعهم الرسمي · <b>🟡 مصدر واحد</b> صفحة قوقل ماب فقط (ما لقينا مصدر ثاني) · <b>⚠️ الرقم مسجل في قوقل باسم مختلف</b> تأكد من الاسم أول المكالمة · <b>✉️ إيميل فقط</b> · <b>❌ لم نحصل على وسيلة تواصل مؤكدة</b></div>
+<div class="stats" id="stats"></div></header>
+<div class="f"><input id="q" placeholder="ابحث باسم أو رقم"><select id="fl"></select><select id="fs"></select><select id="fc"></select><select id="fk"><option value="">كل الحالات</option><option value="v2">✅ مؤكد من مصدرين</option><option value="v1">🟡 مصدر واحد</option><option value="nm">⚠️ الرقم باسم مختلف</option><option value="em">✉️ إيميل فقط</option><option value="none">❌ لم نحصل</option><option value="ok">✅ + 🟡 كل اللي له رقم</option></select><a class="b" href="kon-verified-leads.csv" download>تحميل Excel (CSV)</a></div>
+<main id="m"></main>
+<script>
+const KT={v2:'✅ مؤكد من مصدرين',v1:'🟡 مصدر واحد',nm:'⚠️ الرقم باسم مختلف في قوقل',em:'✉️ إيميل فقط',none:'❌ لم نحصل على وسيلة تواصل'};
+let R=[],F=[],shown=60;const D=JSON.parse(localStorage.kon_vf_v1||'{}');
+const $=s=>document.querySelector(s);
+function opts(el,key,label){const c={};R.forEach(r=>c[r[key]]=(c[r[key]]||0)+1);el.innerHTML=`<option value="">${label}</option>`+Object.keys(c).filter(Boolean).sort((a,b)=>c[b]-c[a]).map(k=>`<option value="${k}">${k} (${c[k]})</option>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function tel(p){return p.replace(/[^\d+]/g,'')}
+function card(r,i){const id=r.l+'|'+r.n;const mob=/^\+966 5/.test(r.p);
+return `<div class="c ${D[id]?'done':''}"><h3>${esc(r.n)}<span class="tag k-${r.k}">${KT[r.k]}</span></h3>
+${r.gn&&r.gn!==r.n?`<div class="gn">اسمهم في قوقل: ${esc(r.gn)}</div>`:''}
+<div class="meta">${esc(r.s)} · ${esc(r.c)} · من قائمة: ${esc(r.l)}${r.ad?' · '+esc(r.ad):''}</div>
+${r.p?`<div class="ph">${esc(r.p)}</div>${r.ext?`<div class="meta">تحويلة منشورة: ${esc(r.ext)}</div>`:''}
+<div class="src">مصدر الرقم: ${r.ps.map(s=>s[1]?`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`:esc(s[0])).join(' · ')}</div>`:''}
+${r.p2&&r.p2.length?`<div class="meta">أرقام ثانية مؤكدة: ${r.p2.map(esc).join('، ')}</div>`:''}
+${r.e&&r.e.length?`<div class="em">إيميل منشور في موقعهم: ${r.e.map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(' · ')} ${r.es?`<span class="src">(<a href="${esc(r.es)}" target="_blank" rel="noopener">المصدر</a>)</span>`:''}</div>`:''}
+${r.nt?`<div class="nt">${esc(r.nt)}</div>`:''}
+<div class="row">${r.p?`<a class="b g" href="tel:${tel(r.p)}">اتصال</a>`:''}${mob?`<a class="b" href="https://wa.me/${tel(r.p).replace('+','')}" target="_blank" rel="noopener">واتساب</a>`:''}<button class="b" onclick="mark('${esc(id).replace(/'/g,'')}')">${D[id]?'رجّعها':'تم التواصل'}</button></div></div>`}
+function mark(id){D[id]?delete D[id]:D[id]=Date.now();localStorage.kon_vf_v1=JSON.stringify(D);draw(false)}
+function filt(){const q=$('#q').value.trim().replace(/\s/g,''),l=$('#fl').value,s=$('#fs').value,c=$('#fc').value,k=$('#fk').value;
+F=R.filter(r=>(!l||r.l==l)&&(!s||r.s==s)&&(!c||r.c==c)&&(!k||(k=='ok'?(r.k=='v2'||r.k=='v1'):r.k==k))&&(!q||(r.n+r.gn+r.p.replace(/\s/g,'')+r.o).includes(q)))}
+function draw(reset=true){if(reset)shown=60;filt();const o={v2:0,v1:1,nm:2,em:3,none:4};F.sort((a,b)=>o[a.k]-o[b.k]);
+$('#m').innerHTML=`<div class="meta">${F.length} نتيجة</div>`+F.slice(0,shown).map(card).join('')+(F.length>shown?'<button class="b more" onclick="shown+=100;draw(false)">اعرض المزيد</button>':'')}
+fetch('rows.json').then(r=>r.json()).then(d=>{R=d;const c={v2:0,v1:0,nm:0,em:0,none:0};R.forEach(r=>c[r.k]++);
+$('#sub').textContent=`${R.length.toLocaleString('ar')} جهة من كل قوائم كُن · فُحصت ${"20-21 ديسمبر 2026"}`;
+$('#stats').innerHTML=Object.keys(c).map(k=>`<div class="st" data-k="${k}"><div class="n">${c[k].toLocaleString('ar')}</div><div class="l">${KT[k]}</div></div>`).join('');
+document.querySelectorAll('.st').forEach(e=>e.onclick=()=>{$('#fk').value=$('#fk').value==e.dataset.k?'':e.dataset.k;draw()});
+opts($('#fl'),'l','كل القوائم');opts($('#fs'),'s','كل القطاعات');opts($('#fc'),'c','كل المدن');
+['#q','#fl','#fs','#fc','#fk'].forEach(s=>$(s).addEventListener(s=='#q'?'input':'change',()=>draw()));draw()});
+</script></body></html>
