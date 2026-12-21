@@ -2,13 +2,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>جولة ثلاثية الأبعاد · تصوّر فني</title>
 <meta name="description" content="تجوّل في الوحدة قبل أن تُبنى، من الجوال أو الكمبيوتر. تصوّر فني ثلاثي الأبعاد مع الواقع المعزز.">
-<meta name="theme-color" content="#ebe9e4">
+<meta name="theme-color" content="#101114">
 <meta property="og:type" content="website"><meta property="og:title" content="تجوّل في الوحدة قبل أن تُبنى">
 <meta property="og:description" content="جولة ثلاثية الأبعاد من المخطط المعتمد · افتحها من الجوال أو الكمبيوتر">
 <meta property="og:image" content="https://kon-3d.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%2314181f'/%3E%3Cpath d='M17 17.4 26 12.5v9.6L17 27z' fill='%23ff6b4a'/%3E%3Cpath d='M17 7.5 26 12.5v9.6L17 27 8 22.1v-9.6z' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a studio tool the team uses daily, plus the offer they sell
@@ -878,6 +878,185 @@ body.embed .ctop .cid{transform:scale(.88);transform-origin:top right}
 }
 @media(prefers-reduced-motion:reduce){.twcard{animation:none}}
 
+
+/* ===================== v14 «صالة العرض»: dark gallery stage, one brass accent, calmer phone layout ===================== */
+body.client{--stage:#101114;--ink-s:#f2efe8;--mut14:#a9a59b;--glass:rgba(24,25,29,.72);--glass-line:rgba(255,255,255,.10);--gsh:0 14px 40px -18px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04) inset;--acc:#c9a56b;--acc2:#dcbc85;--brass:#c9a56b;--brass2:#e2c592;background:#101114;color-scheme:dark}
+body.client .stage,body.client .stage.eve{background:radial-gradient(90% 70% at 50% 44%,#2a2b30 0%,#17181b 58%,#0c0d0f 100%);color:var(--ink-s)}
+body.client #view canvas{opacity:0;transition:opacity 1.1s ease .15s}
+body.client.v14go #view canvas{opacity:1}
+body.client .glass{border-radius:16px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+body.client .stage::after{background:radial-gradient(120% 95% at 50% 46%,transparent 58%,rgba(0,0,0,.42) 100%)}
+
+/* loading */
+body.client .empty{color:var(--mut14);font-size:14px;letter-spacing:.02em}
+body.client .empty::before{width:38px;height:38px;border:1.5px solid rgba(255,255,255,.12);border-top-color:var(--brass)}
+
+/* identity + top buttons */
+body.client .cid{padding:9px 14px 10px;border-radius:16px}
+body.client .cid small{color:var(--brass);font-weight:500;font-size:11.5px;letter-spacing:.04em}
+body.client .cid b{font-size:16.5px;font-weight:600;color:var(--ink-s)}
+body.client .cid .cf{color:var(--mut14);font-size:12px}
+body.client .ib{width:42px;height:42px;border-radius:50%;color:var(--ink-s);transition:background .2s,color .2s,transform .15s}
+body.client .ib:active{transform:scale(.94)}
+body.client .ib:hover{background:rgba(44,45,51,.85)}
+body.client .cbtns .lt{display:grid!important;border:1px solid var(--glass-line);background:var(--glass)}
+body.client .stage.eve .cbtns .lt{color:var(--brass2);background:var(--glass)}
+
+/* labels in the scene */
+body.client .lab{background:rgba(16,17,20,.78);color:var(--ink-s);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 20px -10px #000;padding:4px 10px 4px 8px;font-size:12px;gap:6px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.client .lab i{width:6px;height:6px;box-shadow:none}
+body.client .lab b{font-weight:500}
+body.client .lab small{color:var(--mut14);font-size:11px}
+body.client .lab.sel{background:var(--brass);color:#17130b}
+body.client .lab.sel i{background:#17130b!important}
+body.client .lab.sel small{color:#4a3c1f}
+
+/* bottom stack */
+body.client .bstack{gap:10px;bottom:max(14px,env(safe-area-inset-bottom))}
+body.client .tb{padding:5px;border-radius:999px;gap:4px}
+body.client .views{gap:2px}
+body.client .views button{color:var(--mut14);min-height:44px;padding:6px 14px;border-radius:999px;font-size:13px;gap:7px;transition:background .25s,color .25s}
+body.client .views button svg{width:17px;height:17px}
+body.client .views button:hover{background:rgba(255,255,255,.06);color:var(--ink-s)}
+body.client .views button[aria-pressed=true]{background:#f2efe8;color:#14151a;font-weight:600}
+body.client .views button[data-v=tour]{color:var(--brass2);box-shadow:inset 0 0 0 1px rgba(201,165,107,.45);margin-inline-start:4px}
+body.client .views button[data-v=tour]:hover{background:rgba(201,165,107,.12)}
+body.client .tb .sep{background:rgba(255,255,255,.12);margin:10px 4px}
+body.client .tb>.lt{display:none}
+body.client #styles .stcur{color:var(--ink-s);border-radius:999px;padding:5px 10px 5px 6px}
+body.client #styles .stcur[aria-expanded=true]{background:rgba(255,255,255,.08)}
+body.client #styles .stpop{background:rgba(24,25,29,.96);box-shadow:0 24px 60px -16px #000,0 0 0 1px rgba(255,255,255,.1)}
+body.client #styles .stpop small{color:var(--mut14)}
+body.client #styles .stpop button{color:var(--ink-s)}
+body.client #styles .stpop button:hover{background:rgba(255,255,255,.06)}
+body.client #styles .stpop button[aria-pressed=true]{background:rgba(201,165,107,.12);box-shadow:inset 0 0 0 1px var(--brass)}
+body.client #styles .stpop button i,body.client #styles .stcur i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+
+/* room chips: only while walking (the scene labels do this job in the model view) */
+body.client .stage:not(.walking) #cRooms{display:none!important}
+body.client .chip{color:var(--ink-s);font-size:13px;padding:7px 13px;box-shadow:none}
+body.client .chip small{color:var(--mut14)}
+body.client .chip[aria-pressed=true]{background:#f2efe8;border-color:#f2efe8;color:#14151a}
+body.client .chip[aria-pressed=true] small{color:#6a665d}
+
+/* selected room pill */
+body.client .pill{padding:6px 8px 6px 6px;gap:10px}
+body.client .pill b{font-size:15px;font-weight:600}
+body.client .pill>span{color:var(--mut14)}
+body.client .pill .btn span{color:#17130b}
+body.client .pill .btn,body.client .pill .btn.pri{background:var(--brass)!important;color:#17130b!important;font-weight:600;border-color:transparent;box-shadow:none;opacity:1}
+body.client .pill .btn svg{color:#17130b;opacity:1}
+body.client .pill .x{color:var(--mut14)}
+body.client .pill .x:hover{background:rgba(255,255,255,.08)}
+
+/* actions */
+body.client .cact{gap:8px}
+body.client .cact .btn{min-height:48px;border-radius:999px;padding:8px 22px;font-size:14.5px;font-weight:600;box-shadow:none;border:1px solid var(--glass-line);background:var(--glass);color:var(--ink-s);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:filter .2s,transform .15s,background .2s}
+body.client .cact .btn:active{transform:scale(.97)}
+body.client .cact .btn.gold{background:linear-gradient(180deg,#dcbc85,#c09a5c);color:#17130b;border-color:transparent;box-shadow:0 10px 30px -12px rgba(201,165,107,.55)}
+body.client .cact .btn.wa{background:var(--glass)!important;color:var(--ink-s)!important;border:1px solid var(--glass-line)!important}
+body.client .cact .btn.wa svg{color:#4fd58a}
+body.client .stage.walking .cact{display:none}
+
+/* hint + watermark + toast */
+body.client .hint3d{background:rgba(16,17,20,.6);color:#cfcbc2;font-size:12px;padding:6px 14px;top:auto;bottom:calc(100% + 0px)}
+body.client .water{color:#6f6c65}
+body.client .toast{background:#f2efe8;color:#14151a;font-weight:500}
+body.client .fade{background:#08090a}
+body.client .fade.on{opacity:.96}
+body.client .ring{border-color:var(--brass);box-shadow:0 0 0 6px rgba(201,165,107,.18)}
+
+/* joystick */
+body.client .pad{background:radial-gradient(circle at 50% 50%,rgba(20,21,25,.35),rgba(20,21,25,.62));border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px -10px rgba(0,0,0,.6),inset 0 0 0 8px rgba(255,255,255,.04)}
+body.client .pad i{background:linear-gradient(180deg,#f6f3ec,#d9d4c8);box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 3px rgba(201,165,107,.55)}
+
+/* ---------- intro: the model stays visible and turns slowly behind the title ---------- */
+body.client .splash{place-items:end stretch;padding:0;background:linear-gradient(to top,rgba(8,9,10,.94) 0%,rgba(8,9,10,.72) 30%,rgba(8,9,10,0) 62%);backdrop-filter:none;-webkit-backdrop-filter:none;animation:v14in 1.2s ease both}
+body.client .splash.has-bg{background:linear-gradient(to top,rgba(8,9,10,.94) 0%,rgba(8,9,10,.6) 34%,rgba(8,9,10,.1) 70%),var(--spbg) center/cover no-repeat}
+body.client .sc{max-width:560px;width:100%;margin-inline:auto;padding:0 24px calc(22px + env(safe-area-inset-bottom));text-align:start;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+body.client .sc>*{animation:v14up .9s cubic-bezier(.2,.7,.2,1) both}
+body.client .sc>*:nth-child(1){animation-delay:.35s}body.client .sc>*:nth-child(2){animation-delay:.45s}body.client .sc>*:nth-child(3){animation-delay:.55s}body.client .sc>*:nth-child(4){animation-delay:.65s}body.client .sc>*:nth-child(5){animation-delay:.75s}body.client .sc>*:nth-child(6){animation-delay:.85s}
+body.client .sc small{color:var(--brass);font-weight:500;font-size:12.5px;letter-spacing:.06em}
+body.client .sc h1{margin:8px 0 8px;font-size:clamp(30px,8.2vw,46px);line-height:1.12;letter-spacing:-.01em;font-weight:600;color:#f6f3ec}
+body.client .sc p{color:#c9c5bb;font-size:15px}
+body.client .spfeat{justify-content:flex-start;margin:12px 0 0}
+body.client .spfeat i{background:rgba(255,255,255,.07);color:#d8d4ca;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+body.client .spfeat .sppr{text-align:start;color:#f6f3ec;font-weight:600}
+body.client .sc .sb{grid-template-columns:1.25fr 1fr;gap:10px;margin:22px 0 14px}
+body.client .sc .btn{min-height:54px;border-radius:999px;font-size:15.5px;font-weight:600;transition:filter .2s,transform .15s,background .2s}
+body.client .sc .btn:active{transform:scale(.97)}
+body.client .sc .btn.pri{background:linear-gradient(180deg,#dcbc85,#c09a5c);color:#17130b;box-shadow:0 14px 36px -14px rgba(201,165,107,.6)}
+body.client .sc .btn:not(.pri){background:rgba(255,255,255,.06);color:#f2efe8;border-color:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.client .sc .gbtn{grid-column:1/-1}
+body.client .sc .fine{color:#7d7a72;font-size:11px;line-height:1.6}
+body.client .stage.splash .ctop,body.client .stage.splash .bstack,body.client .stage.splash .water,body.client .stage.splash .hint3d{opacity:0;pointer-events:none}
+body.client .ctop,body.client .bstack{transition:opacity .7s ease}
+@keyframes v14in{from{opacity:0}to{opacity:1}}
+@keyframes v14up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- tour: caption at the bottom with its own controls ---------- */
+body.client .stage.touring .tb,body.client .stage.touring .cact{display:none!important}
+body.client #tourCap,body.client .stage.touring #tourCap{top:auto;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;min-width:0;width:min(88vw,400px);max-width:none;padding:0 4px;background:none!important;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:center;text-shadow:0 1px 18px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.5)}
+body.client #tourCap em{display:block;font-style:normal;font-size:11.5px;letter-spacing:.14em;color:var(--brass2);margin-bottom:4px;font-variant-numeric:tabular-nums;direction:ltr}
+body.client #tourCap b{font-size:26px!important;font-weight:600;letter-spacing:0;color:#fff}
+body.client #tourCap small{font-size:13.5px;color:#e6e2d9;opacity:1}
+body.client #tourCap i{display:none}
+#tourCtl{display:none}
+body.client .stage.touring #tourCtl{position:absolute;left:0;right:0;margin-inline:auto;width:fit-content;bottom:max(18px,env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;direction:ltr;animation:v14up .6s ease both}
+#tourCtl button{width:46px;height:46px;border-radius:50%;border:0;background:none;color:var(--ink-s);display:grid;place-items:center;transition:background .2s,transform .15s}
+#tourCtl button:active{transform:scale(.92)}
+#tourCtl button:hover{background:rgba(255,255,255,.08)}
+#tourCtl button svg{width:20px;height:20px}
+#tourCtl .pp{background:#f2efe8;color:#14151a;width:52px;height:52px}
+#tourCtl .pp:hover{background:#fff}
+#tourCtl .xx{color:var(--mut14)}
+#tourBar{display:none}
+body.client .stage.touring #tourBar{display:block;position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.12);z-index:8}
+#tourBar u{display:block;height:100%;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .3s linear}
+
+/* ---------- phone ---------- */
+@media(max-width:600px){
+  body.client .bstack{width:calc(100% - 20px);gap:8px}
+  body.client .tb{width:100%;justify-content:space-between}
+  body.client .views{flex:1;justify-content:space-between}
+  body.client .views button{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px 5px;min-height:52px;font-size:10.5px;border-radius:22px;justify-content:center}
+  body.client .views button span{display:inline!important}
+  body.client .views button svg{width:19px;height:19px}
+  body.client .tb{border-radius:28px}
+  body.client .tb .sep{display:none}
+  body.client #styles .stcur{padding:6px}
+  body.client #styles .stcur .chev{display:none}
+  body.client .cact{width:100%}
+  body.client .cact .btn{flex:0 0 auto;padding:8px 16px;font-size:14px}
+  body.client .cact .btn.gold{flex:1 1 auto}
+  body.client .cid{max-width:calc(100vw - 132px)}
+  body.client .hint3d{display:block;position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 104px);bottom:auto;transform:translateX(-50%);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+  body.client .stage.walking .pill{display:none!important}
+  body.client .lab small{display:none}
+  body.client .lab.sel small{display:inline}
+  body.client .pad{bottom:150px}
+  body.client .sc{padding-inline:20px}
+}
+@media(min-width:601px){
+  body.client .hint3d{top:22px;bottom:auto}
+  body.client .sc{margin-inline:max(40px,6vw) auto;padding-bottom:56px}
+  body.client .sc .sb{max-width:440px}
+}
+@media(prefers-reduced-motion:reduce){body.client .sc>*,body.client .splash,body.client #view canvas{animation:none!important;transition:none!important;opacity:1}}
+
+/* ---------- sheets and lists stay ivory paper on the dark stage ---------- */
+body.client .rs-card,body.client .pjs,body.client .twcard,body.client .twleg,body.client .kpan,body.client .rpan,body.client .rnudge,body.client .twtip{--ink-s:#14151a;--ink:#14151a;--acc:#9a7434;--acc2:#b98f45;--glass:rgba(247,244,238,.97);--glass-line:rgba(20,21,26,.08);--mut14:#6a665d;color:#14151a;background:rgba(247,244,238,.97);color-scheme:light}
+body.client .rs-card .btn.gold,body.client .rnudge .btn.gold,body.client .twcard .btn.gold{background:linear-gradient(180deg,#dcbc85,#c09a5c);color:#17130b}
+body.client .rs-card .btn.pri,body.client .twcard .btn.pri,body.client .pjs .btn.pri,body.client .kpan .btn.pri{background:#14151a;color:#f2efe8;box-shadow:none}
+body.client .rnudge{box-shadow:0 24px 60px -20px #000}
+body.client .rsheet{background:rgba(5,6,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+body.client .stage.touring .bstack::before{content:"";position:fixed;inset:auto 0 0 0;height:min(46svh,340px);background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.28) 55%,transparent);pointer-events:none}
+@media(min-width:601px){
+  body.client .splash{background:linear-gradient(to top,rgba(8,9,10,.9) 0%,rgba(8,9,10,.35) 34%,rgba(8,9,10,0) 60%),linear-gradient(to left,rgba(8,9,10,.82) 0%,rgba(8,9,10,.4) 34%,rgba(8,9,10,0) 62%)}
+  body.client #tourCap,body.client .stage.touring #tourCap{bottom:104px}
+  body.client #tourCap b{font-size:32px!important}
+}
 </style>
 </head><body class="client">
 <script>window.KON_VIEWER=1</script>
@@ -4301,6 +4480,107 @@ function twEnter(c){ if (TWR.fly) return; TWR.fly = true; TWR.sel = c; twPaint()
 /* list card → fly to that unit on the building, then enter it */
 function twFlyOpen(u){ const c = TWR.cells.find(x=>x.u === u); if (!c){ openUnit(u); return; } const f = twFace(c, 26); TWR.sel = c; twPaint(); listMark(c); tweenTo(f.pos, f.tg, RM ? 0 : 900); setTimeout(()=>twEnter(c), RM ? 0 : 950); }
 function twrTick(){ if (!TWR.on) return; if (REAL.sky){ REAL.sky.position.x = cam.position.x; REAL.sky.position.z = cam.position.z; } }
+
+
+/* ===================== v14 «صالة العرض»: gallery stage (plinth + light pool), slow-turning intro, tour controls ===================== */
+(function(){
+  if (!window.THREE || typeof applyLight !== 'function') return;
+  const V = window.__v14 = {pl:null, shift:0, paused:false, pausedAt:0};
+  const isClient = ()=>document.body.classList.contains('client');
+  const staged = ()=>isClient() && S.mode !== 'walk' && S.mode !== 'ext' && !(typeof TWR !== 'undefined' && TWR.on) && !document.body.classList.contains('pj-list');
+
+  /* ---- stage backdrop: one soft pool of light on a dark gallery wall ---- */
+  function stageTex(){ if (texCache.v14bg) return texCache.v14bg; const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+    const g = x.createRadialGradient(256,226,10,256,256,380); g.addColorStop(0,'#33343a'); g.addColorStop(.45,'#1c1d21'); g.addColorStop(1,'#0b0c0e'); x.fillStyle = g; x.fillRect(0,0,512,512);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; texCache.v14bg = t; return t; }
+  function poolTex14(){ if (texCache.v14pool) return texCache.v14pool; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    const g = x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,'rgba(255,236,206,.20)'); g.addColorStop(.45,'rgba(255,230,196,.07)'); g.addColorStop(1,'rgba(255,230,196,0)'); x.fillStyle = g; x.fillRect(0,0,256,256);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; texCache.v14pool = t; return t; }
+
+  /* ---- plinth: the unit sits on an ivory board with a brass edge, like an architect's model on a table ---- */
+  function plinth(){
+    if (V.pl){ scene.remove(V.pl); V.pl.traverse(o=>{ if (o.geometry) o.geometry.dispose(); }); V.pl = null; }
+    if (!S.plan || !S.rooms || !S.rooms.length) return; const s = planSpan(); if (!s.w) return;
+    const g = new THREE.Group(), w = s.w + 1.4, d = s.d + 1.4, y = -0.256;
+    const board = new THREE.Mesh(new THREE.RoundedBoxGeometry(w, 0.16, d, 3, 0.05), new THREE.MeshStandardMaterial({color:'#c9c1b2', roughness:.95, metalness:0}));
+    board.position.set(s.c[0], y - 0.08, s.c[1]); g.add(board);
+    const edge = new THREE.Mesh(new THREE.RoundedBoxGeometry(w + 0.05, 0.035, d + 0.05, 2, 0.017), new THREE.MeshStandardMaterial({color:'#b08a52', roughness:.32, metalness:.9}));
+    edge.position.set(s.c[0], y - 0.16 - 0.017, s.c[1]); g.add(edge);
+    const base = new THREE.Mesh(new THREE.RoundedBoxGeometry(w - 0.5, 0.22, d - 0.5, 2, 0.04), new THREE.MeshStandardMaterial({color:'#15161a', roughness:.6, metalness:.2}));
+    base.position.set(s.c[0], y - 0.195 - 0.11, s.c[1]); g.add(base);
+    const R0 = Math.max(w, d);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(R0*3.2, R0*3.2), new THREE.MeshBasicMaterial({map:poolTex14(), transparent:true, depthWrite:false, toneMapped:false}));
+    pool.rotation.x = -Math.PI/2; pool.position.set(s.c[0], y - 0.42, s.c[1]); g.add(pool);
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(w*1.35, d*1.35), new THREE.MeshBasicMaterial({map:shadowTex(), transparent:true, depthWrite:false, toneMapped:false}));
+    sh.rotation.x = -Math.PI/2; sh.position.set(s.c[0], y - 0.415, s.c[1]); g.add(sh);
+    g.traverse(o=>{ o.raycast = ()=>{}; }); V.pl = g; scene.add(g); g.visible = staged();
+  }
+  function shadowTex(){ if (texCache.v14sh) return texCache.v14sh; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    const g = x.createRadialGradient(128,128,40,128,128,128); g.addColorStop(0,'rgba(0,0,0,.75)'); g.addColorStop(.6,'rgba(0,0,0,.45)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0,0,256,256);
+    const t = new THREE.CanvasTexture(c); texCache.v14sh = t; return t; }
+
+  const _applyLight = applyLight;
+  applyLight = function(){ _applyLight(); if (!R || !isClient()) return; const on = staged();
+    if (on){ scene.background = stageTex(); scene.fog.color.set('#0f1012'); scene.fog.near = 400; scene.fog.far = 900; }
+    if (V.pl) V.pl.visible = on; V.last = on; };
+  /* the building views switch on without a light update, so keep the stage and the sky in step */
+  setInterval(()=>{ if (!R || !scene || !isClient()) return; const on = staged(); if (on === V.last) return; V.last = on; if (V.pl) V.pl.visible = on;
+    if (on){ scene.background = stageTex(); scene.fog.color.set('#0f1012'); scene.fog.near = 400; scene.fog.far = 900; }
+    else { const L = LIGHT[S.light] || LIGHT.day, sbg = S.light === 'day' && S.mode !== 'walk' ? STYLES[S.style].bg : null; scene.background = sbg ? backdrop(sbg) : bgCol.set(L.bg); scene.fog.color.set(sbg || L.bg); scene.fog.near = sbg ? 400 : 60; scene.fog.far = 200; } }, 200);
+  const _build = build;
+  build = function(){ const r = _build.apply(this, arguments); try { if (isClient()) plinth(); } catch(e){} return r; };
+
+  /* ---- framing: fill a phone screen, never run under the bottom bar on wide screens, sit in the free area between the bars ---- */
+  const _fitView = fitView;
+  fitView = function(instant){ _fitView(instant); if (!isClient() || !S.plan || S.mode === 'walk' || S.mode === 'ext' || (typeof TWR !== 'undefined' && TWR.on)) return;
+    const T = tw ? {p:tw.p1, t:tw.t1} : {p:cam.position, t:ctl.target}, k = cam.aspect < 1 ? (S.mode === 'top' ? 1.06 : 1.02) : 1.2;
+    const d = T.p.clone().sub(T.t).multiplyScalar(k), sp = planSpan();
+    if (cam.aspect < 1 && S.mode !== 'top' && sp.w && sp.w > sp.d*1.1){ d.applyAxisAngle(new THREE.Vector3(0,1,0), Math.PI/2).multiplyScalar(Math.max(0.84, (sp.d + 1.8)/sp.w)); }
+    const h = new THREE.Vector3(d.x, 0, d.z); const hl = h.length();
+    const sh = d.length()*Math.tan(cam.fov*Math.PI/360)*(cam.aspect < 1 ? 0.10 : 0.07); if (hl > 0.01) h.multiplyScalar(sh/hl/Math.max(0.35, d.y/d.length())); else h.set(0, 0, sh);
+    T.t.add(h); T.p.copy(T.t).add(d); if (!tw) ctl.update(); };
+
+  /* ---- intro: the model turns slowly behind the title ---- */
+  const _clientMode = clientMode;
+  clientMode = function(demo){ _clientMode(demo); requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('v14go'))); try { plinth(); applyLight();
+      const cb = $('.cbtns'), lb = $('#lightBtn'); if (cb && lb && lb.parentNode !== cb){ lb.classList.add('ib'); cb.prepend(lb); }
+      const tp = document.querySelector('.views button[data-v=top] span'); if (tp) tp.textContent = 'المخطط';
+      if (!RM && !document.body.classList.contains('embed')){ ctl.autoRotate = true; ctl.autoRotateSpeed = 0.55; } } catch(e){} };
+  const _closeSplash = closeSplash;
+  closeSplash = function(){ _closeSplash(); if (ctl) ctl.autoRotate = false; };
+
+  /* ---- tour controls: pause, previous room, next room, leave ---- */
+  const ICON = {prev:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5.5h2.2v13H6zM19 5.8v12.4L9.6 12z"/></svg>', next:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.8 5.5H18v13h-2.2zM5 5.8v12.4L14.4 12z"/></svg>',
+    pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>', play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+    x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>'};
+  function ctlEl(){ let c = $('#tourCtl'); if (c) return c; const st = $('.stage');
+    c = document.createElement('div'); c.id = 'tourCtl'; c.className = 'glass';
+    c.innerHTML = '<button class="xx" data-a="x" aria-label="إنهاء الجولة" title="إنهاء الجولة">' + ICON.x + '</button><button data-a="prev" aria-label="الغرفة السابقة" title="الغرفة السابقة">' + ICON.prev + '</button><button class="pp" data-a="pp" aria-label="إيقاف مؤقت" title="إيقاف مؤقت">' + ICON.pause + '</button><button data-a="next" aria-label="الغرفة التالية" title="الغرفة التالية">' + ICON.next + '</button>';
+    st.appendChild(c); const bar = document.createElement('div'); bar.id = 'tourBar'; bar.innerHTML = '<u></u>'; st.appendChild(bar);
+    c.addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+      if (a === 'x'){ stopTour(); fade(()=>setMode('orbit')); } else if (a === 'pp') pause(!V.paused); else jump(a === 'next' ? 1 : -1); });
+    ['pointerdown','touchstart','mousedown'].forEach(t=>c.addEventListener(t, e=>e.stopPropagation()));
+    return c; }
+  function pause(on){ if (!tour.on) return; const now = performance.now(); if (on && !V.paused){ V.paused = true; V.pausedAt = now; } else if (!on && V.paused){ V.paused = false; V.shift += now - V.pausedAt; }
+    const b = document.querySelector('#tourCtl .pp'); if (b){ b.innerHTML = V.paused ? ICON.play : ICON.pause; b.setAttribute('aria-label', V.paused ? 'متابعة' : 'إيقاف مؤقت'); } }
+  function jump(dir){ if (!tour.on || !tour.seg) return; if (V.paused) pause(false); let g = tour.seg;
+    if (g.kind === 'fly'){ if (dir > 0) g.t0 -= g.d; return; } if (g.kind === 'pan') g = tour.seg = g.g; if (g.kind !== 'glide') return;
+    const Vs = tour.plan.visits, P = tour.plan.P; let cur = -1; for (let i = 0; i < Vs.length; i++) if (g.d >= Vs[i].dI - 1.3) cur = i;
+    let to = dir > 0 ? cur + 1 : (cur >= 0 && g.d > Vs[cur].dI + 1.2 ? cur : cur - 1);
+    if (to >= Vs.length){ g.d = P.len; return; } to = Math.max(0, to); const v = Vs[to];
+    fade(()=>{ if (!tour.on || tour.seg !== g) return; for (let i = to; i < Vs.length; i++) Vs[i].panned = false; g.d = Math.max(0, v.dI - 1.1); g.v = 0; g.yv = 0; g.vi = -1;
+      const p = pathAt(P, g.d), ah = pathAt(P, Math.min(P.len, g.d + 2.4)); if (Math.hypot(ah[0]-p[0], ah[1]-p[1]) > 0.15) walk.yaw = Math.atan2(-(ah[0]-p[0]), -(ah[1]-p[1])); cam.position.set(p[0], 1.58, p[1]); cam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ'); }); }
+  const _stepTour = stepTour;
+  stepTour = function(now, dt){ if (tour.on && V.paused) return true; return _stepTour(now - V.shift, dt); };
+  const _startTour = startTour;
+  startTour = function(){ V.shift = 0; V.paused = false; _startTour(); if (tour.on && isClient()){ ctlEl(); pause(false); if (tour.seg && tour.seg.t0) tour.seg.t0 = performance.now(); } };
+  const _tourCap = tourCap;
+  tourCap = function(t, sub){ _tourCap(t, sub); const c = $('#tourCap'); if (!c || t === null || !isClient()) return; let em = c.querySelector('em'); if (!em){ em = document.createElement('em'); c.prepend(em); }
+    const n = tour.plan ? tour.plan.visits.length : 0, i = tour.seg && tour.seg.vi >= 0 ? tour.seg.vi + 1 : 0; em.textContent = i && n ? String(i).padStart(2,'0') + ' / ' + String(n).padStart(2,'0') : ''; em.style.display = em.textContent ? '' : 'none'; };
+  const _tourProg = tourProg;
+  tourProg = function(f){ _tourProg(f); const u = document.querySelector('#tourBar u'); if (u) u.style.transform = 'scaleX(' + Math.max(0, Math.min(1, f)).toFixed(3) + ')'; };
+  V.pause = pause; V.jump = jump; V.plinth = plinth;
+})();
 
 }
 </script>
