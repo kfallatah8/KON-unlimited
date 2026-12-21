@@ -25,4 +25,5 @@ const common = { bundle: true, format: 'esm', splitting: true, minify: true, sou
 await esbuild.build({ ...common, entryPoints: { app: 'src/viewer.js' }, outdir: 'public/x' });
 if (fs.existsSync('src/studio.js')) await esbuild.build({ ...common, entryPoints: { app: 'src/studio.js' }, outdir: 'public/studio' });
 if (fs.existsSync('src/home.js')) await esbuild.build({ ...common, entryPoints: { home: 'src/home.js' }, outdir: 'public' });
+if (fs.existsSync('src/solution.js')) await esbuild.build({ ...common, entryPoints: { s: 'src/solution.js' }, outdir: 'public/solution' });
 console.log('built');
