@@ -22,6 +22,8 @@ export const gem = {
   /** Pointer/finger movement the visitor gave the stone, in px. */
   nudge: 0,
   how: '' as '' | 'pointer' | 'touch' | 'scroll' | 'auto' | 'finale',
+  /** Journey home: when set, the page decides how far the stone has turned (0..1), not the hand or a timer. */
+  drive: null as null | (() => number),
 }
 
 export function addSlot(s: GemSlot) {

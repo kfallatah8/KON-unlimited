@@ -28,5 +28,7 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: mode === 'single' ? 'dist-single' : 'dist',
     chunkSizeWarningLimit: 1600,
+    // index.html is the journey home (src/journey); site.html is the full site with the sector pages.
+    ...(mode === 'single' ? {} : { rollupOptions: { input: { main: 'index.html', site: 'site.html' } } }),
   },
 }))
