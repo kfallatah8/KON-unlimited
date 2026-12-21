@@ -12,6 +12,9 @@ import { SystemShowcase } from './SystemShowcase'
 import { Crafted } from './Crafted'
 import { SiteReel } from './SiteReel'
 
+/** Prices stay in launch.ts but are hidden on the site (khalid 2026-12-21: no prices on packages; set after the decision session). */
+const SHOW_PRICES = false
+
 const Solutions = lazy(() => import('./Solutions').then((m) => ({ default: m.Solutions })))
 
 const ReShowcase = lazy(() => import('./ReShowcase').then((m) => ({ default: m.ReShowcase })))
@@ -346,7 +349,7 @@ export function DoorPage({ id, sector }: { id: DoorId; sector?: string }) {
             </Suspense>
           )}
 
-          {p.prices && (
+          {SHOW_PRICES && p.prices && (
             <section className="band re-prices lx-prices" aria-labelledby={`pr-${id}`}>
               <div className="wrap">
                 <header className="rv-head" data-reveal>

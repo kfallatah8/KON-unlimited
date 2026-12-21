@@ -12,6 +12,9 @@ import landPoster from '../assets/re/land.webp'
 import mapMp4 from '../assets/re/map.mp4'
 import mapPoster from '../assets/re/map.webp'
 
+/** Prices hidden on the site (khalid 2026-12-21); data kept in reShowcase.ts. */
+const SHOW_PRICES = false
+
 const ReLive = lazy(() => import('./ReLive'))
 const LandLive = lazy(() => import('./LandLive'))
 const ATLAS_EMBED = 'https://kon-atlas.vercel.app/?embed=1'
@@ -194,7 +197,7 @@ export function ReShowcase() {
           <p className="re-raas-note">{c.raas.note}</p>
         </div>
       </section>
-      <section className="band re-prices" aria-labelledby="re-price-title">
+      {SHOW_PRICES && <section className="band re-prices" aria-labelledby="re-price-title">
         <div className="wrap">
           <header className="rv-head" data-reveal>
             <p className="rv-eyebrow">{c.priceK}</p>
@@ -212,7 +215,7 @@ export function ReShowcase() {
           </ul>
           <p className="lx-note re-pnote">{c.priceNote}</p>
         </div>
-      </section>
+      </section>}
     </>
   )
 }

@@ -403,7 +403,7 @@ const ar: LaunchCopy = {
       id: 'restaurants',
       eyebrow: 'المطاعم والكافيهات',
       title: ['خلّ الناس تشوف طبقك', 'قبل ما تذوقه'],
-      lede: 'إعلانات بالذكاء الاصطناعي تدفع عليها بالقطعة، منيو ثلاثي الأبعاد يشوف فيه الضيف طبقه بحجمه الحقيقي، وأرقام تطبيقات التوصيل واضحة لآخر ريال',
+      lede: 'إعلانات بالذكاء الاصطناعي بدون تصوير، منيو ثلاثي الأبعاد يشوف فيه الضيف طبقه بحجمه الحقيقي، وأرقام تطبيقات التوصيل واضحة لآخر ريال',
       mind: ['الأكل بالعين', 'الضيف يقرر قبل ما يذوق. نخلّيه يشوف طبقه قبل ما يطلبه'],
       gainsK: 'نظام الطبق قبل الطلب',
       gains: [
@@ -1275,7 +1275,7 @@ const en: LaunchCopy = {
       id: 'restaurants',
       eyebrow: 'Restaurants and cafés',
       title: ['Let people see your dish', 'before they taste it'],
-      lede: 'AI ads you pay for by the piece, a 3D menu where guests see the dish at its real size, and delivery-app numbers clear to the last riyal',
+      lede: 'AI ads with no photo shoot, a 3D menu where guests see the dish at its real size, and delivery-app numbers clear to the last riyal',
       mind: ['We eat with our eyes', 'Guests decide before they taste. We let them see the dish before they order'],
       gainsK: 'The dish before the order system',
       gains: [

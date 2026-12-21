@@ -215,3 +215,48 @@
   .cl-head.is-center, .cl-model-foot, .cl-depths .cl-k, .cl-price, .cl-ways .cl-promise, .cl-sectors .cl-after, .cl-ways .cl-after { text-align: start; }
   .cl-depths li { text-align: start; }
 }
+
+/* ── Sector pages clean-up (round 3, khalid "bad practices all over the website") ──
+   One system for every sector page, matching the new home:
+   · headings centred on wide screens, every block of content reads from the start edge
+   · on phones everything reads from the start edge
+   · plain brass kickers (no diamonds or side lines), no boxes inside sections, one button style
+   · calmer, even vertical rhythm */
+.lx-page .band { padding-block: clamp(3.4rem, 7vw, 5.6rem) !important; }
+.lx-page .band + .band { border-top: 1px solid rgba(232, 226, 212, 0.07); }
+.lx-page .rv-eyebrow { color: #d9c48f !important; letter-spacing: 0.02em; gap: 0 !important; }
+.lx-page .rv-eyebrow::before, .lx-page .rv-eyebrow::after { display: none !important; }
+:root[lang='en'] .lx-page .rv-eyebrow { letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* content reads from the start edge */
+.lx-page :is(.lx-acc, .lx-acc-b, .lx-after-list, .lx-raas-dl, .lx-raas-steps, .lx-raas-note, .lx-partner-card ul, .lx-rules, .lx-steps, .rv-step, .lx-table, .lx-wl-form, .sx-values, .sx-panel, .lx-sys-star, .lx-proofline) { text-align: start !important; }
+
+/* unbox the cards: hairlines instead of framed boxes */
+.lx-page :is(.lx-raas-card, .lx-partner-card) { border: 0 !important; background: none !important; box-shadow: none !important; padding-inline: 0 !important; border-radius: 0 !important; }
+.lx-page :is(.lx-raas-card, .lx-partner-card)::before, .lx-page :is(.lx-raas-card, .lx-partner-card)::after { display: none !important; }
+.lx-page :is(.lx-raas-card, .lx-partner-card) { max-width: 46rem; margin-inline: auto; }
+.lx-page .lx-raas-dl > div { border-top: 1px solid rgba(232, 226, 212, 0.1); padding-top: 0.9rem; }
+.lx-page .lx-partner-card ul { list-style: none; padding: 0; margin-top: 1.4rem; border-top: 1px solid rgba(232, 226, 212, 0.1); }
+.lx-page .lx-partner-card li { padding: 0.85rem 0; border-bottom: 1px solid rgba(232, 226, 212, 0.07); }
+
+/* one button language: ivory primary, brass hairline secondary */
+.lx-page .btn:not(.btn-primary) { background: transparent !important; border: 1px solid rgba(217, 196, 143, 0.5) !important; color: #e8e2d4 !important; box-shadow: none !important; }
+.lx-page .btn:not(.btn-primary):hover { border-color: #d9c48f !important; }
+
+@media (max-width: 760px) {
+  .lx-page .band { padding-block: 3rem !important; }
+  .lx-page :is(.rv-head, .rv-h2, .rv-lede, .rv-eyebrow, .rv-sub, .lx-note, .kp-note, .lx-raas-card, .lx-partner-card, .lx-psteps, .lx-compare, .lx-after-list, .lx-wl-open, .lx-wl-done) { text-align: start !important; justify-content: flex-start !important; margin-inline: 0 !important; }
+  .lx-page .rv-head { margin-inline: 0 !important; }
+  .lx-page .sx-ctas, .lx-page .lx-wl-open { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: flex-start !important; }
+}
+.lx-page .lx-sys-star { text-align: start !important; }
+.lx-page .lx-sys-star .lx-sol-star { justify-content: flex-start !important; }
+@media (max-width: 760px) {
+  .lx-page :is(.rv-head, header, .lx-sys, .lx-raas-card, .lx-partner-card) { align-items: flex-start !important; }
+  .lx-page .rv-eyebrow { display: flex !important; width: 100%; }
+}
+.lx-page .lx-sys-star, .lx-page .lx-sys-star * { text-align: start !important; }
+@media (max-width: 760px) {
+  .lx-page .lx-steps { gap: 0 !important; }
+  .lx-page .lx-steps .rv-step { min-height: 0 !important; padding-block: 1.1rem !important; margin: 0 !important; }
+}
