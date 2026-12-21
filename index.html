@@ -70,7 +70,32 @@ footer{padding:60px 0 80px;color:var(--mute);font-size:14px}
 @media (max-width:860px){.g3,.g4,.stats{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){table,tbody,tr,td{display:block;width:100%}tr:first-child{display:none}tr{border-bottom:1px solid #E5DDCC;padding:8px 0}td{border:0;padding:6px 16px}td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#8A7A5C;font-weight:600}tr:last-child{border-bottom:0}.g2,.g3,.g4{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}section{padding-top:48px}.card{padding:18px}th,td{padding:12px}}
 </style>
-</head>
+<style id="kx-css">:root{--kx-acc:#B8925A}
+:root{--kx-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,var(--kx-acc) 38%,transparent)}
+:focus-visible{outline:2px solid var(--kx-acc);outline-offset:2px;border-radius:8px}
+.kx-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;transform-origin:100% 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--kx-acc),color-mix(in srgb,var(--kx-acc) 60%,#fff));pointer-events:none}
+[dir=ltr] .kx-prog{transform-origin:0 50%}
+.kx-bphero{position:relative;overflow:hidden}
+.kx-bp3d{height:250px;margin:-18px 0 4px;opacity:0;transition:opacity 1.1s ease;position:relative;z-index:1}
+.kx-bp3d.k3d-on{opacity:1}
+.kx-bp3d canvas{cursor:grab}.kx-bp3d.k3d-grab canvas{cursor:grabbing}
+@media(min-width:960px){
+.kx-bp3d{position:absolute;inset-block:0;inset-inline-end:max(2vw,calc((100vw - 1180px)/2 - 40px));width:min(40vw,480px);height:auto;margin:0}
+.kx-bphero>*:not(.kx-bp3d){position:relative;z-index:2}
+.kx-bphero h1,.kx-bphero p{max-width:min(640px,54vw)}
+}
+.kx-rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--kx-ease),transform .8s var(--kx-ease);transition-delay:calc(var(--i,0)*55ms)}
+.kx-rv.kx-vis{opacity:1;transform:none}
+.kx-load .kx-bphero h1,.kx-load .kx-bphero p,.kx-load .kx-bphero .cta,.kx-load .kx-bphero .btns{animation:kx-rise .9s var(--kx-ease) both}
+.kx-load .kx-bphero p{animation-delay:.12s}.kx-load .kx-bphero .cta,.kx-load .kx-bphero .btns{animation-delay:.24s}
+@keyframes kx-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+a.btn,button.btn,.btn{transition:transform .16s var(--kx-ease),filter .2s,box-shadow .25s,background .2s,border-color .2s}
+a.btn:active,button.btn:active{transform:scale(.965)}
+@media(hover:hover){.card,.c,.mod{transition:transform .35s var(--kx-ease),box-shadow .35s var(--kx-ease),border-color .3s}.card:hover,.c:hover,.mod:hover{transform:translateY(-3px);box-shadow:0 22px 44px -24px rgba(20,16,12,.3)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.kx-rv{opacity:1;transform:none}}
+@media print{.kx-prog,.kx-bp3d{display:none!important}.kx-rv{opacity:1!important;transform:none!important}}</style></head>
 <body>
 
 <header class="hero">
@@ -317,5 +342,6 @@ footer{padding:60px 0 80px;color:var(--mute);font-size:14px}
 </main>
 <footer><div class="wrap">أثر كُن · مسودة عمل داخلية من كُن أنليميتيد · ديسمبر 2026 · <a href="app/">افتح النظام التجريبي</a></div></footer>
 <script>document.querySelectorAll('table').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&h[i])c.dataset.l=h[i]}))})</script>
-</body>
+<script>window.KX={"kind": "ripple", "accent": "#C9A56B", "primary": "#efe7d8", "tint": "#5E8C7A", "k3d": "kon3d.js"}</script><script id="kx-js">!function(){"use strict";var e=Object.assign({hero:"header.hero,.hero,header,.top",kind:"gyro",k3d:"kon3d.js",reveal:".card,.c,.mod,.phase,.gap,.rule,.tbl,.tw,.price,.layer,.auto,.stat,.note,section h2,.sec-h"},window.KX||{}),t=matchMedia("(prefers-reduced-motion: reduce)").matches,n=function(e,t){return(t||document).querySelector(e)}(e.hero);if(n){n.classList.add("kx-bphero");var r=document.createElement("div");r.className="kx-bp3d",r.dataset.kon3d=e.kind,r.dataset.shadow="0",e.zoom&&(r.dataset.zoom=e.zoom),r.dataset.accent=e.accent||"#C09956",r.dataset.primary=e.primary||"#efe7d8",r.dataset.tint=e.tint||"#5E8C7A";var a=n.firstElementChild&&/wrap|^w$/.test(n.firstElementChild.className)&&matchMedia("(max-width:959px)").matches?n.firstElementChild:n;a.insertBefore(r,a.firstChild);var o=document.createElement("script");o.src=e.k3d,o.async=!0,document.head.appendChild(o)}var s=document.createElement("div");s.className="kx-prog",document.body.appendChild(s);var c=!1;function i(){c=!1;var e=document.documentElement.scrollHeight-innerHeight;s.style.transform="scaleX("+(e>0?Math.min(scrollY/e,1):0)+")"}if(addEventListener("scroll",function(){c||(c=!0,requestAnimationFrame(i))},{passive:!0}),"IntersectionObserver"in window&&!t){var d=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("kx-vis"),d.unobserve(e.target))})},{rootMargin:"0px 0px -6% 0px",threshold:.05}),l=innerHeight,m=0,u=null;(function(e,t){return[].slice.call((t||document).querySelectorAll(e))})(e.reveal).forEach(function(e){e.closest(".kx-bphero")||e.closest(".kx-rv")||e.getBoundingClientRect().top<.95*l||(e.parentNode!==u&&(u=e.parentNode,m=0),e.style.setProperty("--i",Math.min(m++,5)),e.classList.add("kx-rv"),d.observe(e))})}document.documentElement.classList.add("kx-load"),setTimeout(function(){document.documentElement.classList.remove("kx-load")},1800)}();
+</script></body>
 </html>
