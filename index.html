@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>حصانة كُن | نظام كُن لحماية المستثمر</title>
+<meta name="theme-color" content="#0e0f0f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0f0f;--ink2:#161818;--line:#2a2c2b;--ivory:#efe9dd;--mute:#a7a296;--brass:#c3a265;--teal:#5f8f86;--red:#b3654f;--amber:#c79a4a;--green:#6f9a6b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font:400 16px/1.85 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:880px;margin:0 auto;padding:0 22px}
+header.hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--brass);letter-spacing:.06em;font-size:13px;font-weight:500}
+h1{font:700 clamp(44px,11vw,84px)/1.1 Amiri,serif;margin:10px 0 6px}
+h1 small{display:block;font:400 18px/1.6 "IBM Plex Sans Arabic";color:var(--mute);margin-top:8px}
+.promise{font:400 clamp(22px,5.4vw,32px)/1.5 Amiri,serif;color:var(--brass);margin:22px 0 18px}
+p.lead{color:#d9d3c6;max-width:680px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+nav.toc a{font-size:13px;color:var(--ivory);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:2px}
+nav.toc a:active{border-color:var(--brass)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font:700 30px/1.35 Amiri,serif;margin-bottom:6px}
+.sub{color:var(--mute);margin-bottom:26px;font-size:15px}
+.grid{display:grid;gap:12px}
+@media(min-width:680px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--line);background:var(--ink2);padding:18px 18px 16px;border-radius:3px}
+.card h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.card p{color:#cfc9bc;font-size:15px}
+.num{font:700 15px Amiri,serif;color:var(--brass);margin-left:6px}
+details.shield{border:1px solid var(--line);background:var(--ink2);border-radius:3px;margin-bottom:10px}
+details.shield summary{list-style:none;cursor:pointer;padding:18px;display:flex;gap:14px;align-items:flex-start}
+details.shield summary::-webkit-details-marker{display:none}
+.sn{font:700 34px/1 Amiri,serif;color:var(--brass);min-width:30px}
+.st b{display:block;font-size:18px;font-weight:600}
+.st span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.st em{display:block;font-style:normal;color:#d6d0c3;font-size:15px;margin-top:6px}
+.plus{margin-inline-start:auto;color:var(--brass);font-size:22px;line-height:1;transition:transform .2s}
+details[open] .plus{transform:rotate(45deg)}
+.body{padding:0 18px 18px 18px;border-top:1px solid var(--line);margin:0 18px}
+.body h4{font-size:14px;color:var(--brass);font-weight:500;margin:16px 0 6px}
+ul.l{list-style:none}
+ul.l li{position:relative;padding-inline-start:16px;margin:5px 0;font-size:15px;color:#d9d3c6}
+ul.l li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:6px;height:1px;background:var(--brass)}
+.plans{display:grid;gap:10px}
+@media(min-width:680px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{border:1px solid var(--line);border-top:3px solid var(--green);padding:18px;background:var(--ink2)}
+.plan.b{border-top-color:var(--amber)}.plan.c{border-top-color:var(--red)}
+.plan .tag{font:700 26px Amiri,serif}
+.plan .trig{font-size:13px;color:var(--mute);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.lights{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.light{flex:1 1 200px;font-size:14px;padding:10px 12px;border:1px solid var(--line)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px}
+/* score */
+.score{border:1px solid var(--line);background:var(--ink2);padding:20px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin:12px 0}
+.row label{font-size:15px}
+.row label small{color:var(--mute);font-size:12px;margin-inline-start:6px}
+.row output{font:700 18px Amiri,serif;color:var(--brass);min-width:28px;text-align:center}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--brass);height:28px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.result{display:flex;align-items:center;gap:18px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.big{font:700 64px/1 Amiri,serif;color:var(--brass);min-width:96px;text-align:center}
+.verdict b{font-size:20px;display:block}
+.verdict span{color:var(--mute);font-size:14px}
+.redl li{color:#e3c7bd}
+ol.rep{counter-reset:r;list-style:none}
+ol.rep li{counter-increment:r;padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;font-size:15px}
+ol.rep li::before{content:counter(r,arabic-indic);font:700 20px Amiri,serif;color:var(--brass);min-width:24px}
+ol.rep li b{font-weight:600}
+ol.rep li span{color:var(--mute);display:block;font-size:14px}
+.btn{display:inline-block;margin-top:16px;background:var(--brass);color:var(--ink);border:0;font:600 15px "IBM Plex Sans Arabic";padding:11px 20px;border-radius:2px;cursor:pointer}
+.qs{font-size:15px;color:#d9d3c6}
+.note{font-size:14px;color:var(--mute);border-inline-start:2px solid var(--brass);padding-inline-start:14px}
+footer{padding:40px 0 70px;color:var(--mute);font-size:13px}
+.losses .card{border-top:2px solid var(--red)}
+.wins{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.wins span{border:1px solid var(--line);padding:6px 12px;font-size:14px}
+@media print{body{background:#fff;color:#111}.card,details.shield,.plan,.score{background:#fff}nav.toc,.btn{display:none}details.shield .body{display:block}}
+</style>
+<style id="kx-css">:root{--kx-acc:#c3a265}
+:root{--kx-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,var(--kx-acc) 38%,transparent)}
+:focus-visible{outline:2px solid var(--kx-acc);outline-offset:2px;border-radius:8px}
+.kx-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;transform-origin:100% 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--kx-acc),color-mix(in srgb,var(--kx-acc) 60%,#fff));pointer-events:none}
+[dir=ltr] .kx-prog{transform-origin:0 50%}
+.kx-bphero{position:relative;overflow:hidden}
+.kx-bp3d{height:250px;margin:-18px 0 4px;opacity:0;transition:opacity 1.1s ease;position:relative;z-index:1}
+.kx-bp3d.k3d-on{opacity:1}
+.kx-bp3d canvas{cursor:grab}.kx-bp3d.k3d-grab canvas{cursor:grabbing}
+@media(min-width:960px){
+.kx-bp3d{position:absolute;inset-block:0;inset-inline-end:max(2vw,calc((100vw - 1180px)/2 - 40px));width:min(40vw,480px);height:auto;margin:0}
+.kx-bphero>*:not(.kx-bp3d){position:relative;z-index:2}
+.kx-bphero h1,.kx-bphero p{max-width:min(640px,54vw)}
+}
+.kx-rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--kx-ease),transform .8s var(--kx-ease);transition-delay:calc(var(--i,0)*55ms)}
+.kx-rv.kx-vis{opacity:1;transform:none}
+.kx-load .kx-bphero h1,.kx-load .kx-bphero p,.kx-load .kx-bphero .cta,.kx-load .kx-bphero .btns{animation:kx-rise .9s var(--kx-ease) both}
+.kx-load .kx-bphero p{animation-delay:.12s}.kx-load .kx-bphero .cta,.kx-load .kx-bphero .btns{animation-delay:.24s}
+@keyframes kx-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+a.btn,button.btn,.btn{transition:transform .16s var(--kx-ease),filter .2s,box-shadow .25s,background .2s,border-color .2s}
+a.btn:active,button.btn:active{transform:scale(.965)}
+@media(hover:hover){.card,.c,.mod{transition:transform .35s var(--kx-ease),box-shadow .35s var(--kx-ease),border-color .3s}.card:hover,.c:hover,.mod:hover{transform:translateY(-3px);box-shadow:0 22px 44px -24px rgba(20,16,12,.3)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.kx-rv{opacity:1;transform:none}}
+@media print{.kx-prog,.kx-bp3d{display:none!important}.kx-rv{opacity:1!important;transform:none!important}}</style></head>
+<body>
+<header class="hero"><div class="w">
+  <div class="kicker">نظام كُن لحماية المستثمر · KON IMMUNITY</div>
+  <h1>حصانة كُن<small>الطريقة التي نحمي بها رأس المال في كل فرصة قبل أن يدخل فيها ريال واحد</small></h1>
+  <div class="promise">نحمي رأس المال أولاً ثم ننمّيه</div>
+  <p class="lead">أغلب الأموال لا تضيع بسبب السوق. تضيع بسبب موافقة مستعجلة، وأرقام البائع التي صُدّقت دون تحقق، وأصل اشتُري قبل إثبات أن هناك من سيدفع، وغياب طريق للخروج عندما تتغير الظروف. صممنا «حصانة كُن» ضد هذه الخسائر الأربع: قراءة أخصائي نفسي للإنسان، وقراءة مستثمر للأرقام، وهيكلة صفقة بعقلية قانونية، ومحرك كُن الذي يبحث عن أفضل استخدام للفرصة ويشبك معها الناس والمال والتوقيت.</p>
+  <nav class="toc">
+    <a href="#losses">الخسائر الأربع</a><a href="#immunities">الحصانات السبع</a><a href="#engine">محرك القيمة</a><a href="#plans">الخطط أ ب ج</a><a href="#score">مقياس الحصانة</a><a href="#red">الخطوط الحمراء</a><a href="#report">تقرير كل فرصة</a><a href="#intake">أسئلة كل عرض</a>
+  </nav>
+</div></header>
+
+<section id="losses"><div class="w">
+  <h2>أين تضيع الأموال عادة</h2>
+  <p class="sub">كل حصانة في النظام صُممت لتغلق واحدة من هذه الأبواب</p>
+  <div class="grid g2 losses">
+    <div class="card"><h3>موافقة مستعجلة</h3><p>عرض «ينتهي اليوم» يدفع القرار قبل التفكير. تغلقه الحصانة الأولى والسابعة</p></div>
+    <div class="card"><h3>أرقام البائع</h3><p>دخل متوقع وإشغال مثالي لم يتحقق منهما أحد. تغلقه الحصانة الثانية والرابعة</p></div>
+    <div class="card"><h3>أصل قبل طلب</h3><p>استئجار أو شراء قبل أن يلتزم أي عميل بالدفع. تغلقه الحصانة الثالثة</p></div>
+    <div class="card"><h3>لا طريق للخروج</h3><p>تتغير الظروف ولا توجد خطة بديلة مكتوبة. تغلقه الحصانة الخامسة والسابعة</p></div>
+  </div>
+</div></section>
+
+<section id="immunities"><div class="w">
+  <h2>الحصانات السبع</h2>
+  <p class="sub">اضغط على أي حصانة لترى أدواتها</p>
+
+  <details class="shield"><summary><span class="sn">١</span><span class="st"><b>اقرأ الإنسان قبل الصفقة</b><span>Read the people before the deal</span><em>نقرأ تحيزات القرار لدى المستثمر ودوافع الطرف الآخر قبل أن نقرأ أي رقم</em></span><span class="plus">+</span></summary>
+  <div class="body">
+    <h4>تحيزات نفحصها في كل قرار</h4>
+    <ul class="l"><li>الخوف من فوات الفرصة والاستعجال المصطنع</li><li>التعلق بسعر البائع أو بعوائده المتوقعة</li><li>التكلفة الغارقة: الاستمرار لأن المال أو الوقت قد صُرف</li><li>البحث عن أسباب للموافقة فقط</li><li>الثقة الزائدة في الخطة: التكاليف والمدد تتجاوز دائماً</li><li>هالة الوسيط أو الاسم الكبير بدل الأرقام</li><li>كره الخسارة: التمسك بمركز خاسر أطول من اللازم</li><li>القصة الجميلة التي تحل محل الدليل</li></ul>
+    <h4>خريطة دوافع الطرف الآخر</h4>
+    <ul class="l"><li>لماذا يعرض الآن تحديداً</li><li>ماذا يحدث له إن لم تتم الصفقة</li><li>هل عليه ضغط وقت أو دين أو نظام جديد</li><li>ما الذي يحتاجه فعلاً ويكلفنا القليل</li></ul>
+    <h4>أدوات القرار</h4>
+    <ul class="l"><li><b>تحليل ما قبل الفشل:</b> نتخيل أن الاستثمار فشل بعد سنتين ونكتب لماذا، وكل سبب يصبح خطراً نعالجه</li><li><b>التفكير العكسي:</b> ما الذي يضمن أن نخسر هنا؟ ثم نصمم الصفقة بحيث لا يحدث</li><li><b>النظرة من الخارج:</b> كيف كان أداء مشاريع مشابهة فعلاً قبل أن نصدق توقعاتنا</li><li><b>الفريق المعارض:</b> مستشار مهمته الوحيدة أن يعترض على الصفقة</li><li><b>قاعدة التهدئة:</b> لا توقيع خلال 48 ساعة من أي ضغط</li><li><b>شروط الإيقاف المسبقة:</b> نكتب ما يوقف الصفقة قبل أن نتعلق بها</li><li><b>سجل القرار:</b> لماذا وافقنا وماذا توقعنا، ونراجعه في اليوم 90</li></ul>
+  </div></details>
+
+  <details class="shield"><summary><span class="sn">٢</span><span class="st"><b>الحقيقة قبل الحماس</b><span>Facts before excitement</span><em>كل معلومة في العرض موثقة من مصدرها أو معلَنة بأنها غير موثقة</em></span><span class="plus">+</span></summary>
+  <div class="body">
+    <ul class="l"><li>لكل معلومة حالة: موثقة مع المصدر، أو غير موثقة، أو متعارضة</li><li>قاعدة المصادر الثلاثة لأرقام السوق: إحصاء رسمي، تقرير سوق، مقارنة حية</li><li>الصك أو عقد الإيجار وحق التأجير من الباطن، السجل التجاري، التراخيص وتواريخ انتهائها، إيجار، فواتير الخدمات، العقود القائمة، أي رهن أو نزاع، استخدام الأرض المسموح</li><li>فحص التوقيت والأنظمة: أي قرار أو موسم يجعل الفرصة أقوى أو أضعف الآن</li></ul>
+    <h4>علامات توقف الساعة</h4>
+    <ul class="l"><li>عائد «مضمون»</li><li>لا مستندات</li><li>طلب عربون قبل المعاينة</li><li>سعر «نهائي» دون بيانات</li><li>تردد في كتابة الشروط</li></ul>
+  </div></details>
+
+  <details class="shield"><summary><span class="sn">٣</span><span class="st"><b>الطلب قبل الريال</b><span>Prove demand before the riyal</span><em>نثبت أن هناك من سيدفع قبل أن يدفع المستثمر</em></span><span class="plus">+</span></summary>
+  <div class="body">
+    <ul class="l"><li><b>العقود قبل المفاتيح:</b> خطابات نوايا أو عقود مسبقة لأغلب الطاقة قبل توقيع الإيجار أو الشراء</li><li><b>تجربة قبل التوسع:</b> دور واحد أو موسم واحد أو فرع واحد مدفوع قبل الالتزام الكامل</li><li><b>عميل مرتكز:</b> جهة واحدة تحمل الحمل الأساسي</li><li><b>بيع مسبق وعربون</b> حيث يسمح النموذج</li></ul>
+    <h4>قوة الدليل</h4>
+    <ul class="l"><li>عقد موقع، ثم عربون مدفوع، ثم خطاب نوايا، ثم اجتماع، ثم اهتمام</li></ul>
+  </div></details>
+
+  <details class="shield"><summary><span class="sn">٤</span><span class="st"><b>الأرقام تحت الضغط</b><span>Numbers under pressure</span><em>نختبر كل فرصة في أسوأ سنة لا في أفضلها، ونكتب أقصى خسارة بالريال</em></span><span class="plus">+</span></summary>
+  <div class="body">
+    <ul class="l"><li>ثلاثة سيناريوهات: متحفظ وأساسي ومتفائل، والقرار على المتحفظ</li><li>اختبار كُن: الطلب أقل 15 نقطة والتكاليف أعلى 15% في الوقت نفسه</li><li>نقطة التعادل في الإشغال والسعر، شهر الاسترداد، العائد النقدي، العائد الداخلي، تغطية الدين</li><li>منحنى النقد الشهري لمعرفة أقل نقطة سيولة</li><li><b>أقصى خسارة بالريال</b> في الصفحة الأولى</li><li>هامش أمان: السعر المقبول هو الذي يتعادل فيه السيناريو المتحفظ</li><li>حجم المشاركة: لا تتجاوز صفقة واحدة ما يستطيع المستثمر خسارته دون أن تتغير حياته أو شركته</li></ul>
+  </div></details>
+
+  <details class="shield"><summary><span class="sn">٥</span><span class="st"><b>هيكل يحمي رأس المال</b><span>A structure that guards the capital</span><em>دفعات على مراحل، والمستثمر أولاً في العائد، ولكل عقد طريق للتراجع</em></span><span class="plus">+</span></summary>
+  <div class="body">
+    <ul class="l"><li>رأس مال على مراحل مرتبطة بإنجازات: ترخيص، عقود، إشغال</li><li>المستثمر يسترد رأس ماله وعائده المفضل قبل حصة كُن</li><li>شركة مستقلة لكل صفقة حتى لا تُسقط صفقةٌ أخرى</li><li>حساب مخصص بتوقيعين</li><li>بنود العقد: مدة ثابتة بزيادة محدودة، أشهر تجهيز مجانية، دفعات ربعية، حق التأجير من الباطن والتنازل، خيار الإنهاء المبكر، القوة القاهرة</li><li>عقود متقابلة: عقد الدخل يوقع بنفس شروط عقد التكلفة</li><li>مشاركة في الإيراد بدل إيجار ثابت حين يقبل المالك</li><li>خيار الاستئجار أو الشراء لاحقاً بدل الملكية الآن</li><li>سندات نافذ، ضمانات بنكية، تأمين</li><li>تمويل متوافق مع الشريعة عند الحاجة</li><li>أي جمع أموال من الجمهور يتم عبر مدير صناديق أو منصة تمويل جماعي مرخصة من هيئة السوق المالية</li></ul>
+  </div></details>
+
+  <details class="shield"><summary><span class="sn">٦</span><span class="st"><b>عين لا تنام</b><span>An eye that never sleeps</span><em>مؤشرات حية وإنذار مبكر وتقارير منتظمة حتى تظهر المشكلة مبكراً</em></span><span class="plus">+</span></summary>
+  <div class="body">
+    <ul class="l"><li>لوحة مؤشرات من صفحة واحدة لكل صفقة: الإشغال أو المبيعات، متوسط السعر، نسبة التحصيل، تكلفة الوحدة، النقد، الشكاوى</li><li>حساب مستقل، توقيعان، محاسب مستقل، تقرير شهري للمستثمر، مراجعة ربعية</li><li>تقويم الامتثال: التراخيص والتجديد والزكاة وضريبة القيمة المضافة</li></ul>
+    <div class="lights">
+      <div class="light"><span class="dot" style="background:var(--green)"></span>أخضر: على الخطة</div>
+      <div class="light"><span class="dot" style="background:var(--amber)"></span>كهرماني: مؤشر أقل 10% لشهر، خطة علاج خلال 7 أيام</div>
+      <div class="light"><span class="dot" style="background:var(--red)"></span>أحمر: شهران أو فجوة 20%، ننتقل نحو الخطة ب</div>
+    </div>
+  </div></details>
+
+  <details class="shield"><summary><span class="sn">٧</span><span class="st"><b>المخرج قبل المدخل</b><span>Write the exit before the entry</span><em>الخطة ب والخطة ج ومحفزات الانتقال بينها مكتوبة قبل التوقيع</em></span><span class="plus">+</span></summary>
+  <div class="body">
+    <ul class="l"><li>المحفزات أرقام لا مشاعر، حتى لا يتجادل أحد تحت الضغط</li><li>مخارج النجاح أيضاً: البيع لمشترٍ استراتيجي، البيع لصندوق، إعادة التمويل، شراء الشريك لحصته، التسليم في سنة محددة</li></ul>
+    <p style="margin-top:10px;font-size:14px;color:var(--mute)">التفاصيل في قسم الخطط أ ب ج أدناه</p>
+  </div></details>
+</div></section>
+
+<section id="engine"><div class="w">
+  <h2>محرك القيمة</h2>
+  <p class="sub">الحصانات تحمي، والمحرك يجد أربح نسخة آمنة من الفرصة</p>
+  <div class="grid g2">
+    <div class="card"><h3><span class="num">١</span>أفضل استخدام</h3><p>نجرب كل نموذج عمل واقعي على الأصل ونرتبها حسب العائد بعد المخاطر لا حسب أعلى رقم</p></div>
+    <div class="card"><h3><span class="num">٢</span>أصل واحد ودخول متعددة</h3><p>مستأجر أساسي ثم موسمي ثم خدمات ثم مساحات ثم محتوى</p></div>
+    <div class="card"><h3><span class="num">٣</span>كُن تشبك</h3><p>نشبك ما لم يشبكه أحد: عميل مرتكز، برنامج تمويل حكومي، علامة تجارية، موسم أو نظام يصنع الطلب، فريق تشغيل من حاضنة كُن</p></div>
+    <div class="card"><h3><span class="num">٤</span>أجرنا من النتيجة</h3><p>رسوم دراسة صغيرة، ودخلنا الأساسي حصة من الربح بعد أن يسترد المستثمر رأس ماله وعائده المفضل، ويمكن أن نشارك بالاستثمار. حين نخسر إذا خسر، تبقى النصيحة صادقة</p></div>
+  </div>
+  <h4 style="color:var(--brass);font-weight:500;margin:26px 0 4px">ستة رابحين في كل صفقة</h4>
+  <div class="wins"><span>المستثمر</span><span>المالك</span><span>المستخدم النهائي</span><span>العميل المؤسسي</span><span>المجتمع والدولة</span><span>كُن</span></div>
+  <h4 style="color:var(--brass);font-weight:500;margin:20px 0 4px">خمس بوابات قبل أي عرض</h4>
+  <ul class="l"><li>مسموح نظاماً</li><li>مربح لكل الأطراف</li><li>يصمد أمام اختبار الضغط</li><li>له خطة خروج</li><li>مرتبط بالصورة الكبيرة: الأنظمة الجديدة ورؤية 2030 واتجاهات الطلب</li></ul>
+</div></section>
+
+<section id="plans"><div class="w">
+  <h2>الخطط أ ب ج</h2>
+  <p class="sub">تُكتب وتُعتمد قبل التوقيع، مع المحفزات التي تنقلنا بينها</p>
+  <div class="plans">
+    <div class="plan"><div class="tag">أ</div><h3>المسار المستهدف</h3><p class="qs">النموذج الموصى به بأرقامه وخطته التشغيلية ولوحة مؤشراته</p><div class="trig">نبقى فيه ما دامت المؤشرات خضراء أو كهرمانية</div></div>
+    <div class="plan b"><div class="tag">ب</div><h3>التحول</h3><p class="qs">استخدام ثانٍ لنفس الأصل أو العقد يبقى مربحاً إن لم يأتِ طلب الخطة أ، مثل فندق يتحول إلى سكن موظفين شركات</p><div class="trig">يبدأ عند المؤشر الأحمر المتفق عليه رقماً</div></div>
+    <div class="plan c"><div class="tag">ج</div><h3>الخروج المنضبط</h3><p class="qs">تأجير من الباطن، تنازل عن العقد، بيع العقود أو الأصل، شراء الشريك، إغلاق منظم. تكلفتها هي «أقصى خسارة» في الصفحة الأولى</p><div class="trig">يبدأ إذا فشلت الخطة ب في تحقيق التعادل خلال المدة المتفق عليها</div></div>
+  </div>
+</div></section>
+
+<section id="score"><div class="w">
+  <h2>مقياس حصانة كُن</h2>
+  <p class="sub">قيّم كل حصانة من 0 إلى 10، والوزن بجانبه. هذا المقياس داخلي لفريق كُن</p>
+  <div class="score" id="sc"></div>
+</div></section>
+
+<section id="red"><div class="w">
+  <h2>الخطوط الحمراء</h2>
+  <p class="sub">أي واحد منها يوقف الصفقة أو يحولها إلى إعادة هيكلة</p>
+  <ul class="l redl">
+    <li>وعد أو تلميح بعائد مضمون. نعرض نطاقات وسيناريوهات فقط</li>
+    <li>جمع أموال من الجمهور أو من مستثمرين صغار خارج مسار مرخص من هيئة السوق المالية</li>
+    <li>الدفع قبل التحقق من المستندات والتراخيص الأساسية</li>
+    <li>صفقة بلا مخرج مكتوب أو بلا خطة ب مكتوبة</li>
+    <li>نموذج يخسر في اختبار الضغط دون حل</li>
+    <li>طرف من الأطراف الستة يخسر بالتصميم</li>
+    <li>نشاط غير مرخص أو استخدام لا يسمح به تصنيف الأرض</li>
+  </ul>
+</div></section>
+
+<section id="report"><div class="w">
+  <h2>تقرير حصانة كُن لكل فرصة</h2>
+  <p class="sub">كل عرض يصلنا يخرج بهذا التقرير، صفحة على الجوال وملف PDF</p>
+  <ol class="rep">
+    <li><div><b>صفحة القرار</b><span>الدرجة والثقة، النموذج الموصى به، نطاق العائد، أقصى خسارة بالريال، الاسترداد، أهم ثلاثة شروط، الخطوة التالية</span></div></li>
+    <li><div><b>العرض كما وصل</b><span>ما تحقق منه وما لم يتحقق وما تعارض، والأسئلة للبائع أو الوسيط</span></div></li>
+    <li><div><b>السياق والتوقيت</b><span>أرقام السوق من ثلاثة مصادر، وأثر الأنظمة والمواسم</span></div></li>
+    <li><div><b>القراءة السلوكية</b><span>دوافع البائع، فخاخ التحيز في هذه الصفقة، تحليل ما قبل الفشل</span></div></li>
+    <li><div><b>أفضل استخدام</b><span>كل النماذج مرتبة ولماذا فاز الأول</span></div></li>
+    <li><div><b>الأرقام</b><span>السيناريوهات، التعادل، الاسترداد، منحنى النقد، اختبار الضغط، أقصى خسارة</span></div></li>
+    <li><div><b>هيكل الصفقة وعرض المستثمر</b><span>الكيان، المراحل، توزيع العائد، دور كُن وأجرها، البنود المطلوبة</span></div></li>
+    <li><div><b>سجل المخاطر</b><span>الاحتمال، الأثر، الإشارة المبكرة، المسؤول، العلاج، والخطة التي يطلقها</span></div></li>
+    <li><div><b>الخطط أ ب ج والمخارج</b><span>المحفزات بالأرقام، طرق الخروج، الجدول الزمني</span></div></li>
+    <li><div><b>الرابحون الستة والبوابات الخمس</b></div></li>
+    <li><div><b>خطة تنفيذ 90 يوماً ولوحة المؤشرات</b></div></li>
+    <li><div><b>ملخص المستثمر</b><span>العرض الخارجي دون تكاليف كُن الداخلية</span></div></li>
+    <li><div><b>طلبات التفاوض والخطوات التالية</b></div></li>
+  </ol>
+</div></section>
+
+<section id="intake"><div class="w">
+  <h2>أسئلة كل عرض</h2>
+  <p class="sub">أرسلها للوسيط أو المالك قبل أي اجتماع</p>
+  <ul class="l qs" id="qlist">
+    <li>السعر وماذا يشمل بالضبط: سنوي أم موسمي أم للوحدة، وهل يشمل ضريبة القيمة المضافة</li>
+    <li>المدة والتجديد وجدول الدفعات</li>
+    <li>من المالك ومن يوقع</li>
+    <li>التراخيص وتواريخ انتهائها</li>
+    <li>الاستخدام الحالي والإشغال والدخل مع إثبات</li>
+    <li>التكاليف: الخدمات والصيانة والموظفون والرسوم</li>
+    <li>الحالة والتجهيز المطلوب</li>
+    <li>حق التأجير من الباطن أو تغيير الاستخدام</li>
+    <li>لماذا يُعرض الآن، ومنذ متى وهو في السوق، وهل وصلت عروض أخرى</li>
+    <li>المرونة في السعر والمدة والدفعات</li>
+    <li>أي ديون أو نزاعات أو مستأجرين قائمين</li>
+  </ul>
+  <button class="btn" id="cp">انسخ الأسئلة لواتساب</button>
+</div></section>
+
+<section><div class="w">
+  <p class="note">كُن تدرس الفرص وتهيكلها وتشغلها. لا تقدم استشارة استثمارية مرخصة ولا تجمع أموالاً من الجمهور، وأي استثمار جماعي يتم عبر جهة مرخصة من هيئة السوق المالية. نعرض العوائد كسيناريوهات لا كوعود، وتُراجع النقاط النظامية والضريبية مع محامٍ ومحاسب قبل التوقيع.</p>
+</div></section>
+
+<footer><div class="w">حصانة كُن · الإصدار الأول · ديسمبر 2026 · KON Unlimited<br>Any challenge...Any way...Anywhere…We'll be there</div></footer>
+
+<script>
+const S=[["اقرأ الإنسان قبل الصفقة",10],["الحقيقة قبل الحماس",15],["الطلب قبل الريال",20],["الأرقام تحت الضغط",20],["هيكل يحمي رأس المال",15],["عين لا تنام",5],["المخرج قبل المدخل",15]];
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const sc=document.getElementById("sc");
+let h="";S.forEach(([n,w],i)=>{h+=`<div class="row"><label for="s${i}">${n}<small>الوزن ${ar(w)}</small></label><output id="o${i}">٥</output><input type="range" id="s${i}" min="0" max="10" value="5"></div>`});
+h+=`<label class="chk"><input type="checkbox" id="red">يوجد خط أحمر واحد على الأقل</label><div class="result"><div class="big" id="tot">٥٠</div><div class="verdict"><b id="vd"></b><span id="vs"></span></div></div>`;
+sc.innerHTML=h;
+function calc(){let t=0;S.forEach(([n,w],i)=>{const v=+document.getElementById("s"+i).value;document.getElementById("o"+i).textContent=ar(v);t+=v/10*w});t=Math.round(t);if(document.getElementById("red").checked)t=Math.min(t,49);
+document.getElementById("tot").textContent=ar(t);let v,s,c;
+if(t>=80){v="جوهرة";s="ندخل بالشروط المكتوبة";c="var(--green)"}else if(t>=65){v="قوية";s="ندخل بعد تحقق الشروط المحددة";c="var(--brass)"}else if(t>=50){v="تحتاج هيكلة";s="ليس كما عُرضت، نعيد تصميم الهيكل أو السعر";c="var(--amber)"}else{v="نعتذر";s="نبتعد، أو نعمل كوسيط أو مستشار دون رأس مال";c="var(--red)"}
+const vd=document.getElementById("vd");vd.textContent=v;vd.style.color=c;document.getElementById("vs").textContent=s}
+sc.addEventListener("input",calc);calc();
+document.getElementById("cp").onclick=async e=>{const t="أسئلة قبل دراسة العرض:\n"+[...document.querySelectorAll("#qlist li")].map((l,i)=>(i+1)+". "+l.textContent).join("\n");try{await navigator.clipboard.writeText(t);e.target.textContent="تم النسخ"}catch{location.href="https://wa.me/?text="+encodeURIComponent(t)}};
+</script>
+<script>window.KX={"kind": "gyro", "accent": "#c3a265", "primary": "#efe9dd", "tint": "#5f8f86", "reveal": "section .card,section h2,.imm,.step,.plan,.row,details", "k3d": "kon3d.js"}</script><script id="kx-js">!function(){"use strict";var e=Object.assign({hero:"header.hero,.hero,header,.top",kind:"gyro",k3d:"kon3d.js",reveal:".card,.c,.mod,.phase,.gap,.rule,.tbl,.tw,.price,.layer,.auto,.stat,.note,section h2,.sec-h"},window.KX||{}),t=matchMedia("(prefers-reduced-motion: reduce)").matches,n=function(e,t){return(t||document).querySelector(e)}(e.hero);if(n){n.classList.add("kx-bphero");var r=document.createElement("div");r.className="kx-bp3d",r.dataset.kon3d=e.kind,r.dataset.shadow="0",e.zoom&&(r.dataset.zoom=e.zoom),r.dataset.accent=e.accent||"#C09956",r.dataset.primary=e.primary||"#efe7d8",r.dataset.tint=e.tint||"#5E8C7A";var a=n.firstElementChild&&/wrap|^w$/.test(n.firstElementChild.className)&&matchMedia("(max-width:959px)").matches?n.firstElementChild:n;a.insertBefore(r,a.firstChild);var o=document.createElement("script");o.src=e.k3d,o.async=!0,document.head.appendChild(o)}var s=document.createElement("div");s.className="kx-prog",document.body.appendChild(s);var c=!1;function i(){c=!1;var e=document.documentElement.scrollHeight-innerHeight;s.style.transform="scaleX("+(e>0?Math.min(scrollY/e,1):0)+")"}if(addEventListener("scroll",function(){c||(c=!0,requestAnimationFrame(i))},{passive:!0}),"IntersectionObserver"in window&&!t){var d=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("kx-vis"),d.unobserve(e.target))})},{rootMargin:"0px 0px -6% 0px",threshold:.05}),l=innerHeight,m=0,u=null;(function(e,t){return[].slice.call((t||document).querySelectorAll(e))})(e.reveal).forEach(function(e){e.closest(".kx-bphero")||e.closest(".kx-rv")||e.getBoundingClientRect().top<.95*l||(e.parentNode!==u&&(u=e.parentNode,m=0),e.style.setProperty("--i",Math.min(m++,5)),e.classList.add("kx-rv"),d.observe(e))})}document.documentElement.classList.add("kx-load"),setTimeout(function(){document.documentElement.classList.remove("kx-load")},1800)}();
+</script></body>
+</html>
