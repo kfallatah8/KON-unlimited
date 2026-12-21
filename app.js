@@ -78,10 +78,10 @@ function initMap() {
         'sat-hi': { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, minzoom: 16, maxzoom: 19 },
       },
       projection: { type: 'globe' },
-      sky: { 'sky-color': '#0b2b31', 'horizon-color': '#0f3a3e', 'fog-color': '#06181b', 'sky-horizon-blend': .6, 'horizon-fog-blend': .7, 'fog-ground-blend': .55, 'atmosphere-blend': .6 },
+      sky: { 'sky-color': '#6f9fd0', 'horizon-color': '#e9dcc4', 'fog-color': '#e2d3b8', 'sky-horizon-blend': .75, 'horizon-fog-blend': .6, 'fog-ground-blend': .35, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 10, 1, 13, .35] },
       layers: [
-        { id: 'bg', type: 'background', paint: { 'background-color': '#081d21' } },
-        { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': -0.18, 'raster-brightness-max': 0.86, 'raster-contrast': 0.06, 'raster-fade-duration': 250 } },
+        { id: 'bg', type: 'background', paint: { 'background-color': '#b9a98a' } },
+        { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': -0.06, 'raster-brightness-max': 0.96, 'raster-contrast': 0.1, 'raster-fade-duration': 250 } },
         { id: 'sat-hi', type: 'raster', source: 'sat-hi', minzoom: 16.5, layout: { visibility: 'none' }, paint: { 'raster-saturation': -0.1, 'raster-brightness-max': 0.95, 'raster-fade-duration': 150 } },
       ],
     },
@@ -100,8 +100,8 @@ function initMap() {
     map.addSource('pl', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addSource('draw', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
 
-    map.addLayer({ id: 'ground', type: 'fill', source: 'boundary', paint: { 'fill-color': '#0a1e22', 'fill-opacity': 0.38 } });
-    map.addLayer({ id: 'streets', type: 'fill', source: 'streets', paint: { 'fill-color': ['case', ['>=', ['get', 'w'], 30], '#2f3a3d', '#263134'], 'fill-opacity': 0.9 } });
+    map.addLayer({ id: 'ground', type: 'fill', source: 'boundary', paint: { 'fill-color': '#1a1c1a', 'fill-opacity': 0.22 } });
+    map.addLayer({ id: 'streets', type: 'fill', source: 'streets', paint: { 'fill-color': ['case', ['>=', ['get', 'w'], 30], '#34383a', '#2c3032'], 'fill-opacity': 0.94 } });
     map.addLayer({ id: 'streets-edge', type: 'line', source: 'streets', paint: { 'line-color': 'rgba(233,244,242,.18)', 'line-width': 0.6, 'line-dasharray': [3, 3] } });
     map.addLayer({ id: 'svc', type: 'fill-extrusion', source: 'services', paint: { 'fill-extrusion-color': ['match', ['get', 'type'], 'park', '#2f8a57', 'mosque', '#bfae80', 'school', '#4f7fb8', '#888'], 'fill-extrusion-height': ['match', ['get', 'type'], 'park', 0.5, 1.2], 'fill-extrusion-opacity': 0.92 } });
     // raw land + planner layers (below plots)
@@ -116,10 +116,11 @@ function initMap() {
     map.addLayer({ id: 'draw-pt', type: 'circle', source: 'draw', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': 5, 'circle-color': '#EAD9AE', 'circle-stroke-color': '#041215', 'circle-stroke-width': 2 } });
 
     map.addLayer({ id: 'plots', type: 'fill-extrusion', source: 'plots', paint: {
-      'fill-extrusion-color': colorExpr(), 'fill-extrusion-opacity': 0.84, 'fill-extrusion-vertical-gradient': true,
-      'fill-extrusion-height': ['case', ['boolean', ['feature-state', 'sel'], false], 2.6, ['boolean', ['feature-state', 'hover'], false], 1.3, ['boolean', ['feature-state', 'dim'], false], 0.12, 0.45] } });
-    map.addLayer({ id: 'plots-line', type: 'line', source: 'plots', paint: { 'line-color': ['match', ['get', 'status'], 'available', 'rgba(168,245,234,.75)', 'reserved', 'rgba(234,217,174,.7)', 'rgba(233,244,242,.22)'], 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 0.3, 18, 1.2] } });
-    map.addLayer({ id: 'sel-line', type: 'line', source: 'plots', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#5FE3D2', 'line-width': 3, 'line-blur': 0.5 } });
+      'fill-extrusion-color': colorExpr(), 'fill-extrusion-opacity': 0.7, 'fill-extrusion-vertical-gradient': false,
+      'fill-extrusion-height': ['case', ['boolean', ['feature-state', 'sel'], false], 1.4, ['boolean', ['feature-state', 'hover'], false], 0.7, ['boolean', ['feature-state', 'dim'], false], 0.05, 0.18] } });
+    map.addLayer({ id: 'plots-line', type: 'line', source: 'plots', paint: { 'line-color': ['match', ['get', 'status'], 'available', 'rgba(214,250,243,.9)', 'reserved', 'rgba(244,228,186,.85)', 'rgba(240,244,242,.4)'], 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 0.4, 18, 1.5] } });
+    map.addLayer({ id: 'sel-line', type: 'line', source: 'plots', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#fff6d8', 'line-width': 3.2, 'line-blur': 0.4 } });
+    map.addLayer({ id: 'sel-glow', type: 'line', source: 'plots', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#f0d796', 'line-width': 12, 'line-blur': 10, 'line-opacity': 0.75 } }, 'sel-line');
     map.addLayer({ id: 'env', type: 'fill-extrusion', source: 'env', filter: ['==', ['get', 'id'], ''], paint: {
       'fill-extrusion-color': ['case', ['>', ['get', 'b'], 0], '#EAD9AE', '#E9F4F2'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-opacity': 0.82 } });
     map.addLayer({ id: 'plot-no', type: 'symbol', source: 'plots', minzoom: 16.8, layout: { 'text-field': ['get', 'id'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 16.8, 9, 19, 13], 'text-allow-overlap': false, 'text-pitch-alignment': 'map', 'text-rotation-alignment': 'map' }, paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(1,13,15,.75)', 'text-halo-width': 1.2 } });
@@ -166,7 +167,7 @@ function colorExpr() {
     case 'demand': base = ['interpolate', ['linear'], ['get', 'views'], 40, '#0b4f53', 160, '#12A596', 280, '#D6C08F', 400, '#E58C7A']; break;
     default: base = ['match', ['get', 'status'], 'available', COL.teal, 'reserved', COL.gold, COL.sold];
   }
-  return ['case', ['boolean', ['feature-state', 'sel'], false], '#5FE3D2', ['boolean', ['feature-state', 'match'], false], '#EAD9AE', ['boolean', ['feature-state', 'dim'], false], COL.dim, base];
+  return ['case', ['boolean', ['feature-state', 'sel'], false], '#F3DC9B', ['boolean', ['feature-state', 'match'], false], '#EAD9AE', ['boolean', ['feature-state', 'dim'], false], COL.dim, base];
 }
 function refreshColors() {
   const ready = A.map && A.map.getLayer('plots');
@@ -258,7 +259,7 @@ function flyBounds(pts, o = {}) { // fit a ring into the free map area (works wi
   const z = Math.min(o.maxZoom || 18.5, Math.log2(40075016.686 * Math.cos(lat * Math.PI / 180) / (512 * mpp)));
   m.flyTo({ center: [(x0 + x1) / 2, lat], zoom: z, pitch: o.pitch || 0, bearing: o.bearing || 0, padding: pad, duration: o.duration == null ? 1400 : o.duration, essential: true });
 }
-function padding() { return IS_MOBILE() ? { top: 90, bottom: A.sheet === 'peek' ? 170 : innerHeight * 0.52, left: 30, right: 30 } : { top: 110, bottom: 90, right: 460, left: 140 }; }
+function padding() { return IS_MOBILE() ? { top: 96, bottom: A.sheet === 'peek' ? 280 : innerHeight * 0.57, left: 64, right: 24 } : { top: 110, bottom: 90, right: 460, left: 140 }; }
 
 /* ---------- selection / routing ---------- */
 function select(id, o = {}) {
@@ -266,7 +267,7 @@ function select(id, o = {}) {
   const map = A.map;
   if (A.selected) map.setFeatureState({ source: 'plots', id: A.byId[A.selected].fid }, { sel: false });
   A.selected = id; map.setFeatureState({ source: 'plots', id: p.fid }, { sel: true });
-  map.setFilter('sel-line', ['==', ['get', 'id'], id]);
+  map.setFilter('sel-line', ['==', ['get', 'id'], id]); map.setFilter('sel-glow', ['==', ['get', 'id'], id]);
   if (!A.build) map.setFilter('env', ['==', ['get', 'id'], id]);
   stopSpin();
   const z = Math.max(map.getZoom(), 17.4);
@@ -278,7 +279,7 @@ function select(id, o = {}) {
 function deselect() {
   if (!A.selected) return; const p = A.byId[A.selected];
   A.map.setFeatureState({ source: 'plots', id: p.fid }, { sel: false });
-  A.map.setFilter('sel-line', ['==', ['get', 'id'], '']); if (!A.build) A.map.setFilter('env', ['==', ['get', 'id'], '']);
+  A.map.setFilter('sel-line', ['==', ['get', 'id'], '']); A.map.setFilter('sel-glow', ['==', ['get', 'id'], '']); if (!A.build) A.map.setFilter('env', ['==', ['get', 'id'], '']);
   A.selected = null; history.replaceState(null, '', location.pathname); render();
 }
 function route(first) {
@@ -307,7 +308,7 @@ function setSheet(s) { const p = $('#panel'); p.classList.remove('full', 'peek')
 
 /* ---------- render ---------- */
 function setTab(t) {
-  stopSpin(); const from = A.tab; A.tab = t; if (t !== 'explore' && A.selected) { const p = A.byId[A.selected]; A.map.setFeatureState({ source: 'plots', id: p.fid }, { sel: false }); A.map.setFilter('sel-line', ['==', ['get', 'id'], '']); if (!A.build) A.map.setFilter('env', ['==', ['get', 'id'], '']); A.selected = null; }
+  stopSpin(); const from = A.tab; A.tab = t; if (t !== 'explore' && A.selected) { const p = A.byId[A.selected]; A.map.setFeatureState({ source: 'plots', id: p.fid }, { sel: false }); A.map.setFilter('sel-line', ['==', ['get', 'id'], '']); A.map.setFilter('sel-glow', ['==', ['get', 'id'], '']); if (!A.build) A.map.setFilter('env', ['==', ['get', 'id'], '']); A.selected = null; }
   if (t !== 'raw' && window.Planner) Planner.leave();
   if (t !== 'owner' && window.PlanIn) PlanIn.leave();
   if (t !== 'mine' && window.Sketch) Sketch.leave(); else if (t === 'mine' && window.Sketch) Sketch.enter();
