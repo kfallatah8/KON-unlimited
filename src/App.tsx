@@ -1,6 +1,6 @@
 import { lazy, startTransition, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { KonInnovations } from './components/Philosophy'
-import { ClearBrief, ClearLike, ClearSigns, ClearWhat, ClearHow, ClearExample, ClearFaq } from './components/Clear'
+import { ClearModel, ClearSigns, ClearHow, ClearSectors, ClearExample, ClearWays, ClearFaq } from './components/Clear'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContent } from './content/useContent'
@@ -28,7 +28,6 @@ import { EDITION } from './edition'
 import { COAL_GEM } from './liveGem'
 import type { DoorId } from './content/launch'
 import { RevealFinale, RevealFounder, RevealWork, useRv } from './components/RevealHome'
-import { Offer as KonOffer } from './components/Offer'
 import { KonMark } from './components/KonMark'
 import { SafeBoundary } from './components/SafeBoundary'
 import { posthogLogger } from './lib/posthog'
@@ -1197,20 +1196,18 @@ export default function App() {
         ) : (
           <>
             <RevealHero />
-            {/* kon-clear: the home explains KON in plain steps before anything poetic */}
-            <ClearBrief />
-            <ClearLike />
+            {/* kon-explain round 2: one story for a stranger, from what KON is to how to start */}
+            <ClearModel />
             {staged && (
               <>
                 <ClearSigns />
-                <ClearWhat />
                 <ClearHow />
+                <ClearSectors />
                 <ClearExample />
-                <RevealDoors />
                 <RevealWork />
                 <KonInnovations />
+                <ClearWays />
                 <Team />
-                <KonOffer />
                 <RevealFounder />
                 <ClearFaq />
                 <Start />

@@ -156,7 +156,7 @@ export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
               <span className="rv-t2">{r.title[1]}</span>
             </h1>
             <p className="rv-sub">{r.sub}</p>
-            <a href="#brief" className="cl-cue">{r.scroll}<i aria-hidden="true" /></a>
+            <a href="#model" className="cl-cue">{r.scroll}<i aria-hidden="true" /></a>
           </div>
         </div>
       </section>
@@ -176,7 +176,7 @@ export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
             <p className="rv-sub">{r.sub}</p>
           </div>
         </div>
-        <a href="#brief" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
+        <a href="#model" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
       </section>
     )
   }
@@ -197,7 +197,7 @@ export function RevealHeroView({ r }: { r: RevealCopy['hero'] }) {
           <Hint r={r} />
         </div>
       </div>
-      <a href="#brief" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
+      <a href="#model" className="rv-cue" aria-label={r.scroll}><span aria-hidden="true">{r.scroll}</span><i aria-hidden="true" /></a>
     </section>
   )
 }

@@ -95,10 +95,10 @@ export interface LaunchCopy {
 }
 
 const ar: LaunchCopy = {
-  doorsK: clear.ar.doors.k,
+  doorsK: clear.ar.sectors.k,
   mindK: 'القراءة النفسية',
-  doorsTitle: clear.ar.doors.title,
-  doorsLede: clear.ar.doors.lede,
+  doorsTitle: clear.ar.sectors.title,
+  doorsLede: clear.ar.sectors.lede,
   doorsNav: 'الحلول',
   nav: clear.ar.nav,
   more: [
@@ -967,10 +967,10 @@ const ar: LaunchCopy = {
 }
 
 const en: LaunchCopy = {
-  doorsK: clear.en.doors.k,
+  doorsK: clear.en.sectors.k,
   mindK: 'The human reading',
-  doorsTitle: clear.en.doors.title,
-  doorsLede: clear.en.doors.lede,
+  doorsTitle: clear.en.sectors.title,
+  doorsLede: clear.en.sectors.lede,
   doorsNav: 'Solutions',
   nav: clear.en.nav,
   more: [
