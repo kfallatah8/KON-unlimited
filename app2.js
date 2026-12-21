@@ -25,7 +25,7 @@ function sw(d){const ttl=d.t||'';return `السلام عليكم، معك خال
 لو سألوا عن الموضوع: جهزنا له قراءة مختصرة عن ${d.g=='hotel'?'حجوزات الشركات والفعاليات':d.g=='inv'?'فرص مدروسة تناسب محفظتهم':'مبيعات المشاريع'} وأبي خمس دقايق منه أو أرسلها على إيميله
 لو مو موجود: ممكن رقم تحويلته المباشرة أو إيميله؟ وأي وقت أنسب أتصل فيه؟`}
 function ivr(d){const t=d.pt;return t=='unified'?'رقم موحد: انتظر بدون ما تضغط شي لين يرد موظف أو اختار خدمة العملاء ثم اطلب التحويل على إدارة '+(d.p=='marketing'?'التسويق':'المبيعات')+'. اذا عرفت التحويلة اكتبها مباشرة أول ما يبدأ الترحيب':t=='switchboard'?'سنترال: اطلب الشخص بالاسم والمنصب. اذا ردت الرسالة الآلية اضغط 0 أو انتظر للبدالة':t=='tollfree'?'الرقم المجاني يروح لخدمة العملاء. اطلب منهم رقم المقر أو تحويلك على إدارة المبيعات':t=='mobile'?'جوال: ارسل واتساب قصير أول ثم اتصل بعد ساعة':''}
-function emails(d){if(!d.web||!/^[A-Za-z]/.test(d.ne||d.n))return [];const dom=String(d.web).replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];const nm=(d.ne||d.n).toLowerCase().replace(/[^a-z\s]/g,'').trim().split(/\s+/);if(nm.length<2)return [];const f=nm[0],l=nm[nm.length-1];return [`${f}.${l}@${dom}`,`${f[0]}${l}@${dom}`,`${f}@${dom}`]}
+function emails(d){return []} // guessed name-pattern emails removed 2026-12-20: only emails published by the company itself may be shown
 /* ---------- الأكثر احتياج ---------- */
 function pitchS(x,d){const p=x.pr[0]||{};return `السلام عليكم${d?' أستاذ '+first(d.n):''}، معك خالد عبدالرحمن من كُن أنليميتد
 لاحظنا إن ${p.n?'مشروع '+p.n+(p.d?' في '+p.d:''):'مشاريعكم'} معروض من ${p.age||x.age} شهر و${x.pct}% من الوحدات متاحة رغم ${num(x.views)} مشاهدة على سكني
