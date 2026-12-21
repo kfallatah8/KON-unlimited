@@ -354,6 +354,37 @@ html.ar .sp-t{font:700 16px/1.4 "El Messiri";letter-spacing:0}
 .socrow.now .n{text-shadow:0 0 16px var(--glow)}
 .socrow.now a{border-color:var(--glow);box-shadow:0 0 22px -4px var(--glow)}
 @media(max-width:600px){.sp{right:12px;left:12px;width:auto;bottom:max(12px,env(safe-area-inset-bottom))}html[dir=rtl] .sp{left:12px}}
+
+/* old-album world v8: grain, KON mark, chaos pillars, page viewer */
+#soc-bg .socgl{z-index:1}
+#soc-bg .grain{position:absolute;inset:-50%;z-index:2;background:url(/junior/soc/grain.webp);opacity:.07;mix-blend-mode:overlay;animation:grain 1.4s steps(6) infinite;pointer-events:none}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
+.konmark{direction:ltr;display:block;margin:4px auto 12px;font:400 clamp(42px,5.4vw,60px)/1 "Bebas Neue";letter-spacing:.22em;padding-left:.22em;background:linear-gradient(180deg,#f0fffc 0%,#9ff3e6 28%,#35bcae 50%,#0f6c64 66%,#6fe0cf 84%,#c9fbf3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #2fb5a866) drop-shadow(0 2px 1px #000a)}
+.hint.h2{margin-top:-8px}
+.chaos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(14px,1.8vw,22px);max-width:1040px;margin:36px auto 0}
+.chaos article{position:relative;text-align:start;padding:26px 24px 26px;border-radius:20px;background:linear-gradient(160deg,#16211fe8,#080e10ee 55%,#0b1a19ee);border:1px solid #ffffff1a;box-shadow:inset 0 1px 0 #ffffff1f,0 30px 60px -40px #000;-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);transition:opacity 1.6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),filter 1.6s ease,border-color .6s}
+.chaos article:nth-child(2){transition-delay:.08s}.chaos article:nth-child(3){transition-delay:.16s}.chaos article:nth-child(4){transition-delay:.24s}
+.chaos article.in:hover{transform:translateY(-5px);border-color:#62dccb55;transition-delay:0s}
+.chaos .no{font:400 15px/1 "Bebas Neue";letter-spacing:.22em;color:var(--glow);text-shadow:0 0 14px #2fb5a8aa}
+.chaos h3{margin:14px 0 10px;font:400 clamp(26px,2.5vw,31px)/1.05 "Bebas Neue";letter-spacing:.06em;color:var(--ink)}
+html.ar .chaos h3{font:700 clamp(21px,2.1vw,25px)/1.45 "El Messiri",serif;letter-spacing:0}
+.chaos p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.75}
+.strike{text-align:center;margin:48px 0 0;font:700 clamp(32px,4.6vw,56px)/1.3 "Dancing Script",cursive;color:#dfe9ec}
+html.ar .strike{font:700 clamp(30px,4.2vw,50px)/1.6 Amiri,serif}
+.strike s{position:relative;text-decoration:none;color:#8d9ca2}
+.strike s::after{content:"";position:absolute;left:-6%;right:-6%;top:54%;height:.08em;background:#c2393f;border-radius:3px;transform:rotate(-4deg) scaleX(0);transform-origin:left center;transition:transform .9s .7s cubic-bezier(.6,0,.2,1)}
+html.ar .strike s::after{transform-origin:right center}
+.strike.in s::after{transform:rotate(-4deg) scaleX(1)}
+.strike em{font-style:normal;padding:0 .1em;background:linear-gradient(180deg,#f0fffc,#4fcfbf 60%,#137a71);-webkit-background-clip:text;background-clip:text;color:transparent}
+.socnote{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:clamp(16px,4vw,40px);background:radial-gradient(ellipse at 50% 45%,#0a1214d0,#020405f5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.socnote.open{opacity:1;visibility:visible;transition:opacity .45s ease}
+.socnote figure{margin:0;width:min(88vw,80svh,780px);transform:rotate(var(--tilt,0deg)) scale(.9) translateY(18px);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.socnote.open figure{transform:rotate(var(--tilt,0deg)) scale(1) translateY(0)}
+.socnote img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:3px;box-shadow:0 50px 100px -30px #000,0 0 0 1px #ffffff14}
+.socnote figcaption{margin-top:16px;text-align:center;color:var(--mute);font:500 14px/1.5 Manrope,Tajawal,sans-serif;letter-spacing:.05em}
+.socnote .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font:300 26px/1 Manrope,sans-serif;cursor:pointer}
+.socnote .x:hover{border-color:var(--glow);box-shadow:0 0 22px -4px var(--glow)}
+@media(prefers-reduced-motion:reduce){#soc-bg .grain{animation:none}.socnote figure,.strike s::after{transition:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -381,7 +412,7 @@ html.ar .sp-t{font:700 16px/1.4 "El Messiri";letter-spacing:0}
 <div id="sky" aria-hidden="true"></div>
 <div id="gems" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div id="soc-bg" aria-hidden="true"><div class="room silver"></div><div class="room real"></div><div class="lamp"></div><div class="veil"></div></div>
+<div id="soc-bg" aria-hidden="true"><div class="room silver"></div><div class="room real"></div><div class="lamp"></div><div class="veil"></div><div class="grain"></div></div>
 
 <header class="bar">
  <a class="brand" href="#top">JUNIOR</a>
@@ -588,8 +619,10 @@ html.ar .sp-t{font:700 16px/1.4 "El Messiri";letter-spacing:0}
   <p class="htitle" style="text-shadow:0 0 22px #2fb5a8aa">JUNIOR · 5 YEARS</p>
   <h1 class="steel">SOURCE<br>OF CHAOS</h1>
   <p class="soc-ar">منبع الفوضى</p>
+  <div class="konmark" aria-label="KON">KON</div>
   <div class="adv" aria-label="Parental advisory: explicit content"><span>PARENTAL</span><b>ADVISORY</b><span>EXPLICIT CONTENT</span></div>
   <p class="hint"><i></i><span class="en">Move over the room. The real one is under the steel.</span><span class="ar">مرّر على الغرفة.. الحقيقية تحت الحديد.</span></p>
+  <p class="hint h2"><i></i><span class="en">Tap or click a floating page to read it.</span><span class="ar">دوس على أي ورقة طايرة واقرا إيش فيها.</span></p>
   <div class="btns">
    <a class="btn p" href="https://www.youtube.com/playlist?list=PLScAq_E38FC4" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg><span class="en">Play the album</span><span class="ar">شغّل الألبوم</span></a>
    <a class="btn" href="#soc-tracks"><span class="en">The tracks</span><span class="ar">الأغاني</span></a>
@@ -604,9 +637,22 @@ html.ar .sp-t{font:700 16px/1.4 "El Messiri";letter-spacing:0}
   <p class="mute rv"><span class="en">Fourteen tracks, a single, and the first chapter of a road that leads to the promise.</span><span class="ar">أربعتعش أغنية وسنقل، وأول فصل في طريق يوصل للوعد.</span></p>
  </div>
 </section>
+<section class="band" id="soc-chaos">
+ <div class="wrap">
+  <p class="kicker"><span class="en">II · What the chaos is</span><span class="ar">٢ · إيش هي الفوضى</span></p>
+  <h2 class="rv"><span class="en">Organized chaos<span class="hand">inside and out</span></span><span class="ar">فوضى مرتّبة<span class="hand">جوّا وبرّا</span></span></h2>
+  <div class="chaos">
+   <article class="rv"><span class="no">01</span><h3><span class="en">The noise inside</span><span class="ar">الدوشة اللي جوّا</span></h3><p><span class="en">Doubt, pressure and a head that never goes quiet. The album is the work of putting it in order.</span><span class="ar">شك وضغط وراس ما يسكت أبدًا. الألبوم هو شغل ترتيب هادي الفوضى.</span></p></article>
+   <article class="rv"><span class="no">02</span><h3><span class="en">The noise outside</span><span class="ar">الدوشة اللي برّا</span></h3><p><span class="en">Voices telling you who to be, and low standards they like to call realistic.</span><span class="ar">أصوات تقولك مين تكون، وسقف واطي يحبّوا يسمّوه واقعي.</span></p></article>
+   <article class="rv"><span class="no">03</span><h3><span class="en">Dreams with no ceiling</span><span class="ar">أحلام بلا سقف</span></h3><p><span class="en">Call them delusional. They are the only plan that ever felt like his own.</span><span class="ar">سمّوها جنون. هي الخطة الوحيدة اللي حسّها حقّته من جد.</span></p></article>
+   <article class="rv"><span class="no">04</span><h3><span class="en">Still himself</span><span class="ar">زي ما هو</span></h3><p><span class="en">The fear of not making it is real. Becoming someone else to make it would be worse.</span><span class="ar">الخوف إنه ما يوصل حقيقي. بس إنه يصير واحد غيره عشان يوصل، أسوأ.</span></p></article>
+  </div>
+  <p class="strike rv"><span class="en">be <s>realistic</s> <em>limitless</em></span><span class="ar">كون <s>واقعي</s> <em>حالم</em></span></p>
+ </div>
+</section>
 <section class="band" id="soc-tracks">
  <div class="wrap">
-  <p class="kicker"><span class="en">II · Track by track</span><span class="ar">٢ · أغنية أغنية</span></p>
+  <p class="kicker"><span class="en">III · Track by track</span><span class="ar">٣ · أغنية أغنية</span></p>
   <h2 class="rv"><span class="en">Fourteen tracks<span class="hand">and one more</span></span><span class="ar">أربعتعش أغنية<span class="hand">وحدة زيادة</span></span></h2>
   <div class="soclist">
 <div class="socrow rv"><span class="n">01</span><span><b><span class="en">KING OF THE AFRO</span><span class="ar">ملك الأفرو</span></b><small>2:49</small></span><span class="e" title="Explicit">E</span><a href="https://www.youtube.com/watch?v=wjJoItkYUJw&amp;list=PLScAq_E38FC4" target="_blank" rel="noopener" aria-label="Play King of the Afro on YouTube"><svg><use href="#i-play"/></svg></a></div>
@@ -1053,94 +1099,239 @@ if(reduce)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:tr
 }
 </script>
 <script>
-/* Old-album mode: silver objects from the room float through the steel air */
+/* Old-album world «organized chaos»: silk, crumpled lyric pages, notebooks, pens and pieces of the silver room
+   loop in slow orbits in the side gutters, so the words stay clear. Touch pushes them, a tap opens a page. */
 (()=>{const H=document.documentElement,host=document.getElementById('soc-bg');
 if(!host||!window.THREE)return;
-const T=THREE,reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let R,scene,cam,key,lamp,items=[],ok=false,running=false,last=0,t0=0,born=0,px=0,py=0,tx=0,ty=0,W=0,Hh=0;
-/* value noise */
+const T=THREE,reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches,MOB=innerWidth<720,SFX=MOB?'-s':'';
+let R,scene,cam,key,lamp,items=[],ok=false,running=false,last=0,t0=0,born=0,px=0,py=0,tx=0,ty=0,W=0,Hh=0,
+ pIn=false,pX=0,pY=0,flow=0,lastSY=scrollY,hovered=null,lastRay=0,maxAniso=1;
 const hash=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
-const sm=t=>t*t*(3-2*t);
+const sm=t=>t*t*(3-2*t),L=(a,b,t)=>a+(b-a)*t;
 const vn=(x,y,z)=>{const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=sm(x-xi),yf=sm(y-yi),zf=sm(z-zi);
- const L=(a,b,t)=>a+(b-a)*t;
  return L(L(L(hash(xi,yi,zi),hash(xi+1,yi,zi),xf),L(hash(xi,yi+1,zi),hash(xi+1,yi+1,zi),xf),yf),
           L(L(hash(xi,yi,zi+1),hash(xi+1,yi,zi+1),xf),L(hash(xi,yi+1,zi+1),hash(xi+1,yi+1,zi+1),xf),yf),zf)*2-1};
-const fbm=(x,y,z,o)=>{let a=0,f=1,w=.5;for(let i=0;i<o;i++){a+=w*vn(x*f,y*f,z*f);f*=2.1;w*=.5}return a};
+const fbm=(x,y,z,o)=>{let a=0,f=1,w=.5;for(let i=0;i<o;i++){a+=w*vn(x*f,y*f,z*f);f*=2.07;w*=.5}return a};
 const v=new T.Vector3();
-/* crumpled foil: faceted, so every fold catches light */
-function foil(seed,det){const g=new T.SphereGeometry(1,det>3?120:80,det>3?84:56);const p=g.attributes.position;
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=fbm(v.x*1.6+seed,v.y*1.6,v.z*1.6,4);const c=Math.abs(fbm(v.x*3.3,v.y*3.3+seed,v.z*3.3,3));
-  const k=1-Math.abs(fbm(v.x*6+seed,v.y*6,v.z*6,2));v.multiplyScalar(1+.32*n-.2*c-.05*k*k);v.y*=.82;p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
-/* a shirt-like sheet, wrinkled and folded */
-function cloth(seed){const g=new T.PlaneGeometry(2.2,1.6,70,52);const p=g.attributes.position;
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const z=.42*fbm(v.x*1.1+seed,v.y*1.1,seed,4)+.09*Math.sin(v.x*7+fbm(v.x,v.y,seed,2)*5)+ .25*Math.sin(v.y*1.6+seed);
-  p.setXYZ(i,v.x,v.y,z-.22*v.x*v.x)}g.computeVertexNormals();return g}
-/* puffy pillow: rounded box with soft wrinkles */
-function pillow(){const g=new T.SphereGeometry(1,72,48);const p=g.attributes.position;
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const b=x=>Math.sign(x)*Math.pow(Math.abs(x),.55);
-  let x=b(v.x)*1.35,y=b(v.y)*.42,z=b(v.z)*.95;const w=1+.06*fbm(v.x*3,v.y*3,v.z*3,3);
-  y*=1-.35*Math.max(Math.abs(v.x),Math.abs(v.z))**3;p.setXYZ(i,x*w,y*w,z*w)}g.computeVertexNormals();return g}
-function can(){const o=new T.Group();const body=new T.CylinderGeometry(.42,.42,1.05,64,1,true);
- const dent=body.attributes.position;for(let i=0;i<dent.count;i++){v.fromBufferAttribute(dent,i);const k=1-.08*Math.max(0,fbm(v.x*2,v.y*2,v.z*2,2));dent.setXYZ(i,v.x*k,v.y,v.z*k)}body.computeVertexNormals();
- o.add(new T.Mesh(body));const rim=new T.TorusGeometry(.42,.035,12,64);
- [.525,-.525].forEach(y=>{const m=new T.Mesh(rim);m.rotation.x=Math.PI/2;m.position.y=y;o.add(m)});
- const lid=new T.Mesh(new T.CircleGeometry(.41,48));lid.rotation.x=Math.PI/2;lid.position.y=-.5;o.add(lid);return o}
+/* ---------- textures ---------- */
+const TL=new T.TextureLoader(),texCache={};
+function tex(u,o={}){if(texCache[u+JSON.stringify(o)])return texCache[u+JSON.stringify(o)];
+ const t=TL.load(u,()=>{if(ok&&!running)draw()});t.encoding=o.lin?T.LinearEncoding:T.sRGBEncoding;t.anisotropy=maxAniso;
+ if(o.rot){t.center.set(.5,.5);t.rotation=o.rot}if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(o.rep,o.rep)}
+ return texCache[u+JSON.stringify(o)]=t}
+/* ---------- materials ---------- */
+let M={};
+function mats(){
+ M.metal=new T.MeshStandardMaterial({color:0xe9edf0,metalness:1,roughness:.17,envMapIntensity:1.25,side:T.DoubleSide});
+ M.brushed=new T.MeshStandardMaterial({color:0xd5dbdf,metalness:1,roughness:.32,envMapIntensity:1.1});
+ M.paper=(k,flat)=>new T.MeshStandardMaterial({map:tex('/junior/soc/note-'+k+SFX+'.webp'),color:0xe2ded6,roughness:.93,metalness:0,envMapIntensity:.32,flatShading:!!flat,side:T.DoubleSide});
+ M.silkSilver=new T.MeshPhysicalMaterial({color:0x5a666b,roughness:.4,metalness:.1,sheen:.75,sheenRoughness:.38,sheenColor:new T.Color(0xc9d6dc),envMapIntensity:.4,side:T.DoubleSide});
+ M.silkTeal=new T.MeshPhysicalMaterial({color:0x08302c,roughness:.46,metalness:.05,sheen:.7,sheenRoughness:.42,sheenColor:new T.Color(0x26a493),envMapIntensity:.28,side:T.DoubleSide});
+ M.leather=new T.MeshStandardMaterial({map:tex('/junior/soc/notebook.webp'),bumpMap:tex('/junior/soc/notebook.webp',{lin:1}),bumpScale:.012,roughness:.62,metalness:0,envMapIntensity:.35});
+ M.pagesSide=new T.MeshStandardMaterial({map:tex('/junior/soc/pages.webp',{rot:Math.PI/2}),roughness:.95,envMapIntensity:.3});
+ M.pagesTop=new T.MeshStandardMaterial({map:tex('/junior/soc/pages.webp'),roughness:.95,envMapIntensity:.5});
+ M.band=new T.MeshStandardMaterial({color:0x101416,roughness:.5,metalness:.1});
+ M.lacquer=new T.MeshPhysicalMaterial({color:0x07100f,roughness:.3,metalness:.1,clearcoat:.8,clearcoatRoughness:.08,envMapIntensity:.45});
+ M.tealLacquer=new T.MeshPhysicalMaterial({color:0x0a4540,roughness:.32,metalness:.15,clearcoat:.8,clearcoatRoughness:.1,envMapIntensity:.42});
+ M.graphitePaint=new T.MeshPhysicalMaterial({color:0x22282c,roughness:.42,metalness:.2,clearcoat:.5,clearcoatRoughness:.2,envMapIntensity:.4});
+ M.wood=new T.MeshStandardMaterial({color:0xc89b70,roughness:.78,metalness:0,envMapIntensity:.4});
+ M.lead=new T.MeshStandardMaterial({color:0x26282a,roughness:.35,metalness:.55});
+ M.eraser=new T.MeshStandardMaterial({color:0x8f8582,roughness:.92,envMapIntensity:.4});
+}
+/* ---------- geometry ---------- */
+function crumple(seed,seg,amt){const g=new T.SphereGeometry(1,seg[0],seg[1]);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);
+  const a=fbm(v.x*1.3+seed,v.y*1.3,v.z*1.3,3),c=Math.abs(fbm(v.x*3.1,v.y*3.1+seed,v.z*3.1,3)),d=Math.abs(vn(v.x*7.5+seed,v.y*7.5,v.z*7.5));
+  v.multiplyScalar(1+amt[0]*a-amt[1]*c-amt[2]*d);v.y*=.86;p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
+/* a page that was folded in four, opened again, and curls at one corner */
+/* a crumpled page: big flat facets and sharp creases, like real paper */
+function paperBall(seed){const g=new T.IcosahedronGeometry(1,MOB?3:4);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=v.clone().normalize();
+  const a=fbm(n.x*1.1+seed,n.y*1.1,n.z*1.1,2),c=Math.abs(fbm(n.x*2.3,n.y*2.3+seed,n.z*2.3,2)),d=Math.abs(vn(n.x*4.6+seed,n.y*4.6,n.z*4.6));
+  n.multiplyScalar(1+.24*a-.3*c-.1*d);n.y*=.9;p.setXYZ(i,n.x,n.y,n.z)}g.computeVertexNormals();return g}
+function sheet(seed,sx,sy){const w=1.15,h=1.45,g=new T.PlaneGeometry(w,h,sx,sy);const p=g.attributes.position,uv=g.attributes.uv;
+ const fx=(hash(seed,1,1)-.5)*.2,fy=(hash(seed,2,2)-.5)*.3,a1=.12+hash(seed,3,3)*.1,a2=.08+hash(seed,4,4)*.08;
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);
+  let z=a1*Math.abs(v.x-fx)-a2*Math.abs(v.y-fy)+.035*fbm(v.x*3+seed,v.y*3,seed,3)-.012*Math.abs(vn(v.x*9,v.y*9,seed));
+  const c=Math.max(0,(v.x/w*2+v.y/h*2-1.1));z+=.22*c*c;p.setZ(i,z);
+  uv.setX(i,.1+.8*uv.getX(i))}
+ g.computeVertexNormals();g.userData.base=Float32Array.from(p.array);return g}
+function ribbon(seg){const g=new T.PlaneGeometry(4.2,.78,seg[0],seg[1]);g.userData.base=Float32Array.from(g.attributes.position.array);return g}
+function scarf(seg){const g=new T.PlaneGeometry(2.1,2.1,seg,seg);g.userData.base=Float32Array.from(g.attributes.position.array);return g}
+function mesh(g,m){return new T.Mesh(g,m)}
+function notebook(){const o=new T.Group(),W=1.06,Hb=1.44,D=.17;
+ const blk=new T.BoxGeometry(W-.04,Hb-.05,D-.04);o.add(mesh(blk,[M.pagesSide,M.pagesSide,M.pagesTop,M.pagesTop,M.pagesTop,M.pagesTop]));
+ const cov=new T.BoxGeometry(W,Hb,.024,1,1,1);[D/2-.012,-D/2+.012].forEach((z,i)=>{const c=mesh(cov,M.leather);c.position.z=z;if(i)c.rotation.y=Math.PI;o.add(c)});
+ const sp=mesh(new T.CylinderGeometry(D/2,D/2,Hb,24,1,true,Math.PI,Math.PI),M.leather);sp.position.x=-W/2;o.add(sp);
+ const band=mesh(new T.BoxGeometry(.04,Hb+.012,D+.012),M.band);band.position.x=W/2-.16;o.add(band);
+ const rib=new T.CatmullRomCurve3([[-.3,-Hb/2+.02,0],[-.28,-Hb/2-.25,.03],[-.2,-Hb/2-.5,-.02],[-.24,-Hb/2-.7,.04]].map(a=>new T.Vector3(...a)));
+ const rb=mesh(new T.TubeGeometry(rib,40,.018,8),M.silkTeal);rb.scale.z=.35;o.add(rb);return o}
+function openBook(){const o=new T.Group(),pw=1.12,ph=1.44;
+ const page=(k,s)=>{const g=new T.PlaneGeometry(pw,ph,36,2);g.translate(pw/2,0,0);const p=g.attributes.position,uv=g.attributes.uv;
+  for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,.16*Math.max(0,Math.sin(Math.PI*Math.min(1,Math.max(0,x)/pw*1.15)))**.6+.02-.04*(x/pw));if(s<0)uv.setX(i,1-uv.getX(i));uv.setX(i,.1+.8*uv.getX(i))}
+  g.computeVertexNormals();const m=mesh(g,M.paper(k));if(s<0){m.scale.x=-1}return m};
+ o.add(page('c',1),page('a',-1));
+ const cv=mesh(new T.BoxGeometry(pw*2+.1,ph+.06,.03),M.leather);cv.position.z=-.03;o.add(cv);
+ o.rotation.x=-.5;return o}
+function pencil(mat){const o=new T.Group();
+ o.add(mesh(new T.CylinderGeometry(.075,.075,1.7,6),mat));
+ const f=mesh(new T.CylinderGeometry(.079,.079,.17,32),M.brushed);f.position.y=.935;o.add(f);
+ [.88,.935,.99].forEach(y=>{const r=mesh(new T.TorusGeometry(.079,.008,8,32),M.brushed);r.rotation.x=Math.PI/2;r.position.y=y;o.add(r)});
+ const e=mesh(new T.CylinderGeometry(.07,.072,.13,32),M.eraser);e.position.y=1.08;o.add(e);
+ const w=mesh(new T.CylinderGeometry(.075,.018,.3,6),M.wood);w.position.y=-1;o.add(w);
+ const l=mesh(new T.CylinderGeometry(.018,.002,.07,16),M.lead);l.position.y=-1.185;o.add(l);return o}
+function pen(){const o=new T.Group(),prof=[[0,-.78],[.045,-.74],[.062,-.62],[.07,-.5],[.074,.3],[.07,.34],[0,.36]].map(a=>new T.Vector2(a[0],a[1]));
+ o.add(mesh(new T.LatheGeometry(prof,56),M.tealLacquer));
+ const cap=mesh(new T.CylinderGeometry(.084,.08,.78,56),M.lacquer);cap.position.y=.72;o.add(cap);
+ const fin=mesh(new T.SphereGeometry(.084,32,16,0,Math.PI*2,0,Math.PI/2),M.lacquer);fin.position.y=1.11;fin.scale.y=.5;o.add(fin);
+ [.34,.39].forEach(y=>{const r=mesh(new T.TorusGeometry(.083,.011,10,48),M.metal);r.rotation.x=Math.PI/2;r.position.y=y;o.add(r)});
+ const clip=mesh(new T.BoxGeometry(.034,.56,.026),M.metal);clip.position.set(0,.8,.105);o.add(clip);
+ const cb=mesh(new T.SphereGeometry(.026,16,10),M.metal);cb.position.set(0,.53,.11);o.add(cb);
+ const nib=mesh(new T.ConeGeometry(.046,.26,32,1,true),M.metal);nib.rotation.x=Math.PI;nib.scale.z=.45;nib.position.y=-.9;o.add(nib);return o}
 function hook(){const c=new T.CatmullRomCurve3([[0,1.5,0],[0,.4,0],[0,-.35,0],[.12,-.72,0],[.48,-.86,0],[.8,-.62,0],[.84,-.25,0],[.66,-.02,0]].map(a=>new T.Vector3(...a)));
- const o=new T.Group();o.add(new T.Mesh(new T.TubeGeometry(c,120,.09,20,false)));
- const cap=new T.Mesh(new T.SphereGeometry(.09,20,14));cap.position.set(.66,-.02,0);o.add(cap);
- const plate=new T.Mesh(new T.CylinderGeometry(.2,.2,.06,40));plate.position.y=1.5;o.add(plate);return o}
-function glasses(){const o=new T.Group(),r=new T.TorusGeometry(.34,.035,14,64);
- [-.42,.42].forEach(x=>{const m=new T.Mesh(r);m.position.x=x;o.add(m)});
- const br=new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(new T.Vector3(-.1,.06,0),new T.Vector3(0,.16,0),new T.Vector3(.1,.06,0)),16,.025,8));o.add(br);
- [-1,1].forEach(s=>{const a=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(.76*s,.05,0),new T.Vector3(.8*s,.05,-.6),new T.Vector3(.78*s,-.12,-.95)]),24,.025,8));o.add(a)});return o}
-function card(){const g=new T.BoxGeometry(1,.7,.02,24,16,1);const p=g.attributes.position;
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);p.setZ(i,v.z+.12*Math.sin(v.x*2.4)+.05*fbm(v.x*3,v.y*3,1,2))}g.computeVertexNormals();return g}
+ const o=new T.Group();o.add(mesh(new T.TubeGeometry(c,140,.09,24,false),M.metal));
+ const cap=mesh(new T.SphereGeometry(.09,24,16),M.metal);cap.position.set(.66,-.02,0);o.add(cap);
+ const plate=mesh(new T.CylinderGeometry(.2,.2,.06,48),M.metal);plate.position.y=1.5;o.add(plate);return o}
+function glasses(){const o=new T.Group(),r=new T.TorusGeometry(.34,.035,16,72);
+ [-.42,.42].forEach(x=>{const m=mesh(r,M.metal);m.position.x=x;o.add(m)});
+ o.add(mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(new T.Vector3(-.1,.06,0),new T.Vector3(0,.16,0),new T.Vector3(.1,.06,0)),16,.025,8),M.metal));
+ [-1,1].forEach(s=>o.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(.76*s,.05,0),new T.Vector3(.8*s,.05,-.6),new T.Vector3(.78*s,-.12,-.95)]),24,.025,8),M.metal)));return o}
+/* ---------- living surfaces (silk + paper) ---------- */
+function animRibbon(g,t,ph){const b=g.userData.base,p=g.attributes.position.array;
+ for(let i=0;i<p.length;i+=3){const x=b[i],y=b[i+1];const a=1.25*Math.sin(x*.85+t*.42+ph)+.35*Math.sin(x*2.1-t*.6);
+  const c=Math.cos(a),s=Math.sin(a);p[i]=x+.04*Math.sin(t*.5+x);p[i+1]=y*c+.28*Math.sin(x*.9+t*.33+ph);p[i+2]=y*s+.34*Math.sin(x*1.15-t*.5+ph)+.06*Math.sin(x*4+t*1.1)}
+ g.attributes.position.needsUpdate=true;g.computeVertexNormals()}
+function animScarf(g,t,ph){const b=g.userData.base,p=g.attributes.position.array;
+ for(let i=0;i<p.length;i+=3){const x=b[i],y=b[i+1],r=Math.hypot(x,y);
+  p[i]=x*(1-.06*Math.sin(t*.4+ph));p[i+1]=y;
+  p[i+2]=.22*Math.sin(x*2.2+t*.8+ph)+.18*Math.sin(y*2.6-t*.62)+.1*Math.sin((x+y)*4.3+t*1.15)-.16*r*r+.05*Math.sin(r*7-t*1.3)}
+ g.attributes.position.needsUpdate=true;g.computeVertexNormals()}
+function animSheet(g,t,ph){const b=g.userData.base,p=g.attributes.position.array;
+ for(let i=0;i<p.length;i+=3){const x=b[i],y=b[i+1];p[i+2]=b[i+2]+.045*Math.sin(x*2.6+t*1.05+ph)*(y+.75)+.02*Math.sin(y*3.1-t*.8)}
+ g.attributes.position.needsUpdate=true;g.computeVertexNormals()}
+/* ---------- scene ---------- */
 function init(){
  try{R=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){return false}
- const mob=innerWidth<720;
- R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.5:1.75));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+ maxAniso=Math.min(8,R.capabilities.getMaxAnisotropy());
+ R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.6:1.75));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.94;
+ R.physicallyCorrectLights=false;
  R.domElement.className='socgl';R.domElement.setAttribute('aria-hidden','true');host.appendChild(R.domElement);
- scene=new T.Scene();cam=new T.PerspectiveCamera(35,1,.1,60);cam.position.z=12;
- const mat=new T.MeshStandardMaterial({color:0xe9edf0,metalness:1,roughness:.16,envMapIntensity:1.25,side:T.DoubleSide});
+ scene=new T.Scene();scene.fog=new T.Fog(0x141b1e,13,31);
+ cam=new T.PerspectiveCamera(35,1,.1,60);cam.position.z=12;
  const pm=new T.PMREMGenerator(R);
- new T.TextureLoader().load('/junior/soc/room-silver.webp',tex=>{tex.mapping=T.EquirectangularReflectionMapping;tex.encoding=T.sRGBEncoding;
-  const env=pm.fromEquirectangular(tex).texture;scene.environment=env;tex.dispose();pm.dispose();if(!running)draw()});
- scene.add(new T.HemisphereLight(0xdfe8ee,0x0a1214,.6));
- key=new T.DirectionalLight(0xffffff,2.2);key.position.set(-4,6,8);scene.add(key);
- lamp=new T.PointLight(0x8ff3e2,6,14,1.6);lamp.position.set(0,0,5);scene.add(lamp);
- const make=[()=>new T.Mesh(foil(1.3,4)),()=>new T.Mesh(cloth(2.1)),()=>can(),()=>new T.Mesh(foil(7.7,4)),()=>hook(),()=>new T.Mesh(pillow()),
-  ()=>glasses(),()=>new T.Mesh(foil(4.2,3)),()=>new T.Mesh(card()),()=>new T.Mesh(cloth(5.5)),()=>new T.Mesh(foil(9.1,4))];
- const sizes=[.62,.62,.7,.5,.62,.6,.7,.38,.56,.5,.42];
- const n=mob?5:make.length;
- for(let i=0;i<n;i++){const o=make[i]();o.traverse(m=>{if(m.isMesh)m.material=mat});
-  const it={o,s:sizes[i]*(mob?.8:1),z:-5+((i*37)%9),side:i%2?1:-1,sp:.16+((i*13)%7)*.03,
-   rv:new T.Vector3((hash(i,1,2)-.5)*.5,(hash(i,3,4)-.5)*.6,(hash(i,5,6)-.5)*.4),ph:hash(i,7,8)*6.28,y:0,x:0};
-  o.rotation.set(hash(i,9,1)*6,hash(i,2,9)*6,hash(i,4,4)*6);scene.add(o);items.push(it)}
+ new T.TextureLoader().load('/junior/soc/room-silver.webp',t=>{t.mapping=T.EquirectangularReflectionMapping;t.encoding=T.sRGBEncoding;
+  scene.environment=pm.fromEquirectangular(t).texture;t.dispose();pm.dispose();if(!running)draw()});
+ scene.add(new T.HemisphereLight(0xe3ecf0,0x0a1214,.42));
+ key=new T.DirectionalLight(0xfff8f0,1.3);key.position.set(-4,6,8);scene.add(key);
+ const rim=new T.DirectionalLight(0xbff5ee,.5);rim.position.set(5,-2,-6);scene.add(rim);
+ lamp=new T.PointLight(0x8ff3e2,2.2,14,1.8);lamp.position.set(0,0,5);scene.add(lamp);
+ mats();
+ const hiS=MOB?[72,52]:[120,88],rib=MOB?[96,10]:[170,18],sc=MOB?40:68,shS=MOB?[22,28]:[40,52];
+ /* kind: what it is, lane: -1 left, 1 right, 0 deep back, note: which page opens */
+ const defs=[
+  {k:'ribbon',m:M.silkSilver,s:.62,lane:-1},
+  {k:'ball',note:'a',s:.48,lane:1},
+  {k:'sheet',note:'b',s:1.05,lane:-1},
+  {k:'pen',s:.72,lane:1},
+  {k:'notebook',note:'b',s:.82,lane:-1},
+  {k:'foil',s:.5,lane:1},
+  {k:'ball',note:'c',s:.42,lane:-1},
+  {k:'pencil',m:'graphite',s:.62,lane:1},
+  {k:'scarf',m:M.silkTeal,s:.6,lane:1,mob:0},
+  {k:'sheet',note:'c',s:.95,lane:1,mob:0},
+  {k:'pencil',m:'teal',s:.58,lane:-1,mob:0},
+  {k:'open',note:'a',s:.66,lane:1,mob:0},
+  {k:'ball',note:'b',s:.4,lane:1,mob:0},
+  {k:'hook',s:.46,lane:-1,mob:0},
+  {k:'glasses',s:.62,lane:-1,mob:0},
+  {k:'ribbon',m:M.silkTeal,s:.58,lane:1,mob:0},
+  {k:'sheet',note:'a',s:.9,lane:-1,mob:0},
+  {k:'foil',s:.36,lane:0},{k:'ball',note:'a',s:.34,lane:0,mob:0},{k:'pencil',m:'graphite',s:.5,lane:0,mob:0}];
+ const list=defs.filter(d=>!MOB||d.mob!==0);
+ const perLane={'-1':0,'1':0,'0':0},count={'-1':list.filter(d=>d.lane===-1).length,'1':list.filter(d=>d.lane===1).length,'0':list.filter(d=>d.lane===0).length};
+ list.forEach((d,i)=>{let o,anim=null,g;
+  switch(d.k){
+   case'ribbon':g=ribbon(rib);o=mesh(g,d.m);anim=animRibbon;break;
+   case'scarf':g=scarf(sc);o=mesh(g,d.m);anim=animScarf;break;
+   case'sheet':g=sheet(i+1,shS[0],shS[1]);o=mesh(g,M.paper(d.note));anim=animSheet;break;
+   case'ball':o=mesh(paperBall(i*1.7+.3),M.paper(d.note,1));break;
+   case'foil':o=mesh(crumple(i*2.3+1.1,hiS,[.34,.22,.05]),M.metal);break;
+   case'notebook':o=notebook();break;case'open':o=openBook();break;
+   case'pen':o=pen();break;case'pencil':o=pencil(d.m==='teal'?M.tealLacquer:M.graphitePaint);break;
+   case'hook':o=hook();break;case'glasses':o=glasses();break}
+  const ln=String(d.lane),k=perLane[ln]++;
+  const it={o,g,anim,kind:d.k,note:d.note||null,s:d.s*(MOB?.78:1),lane:d.lane,
+   th:(k/count[ln])*Math.PI*2+hash(i,1,7)*.5,w:(d.lane?1:.6)*(2*Math.PI/(78+hash(i,4,2)*30)),
+   zb:d.lane?(-2.2+hash(i,2,3)*3.2):(-11+hash(i,3,1)*3),ph:hash(i,7,8)*6.28,
+   rv:new T.Vector3((hash(i,1,2)-.5)*.34,(hash(i,3,4)-.5)*.42,(hash(i,5,6)-.5)*.28),
+   off:new T.Vector2(),vel:new T.Vector2(),spin:new T.Vector3(),hov:0};
+  o.rotation.set(hash(i,9,1)*6,hash(i,2,9)*6,hash(i,4,4)*6);o.traverse(m=>{if(m.isMesh)m.userData.it=it});scene.add(o);items.push(it)});
  size();addEventListener('resize',size,{passive:true});
- addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
- items.forEach((it,i)=>place(it,true,i));return true}
+ addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;pX=e.clientX;pY=e.clientY;pIn=true;
+  if(performance.now()-lastRay>70){lastRay=performance.now();hoverAt(e)}},{passive:true});
+ addEventListener('pointerdown',e=>{pX=e.clientX;pY=e.clientY;pIn=true},{passive:true});
+ document.addEventListener('pointerleave',()=>{pIn=false},{passive:true});
+ addEventListener('click',onClick);
+ return true}
 function vh(z){return Math.tan(T.MathUtils.degToRad(17.5))*(12-z)}
-function place(it,first,i){const h=vh(it.z),w=h*cam.aspect,mob=innerWidth<720;
- /* keep objects in the side gutters so the words stay clear */
- const inner=mob?.78:.44,u=inner+(1-inner)*hash(i||it.ph,it.z,performance.now()%97);
- it.x=it.side*w*Math.min(u,1.05);it.y=first?(-h+2*h*((i*.37)%1)):-h-1.6;it.o.position.set(it.x,it.y,it.z)}
 function size(){W=host.clientWidth||innerWidth;Hh=host.clientHeight||innerHeight;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix()}
 function draw(){R.render(scene,cam)}
+/* where an item sits on its loop: an oval in its own gutter, rising on the outer edge, sinking on the inner edge */
+function lanePos(it,t,out){const mob=innerWidth<720;
+ if(!it.lane){const h=vh(it.zb),w=h*cam.aspect,span=w*2.6,x=((it.th/(Math.PI*2))*span%span+span)%span-span/2;
+  return out.set(x,h*.45*Math.sin(it.th*1.7+it.ph)+h*.1,it.zb)}
+ const zc=it.zb,h=vh(zc),w=h*cam.aspect,gx=mob?1.0:.74,rx=w*(mob?.12:.19),ry=h*1.32;
+ const c=Math.cos(it.th),s=Math.sin(it.th);
+ return out.set(it.lane*(w*gx+rx*c),ry*s,zc+1.3*c)}
+const tmp=new T.Vector3(),ray=new T.Raycaster(),ndc=new T.Vector2(),plane=new T.Plane(new T.Vector3(0,0,1),0),hit=new T.Vector3();
 function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;const t=(now-t0)/1000;
- px+=(tx-px)*.04;py+=(ty-py)*.04;cam.position.x=px*1.2;cam.position.y=-py*.8;cam.lookAt(0,0,0);
- lamp.position.set(px*14,-py*9,5);
- const grow=Math.min(1,(now-born)/1400),e=1-Math.pow(1-grow,3),sc=scrollY*.0016;
- items.forEach((it,i)=>{const h=vh(it.z);it.y+=it.sp*dt;
-  if(it.y-sc*(1+it.z*.08)>h+1.8){it.side*=-1;place(it,false,i+t)}
-  it.o.position.set(it.x+Math.sin(t*.35+it.ph)*.25,it.y-sc*(1+it.z*.08)+Math.sin(t*.6+it.ph)*.12,it.z);
-  it.o.rotation.x+=it.rv.x*dt;it.o.rotation.y+=it.rv.y*dt;it.o.rotation.z+=it.rv.z*dt;it.o.scale.setScalar(it.s*e)});
- draw()}
+ px+=(tx-px)*.035;py+=(ty-py)*.035;cam.position.x=px*1.1;cam.position.y=-py*.7;cam.lookAt(0,0,0);
+ lamp.position.set(px*15,-py*10,5);
+ /* scrolling pushes the stream along, then it settles back to its own pace */
+ const dy=scrollY-lastSY;lastSY=scrollY;flow+=(Math.max(-60,Math.min(60,dy))*.0011-flow)*.08;
+ const grow=Math.min(1,(now-born)/1800),e=1-Math.pow(1-grow,3);
+ if(pIn){ndc.set(pX/innerWidth*2-1,-(pY/innerHeight)*2+1);ray.setFromCamera(ndc,cam)}
+ items.forEach((it,i)=>{
+  it.th+=it.w*dt*(1-.75*it.hov)+flow*(it.lane?1:.4);
+  lanePos(it,t,tmp);
+  const nx=.38*fbm(t*.05+i*3.1,i,.5,2),ny=.34*fbm(i,t*.05+i*1.7,1.5,2);
+  /* the cursor or finger pushes things gently aside */
+  if(pIn&&it.lane){plane.constant=-tmp.z;if(ray.ray.intersectPlane(plane,hit)){const dx=tmp.x+it.off.x-hit.x,dy2=tmp.y+it.off.y-hit.y,dd=Math.hypot(dx,dy2),rad=1.9;
+   if(dd<rad&&dd>1e-3){const f=(1-dd/rad)**2*9;it.vel.x+=dx/dd*f*dt;it.vel.y+=dy2/dd*f*dt;it.spin.x+=dy2/dd*f*dt*.5;it.spin.y-=dx/dd*f*dt*.5}}}
+  it.vel.x+=(-1.4*it.off.x-1.6*it.vel.x)*dt;it.vel.y+=(-1.4*it.off.y-1.6*it.vel.y)*dt;it.off.x+=it.vel.x*dt;it.off.y+=it.vel.y*dt;
+  it.spin.multiplyScalar(Math.pow(.35,dt));
+  it.o.position.set(tmp.x+nx+it.off.x,tmp.y+ny+it.off.y,tmp.z);
+  const slow=1-.8*it.hov;
+  it.o.rotation.x+=(it.rv.x*slow+it.spin.x)*dt;it.o.rotation.y+=(it.rv.y*slow+it.spin.y)*dt;it.o.rotation.z+=it.rv.z*slow*dt;
+  it.hov+=((hovered===it?1:0)-it.hov)*Math.min(1,dt*6);
+  const br=1+.025*Math.sin(t*.7+it.ph);it.o.scale.setScalar(it.s*e*br*(1+.1*it.hov));
+  if(it.anim&&(!MOB||(i+frameN)%2===0))it.anim(it.g,t,it.ph)});
+ frameN++;draw()}
+let frameN=0;
+function pick(cx,cy){ndc.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
+ const hits=ray.intersectObjects(items.filter(it=>it.note&&it.lane).map(it=>it.o),true);return hits.length?hits[0].object.userData.it:null}
+const interactive=el=>el&&el.closest&&el.closest('a,button,input,select,textarea,label,summary,[role=button],.sp,.socrow,.btns,.adv,nav,header');
+function hoverAt(e){if(!ok||!H.classList.contains('soc')||interactive(e.target)){setHover(null);return}setHover(pick(e.clientX,e.clientY))}
+function setHover(it){if(hovered===it)return;hovered=it;document.body.style.cursor=it?'pointer':''}
+function onClick(e){if(!ok||!H.classList.contains('soc')||interactive(e.target))return;const it=pick(e.clientX,e.clientY);if(it)openNote(it.note)}
+/* ---------- the page viewer ---------- */
+const CAP={a:['From the notebook · draft 3','من الدفتر · المسودة الثالثة'],b:['From the notebook · the Arabic page','من الدفتر · صفحة الفوضى'],c:['Sketches · the room is the mind','اسكتشات · الغرفة هي العقل']};
+let box;
+function openNote(k){if(!box){box=document.createElement('div');box.className='socnote';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+  box.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="x" aria-label="Close">×</button>';document.body.appendChild(box);
+  box.addEventListener('click',ev=>{if(ev.target===box||ev.target.closest('.x'))closeNote()});
+  addEventListener('keydown',ev=>{if(ev.key==='Escape')closeNote()})}
+ const ar=H.classList.contains('ar');box.querySelector('img').src='/junior/soc/note-'+k+'.webp';box.querySelector('img').alt=CAP[k][ar?1:0];
+ box.querySelector('figcaption').textContent=CAP[k][ar?1:0];box.style.setProperty('--tilt',((Math.random()-.5)*3).toFixed(2)+'deg');
+ box.classList.add('open');box.querySelector('.x').focus({preventScroll:true})}
+function closeNote(){if(box)box.classList.remove('open')}
+/* ---------- run only in the old-album view, only while visible ---------- */
 function loop(now){if(!running)return;frame(now);requestAnimationFrame(loop)}
 function start(){if(!ok){ok=init();if(!ok)return}
- born=performance.now();R.domElement.classList.add('on');
- if(reduceM){last=born;t0=born;frame(born+1400);return}
- if(!running){running=true;last=performance.now();if(!t0)t0=last;requestAnimationFrame(loop)}}
-function stop(){running=false;if(R)R.domElement.classList.remove('on')}
+ if(running)return;born=performance.now();R.domElement.classList.add('on');
+ if(reduceM){last=born;t0=born;frame(born+1800);return}
+ {running=true;last=performance.now();lastSY=scrollY;if(!t0)t0=last;requestAnimationFrame(loop)}}
+function stop(){running=false;setHover(null);closeNote();if(R)R.domElement.classList.remove('on')}
 const sync=()=>{H.classList.contains('soc')&&!document.hidden?start():stop()};
 new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
 document.addEventListener('visibilitychange',sync);
