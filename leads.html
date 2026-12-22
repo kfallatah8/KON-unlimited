@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>عملاء حملة المستثمرين</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EEE4;--paper:#FBF8F2;--ink:#12171A;--mute:#5F5A51;--brass:#A07A43;--line:rgba(18,23,26,.14)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;font-size:15px;line-height:1.6;padding:18px}
+h1{font-size:22px;font-weight:600}h2{font-size:17px;font-weight:600;margin:26px 0 10px}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+input,select,button,textarea{font-family:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink)}
+button{cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--paper);font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-weight:500;color:var(--mute)}
+td input{width:80px;padding:4px 6px}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px}
+.card b{font-size:16px}.card .m{color:var(--mute);font-size:13.5px}.card .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:0 8px;font-size:12.5px;margin:2px 0 0 4px}
+.k{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}.k div{background:var(--paper);border:1px solid var(--line);padding:10px 14px;border-radius:6px}.k b{display:block;font-size:22px}
+#gate{max-width:340px;margin:12vh auto;text-align:center}#gate input{width:100%;margin:12px 0;font-size:18px;text-align:center}
+a{color:var(--ink)}
+</style></head><body>
+<div id="gate"><h1>عملاء حملة المستثمرين</h1><input id="key" type="password" placeholder="رمز الدخول" autocomplete="current-password"><button id="go" style="width:100%">دخول</button><p id="ge" style="color:#9B2C2C;margin-top:8px"></p></div>
+<div id="app" hidden>
+<div class="top"><h1>عملاء حملة المستثمرين</h1><div><button id="ref">تحديث</button> <button id="csv" style="background:transparent;color:var(--ink)">CSV</button></div></div>
+<div class="k" id="kpi"></div>
+<h2>أداء كل مجموعة إعلانية</h2>
+<p style="color:var(--mute);font-size:13.5px;margin-bottom:8px">اكتبوا الصرف بالريال من مدير الإعلانات وتحسب التكلفة تلقائيا والصرف يحفظ في هذا الجهاز فقط</p>
+<div class="scroll"><table id="sum"></table></div>
+<h2>العملاء</h2>
+<div class="cards" id="list"></div>
+</div>
+<script>
+const ST=[['new','جديد'],['contacted','تم التواصل'],['qualified','مؤهل'],['booked','حجز الجلسة'],['showed','حضر'],['study','سلمت الدراسة'],['paid','دفع'],['lost','غير مناسب']];
+const SETS=['M1','M2','M3','M4','M5','M6','M7','M8','L1','L2','L3','L4','L5','S1','S2','S3','X1','X2','G1','G2'];
+let key=localStorage.kq||'',data=[];const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){const r=await fetch('/api/leads',{headers:{'x-key':key}});if(r.status===401){$('#ge').textContent='الرمز غير صحيح';$('#gate').hidden=false;$('#app').hidden=true;return}
+ const j=await r.json();data=j.leads||[];localStorage.kq=key;$('#gate').hidden=true;$('#app').hidden=false;render()}
+$('#go').onclick=()=>{key=$('#key').value.trim();load()};$('#key').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};$('#ref').onclick=load;
+const set=l=>{const m=/content=([^&]+)/.exec(l.utm||'');return m?decodeURIComponent(m[1]).toUpperCase():'(مباشر)'};
+const src=l=>{const m=/source=([^&]+)/.exec(l.utm||'');return m?decodeURIComponent(m[1]):'-'};
+const rank=s=>ST.findIndex(x=>x[0]===(s||'new'));
+function render(){
+ const spend=JSON.parse(localStorage.kqs||'{}');const g={};
+ data.forEach(l=>{const k=set(l);g[k]=g[k]||{n:0,q:0,b:0,s:0,fee:0};const x=g[k];const r=rank(l.st&&l.st.status);x.n++;if(r>=2&&r<7)x.q++;if(r>=3&&r<7)x.b++;if(r>=4&&r<7)x.s++;x.fee+=+(l.st&&l.st.fee)||0});
+ const keys=[...new Set([...SETS,...Object.keys(g)])];const f=v=>v?Math.round(v).toLocaleString('en'):'-';
+ let T={sp:0,n:0,q:0,b:0,s:0,fee:0};
+ $('#sum').innerHTML='<tr><th>المجموعة</th><th>الصرف</th><th>عملاء</th><th>مؤهلون</th><th>حجوزات</th><th>حضور</th><th>تكلفة العميل</th><th>تكلفة المؤهل</th><th>تكلفة الحضور</th><th>أتعاب حددها العملاء</th></tr>'+keys.map(k=>{const x=g[k]||{n:0,q:0,b:0,s:0,fee:0},sp=+spend[k]||0;T.sp+=sp;T.n+=x.n;T.q+=x.q;T.b+=x.b;T.s+=x.s;T.fee+=x.fee;
+  return `<tr><td><b>${esc(k)}</b></td><td><input data-k="${esc(k)}" value="${sp||''}" inputmode="decimal"></td><td>${x.n}</td><td>${x.q}</td><td>${x.b}</td><td>${x.s}</td><td>${f(x.n&&sp/x.n)}</td><td>${f(x.q&&sp/x.q)}</td><td>${f(x.s&&sp/x.s)}</td><td>${f(x.fee)}</td></tr>`}).join('');
+ document.querySelectorAll('#sum input').forEach(i=>i.onchange=()=>{spend[i.dataset.k]=+i.value||0;localStorage.kqs=JSON.stringify(spend);render()});
+ $('#kpi').innerHTML=[['الصرف',f(T.sp)],['عملاء',T.n],['مؤهلون',T.q],['حضروا',T.s],['تكلفة المؤهل',f(T.q&&T.sp/T.q)],['تكلفة الحضور',f(T.s&&T.sp/T.s)],['العائد على الصرف',T.sp?(T.fee/T.sp).toFixed(1)+'x':'-']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+ $('#list').innerHTML=data.map(l=>{const s=l.st||{};const t=new Date(l.at).toLocaleString('en-GB',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'});
+  const ph=(l.phone||'').replace(/^0/,'966').replace(/^\+/,'');
+  return `<div class="card"><b>${esc(l.name)}</b> <span class="m">${esc(l.role)} ${l.org?'· '+esc(l.org):''}</span>
+  <div class="m">${t} · ${esc(src(l))} ${esc(set(l))} · زاوية ${esc((l.angle||'').toUpperCase())}${l.score!=null?' · مؤشر '+l.score+'/4':''}</div>
+  <div style="margin-top:6px">${[l.who,l.size,l.city].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${(l.assets||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+  <div style="margin-top:6px"><b style="font-size:14px">الهدف</b> ${esc((l.goals||[]).join(' و '))}${l.question?`<div class="m">${esc(l.question)}</div>`:''}</div>
+  <div class="m" style="margin-top:4px">الوقت المناسب ${esc(l.time||'-')} · <a href="tel:${esc(l.phone)}" dir="ltr">${esc(l.phone)}</a> · <a target="_blank" rel="noopener" href="https://wa.me/${esc(ph)}">واتساب</a>${l.email?` · <a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`:''}</div>
+  <div class="row"><select data-id="${esc(l.id)}">${ST.map(([v,n])=>`<option value="${v}" ${v===(s.status||'new')?'selected':''}>${n}</option>`).join('')}</select><input data-fee="${esc(l.id)}" placeholder="الأتعاب" value="${esc(s.fee||'')}" style="width:100px" inputmode="decimal"><input data-note="${esc(l.id)}" placeholder="ملاحظة" value="${esc(s.note||'')}" style="flex:1"><button data-save="${esc(l.id)}">حفظ</button></div></div>`}).join('')||'<p style="color:var(--mute)">لا يوجد عملاء بعد</p>';
+ document.querySelectorAll('[data-save]').forEach(b=>b.onclick=async()=>{const id=b.dataset.save;const body={id,status:document.querySelector(`select[data-id="${id}"]`).value,fee:document.querySelector(`[data-fee="${id}"]`).value,note:document.querySelector(`[data-note="${id}"]`).value};
+  b.textContent='...';const r=await fetch('/api/leads',{method:'POST',headers:{'x-key':key,'Content-Type':'application/json'},body:JSON.stringify(body)});b.textContent=r.ok?'تم':'خطأ';if(r.ok){const l=data.find(x=>x.id===id);l.st=(await r.json()).st;setTimeout(render,600)}})}
+$('#csv').onclick=()=>{const cols=['at','name','org','role','phone','email','who','size','city','assets','goals','question','time','score','angle','utm','status','fee','note'];
+ const rows=data.map(l=>cols.map(c=>{let v=c==='status'||c==='fee'||c==='note'?(l.st||{})[c]:l[c];if(Array.isArray(v))v=v.join(' | ');return '"'+String(v??'').replace(/"/g,'""')+'"'}).join(','));
+ const b=new Blob(['\ufeff'+cols.join(',')+'\n'+rows.join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kon-investor-leads.csv';a.click()};
+if(key)load();
+</script></body></html>
