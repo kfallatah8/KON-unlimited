@@ -167,6 +167,14 @@ function Who({ c }: { c: Copy }) {
   const w = c.who
   return (
     <Chapter n="01" id="who" q={w.q} ask={c.ask} title={w.title} lede={w.lede}>
+      <div className="pillars" data-r>
+        <p className="lab">{w.pillarsK}</p>
+        <ul>
+          {w.pillars.map((r, i) => (
+            <li key={i}><h3>{r.k}</h3><p>{r.b}</p></li>
+          ))}
+        </ul>
+      </div>
       <ol className="rows">
         {w.rows.map((r, i) => (
           <li key={i} data-r style={{ ['--i' as string]: i }}>
@@ -197,7 +205,7 @@ function Need({ c }: { c: Copy }) {
       </div>
       <div className="docs" data-r>
         <p className="lab">{n.docsK}</p>
-        <p className="docs-l">{n.docs.map((d, i) => <span key={i}>{d}</span>)}</p>
+        <ul className="docs-g">{n.docs.map((d, i) => <li key={i}><b>{d.k}</b><span>{d.b}</span></li>)}</ul>
       </div>
       <div className="out">
         <p className="lab" data-r>{n.forK}</p>
