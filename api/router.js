@@ -37,7 +37,7 @@ export default async function handler(req, res) {
   const M = req.method;
   const q = (k) => url.searchParams.get(k) || '';
   res.setHeader('access-control-allow-origin', '*');
-  res.setHeader('access-control-allow-headers', 'content-type, authorization, x-api-key, x-kon-key, x-kon-code, x-file-name');
+  res.setHeader('access-control-allow-headers', 'content-type, authorization, x-api-key, x-kon-key, x-kon-code, x-file-name, x-vault');
   res.setHeader('access-control-allow-methods', 'GET, POST, DELETE, OPTIONS');
   if (M === 'OPTIONS') { res.statusCode = 204; return res.end(); }
   try {
@@ -121,6 +121,22 @@ export default async function handler(req, res) {
     if (a === 'form' && b) {
       if (!c && M === 'GET') { const i = await C.formInfo(b); return send(res, 200, { title: i.title, intro: i.intro, askEmail: i.askEmail, ws: i.ws, pages: i.pages, roles: i.roles }); }
       if (c === 'start' && M === 'POST') return send(res, 200, await C.formStart(b, await json(req), req));
+    }
+
+    // ---- team contracts vault (shared code, KON workspace only) ----
+    if (a === 'vault') {
+      const V = await import('../lib/vault.js');
+      if (b === 'login' && M === 'POST') return send(res, 200, await V.login(await json(req), req));
+      const actor = await V.auth(req);
+      if (b === 'overview' && M === 'GET') return send(res, 200, await V.overview(actor));
+      if (b === 'send' && M === 'POST') return send(res, 201, await V.send(actor, await json(req), req));
+      if (b === 'env' && c && !d && M === 'GET') return send(res, 200, await V.envelope(actor, c));
+      if (b === 'env' && c && d === 'file' && M === 'GET') { const r = await V.file(actor, c, q('kind') === 'final' ? 'final' : 'original'); return sendPdf(res, r.buf, r.name, !q('dl')); }
+      if (b === 'env' && c && d === 'void' && M === 'POST') { const body = await json(req); return send(res, 200, await V.voidEnv(actor, c, body.reason, req)); }
+      if (b === 'tpl' && c && d === 'pdf' && M === 'GET') return sendPdf(res, await V.templatePdf(actor, c), 'template.pdf');
+      if (b === 'tpl' && c && d === 'form' && M === 'POST') return send(res, 200, await V.setForm(actor, c, await json(req)));
+      if (b === 'tpl' && !c && M === 'POST') return send(res, 201, await V.addTemplate(actor, await json(req)));
+      throw C.err(404, 'not found');
     }
 
     // ---- integration API (API key) ----

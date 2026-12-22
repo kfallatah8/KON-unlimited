@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E1A1C">
+<title>قسم العقود · كُن</title>
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(https://kon-sign.vercel.app/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(https://kon-sign.vercel.app/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(https://kon-sign.vercel.app/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(https://kon-sign.vercel.app/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#0E1A1C;--ink2:#2B3638;--mut:#6B7473;--line:#E6E0D3;--line2:#EFEAE0;--bg:#F6F3EC;--card:#fff;--brass:#B8965A;--acc:#12A596;--acc2:#0B6F65;--ok:#1E7F5C;--okbg:#E7F3EC;--warn:#A86B12;--warnbg:#FBF1DF;--bad:#A23B32;--badbg:#F8E7E4;--sh:0 1px 2px rgba(14,26,28,.04),0 8px 28px -14px rgba(14,26,28,.18)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Plex,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--acc2);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(90px + env(safe-area-inset-bottom))}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}.small{font-size:13px}
+/* lock */
+#lock{min-height:100svh;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 0%,#17302f 0%,#0E1A1C 60%);color:#fff;padding:24px}
+.lk{width:100%;max-width:380px;text-align:center}
+.lk .ic{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;background:rgba(184,150,90,.14);border:1px solid rgba(184,150,90,.4)}
+.lk h1{font-size:24px;margin:0 0 6px;font-weight:600}
+.lk p{margin:0 0 24px;color:#b9c4c2;font-size:14px}
+.who{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.who button{flex:1;border:1px solid rgba(255,255,255,.18);background:transparent;border-radius:12px;padding:10px 0;cursor:pointer;color:#dfe7e5}
+.who button.on{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0 18px;direction:ltr}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);transition:.15s}
+.dots i.f{background:var(--brass);border-color:var(--brass);transform:scale(1.1)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr;max-width:300px;margin:0 auto}
+.pad button{height:58px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);font-size:22px;color:#fff;cursor:pointer;transition:background .1s}
+.pad button:active{background:rgba(255,255,255,.16)}
+.pad .gh{background:transparent;border-color:transparent;font-size:14px;color:#b9c4c2}
+.err{min-height:22px;color:#f2b8b0;font-size:13.5px;margin-top:12px}
+/* app */
+#app{display:none}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hb{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.hb b{font-size:17px}.hb .sp{flex:1}
+.ib{border:1px solid var(--line);background:#fff;border-radius:11px;height:38px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.kpi b{display:block;font-size:24px;line-height:1.2}.kpi span{font-size:12.5px;color:var(--mut)}
+.tabs{display:flex;gap:4px;background:var(--line2);padding:4px;border-radius:13px;margin:6px 0 14px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 0;cursor:pointer;color:var(--mut);font-size:14px}
+.tabs button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:var(--sh)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#0E1A1C,#173533);color:#fff;border:0}
+.hero h2{margin:0 0 4px;font-size:18px}.hero p{margin:0 0 14px;color:#c4d0ce;font-size:14px}
+.hero .lnk{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:10px 12px;font-size:13px;word-break:break-all;margin-bottom:12px;direction:ltr;text-align:left}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.btn.gl{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+.btn.danger{color:var(--bad);border-color:#EBCFCB}
+.btn.f{flex:1}
+.btn:disabled{opacity:.5}
+.it{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line2);cursor:pointer}
+.it:last-child{border-bottom:0}
+.it .tx{flex:1;min-width:0}.it .t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .t2{font-size:12.5px;color:var(--mut)}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--line2);flex:none;font-weight:600;color:var(--acc2)}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--line2);color:var(--ink2);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.search{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;margin-bottom:10px;font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px;font-size:13px;cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+h3{font-size:15px;margin:18px 0 8px;color:var(--ink2)}
+/* sheet */
+#ov{position:fixed;inset:0;background:rgba(14,26,28,.45);z-index:20;display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:22px 22px 0 0;max-height:92svh;overflow:auto;padding:8px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:760px;margin:0 auto}
+#sheet.on{transform:none}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.fl{display:block;margin-bottom:12px}.fl span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px;font-weight:600}
+.in{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;outline:none}
+.in:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(18,165,150,.15)}
+.sg{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.ok-box{background:var(--okbg);border-radius:14px;padding:14px;margin:8px 0 14px;color:var(--ok)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:40;transition:.25s;font-size:14px}
+.toast.on{transform:translateX(-50%)}
+.qr{display:block;width:180px;height:180px;margin:6px auto 0;border-radius:12px;background:#fff;padding:8px}
+.lg{font-size:13px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.spin{width:22px;height:22px;border:2.5px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:rt .8s linear infinite;margin:30px auto}@keyframes rt{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<section id="lock">
+  <div class="lk">
+    <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8965A" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="#B8965A"/></svg></div>
+    <h1>قسم العقود</h1>
+    <p>خاص بالإدارة. اختر اسمك ثم أدخل الرمز</p>
+    <div class="who" id="who"></div>
+    <div class="dots" id="dots"></div>
+    <div class="pad" id="pad"></div>
+    <div class="err" id="err" role="alert"></div>
+  </div>
+</section>
+
+<section id="app">
+  <header><div class="hb">
+    <a class="ib" id="back" href="https://kon-playbook.vercel.app/" title="العودة إلى البلاي بوك">→ البلاي بوك</a>
+    <span class="sp"></span><b>العقود</b><span class="sp"></span>
+    <button class="ib" id="out" title="قفل">قفل</button>
+  </div></header>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><b class="num" id="k1">·</b><span>موقعة</span></div>
+      <div class="kpi"><b class="num" id="k2">·</b><span>بانتظار التوقيع</span></div>
+      <div class="kpi"><b class="num" id="k3">·</b><span>هذا الشهر</span></div>
+    </div>
+    <div id="feat"></div>
+    <div class="tabs" role="tablist">
+      <button class="on" data-t="env">العقود</button>
+      <button data-t="tpl">القوالب</button>
+      <button data-t="log">السجل</button>
+    </div>
+    <div id="pane"><div class="spin"></div></div>
+  </div>
+</section>
+
+<div id="ov"></div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sb"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+const SIGN = 'https://kon-sign.vercel.app';
+const API = location.host.indexOf('kon-sign') >= 0 || location.host.indexOf('localhost') >= 0 ? '/api/vault' : '/contracts-api';
+const TEAM = ['خالد', 'موسى', 'عمار'];
+const FEAT = /مسوق/;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let S = JSON.parse(localStorage.getItem('kv-s') || 'null');
+let who = localStorage.getItem('kv-who') || TEAM[0];
+let D = null, tab = 'env', filt = 'all', qtext = '';
+
+// ---------- lock ----------
+let code = '';
+function drawLock() {
+  $('#who').innerHTML = TEAM.map((n) => `<button type="button" class="${n === who ? 'on' : ''}">${n}</button>`).join('');
+  $('#who').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; who = b.textContent; localStorage.setItem('kv-who', who); drawLock(); };
+  $('#dots').innerHTML = Array.from({ length: 8 }, (_, i) => `<i class="${i < code.length ? 'f' : ''}"></i>`).join('');
+}
+$('#pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map((k) => k === '' ? '<span></span>' : `<button type="button" class="${k === '⌫' ? 'gh' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'حذف' : k}">${k}</button>`).join('');
+$('#pad').onclick = (e) => { const b = e.target.closest('button'); if (b) key(b.dataset.k); };
+document.addEventListener('keydown', (e) => { if ($('#lock').style.display === 'none') return; if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('⌫'); });
+let busy = false;
+async function key(k) {
+  if (busy) return;
+  $('#err').textContent = '';
+  if (k === '⌫') code = code.slice(0, -1); else if (code.length < 8) code += k;
+  drawLock();
+  if (code.length === 8) {
+    busy = true;
+    try {
+      const r = await fetch(API + '/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, who }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || 'خطأ');
+      S = j; localStorage.setItem('kv-s', JSON.stringify(S)); code = ''; open();
+    } catch (er) { $('#err').textContent = er.message; $('#dots').classList.add('shake'); setTimeout(() => $('#dots').classList.remove('shake'), 400); code = ''; drawLock(); }
+    busy = false;
+  }
+}
+function lock() { S = null; localStorage.removeItem('kv-s'); $('#app').style.display = 'none'; $('#lock').style.display = ''; drawLock(); }
+$('#out').onclick = lock;
+
+// ---------- api ----------
+async function api(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { 'content-type': 'application/json', 'x-vault': S && S.token, ...(opt.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { lock(); $('#err').textContent = j.error || 'أدخل الرمز من جديد'; throw new Error(j.error); }
+  if (!r.ok) throw new Error(j.error || 'حدث خطأ');
+  return j;
+}
+const fileUrl = (id, kind, dl) => `${API}/env/${id}/file?kind=${kind}${dl ? '&dl=1' : ''}&s=${encodeURIComponent(S.token)}`;
+const tplUrl = (id) => `${API}/tpl/${id}/pdf?s=${encodeURIComponent(S.token)}`;
+const formUrl = (t) => `${SIGN}/f/?f=${t}`;
+const signUrl = (l) => SIGN + l;
+
+// ---------- helpers ----------
+const ST = { completed: ['موقع', 'ok'], sent: ['أرسل', 'warn'], viewed: ['تمت قراءته', 'warn'], declined: ['مرفوض', 'bad'], voided: ['ملغى', 'bad'], expired: ['منتهي', 'bad'], signed: ['وقع', 'ok'], pending: ['لم يفتح', ''] };
+const pill = (s) => { const x = ST[s] || [s, '']; return `<span class="pill ${x[1]}">${x[0]}</span>`; };
+const dt = (iso) => iso ? new Date(iso).toLocaleDateString('ar-SA-u-nu-latn-ca-gregory', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Riyadh' }) : '';
+const dtt = (iso) => iso ? new Date(iso).toLocaleString('ar-SA-u-nu-latn-ca-gregory', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Riyadh' }) : '';
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+async function copy(t) { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast('تم النسخ'); }
+const waLink = (phone, text) => `https://wa.me/${phone || ''}?text=${encodeURIComponent(text)}`;
+function sheet(html) { $('#sb').innerHTML = html; $('#ov').style.display = 'block'; requestAnimationFrame(() => $('#sheet').classList.add('on')); }
+function close() { $('#sheet').classList.remove('on'); $('#ov').style.display = 'none'; }
+$('#ov').onclick = close;
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-copy]'); if (c) copy(c.dataset.copy); });
+
+// ---------- main ----------
+async function open() {
+  $('#lock').style.display = 'none'; $('#app').style.display = 'block';
+  try { D = await api('/overview'); } catch (e) { if (S) $('#pane').innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  const E = D.envelopes;
+  const m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
+  $('#k1').textContent = E.filter((x) => x.status === 'completed').length;
+  $('#k2').textContent = E.filter((x) => x.status === 'sent' || x.status === 'viewed').length;
+  $('#k3').textContent = E.filter((x) => Date.parse(x.createdAt) >= m0).length;
+  const f = D.templates.find((t) => FEAT.test(t.name));
+  $('#feat').innerHTML = f ? `<div class="card hero">
+    <h2>${esc(f.name)}</h2>
+    <p>رابط واحد ترسله لأي مسوق. يقرأ العقد ويكتب بياناته ويوقع من جواله وتصلك نسخة هنا مباشرة</p>
+    ${f.form ? `<div class="lnk">${esc(formUrl(f.form.token))}</div>
+    <div class="row"><button class="btn gl f" data-copy="${esc(formUrl(f.form.token))}">نسخ الرابط</button>
+    <a class="btn wa f" target="_blank" rel="noopener" href="${waLink('', 'السلام عليكم ورحمة الله\nهذا عقد التعاون مع كُن كمسوق مستقل. اقرأه بهدوء ثم اكتب بياناتك ووقع إلكترونيا من جوالك وتصلك نسخة موقعة\n' + formUrl(f.form.token))}">واتساب</a></div>
+    <div class="row" style="margin-top:8px"><button class="btn gl f" id="fsend">أرسل لشخص باسمه</button><a class="btn gl f" target="_blank" rel="noopener" href="${tplUrl(f.id)}">قراءة العقد</a></div>` : `<button class="btn gl" id="fsend">أرسل لشخص باسمه</button>`}
+  </div>` : '';
+  if ($('#fsend')) $('#fsend').onclick = () => sendSheet(f);
+  draw();
+}
+document.querySelector('.tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b)); draw(); };
+
+function draw() {
+  const P = $('#pane');
+  if (tab === 'env') {
+    const F = [['all', 'الكل'], ['completed', 'موقعة'], ['wait', 'بانتظار التوقيع'], ['closed', 'ملغاة أو منتهية']];
+    let L = D.envelopes.filter((x) => filt === 'all' || (filt === 'wait' ? ['sent', 'viewed'].includes(x.status) : filt === 'closed' ? ['voided', 'expired', 'declined'].includes(x.status) : x.status === filt));
+    if (qtext) L = L.filter((x) => (x.title + ' ' + x.signers.map((s) => s.name + ' ' + s.phone).join(' ') + ' ' + x.id).toLowerCase().includes(qtext.toLowerCase()));
+    P.innerHTML = `<input class="search" id="q" placeholder="ابحث باسم أو جوال أو رقم العقد" value="${esc(qtext)}">
+      <div class="chips">${F.map(([k, l]) => `<button data-f="${k}" class="${k === filt ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="card" style="padding:4px 14px">${L.length ? L.map((x) => { const p = x.signers.find((s) => s.role !== 'كُن') || x.signers[0]; return `<div class="it" data-id="${esc(x.id)}">
+        <div class="av">${esc((p.name || '؟').trim().charAt(0))}</div>
+        <div class="tx"><div class="t1">${esc(p.name)}</div><div class="t2">${esc(x.title.split(' · ')[0])} · ${dt(x.createdAt)}${x.ref ? ' · ' + esc(x.ref) : x.source === 'form' ? ' · عبر الرابط العام' : ''}</div></div>
+        ${pill(x.status)}</div>`; }).join('') : '<div class="empty">لا توجد عقود هنا بعد</div>'}</div>`;
+    $('#q').oninput = (e) => { qtext = e.target.value; const pos = e.target.selectionStart; draw(); const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); };
+    P.querySelector('.chips').onclick = (e) => { const b = e.target.closest('button'); if (b) { filt = b.dataset.f; draw(); } };
+    P.querySelectorAll('.it').forEach((el) => el.onclick = () => envSheet(el.dataset.id));
+  } else if (tab === 'tpl') {
+    P.innerHTML = `<div class="card" style="padding:4px 14px">${D.templates.map((t) => `<div class="it" data-id="${t.id}">
+      <div class="av">${t.pages}</div>
+      <div class="tx"><div class="t1">${esc(t.name)}</div><div class="t2">${t.roles.map((r) => esc(r.label)).join(' ثم ')} · استخدم ${t.uses} مرة${t.form ? ' · له رابط عام' : ''}</div></div>
+      <span class="pill">إرسال</span></div>`).join('') || '<div class="empty">لا توجد قوالب</div>'}</div>
+      <p class="mut small">كل قالب هنا جاهز للتوقيع الإلكتروني. اختر القالب واكتب اسم الشخص وجواله فيصلك رابط ترسله له. النسخ الموقعة تظهر في تبويب العقود</p>`;
+    P.querySelectorAll('.it').forEach((el) => el.onclick = () => sendSheet(D.templates.find((t) => t.id === el.dataset.id)));
+  } else {
+    const T = { send: 'أرسل', void: 'ألغى', template: 'أضاف قالب', form: 'عدل الرابط العام' };
+    P.innerHTML = `<div class="card">${D.log.length ? D.log.map((l) => `<div class="lg"><b>${esc(l.who)}</b> ${T[l.type] || l.type} ${esc(l.title || l.env || l.tpl || '')}<div class="mut small">${dtt(l.at)}</div></div>`).join('') : '<div class="empty">لا يوجد نشاط بعد</div>'}</div>`;
+  }
+}
+
+function sendSheet(t) {
+  const hasKon = t.roles.some((r) => r.key === 'kon');
+  sheet(`<h3 style="margin-top:0">${esc(t.name)}</h3>
+    <p class="mut small">${hasKon ? 'يوقع الطرف الآخر أولا ثم يصل دور كُن للتوقيع' : 'يوقع الطرف الآخر وتحفظ النسخة الموقعة هنا مباشرة'}</p>
+    <form id="sf">
+      <label class="fl"><span>الاسم الكامل</span><input class="in" name="name" required autocomplete="off"></label>
+      <label class="fl"><span>رقم الجوال</span><input class="in num" name="phone" inputmode="tel" placeholder="05xxxxxxxx" style="text-align:right"></label>
+      <label class="fl"><span>البريد الإلكتروني (اختياري)</span><input class="in num" name="email" type="email" style="text-align:right"></label>
+      <label class="fl"><span>رسالة تظهر له فوق العقد (اختياري)</span><textarea class="in" name="message" rows="2"></textarea></label>
+      <div class="row"><button class="btn pri f" type="submit">جهز الرابط</button><a class="btn" target="_blank" rel="noopener" href="${tplUrl(t.id)}">قراءة</a></div>
+      ${t.form ? `<p class="mut small" style="margin-top:12px">أو استخدم الرابط العام لهذا القالب <button type="button" class="btn" style="min-height:32px;padding:0 10px" data-copy="${formUrl(t.form.token)}">نسخ</button></p>` : ''}
+    </form>`);
+  $('#sf').onsubmit = async (e) => {
+    e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target)); const b = e.target.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'لحظة...';
+    try {
+      const env = await api('/send', { method: 'POST', body: JSON.stringify({ tplId: t.id, ...fd }) });
+      const s = env.signers.find((x) => x.key !== 'kon') || env.signers[0];
+      const url = signUrl(s.link);
+      const msg = `السلام عليكم ${s.name}\nهذا ${t.name} من كُن. اقرأه بهدوء ثم اكتب بياناتك ووقع إلكترونيا من جوالك وتصلك نسخة موقعة\n${url}`;
+      sheet(`<div class="ok-box"><b>الرابط جاهز</b><div class="small">رقم العقد <span class="num">${esc(env.id)}</span></div></div>
+        <div class="row"><a class="btn wa f" target="_blank" rel="noopener" href="${waLink(s.phone, msg)}">إرسال واتساب</a><button class="btn f" data-copy="${esc(url)}">نسخ الرابط</button></div>
+        <p class="mut small">الرابط صالح 14 يوما. تابع حالته من تبويب العقود</p>`);
+      D = null; open();
+    } catch (er) { toast(er.message); b.disabled = false; b.textContent = 'جهز الرابط'; }
+  };
+}
+
+async function envSheet(id) {
+  sheet('<div class="spin"></div>');
+  let e; try { e = await api('/env/' + id); } catch (er) { sheet(`<div class="empty">${esc(er.message)}</div>`); return; }
+  const live = ['sent', 'viewed'].includes(e.status);
+  sheet(`<h3 style="margin-top:0">${esc(e.title)}</h3>
+    <div class="row" style="align-items:center;margin-bottom:6px">${pill(e.status)}<span class="mut small num">${esc(e.id)}</span></div>
+    <div class="mut small">أنشئ ${dtt(e.createdAt)}${e.ref ? ' · ' + esc(e.ref) : ''}${e.completedAt ? ' · اكتمل ' + dtt(e.completedAt) : ''}</div>
+    <h3>الأطراف</h3>
+    ${e.signers.map((s) => `<div class="sg"><div class="av">${esc(s.name.trim().charAt(0))}</div><div style="flex:1;min-width:0"><b>${esc(s.name)}</b><div class="mut small">${esc(s.role)}${s.phone ? ' · <span class="num">' + esc(s.phone) + '</span>' : ''}${s.signedAt ? ' · وقع ' + dtt(s.signedAt) : s.viewedAt ? ' · فتح ' + dtt(s.viewedAt) : ''}${s.device ? ' · ' + esc(s.device) : ''}</div></div>${pill(s.status)}</div>
+      ${live && s.status !== 'signed' ? `<div class="row" style="margin:8px 0 4px"><a class="btn wa f" target="_blank" rel="noopener" href="${waLink(s.phone, 'تذكير لطيف بتوقيع ' + e.title.split(' · ')[0] + '\n' + signUrl(s.link))}">تذكير واتساب</a><button class="btn f" data-copy="${esc(signUrl(s.link))}">نسخ رابطه</button></div>` : ''}`).join('')}
+    <h3>النسخ</h3>
+    <div class="row">${e.final ? `<a class="btn acc f" target="_blank" rel="noopener" href="${fileUrl(e.id, 'final')}">النسخة الموقعة</a><a class="btn f" href="${fileUrl(e.id, 'final', 1)}">تنزيل</a>` : `<a class="btn f" target="_blank" rel="noopener" href="${fileUrl(e.id, 'original')}">العقد قبل التوقيع</a>`}</div>
+    ${e.final ? `<p class="mut small">النسخة مختومة رقميا ويمكن لأي شخص التحقق منها <a target="_blank" rel="noopener" href="${SIGN}/v/?id=${encodeURIComponent(e.id)}">من هنا</a></p>` : ''}
+    ${live ? `<div style="margin-top:16px"><button class="btn danger" id="vd">إلغاء العقد</button></div>` : ''}`);
+  if ($('#vd')) $('#vd').onclick = async () => { if (!confirm('إلغاء هذا العقد؟ لن يستطيع أحد توقيعه بعد الإلغاء')) return; try { await api('/env/' + id + '/void', { method: 'POST', body: '{}' }); toast('تم الإلغاء'); close(); open(); } catch (er) { toast(er.message); } };
+}
+
+drawLock();
+if (S && S.token) open();
+})();
+</script>
+</body>
+</html>
