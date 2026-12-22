@@ -1285,3 +1285,36 @@ body { font-size: var(--t-sm); }
   .start-stone .gem-slot { width: min(38.2vw, 10rem); }
 }
 .h-split .h-head h2 { font-size: clamp(var(--t-1), 2.5vw, var(--t-2)); }
+
+/* =====================================================================================
+   Polish (khalid 2026-12-22 19:19Z: an elite, bold, clean face for «كُن»; the stone must not
+   show a flat shape and then pop in; emerald "too bright, not deep, rich, antique, royal";
+   richer silk).
+   ===================================================================================== */
+/* --- the wordmark --- */
+.jh-logo b, .jf-mark, .own-name > span { font-family: 'Alexandria', 'Zain', sans-serif; }
+.jh-logo b { font-weight: 600; font-size: 1.72rem; line-height: 1.5; letter-spacing: 0; }
+.jf-mark { font-weight: 600; }
+.own-name > span { font-weight: 500; font-size: 0.86em; }
+
+/* --- the stone forms out of its own light; the drawn outline is only a last resort --- */
+.gem-poster { opacity: 0; transition: opacity 1.6s var(--e); }
+.no-gem .gem-slot:not(.gl-on) .gem-poster { opacity: 1; }
+.gem-canvas { transition: opacity 2.8s cubic-bezier(0.3, 0, 0.2, 1); }
+.gem-slot::before { transition: opacity 2.8s var(--e); }
+
+/* --- emerald, aged: bottle green in shadow, ivory and old gold in the light --- */
+:root[data-theme='emerald'] {
+  --bg: #021810; --bg-rgb: 2 24 16;
+  --ink: #f1ecdc; --ink-rgb: 241 236 220;
+  --dim: #c3cfc2; --faint: #8ea596;
+  --brass: #6fae8c; --acc-rgb: 111 174 140;
+  --brass-hi: #a6d3b8; --hi-rgb: 166 211 184;
+  --gold: #c5a565; --gold-hi: #e5cf9a; --gold-rgb: 229 207 154;
+  --panel: rgb(0 9 6 / 0.3); --glass: rgb(0 9 6 / 0.3); --edge: rgb(var(--ink-rgb) / 0.12); --silk-rgb: 10 92 58;
+  --room:
+    radial-gradient(82rem 56rem at 86% -18%, rgb(12 110 70 / 0.3), transparent 64%),
+    radial-gradient(60rem 50rem at -14% 38%, rgb(6 70 46 / 0.34), transparent 62%),
+    radial-gradient(50rem 40rem at 50% 118%, rgb(197 165 101 / 0.06), transparent 60%),
+    linear-gradient(180deg, transparent 50%, rgb(0 7 5 / 0.6));
+}

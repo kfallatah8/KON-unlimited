@@ -53,10 +53,13 @@ function useGem() {
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
       const touch = matchMedia('(pointer: coarse)').matches
       const high = !touch && (navigator.hardwareConcurrency || 4) >= 8
-      import('../components/Diamond').then((m) => { if (!dead) stop = m.startDiamond({ reduced, touch, high, edition: 'a' }) }).catch(() => {})
+      import('../components/Diamond').then((m) => { if (!dead) stop = m.startDiamond({ reduced, touch, high, edition: 'a' }) }).catch(() => fallback())
     }
-    const id = window.setTimeout(go, 700)
-    return () => { dead = true; clearTimeout(id); stop?.(); gem.drive = null }
+    // The drawn outline is only a fallback: it appears if the real stone has not arrived, never before it.
+    const fallback = () => { if (!document.querySelector('.gem-slot.gl-on')) document.documentElement.classList.add('no-gem') }
+    const id = window.setTimeout(go, 120)
+    const late = window.setTimeout(fallback, 6000)
+    return () => { dead = true; clearTimeout(id); clearTimeout(late); stop?.(); gem.drive = null; document.documentElement.classList.remove('no-gem') }
   }, [])
 }
 
