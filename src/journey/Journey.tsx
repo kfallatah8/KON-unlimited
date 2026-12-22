@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
 import { copy, slogan, EMAIL, HALQA, WHATSAPP, type Brand, type Copy, type Lang } from './content'
 import { Drum } from './Drum'
@@ -6,6 +6,7 @@ import { Weave } from './Weave'
 import { Onboard } from './Onboard'
 import { sendLead } from '../lib/lead'
 import { startSilk } from './Silk'
+import { Index, Seq } from './Parts'
 
 const readLang = (): Lang => {
   try {
@@ -251,16 +252,7 @@ function Begin({ c }: { c: Copy }) {
           </ol>
         </div>
       </div>
-      <p className="lab" data-r>{b.stepsK}</p>
-      <ol className="steps" data-r>
-        {b.steps.map((s, i) => (
-          <li key={i} style={{ ['--i' as string]: i }}>
-            <i aria-hidden="true" />
-            <h3>{s.k}</h3>
-            <p>{s.b}</p>
-          </li>
-        ))}
-      </ol>
+      <Seq steps={b.steps} label={b.stepsK} prev={c.doors.prev} next={c.doors.next} />
     </Chapter>
   )
 }
@@ -404,27 +396,20 @@ function Price({ c }: { c: Copy }) {
   const p = c.price
   return (
     <Chapter n="08" id="price" q={p.q} title={p.title} lede={p.lede}>
-      <div className="blank" data-r aria-hidden="true">
-        <span className="blank-line"><i /></span>
-        <span className="blank-cur">{c === copy.en ? 'SAR' : 'ريال'}</span>
-      </div>
-      <ol className="steps is-4" data-r>
-        {p.steps.map((s, i) => (
-          <li key={i} style={{ ['--i' as string]: i }}>
-            <i aria-hidden="true" />
-            <h3>{s.k}</h3>
-            <p>{s.b}</p>
-          </li>
-        ))}
-      </ol>
-      <ul className="pledge is-qa">
+      <Seq gold steps={p.steps} label={p.q} prev={c.doors.prev} next={c.doors.next} last={
+        <div className="blank" aria-hidden="true">
+          <span className="blank-line"><i /></span>
+          <span className="blank-cur">{c === copy.en ? 'SAR' : 'ريال'}</span>
+        </div>
+      } />
+      <div className="qa" data-r>
         {p.rows.map((r, i) => (
-          <li key={i} data-r style={{ ['--i' as string]: i % 2 }}>
-            <h3>{r.k}</h3>
+          <details key={i} name="kon-price" open={i === 0}>
+            <summary><span>{r.k}</span><i aria-hidden="true" /></summary>
             <p>{r.b}</p>
-          </li>
+          </details>
         ))}
-      </ul>
+      </div>
       <p className="anchor" data-r><Lines t={p.anchor} /></p>
     </Chapter>
   )
@@ -599,6 +584,10 @@ export default function Journey() {
   usePage(lang)
   useGem()
   useEffect(() => startSilk(document.body), [])
+  const index = useMemo(() => ([
+    ['who', c.who.q], ['need', c.need.q], ['begin', c.begin.q], ['craft', c.craft.q], ['doors', c.doors.q], ['own', c.own.q],
+    ['cases', c.cases.q], ['price', c.price.q], ['trust', c.trust.q], ['team', c.team.q], ['partner', c.partner.q],
+  ] as const).map(([id, q], i) => ({ id, q, n: String(i + 1).padStart(2, '0') })), [c])
   return (
     <div className="jr" key={lang}>
       <a className="skip" href="#who">{c.meta.skip}</a>
@@ -620,6 +609,7 @@ export default function Journey() {
         <Start c={c} lang={lang} />
       </main>
       <Footer c={c} />
+      <Index items={index} label={c.ask} />
     </div>
   )
 }
