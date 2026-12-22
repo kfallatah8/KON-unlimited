@@ -12,22 +12,32 @@ uniform vec3 uBg; uniform vec3 uA; uniform vec3 uHi; uniform vec3 uGold; uniform
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*noise(p);p=p*2.03+vec2(7.1,3.7);a*=.5;}return s;}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+vec2(7.1,3.7);a*=.5;}return s;}
 void main(){
   vec2 uv=gl_FragCoord.xy/uRes; vec2 p=(uv-.5)*vec2(uRes.x/uRes.y,1.)*1.35;
   p.y+=uS*.9; float t=uT;
   vec2 q=vec2(fbm(p+vec2(0.,t)),fbm(p+vec2(5.2,-t*.8)));
   vec2 r=vec2(fbm(p+2.6*q+vec2(1.7,9.2)+t*.5),fbm(p+2.6*q+vec2(8.3,2.8)-t*.4));
+  // long folds, then the small ripples that ride on them where the cloth gathers
   float h=fbm(p*.9+2.8*r);
+  h+=.085*fbm(p*3.4+3.6*r+vec2(2.3,-1.1))*smoothstep(.25,.75,h);
   vec3 n=normalize(vec3(-dFdx(h)*uRes.x*.085,-dFdy(h)*uRes.y*.085,1.));
   vec3 l=normalize(vec3(.55,.62,.56));
   float d=max(dot(n,l),0.);
-  float sp=pow(max(dot(reflect(-l,n),vec3(0.,0.,1.)),0.),18.);
+  vec3 rf=reflect(-l,n);
+  // silk has two lights: a broad soft glow and a narrow bright line along each fold
+  float sp=pow(max(rf.z,0.),14.)*.55+pow(max(rf.z,0.),70.)*.9;
+  // the weave: threads catch the light across the fold, seen only inside the highlight
+  vec2 px=gl_FragCoord.xy;
+  float weave=.5+.5*sin((px.x+px.y)*1.9)*sin((px.x-px.y)*1.9);
   float warm=smoothstep(.35,.95,uS)*.6+.12*r.x;
   vec3 sheen=mix(uHi,uGold,clamp(warm,0.,1.));
-  vec3 c=uBg+uA*(d*d*.55+h*.12)*uGain+sheen*sp*.2*uGain;
+  float shade=d*d*.6+h*.1;
+  vec3 c=uBg+uA*shade*uGain+sheen*sp*(.17+.05*weave)*uGain;
+  c*=1.-.035*(1.-weave)*d;
   float v=smoothstep(1.25,.25,length((uv-.5)*vec2(1.1,1.)));
-  c=mix(uBg*.82,c,v);
+  c=mix(uBg*.8,c,v);
+  c+=(hash(px+uT)-.5)*.006;
   gl_FragColor=vec4(c,1.);
 }`
 
@@ -64,7 +74,7 @@ export function startSilk(host: HTMLElement): () => void {
     gl.uniform1f(U('uGain'), teal ? 0.62 : 0.5)
   }
   const size = () => {
-    const k = innerWidth < 820 ? 0.6 : 0.55
+    const k = innerWidth < 820 ? 0.8 : 0.75
     cv.width = Math.max(2, Math.round(innerWidth * k)); cv.height = Math.max(2, Math.round(innerHeight * k))
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uRes, cv.width, cv.height)
   }
