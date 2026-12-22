@@ -74,7 +74,8 @@ export function startSilk(host: HTMLElement): () => void {
     gl.uniform1f(U('uGain'), teal ? 0.62 : 0.5)
   }
   const size = () => {
-    const k = innerWidth < 820 ? 0.8 : 0.75
+    // soft cloth needs few pixels: never more than ~0.6 MP, so a wide screen costs no more than a laptop
+    const k = Math.min(innerWidth < 820 ? 0.8 : 0.75, Math.sqrt(600000 / (innerWidth * innerHeight)))
     cv.width = Math.max(2, Math.round(innerWidth * k)); cv.height = Math.max(2, Math.round(innerHeight * k))
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uRes, cv.width, cv.height)
   }
