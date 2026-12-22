@@ -159,12 +159,12 @@ const NET = [
   { id: 'telkomsel', src: '/partners/telkomsel.png', alt: 'Telkomsel', w: 720, h: 127, href: '#/cases/telkomsel' },
   { id: 'gamesclub', src: '/partners/gamesclub.webp', alt: 'Games Club', w: 1194, h: 64, href: '#/cases/gamesclub' },
 ]
-export function Network({ lang, only }: { lang: Lang; only?: string }) {
+export function Network({ lang, only, bare }: { lang: Lang; only?: string; bare?: boolean }) {
   const x = X(lang)
   const list = only ? NET.filter((p) => p.id === only) : NET
   return (
     <div className={`net${only ? ' is-one' : ''}`} data-r>
-      {!only && <p className="lab">{x.netK}</p>}
+      {!only && !bare && <p className="lab">{x.netK}</p>}
       <ul>
         {list.map((p) => (
           <li key={p.id}>
