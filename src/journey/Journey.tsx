@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
-import { copy, slogan, EMAIL, WHATSAPP, type Brand, type Copy, type Lang } from './content'
+import { copy, slogan, EMAIL, HALQA, WHATSAPP, type Brand, type Copy, type Lang } from './content'
 import { Drum } from './Drum'
 import { Weave } from './Weave'
 import { Onboard } from './Onboard'
+import { sendLead } from '../lib/lead'
 
 const readLang = (): Lang => {
   try {
@@ -462,6 +463,65 @@ function Team({ c }: { c: Copy }) {
   )
 }
 
+function Partner({ c, lang }: { c: Copy; lang: Lang }) {
+  const p = c.partner
+  const [type, setType] = useState('')
+  const [name, setName] = useState('')
+  const [company, setCompany] = useState('')
+  const [phone, setPhone] = useState('')
+  const [add, setAdd] = useState('')
+  const [err, setErr] = useState(false)
+  const [done, setDone] = useState(false)
+  const send = (e: React.FormEvent) => {
+    e.preventDefault()
+    const digits = phone.replace(/[^\d+]/g, '')
+    if (!name.trim() || digits.length < 9) { setErr(true); return }
+    sendLead({ kind: 'contact', lang, name: name.trim(), phone: digits, company: company.trim(), title: `${p.formK} · ${type || '-'}`, brief: add.trim() || '-' })
+    setDone(true)
+  }
+  return (
+    <Chapter n="11" id="partner" q={p.q} title={p.title} lede={p.lede}>
+      <div className="pt">
+        <div>
+          <p className="lab" data-r>{p.whoK}</p>
+          <ul className="reads-l">
+            {p.who.map((r, i) => (
+              <li key={i} data-r style={{ ['--i' as string]: i }}><b>{r.k}</b><span>{r.b}</span></li>
+            ))}
+          </ul>
+          <p className="pt-rule" data-r><Lines t={p.rule} /></p>
+        </div>
+        {done ? (
+          <div className="ob pt-form is-done" role="status"><h3>{p.okT}</h3><p>{p.okB}</p></div>
+        ) : (
+          <form className="ob pt-form" data-r onSubmit={send} noValidate>
+            <p className="lab is-gold">{p.formK}</p>
+            <h3 id="pt-q">{p.typeK}</h3>
+            <div className="ob-opts" role="radiogroup" aria-labelledby="pt-q">
+              {p.types.map((o) => (
+                <button key={o} type="button" role="radio" aria-checked={type === o} className={type === o ? 'is-on' : undefined} onClick={() => setType(o)}><i aria-hidden="true" />{o}</button>
+              ))}
+            </div>
+            <div className="ob-fields">
+              <input value={name} onChange={(e) => setName(e.target.value)} placeholder={c.start.namePh} aria-label={c.start.namePh} autoComplete="name" />
+              <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder={c.start.companyPh} aria-label={c.start.companyPh} autoComplete="organization" />
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={c.start.phonePh} aria-label={c.start.phonePh} inputMode="tel" autoComplete="tel" dir="ltr" />
+              <textarea rows={2} value={add} onChange={(e) => setAdd(e.target.value)} placeholder={p.addPh} aria-label={p.addPh} maxLength={600} />
+              {err && <p className="ob-err" role="alert">{p.need}</p>}
+            </div>
+            <button type="submit" className="btn">{p.send}</button>
+          </form>
+        )}
+      </div>
+      <a className="learn" href={HALQA} target="_blank" rel="noopener" data-r>
+        <span className="own-name"><span>{c.own.with}</span><i aria-hidden="true">×</i><b>{lang === 'ar' ? 'حلقة' : 'Halqa'}</b></span>
+        <span className="learn-b"><b>{p.learnT}</b>{p.learnB}</span>
+        <span className="go">{p.learnGo}<i aria-hidden="true" /></span>
+      </a>
+    </Chapter>
+  )
+}
+
 function Founder({ c }: { c: Copy }) {
   const f = c.founder
   return (
@@ -545,6 +605,7 @@ export default function Journey() {
         <Price c={c} />
         <Trust c={c} />
         <Team c={c} />
+        <Partner c={c} lang={lang} />
         <Founder c={c} />
         <Start c={c} lang={lang} />
       </main>

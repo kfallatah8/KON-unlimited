@@ -55,6 +55,14 @@ export interface Copy {
     q: string; title: string[]; lede: string; members: { name: string; role: string; b: string }[]
     behind: string; talentK: string; talentT: string; talentB: string; talentGo: string
   }
+  partner: {
+    q: string; title: string[]; lede: string
+    whoK: string; who: { k: string; b: string }[]
+    rule: string
+    formK: string; typeK: string; types: string[]; addPh: string; send: string; need: string
+    okT: string; okB: string
+    learnK: string; learnT: string; learnB: string; learnGo: string
+  }
   founder: { k: string; paragraphs: string[]; punch: string; name: string; role: string; roleSub: string }
   start: {
     done: string; title: string[]; lede: string
@@ -340,6 +348,30 @@ const ar: Copy = {
     talentT: 'تعرف أنك قادر على أكثر  ولم يسألك أحد؟',
     talentB: 'نكتشف موهبتك من طريقة تفكيرك\nسجّل  وإذا جاء مشروع يشبهك تواصلنا معك',
     talentGo: 'سجّل موهبتك',
+  },
+  partner: {
+    q: 'وهل أستطيع أن أكون جزءا من هذا؟',
+    title: ['نكمل بعضنا', 'ولا يكتمل أحد وحده'],
+    lede: 'مجتمع كُن شركاء يضيف كل واحد منهم ما لا يملكه الآخر\nخبرة وتقنية ومال وعلاقات ومعرفة  تجتمع فتصنع قيمة لم تكن عند أحد منهم',
+    whoK: 'من ينضم إلينا',
+    who: [
+      { k: 'خبراء القطاعات', b: 'من عاش قطاعا ويعرف ما لا يكتب عنه' },
+      { k: 'شركات الخدمات والتقنية', b: 'من يملك حلا ينقصه الطريق إلى عميله' },
+      { k: 'المستثمرون والصناديق', b: 'من يبحث عن فرص مدروسة قبل أن تعرض' },
+      { k: 'العلامات والرعاة', b: 'من يريد أن يصل إلى مجتمع يثق به' },
+      { k: 'صناع المعرفة والمحتوى', b: 'من لديه علم يستحق مجتمعا حوله' },
+    ],
+    rule: 'قاعدتنا واحدة\nلا شراكة إلا إذا خرج منها كل طرف بأكثر مما دخل',
+    formK: 'قدّم طلب الشراكة',
+    typeK: 'من أنت بينهم؟',
+    types: ['خبير قطاع', 'شركة خدمات أو تقنية', 'مستثمر أو صندوق', 'علامة أو راع', 'صانع معرفة ومحتوى'],
+    addPh: 'ماذا تضيف  وماذا تبحث عنه؟',
+    send: 'أرسل الطلب', need: 'نحتاج اسمك ورقم جوالك',
+    okT: 'وصل طلبك', okB: 'نقرؤه ثم نتواصل معك لنرى أين نكمل بعضنا',
+    learnK: 'كُن × حلقة',
+    learnT: 'مجتمع التعلم',
+    learnB: 'مجتمعات ودروس يجتمع فيها صناع المعرفة والمتعلمون',
+    learnGo: 'ادخل حلقة',
   },
   founder: {
     k: 'كلمة المؤسس',
@@ -652,6 +684,30 @@ const en: Copy = {
     talentB: 'We discover your talent from the way you think\nSign up, and when a project fits you we will call',
     talentGo: 'Register your talent',
   },
+  partner: {
+    q: 'Can I be part of this?',
+    title: ['We complete each other', 'nobody is complete alone'],
+    lede: 'The KON community is partners who each add what the other lacks\nExpertise, technology, capital, relationships and knowledge, brought together into value none of them held alone',
+    whoK: 'Who joins us',
+    who: [
+      { k: 'Sector experts', b: 'Those who lived a sector and know what is never written about it' },
+      { k: 'Service and technology companies', b: 'Those with a solution that lacks the road to its customer' },
+      { k: 'Investors and funds', b: 'Those looking for studied opportunities before they are offered' },
+      { k: 'Brands and sponsors', b: 'Those who want to reach a community that trusts them' },
+      { k: 'Knowledge and content creators', b: 'Those whose knowledge deserves a community around it' },
+    ],
+    rule: 'We have one rule\nNo partnership unless every side leaves with more than it brought',
+    formK: 'Apply for partnership',
+    typeK: 'Which one are you?',
+    types: ['Sector expert', 'Service or technology company', 'Investor or fund', 'Brand or sponsor', 'Knowledge and content creator'],
+    addPh: 'What do you add, and what are you looking for?',
+    send: 'Send application', need: 'We need your name and mobile number',
+    okT: 'Application received', okB: 'We read it, then reach out to see where we complete each other',
+    learnK: 'KON × Halqa',
+    learnT: 'The learning community',
+    learnB: 'Communities and lessons where knowledge creators and learners meet',
+    learnGo: 'Enter Halqa',
+  },
   founder: {
     k: 'A note from the founder',
     paragraphs: [
@@ -706,4 +762,5 @@ const breathe = <T,>(v: T): T => {
 export const copy: Record<Lang, Copy> = { ar: breathe(ar), en }
 export const BOOKING_URL = 'https://calendly.com/k-fallatah8/30min'
 export const WHATSAPP = '966562399592'
+export const HALQA = 'https://kon-halqa.vercel.app'
 export const EMAIL = 'info@kon-unlimited.com'
