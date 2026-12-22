@@ -46,7 +46,7 @@ ${r.p?`<div class="ph">${esc(r.p)}</div>${r.ext?`<div class="meta">تحويلة 
 ${r.p2&&r.p2.length?`<div class="meta">أرقام ثانية مؤكدة: ${r.p2.map(esc).join('، ')}</div>`:''}
 ${r.e&&r.e.length?`<div class="em">إيميل منشور في موقعهم: ${r.e.map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(' · ')} ${r.es?`<span class="src">(<a href="${esc(r.es)}" target="_blank" rel="noopener">المصدر</a>)</span>`:''}</div>`:''}
 ${r.nt?`<div class="nt">${esc(r.nt)}</div>`:''}
-${r.w?`<div class="src">حسابهم المنشور: <a href="${esc(r.w)}" target="_blank" rel="noopener">${/instagram\.com/.test(r.w)?'انستقرام':'الموقع'}</a> (افتحه وطابق الرقم قبل الاتصال)</div>`:''}
+${r.w?`<div class="src">حسابهم المنشور: <a href="${esc(/^https?:/.test(r.w)?r.w:'https://'+r.w)}" target="_blank" rel="noopener">${/instagram\.com/.test(r.w)?'انستقرام':'الموقع'}</a> (افتحه وطابق الرقم قبل الاتصال)</div>`:''}
 <div class="row">${r.p?`<a class="b g" href="tel:${tel(r.p)}">اتصال</a>`:''}${mob?`<a class="b" href="https://wa.me/${tel(r.p).replace('+','')}" target="_blank" rel="noopener">واتساب</a>`:''}<button class="b" onclick="mark('${esc(id).replace(/'/g,'')}')">${D[id]?'رجّعها':'تم التواصل'}</button></div></div>`}
 function mark(id){D[id]?delete D[id]:D[id]=Date.now();localStorage.kon_vf_v1=JSON.stringify(D);draw(false)}
 function filt(){const q=$('#q').value.trim().replace(/\s/g,''),l=$('#fl').value,s=$('#fs').value,c=$('#fc').value,k=$('#fk').value;
