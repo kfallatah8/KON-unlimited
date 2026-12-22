@@ -5,8 +5,9 @@ import { Sectors } from './Sectors'
 import { Onboard } from './Onboard'
 import { sendLead } from '../lib/lead'
 import { startSilk } from './Silk'
-import { Index, Seq } from './Parts'
+import { Seq } from './Parts'
 import { Chapter, Lines, Title } from './Kit'
+import { Home } from './Home'
 import { ar as plural, CASE_IDS, childrenOf, forest, HUE, Leaf, MARK, Network, onwardOf, X, type Node } from './Forest'
 
 const readLang = (): Lang => {
@@ -107,28 +108,6 @@ function Header({ c, lang, setLang }: { c: Copy; lang: Lang; setLang: (l: Lang) 
       </nav>
       <div className="jp" aria-hidden="true"><i /></div>
     </header>
-  )
-}
-
-function Hero({ c }: { c: Copy }) {
-  const [done, setDone] = useState(gem.revealed)
-  useEffect(() => onRevealed(() => setDone(true)), [])
-  return (
-    <section className="hero" id="top" aria-labelledby="hero-t">
-      <div className="wrap hero-in">
-        <div className="hero-copy">
-          <p className="kicker" data-r>{c.hero.kicker}</p>
-          <Title as="h1" id="hero-t" lines={c.hero.title} />
-          <p className="hero-sub" data-r><Lines t={c.hero.sub} /></p>
-        </div>
-        <div className="hero-stone" data-r>
-          <span className="aura" aria-hidden="true"><i /><i /><i /></span>
-          <GemSlot mode="interactive" label={c.hero.gem} />
-          <p className="hint" aria-live="polite"><i aria-hidden="true" />{done ? c.start.done : c.hero.hint}</p>
-        </div>
-      </div>
-      <a className="cue" href="#map" data-r><span>{c.hero.cue}</span><i aria-hidden="true" /></a>
-    </section>
   )
 }
 
@@ -443,40 +422,6 @@ function Rows({ rows }: { rows: Row[] }) {
   )
 }
 
-/** Before the doors: where we already agree, what we see, how we work. Three lines, no argument. */
-function Creed({ lang }: { lang: Lang }) {
-  const x = X(lang)
-  const to = ['who', 'begin', 'price']
-  return (
-    <section className="creed" aria-label={x.creedK[0]}>
-      <div className="wrap">
-        {x.creed.map((t, i) => (
-          <a key={i} href={`#/${to[i]}`} data-r style={{ ['--i' as string]: i }}>
-            <span className="lab">{x.creedK[i]}</span>
-            <p><Lines t={t} /></p>
-          </a>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-/** The home is a table of contents: nine words, each a door into its own tree of pages. */
-function Contents({ nodes, c, lang }: { nodes: Node[]; c: Copy; lang: Lang }) {
-  const rows: Row[] = nodes.filter((n) => !n.path.includes('/')).map((n) => {
-    const k = childrenOf(nodes, n.path).length
-    return { ...n, more: k ? plural(k, lang) : undefined }
-  })
-  return (
-    <section className="map" id="map" aria-label={c.ask}>
-      <div className="wrap">
-        <ol><Rows rows={rows} /></ol>
-        <p className="map-all" data-r><a className="go" href="#/all">{X(lang).all}<em>{plural(nodes.length, lang)}</em><i aria-hidden="true" /></a></p>
-      </div>
-    </section>
-  )
-}
-
 /** Everything, for the reader who wants to check every corner. */
 function All({ nodes, lang }: { nodes: Node[]; lang: Lang }) {
   const x = X(lang)
@@ -568,29 +513,26 @@ export default function Journey() {
   const x = X(lang)
   return (
     <div className="jr" key={lang}>
-      <a className="skip" href="#map">{c.meta.skip}</a>
+      <a className="skip" href="#what">{c.meta.skip}</a>
       <Header c={c} lang={lang} setLang={setLang} />
       {here ? (
         <main className="layer" key={here}>
           <p className="layer-back">
             {sub
               ? <a className="go is-back" href={`#/${top}`}>{index[at]?.q}<i aria-hidden="true" /></a>
-              : <a className="go is-back" href={here === 'all' ? '#map' : '#/all'}>{here === 'all' ? x.back : x.all}<i aria-hidden="true" /></a>}
+              : <a className="go is-back" href={here === 'all' ? '#top' : '#/all'}>{here === 'all' ? x.back : x.all}<i aria-hidden="true" /></a>}
           </p>
           {here === 'all' ? <All nodes={nodes} lang={lang} /> : sub ? <Leaf path={here} c={c} lang={lang} founder={<Founder c={c} />} /> : page[here]}
           {here !== 'all' && <Onward path={here} nodes={nodes} c={c} lang={lang} />}
         </main>
       ) : (
         <main>
-          <Hero c={c} />
-          <Creed lang={lang} />
-          <Contents nodes={nodes} c={c} lang={lang} />
+          <Home c={c} lang={lang} nodes={nodes} stone={<><span className="aura" aria-hidden="true"><i /><i /><i /></span><GemSlot mode="interactive" label={c.hero.gem} /></>} />
           <Start c={c} lang={lang} />
         </main>
       )}
       <Footer c={c} />
       <div className="veil" aria-hidden="true" />
-      {at >= 0 && <Index items={index} label={c.ask} current={at} />}
     </div>
   )
 }
