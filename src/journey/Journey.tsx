@@ -154,6 +154,7 @@ function Hero({ c }: { c: Copy }) {
           <p className="hero-sub" data-r><Lines t={c.hero.sub} /></p>
         </div>
         <div className="hero-stone" data-r>
+          <span className="aura" aria-hidden="true"><i /><i /><i /></span>
           <GemSlot mode="interactive" label={c.hero.gem} />
           <p className="hint" aria-live="polite"><i aria-hidden="true" />{done ? c.start.done : c.hero.hint}</p>
         </div>
@@ -545,6 +546,7 @@ export default function Journey() {
         <Start c={c} lang={lang} />
       </main>
       <Footer c={c} />
+      <div className="veil" aria-hidden="true" />
       <Index items={index} label={c.ask} />
     </div>
   )
