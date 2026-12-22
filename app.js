@@ -1,4 +1,4 @@
-/* FLOWING · Junior × Shadow — the sea engine + page logic */
+/* FLOW · Junior × Shadow — the sea engine + page logic */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const H=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -102,13 +102,13 @@ function makeCard(text,name){return new Promise(res=>{const W=1080,Hh=1920,c=doc
     const th=THEMES[theme],g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,th.bg+'cc');g.addColorStop(.5,th.bg+'88');g.addColorStop(1,th.bg+'ee');x.fillStyle=g;x.fillRect(0,0,W,Hh);
     const cs=getComputedStyle(H),jr=cs.getPropertyValue('--jr').trim(),sh=cs.getPropertyValue('--sh').trim(),gold=cs.getPropertyValue('--gold').trim();
     x.textAlign='center';x.fillStyle='#fff';x.font='300 64px "Cormorant Garamond"';x.letterSpacing='18px';x.fillText('JUNIOR × SHADOW',W/2,230);
-    const gr=x.createLinearGradient(200,0,880,0);gr.addColorStop(0,jr);gr.addColorStop(1,sh);x.fillStyle=gr;x.font='300 170px "Cormorant Garamond"';x.letterSpacing='24px';x.fillText('FLOWING',W/2+12,420);
+    const gr=x.createLinearGradient(200,0,880,0);gr.addColorStop(0,jr);gr.addColorStop(1,sh);x.fillStyle=gr;x.font='300 170px "Cormorant Garamond"';x.letterSpacing='24px';x.fillText('FLOW',W/2+12,420);
     x.letterSpacing='0px';x.fillStyle=gold;x.font='500 58px "El Messiri"';x.fillText('تحدّي بار',W/2,600);
     const ar=/[\u0600-\u06FF]/.test(text);x.direction=ar?'rtl':'ltr';x.fillStyle='#fff';x.font=(ar?'500 82px "El Messiri"':'italic 400 88px "Cormorant Garamond"');
     const words=text.split(/\s+/),lines=[];let l='';for(const w of words){const tst=l?l+' '+w:w;if(x.measureText(tst).width>880&&l){lines.push(l);l=w}else l=tst}lines.push(l);
     const lh=ar?130:112,y0=Hh/2+80-(lines.length-1)*lh/2;x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=30;lines.forEach((ln,i)=>x.fillText(ln,W/2,y0+i*lh));x.shadowBlur=0;
     if(name){x.direction='ltr';x.fillStyle=jr;x.font='500 50px Manrope';x.fillText('— '+name,W/2,y0+lines.length*lh+40)}
-    x.direction='rtl';x.fillStyle=gold;x.font='500 48px "El Messiri"';x.fillText('#تحدي_بار  #FLOWING',W/2,Hh-200);
+    x.direction='rtl';x.fillStyle=gold;x.font='500 48px "El Messiri"';x.fillText('#تحدي_بار  #FLOW',W/2,Hh-200);
     x.direction='ltr';x.fillStyle='rgba(255,255,255,.6)';x.font='500 30px Manrope';x.letterSpacing='10px';x.fillText('KON TALENT',W/2,Hh-120);
     res(c.toDataURL('image/png'))};img.src='/media/foam.webp'})}
 
