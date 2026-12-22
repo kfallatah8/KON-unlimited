@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
-import { copy, slogan, EMAIL, HALQA, WHATSAPP, type Brand, type Copy, type Lang } from './content'
+import { copy, slogan, EMAIL, HALQA, WHATSAPP, type Copy, type Lang } from './content'
 import { Sectors } from './Sectors'
 import { Onboard } from './Onboard'
 import { sendLead } from '../lib/lead'
 import { startSilk } from './Silk'
 import { Index, Seq } from './Parts'
+import { Chapter, Lines, Title } from './Kit'
+import { ar as plural, CASE_IDS, childrenOf, forest, HUE, Leaf, MARK, Network, onwardOf, X, type Node } from './Forest'
 
 const readLang = (): Lang => {
   try {
@@ -13,44 +15,6 @@ const readLang = (): Lang => {
     if (location.hash === '#ar') return 'ar'
     return localStorage.getItem('kon-lang') === 'en' ? 'en' : 'ar'
   } catch { return 'ar' }
-}
-
-/** Lines of a string: "\n" in the copy is a deliberate break (the Arabic carries no commas). */
-export function Lines({ t }: { t: string }) {
-  return <>{t.split('\n').map((l, i) => <span className="l" key={i}>{l}</span>)}</>
-}
-
-/** A heading whose lines rise out of a mask, one after the other. */
-function Title({ lines, as: Tag = 'h2', id }: { lines: string[]; as?: 'h1' | 'h2'; id?: string }) {
-  return (
-    <Tag className="ttl" id={id} data-r>
-      {lines.map((l, i) => (
-        <span className="ln" key={i} style={{ ['--i' as string]: i }}><span>{l}</span></span>
-      ))}
-    </Tag>
-  )
-}
-
-/** Every chapter opens with the question the reader is already asking. */
-function Chapter({ n, id, q, title, lede, ask, children, wide }: {
-  n: string; id: string; q: string; title: string[]; lede?: string; ask?: string; children: React.ReactNode; wide?: boolean
-}) {
-  return (
-    <section className={`ch${wide ? ' ch-wide' : ''}`} id={id} aria-labelledby={`${id}-t`}>
-      <div className="wrap">
-        <header className="ch-h">
-          <p className="ch-q" data-r>
-            <span className="ch-n">{n}</span>
-            {ask && <span className="ch-ask">{ask}</span>}
-            <span className="ch-qt">{q}</span>
-          </p>
-          <Title lines={title} id={`${id}-t`} />
-          {lede && <p className="lede" data-r><Lines t={lede} /></p>}
-        </header>
-        {children}
-      </div>
-    </section>
-  )
 }
 
 function Poster() {
@@ -219,15 +183,6 @@ function Begin({ c }: { c: Copy }) {
             <ul className="chips">{b.reads.slice(0, 4).map((r, i) => <li key={i}>{r.k}</li>)}</ul>
           </figcaption>
         </figure>
-        <div className="reads-ours" data-r>
-          <p className="lab is-gold">{b.oursK}</p>
-          <p className="reads-b">{b.oursB}</p>
-          <ol className="reads-l is-ours">
-            {b.ours.map((r, i) => (
-              <li key={i}><i aria-hidden="true">{i + 1}</i><b>{r.k}</b><span>{r.b}</span></li>
-            ))}
-          </ol>
-        </div>
       </div>
     </Chapter>
   )
@@ -243,7 +198,7 @@ function Doors({ c, lang }: { c: Copy; lang: Lang }) {
   )
 }
 
-function Cases({ c }: { c: Copy }) {
+function Cases({ c, lang }: { c: Copy; lang: Lang }) {
   const k = c.cases
   return (
     <Chapter n="06" id="cases" q={k.q} title={k.title} lede={k.lede}>
@@ -255,11 +210,10 @@ function Cases({ c }: { c: Copy }) {
               <h3>{it.name}</h3>
               <p className="cases-m"><b dir="ltr">{it.metric}</b><span>{it.metricLabel}</span></p>
             </header>
-            <dl>
-              <div><dt>{k.wasK}</dt><dd>{it.was}</dd></div>
-              <div className="is-saw"><dt>{k.sawK}</dt><dd>{it.saw}</dd></div>
-              <div><dt>{k.didK}</dt><dd>{it.did}</dd></div>
-            </dl>
+            <div className="cases-in">
+              <p>{it.saw}</p>
+              <a className="go" href={`#/cases/${CASE_IDS[i]}`}>{X(lang).story}<i aria-hidden="true" /></a>
+            </div>
           </article>
         ))}
       </div>
@@ -272,63 +226,20 @@ function Cases({ c }: { c: Copy }) {
   )
 }
 
-// Each of KON's own brands carries its own colour and mark, so the list reads as a family, not a feature grid.
-const HUE: Record<string, string> = {
-  taqassi: '214 160 112', aura: '190 170 236', wasifa: '232 182 190', jewel: '236 222 184',
-}
-const MARK: Record<string, React.ReactNode> = {
-  taqassi: <><circle cx="24" cy="24" r="15" /><path d="M24 4v9M24 35v9M4 24h9M35 24h9" /><circle cx="24" cy="24" r="2.2" /></>,
-  aura: <><circle cx="24" cy="24" r="5" /><circle cx="24" cy="24" r="11" opacity=".7" /><circle cx="24" cy="24" r="17" opacity=".4" /><circle cx="24" cy="24" r="22" opacity=".2" /></>,
-  wasifa: <><circle cx="18" cy="26" r="11" /><circle cx="30" cy="26" r="11" /><path d="M21 9l3-4 3 4-3 3z" /></>,
-  jewel: <><path d="M12 16h24l8 8-20 20L4 24z" /><path d="M4 24h40M12 16l6 8 6-8 6 8 6-8M18 24l6 20 6-20" /></>,
-}
-
-function Sheet({ b, c, onClose }: { b: Brand | null; c: Copy; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const d = ref.current
-    if (!d) return
-    if (b && !d.open) d.showModal()
-    if (!b && d.open) d.close()
-  }, [b])
-  const o = c.own
-  return (
-    <dialog ref={ref} className="sheet" onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose() }}
-      style={b ? { ['--hue' as string]: HUE[b.id] } : undefined} aria-labelledby="sheet-t">
-      {b && (
-        <div className="sheet-in">
-          <button type="button" className="sheet-x" onClick={onClose} aria-label={o.close}><i aria-hidden="true" /></button>
-          <svg className="own-mark" viewBox="0 0 48 48" aria-hidden="true">{MARK[b.id]}</svg>
-          <p className="own-name" id="sheet-t"><span>{o.with}</span><i aria-hidden="true">×</i><b>{b.x}</b></p>
-          <p className="sheet-line">{b.line}</p>
-          <dl>
-            <div><dt>{o.gapK}</dt><dd>{b.gap}</dd></div>
-            <div><dt>{o.whyK}</dt><dd>{b.why}</dd></div>
-            <div><dt>{o.givesK}</dt><dd><ul>{b.gives?.map((g, i) => <li key={i}>{g}</li>)}</ul></dd></div>
-          </dl>
-          <p className="own-status"><i aria-hidden="true" />{b.status}</p>
-          {b.links && <p className="sheet-links">{b.links.map((l) => <a className="go" key={l.href} href={l.href} target="_blank" rel="noopener">{l.label}<i aria-hidden="true" /></a>)}</p>}
-        </div>
-      )}
-    </dialog>
-  )
-}
-
 function Own({ c }: { c: Copy }) {
   const o = c.own
-  const [open, setOpen] = useState<Brand | null>(null)
   return (
     <Chapter n="07" id="own" q={o.q} title={o.title} lede={o.lede}>
       <p className="lab" data-r>{o.venturesK}</p>
       <div className="own">
         {o.ventures.map((b, i) => (
-          <button type="button" key={b.id} className="own-card" data-r style={{ ['--i' as string]: i % 2, ['--hue' as string]: HUE[b.id] }} onClick={() => setOpen(b)} aria-haspopup="dialog">
+          <a key={b.id} href={`#/own/${b.id}`} className="own-card" data-r style={{ ['--i' as string]: i % 2, ['--hue' as string]: HUE[b.id] }}>
             <svg className="own-mark" viewBox="0 0 48 48" aria-hidden="true">{MARK[b.id]}</svg>
             <span className="own-tag">{b.tag}</span>
             <span className="own-name"><span>{o.with}</span><i aria-hidden="true">×</i><b>{b.x}</b></span>
             <span className="own-line">{b.line}</span>
             <span className="own-foot"><span className="own-status"><i aria-hidden="true" />{b.status}</span><span className="own-more">{o.more}</span></span>
-          </button>
+          </a>
         ))}
       </div>
       <div className="sys-h" data-r>
@@ -337,23 +248,17 @@ function Own({ c }: { c: Copy }) {
       </div>
       <ul className="sys">
         {o.systems.map((b, i) => {
-          const l = b.links?.[0]
-          const ext = l && l.href.startsWith('http')
-          const body = (
-            <>
-              <span className="sys-name"><b>{b.x}</b><em>{b.tag}</em></span>
-              <span className="sys-line">{b.line}</span>
-              <span className="sys-end">{l ? <i className="sys-go" aria-hidden="true" /> : null}</span>
-            </>
-          )
           return (
             <li key={b.id} data-r style={{ ['--i' as string]: i % 2 }}>
-              {l ? <a href={l.href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>{body}</a> : <div>{body}</div>}
+              <a href={`#/own/${b.id}`}>
+                <span className="sys-name"><b>{b.x}</b><em>{b.tag}</em></span>
+                <span className="sys-line">{b.line}</span>
+                <span className="sys-end"><i className="sys-go" aria-hidden="true" /></span>
+              </a>
             </li>
           )
         })}
       </ul>
-      <Sheet b={open} c={c} onClose={() => setOpen(null)} />
     </Chapter>
   )
 }
@@ -368,15 +273,6 @@ function Price({ c }: { c: Copy }) {
           <span className="blank-cur">{c === copy.en ? 'SAR' : 'ريال'}</span>
         </div>
       } />
-      <div className="qa" data-r>
-        {p.rows.map((r, i) => (
-          <details key={i} name="kon-price">
-            <summary><span>{r.k}</span><i aria-hidden="true" /></summary>
-            <p>{r.b}</p>
-          </details>
-        ))}
-      </div>
-      <ul className="vows" data-r>{c.trust.rows.map((r, i) => <li key={i}>{r.k}</li>)}</ul>
       <p className="anchor" data-r><Lines t={p.anchor} /></p>
     </Chapter>
   )
@@ -426,6 +322,7 @@ function Partner({ c, lang }: { c: Copy; lang: Lang }) {
   }
   return (
     <Chapter n="09" id="partner" q={p.q} title={p.title} lede={p.lede}>
+      <Network lang={lang} />
       <div className="pt">
         <p className="pt-rule" data-r><Lines t={p.rule} /></p>
         {done ? (
@@ -511,12 +408,6 @@ function Footer({ c }: { c: Copy }) {
   )
 }
 
-// Where each page leads: the reader can walk on, or loop back through whatever they care about.
-const NEXT: Record<string, string[]> = {
-  who: ['doors', 'begin', 'team'], doors: ['need', 'own', 'cases'], need: ['begin', 'price', 'own'], begin: ['price', 'cases', 'who'],
-  price: ['cases', 'need', 'begin'], cases: ['own', 'price', 'doors'], own: ['doors', 'partner', 'need'], team: ['partner', 'who', 'cases'], partner: ['team', 'own', 'who'],
-}
-
 function useRoute() {
   const read = () => {
     const h = location.hash
@@ -533,42 +424,110 @@ function useRoute() {
   return r
 }
 
-/** The home is a table of contents: nine words, each a door into its own page. */
-function Contents({ items, c }: { items: { id: string; n: string; q: string; title: string }[]; c: Copy }) {
+type Row = Node & { more?: string }
+
+function Rows({ rows }: { rows: Row[] }) {
   return (
-    <section className="map" id="map" aria-label={c.ask}>
+    <>
+      {rows.map((it, i) => (
+        <li key={it.path} data-r style={{ ['--i' as string]: i % 5 }}>
+          <a href={`#/${it.path}`}>
+            <span className="map-n">{it.n}</span>
+            <span className="map-q">{it.q}</span>
+            <span className="map-t">{it.title}{it.more && <em>{it.more}</em>}</span>
+            <i className="map-go" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </>
+  )
+}
+
+/** Before the doors: where we already agree, what we see, how we work. Three lines, no argument. */
+function Creed({ lang }: { lang: Lang }) {
+  const x = X(lang)
+  const to = ['who', 'begin', 'price']
+  return (
+    <section className="creed" aria-label={x.creedK[0]}>
       <div className="wrap">
-        <ol>
-          {items.map((it, i) => (
-            <li key={it.id} data-r style={{ ['--i' as string]: i % 5 }}>
-              <a href={`#/${it.id}`}>
-                <span className="map-n">{it.n}</span>
-                <span className="map-q">{it.q}</span>
-                <span className="map-t">{it.title}</span>
-                <i className="map-go" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ol>
+        {x.creed.map((t, i) => (
+          <a key={i} href={`#/${to[i]}`} data-r style={{ ['--i' as string]: i }}>
+            <span className="lab">{x.creedK[i]}</span>
+            <p><Lines t={t} /></p>
+          </a>
+        ))}
       </div>
     </section>
   )
 }
 
-function Onward({ id, items, c, lang }: { id: string; items: { id: string; n: string; q: string; title: string }[]; c: Copy; lang: Lang }) {
-  const next = (NEXT[id] || []).map((x) => items.find((it) => it.id === x)).filter(Boolean) as typeof items
+/** The home is a table of contents: nine words, each a door into its own tree of pages. */
+function Contents({ nodes, c, lang }: { nodes: Node[]; c: Copy; lang: Lang }) {
+  const rows: Row[] = nodes.filter((n) => !n.path.includes('/')).map((n) => {
+    const k = childrenOf(nodes, n.path).length
+    return { ...n, more: k ? plural(k, lang) : undefined }
+  })
   return (
-    <nav className="onward" aria-label={lang === 'ar' ? 'ومن هنا' : 'From here'}>
+    <section className="map" id="map" aria-label={c.ask}>
       <div className="wrap">
-        <p className="lab" data-r>{lang === 'ar' ? 'ومن هنا' : 'From here'}</p>
-        <ul>
-          {next.map((it) => (
-            <li key={it.id} data-r><a href={`#/${it.id}`}><span className="map-n">{it.n}</span><span className="map-q">{it.q}</span><span className="map-t">{it.title}</span><i className="map-go" aria-hidden="true" /></a></li>
-          ))}
-        </ul>
+        <ol><Rows rows={rows} /></ol>
+        <p className="map-all" data-r><a className="go" href="#/all">{X(lang).all}<em>{plural(nodes.length, lang)}</em><i aria-hidden="true" /></a></p>
+      </div>
+    </section>
+  )
+}
+
+/** Everything, for the reader who wants to check every corner. */
+function All({ nodes, lang }: { nodes: Node[]; lang: Lang }) {
+  const x = X(lang)
+  const tops = nodes.filter((n) => !n.path.includes('/'))
+  return (
+    <section className="ch all" id="all" aria-labelledby="all-t">
+      <div className="wrap">
+        <header className="ch-h">
+          <p className="ch-q" data-r><span className="ch-n" dir="ltr">{nodes.length}</span><span className="ch-qt">{x.all}</span></p>
+          <Title lines={x.allT} id="all-t" />
+          <p className="lede" data-r><Lines t={x.allL} /></p>
+        </header>
+        <div className="all-g">
+          {tops.map((t) => {
+            const kids = childrenOf(nodes, t.path)
+            return (
+              <section key={t.path} data-r>
+                <h3><a href={`#/${t.path}`}><span className="map-n">{t.n}</span>{t.q}</a></h3>
+                <p>{t.title}</p>
+                {kids.length > 0 && <ul>{kids.map((k) => <li key={k.path}><a href={`#/${k.path}`}>{k.q}</a></li>)}</ul>}
+              </section>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Onward({ path, nodes, c, lang }: { path: string; nodes: Node[]; c: Copy; lang: Lang }) {
+  const x = X(lang)
+  const inside = path.includes('/') || ['doors', 'cases', 'own'].includes(path) ? [] : childrenOf(nodes, path)
+  const next = onwardOf(nodes, path)
+  return (
+    <nav className="onward" aria-label={x.from}>
+      <div className="wrap">
+        {inside.length > 0 && (
+          <>
+            <p className="lab is-gold" data-r>{x.inside}</p>
+            <ul className="is-inside"><Rows rows={inside} /></ul>
+          </>
+        )}
+        {next.length > 0 && (
+          <>
+            <p className="lab" data-r>{x.from}</p>
+            <ul><Rows rows={next} /></ul>
+          </>
+        )}
         <p className="onward-end" data-r>
           <a className="btn" href="#start">{c.meta.start}</a>
-          <a className="go is-back" href="#map">{lang === 'ar' ? 'كل الصفحات' : 'All pages'}<i aria-hidden="true" /></a>
+          <a className="go is-back" href="#/all">{x.all}<i aria-hidden="true" /></a>
         </p>
       </div>
     </nav>
@@ -592,33 +551,40 @@ export default function Journey() {
   usePage(lang, route.open)
   useGem()
   useEffect(() => startSilk(document.body), [])
-  const index = useMemo(() => ([
-    ['who', c.who.q], ['doors', c.doors.q], ['need', c.need.q], ['begin', c.begin.q], ['price', c.price.q],
-    ['cases', c.cases.q], ['own', c.own.q], ['team', c.team.q], ['partner', c.partner.q],
-  ] as const).map(([id, q], i) => ({ id, q, n: String(i + 1).padStart(2, '0'), title: (c[id] as { title: string[] }).title.join(lang === 'ar' ? '  ' : ' ') })), [c, lang])
-  const at = index.findIndex((x) => x.id === route.open)
+  const nodes = useMemo(() => forest(c, lang), [c, lang])
+  const index = useMemo(() => nodes.filter((n) => !n.path.includes('/')).map((n) => ({ id: n.path, q: n.q, n: n.n })), [nodes])
+  const here = route.open === 'all' ? 'all' : nodes.some((n) => n.path === route.open) ? route.open : ''
+  const top = here.split('/')[0]
+  const at = index.findIndex((x) => x.id === top)
   useEffect(() => {
-    if (at >= 0) { scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); return }
+    if (here) { scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); return }
     if (route.anchor) document.getElementById(route.anchor)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })
-  }, [at, route.anchor, route.open])
+  }, [here, route.anchor])
   const page: Record<string, React.ReactNode> = {
-    who: <><Who c={c} /><Founder c={c} /></>, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
-    cases: <Cases c={c} />, own: <Own c={c} />, team: <Team c={c} />, partner: <Partner c={c} lang={lang} />,
+    who: <Who c={c} />, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
+    cases: <Cases c={c} lang={lang} />, own: <Own c={c} />, team: <Team c={c} />, partner: <Partner c={c} lang={lang} />,
   }
+  const sub = here.includes('/')
+  const x = X(lang)
   return (
     <div className="jr" key={lang}>
       <a className="skip" href="#map">{c.meta.skip}</a>
       <Header c={c} lang={lang} setLang={setLang} />
-      {at >= 0 ? (
-        <main className="layer" key={route.open}>
-          <p className="layer-back"><a className="go is-back" href="#map">{lang === 'ar' ? 'كل الصفحات' : 'All pages'}<i aria-hidden="true" /></a></p>
-          {page[route.open]}
-          <Onward id={route.open} items={index} c={c} lang={lang} />
+      {here ? (
+        <main className="layer" key={here}>
+          <p className="layer-back">
+            {sub
+              ? <a className="go is-back" href={`#/${top}`}>{index[at]?.q}<i aria-hidden="true" /></a>
+              : <a className="go is-back" href={here === 'all' ? '#map' : '#/all'}>{here === 'all' ? x.back : x.all}<i aria-hidden="true" /></a>}
+          </p>
+          {here === 'all' ? <All nodes={nodes} lang={lang} /> : sub ? <Leaf path={here} c={c} lang={lang} founder={<Founder c={c} />} /> : page[here]}
+          {here !== 'all' && <Onward path={here} nodes={nodes} c={c} lang={lang} />}
         </main>
       ) : (
         <main>
           <Hero c={c} />
-          <Contents items={index} c={c} />
+          <Creed lang={lang} />
+          <Contents nodes={nodes} c={c} lang={lang} />
           <Start c={c} lang={lang} />
         </main>
       )}

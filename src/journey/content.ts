@@ -764,7 +764,7 @@ const en: Copy = {
 }
 
 // Two spaces in the Arabic copy are a breath (where a comma would sit): shown as an en space.
-const breathe = <T,>(v: T): T => {
+export const breathe = <T,>(v: T): T => {
   if (typeof v === 'string') return v.replace(/ {2}/g, '\u2002') as T
   if (Array.isArray(v)) return v.map(breathe) as T
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, breathe(x)])) as T
