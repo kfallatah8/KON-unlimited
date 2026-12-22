@@ -23,7 +23,7 @@ function addXP(n){const x=+(localStorage.getItem('kg-xp')||0)+n;localStorage.set
 window.kgAddXP=addXP;d.querySelectorAll('[data-xp]').forEach(e=>e.textContent=localStorage.getItem('kg-xp')||0);
 /* newsletter */
 d.querySelectorAll('form[data-nl]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(f));const b=f.querySelector('button');b.disabled=true;
-try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...fd,lang:L,page:location.pathname})});if(!r.ok)throw 0;f.innerHTML='<p style="margin:0;font-size:18px">'+T('وصل اشتراكك  شكرا لك','You are in. Thank you')+'</p>'}catch(_){b.disabled=false;toast(T('تعذر الارسال  حاول مرة اخرى','Could not send. Please try again'))}}));
+try{const r=await fetch('/api/subscribe/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...fd,lang:L,page:location.pathname})});if(!r.ok)throw 0;f.innerHTML='<p style="margin:0;font-size:18px">'+T('وصل اشتراكك  شكرا لك','You are in. Thank you')+'</p>'}catch(_){b.disabled=false;toast(T('تعذر الارسال  حاول مرة اخرى','Could not send. Please try again'))}}));
 /* copy link */
 d.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',async()=>{const u=location.href;try{if(navigator.share)await navigator.share({title:d.title,url:u});else{await navigator.clipboard.writeText(u);toast(T('تم نسخ الرابط','Link copied'))}}catch(e){}}));
 /* tools registry */
