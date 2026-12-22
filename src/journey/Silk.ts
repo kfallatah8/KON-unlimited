@@ -56,7 +56,7 @@ export function startSilk(host: HTMLElement): () => void {
 
   const colours = () => {
     const cs = getComputedStyle(document.documentElement)
-    const teal = document.documentElement.getAttribute('data-theme') === 'teal'
+    const teal = document.documentElement.getAttribute('data-theme') !== 'dark'
     gl.uniform3fv(U('uBg'), rgb(cs.getPropertyValue('--bg-rgb'), [6, 9, 9]))
     gl.uniform3fv(U('uA'), rgb(cs.getPropertyValue('--silk-rgb'), [14, 120, 110]))
     gl.uniform3fv(U('uHi'), rgb(cs.getPropertyValue('--hi-rgb'), [116, 232, 216]))
