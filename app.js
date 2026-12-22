@@ -232,7 +232,7 @@ function dayAt(d){let i=0;while(i<DAY.length-2&&d>DAY[i+1][0])i++;const a=DAY[i]
   const L=(x,y)=>x+(y-x)*f;return{tint:a[1].map((v,k)=>L(v,b[1][k])),expo:L(a[2],b[2]),sat:L(a[3],b[3]),con:L(a[4],b[4]),amt:L(a[5],b[5]),night:L(a[6],b[6])}}
 
 const orb={J:{x:.26,y:.15,p:0},S:{x:.74,y:.19,p:0}};let merge=0;
-const MODES={wake:[[.26,.62],[.74,.66]],talk:[[.14,.11],[.86,.15]],float:[[.1,.08],[.9,.84]],far:[[.1,.09],[.9,.12]],merge:[[.485,.13],[.515,.13]]};
+const MODES={wake:[[.2,.2],[.8,.25]],talk:[[.14,.11],[.86,.15]],float:[[.1,.08],[.9,.84]],far:[[.1,.09],[.9,.12]],merge:[[.485,.13],[.515,.13]]};
 addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input,textarea,label,dialog,.glass,.shelf'))return;
   const x=e.clientX/innerWidth,y=1-e.clientY/innerHeight;ripple(x,y,1.2);
   for(const k of['J','S']){const o=orb[k];if(Math.hypot((x-o.x)*innerWidth/innerHeight,y-o.y)<.12){o.p=1;k==='J'?Sound.call():Sound.answer()}}});
