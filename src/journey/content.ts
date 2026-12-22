@@ -87,7 +87,7 @@ const ar: Copy = {
   hero: {
     kicker: 'مو كل قيمة تبان من أول نظرة',
     title: ['لا تكبر شركة', 'أكبر من أهلها'],
-    sub: 'كُن شركة تطوير أعمال تبدأ من الإنسان\nصاحب القرار وفريقه وعميله\nثم تبني معه ما يكبر به عمله',
+    sub: 'تطوير أعمال يبدأ من الإنسان',
     hint: 'القيمة هنا منذ الآن  تابع وستظهر',
     cue: 'الرحلة تبدأ بسؤال',
     gem: 'حجر فحم يتحول إلى ألماس كلما تقدمت في الصفحة',
@@ -428,7 +428,7 @@ const en: Copy = {
   hero: {
     kicker: 'Not all value shows at first sight',
     title: ['No company outgrows', 'its people'],
-    sub: 'KON is a business development firm that starts with the human\nthe decision maker, the team and the customer\nthen builds what makes the business grow',
+    sub: 'Business development that starts with the human',
     hint: 'The value is already here. Read on and watch it show',
     cue: 'The journey starts with a question',
     gem: 'A piece of coal that turns into a diamond as you move through the page',

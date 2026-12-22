@@ -61,7 +61,7 @@ export function startSilk(host: HTMLElement): () => void {
     gl.uniform3fv(U('uA'), rgb(cs.getPropertyValue('--silk-rgb'), [14, 120, 110]))
     gl.uniform3fv(U('uHi'), rgb(cs.getPropertyValue('--hi-rgb'), [116, 232, 216]))
     gl.uniform3fv(U('uGold'), rgb(cs.getPropertyValue('--gold-rgb'), [234, 217, 174]))
-    gl.uniform1f(U('uGain'), teal ? 0.62 : 0.72)
+    gl.uniform1f(U('uGain'), teal ? 0.62 : 0.5)
   }
   const size = () => {
     const k = innerWidth < 820 ? 0.6 : 0.55
