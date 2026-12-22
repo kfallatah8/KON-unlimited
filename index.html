@@ -69,6 +69,16 @@ footer{border-top:1px solid var(--ln);padding:30px 0 50px;font-size:13px;color:v
 @media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3,.plug,.steps,.demo{grid-template-columns:1fr}.parts,.kpi{grid-template-columns:1fr}}
 @media(max-width:560px){.w{padding:0 16px}.k3{height:230px}.lead{font-size:16.5px}.why p{font-size:17px}section{padding:48px 0}.bar .btn.g{display:none}.kpi li{flex-wrap:wrap}.kpi li span{margin-inline-start:0}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.trio ul{list-style:none;display:grid;gap:7px;margin-top:10px}.trio li{font-size:14.5px;color:color-mix(in srgb,var(--pr) 85%,var(--mu));padding-inline-start:16px;position:relative;line-height:1.7}
+.trio li::before{content:"";position:absolute;right:0;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--a)}
+.tg{display:inline-block;font-size:12px;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 35%,transparent);border-radius:999px;padding:1px 12px;margin-bottom:10px}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+.cmp{border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.cmp .row{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;gap:12px;padding:14px 18px;border-top:1px solid var(--ln);font-size:14.5px;align-items:center}
+.cmp .row:first-child{border-top:0}.cmp .row span:first-child{font-weight:600}.cmp .row span:nth-child(2){color:var(--mu)}.cmp .row span:nth-child(3){color:var(--a2)}
+.cmp .row.h{background:var(--b2);font-size:13px;color:var(--mu)}.cmp .row.h span:nth-child(3){color:var(--a);font-weight:700}
+@media(max-width:900px){.loop{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.loop{grid-template-columns:1fr}.cmp .row{grid-template-columns:1fr 1fr;row-gap:2px}.cmp .row span:first-child{grid-column:1/-1;font-size:13px;color:var(--a)}.cmp .row.h span:first-child{display:none}}
 </style>
 </head>
 <body>
@@ -83,9 +93,9 @@ footer{border-top:1px solid var(--ln);padding:30px 0 50px;font-size:13px;color:v
   <div class="k3" data-kon3d="gyro" data-accent="#c9a35b" data-primary="#ede6d8" data-tint="#7fb3a6" data-shadow="0"></div>
   <p class="cap">اسحب الحلقات</p>
   <span class="eyebrow">حلقة من كُن</span>
-  <h1>مجتمعك ودروسك ومواعيدك في بيت واحد يعرف من حضر ومن غاب</h1>
-  <p class="lead">منصة مجتمع وتعلم باسمك ولونك · نقاش يومي وفصول قصيرة وتقويم ومستويات تجعل العضو يعود من تلقاء نفسه</p>
-  <div class="cta"><a class="btn p" href="app/">جرب الحلقة الآن</a><a class="btn g" href="#plug">كيف تشبك مع كُن</a></div>
+  <h1>تعلم مع من يسبقك بخطوة · مجانا أو بأقل تكلفة</h1>
+  <p class="lead">مجتمعات تعلم يقودها صناع المحتوى والخبراء · يمولها شركاء يكملون بعضهم · ويرافق فيها الذكاء الاصطناعي المتعلم وصاحب الحلقة في كل خطوة</p>
+  <div class="cta"><a class="btn p" href="app/">جرب الحلقة الآن</a><a class="btn g" href="app/#/discover">اكتشف الحلقات</a></div>
 </div>
 
 <section class="why"><div class="w">
@@ -109,6 +119,46 @@ footer{border-top:1px solid var(--ln);padding:30px 0 50px;font-size:13px;color:v
 </div></section>
 
 <section><div class="w">
+  <p class="sh">ثلاثة أطراف يكمل بعضهم بعضا</p>
+  <h2>كل طرف يأخذ ما جاء من أجله</h2>
+  <div class="g3 trio">
+    <div class="c rv"><span class="tg">للمتعلم</span><b>يتعلم ويتقدم ويظهر</b><ul>
+      <li>مقعد مجاني أو برعاية شريك</li><li>مساعد يجيب من الدرس نفسه ويلخص ويختبر</li><li>«ما الذي فاتني» في سطرين</li><li>خطة أسبوعية تناسب وقته</li><li>بطاقات مراجعة دقيقتين تحفظ ما تعلمه</li><li>مهام يومية وسلسلة أيام وأوسمة ومواسم</li><li>يظهر للشركات بمستواه وإنجازه إن أراد</li></ul></div>
+    <div class="c rv"><span class="tg">لصاحب الحلقة</span><b>يبني في دقائق ويكسب من الأثر</b><ul>
+      <li>فكرة تتحول إلى فصل كامل بدروس وسؤال</li><li>منشور بصوته في ثلاث نبرات</li><li>كل بث يصبح ملخصا ومقاطع قصيرة ودرسا</li><li>رعاة يناسبون جمهوره دون أن يبحث</li><li>دخل من صندوق المبدعين حسب أثره لا عدد متابعيه</li><li>نبض الحلقة ومن يحتاج لمسة قبل أن يغادر</li></ul></div>
+    <div class="c rv"><span class="tg">للشركات والشركاء</span><b>يصلون إلى من يهتم فعلا</b><ul>
+      <li>شراكة استراتيجية في منظومة كُن</li><li>رعاية حلقة أو موسم أو تحد</li><li>بطاقة إعلان هادئة لجمهور اختار أن يتعلم</li><li>أكاديمية خاصة لتهيئة الموظفين</li><li>توظيف من المتصدرين الذين أثبتوا أنفسهم</li><li>دعم مقاعد طلاب أو أسر باسمها</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <p class="sh">كيف يبقى التعلم في متناول الجميع</p>
+  <h2>المتعلم لا يدفع الثمن وحده</h2>
+  <div class="loop">
+    <div class="c rv"><span class="n">1</span><b>شركاء ورعاة ومعلنون</b><p>يمولون المقاعد والتحديات والمواسم لأن جمهور الحلقات هو جمهورهم</p></div>
+    <div class="c rv"><span class="n">2</span><b>صندوق المبدعين</b><p>يتوزع على أصحاب الحلقات بنقاط الأثر · أعضاء نشطون ودروس مكتملة ومن يعود كل أسبوع</p></div>
+    <div class="c rv"><span class="n">3</span><b>متعلم يدخل بلا عائق</b><p>مقعد مجاني أو مدعوم · ومن أراد أن يدعم صاحب الحلقة يدفع ما يراه مناسبا</p></div>
+    <div class="c rv"><span class="n">4</span><b>أثر يجذب شركاء أكثر</b><p>كل إنجاز يقاس فيرى الشريك نتيجة رعايته فيعود ويكبر الصندوق</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <p class="sh">أبعد من المنصات المعروفة</p>
+  <h2>ما تعودت عليه وما تجده في حلقة</h2>
+  <div class="cmp">
+    <div class="row h"><span></span><span>المعتاد</span><span>حلقة</span></div>
+    <div class="row"><span>دخول المتعلم</span><span>اشتراك شهري على كل عضو</span><span>مجاني أو برعاية شريك أو بما يراه</span></div>
+    <div class="row"><span>دخل صاحب المجتمع</span><span>من جيوب أعضائه فقط</span><span>صندوق يموله الشركاء والرعاة والإعلانات</span></div>
+    <div class="row"><span>الذكاء الاصطناعي</span><span>محدود أو غير موجود</span><span>مساعد للمتعلم واستوديو كامل لصاحب الحلقة</span></div>
+    <div class="row"><span>اللعب والتحفيز</span><span>نقاط ومستويات</span><span>مهام يومية وسلاسل وأوسمة ومواسم ودوري بين الحلقات</span></div>
+    <div class="row"><span>الحفظ</span><span>دروس تنسى بعد أسبوع</span><span>مراجعة متباعدة دقيقتين كل يوم</span></div>
+    <div class="row"><span>الشركات</span><span>إعلانات خارج المنصة</span><span>رعاية وأكاديميات وتوظيف من داخلها</span></div>
+    <div class="row"><span>اللغة والدفع</span><span>إنجليزية وبطاقات دولية</span><span>عربية أولا ومدى و<bdi>Apple Pay</bdi> وفاتورة محلية</span></div>
+    <div class="row"><span>الملكية</span><span>جمهورك على منصة غيرك</span><span>حلقة باسمك ولونك وبياناتك لك</span></div>
+  </div>
+</div></section>
+
+<section><div class="w">
   <p class="sh">ما في الحلقة</p>
   <h2>اختر الأجزاء التي تحتاجها</h2>
   <p class="mu" style="color:var(--mu);margin:-8px 0 18px">كلها مفعلة · اضغط على أي جزء لإزالته من طلبك</p>
@@ -117,7 +167,7 @@ footer{border-top:1px solid var(--ln);padding:30px 0 50px;font-size:13px;color:v
     <button class="part" data-p="classroom"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>الفصول</small><b>دروس قصيرة تقيس التقدم</b><p>فيديو ونص وسؤال في نهاية الدرس وشهادة عند الإكمال</p></span></button>
     <button class="part" data-p="calendar"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>التقويم</small><b>مواعيد بتذكير تلقائي</b><p>حضوري أو عن بعد مع تسجيل الحضور وإضافة الموعد إلى تقويم الجوال</p></span></button>
     <button class="part" data-p="levels"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>المستويات</small><b>من الفحم إلى الماس</b><p>نقاط من تفاعل الأعضاء وإكمال الدروس ومستويات تفتح محتوى جديدا</p></span></button>
-    <button class="part" data-p="membership"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>العضويات</small><b>عضويات بالدفع المحلي</b><p>مدى وApple Pay والبطاقات مع فاتورة إلكترونية تلقائية</p></span></button>
+    <button class="part" data-p="membership"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>المقاعد</small><b>مجانية أو برعاية شريك أو داعمة</b><p>المتعلم يدخل بلا عائق والشريك يدعم المقاعد والعضو الداعم يدفع ما يراه مناسبا</p></span></button>
     <button class="part" data-p="pulse"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>نبض الحلقة</small><b>لوحة صاحب الحلقة</b><p>من نشط ومن توقف وما الذي يحرك النقاش مع تقرير كل أحد</p></span></button>
     <button class="part" data-p="whatsapp"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>التذكير</small><b>لمسة قبل أن يغادر العضو</b><p>رسالة واتساب رسمية باسمك للعضو الذي غاب أسبوعين</p></span></button>
     <button class="part" data-p="app"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>الجوال</small><b>تطبيق على الشاشة الرئيسية</b><p>يفتح من الجوال كتطبيق باسمك دون متجر تطبيقات</p></span></button>
@@ -168,12 +218,13 @@ footer{border-top:1px solid var(--ln);padding:30px 0 50px;font-size:13px;color:v
 
 <section><div class="w">
   <p class="sh">جربها بنفسك</p>
-  <h2>حلقة واحدة بثلاثة وجوه</h2>
+  <h2>حلقات تجريبية تعمل الآن</h2>
   <div class="demo">
     <a href="app/?t=kon" style="background:#131e21"><span class="m" style="background:#c9a35b;color:#0d1517">كُن</span><b>حلقة كُن</b><p>مجلس أصحاب الأعمال</p><small>افتح</small></a>
     <a href="app/?t=zeena" style="background:#f6f0ea;color:#3a2a2c"><span class="m" style="background:#b56f6f;color:#fffaf5">زينة</span><b>حلقة زينة</b><p style="color:#8a7472">عضوات استوديو بيلاتس</p><small style="color:#b56f6f">افتح</small></a>
     <a href="app/?t=team" style="background:#102927"><span class="m" style="background:#6fc2a8;color:#0b1f1e">كُن</span><b>حلقة الفريق</b><p>تهيئة فريق كُن</p><small style="color:#6fc2a8">افتح</small></a>
   </div>
+  <div class="cta" style="margin-top:18px"><a class="btn g" href="app/#/discover">كل الحلقات ودوري الحلقات</a><a class="btn g" href="app/#/studio">استوديو صاحب الحلقة</a><a class="btn g" href="app/#/partners">بوابة الشركاء</a></div>
 </div></section>
 
 <section class="val"><div class="w">
