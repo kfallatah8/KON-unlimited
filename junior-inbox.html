@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>كُن · كلام جونيور</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0708;--wine:#9B2335;--gold:#C9A66B;--gold2:#E7CF9E;--iv:#F3EBDD;--mute:#A89A8E;--line:rgba(231,207,158,.14);--panel:rgba(30,16,19,.7)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(800px 500px at 90% -10%,rgba(155,35,53,.25),transparent 60%),var(--ink);color:var(--iv);font:16px/1.8 'Tajawal',sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+h1{font:700 24px 'El Messiri';margin:0;color:var(--gold2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+input{width:100%;background:#120a0c;border:1px solid var(--line);border-radius:12px;color:var(--iv);font:16px 'Tajawal';padding:11px 14px;direction:ltr}
+.btn{border:0;cursor:pointer;font:600 14px 'El Messiri';border-radius:12px;padding:10px 16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1408}
+.btn.g{background:transparent;color:var(--iv);border:1px solid var(--line)}
+.meta{color:var(--mute);font-size:13px}
+h2{font:700 20px 'El Messiri';color:var(--gold2);margin:22px 0 4px;border-top:1px solid var(--line);padding-top:14px}
+.q{margin:12px 0}.q b{display:block;font-weight:700;color:#f0c9cf;font-size:15px}.q p{margin:2px 0;white-space:pre-wrap}
+.tag{display:inline-block;font-size:13px;border:1px solid rgba(201,166,107,.4);color:var(--gold2);border-radius:99px;padding:1px 10px;margin:2px 0 2px 6px}
+.v{display:flex;gap:8px;align-items:center;margin:4px 0}.v button{font:13px 'Tajawal';background:rgba(155,35,53,.18);border:1px solid var(--line);color:var(--iv);border-radius:10px;padding:6px 12px;cursor:pointer}
+audio{height:34px;max-width:100%}
+.song{border:1px solid rgba(201,166,107,.25);border-radius:14px;padding:6px 14px;margin:10px 0}
+@media print{body{background:#fff;color:#111}.card{background:#fff;border-color:#ccc}.noprint,.v button{display:none}h2,h1{color:#6E1423}.q b{color:#6E1423}}
+</style>
+</head>
+<body><div class="wrap">
+<header><h1>كلام جونيور</h1><div class="noprint" style="display:flex;gap:8px"><button class="btn g" id="pr" hidden>طباعة</button><button class="btn g" id="out" hidden>خروج</button></div></header>
+<div class="card noprint" id="login"><p style="margin-top:0">رمز الدخول نفسه حق صندوق المرشحين</p><form id="lf" style="display:flex;gap:10px"><input id="key" type="password" autocomplete="current-password"><button class="btn">دخول</button></form><p class="meta" id="lerr"></p></div>
+<div id="list"></div>
+</div>
+<script src="/jr-q.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);const E=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let key=sessionStorage.getItem('kon-inbox')||'';
+const fmt=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+function ans(a,voices,qid){a=a||{};const vs=voices.filter(v=>v.q===qid);
+  if(!a.text&&!(a.chips||[]).length&&!a.scale&&!vs.length)return '';
+  return (a.chips||[]).map(c=>`<span class="tag">${E(c)}</span>`).join('')+(a.scale?`<span class="tag">${a.scale} من 5</span>`:'')+(a.text?`<p>${E(a.text)}</p>`:'')+
+   vs.map(v=>`<div class="v"><button data-p="${E(v.pathname)}">▶ تسجيل ${fmt(v.sec)}</button></div>`).join('')}
+function render(items){
+  if(!items.length){$('#list').innerHTML='<div class="card meta" style="text-align:center">ما وصل شي للحين</div>';return}
+  $('#list').innerHTML=items.map(it=>{
+    const tot=it.voices.reduce((s,v)=>s+v.sec,0);
+    let h=`<div class="card"><div class="meta">${it.stage==='final'?'<span class="tag">أرسل</span>':'<span class="tag">مسودة يكتب فيها</span>'} آخر حفظ ${E(new Date(it.savedAt).toLocaleString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'}))} · ${it.voices.length} تسجيل · ${fmt(tot)} دقيقة صوت</div>`;
+    JR.CH.forEach(c=>{
+      let body='';
+      if(c.songs)(it.songs||[]).forEach(s=>{let sb='';JR.SONG_FIELDS.forEach(f=>{const x=ans((s.f||{})[f.id],it.voices,s.id+'_'+f.id);if(x)sb+=`<div class="q"><b>${E(f.t)}</b>${x}</div>`});if(sb)body+=`<div class="song"><h3 style="margin:6px 0;color:var(--gold2)">${E(s.name||'بدون اسم')}</h3>${sb}</div>`});
+      else c.qs.forEach(q=>{const x=ans(it.answers[q.id],it.voices,q.id);if(x)body+=`<div class="q"><b>${E(q.t)}</b>${x}</div>`});
+      if(body)h+=`<h2>${E(c.n)}</h2>`+body});
+    return h+'</div>'}).join('');
+}
+async function load(){const r=await fetch('/api/jr',{headers:{'x-key':key}});
+  if(r.status===401){sessionStorage.removeItem('kon-inbox');$('#login').hidden=false;$('#lerr').textContent=key?'الرمز غير صحيح':'';return}
+  const j=await r.json();sessionStorage.setItem('kon-inbox',key);$('#login').hidden=true;$('#pr').hidden=$('#out').hidden=false;render(j.items||[])}
+$('#lf').onsubmit=e=>{e.preventDefault();key=$('#key').value.trim();load()};
+$('#out').onclick=()=>{sessionStorage.removeItem('kon-inbox');location.reload()};$('#pr').onclick=()=>print();
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('button[data-p]');if(!b)return;b.disabled=true;b.textContent='يحمل';
+  try{const r=await fetch('/api/file?p='+encodeURIComponent(b.dataset.p),{headers:{'x-key':key}});if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());const a=document.createElement('audio');a.controls=true;a.src=u;b.replaceWith(a);a.play().catch(()=>{})}
+  catch{b.disabled=false;b.textContent='تعذر التحميل جرب ثاني'}});
+if(key)load();
+})();
+</script>
+</body></html>
