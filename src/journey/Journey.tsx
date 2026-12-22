@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
-import { copy, slogan, EMAIL, WHATSAPP, type Copy, type Lang } from './content'
+import { copy, slogan, EMAIL, WHATSAPP, type Brand, type Copy, type Lang } from './content'
 import { Drum } from './Drum'
 import { Weave } from './Weave'
 import { Onboard } from './Onboard'
@@ -183,7 +183,7 @@ function Need({ c }: { c: Copy }) {
   const n = c.need
   return (
     <Chapter n="02" id="need" q={n.q} title={n.title} lede={n.lede}>
-      <div className="paths">
+      <div className="paths is-3">
         {n.paths.map((p, i) => (
           <article key={i} data-r style={{ ['--i' as string]: i }}>
             <p className="paths-k">{p.k}</p>
@@ -192,6 +192,10 @@ function Need({ c }: { c: Copy }) {
             <p className="paths-get"><i aria-hidden="true" />{p.get}</p>
           </article>
         ))}
+      </div>
+      <div className="docs" data-r>
+        <p className="lab">{n.docsK}</p>
+        <p className="docs-l">{n.docs.map((d, i) => <span key={i}>{d}</span>)}</p>
       </div>
       <div className="out">
         <p className="lab" data-r>{n.forK}</p>
@@ -217,6 +221,25 @@ function Begin({ c }: { c: Copy }) {
           <GemSlot mode="interactive" label={c.hero.gem} />
           <blockquote>{b.quote.map((l, i) => <span className="l" key={i}>{l}</span>)}</blockquote>
         </figure>
+      </div>
+      <div className="reads">
+        <div>
+          <p className="lab" data-r>{b.readsK}</p>
+          <ul className="reads-l">
+            {b.reads.map((r, i) => (
+              <li key={i} data-r style={{ ['--i' as string]: i }}><b>{r.k}</b><span>{r.b}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div className="reads-ours">
+          <p className="lab is-gold" data-r>{b.oursK}</p>
+          <p className="reads-b" data-r>{b.oursB}</p>
+          <ol className="reads-l is-ours">
+            {b.ours.map((r, i) => (
+              <li key={i} data-r style={{ ['--i' as string]: i }}><i aria-hidden="true">{i + 1}</i><b>{r.k}</b><span>{r.b}</span></li>
+            ))}
+          </ol>
+        </div>
       </div>
       <p className="lab" data-r>{b.stepsK}</p>
       <ol className="steps" data-r>
@@ -255,7 +278,7 @@ function Doors({ c, lang }: { c: Copy; lang: Lang }) {
 function Cases({ c }: { c: Copy }) {
   const k = c.cases
   return (
-    <Chapter n="06" id="cases" q={k.q} title={k.title} lede={k.lede}>
+    <Chapter n="07" id="cases" q={k.q} title={k.title} lede={k.lede}>
       <div className="cases">
         {k.items.map((it, i) => (
           <article key={i} data-r>
@@ -273,6 +296,126 @@ function Cases({ c }: { c: Copy }) {
         ))}
       </div>
       <p className="tail" data-r><a href="/site.html#/work">{k.all}</a></p>
+      <aside className="yours" data-r>
+        <p><Lines t={k.yours} /></p>
+        <a className="go" href="#start">{k.yoursGo}<i aria-hidden="true" /></a>
+      </aside>
+    </Chapter>
+  )
+}
+
+// Each of KON's own brands carries its own colour and mark, so the list reads as a family, not a feature grid.
+const HUE: Record<string, string> = {
+  taqassi: '214 160 112', aura: '190 170 236', wasifa: '232 182 190', jewel: '236 222 184',
+}
+const MARK: Record<string, React.ReactNode> = {
+  taqassi: <><circle cx="24" cy="24" r="15" /><path d="M24 4v9M24 35v9M4 24h9M35 24h9" /><circle cx="24" cy="24" r="2.2" /></>,
+  aura: <><circle cx="24" cy="24" r="5" /><circle cx="24" cy="24" r="11" opacity=".7" /><circle cx="24" cy="24" r="17" opacity=".4" /><circle cx="24" cy="24" r="22" opacity=".2" /></>,
+  wasifa: <><circle cx="18" cy="26" r="11" /><circle cx="30" cy="26" r="11" /><path d="M21 9l3-4 3 4-3 3z" /></>,
+  jewel: <><path d="M12 16h24l8 8-20 20L4 24z" /><path d="M4 24h40M12 16l6 8 6-8 6 8 6-8M18 24l6 20 6-20" /></>,
+}
+
+function Sheet({ b, c, onClose }: { b: Brand | null; c: Copy; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (b && !d.open) d.showModal()
+    if (!b && d.open) d.close()
+  }, [b])
+  const o = c.own
+  return (
+    <dialog ref={ref} className="sheet" onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose() }}
+      style={b ? { ['--hue' as string]: HUE[b.id] } : undefined} aria-labelledby="sheet-t">
+      {b && (
+        <div className="sheet-in">
+          <button type="button" className="sheet-x" onClick={onClose} aria-label={o.close}><i aria-hidden="true" /></button>
+          <svg className="own-mark" viewBox="0 0 48 48" aria-hidden="true">{MARK[b.id]}</svg>
+          <p className="own-name" id="sheet-t"><span>{o.with}</span><i aria-hidden="true">×</i><b>{b.x}</b></p>
+          <p className="sheet-line">{b.line}</p>
+          <dl>
+            <div><dt>{o.gapK}</dt><dd>{b.gap}</dd></div>
+            <div><dt>{o.whyK}</dt><dd>{b.why}</dd></div>
+            <div><dt>{o.givesK}</dt><dd><ul>{b.gives?.map((g, i) => <li key={i}>{g}</li>)}</ul></dd></div>
+          </dl>
+          <p className="own-status"><i aria-hidden="true" />{b.status}</p>
+          {b.links && <p className="sheet-links">{b.links.map((l) => <a className="go" key={l.href} href={l.href} target="_blank" rel="noopener">{l.label}<i aria-hidden="true" /></a>)}</p>}
+        </div>
+      )}
+    </dialog>
+  )
+}
+
+function Own({ c }: { c: Copy }) {
+  const o = c.own
+  const [open, setOpen] = useState<Brand | null>(null)
+  return (
+    <Chapter n="06" id="own" q={o.q} title={o.title} lede={o.lede}>
+      <p className="lab" data-r>{o.venturesK}</p>
+      <div className="own">
+        {o.ventures.map((b, i) => (
+          <button type="button" key={b.id} className="own-card" data-r style={{ ['--i' as string]: i % 2, ['--hue' as string]: HUE[b.id] }} onClick={() => setOpen(b)} aria-haspopup="dialog">
+            <svg className="own-mark" viewBox="0 0 48 48" aria-hidden="true">{MARK[b.id]}</svg>
+            <span className="own-tag">{b.tag}</span>
+            <span className="own-name"><span>{o.with}</span><i aria-hidden="true">×</i><b>{b.x}</b></span>
+            <span className="own-line">{b.line}</span>
+            <span className="own-foot"><span className="own-status"><i aria-hidden="true" />{b.status}</span><span className="own-more">{o.more}</span></span>
+          </button>
+        ))}
+      </div>
+      <div className="sys-h" data-r>
+        <p className="lab">{o.systemsK}</p>
+        <p>{o.systemsB}</p>
+      </div>
+      <ul className="sys">
+        {o.systems.map((b, i) => {
+          const l = b.links?.[0]
+          const ext = l && l.href.startsWith('http')
+          const body = (
+            <>
+              <span className="sys-name"><b>{b.x}</b><em>{b.tag}</em></span>
+              <span className="sys-line">{b.line}</span>
+              <span className="sys-end">{l ? <i className="sys-go" aria-hidden="true" /> : null}</span>
+            </>
+          )
+          return (
+            <li key={b.id} data-r style={{ ['--i' as string]: i % 2 }}>
+              {l ? <a href={l.href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>{body}</a> : <div>{body}</div>}
+            </li>
+          )
+        })}
+      </ul>
+      <Sheet b={open} c={c} onClose={() => setOpen(null)} />
+    </Chapter>
+  )
+}
+
+function Price({ c }: { c: Copy }) {
+  const p = c.price
+  return (
+    <Chapter n="08" id="price" q={p.q} title={p.title} lede={p.lede}>
+      <div className="blank" data-r aria-hidden="true">
+        <span className="blank-line"><i /></span>
+        <span className="blank-cur">{c === copy.en ? 'SAR' : 'ريال'}</span>
+      </div>
+      <ol className="steps is-4" data-r>
+        {p.steps.map((s, i) => (
+          <li key={i} style={{ ['--i' as string]: i }}>
+            <i aria-hidden="true" />
+            <h3>{s.k}</h3>
+            <p>{s.b}</p>
+          </li>
+        ))}
+      </ol>
+      <ul className="pledge is-qa">
+        {p.rows.map((r, i) => (
+          <li key={i} data-r style={{ ['--i' as string]: i % 2 }}>
+            <h3>{r.k}</h3>
+            <p>{r.b}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="anchor" data-r><Lines t={p.anchor} /></p>
     </Chapter>
   )
 }
@@ -280,7 +423,7 @@ function Cases({ c }: { c: Copy }) {
 function Trust({ c }: { c: Copy }) {
   const t = c.trust
   return (
-    <Chapter n="07" id="trust" q={t.q} title={t.title} lede={t.lede}>
+    <Chapter n="09" id="trust" q={t.q} title={t.title} lede={t.lede}>
       <ul className="pledge">
         {t.rows.map((r, i) => (
           <li key={i} data-r style={{ ['--i' as string]: i % 2 }}>
@@ -296,7 +439,7 @@ function Trust({ c }: { c: Copy }) {
 function Team({ c }: { c: Copy }) {
   const t = c.team
   return (
-    <Chapter n="08" id="team" q={t.q} title={t.title} lede={t.lede}>
+    <Chapter n="10" id="team" q={t.q} title={t.title} lede={t.lede}>
       <ul className="team">
         {t.members.map((m, i) => (
           <li key={i} data-r style={{ ['--i' as string]: i % 4 }}>
@@ -397,7 +540,9 @@ export default function Journey() {
         <Begin c={c} />
         <Craft c={c} />
         <Doors c={c} lang={lang} />
+        <Own c={c} />
         <Cases c={c} />
+        <Price c={c} />
         <Trust c={c} />
         <Team c={c} />
         <Founder c={c} />

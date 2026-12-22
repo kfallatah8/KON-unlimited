@@ -1,12 +1,18 @@
 // Journey homepage copy (branch kon-journey). The page is written as the visitor's own questions,
 // in the order they come up while reading: every chapter opens with the question and answers it.
-// White Saudi dialect, short lines. No commas or full stops in the Arabic (line breaks and spaces
-// carry the rhythm). Facts only: cases, promises and team come from the live site copy.
+// Arabic is plain formal-friendly (khalid 2026-12-22: no street dialect, a board chairman reads it too),
+// short lines, no commas or full stops (line breaks and breaths carry the rhythm).
+// Facts only: cases, team and systems come from the live site copy; brands from khalid's own briefs.
 
 export type Lang = 'ar' | 'en'
 
 export interface Door { id: string; n: string; line: string }
 export interface Case { tag: string; name: string; was: string; saw: string; did: string; metric: string; metricLabel: string }
+export interface Brand {
+  id: string; x: string; tag: string; line: string; status: string
+  gap?: string; why?: string; gives?: string[]
+  links?: { href: string; label: string }[]
+}
 
 export interface Copy {
   meta: { title: string; switchTo: string; switchLabel: string; start: string; skip: string }
@@ -16,18 +22,34 @@ export interface Copy {
   need: {
     q: string; title: string[]; lede: string
     paths: { k: string; t: string; b: string; get: string }[]
+    docsK: string; docs: string[]
     forK: string; outcomes: string[]
   }
   begin: {
     q: string; title: string[]; lede: string; questions: string[]
-    quote: string[]; stepsK: string; steps: { k: string; b: string }[]
+    quote: string[]
+    readsK: string; reads: { k: string; b: string }[]
+    oursK: string; oursB: string; ours: { k: string; b: string }[]
+    stepsK: string; steps: { k: string; b: string }[]
   }
   craft: {
     q: string; title: string[]; lede: string
     threads: { k: string; b: string }[]; cols: string[]; anchor: string; hint: string
   }
   doors: { q: string; title: string[]; lede: string; open: string; prev: string; next: string; tail: string; tailGo: string; items: Door[] }
-  cases: { q: string; title: string[]; lede: string; wasK: string; sawK: string; didK: string; items: Case[]; all: string }
+  own: {
+    q: string; title: string[]; lede: string; with: string
+    venturesK: string; ventures: Brand[]
+    systemsK: string; systemsB: string; systems: Brand[]
+    gapK: string; whyK: string; givesK: string; more: string; close: string
+  }
+  cases: { q: string; title: string[]; lede: string; wasK: string; sawK: string; didK: string; items: Case[]; all: string; yours: string; yoursGo: string }
+  price: {
+    q: string; title: string[]; lede: string
+    steps: { k: string; b: string }[]
+    rows: { k: string; b: string }[]
+    anchor: string
+  }
   trust: { q: string; title: string[]; lede: string; rows: { k: string; b: string }[] }
   team: {
     q: string; title: string[]; lede: string; members: { name: string; role: string; b: string }[]
@@ -36,7 +58,7 @@ export interface Copy {
   founder: { k: string; paragraphs: string[]; punch: string; name: string; role: string; roleSub: string }
   start: {
     done: string; title: string[]; lede: string
-    steps: { q: string; hint?: string; options?: string[]; multi?: boolean }[]
+    steps: { q: string; hint?: string; options?: string[]; multi?: boolean; text?: boolean }[]
     namePh: string; companyPh: string; phonePh: string; notePh: string
     next: string; back: string; send: string; skipStep: string
     okT: string; okB: string; book: string; wa: string; waMsg: string
@@ -48,173 +70,275 @@ export interface Copy {
 const SLOGAN = 'Any challenge...Any way...Anywhere…We\'ll be there'
 export const slogan = SLOGAN
 
+const ATLAS = 'https://kon-atlas.vercel.app'
+const VIEWER = 'https://kon-3d.vercel.app'
+
 const ar: Copy = {
-  meta: { title: 'كُن KON Unlimited · الشركة ما تكبر أكبر من أهلها', switchTo: 'EN', switchLabel: 'Switch to English', start: 'ابدأ', skip: 'تخطَّ إلى المحتوى' },
-  ask: 'يمكن تسأل',
+  meta: { title: 'كُن KON Unlimited · لا تكبر شركة أكبر من أهلها', switchTo: 'EN', switchLabel: 'Switch to English', start: 'ابدأ', skip: 'تخطَّ إلى المحتوى' },
+  ask: 'قد تسأل',
   hero: {
     kicker: 'مو كل قيمة تبان من أول نظرة',
-    title: ['الشركة ما تكبر', 'أكبر من أهلها'],
-    sub: 'كُن شركة تطوير أعمال تبدأ من الإنسان\nصاحب القرار وفريقه وعميله\nثم تبني معه اللي يكبّر شغله',
-    hint: 'القيمة هنا من الحين  كمّل وشوفها تبان',
+    title: ['لا تكبر شركة', 'أكبر من أهلها'],
+    sub: 'كُن شركة تطوير أعمال تبدأ من الإنسان\nصاحب القرار وفريقه وعميله\nثم تبني معه ما يكبر به عمله',
+    hint: 'القيمة هنا منذ الآن  تابع وستظهر',
     cue: 'الرحلة تبدأ بسؤال',
     gem: 'حجر فحم يتحول إلى ألماس كلما تقدمت في الصفحة',
   },
   who: {
-    q: 'طيب  مين أنتم؟',
-    title: ['نشوف شغلك بعين ثانية', 'ونبني معك اللي ناقصه'],
-    lede: 'تطوير الأعمال كلمة كبيرة ومعناها بسيط\nنلقى وين شغلك يقدر يكبر  ونمشي معك لين يكبر فعلا',
+    q: 'من أنتم؟',
+    title: ['نرى عملك بعين ثانية', 'ونبني معك ما ينقصه'],
+    lede: 'تطوير الأعمال عبارة كبيرة ومعناها بسيط\nنجد أين يستطيع عملك أن يكبر  ونمشي معك حتى يكبر فعلا',
     rows: [
-      { k: 'نقرأ', b: 'وين انت اليوم ووين تبي توصل\nأرقامك وناسك وعميلك' },
-      { k: 'نلقى', b: 'الفجوة اللي تسحب منك بصمت\nوالفرصة اللي قدامك وما أحد وقف عندها' },
-      { k: 'نبني ونشغّل', b: 'الخطة والنظام والشراكة\nوننفذ معك  ما نسلّمك ملف ونمشي' },
+      { k: 'نقرأ', b: 'أين أنت اليوم وأين تريد أن تصل\nأرقامك وفريقك وعميلك' },
+      { k: 'نجد', b: 'الفجوة التي تأخذ منك بصمت\nوالفرصة التي أمامك ولم يقف عندها أحد' },
+      { k: 'نبني ونشغّل', b: 'الخطة والنظام والشراكة\nوننفذ معك  لا نسلّمك ملفا ونمضي' },
     ],
-    anchor: 'عندك محاسب للأرقام\nومحامي للعقود\nواحنا للنمو',
+    anchor: 'لديك محاسب للأرقام\nومحام للعقود\nونحن للنمو',
   },
   need: {
-    q: 'ووش تقدمون لي أنا بالضبط؟',
-    title: ['اللي تحتاجه', 'لا أكثر ولا أقل'],
-    lede: 'كل اللي يجوننا واحد من اثنين\nوالاثنين لهم طريق واضح',
+    q: 'وماذا تقدمون لي تحديدا؟',
+    title: ['ما تحتاجه', 'لا أكثر ولا أقل'],
+    lede: 'من يأتينا واحد من ثلاثة\nولكل واحد طريق واضح',
     paths: [
       {
-        k: 'الطريق الأول', t: 'أعرف وش أحتاج',
-        b: 'قل لنا وننفذه\nموقع · نظام تشغيل · دراسة جدوى · هوية · حملة · أتمتة · فريق مبيعات',
-        get: 'تختار من حلول جاهزة لقطاعك وتبدأ بسرعة',
+        k: 'الطريق الأول', t: 'أعرف ما أحتاج',
+        b: 'أخبرنا وننفذه\nخطة أو دراسة أو هوية أو نظام أو فريق',
+        get: 'تبدأ مباشرة بما طلبت',
       },
       {
-        k: 'الطريق الثاني', t: 'ما أدري وين الخلل',
-        b: 'وهذا الطبيعي\nاللي داخل الصورة صعب يشوف إطارها\nنشخّص أول  ثم نفصّل لك حل على مقاسك',
-        get: 'تبدأ بقراءة كُن  تشخيص مكتوب يوريك وين يروح دخلك ووين فرصتك',
+        k: 'الطريق الثاني', t: 'لا أعرف أين الخلل',
+        b: 'وهذا طبيعي\nمن يقف داخل الصورة يصعب عليه أن يرى إطارها\nنشخّص أولا  ثم نفصّل لك حلا على مقاسك',
+        get: 'تبدأ بدراسة حالة لوضعك  تريك أين يذهب دخلك وأين فرصتك',
+      },
+      {
+        k: 'الطريق الثالث', t: 'أريد حلا جاهزا',
+        b: 'أنظمة بنيناها لقطاعات بعينها\nتركّبها في عملك وتبدأ\nالنظام كاملا أو الجزء الذي تحتاجه فقط',
+        get: 'تختار نظام قطاعك وتراه يعمل قبل أن تقرر',
       },
     ],
-    forK: 'واللي يطلعون به من عندنا',
+    docsK: 'ومما نعدّه لك',
+    docs: ['دراسة حالة لوضعك', 'خطة نمو', 'استراتيجية دخول سوق', 'خطة استدامة', 'ملف استثماري', 'دراسة أفضل استخدام', 'خطة تخارج', 'صورة العلامة وتموضعها'],
+    forK: 'وما يخرج به عملاؤنا',
     outcomes: [
-      'ربح أعلى من نفس الموارد',
+      'ربح أعلى من الموارد نفسها',
       'مخاطرة محسوبة قبل القرار',
-      'شغل يمشي بنظام حتى وانت غايب',
+      'عمل يسير بنظام حتى في غيابك',
       'علامة لها صورة ومكانة',
-      'شراكة تصنع قيمة من أول يوم',
-      'راس أهدى ووقت يرجع لك',
+      'شراكة تصنع قيمة من يومها الأول',
+      'ذهن أهدأ ووقت يعود إليك',
     ],
   },
   begin: {
-    q: 'ومن وين تبدون؟',
-    title: ['منك انت', 'قبل شغلك'],
-    lede: 'قبل أي خطة نسألك خمسة أسئلة\nوكل اللي بعدها ينبني على إجاباتك',
-    questions: ['وين انت اليوم؟', 'وين تبي توصل؟', 'وش الأرقام اللي تهمك؟', 'وش اللي موقفك؟', 'وش طموحك لو ما في حدود؟'],
-    quote: ['كل رقم في شركتك وراه قرار', 'وكل قرار وراه إنسان'],
-    stepsK: 'وبعد إجاباتك',
+    q: 'ومن أين تبدأون؟',
+    title: ['منك أنت', 'قبل عملك'],
+    lede: 'قبل أي خطة نسألك خمسة أسئلة\nثم نقرأ معك ما تقوله أرقامك',
+    questions: ['أين أنت اليوم؟', 'أين تريد أن تصل؟', 'ما الأرقام التي تتابعها؟', 'ما الذي يوقفك؟', 'ما طموحك لو لم تكن هناك حدود؟'],
+    quote: ['وراء كل رقم في شركتك قرار', 'ووراء كل قرار إنسان'],
+    readsK: 'ما نقرؤه معك',
+    reads: [
+      { k: 'مؤشرات الأداء KPIs', b: 'الأرقام التي تقيس بها عملك اليوم' },
+      { k: 'الأهداف والنتائج OKRs', b: 'ما تريد بلوغه وكيف تعرف أنك بلغته' },
+      { k: 'نموذج العمل', b: 'من أين يأتي دخلك وإلى أين يذهب' },
+      { k: 'البيانات المالية', b: 'ما تختار مشاركته فقط' },
+      { k: 'الفكرة وصاحبها', b: 'إن كنت في البداية  نبدأ منك ومن فكرتك' },
+    ],
+    oursK: 'ولنا مؤشراتنا الخاصة',
+    oursB: 'خمسة أرقام نقرأ بها أي عمل في أسبوع  ولا تظهر في التقارير المعتادة',
+    ours: [
+      { k: 'المال القريب', b: 'دخل تستطيع تحصيله مما تملكه اليوم  قبل أي إنفاق جديد' },
+      { k: 'فجوة الوضوح', b: 'الفرق بين ما يفهمه عميلك منك وما تقدمه له فعلا' },
+      { k: 'كلفة الانتظار', b: 'ما يكلفك كل يوم يتأخر فيه القرار' },
+      { k: 'الاستقلال عن المالك', b: 'كم يوما يسير العمل دون صاحبه' },
+      { k: 'تركّز الدخل', b: 'كم من دخلك معلّق بعميل واحد أو قناة واحدة' },
+    ],
+    stepsK: 'ثم',
     steps: [
-      { k: 'نشخّص', b: 'نقرأ الأرقام والناس والعميل  ونكتب لك اللي شفناه' },
-      { k: 'نفهم', b: 'ليش صار كذا  السلوك اللي ورا الرقم' },
-      { k: 'نخطط', b: 'أولويات واضحة  وش أول ووش يتأجل' },
+      { k: 'نشخّص', b: 'نقرأ الأرقام والناس والعميل  ونكتب لك ما رأيناه' },
+      { k: 'نفهم', b: 'لماذا حدث ذلك  السلوك الذي وراء الرقم' },
+      { k: 'نخطط', b: 'أولويات واضحة  ما يبدأ الآن وما ينتظر' },
       { k: 'ننفذ', b: 'نبني وندرّب ونشغّل معك' },
-      { k: 'نقيس', b: 'رقم بداية مكتوب  ونتيجة تنقاس عليه' },
+      { k: 'نقيس', b: 'رقم بداية مكتوب  ونتيجة تقاس عليه' },
     ],
   },
   craft: {
-    q: 'بس تخدمون قطاعات كثيرة  يعني مو متخصصين؟',
-    title: ['متخصصين', 'بس تخصصنا مو قطاع'],
-    lede: 'المطعم والمصنع والعيادة يختلفون في المنتج\nويتشابهون في الباقي\nوتخصصنا هو هذا الباقي  اللي يتكرر في كل قطاع',
+    q: 'تخدمون قطاعات كثيرة  فهل أنتم متخصصون؟',
+    title: ['متخصصون', 'لكن تخصصنا ليس قطاعا'],
+    lede: 'المطعم والمصنع والعيادة تختلف في المنتج\nوتتشابه في كل ما عداه\nوتخصصنا هو هذا المتشابه  ما يتكرر في كل قطاع\nومعنا في كل قطاع من عاش فيه',
     threads: [
-      { k: 'سلوك الإنسان', b: 'ليش العميل يشتري وليش يمشي  وليش الموظف يعطي أو ينطفي' },
-      { k: 'تطوير الأعمال', b: 'أسواق جديدة  مصادر دخل  وصفقات تنبني صح' },
-      { k: 'التشغيل والأتمتة', b: 'شغل يمشي بنظام  مو باجتهاد شخص واحد' },
-      { k: 'قراءة الفجوات', b: 'وين يتسرب الربح والوقت بدون ما أحد ينتبه' },
-      { k: 'الفرص والشراكات', b: 'مين لو اشتغلت معه كبرتوا اثنينكم' },
+      { k: 'سلوك الإنسان', b: 'لماذا يشتري العميل ولماذا يغادر  ولماذا يعطي الموظف أو ينطفئ' },
+      { k: 'تطوير الأعمال', b: 'أسواق جديدة ومصادر دخل وصفقات تبنى على أساس صحيح' },
+      { k: 'التشغيل والأتمتة', b: 'عمل يسير بنظام  لا باجتهاد شخص واحد' },
+      { k: 'قراءة الفجوات', b: 'أين يتسرب الربح والوقت دون أن ينتبه أحد' },
+      { k: 'الفرص والشراكات', b: 'من إذا عملت معه كبرتما معا' },
     ],
     cols: ['عقار', 'مطاعم', 'عيادات', 'مصانع', 'تجزئة', 'محاماة', 'ضيافة', 'استثمار', 'جمعيات'],
-    anchor: 'المحاسب يخدم المطعم والمصنع\nوما أحد يقول له مو متخصص\nلأن تخصصه الأرقام\nوتخصصنا النمو والإنسان اللي وراه',
-    hint: 'اضغط على أي خيط',
+    anchor: 'المحاسب يخدم المطعم والمصنع\nولا يقول له أحد إنه غير متخصص\nلأن تخصصه الأرقام\nوتخصصنا النمو والإنسان الذي وراءه',
+    hint: 'اضغط أي خيط',
   },
   doors: {
     q: 'وقطاعي أنا؟',
     title: ['لكل قطاع بابه'],
-    lede: 'لف القرص ووقف عند قطاعك',
+    lede: 'أدر القرص وقف عند قطاعك',
     open: 'افتح الباب', prev: 'السابق', next: 'التالي',
-    tail: 'ما لقيت قطاعك؟ الأبواب أكثر من اللي ينكتب',
-    tailGo: 'قل لنا وش شغلك',
+    tail: 'لم تجد قطاعك؟ الأبواب أكثر مما يكتب',
+    tailGo: 'أخبرنا عن عملك',
     items: [
       { id: 'realestate', n: 'العقار والتطوير', line: 'جدوى وأفضل استخدام وأفضل نموذج عمل' },
-      { id: 'auctions', n: 'المزادات العقارية', line: 'أصل مقروء ومزايدين مؤهلين مع شريك مرخص' },
-      { id: 'investors', n: 'المستثمرون', line: 'فرص مدروسة قبل ما تنعرض على الكل' },
-      { id: 'companies', n: 'الشركات', line: 'تشغيل أكفأ وربح أعلى بنفس الموارد' },
-      { id: 'people', n: 'تجربة الموظف', line: 'فريق مرتاح يصنع عميل يرجع' },
-      { id: 'founders', n: 'روّاد الأعمال', line: 'من الفكرة لأول عميل يدفع' },
-      { id: 'restaurants', n: 'المطاعم والكافيهات', line: 'إعلانات بالقطعة ومنيو ثلاثي الأبعاد وأرقام التوصيل' },
-      { id: 'clinics', n: 'العيادات ومراكز التجميل', line: 'خطط علاج تكتمل وكرسي ما يبرد' },
-      { id: 'salons', n: 'الصالونات والأندية', line: 'للسيدات  موقعك وحجوزاتك وعميلات يرجعون' },
-      { id: 'nurseries', n: 'الحضانات ورعاية الأطفال', line: 'مقاعد ممتلئة وأم مطمئنة طول اليوم' },
-      { id: 'charities', n: 'الجمعيات الخيرية', line: 'كل ريال يوصل وكل متبرع يرجع' },
-      { id: 'factories', n: 'المصانع', line: 'إنتاج أكثر من نفس الآلات' },
-      { id: 'retail', n: 'الجملة والتجزئة', line: 'بضاعة تتحرك وعملاء يرجعون' },
-      { id: 'perfume', n: 'شركات العطور', line: 'عطرك في اليد الصح والأثر بالأرقام' },
-      { id: 'jewellery', n: 'الذهب والمجوهرات', line: 'تجرّبها على نفسها قبل ما تشتريها' },
+      { id: 'auctions', n: 'المزادات العقارية', line: 'أصل مقروء ومزايدون مؤهلون مع شريك مرخص' },
+      { id: 'investors', n: 'المستثمرون', line: 'فرص مدروسة قبل أن تعرض على الجميع' },
+      { id: 'companies', n: 'الشركات', line: 'تشغيل أكفأ وربح أعلى بالموارد نفسها' },
+      { id: 'people', n: 'تجربة الموظف', line: 'فريق مرتاح يصنع عميلا يعود' },
+      { id: 'founders', n: 'روّاد الأعمال', line: 'من الفكرة إلى أول عميل يدفع' },
+      { id: 'restaurants', n: 'المطاعم والكافيهات', line: 'إعلانات بالقطعة وقائمة ثلاثية الأبعاد وأرقام التوصيل' },
+      { id: 'clinics', n: 'العيادات ومراكز التجميل', line: 'خطط علاج تكتمل وكرسي لا يبرد' },
+      { id: 'salons', n: 'الصالونات والأندية', line: 'للسيدات  موقعك وحجوزاتك وعميلات يعدن' },
+      { id: 'nurseries', n: 'الحضانات ورعاية الأطفال', line: 'مقاعد ممتلئة وأم مطمئنة طوال اليوم' },
+      { id: 'charities', n: 'الجمعيات الخيرية', line: 'كل ريال يصل وكل متبرع يعود' },
+      { id: 'factories', n: 'المصانع', line: 'إنتاج أكثر من الآلات نفسها' },
+      { id: 'retail', n: 'الجملة والتجزئة', line: 'بضاعة تتحرك وعملاء يعودون' },
+      { id: 'perfume', n: 'شركات العطور', line: 'عطرك في اليد الصحيحة والأثر بالأرقام' },
+      { id: 'jewellery', n: 'الذهب والمجوهرات', line: 'تجرّبها على نفسها قبل أن تشتريها' },
       { id: 'agencies', n: 'وكالات التسويق', line: 'قسم تقني باسمك وعملاء يجددون' },
       { id: 'events', n: 'المعارض والفعاليات', line: 'قاعة دائمة ومواسم حية ولقاءات مؤهلة' },
-      { id: 'law', n: 'مكاتب المحاماة', line: 'وقتك للقضايا  ماهو للمكالمات' },
+      { id: 'law', n: 'مكاتب المحاماة', line: 'وقتك للقضايا  لا للمكالمات' },
     ],
   },
+  own: {
+    q: 'وهل تبنون لأنفسكم ما تنصحون به غيركم؟',
+    title: ['ما ننصح به', 'بنيناه أولا'],
+    lede: 'بعض ما نؤمن به لم ننتظر عميلا ليطلبه\nبنيناه علامات ومنصات وأنظمة  لكل واحدة اسمها وشخصيتها',
+    with: 'كُن',
+    venturesK: 'منصاتنا ومشاريعنا',
+    ventures: [
+      {
+        id: 'taqassi', x: 'تقصّي', tag: 'العقار', status: 'شراكة · قيد التطوير',
+        line: 'منصة تختصر على الباحث طريقه إلى المكان الصحيح',
+        gap: 'من يبحث عن عقار يجمع معلوماته من عشرة أماكن  ثم يقرر وهو غير متأكد',
+        why: 'لأن قرارا بهذا الحجم يستحق أن يرى صاحبه المكان ويفهمه قبل أن يزوره',
+        gives: ['خريطة تفاعلية للمخطط وقطعه', 'مخطط الشقة مجسما تتجول فيه', 'معلومات المكان في صفحة واحدة'],
+        links: [{ href: ATLAS, label: 'شاهد الخريطة التفاعلية' }, { href: VIEWER, label: 'شاهد المخطط المجسم' }],
+      },
+      {
+        id: 'aura', x: 'أورا', tag: 'العطور', status: 'علامة من كُن · قيد التأسيس',
+        line: 'لكل إنسان هالة ولكل عطر هالة  ونحن نجمع بينهما',
+        gap: 'دور العطور تنفق كثيرا لتصل  والعطر لا يفهم من صورة',
+        why: 'لأننا نرى أنه لا يوجد عطر سيئ  يوجد عطر لم يصل بعد إلى صاحبه ومكانه',
+        gives: ['عينات مرقمة تجرَّب قبل أن يعرف اسمها', 'تقييم ثم كشف  والأثر يصل الدار بالأرقام', 'هالة لكل مكان  بيت ومتجر ومجلس'],
+      },
+      {
+        id: 'wasifa', x: 'وصيفة', tag: 'الأعراس', status: 'علامة من كُن · قيد التأسيس',
+        line: 'ليلة العمر بضيافة تليق بها  من الدعوة إلى آخر ضيف',
+        gap: 'أهل العرس يقضون ليلتهم في التنظيم بدل أن يعيشوها',
+        why: 'لأن أجمل ليلة في العمر لا يصح أن يديرها أصحابها',
+        gives: ['دعوة رقمية وبطاقة دخول تبقى ذكرى', 'وصيفات ضيافة لكل طاولة عائلة', 'تنسيق المقاعد والوصول من أوله إلى آخره'],
+      },
+      {
+        id: 'jewel', x: 'المجوهرات', tag: 'الذهب والمجوهرات', status: 'منصة من كُن · قيد البناء',
+        line: 'منصة تسأل لمن الهدية وما المناسبة  ثم تريك القطعة التي تليق',
+        gap: 'من يشتري قطعة ذهب يدور بين المحلات ولا يسأله أحد لمن هي',
+        why: 'لأن المجوهرات تشترى لإنسان ومناسبة  والبحث يجب أن يبدأ منهما',
+        gives: ['بحث يبدأ من المناسبة وصاحب الهدية', 'تجربة القطعة قبل شرائها', 'دور المجوهرات تعرض ونحن نوصل المشتري'],
+      },
+    ],
+    systemsK: 'أنظمة جاهزة تركّبها في عملك',
+    systemsB: 'النظام كاملا أو الجزء الذي تحتاجه',
+    systems: [
+      { id: 'diwan', x: 'ديوان', tag: 'مكاتب المحاماة', status: 'نسخة عاملة', line: 'المكتب من أول حجز إلى آخر فاتورة  وكل قضية في ملف واحد', links: [{ href: 'https://kon-brands.vercel.app/diwan', label: 'افتح' }] },
+      { id: 'zeena', x: 'زينة', tag: 'الصالونات والأندية النسائية', status: 'نسخة عاملة', line: 'موقع باسم الصالون وحجز ودفع وبطاقة ولاء في الجوال', links: [{ href: 'https://kon-brands.vercel.app/zeena', label: 'افتح' }] },
+      { id: 'athar', x: 'أثر', tag: 'الجمعيات الخيرية', status: 'نسخة عاملة', line: 'المتبرع والمستفيد والمانح والمتطوع في نظام واحد', links: [{ href: 'https://kon-brands.vercel.app/athar', label: 'افتح' }] },
+      { id: 'marsam', x: 'مرسم', tag: 'وكالات التسويق', status: 'نسخة عاملة', line: 'إدارة الوكالة كلها  وفي قلبها استوديو إعلانات', links: [{ href: '/site.html#/agencies', label: 'افتح' }] },
+      { id: 'mahfaza', x: 'محفظة', tag: 'المستثمرون', status: 'نسخة عاملة', line: 'استثماراتك في صورة واحدة  والمخاطرة تقاس قبل القرار', links: [{ href: 'https://kon-brands.vercel.app/mahfaza', label: 'افتح' }] },
+      { id: 'miemar', x: 'معمار', tag: 'المكاتب الهندسية', status: 'نسخة عاملة', line: 'نظام المكتب وموقع لعملائه بحاسباته وبوابته', links: [{ href: 'https://kon-brands.vercel.app/miemar', label: 'افتح' }] },
+      { id: 'rental', x: 'زمام', tag: 'مكاتب تأجير السيارات', status: 'نسخة عاملة', line: 'العقود والمخالفات والأسطول  وحجز العميل من موقعك', links: [{ href: 'https://kon-brands.vercel.app/zimam', label: 'افتح' }] },
+      { id: 'hasana', x: 'حصانة', tag: 'حماية المستثمر', status: 'يعمل الآن', line: 'سبع حصانات تمر بها كل فرصة قبل أن تعرض عليك', links: [{ href: 'https://kon-brands.vercel.app/hasana', label: 'افتح' }] },
+      { id: 'atlas', x: 'أطلس', tag: 'المخططات والأراضي', status: 'يعمل الآن', line: 'خريطة ثلاثية الأبعاد للمخطط وقطعه', links: [{ href: ATLAS, label: 'افتح' }] },
+      { id: 'mujassim', x: 'مجسّم', tag: 'المخططات السكنية', status: 'يعمل الآن', line: 'مخطط الشقة يصير مجسما تتجول فيه', links: [{ href: VIEWER, label: 'افتح' }] },
+      { id: 'sign', x: 'توقيع', tag: 'لأي نظام', status: 'يعمل الآن', line: 'توقيع إلكتروني يركّب في أي نظام وأي عقد', links: [{ href: 'https://kon-brands.vercel.app/tawqee', label: 'افتح' }] },
+    ],
+    gapK: 'الفجوة', whyK: 'لماذا بنيناها', givesK: 'ما تقدمه', more: 'التفاصيل', close: 'إغلاق',
+  },
   cases: {
-    q: 'وريني شي صار فعلا',
-    title: ['ثلاث قصص', 'كل وحدة من عالم'],
-    lede: 'اتصالات وترفيه وعصير\nثلاث قطاعات ما يجمعها شي  إلا طريقة القراءة',
-    wasK: 'اللي كان', sawK: 'كيف شفناه', didK: 'اللي صار',
+    q: 'أرني شيئا حدث فعلا',
+    title: ['ثلاث قصص', 'كل واحدة من عالم'],
+    lede: 'اتصالات وترفيه وعصير\nثلاثة قطاعات لا يجمعها شيء  إلا طريقة القراءة',
+    wasK: 'ما كان', sawK: 'كيف رأيناه', didK: 'ما صار',
     items: [
       {
         tag: 'الاتصالات · دخول سوق', name: 'Telkomsel في السعودية',
-        was: 'شركة اتصالات إندونيسية تبي تدخل السوق السعودي',
-        saw: 'دخول سوق جديد يبدأ من الطريق للعميل قبل المنتج  فبنينا استراتيجية الدخول ونفذناها معهم خطوة خطوة',
-        did: 'تطوير أعمال من أول لقاء لأول إيراد',
+        was: 'شركة اتصالات إندونيسية تريد دخول السوق السعودي',
+        saw: 'دخول سوق جديد يبدأ من الطريق إلى العميل قبل المنتج  فبنينا استراتيجية الدخول ونفذناها معهم خطوة خطوة',
+        did: 'تطوير أعمال من أول لقاء إلى أول إيراد',
         metric: '14M', metricLabel: 'ريال إيرادات تحققت',
       },
       {
         tag: 'الترفيه والضيافة · تشغيل', name: 'Games Club',
-        was: 'مكان ترفيه وضيافة شغال  ودخله أقل من اللي يقدر عليه',
-        saw: 'بدأنا من الداخل قبل أي شي ثاني  القائمة والفريق وتجربة الضيف',
+        was: 'مكان ترفيه وضيافة يعمل  ودخله أقل مما يستطيع',
+        saw: 'بدأنا من الداخل قبل أي شيء آخر  القائمة والفريق وتجربة الضيف',
         did: 'هندسة القائمة · تدريب الفريق · إجراءات تشغيل · شراكات جديدة',
-        metric: '+161%', metricLabel: 'نمو الإيرادات في 30 يوم',
+        metric: '+161%', metricLabel: 'نمو الإيرادات في 30 يوما',
       },
       {
         tag: 'الأغذية والمشروبات · من الصفر', name: 'روسـيـلا',
-        was: 'فكرة عصير  بدون منتج ولا اسم ولا زبون',
-        saw: 'العلامة تنبني مع المنتج مو بعده  فمشينا الاسم والتشغيل والبيع مع بعض',
-        did: 'علامة كاملة من مجرد فكرة لين صارت تبيع كل يوم',
+        was: 'فكرة عصير  بلا منتج ولا اسم ولا عميل',
+        saw: 'العلامة تبنى مع المنتج لا بعده  فسار الاسم والتشغيل والبيع معا',
+        did: 'علامة كاملة من مجرد فكرة حتى صارت تبيع كل يوم',
         metric: '4K', metricLabel: 'ريال إيراد يومي',
       },
     ],
     all: 'كل أعمالنا',
+    yours: 'ونكتب لشركتك دراسة حالتها  أين هي اليوم وأين يمكن أن تكون',
+    yoursGo: 'اطلب دراسة حالتك',
+  },
+  price: {
+    q: 'وكم يكلفني هذا؟',
+    title: ['لا نضع رقما', 'أنت من يحدده'],
+    lede: 'القيمة تختلف من شركة إلى أخرى\nوأنت أعرف الناس بما أضافه العمل إليك\nلذلك نسلّمك العمل أولا  ثم تقدّر أنت قيمته',
+    steps: [
+      { k: 'نلتقي ونفهم', b: 'تجيب عن الأسئلة ونجلس معك  ونقرأ وضعك وأرقامك وما تريد بلوغه' },
+      { k: 'نسلّمك العمل', b: 'دراسة الحالة أو الخطة أو الاستراتيجية  مكتوبة وكاملة' },
+      { k: 'تقرؤه مع فريقك', b: 'خذ وقتك  ناقشه مع شركائك وانظر ما فتحه أمامك' },
+      { k: 'تحدد قيمته', b: 'نرسل لك رابطا  تكتب فيه الرقم الذي تراه وتدفع' },
+    ],
+    rows: [
+      { k: 'ولماذا لا تضعون سعرا؟', b: 'لأن الرقم الواحد يظلم أحد الطرفين  ولأننا لا نريد أن يبدأ عملنا معك بمفاوضة' },
+      { k: 'هل هو مجاني إذن؟', b: 'لا  لكل قيمة مقابل  والفرق أنك أنت من يقدّره بعد أن تراه' },
+      { k: 'والتنفيذ معكم؟', b: 'كذلك  أنت من يحدد المبلغ أو النسبة  ونكتبه في الاتفاق قبل أن نبدأ' },
+      { k: 'وهل تعملون مع كل شركة؟', b: 'لا  نعمل مع من لديه إمكانيات حقيقية واستعداد للتغيير  ونقول ذلك بوضوح من أول لقاء' },
+      { k: 'وما يدفع لطرف آخر؟', b: 'الاستضافة والإعلانات وما يشبهها تبقى بتكلفتها كما هي  وتراها مكتوبة قبل أن نبدأ' },
+    ],
+    anchor: 'نصنع القيمة من فكرة ومهارة\nومن إنسان وتوقيت وصلة\nوما يصنع هكذا لا يوضع في جدول أسعار',
   },
   trust: {
-    q: 'كلام حلو  بس وش يضمن لي؟',
-    title: ['حقك تشك', 'وهذي إجاباتنا'],
-    lede: 'اللي يعرف قيمة شغله ما يطلب منك تصدقه  يخليك تتأكد',
+    q: 'كلام جميل  لكن ما الذي يضمن لي؟',
+    title: ['من حقك أن تشك', 'وهذه إجاباتنا'],
+    lede: 'من يعرف قيمة عمله لا يطلب منك أن تصدقه  يدعك تتأكد',
     rows: [
-      { k: 'تبدأ بدون أي التزام', b: 'جلسة أولى مجانية  تسمع رأينا في وضعك وانت اللي تقرر' },
-      { k: 'النتيجة مكتوبة قبل ما نبدأ', b: 'رقم البداية والنتيجة وطريقة القياس كلها في العقد' },
-      { k: 'ثلاثين يوم والنتيجة تبان', b: 'إذا ما شفت نتيجة واضحة في أول 30 يوم  الشهر الثاني علينا' },
-      { k: 'ما نعد بشي ما نملكه', b: 'نقول لك اللي نقدر عليه واللي ما نقدر  وإذا شغلك ما يحتاجنا قلنا لك' },
-      { k: 'ما ناخذ كل أحد', b: 'عدد محدود من الشركات كل ربع سنة  عشان كل شركة تاخذ حقها كامل' },
+      { k: 'تبدأ دون أي التزام', b: 'لقاء أول نسمع فيه وضعك ونقول رأينا  والقرار لك' },
+      { k: 'ترى العمل قبل أن تدفع', b: 'تقرأ ما سلّمناه مع فريقك  ثم تحدد أنت قيمته' },
+      { k: 'النتيجة مكتوبة قبل التنفيذ', b: 'رقم البداية والنتيجة وطريقة القياس كلها في الاتفاق' },
+      { k: 'لا نعد بما لا نملك', b: 'نقول لك ما نقدر عليه وما لا نقدر  وإن كان عملك لا يحتاجنا قلنا لك' },
+      { k: 'لا نأخذ كل أحد', b: 'عدد محدود من الشركات كل ربع سنة  لتأخذ كل شركة حقها كاملا' },
       { k: 'شركة سعودية مسجلة', b: 'شركة كون أنليميتيد  سجل تجاري نشط' },
     ],
   },
   team: {
-    q: 'ومين اللي بيشتغل معي؟',
-    title: ['ناس عاشوا القطاعات', 'مو قرأوا عنها'],
-    lede: 'ما نجي نعلّمك شغلك\nنجي نشوف معك اللي صعب يبان وانت داخله',
+    q: 'ومن سيعمل معي؟',
+    title: ['أناس عاشوا القطاعات', 'لا قرأوا عنها'],
+    lede: 'لا نأتي لنعلّمك عملك\nنأتي لنرى معك ما يصعب أن يظهر وأنت داخله',
     members: [
       { name: 'فهد الشريف', role: 'العقار', b: 'أكثر من 20 سنة  دراسات أفضل استخدام والمبيعات والتسويق العقاري' },
       { name: 'موسى البرناوي', role: 'الضيافة والسياحة', b: 'تشغيل المنتجعات والفنادق والاستثمار الفندقي' },
       { name: 'عمار تكر', role: 'التشغيل', b: 'مدير عمليات  رفع الكفاءة والتطوير' },
       { name: 'يحيى ربيع', role: 'التجزئة', b: 'قطاع التجزئة ونماذج الأعمال' },
       { name: 'عبدالرحمن بيلدر', role: 'التقنية', b: 'الذكاء الاصطناعي والأتمتة والأنظمة الداخلية' },
-      { name: 'بشار تكر', role: 'تجربة العميل', b: 'يرفع تجربة العميل لأعلى مستوياتها' },
+      { name: 'بشار تكر', role: 'تجربة العميل', b: 'يرفع تجربة العميل إلى أعلى مستوياتها' },
       { name: 'سعيد عواتي', role: 'الإبداع', b: 'مخرج إبداعي سينمائي للإعلانات' },
       { name: 'البراء', role: 'صناعة القيمة', b: 'صناعة القيمة وبناء العلامة' },
     ],
-    behind: 'هذول مدراء الخبرة\nووراهم مدراء مشاريع وشبكة مواهب نختار منها لكل مشروع اللي يشبهه',
+    behind: 'هؤلاء مدراء الخبرة\nووراءهم مدراء مشاريع وشبكة مواهب نختار منها لكل مشروع من يشبهه',
     talentK: 'حاضنة مواهب كُن',
-    talentT: 'تعرف أنك قادر على أكثر  لكن محد سألك؟',
-    talentB: 'نكتشف موهبتك من طريقة تفكيرك\nسجّل  وإذا جا مشروع يشبهك كلمناك',
+    talentT: 'تعرف أنك قادر على أكثر  ولم يسألك أحد؟',
+    talentB: 'نكتشف موهبتك من طريقة تفكيرك\nسجّل  وإذا جاء مشروع يشبهك تواصلنا معك',
     talentGo: 'سجّل موهبتك',
   },
   founder: {
@@ -229,22 +353,23 @@ const ar: Copy = {
     name: 'خالد', role: 'مدير أول  نقل كبار الشخصيات', roleSub: 'كأس آسيا 2027 · ضمن اللجنة المنظمة المحلية',
   },
   start: {
-    done: 'كانت هنا من البداية',
-    title: ['الحين دورك', 'قل لنا وين انت'],
-    lede: 'نفس الأسئلة اللي نبدأ فيها مع كل عميل\nدقيقتين  ونجيك واحنا فاهمين وضعك',
+    done: 'كانت هنا منذ البداية',
+    title: ['الآن دورك', 'أخبرنا أين أنت'],
+    lede: 'الأسئلة نفسها التي نبدأ بها مع كل عميل\nدقيقتان  ونأتيك ونحن نفهم وضعك',
     steps: [
-      { q: 'مين انت؟', options: ['صاحب شركة', 'مدير تنفيذي أو مدير قسم', 'مستثمر', 'رائد أعمال في البداية'] },
-      { q: 'وين انت اليوم؟', options: ['أبدأ من فكرة', 'شغال والدخل واقف مكانه', 'أكبر والفوضى تكبر معي', 'عندي فرصة وأبي أدرسها', 'أعرف وش أحتاج بالضبط'] },
-      { q: 'وين تبي توصل؟', hint: 'اختر كل اللي يهمك', multi: true, options: ['ربح أعلى', 'عملاء أكثر', 'تشغيل بدون فوضى', 'علامة ومكانة', 'سوق جديد', 'شراكة أو استثمار', 'وقت يرجع لي'] },
-      { q: 'وش أكبر شي موقفك؟', hint: 'بكلامك انت  سطر يكفي' },
-      { q: 'كيف نوصلك؟' },
+      { q: 'من أنت؟', options: ['صاحب شركة', 'مدير تنفيذي أو مدير قسم', 'مستثمر', 'رائد أعمال في البداية'] },
+      { q: 'أين أنت اليوم؟', options: ['أبدأ من فكرة', 'أعمل والدخل ثابت في مكانه', 'أكبر والفوضى تكبر معي', 'لدي فرصة وأريد دراستها', 'أعرف ما أحتاج تحديدا'] },
+      { q: 'أين تريد أن تصل؟', hint: 'اختر كل ما يهمك', multi: true, options: ['ربح أعلى', 'عملاء أكثر', 'تشغيل بلا فوضى', 'علامة ومكانة', 'سوق جديد', 'شراكة أو استثمار', 'وقت يعود إلي'] },
+      { q: 'ما الأرقام التي تتابعها اليوم؟', hint: 'اختر ما ينطبق', multi: true, options: ['الإيراد', 'هامش الربح', 'العملاء الجدد', 'عودة العميل', 'تكلفة اكتساب العميل', 'أهداف ونتائج مكتوبة OKRs', 'لا أتابع أرقاما محددة بعد'] },
+      { q: 'ما أكبر ما يوقفك؟', hint: 'بكلماتك أنت  سطر يكفي', text: true },
+      { q: 'كيف نصل إليك؟' },
     ],
     namePh: 'الاسم', companyPh: 'الشركة أو النشاط', phonePh: 'رقم الجوال', notePh: 'اكتب هنا',
     next: 'التالي', back: 'رجوع', send: 'أرسل', skipStep: 'تخطي',
     okT: 'وصلت',
-    okB: 'نقرأ إجاباتك قبل ما نكلمك\nوإذا تبي تختصر الطريق احجز جلستك الحين',
-    book: 'احجز جلسة 30 دقيقة', wa: 'أو كلمنا واتساب',
-    waMsg: 'السلام عليكم  عبّيت الأسئلة في موقع كُن وأبي أكمل معكم',
+    okB: 'نقرأ إجاباتك قبل أن نتواصل معك\nوإن أردت اختصار الطريق فاحجز لقاءك الآن',
+    book: 'احجز لقاء 30 دقيقة', wa: 'أو راسلنا على واتساب',
+    waMsg: 'السلام عليكم  أجبت عن الأسئلة في موقع كُن وأود أن أكمل معكم',
     need: 'نحتاج اسمك ورقم جوالك',
     step: (a, b) => `${a} من ${b}`,
   },
@@ -284,19 +409,26 @@ const en: Copy = {
   need: {
     q: 'And what exactly do you offer me?',
     title: ['What you need', 'no more, no less'],
-    lede: 'Everyone who comes to us is one of two\nand both have a clear road',
+    lede: 'Everyone who comes to us is one of three\nand each has a clear road',
     paths: [
       {
         k: 'The first road', t: 'I know what I need',
-        b: 'Tell us and we deliver it\nA website, an operating system, a feasibility study, a brand, a campaign, automation, a sales team',
-        get: 'You pick from solutions made for your sector and start fast',
+        b: 'Tell us and we deliver it\nA plan, a study, a brand, a system or a team',
+        get: 'You start right away with what you asked for',
       },
       {
         k: 'The second road', t: 'I can’t tell where the problem is',
         b: 'That is normal\nIt is hard to see the frame from inside the picture\nWe diagnose first, then tailor a solution to you',
-        get: 'You start with a KON Reading: a written diagnosis of where your income leaks and where your opportunity is',
+        get: 'You start with a case study of your own situation: where your income goes and where your opportunity is',
+      },
+      {
+        k: 'The third road', t: 'I want something ready',
+        b: 'Systems we built for specific sectors\nYou plug one into your business and start\nThe whole system, or only the part you need',
+        get: 'You pick your sector’s system and see it working before you decide',
       },
     ],
+    docsK: 'What we prepare for you',
+    docs: ['A case study of your situation', 'Growth plan', 'Market entry strategy', 'Sustainability plan', 'Investment file', 'Highest and best use study', 'Exit plan', 'Brand image and positioning'],
     forK: 'What people leave with',
     outcomes: [
       'More profit from the same resources',
@@ -310,10 +442,27 @@ const en: Copy = {
   begin: {
     q: 'Where do you start?',
     title: ['With you', 'before your business'],
-    lede: 'Before any plan we ask you five questions\nEverything after is built on your answers',
+    lede: 'Before any plan we ask you five questions\nthen we read with you what your numbers say',
     questions: ['Where are you today?', 'Where do you want to be?', 'Which numbers matter to you?', 'What is holding you back?', 'What would you aim for with no limits?'],
     quote: ['Behind every number in your company is a decision', 'and behind every decision is a human'],
-    stepsK: 'After your answers',
+    readsK: 'What we read with you',
+    reads: [
+      { k: 'KPIs', b: 'The numbers you measure your business by today' },
+      { k: 'OKRs', b: 'What you want to reach, and how you will know you reached it' },
+      { k: 'Business model', b: 'Where your income comes from and where it goes' },
+      { k: 'Financial data', b: 'Only what you choose to share' },
+      { k: 'The idea and its owner', b: 'If you are at the start, we begin with you and your idea' },
+    ],
+    oursK: 'And we have our own measures',
+    oursB: 'Five numbers we read any business by in a week. They do not appear in the usual reports',
+    ours: [
+      { k: 'Near money', b: 'Income you can collect from what you already own, before any new spending' },
+      { k: 'Clarity gap', b: 'The distance between what your customer understands and what you actually offer' },
+      { k: 'Cost of waiting', b: 'What each day of a delayed decision costs you' },
+      { k: 'Owner independence', b: 'How many days the business runs without its owner' },
+      { k: 'Income concentration', b: 'How much of your income hangs on one client or one channel' },
+    ],
+    stepsK: 'Then',
     steps: [
       { k: 'Diagnose', b: 'We read the numbers, the people and the customer, and write down what we saw' },
       { k: 'Understand', b: 'Why it happened. The behaviour behind the number' },
@@ -325,7 +474,7 @@ const en: Copy = {
   craft: {
     q: 'You serve many sectors. So you are not specialised?',
     title: ['We are specialised', 'just not in a sector'],
-    lede: 'A restaurant, a factory and a clinic differ in the product and are alike in everything else\nThat everything else is our specialty: what repeats in every sector',
+    lede: 'A restaurant, a factory and a clinic differ in the product and are alike in everything else\nThat everything else is our specialty: what repeats in every sector\nAnd in every sector we have someone who lived it',
     threads: [
       { k: 'Human behaviour', b: 'Why a customer buys and why they leave. Why an employee gives or switches off' },
       { k: 'Business development', b: 'New markets, new income, and deals built right' },
@@ -365,6 +514,60 @@ const en: Copy = {
       { id: 'law', n: 'Law firms', line: 'Your time for cases, not for calls' },
     ],
   },
+  own: {
+    q: 'Do you build for yourselves what you advise others to build?',
+    title: ['What we advise', 'we built first'],
+    lede: 'Some of what we believe in did not wait for a client to ask\nWe built it as brands, platforms and systems, each with its own name and character',
+    with: 'KON',
+    venturesK: 'Our platforms and ventures',
+    ventures: [
+      {
+        id: 'taqassi', x: 'Taqassi', tag: 'Real estate', status: 'Partnership · in development',
+        line: 'A platform that shortens the search for the right place',
+        gap: 'Someone looking for property gathers facts from ten places, then decides without being sure',
+        why: 'A decision this large deserves to see and understand the place before visiting it',
+        gives: ['An interactive map of the plan and its plots', 'The apartment plan as a 3D model you walk through', 'Everything about the place on one page'],
+        links: [{ href: ATLAS, label: 'See the interactive map' }, { href: VIEWER, label: 'See the 3D plan' }],
+      },
+      {
+        id: 'aura', x: 'Aura', tag: 'Perfume', status: 'A KON brand · being founded',
+        line: 'Every person has an aura and so does every scent. We bring them together',
+        gap: 'Perfume houses spend heavily to be seen, and a scent cannot be understood from a picture',
+        why: 'We believe there is no bad perfume. There is a perfume that has not yet reached its person and its place',
+        gives: ['Numbered samples tried before the name is known', 'Rate, then reveal. The effect reaches the house in numbers', 'An aura for every place: a home, a store, a majlis'],
+      },
+      {
+        id: 'wasifa', x: 'Waseefa', tag: 'Weddings', status: 'A KON brand · being founded',
+        line: 'The night of a lifetime, hosted as it deserves, from the invitation to the last guest',
+        gap: 'The family spends its own wedding night organising it instead of living it',
+        why: 'The most beautiful night of a life should not be managed by the people it belongs to',
+        gives: ['A digital invitation and an entry pass that stays as a keepsake', 'Hostesses for every family table', 'Seating and arrivals arranged from start to finish'],
+      },
+      {
+        id: 'jewel', x: 'Jewellery', tag: 'Gold and jewellery', status: 'A KON platform · being built',
+        line: 'A platform that asks who the gift is for and what the occasion is, then shows the piece that fits',
+        gap: 'A buyer walks from shop to shop and nobody asks who the piece is for',
+        why: 'Jewellery is bought for a person and an occasion, so the search should start there',
+        gives: ['A search that starts from the occasion and the person', 'Trying the piece on before buying', 'Jewellery houses display, and we bring the buyer'],
+      },
+    ],
+    systemsK: 'Ready systems you plug into your business',
+    systemsB: 'The whole system, or only the part you need',
+    systems: [
+      { id: 'diwan', x: 'Diwan', tag: 'Law firms', status: 'Working version', line: 'The office from the first booking to the last invoice, every case in one file', links: [{ href: 'https://kon-brands.vercel.app/diwan', label: 'Open' }] },
+      { id: 'zeena', x: 'Zeena', tag: 'Women’s salons and clubs', status: 'Working version', line: 'A site under the salon’s name, booking, payment and a loyalty card in the phone', links: [{ href: 'https://kon-brands.vercel.app/zeena', label: 'Open' }] },
+      { id: 'athar', x: 'Athar', tag: 'Charities', status: 'Working version', line: 'Donor, beneficiary, grant maker and volunteer in one system', links: [{ href: 'https://kon-brands.vercel.app/athar', label: 'Open' }] },
+      { id: 'marsam', x: 'Marsam', tag: 'Marketing agencies', status: 'Working version', line: 'The whole agency, with an ad studio at its heart', links: [{ href: '/site.html#/agencies', label: 'Open' }] },
+      { id: 'mahfaza', x: 'Mahfaza', tag: 'Investors', status: 'Working version', line: 'Your investments in one picture, risk measured before the decision', links: [{ href: 'https://kon-brands.vercel.app/mahfaza', label: 'Open' }] },
+      { id: 'miemar', x: 'Miemar', tag: 'Engineering offices', status: 'Working version', line: 'The office system, and a client site with its calculators and portal', links: [{ href: 'https://kon-brands.vercel.app/miemar', label: 'Open' }] },
+      { id: 'rental', x: 'Zimam', tag: 'Car rental offices', status: 'Working version', line: 'Contracts, fines and fleet, with client booking from your own site', links: [{ href: 'https://kon-brands.vercel.app/zimam', label: 'Open' }] },
+      { id: 'hasana', x: 'Hasana', tag: 'Investor protection', status: 'Live', line: 'Seven immunities every opportunity passes before it reaches you', links: [{ href: 'https://kon-brands.vercel.app/hasana', label: 'Open' }] },
+      { id: 'atlas', x: 'Atlas', tag: 'Plans and land', status: 'Live', line: 'A 3D map of the plan and its plots', links: [{ href: ATLAS, label: 'Open' }] },
+      { id: 'mujassim', x: 'Mujassim', tag: 'Residential plans', status: 'Live', line: 'The apartment plan becomes a model you walk through', links: [{ href: VIEWER, label: 'Open' }] },
+      { id: 'sign', x: 'Tawqee', tag: 'For any system', status: 'Live', line: 'E-signature that plugs into any system and any contract', links: [{ href: 'https://kon-brands.vercel.app/tawqee', label: 'Open' }] },
+    ],
+    gapK: 'The gap', whyK: 'Why we built it', givesK: 'What it gives', more: 'Details', close: 'Close',
+  },
   cases: {
     q: 'Show me something that actually happened',
     title: ['Three stories', 'each from a different world'],
@@ -394,15 +597,36 @@ const en: Copy = {
       },
     ],
     all: 'All our work',
+    yours: 'We write your company its own case study: where it is today and where it could be',
+    yoursGo: 'Request your case study',
+  },
+  price: {
+    q: 'And what will this cost me?',
+    title: ['We do not set a number', 'you do'],
+    lede: 'Value differs from one company to another\nand nobody knows better than you what the work added\nSo we deliver the work first, then you decide what it is worth',
+    steps: [
+      { k: 'We meet and understand', b: 'You answer the questions and we sit with you. We read your situation, your numbers and what you want to reach' },
+      { k: 'We deliver the work', b: 'The case study, the plan or the strategy, written and complete' },
+      { k: 'You read it with your team', b: 'Take your time. Discuss it with your partners and see what it opened up' },
+      { k: 'You set its value', b: 'We send you a link. You write the number you see fit, and pay' },
+    ],
+    rows: [
+      { k: 'Why no price?', b: 'Because one number is unfair to one of us, and we would rather not begin with a negotiation' },
+      { k: 'So is it free?', b: 'No. Every value has a return. The difference is that you set it, after you have seen the work' },
+      { k: 'And execution?', b: 'The same. You set the amount or the percentage, and we write it into the agreement before we start' },
+      { k: 'Do you work with every company?', b: 'No. We work with those who have real potential and are ready to change, and we say so plainly at the first meeting' },
+      { k: 'And what is paid to others?', b: 'Hosting, advertising and the like stay at their own cost, and you see them in writing before we start' },
+    ],
+    anchor: 'We make value from an idea and a skill\nfrom a person, a moment and a connection\nWhat is made this way does not fit a price list',
   },
   trust: {
     q: 'Sounds good. But what guarantees it?',
     title: ['You are right to doubt', 'here are our answers'],
     lede: 'Someone who knows the worth of their work does not ask you to believe. They let you check',
     rows: [
-      { k: 'You start with no commitment', b: 'A free first session. You hear our view of your situation, and you decide' },
-      { k: 'The result is written before we begin', b: 'The starting number, the result and how it is measured are all in the contract' },
-      { k: 'Thirty days to see it', b: 'If you see no clear result in the first 30 days, the second month is on us' },
+      { k: 'You start with no commitment', b: 'A first meeting where we hear your situation and give our view. The decision is yours' },
+      { k: 'You see the work before you pay', b: 'You read what we delivered with your team, then you set its value' },
+      { k: 'The result is written before execution', b: 'The starting number, the result and how it is measured are all in the agreement' },
       { k: 'We do not promise what we do not own', b: 'We tell you what we can and cannot do. If your business does not need us, we say so' },
       { k: 'We do not take everyone', b: 'A limited number of companies each quarter, so each one gets our full attention' },
       { k: 'A registered Saudi company', b: 'KON Unlimited Company, active commercial registration' },
@@ -447,14 +671,15 @@ const en: Copy = {
       { q: 'Who are you?', options: ['Business owner', 'Executive or department head', 'Investor', 'Founder at the start'] },
       { q: 'Where are you today?', options: ['Starting from an idea', 'Running, but income is flat', 'Growing, and the chaos grows with me', 'I have an opportunity to study', 'I know exactly what I need'] },
       { q: 'Where do you want to be?', hint: 'Pick all that matter', multi: true, options: ['More profit', 'More customers', 'Operations without chaos', 'Brand and standing', 'A new market', 'Partnership or investment', 'My time back'] },
-      { q: 'What is the biggest thing holding you back?', hint: 'In your own words. One line is enough' },
+      { q: 'Which numbers do you track today?', hint: 'Pick what applies', multi: true, options: ['Revenue', 'Profit margin', 'New customers', 'Returning customers', 'Customer acquisition cost', 'Written OKRs', 'No specific numbers yet'] },
+      { q: 'What is the biggest thing holding you back?', hint: 'In your own words. One line is enough', text: true },
       { q: 'How do we reach you?' },
     ],
     namePh: 'Name', companyPh: 'Company or business', phonePh: 'Mobile number', notePh: 'Write here',
     next: 'Next', back: 'Back', send: 'Send', skipStep: 'Skip',
     okT: 'Received',
     okB: 'We read your answers before we call\nTo shorten the road, book your session now',
-    book: 'Book a 30 minute session', wa: 'Or message us on WhatsApp',
+    book: 'Book a 30 minute meeting', wa: 'Or message us on WhatsApp',
     waMsg: 'Hello, I filled in the questions on the KON site and would like to continue',
     need: 'We need your name and mobile number',
     step: (a, b) => `${a} of ${b}`,
@@ -470,9 +695,9 @@ const en: Copy = {
   },
 }
 
-// Two spaces in the Arabic copy are a breath (where a comma would sit): shown as a wide space.
+// Two spaces in the Arabic copy are a breath (where a comma would sit): shown as an en space.
 const breathe = <T,>(v: T): T => {
-  if (typeof v === 'string') return v.replace(/ {2}/g, '\u2003') as T
+  if (typeof v === 'string') return v.replace(/ {2}/g, '\u2002') as T
   if (Array.isArray(v)) return v.map(breathe) as T
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, breathe(x)])) as T
   return v

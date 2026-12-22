@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { sendLead } from '../lib/lead'
 import { BOOKING_URL, WHATSAPP, type Copy, type Lang } from './content'
 
-// The closing onboarding: the same five questions KON opens every engagement with.
+// The closing onboarding: the same questions KON opens every engagement with.
 // One question per screen, answers kept as the visitor's own words, sent to /api/lead at the end.
 
 export function Onboard({ c, lang }: { c: Copy; lang: Lang }) {
@@ -34,8 +34,12 @@ export function Onboard({ c, lang }: { c: Copy; lang: Lang }) {
   const send = () => {
     const digits = phone.replace(/[^\d+]/g, '')
     if (!name.trim() || digits.length < 9) { setErr(true); return }
-    const brief = s.steps.slice(0, 4).map((st, k) => `${st.q} ${k === 3 ? note.trim() || '-' : (pick[k] ?? []).join(' / ') || '-'}`).join('\n')
-    sendLead({ kind: 'diagnosis', lang, name: name.trim(), phone: digits, company: company.trim(), title: (pick[0] ?? [])[0], priority: (pick[2] ?? []).join(' / '), brief })
+    const brief = s.steps.slice(0, total - 1).map((st, k) => `${st.q} ${st.text ? note.trim() || '-' : (pick[k] ?? []).join(' / ') || '-'}`).join('\n')
+    // A brand page (kon-brands) sends the visitor here with the system and parts they picked.
+    const q = new URLSearchParams(location.search)
+    const sol = (q.get('solution') || '').slice(0, 40)
+    const from = sol ? `\nsolution: ${sol} ${(q.get('parts') || '').slice(0, 160)}` : ''
+    sendLead({ kind: 'diagnosis', lang, name: name.trim(), phone: digits, company: company.trim(), title: (pick[0] ?? [])[0], priority: (pick[2] ?? []).join(' / '), brief: brief + from })
     setDone(true)
   }
 
@@ -76,7 +80,7 @@ export function Onboard({ c, lang }: { c: Copy; lang: Lang }) {
             })}
           </div>
         )}
-        {i === 3 && (
+        {st.text && (
           <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder={s.notePh} aria-labelledby="ob-q" maxLength={600} />
         )}
         {last && (
@@ -92,7 +96,7 @@ export function Onboard({ c, lang }: { c: Copy; lang: Lang }) {
         {i > 0 ? <button type="button" className="ob-back" onClick={() => go(i - 1)}>{s.back}</button> : <span />}
         {last
           ? <button type="button" className="btn" onClick={send}>{s.send}</button>
-          : <button type="button" className="btn" disabled={!canNext} onClick={() => go(i + 1)}>{i === 3 && !note.trim() ? s.skipStep : s.next}</button>}
+          : <button type="button" className="btn" disabled={!canNext} onClick={() => go(i + 1)}>{st.text && !note.trim() ? s.skipStep : s.next}</button>}
       </div>
     </div>
   )
