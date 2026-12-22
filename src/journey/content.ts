@@ -18,11 +18,11 @@ export interface Copy {
   meta: { title: string; switchTo: string; switchLabel: string; start: string; skip: string }
   ask: string
   hero: { kicker: string; title: string[]; sub: string; hint: string; cue: string; gem: string }
-  who: { q: string; title: string[]; lede: string; rows: { k: string; b: string }[]; anchor: string }
+  who: { q: string; title: string[]; lede: string; rows: { k: string; b: string }[]; anchor: string; pillarsK: string; pillars: { k: string; b: string }[] }
   need: {
     q: string; title: string[]; lede: string
     paths: { k: string; t: string; b: string; get: string }[]
-    docsK: string; docs: string[]
+    docsK: string; docs: { k: string; b: string }[]
     forK: string; outcomes: string[]
   }
   begin: {
@@ -102,6 +102,12 @@ const ar: Copy = {
       { k: 'نبني ونشغّل', b: 'الخطة والنظام والشراكة\nوننفذ معك  لا نسلّمك ملفا ونمضي' },
     ],
     anchor: 'لديك محاسب للأرقام\nومحام للعقود\nونحن للنمو',
+    pillarsK: 'ثلاثة في بيت واحد',
+    pillars: [
+      { k: 'مشورة', b: 'رأي مستقل يسبق القرار  نقول لك ما نراه لا ما تحب سماعه' },
+      { k: 'بحث وتطوير', b: 'ندرس السوق وسلوك الناس  ونجرب الحل على أنفسنا قبل أن نقترحه عليك' },
+      { k: 'تنفيذ', b: 'نبني ونشغّل معك  ونبقى حتى تظهر النتيجة' },
+    ],
   },
   need: {
     q: 'وماذا تقدمون لي تحديدا؟',
@@ -125,7 +131,16 @@ const ar: Copy = {
       },
     ],
     docsK: 'ومما نعدّه لك',
-    docs: ['دراسة حالة لوضعك', 'خطة نمو', 'استراتيجية دخول سوق', 'خطة استدامة', 'ملف استثماري', 'دراسة أفضل استخدام', 'خطة تخارج', 'صورة العلامة وتموضعها'],
+    docs: [
+      { k: 'دراسة حالة', b: 'أين عملك اليوم  وأين يمكن أن يكون' },
+      { k: 'خطة نمو', b: 'من أين يأتي الدخل القادم وبأي ترتيب' },
+      { k: 'استراتيجية دخول سوق', b: 'كيف تدخل مدينة أو شريحة جديدة بأقل مخاطرة' },
+      { k: 'خطة استدامة', b: 'كيف يستمر العمل ويربح بعد سنوات  لا هذا العام فقط' },
+      { k: 'ملف استثماري', b: 'عملك مكتوبا بلغة يفهمها المستثمر' },
+      { k: 'دراسة أفضل استخدام', b: 'ما أنفع ما يفعل بأرض أو أصل تملكه' },
+      { k: 'خطة تخارج', b: 'كيف تبيع حصتك أو تسلّم العمل بأعلى قيمة' },
+      { k: 'صورة العلامة ومكانتها', b: 'كيف يراك عميلك  ولماذا يختارك أنت' },
+    ],
     forK: 'وما يخرج به عملاؤنا',
     outcomes: [
       'ربح أعلى من الموارد نفسها',
@@ -214,7 +229,7 @@ const ar: Copy = {
   own: {
     q: 'وهل تبنون لأنفسكم ما تنصحون به غيركم؟',
     title: ['ما ننصح به', 'بنيناه أولا'],
-    lede: 'بعض ما نؤمن به لم ننتظر عميلا ليطلبه\nبنيناه علامات ومنصات وأنظمة  لكل واحدة اسمها وشخصيتها',
+    lede: 'هذا مختبرنا  نبحث ونجرب على أنفسنا قبل أن ننصح أحدا\nوبعض ما نؤمن به لم ننتظر عميلا ليطلبه\nبنيناه علامات ومنصات وأنظمة  لكل واحدة اسمها وشخصيتها',
     with: 'كُن',
     venturesK: 'منصاتنا ومشاريعنا',
     ventures: [
@@ -437,6 +452,12 @@ const en: Copy = {
       { k: 'We build and run', b: 'The plan, the system and the partnership\nand we execute with you. We do not hand over a file and leave' },
     ],
     anchor: 'You have an accountant for the numbers and a lawyer for the contracts\nWe are for growth',
+    pillarsK: 'Three under one roof',
+    pillars: [
+      { k: 'Advisory', b: 'An independent view before the decision. We tell you what we see, not what is pleasant to hear' },
+      { k: 'Research and development', b: 'We study the market and how people behave, and test a solution on ourselves before we propose it to you' },
+      { k: 'Execution', b: 'We build and run it with you, and stay until the result shows' },
+    ],
   },
   need: {
     q: 'And what exactly do you offer me?',
@@ -460,7 +481,16 @@ const en: Copy = {
       },
     ],
     docsK: 'What we prepare for you',
-    docs: ['A case study of your situation', 'Growth plan', 'Market entry strategy', 'Sustainability plan', 'Investment file', 'Highest and best use study', 'Exit plan', 'Brand image and positioning'],
+    docs: [
+      { k: 'Case study', b: 'Where your business stands today and where it could be' },
+      { k: 'Growth plan', b: 'Where the next income comes from, and in what order' },
+      { k: 'Market entry strategy', b: 'How to enter a new city or segment with the least risk' },
+      { k: 'Sustainability plan', b: 'How the business keeps earning years from now, not only this year' },
+      { k: 'Investment file', b: 'Your business written in the language an investor reads' },
+      { k: 'Highest and best use study', b: 'The most valuable thing to do with a land or asset you own' },
+      { k: 'Exit plan', b: 'How to sell your share or hand over at the highest value' },
+      { k: 'Brand image and standing', b: 'How your client sees you, and why they choose you' },
+    ],
     forK: 'What people leave with',
     outcomes: [
       'More profit from the same resources',
@@ -549,7 +579,7 @@ const en: Copy = {
   own: {
     q: 'Do you build for yourselves what you advise others to build?',
     title: ['What we advise', 'we built first'],
-    lede: 'Some of what we believe in did not wait for a client to ask\nWe built it as brands, platforms and systems, each with its own name and character',
+    lede: 'This is our lab: we research and test on ourselves before we advise anyone\nSome of what we believe in did not wait for a client to ask\nWe built it as brands, platforms and systems, each with its own name and character',
     with: 'KON',
     venturesK: 'Our platforms and ventures',
     ventures: [

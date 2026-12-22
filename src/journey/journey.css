@@ -645,3 +645,54 @@ body { font-size: 1.125rem; }
 @media (prefers-reduced-motion: reduce) { .steps li > i, .jf-mark { animation: none; } }
 .weave-k { background: none; text-shadow: 0 0 18px rgb(var(--bg-rgb)), 0 0 8px rgb(var(--bg-rgb)); }
 .weave-line i { background: rgb(var(--bg-rgb)); }
+
+
+/* =====================================================================================
+   Reading round (khalid 2026-12-22 12:25Z: resize all fonts, spacing, margins, readability,
+   hard terms digested). One scale, four steps for running text, nothing under 0.95rem.
+   ===================================================================================== */
+:root { --t-xs: 0.98rem; --t-sm: 1.08rem; --t-md: 1.2rem; --t-lg: clamp(1.25rem, 1.7vw, 1.45rem); --dim: #b9c4c0; --sec: clamp(6rem, 15vh, 10.5rem); }
+:root[data-theme='teal'] { --dim: #c6ddd8; }
+body { font-size: var(--t-md); line-height: 1.9; }
+:root[lang='en'] body { line-height: 1.65; }
+.wrap { width: min(100% - 2 * var(--pad), 70rem); }
+.lab, :root[lang='en'] .lab, .cue, .cases dt, .team-r, :root[lang='ar'] .ob-top span, .own-tag, .sys-name em, .sheet dt, .paths-k, .cases-tag, .own-foot, .own-status, .jh-lang, .sign, .ob-hint, .jf-legal, .weave-b b, .hint, .team-b, .ob-err, .sys-h p:not(.lab), .ob-top { font-size: var(--t-xs); }
+.lab { letter-spacing: 0; margin-block-end: 0.9rem; }
+:root[lang='en'] .lab { letter-spacing: 0.12em; font-size: 0.84rem; }
+.weave-cols b { font-size: 0.9rem; }
+.cases-m span, .jf nav, .steps p, .sys-line, .reads-l span, .reads-b, .go, .tail, .pledge p, .pt-rule .l:first-child, .weave-b, .btn, .jh-start, .own-line, .sheet dd, .rows p, .paths p, .five span { font-size: var(--t-sm); }
+.steps p, .pledge p, .reads-l span, .sys-line, .rows p { line-height: 1.85; color: var(--dim); }
+.lede, .hero-sub, .founder-t p { font-size: var(--t-lg); line-height: 1.95; }
+.lede { max-width: 40rem; margin-block-start: 1.8rem; }
+.hero-sub { max-width: 36rem; }
+.kicker { font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+.ch-q { font-size: clamp(1.15rem, 1.6vw, 1.35rem); margin-block-end: 2.2rem; }
+.ch-n { font-size: 1.1rem; }
+.ttl { line-height: 1.28; }
+:root[lang='en'] .ttl { line-height: 1.08; }
+.ch > .wrap > * + * { margin-block-start: clamp(3rem, 7vh, 4.5rem); }
+.ch > .wrap > .tail, .ch > .wrap > .go, .ch > .wrap > .hint { margin-block-start: 2rem; }
+.ob textarea, .ob input { font-size: 1.15rem; }
+.sheet-line { font-size: 1.2rem; }
+.jf-legal { opacity: 0.8; }
+
+/* three under one roof */
+.pillars ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.9rem, 1.6vw, 1.3rem); }
+.pillars li { padding: clamp(1.4rem, 2.4vw, 2rem); border: 1px solid var(--edge); border-radius: var(--r); background: linear-gradient(160deg, rgb(var(--gold-rgb) / 0.06), transparent 55%), var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25); box-shadow: var(--lift); }
+.pillars h3 { font-family: var(--f-d); font-weight: 300; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.4; color: var(--gold-hi); }
+:root[lang='en'] .pillars h3 { font-weight: 400; line-height: 1.15; }
+.pillars li p { margin-block-start: 0.6rem; font-size: var(--t-sm); line-height: 1.85; color: var(--dim); }
+
+/* what we prepare: every term with its plain meaning beside it */
+.docs-g { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(2rem, 5vw, 4rem); }
+.docs-g li { display: grid; gap: 0.15rem; padding-block: 1.15rem; background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent) 50% 100% / 100% 1px no-repeat; }
+.docs-g b { font-family: var(--f-d); font-weight: 300; font-size: clamp(1.35rem, 2.1vw, 1.65rem); line-height: 1.5; color: var(--ink); }
+:root[lang='en'] .docs-g b { font-weight: 400; line-height: 1.25; }
+.docs-g span { font-size: var(--t-sm); line-height: 1.8; color: var(--dim); }
+
+@media (max-width: 820px) {
+  :root { --t-xs: 0.96rem; --t-sm: 1.05rem; --t-md: 1.14rem; --t-lg: 1.2rem; --sec: clamp(4.6rem, 11vh, 6rem); }
+  body { font-size: var(--t-md); }
+  .pillars ul, .docs-g { grid-template-columns: 1fr; }
+  .steps p { font-size: var(--t-sm); }
+}
