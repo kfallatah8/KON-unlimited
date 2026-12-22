@@ -34,8 +34,10 @@ export function Sectors({ items, open, lang }: { items: Door[]; open: string; la
         <ul className="field-names" aria-label={lang === 'ar' ? 'القطاعات' : 'Sectors'}>
           {items.map((d, i) => (
             <li key={d.id}>
-              <button type="button" className={i === sel ? 'is-on' : undefined} aria-pressed={i === sel}
-                onClick={() => pick(i)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') pick(i) }} onFocus={() => pick(i)}>{d.n}</button>
+              <a href={`#/doors/${d.id}`} className={i === sel ? 'is-on' : undefined}
+                onPointerEnter={(e) => { if (e.pointerType === 'mouse') pick(i) }} onFocus={() => pick(i)}>
+                <b>{d.n}</b><span>{d.line}</span>
+              </a>
             </li>
           ))}
         </ul>
