@@ -43,7 +43,7 @@ export function Sectors({ items, open, lang }: { items: Door[]; open: string; la
           <p className="field-count" dir="ltr"><b>{String(sel + 1).padStart(2, '0')}</b> / {String(n).padStart(2, '0')}</p>
           <div className="field-line" key={it.id}>
             <p>{it.line}</p>
-            <a className="go" href={`/site.html#/${it.id}`}>{open}<i aria-hidden="true" /></a>
+            <a className="go" href={`#/doors/${it.id}`}>{open}<i aria-hidden="true" /></a>
           </div>
         </div>
       </div>
