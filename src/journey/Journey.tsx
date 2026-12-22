@@ -5,6 +5,7 @@ import { Drum } from './Drum'
 import { Weave } from './Weave'
 import { Onboard } from './Onboard'
 import { sendLead } from '../lib/lead'
+import { startSilk } from './Silk'
 
 const readLang = (): Lang => {
   try {
@@ -589,6 +590,7 @@ export default function Journey() {
   }, [lang, c])
   usePage(lang)
   useGem()
+  useEffect(() => startSilk(document.body), [])
   return (
     <div className="jr" key={lang}>
       <a className="skip" href="#who">{c.meta.skip}</a>
