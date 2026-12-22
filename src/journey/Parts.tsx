@@ -81,38 +81,23 @@ export function Seq({ steps, last, gold, label, prev, next }: {
  * The page is a list of questions, so its navigation is that list: a small pill that always
  * names the question being answered, and opens to every question on the page.
  */
-export function Index({ items, label }: { items: { id: string; n: string; q: string }[]; label: string }) {
-  const [cur, setCur] = useState(-1)
+export function Index({ items, label, current }: { items: { id: string; n: string; q: string }[]; label: string; current: number }) {
+  const cur = current
   const [open, setOpen] = useState(false)
-  useEffect(() => {
-    if (!('IntersectionObserver' in window)) return
-    const map = new Map<Element, number>()
-    items.forEach((it, i) => { const el = document.getElementById(it.id); if (el) map.set(el, i) })
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) {
-        const i = map.get(e.target)
-        if (i === undefined) continue
-        if (e.isIntersecting) setCur(i)
-        else setCur((c) => (c === i ? -1 : c))
-      }
-    }, { rootMargin: '-48% 0px -48% 0px' })
-    map.forEach((_, el) => io.observe(el))
-    return () => io.disconnect()
-  }, [items])
   useEffect(() => {
     if (!open) return
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
     addEventListener('keydown', k)
     return () => removeEventListener('keydown', k)
   }, [open])
-  useEffect(() => { if (cur < 0) setOpen(false) }, [cur])
+  useEffect(() => { setOpen(false) }, [cur])
   const it = cur >= 0 ? items[cur] : null
   return (
     <nav className={`ix${it ? ' is-in' : ''}${open ? ' is-open' : ''}`} aria-label={label}>
       {open && <button type="button" className="ix-veil" aria-label={label} tabIndex={-1} onClick={() => setOpen(false)} />}
       <ol className="ix-list" hidden={!open}>
         {items.map((x, i) => (
-          <li key={x.id}><a href={`#${x.id}`} className={i === cur ? 'is-on' : undefined} onClick={() => setOpen(false)}><span>{x.n}</span>{x.q}</a></li>
+          <li key={x.id}><a href={`#/${x.id}`} className={i === cur ? 'is-on' : undefined} onClick={() => setOpen(false)}><span>{x.n}</span>{x.q}</a></li>
         ))}
       </ol>
       <button type="button" className="ix-pill" aria-expanded={open} tabIndex={it ? 0 : -1} onClick={() => setOpen((o) => !o)}>

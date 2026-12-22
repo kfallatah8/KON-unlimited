@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
 import { copy, slogan, EMAIL, HALQA, WHATSAPP, type Brand, type Copy, type Lang } from './content'
-import { Drum } from './Drum'
+import { Sectors } from './Sectors'
 import { Onboard } from './Onboard'
 import { sendLead } from '../lib/lead'
 import { startSilk } from './Silk'
@@ -96,7 +96,7 @@ function useGem() {
 }
 
 /** Adds .in to [data-r] elements as they enter, and keeps the thin progress line and header state. */
-function usePage(lang: Lang) {
+function usePage(lang: Lang, view: string) {
   useEffect(() => {
     const els = [...document.querySelectorAll<HTMLElement>('[data-r]:not(.in)')]
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return }
@@ -105,7 +105,7 @@ function usePage(lang: Lang) {
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 })
     els.forEach((e) => io.observe(e))
     return () => io.disconnect()
-  }, [lang])
+  }, [lang, view])
   useEffect(() => {
     const bar = document.querySelector<HTMLElement>('.jp i')
     const root = document.documentElement
@@ -131,7 +131,11 @@ function Header({ c, lang, setLang }: { c: Copy; lang: Lang; setLang: (l: Lang) 
   return (
     <header className="jh">
       <a className="jh-logo" href="#top" aria-label="KON Unlimited">
-        <b>كُن</b><span>KON UNLIMITED</span>
+        <b>كُن</b>
+        <span className="jh-for" aria-label={lang === 'ar' ? 'لحلول الأعمال وللبحث والتطوير' : 'Business Solutions, Research and Development'}>
+          <i aria-hidden="true">{lang === 'ar' ? 'لحلول الأعمال' : 'Business Solutions'}</i>
+          <i aria-hidden="true">{lang === 'ar' ? 'للبحث والتطوير' : 'Research & Development'}</i>
+        </span>
       </a>
       <nav className="jh-nav" aria-label={lang === 'ar' ? 'رئيسي' : 'Main'}>
         <button type="button" className="jh-lang" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={c.meta.switchLabel}>{c.meta.switchTo}</button>
@@ -159,7 +163,7 @@ function Hero({ c }: { c: Copy }) {
           <p className="hint" aria-live="polite"><i aria-hidden="true" />{done ? c.start.done : c.hero.hint}</p>
         </div>
       </div>
-      <a className="cue" href="#who" data-r><span>{c.hero.cue}</span><i aria-hidden="true" /></a>
+      <a className="cue" href="#map" data-r><span>{c.hero.cue}</span><i aria-hidden="true" /></a>
     </section>
   )
 }
@@ -233,7 +237,7 @@ function Doors({ c, lang }: { c: Copy; lang: Lang }) {
   const d = c.doors
   return (
     <Chapter n="02" id="doors" q={d.q} title={d.title} lede={d.lede} wide>
-      <Drum items={d.items} open={d.open} prev={d.prev} next={d.next} lang={lang} />
+      <Sectors items={d.items} open={d.open} lang={lang} />
       <p className="tail" data-r>{d.tail} <a href="#start">{d.tailGo}</a></p>
     </Chapter>
   )
@@ -507,6 +511,70 @@ function Footer({ c }: { c: Copy }) {
   )
 }
 
+// Where each page leads: the reader can walk on, or loop back through whatever they care about.
+const NEXT: Record<string, string[]> = {
+  who: ['doors', 'begin', 'team'], doors: ['need', 'own', 'cases'], need: ['begin', 'price', 'own'], begin: ['price', 'cases', 'who'],
+  price: ['cases', 'need', 'begin'], cases: ['own', 'price', 'doors'], own: ['doors', 'partner', 'need'], team: ['partner', 'who', 'cases'], partner: ['team', 'own', 'who'],
+}
+
+function useRoute() {
+  const read = () => {
+    const h = location.hash
+    if (h.startsWith('#/')) return { open: h.slice(2), anchor: '' }
+    const a = h.slice(1)
+    return { open: '', anchor: a === 'en' || a === 'ar' ? '' : a }
+  }
+  const [r, setR] = useState(read)
+  useEffect(() => {
+    const on = () => setR(read())
+    addEventListener('hashchange', on)
+    return () => removeEventListener('hashchange', on)
+  }, [])
+  return r
+}
+
+/** The home is a table of contents: nine words, each a door into its own page. */
+function Contents({ items, c }: { items: { id: string; n: string; q: string; title: string }[]; c: Copy }) {
+  return (
+    <section className="map" id="map" aria-label={c.ask}>
+      <div className="wrap">
+        <ol>
+          {items.map((it, i) => (
+            <li key={it.id} data-r style={{ ['--i' as string]: i % 5 }}>
+              <a href={`#/${it.id}`}>
+                <span className="map-n">{it.n}</span>
+                <span className="map-q">{it.q}</span>
+                <span className="map-t">{it.title}</span>
+                <i className="map-go" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function Onward({ id, items, c, lang }: { id: string; items: { id: string; n: string; q: string; title: string }[]; c: Copy; lang: Lang }) {
+  const next = (NEXT[id] || []).map((x) => items.find((it) => it.id === x)).filter(Boolean) as typeof items
+  return (
+    <nav className="onward" aria-label={lang === 'ar' ? 'ومن هنا' : 'From here'}>
+      <div className="wrap">
+        <p className="lab" data-r>{lang === 'ar' ? 'ومن هنا' : 'From here'}</p>
+        <ul>
+          {next.map((it) => (
+            <li key={it.id} data-r><a href={`#/${it.id}`}><span className="map-n">{it.n}</span><span className="map-q">{it.q}</span><span className="map-t">{it.title}</span><i className="map-go" aria-hidden="true" /></a></li>
+          ))}
+        </ul>
+        <p className="onward-end" data-r>
+          <a className="btn" href="#start">{c.meta.start}</a>
+          <a className="go is-back" href="#map">{lang === 'ar' ? 'كل الصفحات' : 'All pages'}<i aria-hidden="true" /></a>
+        </p>
+      </div>
+    </nav>
+  )
+}
+
 export default function Journey() {
   const [lang, setL] = useState<Lang>(readLang)
   const setLang = useCallback((l: Lang) => {
@@ -520,34 +588,43 @@ export default function Journey() {
     r.dir = lang === 'ar' ? 'rtl' : 'ltr'
     document.title = c.meta.title
   }, [lang, c])
-  usePage(lang)
+  const route = useRoute()
+  usePage(lang, route.open)
   useGem()
   useEffect(() => startSilk(document.body), [])
   const index = useMemo(() => ([
     ['who', c.who.q], ['doors', c.doors.q], ['need', c.need.q], ['begin', c.begin.q], ['price', c.price.q],
     ['cases', c.cases.q], ['own', c.own.q], ['team', c.team.q], ['partner', c.partner.q],
-  ] as const).map(([id, q], i) => ({ id, q, n: String(i + 1).padStart(2, '0') })), [c])
+  ] as const).map(([id, q], i) => ({ id, q, n: String(i + 1).padStart(2, '0'), title: (c[id] as { title: string[] }).title.join(lang === 'ar' ? '  ' : ' ') })), [c, lang])
+  const at = index.findIndex((x) => x.id === route.open)
+  useEffect(() => {
+    if (at >= 0) { scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); return }
+    if (route.anchor) document.getElementById(route.anchor)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })
+  }, [at, route.anchor, route.open])
+  const page: Record<string, React.ReactNode> = {
+    who: <><Who c={c} /><Founder c={c} /></>, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
+    cases: <Cases c={c} />, own: <Own c={c} />, team: <Team c={c} />, partner: <Partner c={c} lang={lang} />,
+  }
   return (
     <div className="jr" key={lang}>
-      <a className="skip" href="#who">{c.meta.skip}</a>
+      <a className="skip" href="#map">{c.meta.skip}</a>
       <Header c={c} lang={lang} setLang={setLang} />
-      <main>
-        <Hero c={c} />
-        <Who c={c} />
-        <Doors c={c} lang={lang} />
-        <Need c={c} />
-        <Begin c={c} />
-        <Price c={c} />
-        <Cases c={c} />
-        <Own c={c} />
-        <Team c={c} />
-        <Partner c={c} lang={lang} />
-        <Founder c={c} />
-        <Start c={c} lang={lang} />
-      </main>
+      {at >= 0 ? (
+        <main className="layer" key={route.open}>
+          <p className="layer-back"><a className="go is-back" href="#map">{lang === 'ar' ? 'كل الصفحات' : 'All pages'}<i aria-hidden="true" /></a></p>
+          {page[route.open]}
+          <Onward id={route.open} items={index} c={c} lang={lang} />
+        </main>
+      ) : (
+        <main>
+          <Hero c={c} />
+          <Contents items={index} c={c} />
+          <Start c={c} lang={lang} />
+        </main>
+      )}
       <Footer c={c} />
       <div className="veil" aria-hidden="true" />
-      <Index items={index} label={c.ask} />
+      {at >= 0 && <Index items={index} label={c.ask} current={at} />}
     </div>
   )
 }
