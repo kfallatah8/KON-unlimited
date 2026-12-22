@@ -1,685 +1,485 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-tone="day">
+<html lang="ar" dir="rtl" class="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FLOWING: Junior × Shadow</title>
-<meta name="description" content="FLOWING, the next album from Junior and Shadow: one story told by two voices, from sunrise to the deep of the night.">
-<meta name="theme-color" content="#0b1a33">
+<title>FLOW · Junior × Shadow</title>
+<meta name="description" content="FLOW, the next album by Junior and Shadow. Light on the surface, deep underneath.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=El+Messiri:wght@400;500;600;700&family=Italiana&family=Manrope:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="flowing/cover-s.webp">
+<meta name="theme-color" content="#05080A">
+<meta property="og:image" content="flowing/flow-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Manrope:wght@400;500&family=Readex+Pro:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
-/* VOICE   a lucid daydream. Light on the surface, deep underneath. Hijazi warmth in Arabic.
-   IDEA    two voices finishing each other's sentences, carried by the sea from sunrise to deep night
-   PICTURE a real-time sea under a sky that turns from day to dusk to night as you scroll; two orbs made of water answer each other
-   COLOUR  day pearl #eef6f7 / aqua #5fc6d3 · dusk coral #f6a38b / lilac #c896c8 · night indigo #0b1033 · glow #78fff0
-   TYPE    Italiana (wordmark) + Cormorant Garamond + Manrope · El Messiri + Tajawal */
-:root{color-scheme:light dark;--ink:#0c1a2e;--mute:#2c4058;--soft:#41566e;--glass:#ffffff4d;--glass2:#ffffff2e;--edge:#ffffff80;--glow:#2a9fb0;--line:#0c1a2e22;--sh:0 30px 80px -40px #0c1a2e66}
-html[data-tone=night]{--ink:#eef6f8;--mute:#c9d6e4;--soft:#a8bad0;--glass:#0a102e59;--glass2:#0a102e38;--edge:#ffffff2a;--glow:#78fff0;--line:#ffffff1f;--sh:0 30px 80px -40px #000}
-*{box-sizing:border-box;min-width:0}
-html{background:#8fcfe0;scroll-behavior:smooth}
-html[data-tone=night]{background:#0b1033}
-body{margin:0;color:var(--ink);font:500 17px/1.75 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;background:transparent;transition:color 1.2s}
-html.ar body{font-family:Tajawal,Manrope,sans-serif;font-size:18.5px;line-height:1.9}
-html:not(.ar) .ar{display:none!important}html.ar .en{display:none!important}
-a{color:inherit}
-::selection{background:#78fff055}
+:root{--ink:#05080A;--text:#EEEAE2;--soft:#C9CBC6;--mute:#7E898C;--aqua:#A9E9E1;--rose:#E7A79C;--hair:rgba(238,234,226,.14);
+--ar:'Readex Pro',system-ui,sans-serif;--en:'Cormorant Garamond',Georgia,serif;--lab:'Manrope',system-ui,sans-serif;--pad:clamp(22px,7vw,140px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--text);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:300 clamp(16px,1.15vw,19px)/1.75 var(--ar);background:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html:not(.ar) body{font-family:var(--lab);font-weight:400;font-size:clamp(15px,1.05vw,17px)}
+.en{display:none}html:not(.ar) .en{display:inline}html:not(.ar) .arx{display:none}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:rgba(169,233,225,.25)}
+:focus-visible{outline:1px solid var(--aqua);outline-offset:4px}
 
-/* ---- the sea (WebGL) and its fallback ---- */
-#sea{position:fixed;inset:0;width:100vw;height:100lvh;z-index:0;display:block;touch-action:pan-y}
-#fallback{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--fs1,#79c3e3) 0%,var(--fs2,#e6f3f4) 48%,var(--fs3,#2b7c93) 52%,var(--fs4,#0c3346) 100%);transition:background 1.2s}
-.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 60%,#04081a55 100%)}
+#sea,#fb{position:fixed;inset:0;width:100%;height:100%}#fb{z-index:0}#sea{z-index:1}
+#fb.off{display:none}
+#sea{display:block;opacity:0;transition:opacity 1.6s ease}
+#sea.on{opacity:1}
+#fb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s linear}
+#fb img.s{opacity:1}
+.veil{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(5,8,10,.55) 100%)}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1.2s steps(4) infinite}
+@keyframes gr{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
 
-/* ---- bar ---- */
-.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) clamp(16px,4vw,40px) 14px}
-.brand{font:400 22px/1 Italiana,serif;letter-spacing:.32em;text-decoration:none;padding:10px 0}
-.bar nav{display:flex;gap:8px;align-items:center}
-.chip{font:600 13px/1 Manrope;letter-spacing:.04em;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:99px;padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);transition:background .3s,color 1.2s,border-color 1.2s}
-.chip:hover{background:var(--glass)}
-.chip[aria-pressed=true]{border-color:var(--glow);box-shadow:0 0 22px -6px var(--glow)}
-html.ar .chip{font:700 14.5px/1 Tajawal}
-.chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-@media(max-width:560px){.hide-s{display:none!important}.chip{padding:12px 13px}}
+main{position:relative;z-index:3}
+.top{position:fixed;z-index:10;top:0;left:0;right:0;background:linear-gradient(rgba(5,8,10,.8),rgba(5,8,10,0));display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);font:500 11px var(--lab);letter-spacing:.32em;text-transform:uppercase;color:var(--mute);direction:ltr}
+.top b{color:var(--text);font-weight:500}
+.top nav{display:flex;gap:26px;align-items:center}
+.top a{text-decoration:none}.top a:hover,.top button:hover{color:var(--text)}
+.top button{font:500 11px var(--lab);letter-spacing:.28em;border:1px solid var(--hair);padding:9px 14px}
 
-/* ---- clock (time of day follows the scroll) ---- */
-.clock{position:fixed;z-index:20;inset:auto auto max(16px,env(safe-area-inset-bottom)) clamp(16px,4vw,40px);display:flex;align-items:center;gap:10px;font:600 13px/1 Manrope;letter-spacing:.14em;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:99px;padding:10px 14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:color 1.2s}
-html[dir=rtl] .clock{inset:auto clamp(16px,4vw,40px) max(16px,env(safe-area-inset-bottom)) auto}
-.clock i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d6,#ffc36b);box-shadow:0 0 14px #ffc36b;transition:all 1.2s}
-html[data-tone=night] .clock i{background:radial-gradient(circle at 60% 40%,#f3f6ff 0 45%,transparent 46%),radial-gradient(circle,#c9d6ff,#9fb2ff);box-shadow:0 0 14px #9fb2ff}
-.sound{position:fixed;z-index:20;inset:auto clamp(16px,4vw,40px) max(16px,env(safe-area-inset-bottom)) auto}
-html[dir=rtl] .sound{inset:auto auto max(16px,env(safe-area-inset-bottom)) clamp(16px,4vw,40px)}
-.sound .bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
-.sound .bars b{width:2px;height:4px;background:currentColor;border-radius:2px;transition:height .3s}
-.sound[aria-pressed=true] .bars b{animation:eq 1.1s ease-in-out infinite}
-.sound[aria-pressed=true] .bars b:nth-child(2){animation-delay:-.4s}.sound[aria-pressed=true] .bars b:nth-child(3){animation-delay:-.75s}
-@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.meter{position:fixed;z-index:9;left:clamp(10px,2.2vw,40px);top:50%;transform:translateY(-50%);height:44vh;width:44px;direction:ltr;pointer-events:none}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(var(--hair),rgba(238,234,226,.04))}
+.meter s{position:absolute;left:-3px;width:7px;height:1px;background:var(--text);top:calc(var(--m,0)*100%);transition:top .25s linear}
+.meter span{position:absolute;left:12px;top:calc(var(--m,0)*100%);transform:translateY(-50%);font:italic 300 16px var(--en);color:var(--text);white-space:nowrap;transition:top .25s linear}
+.meter span small{font:500 9px var(--lab);letter-spacing:.3em;color:var(--mute);margin-left:5px;font-style:normal}
 
-/* ---- type ---- */
-main{position:relative;z-index:2}
-.wrap{width:min(1120px,100% - 2*clamp(16px,5vw,48px));margin-inline:auto}
-section{position:relative;padding:clamp(96px,14vh,160px) 0}
-.kicker{font:600 12.5px/1.4 Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);margin:0 0 18px;transition:color 1.2s}
-html.ar .kicker{font:700 15px/1.4 Tajawal;letter-spacing:0}
-h2{font:400 clamp(40px,6.4vw,84px)/1.02 "Cormorant Garamond",serif;letter-spacing:-.01em;margin:0 0 26px;text-wrap:balance}
-h2 em{display:block;font-style:italic;color:var(--soft);transition:color 1.2s}
-html.ar h2{font:600 clamp(34px,5.4vw,64px)/1.4 "El Messiri",sans-serif;letter-spacing:0}
-html.ar h2 em{font-style:normal;font-weight:500}
-.lead{font-size:clamp(18px,2vw,21px);line-height:1.75;color:var(--mute);max-width:62ch;margin:0;transition:color 1.2s}
-html.ar .lead{font-size:clamp(19px,2.1vw,22px)}
-.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--sh),inset 0 1px 0 #ffffff55;transition:background 1.2s,border-color 1.2s}
-html[data-tone=night] .glass{box-shadow:var(--sh),inset 0 1px 0 #ffffff1a}
-.rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity 1.3s cubic-bezier(.2,.7,.1,1),transform 1.3s cubic-bezier(.2,.7,.1,1),filter 1.3s}
+section{position:relative;padding:18vh var(--pad);min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.wrap{max-width:1180px;width:100%;margin:0 auto}
+.kick{font:500 11px var(--lab);letter-spacing:.42em;text-transform:uppercase;color:var(--aqua);margin-bottom:26px;direction:ltr;display:block}
+html.ar .kick{text-align:right}
+h2{font:200 clamp(38px,5.6vw,92px)/1.12 var(--ar);letter-spacing:-.01em;color:var(--text)}
+html:not(.ar) h2{font:300 clamp(42px,6vw,100px)/1.02 var(--en);letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--aqua)}html:not(.ar) h2 em{font-style:italic}
+.lede{max-width:640px;margin-top:30px;color:var(--soft);font-size:clamp(17px,1.35vw,22px);line-height:1.85}
+.num{font:italic 300 1.25em var(--en);color:var(--aqua)}
+.rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity 1.3s cubic-bezier(.2,.7,.2,1),transform 1.3s cubic-bezier(.2,.7,.2,1),filter 1.3s}
 .rv.in{opacity:1;transform:none;filter:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}}
 
-/* ---- hero ---- */
-.hero{min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:120px 0 120px}
-.hero .kicker{margin-bottom:8px}
-.word{font:400 clamp(66px,15.5vw,236px)/.95 Italiana,serif;letter-spacing:.14em;padding-inline-start:.14em;margin:0;
- background:linear-gradient(100deg,var(--w1,#0c1a2e) 0%,var(--w2,#24607a) 30%,var(--w3,#0c1a2e) 46%,#9be6ee 52%,var(--w1,#0c1a2e) 58%,var(--w2,#24607a) 80%,var(--w1,#0c1a2e) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s cubic-bezier(.45,0,.55,1) infinite}
-html[data-tone=night] .word{--w1:#f2f8fa;--w2:#9fdfe8;--w3:#ffffff}
-@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-60% 0}}
-.hero h1{animation:bob 7s ease-in-out infinite}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -.035em}}
-@media(prefers-reduced-motion:reduce){.word,.hero h1{animation:none}}
-.arname{font:500 clamp(26px,4vw,44px)/1.3 "El Messiri";margin:6px 0 0;color:var(--soft);transition:color 1.2s}
-.sub{font:italic 400 clamp(21px,2.6vw,30px)/1.45 "Cormorant Garamond",serif;max-width:30ch;margin:22px auto 0;color:var(--mute);transition:color 1.2s}
-html.ar .sub{font:500 clamp(19px,2.3vw,24px)/1.8 Tajawal;max-width:34ch}
-.hint{position:absolute;bottom:max(84px,10vh);left:0;right:0;font:700 12px/1.6 Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 14px #ffffffb0;transition:color 1.2s}
-html[data-tone=night] .hint{text-shadow:0 1px 14px #000}
-html.ar .hint{font:700 14px Tajawal;letter-spacing:0}
-.hint i{display:block;width:1px;height:42px;margin:12px auto 0;background:linear-gradient(currentColor,transparent);animation:drip 2.6s ease-in-out infinite;transform-origin:top}
-@keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.hero{min-height:100svh;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:11vh}
+.hero .k2{font:500 11px var(--lab);letter-spacing:.5em;color:var(--soft);text-transform:uppercase;direction:ltr;padding-left:.5em}
+.word{font:300 clamp(84px,17vw,300px)/1 var(--en);letter-spacing:.3em;padding-left:.3em;color:var(--text);margin:3vh 0 0;direction:ltr;text-shadow:0 0 60px rgba(5,8,10,.4)}
+.wl{width:min(420px,60vw);height:1px;background:rgba(238,234,226,.35);margin:3.4vh auto 0;position:relative}
+.wl:before,.wl:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;top:20px}
+.wl:before{left:46%;background:var(--aqua);box-shadow:0 0 14px 4px rgba(169,233,225,.5)}
+.wl:after{left:53%;top:30px;background:var(--rose);box-shadow:0 0 14px 4px rgba(231,167,156,.45)}
+.tag{margin-top:6.5vh;font:300 clamp(19px,1.8vw,26px) var(--ar);color:var(--text)}
+html:not(.ar) .tag{font:italic 300 clamp(22px,2vw,30px) var(--en)}
+.cue{margin-top:5vh;font:500 10px var(--lab);letter-spacing:.45em;color:var(--mute);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:14px;direction:ltr}
+.cue i{width:1px;height:46px;background:linear-gradient(var(--mute),transparent);animation:dv 2.4s ease-in-out infinite}
+@keyframes dv{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ---- I · idea ---- */
-.idea{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:end}
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,6vw,64px)}
-.pill{padding:26px 24px 24px}
-.pill b{display:block;font:500 25px/1.25 "Cormorant Garamond",serif;margin-bottom:8px}
-html.ar .pill b{font:600 21px/1.5 "El Messiri"}
-.pill p{margin:0;color:var(--mute);font-size:16px;line-height:1.7;transition:color 1.2s}
-.pill .n{font:400 13px Italiana;letter-spacing:.3em;color:var(--soft);display:block;margin-bottom:18px}
-@media(max-width:860px){.idea,.pillars{grid-template-columns:minmax(0,1fr)}}
+.pairs{margin-top:9vh}
+.pair{display:grid;grid-template-columns:90px 1fr;align-items:center;padding:5vh 0;border-top:1px solid var(--hair)}
+.pair:last-child{border-bottom:1px solid var(--hair)}
+.pair .num{font-size:30px}
+.pair .up{font:300 clamp(24px,2.6vw,40px)/1.3 var(--ar);color:var(--text);padding-bottom:18px}
+html:not(.ar) .pair .up{font:300 clamp(28px,3vw,46px)/1.2 var(--en)}
+.pair .line{height:1px;background:rgba(169,233,225,.45);transform:scaleX(0);transform-origin:right;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+html:not(.ar) .pair .line{transform-origin:left}
+.pair .down{padding-top:18px;font:300 clamp(17px,1.5vw,23px)/1.6 var(--ar);color:var(--aqua);opacity:0;filter:blur(8px);transform:translateY(-10px);transition:all 1.6s cubic-bezier(.2,.7,.2,1) .35s}
+html:not(.ar) .pair .down{font-family:var(--lab)}
+.pair.in .line{transform:scaleX(1)}.pair.in .down{opacity:1;filter:none;transform:none}
 
-/* ---- II · two voices ---- */
-.voices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:40px}
-.voice{padding:clamp(24px,3.4vw,38px);position:relative;overflow:hidden;cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%}
-.voice .orbi{width:64px;height:64px;border-radius:50%;margin-bottom:22px;background:radial-gradient(circle at 34% 30%,#fff 0 8%,#c9fbff 18%,#5fd8e2 46%,#1a7f99 78%,#0b3a55);box-shadow:inset -8px -10px 18px #0b3a5588,inset 6px 6px 14px #ffffffaa,0 14px 40px -10px #2ab8c9;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.voice.s .orbi{background:radial-gradient(circle at 34% 30%,#fff 0 8%,#ffe0e6 18%,#f3a0b6 46%,#8f4f8f 78%,#3e1f4f);box-shadow:inset -8px -10px 18px #3e1f4f88,inset 6px 6px 14px #ffffffaa,0 14px 40px -10px #e889a8}
-.voice.on .orbi{transform:scale(1.14)}
-.voice h3{font:400 clamp(34px,4vw,50px)/1 Italiana,serif;letter-spacing:.18em;margin:0 0 6px}
-.voice .role{font:italic 500 21px/1.4 "Cormorant Garamond",serif;color:var(--soft);margin:0 0 14px}
-html.ar .voice .role{font:600 19px/1.5 "El Messiri";font-style:normal}
-.voice p{margin:0;color:var(--mute);transition:color 1.2s}
-.voice .tap{margin-top:18px;font:600 12px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
-html.ar .voice .tap{font:700 14px Tajawal;letter-spacing:0}
-.quote{margin:28px 0 0;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
-.quote .glyph{font:400 64px/0.6 "Cormorant Garamond";color:var(--glow);transition:color 1.2s}
-.quote p{margin:0;color:var(--mute)}
-.quote b{color:var(--ink)}
-@media(max-width:760px){.voices{grid-template-columns:minmax(0,1fr)}.quote{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6vh;max-width:980px}
+.g{border:1px solid var(--hair);padding:11px 20px;font-size:15px;color:var(--soft);transition:all .4s;background:rgba(5,8,10,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.g:hover{color:var(--text);border-color:rgba(238,234,226,.35)}
+.g[aria-pressed=true]{color:var(--ink);background:var(--text);border-color:var(--text)}
+.g.base{border-color:rgba(169,233,225,.5)}
+.now{margin-top:4vh;min-height:2em;font:300 clamp(20px,2vw,30px) var(--ar);color:var(--text)}
+html:not(.ar) .now{font:italic 300 clamp(24px,2.2vw,34px) var(--en)}
+.small{font:500 10px var(--lab);letter-spacing:.38em;color:var(--mute);text-transform:uppercase;display:block;margin-top:5vh}
 
-/* ---- III · the sound ---- */
-.current{margin-top:38px;padding:clamp(20px,3vw,30px);overflow:hidden}
-.river{display:flex;flex-wrap:wrap;gap:10px}
-.g{font:600 14.5px/1 Manrope;color:var(--ink);border:1px solid var(--edge);background:var(--glass2);border-radius:99px;padding:13px 18px;min-height:46px;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.5,.5,1),background .3s,box-shadow .3s,color 1.2s;animation:float 7s ease-in-out infinite;animation-delay:calc(var(--i) * -.6s)}
-html.ar .g{font:700 16px/1 Tajawal}
-.g.inst{font-style:italic;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:500}
-html.ar .g.inst{font-style:normal;font-family:"El Messiri";font-size:16.5px}
-.g:hover,.g[aria-pressed=true]{background:var(--glass);transform:translateY(-3px) scale(1.04);box-shadow:0 0 28px -6px var(--glow)}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -4px}}
-@media(prefers-reduced-motion:reduce){.g{animation:none}}
-.now{margin:20px 0 0;color:var(--soft);font-size:15px;min-height:1.7em}
-.base{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:600 12px Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
-html.ar .base{font:700 14px Tajawal;letter-spacing:0}
-.base::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-html[dir=rtl] .base::after{background:linear-gradient(270deg,var(--line),transparent)}
+.tide{margin-top:8vh}
+.ch{display:grid;grid-template-columns:120px 1fr;gap:clamp(18px,4vw,60px);padding:4.2vh 0;border-top:1px solid var(--hair)}
+.ch:last-child{border-bottom:1px solid var(--hair)}
+.ch .t{font:italic 300 clamp(26px,2.4vw,38px)/1 var(--en);color:var(--aqua);direction:ltr}
+html.ar .ch .t{text-align:right}
+.ch .t small{display:block;margin-top:10px;font:500 9px var(--lab);letter-spacing:.32em;color:var(--mute);font-style:normal}
+.ch h3{font:300 clamp(24px,2.3vw,36px)/1.3 var(--ar);color:var(--text)}
+html:not(.ar) .ch h3{font:300 clamp(28px,2.6vw,40px)/1.15 var(--en)}
+.ch p{margin-top:10px;color:var(--soft);max-width:640px}
+.ch .flag{display:inline-block;margin-top:14px;font:500 9px var(--lab);letter-spacing:.32em;color:var(--mute);text-transform:uppercase}
+.ch .flag.idea{color:var(--rose)}
 
-/* ---- IV · the story (tide line) ---- */
-.tide{margin-top:44px;display:grid;gap:14px}
-.ch{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:22px;align-items:start;padding:22px 26px}
-.ch time{font:400 26px/1.1 Italiana;letter-spacing:.12em;color:var(--soft);padding-top:4px}
-.ch h3{font:500 clamp(24px,2.6vw,30px)/1.2 "Cormorant Garamond",serif;margin:0 0 6px}
-html.ar .ch h3{font:600 clamp(21px,2.3vw,25px)/1.5 "El Messiri"}
-.ch p{margin:0;color:var(--mute);transition:color 1.2s}
-.tag{justify-self:end;align-self:start;font:700 11px Manrope;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--edge);border-radius:99px;padding:8px 12px;white-space:nowrap;color:var(--soft)}
-html.ar .tag{font:700 13px Tajawal;letter-spacing:0}
-.tag.idea{color:var(--ink);border-color:var(--glow);box-shadow:0 0 18px -6px var(--glow)}
-@media(max-width:700px){.ch{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px}.ch .tag{justify-self:start}}
+.barstage{margin-top:7vh;position:relative;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:5vh 0;display:flex;justify-content:center;overflow:hidden}
+.barstage svg{width:min(760px,100%);height:auto;display:block;overflow:visible}
+.barstage .rule,.barstage .cell,.barstage .neon{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s}
+.barstage .rule{background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(169,233,225,.18) 46px 47px)}
+.barstage .cell{background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),rgba(238,234,226,.5) calc(10% - 3px) 10%)}
+.barstage .neon{background:radial-gradient(40% 60% at 50% 55%,rgba(231,167,156,.24),transparent 70%)}
+.barstage[data-m="0"] .rule,.barstage[data-m="1"] .neon,.barstage[data-m="2"] .cell{opacity:1}
+.means{display:flex;flex-wrap:wrap;margin-top:4vh;border:1px solid var(--hair)}
+.means button{flex:1 1 200px;padding:22px 24px;text-align:start;border-inline-end:1px solid var(--hair);transition:background .4s}
+.means button:last-child{border-inline-end:0}
+.means button b{display:block;font:italic 300 22px var(--en);color:var(--aqua)}
+.means button span{font-size:clamp(16px,1.3vw,20px)}
+.means button[aria-pressed=true]{background:rgba(238,234,226,.08)}
+.rhyme{margin-top:6vh;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 26px;font:200 clamp(30px,3.6vw,56px)/1.3 var(--ar);color:var(--text)}
+.rhyme span.mine{color:var(--rose)}
+.addw{margin-top:4vh;display:flex;max-width:520px;border-bottom:1px solid rgba(238,234,226,.3)}
+.addw input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:300 20px var(--ar);padding:14px 2px;outline:none;direction:rtl}
+.addw input::placeholder{color:var(--mute)}
+.addw button{font:500 10px var(--lab);letter-spacing:.32em;text-transform:uppercase;color:var(--aqua);padding:0 6px}
+.msg{margin-top:12px;font-size:14px;color:var(--mute);min-height:1.4em}
 
-/* bars challenge */
-.barsbox{margin-top:26px;padding:clamp(22px,3.4vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.wheel{position:relative;aspect-ratio:1;max-width:340px;width:100%;margin-inline:auto}
-.wheel span{position:absolute;left:50%;top:50%;font:700 clamp(24px,3vw,34px)/1 "El Messiri";transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));transition:transform 1.2s cubic-bezier(.3,1.3,.4,1),color .4s;white-space:nowrap;color:var(--ink)}
-.wheel span.mine{color:var(--glow)}
-.wheel .core{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;text-align:center;border:1px solid var(--edge);font:400 30px/1 Italiana;letter-spacing:.2em;background:var(--glass2)}
-.barsform{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
-.barsform input{flex:1 1 160px;font:600 18px Tajawal;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:14px;padding:12px 16px;min-height:48px;direction:rtl}
-.barsform input::placeholder{color:var(--soft)}
-.btn{font:700 14px/1 Manrope;letter-spacing:.06em;color:#071a2a;background:linear-gradient(180deg,#e9feff,#9fe6ee 55%,#5fc6d3);border:1px solid #ffffffaa;border-radius:14px;padding:14px 20px;min-height:48px;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 12px 34px -12px #2ab8c9}
-html.ar .btn{font:700 15.5px/1 Tajawal}
-.msg{min-height:1.6em;margin:10px 0 0;font-size:15px;color:var(--soft)}
-@media(max-width:760px){.barsbox{grid-template-columns:minmax(0,1fr)}}
+.objs{margin-top:8vh;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(18px,2.4vw,36px)}
+.obj{position:relative;border:1px solid var(--hair);background:rgba(5,8,10,.6);overflow:hidden}
+.obj figure{position:relative;overflow:hidden}
+.obj img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.35) saturate(.6);transition:filter 1.6s cubic-bezier(.2,.7,.2,1),transform 2.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.04)}
+.obj.lit img{filter:none;transform:scale(1)}
+.obj .lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(220px 220px at var(--x,50%) var(--y,40%),rgba(255,255,255,.08),transparent 70%);opacity:0;transition:opacity .6s}
+.obj:hover .lamp{opacity:1}
+.obj .cap{padding:24px 26px 28px;border-top:1px solid var(--hair)}
+.obj .cap .d{font:500 9px var(--lab);letter-spacing:.32em;color:var(--mute);text-transform:uppercase;display:block}
+.obj h3{font:300 clamp(22px,2vw,30px)/1.3 var(--ar);margin-top:10px}
+html:not(.ar) .obj h3{font:300 clamp(26px,2.2vw,34px)/1.15 var(--en)}
+.obj p{margin-top:8px;color:var(--soft);font-size:.95em}
+.obj .pr{margin-top:14px;font:300 15px var(--ar);color:var(--aqua)}
+html:not(.ar) .obj .pr{font:italic 300 19px var(--en)}
+.obj.hood{grid-row:span 2}.obj.hood figure{aspect-ratio:1000/1121}
+.obj.watch figure{aspect-ratio:4/3}
+.obj.stk figure{aspect-ratio:4/3;background:radial-gradient(80% 70% at 50% 40%,#151b1f,#07090b);display:grid;place-items:center}
+.sheet{position:relative;width:86%;height:80%;direction:ltr}
+.st{position:absolute;display:grid;place-items:center;text-align:center;color:#0b0f12;background:#E9E6DF;box-shadow:0 10px 30px rgba(0,0,0,.45);overflow:hidden}
+.st:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent calc(var(--sx,30%) - 14%),rgba(255,255,255,.55) var(--sx,30%),transparent calc(var(--sx,30%) + 14%));transition:background .2s}
+.st.a{left:2%;top:6%;width:52%;height:30%;border-radius:999px;font:300 clamp(18px,2.6vw,34px) var(--en);letter-spacing:.34em;padding-left:.34em;transform:rotate(-6deg)}
+.st.b{right:4%;top:0;width:30%;aspect-ratio:1;border-radius:50%;background:#0b0f12;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px rgba(238,234,226,.2) inset;transform:rotate(8deg)}
+.st.b i{position:absolute;left:18%;right:18%;top:48%;height:1px;background:#EEEAE2;opacity:.7}
+.st.b u{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;top:58%;left:40%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+.st.b u+u{left:53%;top:64%;background:var(--rose);box-shadow:0 0 10px var(--rose)}
+.st.c{left:6%;bottom:4%;width:40%;height:46%;border-radius:14px;background:#0b0f12;color:#EEEAE2;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px rgba(238,234,226,.2) inset;font:300 clamp(13px,1.5vw,19px)/1.6 var(--ar);transform:rotate(3deg);direction:rtl}
+.st.d{right:2%;bottom:6%;width:42%;height:34%;border-radius:12px;font:500 clamp(8px,.8vw,11px) var(--lab);letter-spacing:.3em;transform:rotate(-4deg)}
+.st.d b{display:block;font:300 clamp(15px,1.6vw,22px) var(--ar);letter-spacing:0;margin-bottom:4px}
+.pre{margin-top:5vh;color:var(--mute);font-size:15px}
 
-/* ---- V · merch ---- */
-.shop{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:40px}
-.item{overflow:hidden;display:flex;flex-direction:column}
-.item.big{grid-column:span 7}.item.mid{grid-column:span 5}.item.half{grid-column:span 6}
-.item figure{margin:0;position:relative;overflow:hidden;cursor:zoom-in;background:#0b1033}
-.item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.1,1),opacity .6s}
-.item figure:hover img{transform:scale(1.045)}
-.item.big figure,.item.mid figure{aspect-ratio:4/4.6}.item.half figure{aspect-ratio:4/3}
-.item .in{padding:20px 22px 22px;display:grid;gap:6px}
-.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.item h3{font:500 25px/1.2 "Cormorant Garamond",serif;margin:0}
-html.ar .item h3{font:600 21px/1.5 "El Messiri"}
-.item p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.65;transition:color 1.2s}
-.price{font:600 14px Manrope;letter-spacing:.08em;color:var(--soft)}
-html.ar .price{font:700 15px Tajawal;letter-spacing:0}
-.ways{display:flex;gap:8px;margin-top:8px}
-.ways button{width:30px;height:30px;border-radius:50%;border:2px solid var(--edge);cursor:pointer;padding:0}
-.ways button[aria-pressed=true]{outline:2px solid var(--glow);outline-offset:2px}
-.spot{position:absolute;inset:auto 14px 14px auto;font:700 11px Manrope;letter-spacing:.16em;text-transform:uppercase;color:#eef6f8;background:#0a102e88;border:1px solid #ffffff33;border-radius:99px;padding:7px 11px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-html[dir=rtl] .spot{inset:auto auto 14px 14px}
-html.ar .spot{font:700 12.5px Tajawal;letter-spacing:0}
-@media(max-width:860px){.item.big,.item.mid,.item.half{grid-column:span 12}}
-.notify{margin-top:22px;padding:22px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.notify p{margin:0;color:var(--mute)}
+.voices{min-height:130vh;text-align:center;align-items:center}
+.voices .kick{text-align:center!important}
+.duo{display:flex;justify-content:center;gap:clamp(40px,12vw,220px);margin-top:9vh}
+.orb{display:flex;flex-direction:column;align-items:center;gap:20px;max-width:300px}
+.orb .dot{width:22px;height:22px;border-radius:50%;position:relative;transition:transform .5s}
+.orb .dot:after{content:"";position:absolute;inset:-26px;border-radius:50%;border:1px solid currentColor;opacity:.25;animation:br 3.6s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.25);opacity:.08}}
+.orb.j{color:var(--aqua)}.orb.j .dot{background:var(--aqua);box-shadow:0 0 30px 8px rgba(169,233,225,.55)}
+.orb.s{color:var(--rose)}.orb.s .dot{background:var(--rose);box-shadow:0 0 30px 8px rgba(231,167,156,.5)}
+.orb.s .dot:after{animation-delay:1.8s}
+.orb.ping .dot{transform:scale(1.7)}
+.orb .nm{font:500 11px var(--lab);letter-spacing:.5em;padding-left:.5em;margin-top:18px}
+.orb h3{font:300 clamp(22px,2vw,30px) var(--ar);color:var(--text)}
+html:not(.ar) .orb h3{font:italic 300 clamp(26px,2.2vw,34px) var(--en)}
+.orb p{color:var(--soft);font-size:.95em}
+.orb .tap{margin-top:8px;font:500 11px var(--lab);letter-spacing:.32em;text-transform:uppercase;border:1px solid currentColor;padding:12px 22px;opacity:.9}
+html.ar .orb .tap{font:400 15px var(--ar);letter-spacing:0}
+.quote{margin-top:12vh;font:200 clamp(30px,4.2vw,66px)/1.35 var(--ar);color:var(--text)}
+html:not(.ar) .quote{font:300 clamp(34px,4.6vw,72px)/1.1 var(--en)}
+.quote em{font-style:normal;color:var(--aqua)}html:not(.ar) .quote em{font-style:italic}
+.holmes{margin:5vh auto 0;max-width:620px;color:var(--soft)}
 
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#030616d9;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:clamp(12px,4vw,48px);opacity:0;pointer-events:none;transition:opacity .4s}
-.lb.open{opacity:1;pointer-events:auto}
-.lb img{max-width:100%;max-height:86vh;border-radius:14px;box-shadow:0 40px 120px -30px #000;transform:scale(.96);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.lb.open img{transform:none}
-.lb button{position:absolute;top:max(16px,env(safe-area-inset-top));inset-inline-end:16px;color:#fff;background:#ffffff1f;border:1px solid #ffffff44;border-radius:99px;width:48px;height:48px;font-size:22px;cursor:pointer}
+.road{min-height:auto;padding-top:14vh}
+.alb{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6vh;border-top:1px solid var(--hair)}
+.alb a{padding:4vh 2vw;border-inline-end:1px solid var(--hair);text-decoration:none;display:block;transition:background .4s}
+.alb a:first-child{padding-inline-start:0}
+.alb a:last-child{border:0}.alb a:hover{background:rgba(238,234,226,.04)}
+.alb b{display:block;font:300 clamp(20px,2.2vw,36px) var(--en);letter-spacing:.14em}
+.alb small{display:block;margin-top:8px;color:var(--mute);font-size:14px}
+.alb a.here b{color:var(--aqua)}
+footer{position:relative;z-index:3;padding:10vh var(--pad) 8vh;text-align:center}
+footer .word{font-size:clamp(46px,8vw,120px);margin:0}
+footer .by{margin-top:3vh;font:500 10px var(--lab);letter-spacing:.42em;color:var(--mute);direction:ltr}
+footer .note{margin:4vh auto 0;max-width:560px;color:var(--mute);font-size:13px}
 
-/* ---- VI · three albums ---- */
-.albums3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,26px);margin-top:44px;perspective:1400px}
-.a3{text-decoration:none;display:block;padding:14px 14px 20px;transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .8s}
-.a3:hover{transform:translateY(-8px) rotateX(4deg)}
-.a3 img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;box-shadow:0 30px 60px -30px #000}
-.a3 b{display:block;margin-top:16px;font:400 18px/1.3 Italiana,serif;letter-spacing:.2em}
-.a3 small{display:block;color:var(--soft);font:600 12px Manrope;letter-spacing:.18em;text-transform:uppercase;margin-top:4px}
-html.ar .a3 small{font:700 14px Tajawal;letter-spacing:0;text-transform:none}
-.a3.here{outline:1px solid var(--glow);box-shadow:0 0 50px -16px var(--glow)}
-@media(max-width:760px){.albums3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.a3.here{grid-column:span 2;order:-1}}
-
-footer{position:relative;z-index:2;text-align:center;padding:90px 16px 120px;color:var(--soft)}
-footer .word{font-size:clamp(40px,8vw,90px);animation:none}
-footer p{margin:10px 0 0;font-size:14px}
-.kon{font:700 15px Manrope;letter-spacing:.3em;color:var(--ink)}
-.preview{position:relative;z-index:2;text-align:center;font-size:12.5px;color:var(--soft);padding:0 16px 90px;margin:0}
-
-/* cross-page morph between the album pages */
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:.9s cubic-bezier(.7,0,.2,1) both vtout}
-::view-transition-new(root){animation:1.1s cubic-bezier(.2,.8,.1,1) both vtin}
-@keyframes vtout{to{opacity:0;filter:blur(14px) brightness(1.6);transform:scale(1.04)}}
-@keyframes vtin{from{opacity:0;filter:blur(18px) brightness(2);transform:scale(.97)}}
-@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+@media (max-width:760px){
+ .meter{left:6px;height:30vh}.meter span{font-size:13px;left:9px}.meter span small{display:none}
+ section{padding:14vh 22px 14vh 34px}
+ .pair{grid-template-columns:48px 1fr}.pair .num{font-size:24px}
+ .ch{grid-template-columns:72px 1fr}
+ .objs{grid-template-columns:1fr}.obj.hood{grid-row:auto}
+ .alb{grid-template-columns:1fr}.alb a{border:0!important;border-bottom:1px solid var(--hair)!important;padding:3vh 0!important}
+ .duo{flex-direction:column;gap:9vh;align-items:center}
+ .top{padding:16px 22px}.top .brand{display:none}
+ .means button{border-inline-end:0;border-bottom:1px solid var(--hair)}.means button:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.rv,.pair .down,.pair .line{transition:none}.grain,.cue i,.orb .dot:after{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div id="fallback" aria-hidden="true"></div>
-<canvas id="sea" aria-label="A sea that turns from day to night. Tap the water to make ripples."></canvas>
-<div class="veil" aria-hidden="true"></div>
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="fb" aria-hidden="true"><img class="s" src="flowing/deep/surface.webp" alt=""><img src="flowing/deep/rays.webp" alt=""><img src="flowing/deep/abyss.webp" alt=""><img src="flowing/deep/void.webp" alt=""></div>
+<div class="veil"></div><div class="grain"></div>
 
-<header class="bar">
- <a class="brand" href="index.html">JUNIOR</a>
- <nav>
-  <a class="chip hide-s" href="#sound"><span class="en">The sound</span><span class="ar">الصوت</span></a>
-  <a class="chip hide-s" href="#wear"><span class="en">Merch</span><span class="ar">المنتجات</span></a>
-  <a class="chip" href="#albums"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span class="en">Albums</span><span class="ar">الألبومات</span></a>
-  <button class="chip" id="lang" type="button" aria-label="Switch language"><span class="en">العربية</span><span class="ar">English</span></button>
- </nav>
+<header class="top">
+ <span class="brand">KON TALENT · <b>FLOW</b></span>
+ <nav><a href="index.html"><span class="en">Albums</span><span class="arx">الألبومات</span></a><button id="lang" type="button" aria-label="Language">EN / ع</button></nav>
 </header>
-
-<div class="clock" aria-hidden="true"><i></i><span id="clk">06:00</span></div>
-<button class="chip sound" id="sound" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span><span class="en">Sound</span><span class="ar">الصوت</span></button>
+<div class="meter" aria-hidden="true"><i></i><s></s><span id="mval">0 <small>M</small></span></div>
 
 <main>
-<section class="hero" id="top">
- <p class="kicker rv in"><span class="en">Junior × Shadow · the next album</span><span class="ar">جونيور × شادو · الألبوم الجاي</span></p>
- <h1 class="word">FLOWING</h1>
- <p class="arname" lang="ar" dir="rtl">تدفق</p>
- <p class="sub"><span class="en">One story, told by two voices, from sunrise to the deep of the night.</span><span class="ar">قصة وحدة، بصوتين، من طلعة الشمس لين آخر الليل.</span></p>
- <p class="hint"><span class="en">Scroll and the day turns to night · tap the water</span><span class="ar">انزل وشوف النهار يصير ليل · ودوس على الموية</span><i></i></p>
+<section class="hero" id="top" data-d="0">
+ <div class="k2">Junior × Shadow</div>
+ <h1 class="word">FLOW</h1>
+ <div class="wl"></div>
+ <p class="tag"><span class="arx">يبان خفيف وهو عميق</span><span class="en">Light on the surface. Deep underneath.</span></p>
+ <div class="cue"><span class="en">Dive</span><span class="arx">انزل</span><i></i></div>
 </section>
 
-<section id="idea"><div class="wrap">
- <div class="idea">
-  <div>
-   <p class="kicker rv"><span class="en">I · The idea</span><span class="ar">١ · الفكرة</span></p>
-   <h2 class="rv"><span class="en">Turn the noise<em>into melody</em></span><span class="ar">حوّل الإزعاج<em>لنغمة</em></span></h2>
+<section id="idea" data-d="12">
+ <div class="wrap">
+  <span class="kick rv">I · The idea · 12 m</span>
+  <h2 class="rv"><span class="arx">حول الإزعاج <em>لنغمة</em></span><span class="en">Turn the noise <em>into melody</em></span></h2>
+  <p class="lede rv"><span class="arx">موهبة جونيور عمرها ما كانت ستايل واحد هي النغمة كيف ينتقل من فلو لفلو زي الموية لما تلقى طريقها حوالين الصخرة وFLOW ألبوم كامل يمشي زي البحر خفيف من فوق وعميق من تحت</span><span class="en">Junior's gift was never one style. It is melody: the way he slides from one flow into the next, like water finding its way around a rock. FLOW is a whole album that moves like the sea: light on top, deep underneath.</span></p>
+  <div class="pairs">
+   <div class="pair"><span class="num">01</span><div class="lines"><div class="up"><span class="arx">أول مرة تسمعها حفلة</span><span class="en">First listen, it is a party.</span></div><div class="line"></div><div class="down"><span class="arx">تاني مرة تلقاها درس</span><span class="en">Second listen, it is a lesson.</span></div></div></div>
+   <div class="pair"><span class="num">02</span><div class="lines"><div class="up"><span class="arx">صوتين يكملوا كلام بعض</span><span class="en">Two voices finishing each other's lines.</span></div><div class="line"></div><div class="down"><span class="arx">وقصة وحدة تمشي تحتهم</span><span class="en">One story running underneath.</span></div></div></div>
+   <div class="pair"><span class="num">03</span><div class="lines"><div class="up"><span class="arx">محد شافها لسه</span><span class="en">Nobody sees it yet.</span></div><div class="line"></div><div class="down"><span class="arx">بس انت عارف قيمتك</span><span class="en">You know your worth anyway.</span></div></div></div>
   </div>
-  <p class="lead rv"><span class="en">Junior's gift was never one style. It is melody: the way he slides from one flow into the next, like water finding its way around a rock. He has carried heavy days and still turns them into something you want to dance to. FLOWING is that gift on purpose: a whole album that moves like the sea, light on the surface and deep underneath.</span><span class="ar">موهبة جونيور عمرها ما كانت ستايل واحد. هي النغمة: كيف ينتقل من فلو لفلو زي الموية لما تلقى طريقها حوالين الصخرة. شال أيام تقيلة، وبرضو يقلبها لشي تبغى ترقص عليه. FLOWING هي هادي الموهبة بقصد: ألبوم كامل يمشي زي البحر، خفيف من فوق وعميق من تحت.</span></p>
  </div>
- <div class="pillars">
-  <div class="pill glass rv"><span class="n">01</span><b><span class="en">Light on top, deep below</span><span class="ar">خفيف فوق، عميق تحت</span></b><p><span class="en">First listen, it is a party. Second listen, it is a lesson.</span><span class="ar">أول مرة تسمعها حفلة. تاني مرة تلقاها درس.</span></p></div>
-  <div class="pill glass rv"><span class="n">02</span><b><span class="en">Two voices, one story</span><span class="ar">صوتين وقصة وحدة</span></b><p><span class="en">Junior and Shadow finish each other's sentences. The album is their conversation.</span><span class="ar">جونيور وشادو يكمّلوا كلام بعض. الألبوم كله سوالفهم.</span></p></div>
-  <div class="pill glass rv"><span class="n">03</span><b><span class="en">Know your worth</span><span class="ar">اعرف قيمتك</span></b><p><span class="en">Even when nobody sees it yet. Especially then.</span><span class="ar">حتى لو محد شافها لسه. خصوصًا ساعتها.</span></p></div>
- </div>
-</div></section>
+</section>
 
-<section id="voices"><div class="wrap">
- <p class="kicker rv"><span class="en">II · Two voices</span><span class="ar">٢ · صوتين</span></p>
- <h2 class="rv"><span class="en">Call and response<em>one current</em></span><span class="ar">نداء ورد<em>وتيار واحد</em></span></h2>
- <div class="voices">
-  <button class="voice glass rv" type="button" data-voice="j"><div class="orbi" aria-hidden="true"></div><h3>JUNIOR</h3><p class="role"><span class="en">The melody</span><span class="ar">النغمة</span></p><p><span class="en">Calm water with a strong current. He finds the tune hiding inside the noise and keeps it, whatever the day throws at him.</span><span class="ar">موية هادية وتيارها قوي. يطلّع اللحن المستخبي جوّا الإزعاج ويمسكه، مهما رماه اليوم.</span></p><p class="tap"><span class="en">Tap to call</span><span class="ar">دوس ونادي</span></p></button>
-  <button class="voice s glass rv" type="button" data-voice="s"><div class="orbi" aria-hidden="true"></div><h3>SHADOW</h3><p class="role"><span class="en">The spark</span><span class="ar">الشرارة</span></p><p><span class="en">The chase, the punchline, the voice that answers before you finish the question. Partner in crime since day one.</span><span class="ar">المطاردة، والقفلة، والصوت اللي يرد قبل ما تكمّل سؤالك. شريكه من أول يوم.</span></p><p class="tap"><span class="en">Tap to answer</span><span class="ar">دوس ورد</span></p></button>
- </div>
- <div class="quote glass rv"><span class="glyph" aria-hidden="true">“</span><p><span class="en">You have heard it before: <b>Sherlock Holmes</b>, a silly chase with a serious message, <b>be observant, think</b>. FLOWING takes that back and forth and makes it the whole album.</span><span class="ar">سمعتوها قبل: <b>شيرلوك هولمز</b>، مطاردة خفيفة دم ورسالتها تقيلة، <b>انتبه، وفكّر</b>. FLOWING تاخد هادا الأخد والعطا وتخليه الألبوم كله.</span></p></div>
-</div></section>
-
-<section id="sound"><div class="wrap">
- <p class="kicker rv"><span class="en">III · The sound</span><span class="ar">٣ · الصوت</span></p>
- <h2 class="rv"><span class="en">One base<em>endless water</em></span><span class="ar">أساس واحد<em>وموية ما تخلص</em></span></h2>
- <p class="lead rv"><span class="en">It starts on Afro and hip-hop, then keeps changing shape the way water does. Touch a sound and the sea changes with it.</span><span class="ar">يبدأ على أفرو وهيب هوب، وبعدين يغيّر شكله زي الموية. المس أي صوت والبحر يتغيّر معاه.</span></p>
- <div class="current glass rv">
-  <p class="base"><span class="en">Where it starts, then where it flows</span><span class="ar">من وين يبدأ، ولوين يمشي</span></p>
-  <div class="river" id="river"></div>
+<section id="sound" data-d="90">
+ <div class="wrap">
+  <span class="kick rv">II · The sound · 90 m</span>
+  <h2 class="rv"><span class="arx">أساس واحد <em>وموية ما تخلص</em></span><span class="en">One base, <em>endless water</em></span></h2>
+  <p class="lede rv"><span class="arx">يبدأ على أفرو وهيب هوب وبعدين يغير شكله زي الموية المس أي صوت والبحر اللي حواليك يتغير معاه</span><span class="en">It starts on Afro and hip-hop, then keeps changing shape the way water does. Touch a sound and the sea around you changes with it.</span></p>
+  <div class="chips rv" id="river" role="group" aria-label="Sounds"></div>
   <p class="now" id="now" aria-live="polite"></p>
+  <span class="small"><span class="en">Outlined · where it starts</span><span class="arx">المحدد · من وين يبدأ</span></span>
  </div>
-</div></section>
+</section>
 
-<section id="story"><div class="wrap">
- <p class="kicker rv"><span class="en">IV · The story</span><span class="ar">٤ · القصة</span></p>
- <h2 class="rv"><span class="en">From sunrise<em>to deep night</em></span><span class="ar">من الفجر<em>لين آخر الليل</em></span></h2>
- <p class="lead rv"><span class="en">Eight to twelve songs, one life lesson, told in order. Titles and words come from Junior and Shadow. This is the first sketch of the arc, with two ideas already on the table.</span><span class="ar">من تمانية لاتناشر أغنية، ودرس واحد من الحياة، بالترتيب. الأسامي والكلمات من جونيور وشادو. هادا أول رسم للقصة، وفيه فكرتين جاهزين على الطاولة.</span></p>
- <div class="tide" id="tide"></div>
- <div class="barsbox glass rv" id="bars">
-  <div>
-   <p class="kicker"><span class="en">The Bars challenge</span><span class="ar">تحدي البار</span></p>
-   <h3 style="font:500 clamp(28px,3vw,38px)/1.2 'Cormorant Garamond',serif;margin:0 0 10px"><span class="en">One sound, three meanings</span><span class="ar" style="font:600 clamp(23px,2.6vw,30px)/1.5 'El Messiri'">صوت واحد وتلات معاني</span></h3>
-   <p style="margin:0;color:var(--mute)"><span class="en">A bar is a line of a verse, a place on the street, and the bars of a cell. Every word rhymes on the same sound. Add yours to the wheel.</span><span class="ar">البار سطر في الأغنية، والبار مكان في الشارع، والبار قضبان. وكل كلمة تقفل على نفس الصوت. حط كلمتك في الدايرة.</span></p>
-   <form class="barsform" id="barsform" autocomplete="off"><label class="en" for="barin" style="position:absolute;left:-9999px">Your word</label><input id="barin" maxlength="12" placeholder="مثلًا: قرار" aria-label="كلمتك"><button class="btn" type="submit"><span class="en">Add to the wheel</span><span class="ar">حطها</span></button></form>
-   <p class="msg" id="barmsg" aria-live="polite"></p>
+<section id="story" data-d="200">
+ <div class="wrap">
+  <span class="kick rv">III · The story · 200 m</span>
+  <h2 class="rv"><span class="arx">من الفجر <em>لين آخر الليل</em></span><span class="en">From sunrise <em>to deep night</em></span></h2>
+  <p class="lede rv"><span class="arx">من تمانية لاتناشر أغنية ودرس واحد من الحياة بالترتيب كل ما تنزل يقل النور ويقرب المعنى والأسامي والكلمات من جونيور وشادو</span><span class="en">Eight to twelve songs and one life lesson, told in order. The deeper you go, the less light and the closer the meaning. Titles and words come from Junior and Shadow.</span></p>
+  <div class="tide" id="tide"></div>
+ </div>
+</section>
+
+<section id="bars" data-d="400">
+ <div class="wrap">
+  <span class="kick rv">IV · Bars · 400 m</span>
+  <h2 class="rv"><span class="arx">صوت واحد <em>وتلات معاني</em></span><span class="en">One sound, <em>three meanings</em></span></h2>
+  <p class="lede rv"><span class="arx">تحت الموية الكلمة تتكسر وكل ما تثبتها تبان بمعنى تاني اختار معنى وشوفها تهدى</span><span class="en">Under water the word bends. Every time you hold it still it shows a different meaning. Pick one and watch it settle.</span></p>
+  <div class="barstage rv" id="stage" data-m="-1">
+   <div class="rule"></div><div class="neon"></div>
+   <svg viewBox="0 0 760 300" role="img" aria-label="بار">
+    <defs><filter id="refr" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.006 0.022" numOctaves="2" seed="7" result="n"/><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+    <g filter="url(#refr)"><text x="380" y="215" text-anchor="middle" font-family="Readex Pro" font-weight="200" font-size="230" fill="#EEEAE2">بار</text></g>
+   </svg>
+   <div class="cell"></div>
   </div>
-  <div class="wheel" id="wheel"><div class="core">BARS</div></div>
+  <div class="means" role="group">
+   <button type="button" data-m="0" aria-pressed="false"><b>i</b><span class="arx">سطر في الأغنية</span><span class="en">A line in a verse</span></button>
+   <button type="button" data-m="1" aria-pressed="false"><b>ii</b><span class="arx">مكان في الشارع</span><span class="en">A place on the street</span></button>
+   <button type="button" data-m="2" aria-pressed="false"><b>iii</b><span class="arx">قضبان</span><span class="en">The bars of a cell</span></button>
+  </div>
+  <div class="rhyme" id="rhyme" aria-live="polite"></div>
+  <form class="addw" id="barsform" autocomplete="off"><input id="barin" maxlength="12" placeholder="كلمتك على نفس الصوت" aria-label="Your word"><button type="submit"><span class="en">Add</span><span class="arx">حطها</span></button></form>
+  <p class="msg" id="barmsg"></p>
  </div>
-</div></section>
+</section>
 
-<section id="wear"><div class="wrap">
- <p class="kicker rv"><span class="en">V · Wear the tide</span><span class="ar">٥ · البس الموجة</span></p>
- <h2 class="rv"><span class="en">Pieces that outlive<em>the album</em></span><span class="ar">قطع تعيش<em>بعد الألبوم</em></span></h2>
- <div class="shop">
-  <article class="item big glass rv">
-   <figure data-zoom><img id="hoodimg" src="flowing/hoodie-night.webp" alt="Back of a midnight blue hoodie printed with FLOWING, a sun-to-night wave disc and the words turn the noise into melody" width="1000" height="1121" loading="lazy" decoding="async"></figure>
-   <div class="in"><div class="row"><h3><span class="en">Tide hoodie</span><span class="ar">هودي المد</span></h3><span class="price"><span class="en">289 SAR</span><span class="ar">٢٨٩ ريال</span></span></div>
-    <p><span class="en">Heavy brushed fleece. The back carries the whole album: the sea going from day to night, and Junior and Shadow orbiting it.</span><span class="ar">قطن تقيل من جوّا ناعم. ورا فيه الألبوم كله: البحر من النهار لليل، وجونيور وشادو يدوروا حواليه.</span></p>
-    <div class="ways" role="group" aria-label="Colour"><button type="button" data-way="night" aria-pressed="true" aria-label="Midnight" style="background:#161c3e"></button><button type="button" data-way="foam" aria-pressed="false" aria-label="Foam white" style="background:#f2f4f6"></button></div></div>
-  </article>
-  <article class="item mid glass rv">
-   <figure data-zoom><img src="flowing/tee.webp" alt="White heavyweight tee on a hanger with the two-voices wave emblem and FLOWING across the chest" width="1000" height="1324" loading="lazy" decoding="async"></figure>
-   <div class="in"><div class="row"><h3><span class="en">Two Voices tee</span><span class="ar">تيشيرت صوتين</span></h3><span class="price"><span class="en">149 SAR</span><span class="ar">١٤٩ ريال</span></span></div>
-    <p><span class="en">The emblem is two waves that finish each other's line. One is Junior, one is Shadow.</span><span class="ar">الشعار موجتين كل وحدة تكمّل التانية. وحدة جونيور ووحدة شادو.</span></p></div>
-  </article>
-  <article class="item half glass rv">
-   <figure data-zoom><img src="flowing/watch.webp" alt="Steel watch on wet dark stone with a dial that fades from dusk pink to night blue in rippled rings" width="1200" height="900" loading="lazy" decoding="async"><span class="spot"><span class="en">Limited · 100</span><span class="ar">محدودة · ١٠٠</span></span></figure>
-   <div class="in"><div class="row"><h3><span class="en">Day and Night watch</span><span class="ar">ساعة النهار والليل</span></h3><span class="price"><span class="en">Price at the reveal</span><span class="ar">السعر يوم الكشف</span></span></div>
-    <p><span class="en">Ripple-engraved dial that fades from dusk to night, glowing hands, steel case. Numbered, one hundred pieces.</span><span class="ar">ميناء محفور بتموّجات يتدرّج من المغرب لليل، عقارب تضوي، وعلبة ستيل. مرقّمة، مية قطعة بس.</span></p></div>
-  </article>
-  <article class="item half glass rv">
-   <figure data-zoom><img src="flowing/stickers.webp" alt="Six die-cut FLOWING stickers on navy cloth with glossy spot UV catching the light" width="1200" height="900" loading="lazy" decoding="async"><span class="spot"><span class="en">Spot UV</span><span class="ar">لمعة UV</span></span></figure>
-   <div class="in"><div class="row"><h3><span class="en">Sticker set</span><span class="ar">ستيكرات</span></h3><span class="price"><span class="en">39 SAR · six pieces</span><span class="ar">٣٩ ريال · ست قطع</span></span></div>
-    <p><span class="en">Matte stickers with raised gloss where the light should catch: the sea, the emblem, Bars, Money and be observant.</span><span class="ar">ستيكرات مطفية ولمعة بارزة وين النور لازم يلقط: البحر، والشعار، والبار، والفلوس، وانتبه وفكّر.</span></p></div>
-  </article>
+<section id="objects" data-d="700">
+ <div class="wrap">
+  <span class="kick rv">V · Found at depth · 700 m</span>
+  <h2 class="rv"><span class="arx">قطع تعيش <em>بعد الألبوم</em></span><span class="en">Pieces that outlive <em>the album</em></span></h2>
+  <div class="objs">
+   <article class="obj hood rv"><figure><img src="flowing/deep/hoodie-ink.webp" alt="Ink black hoodie, back print: FLOW, a waterline and two small lights" loading="lazy" decoding="async"><div class="lamp"></div></figure>
+    <div class="cap"><span class="d">01 · Hoodie</span><h3><span class="arx">هودي الأعماق</span><span class="en">The Depth hoodie</span></h3><p><span class="arx">قطن تقيل بلون الحبر وعلى الضهر FLOW وخط الموية والنورين جونيور وشادو</span><span class="en">Heavy ink-black fleece. On the back: FLOW, the waterline and the two lights, Junior and Shadow.</span></p><div class="pr"><span class="arx">السعر يوم الكشف</span><span class="en">Price at the reveal</span></div></div></article>
+   <article class="obj watch rv"><figure><img src="flowing/watch.webp" alt="Steel watch with a dial engraved in ripples, fading from dusk to night" loading="lazy" decoding="async"><div class="lamp"></div></figure>
+    <div class="cap"><span class="d">02 · Limited · 100</span><h3><span class="arx">ساعة النهار والليل</span><span class="en">Day and Night watch</span></h3><p><span class="arx">ميناء محفور بتموجات وعقارب تضوي في العتمة مرقمة ومية قطعة بس</span><span class="en">Ripple-engraved dial, hands that glow in the dark. Numbered, one hundred pieces.</span></p></div></article>
+   <article class="obj stk rv"><figure><div class="sheet" id="sheet">
+     <div class="st a">FLOW</div>
+     <div class="st b"><i></i><u></u><u></u></div>
+     <div class="st c">بار<br>دار · نار<br>جار · عار</div>
+     <div class="st d"><b>انتبه وفكر</b>BE OBSERVANT</div>
+    </div></figure>
+    <div class="cap"><span class="d">03 · Spot UV</span><h3><span class="arx">ستيكرات</span><span class="en">Sticker set</span></h3><p><span class="arx">مطفية ولمعة بارزة وين النور لازم يلقط مرر عليها وشوف اللمعة</span><span class="en">Matte with raised gloss where the light should catch. Move across them to see it.</span></p></div></article>
+  </div>
+  <p class="pre rv"><span class="arx">الطلب المسبق يفتح مع أول أغنية</span><span class="en">Pre-orders open with the first single.</span></p>
  </div>
- <div class="notify glass rv"><p><span class="en">Pre-orders open with the first single.</span><span class="ar">الطلب المسبق يفتح مع أول أغنية.</span></p><a class="btn" href="index.html#merch"><span class="en">See the current merch</span><span class="ar">شوف منتجات الألبوم الحالي</span></a></div>
-</div></section>
+</section>
 
-<section id="albums"><div class="wrap">
- <p class="kicker rv"><span class="en">VI · Three albums</span><span class="ar">٦ · تلات ألبومات</span></p>
- <h2 class="rv"><span class="en">Three albums<em>one road</em></span><span class="ar">تلات ألبومات<em>وطريق واحد</em></span></h2>
- <div class="albums3">
-  <a class="a3 glass rv" href="index.html?album=soc"><img src="soc/soc-cover.jpg" alt="Source of Chaos album cover" width="1440" height="1440" loading="lazy" decoding="async"><b>SOURCE OF CHAOS</b><small><span class="en">Where it started</span><span class="ar">من هنا بدأ</span></small></a>
-  <a class="a3 glass rv" href="index.html"><img src="cover.jpg" alt="As I Be The One That I Promised album cover" width="1260" height="1260" loading="lazy" decoding="async"><b>THE PROMISE</b><small><span class="en">Out 01.01.2027</span><span class="ar">ينزل ١ يناير ٢٠٢٧</span></small></a>
-  <a class="a3 glass rv here" href="#top" aria-current="page"><img src="flowing/cover-s.webp" alt="FLOWING album cover: two orbs of water floating over a twilight sea" width="900" height="900" loading="lazy" decoding="async"><b>FLOWING</b><small><span class="en">Next · Junior × Shadow</span><span class="ar">الجاي · جونيور × شادو</span></small></a>
+<section class="voices" id="voices" data-d="1000">
+ <div class="wrap">
+  <span class="kick rv">VI · Two voices · 1000 m</span>
+  <h2 class="rv"><span class="arx">نداء ورد <em>في العتمة</em></span><span class="en">A call and an answer <em>in the dark</em></span></h2>
+  <div class="duo">
+   <div class="orb j rv" id="oj"><div class="dot"></div><div class="nm">JUNIOR</div><h3><span class="arx">النغمة</span><span class="en">The melody</span></h3><p><span class="arx">موية هادية وتيارها قوي يطلع اللحن المستخبي جوا الإزعاج ويمسكه</span><span class="en">Calm water with a strong current. He finds the tune hiding inside the noise and keeps it.</span></p><button class="tap" type="button" data-v="j"><span class="arx">نادي</span><span class="en">Call</span></button></div>
+   <div class="orb s rv" id="os"><div class="dot"></div><div class="nm">SHADOW</div><h3><span class="arx">الشرارة</span><span class="en">The spark</span></h3><p><span class="arx">المطاردة والقفلة والصوت اللي يرد قبل ما تكمل سؤالك</span><span class="en">The chase, the punchline, the voice that answers before you finish the question.</span></p><button class="tap" type="button" data-v="s"><span class="arx">رد</span><span class="en">Answer</span></button></div>
+  </div>
+  <p class="quote rv"><span class="arx">لحالك قطرة<br><em>ومع ناسك موجة</em></span><span class="en">Alone, a drop.<br><em>Together, a wave.</em></span></p>
+  <p class="holmes rv"><span class="arx">سمعتوها قبل في شيرلوك هولمز مطاردة خفيفة ورسالتها تقيلة انتبه وفكر وFLOW تاخد هادا الأخد والعطا وتخليه الألبوم كله</span><span class="en">You have heard it before in Sherlock Holmes: a silly chase with a serious message, be observant, think. FLOW makes that back and forth the whole album.</span></p>
  </div>
-</div></section>
+</section>
+
+<section class="road" id="road" data-d="1000">
+ <div class="wrap">
+  <span class="kick rv">Three albums · one road</span>
+  <h2 class="rv"><span class="arx">تلات ألبومات <em>وطريق واحد</em></span><span class="en">Three albums, <em>one road</em></span></h2>
+  <nav class="alb rv">
+   <a href="index.html?album=soc"><b>SOURCE OF CHAOS</b><small><span class="arx">من هنا بدأ</span><span class="en">Where it started</span></small></a>
+   <a href="index.html"><b>THE PROMISE</b><small><span class="arx">ينزل 1 يناير 2027</span><span class="en">Out 01.01.2027</span></small></a>
+   <a href="#top" class="here"><b>FLOW</b><small><span class="arx">الجاي · جونيور × شادو</span><span class="en">Next · Junior × Shadow</span></small></a>
+  </nav>
+ </div>
+</section>
 </main>
-
 <footer>
- <p class="word" aria-hidden="true">FLOWING</p>
- <p><span class="en">JUNIOR × SHADOW · Managed by</span><span class="ar">جونيور × شادو · بإدارة</span> <span class="kon">KON</span></p>
+ <div class="word">FLOW</div>
+ <div class="by">JUNIOR × SHADOW · KON TALENT</div>
+ <p class="note"><span class="arx">معاينة خاصة ورسم القصة وأسامي الفصول والقطع مسودة أولى يشكلها جونيور وشادو</span><span class="en">Private preview. The story arc, chapter names and pieces are first drafts for Junior and Shadow to shape.</span></p>
 </footer>
-<p class="preview"><span class="en">Private preview. The story arc, chapter names and prices are first drafts for Junior and Shadow to shape.</span><span class="ar">معاينة خاصة. رسم القصة وأسامي الفصول والأسعار مسودة أولى يشكّلها جونيور وشادو.</span></p>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>
 
 <script>
-{
+(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const H=document.documentElement;
-const T=(en,ar)=>`<span class="en">${en}</span><span class="ar">${ar}</span>`;
-const setLang=l=>{H.classList.toggle('ar',l==='ar');H.lang=l;H.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('jr-lang',l)}catch(e){}};
-let lang='en';try{lang=localStorage.getItem('jr-lang')||'en'}catch(e){}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=(en,ar)=>`<span class="en">${en}</span><span class="arx">${ar}</span>`;
+const setLang=l=>{H.classList.toggle('ar',l==='ar');H.lang=l;H.dir=l==='ar'?'rtl':'ltr';$('#barin').placeholder=l==='ar'?'كلمتك على نفس الصوت':'Your word on the same sound (Arabic)';try{localStorage.setItem('jr-lang',l)}catch(e){}};
+let lang='ar';try{lang=localStorage.getItem('jr-lang')||'ar'}catch(e){}
 setLang(lang);$('#lang').addEventListener('click',()=>setLang(H.classList.contains('ar')?'en':'ar'));
 
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-$$('.rv').forEach(el=>io.observe(el));
+/* audio, only after a tap */
+let AC=null;
+function tone(f,v,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2.001;g2.gain.value=.12;o2.connect(g2).connect(g);o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.5,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+(d||.8)+.6);o.start(t);o2.start(t);o.stop(t+(d||.8)+.7);o2.stop(t+(d||.8)+.7)}catch(e){}}
 
-/* the sound river: genre -> how the sea moves */
-const G=[
- ['afro','Afro','أفرو',1.0,.55,[1.0,.86,.62],0],['hiphop','Hip-hop','هيب هوب',1.1,.68,[.86,.92,1],0],
- ['latin','Latin','لاتيني',1.3,.6,[1,.7,.55],1],['jazz','Jazz','جاز',.5,.34,[.78,.72,1],1],['blues','Blues','بلوز',.45,.38,[.52,.68,1],1],
- ['trap','Trap','تراب',1.5,.92,[.78,.56,1],1],['dark','Dark','داكن',.8,.9,[.36,.42,.62],1],['dreamy','Dreamy','حالم',.42,.24,[.96,.78,1],1],
- ['angelic','Angelic','ملائكي',.33,.18,[1.05,1.02,1.1],1],['symph','Symphonic','سيمفوني',.7,.5,[1,.92,.8],1],['choir','Church choir','كورال',.38,.22,[1.05,1,.95],1],
- ['rnb','R&B','آر أند بي',.7,.44,[1,.62,.82],1],['techno','Techno','تكنو',1.85,1.0,[.42,.92,1.05],1],['soul','Soul','سول',.62,.44,[1,.8,.6],1],
- ['guitar','guitar','جيتار',.8,.4,[1,.85,.7],2],['violin','violin','كمان',.5,.3,[1,.8,.9],2],['piano','piano','بيانو',.5,.28,[.9,.95,1.05],2],
- ['qanun','qanun','قانون',.7,.4,[1,.9,.7],2],['simsim','simsimiyya','سمسمية',.9,.5,[.8,1,.95],2]];
-const Gtxt={afro:['Home base. Warm, rolling, made for moving.','الأساس. دافي ومتدحرج ومعمول للحركة.'],hiphop:['The spine. Words first, rhythm under them.','العمود. الكلام أول، والإيقاع تحته.'],latin:['Heat and swing, the waves start to dance.','حرارة وتمايل، والموج يبدأ يرقص.'],jazz:['Slow and cool, old money on a quiet night.','بطيء وبارد، فلوس قديمة في ليلة هادية.'],blues:['Deep blue, the weight you carry.','أزرق غامق، التقل اللي تشيله.'],trap:['Fast hats, sharp edges, the rush.','هايهات سريعة وحواف حادة، الاندفاع.'],dark:['Storm under the surface.','عاصفة تحت السطح.'],dreamy:['Half asleep, half awake. A lucid dream.','نص نايم ونص صاحي. حلم واعي.'],angelic:['Light breaking through the clouds.','نور يكسر الغيم.'],symph:['Strings rising like a tide.','وتريات تطلع زي المد.'],choir:['Many voices, one answer.','أصوات كتير، وجواب واحد.'],rnb:['Smooth and close, a late conversation.','ناعم وقريب، سوالف آخر الليل.'],techno:['Pulse of the city at 3 a.m.','نبض المدينة الساعة تلاتة الفجر.'],soul:['Honest. Nothing to hide.','صادق. ما عنده شي يخبيه.'],guitar:['Strings you can almost touch.','أوتار تحسّها تلمسها.'],violin:['A voice without words.','صوت بدون كلام.'],piano:['The clean line under everything.','الخط النظيف تحت كل شي.'],qanun:['Our own strings, shining.','أوتارنا إحنا، تلمع.'],simsim:['Red Sea strings, salt in the air.','أوتار البحر الأحمر، والملح في الهوا.']};
-$('#river').innerHTML=G.map((g,i)=>`<button type="button" class="g${g[6]===2?' inst':''}" data-g="${g[0]}" aria-pressed="false" style="--i:${i}">${T(g[1],g[2])}</button>`).join('');
-window.__mood={speed:1,chop:.55,tint:[1,1,1]};
-const pickG=b=>{const g=G.find(x=>x[0]===b.dataset.g);$$('.g').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- window.__mood={speed:g[3],chop:g[4],tint:g[5]};$('#now').innerHTML=T(Gtxt[g[0]][0],Gtxt[g[0]][1]);window.__note&&window.__note(g[3]>1?'up':'down')};
-$$('.g').forEach(b=>{b.addEventListener('click',()=>pickG(b));b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pickG(b)})});
+/* sound: each style changes the water */
+const G=[['afro','Afro','أفرو',1.0,1.0,[1,1,1],1],['hiphop','Hip-hop','هيب هوب',1.1,1.15,[.92,.96,1.05],1],['latin','Latin','لاتيني',1.35,1.1,[1.15,1,.9],0],['jazz','Jazz','جاز',.5,.7,[.95,.9,1.1],0],['blues','Blues','بلوز',.45,.8,[.75,.9,1.25],0],['trap','Trap','تراب',1.6,1.5,[.9,.85,1.15],0],['dark','Dark','داكن',.8,1.4,[.55,.65,.85],0],['dreamy','Dreamy','حالم',.42,.55,[1.1,1,1.2],0],['angelic','Angelic','ملائكي',.33,.45,[1.3,1.3,1.3],0],['symph','Symphonic','سيمفوني',.7,.9,[1.15,1.1,1],0],['choir','Church choir','كورال',.38,.5,[1.25,1.2,1.1],0],['rnb','R&B','آر أند بي',.7,.8,[1.15,.9,1.05],0],['techno','Techno','تكنو',1.9,1.7,[.8,1.15,1.25],0],['soul','Soul','سول',.62,.8,[1.15,1,.9],0],['guitar','Guitar','جيتار',.8,.8,[1.1,1,.9],0],['violin','Violin','كمان',.5,.6,[1.1,.95,1.05],0],['piano','Piano','بيانو',.5,.55,[1,1.05,1.15],0],['qanun','Qanun','قانون',.7,.8,[1.15,1.05,.9],0],['simsim','Simsimiyya','سمسمية',.9,.95,[.95,1.15,1.1],0]];
+const Gt={afro:['Home base. Warm, rolling, made for moving.','الأساس دافي ومتدحرج ومعمول للحركة'],hiphop:['The spine. Words first, rhythm under them.','العمود الكلام أول والإيقاع تحته'],latin:['Heat and swing. The water starts to dance.','حرارة وتمايل والموية تبدأ ترقص'],jazz:['Slow and cool. Old money on a quiet night.','بطيء وبارد فلوس قديمة في ليلة هادية'],blues:['Deep blue. The weight you carry.','أزرق غامق التقل اللي تشيله'],trap:['Fast hats, sharp edges, the rush.','هايهات سريعة وحواف حادة والاندفاع'],dark:['A storm under the surface.','عاصفة تحت السطح'],dreamy:['Half asleep, half awake. A lucid dream.','نص نايم ونص صاحي حلم واعي'],angelic:['Light breaking through from above.','نور يكسر السطح من فوق'],symph:['Strings rising like a tide.','وتريات تطلع زي المد'],choir:['Many voices, one answer.','أصوات كتير وجواب واحد'],rnb:['Smooth and close. A late conversation.','ناعم وقريب سوالف آخر الليل'],techno:['The pulse of the city at 3 a.m.','نبض المدينة الساعة تلاتة الفجر'],soul:['Honest. Nothing to hide.','صادق ما عنده شي يخبيه'],guitar:['Strings you can almost touch.','أوتار تحس إنك تلمسها'],violin:['A voice without words.','صوت بدون كلام'],piano:['The clean line under everything.','الخط النظيف تحت كل شي'],qanun:['Our own strings, shining.','أوتارنا إحنا تلمع'],simsim:['Red Sea strings, salt in the air.','أوتار البحر الأحمر والملح في الهوا']};
+const mood={speed:1,chop:1,tint:[1,1,1]},moodT={speed:1,chop:1,tint:[1,1,1]};
+$('#river').innerHTML=G.map(g=>`<button type="button" class="g${g[6]?' base':''}" data-g="${g[0]}" aria-pressed="false">${T(g[1],g[2])}</button>`).join('');
+$$('.g').forEach(b=>b.addEventListener('click',()=>{const g=G.find(x=>x[0]===b.dataset.g);$$('.g').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));moodT.speed=g[3];moodT.chop=g[4];moodT.tint=g[5];$('#now').innerHTML=T(Gt[g[0]][0],Gt[g[0]][1]);tone(g[3]>1?660:392,.16,.5)}));
 
-/* the story: a tide line from sunrise to deep night */
-const CH=[
- ['06:00','The calm before','الهدوء اللي قبل','Still water, a plan nobody believes in yet. Where the story starts.','موية ساكنة، وخطة محد مصدّقها لسه. من هنا تبدأ القصة.',0],
- ['09:00','Money','فلوس','A dopamine rush on a fast tempo that slides, with no cut, into slow, cold old-money jazz. Fast money against real worth.','دوبامين على إيقاع سريع، ينزلق بدون قطع لجاز بطيء وبارد حق الفلوس القديمة. الفلوس السريعة قدّام القيمة الحقيقية.',1],
- ['12:00','The chase','المطاردة','Two voices running after the same thing, finishing each other\'s lines on the way.','صوتين يجروا ورا نفس الشي، ويكمّلوا سطور بعض وهما ماشيين.',0],
- ['15:00','Bars','بار','A rhyme challenge on one sound: bar, dar, nar, jar, aar. Built so anyone can join in.','تحدي قافية على صوت واحد: بار، دار، نار، جار، عار. معمولة عشان أي أحد يدخل التحدي.',1],
- ['18:00','The turn','الانعطافة','The weight shows up. The melody does not leave.','التقل يبان، والنغمة ما تمشي.',0],
- ['21:00','Under the surface','تحت السطح','The dark part, told softly. Where the negative becomes fuel.','الجزء المظلم، بهدوء. وين السلبي يصير وقود.',0],
- ['00:00','Choir','الكورال','The angelic part. Many voices, one answer.','الجزء الملائكي. أصوات كتير، وجواب واحد.',0],
- ['03:00','Know your worth','اعرف قيمتك','The lesson lands. You were never as small as they said.','الدرس يوصل. عمرك ما كنت صغير زي ما قالوا.',0]];
-const toAr=s=>s.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-$('#tide').innerHTML=CH.map(c=>`<div class="ch glass rv"><time>${T(c[0],toAr(c[0]))}</time><div><h3>${T(c[1],c[2])}</h3><p>${T(c[3],c[4])}</p></div><span class="tag${c[5]?' idea':''}">${c[5]?T('Idea from the studio','فكرة من الاستوديو'):T('Chapter · title to come','فصل · الاسم جاي')}</span></div>`).join('');
-$$('#tide .rv').forEach(el=>io.observe(el));
+/* story */
+const CH=[['06:00','The calm before','الهدوء اللي قبل','Still water and a plan nobody believes in yet.','موية ساكنة وخطة محد مصدقها لسه ومن هنا تبدأ القصة',0,30],
+['09:00','Money','فلوس','A dopamine rush on a fast tempo that slides, with no cut, into slow, cold old-money jazz.','دوبامين على إيقاع سريع ينزلق بدون قطع لجاز بطيء وبارد حق الفلوس القديمة',1,60],
+['12:00','The chase','المطاردة','Two voices running after the same thing, finishing each other\'s lines on the way.','صوتين يجروا ورا نفس الشي ويكملوا سطور بعض وهما ماشيين',0,120],
+['15:00','Bars','بار','A rhyme challenge on one sound, built so anyone can join in.','تحدي قافية على صوت واحد معمول عشان أي أحد يدخل',1,200],
+['18:00','The turn','الانعطافة','The weight shows up. The melody does not leave.','التقل يبان والنغمة ما تمشي',0,320],
+['21:00','Under the surface','تحت السطح','The dark part, told softly. Where the negative becomes fuel.','الجزء المظلم بهدوء وين السلبي يصير وقود',0,480],
+['00:00','Choir','الكورال','The angelic part. Many voices, one answer.','الجزء الملائكي أصوات كتير وجواب واحد',0,700],
+['03:00','Know your worth','اعرف قيمتك','The lesson lands. You were never as small as they said.','الدرس يوصل وعمرك ما كنت صغير زي ما قالوا',0,1000]];
+$('#tide').innerHTML=CH.map(c=>`<div class="ch rv"><div class="t">${c[0]}<small>${c[6]} M</small></div><div><h3>${T(c[1],c[2])}</h3><p>${T(c[3],c[4])}</p><span class="flag${c[5]?' idea':''}">${c[5]?T('Idea from the studio','فكرة من الاستوديو'):T('Chapter · title to come','فصل · الاسم جاي')}</span></div></div>`).join('');
 
-/* Bars wheel */
-const words=['بار','دار','نار','جار','عار'];let mine=[];
-const drawWheel=()=>{const all=words.concat(mine).slice(-12);const w=$('#wheel');w.querySelectorAll('span').forEach(s=>s.remove());
- all.forEach((x,i)=>{const s=document.createElement('span');s.textContent=x;s.style.setProperty('--a',(i/all.length*360)+'deg');s.style.setProperty('--r','calc(var(--rr,150px))');if(i>=words.length)s.className='mine';w.appendChild(s)})};
-const sizeWheel=()=>{const w=$('#wheel');w.style.setProperty('--rr',(w.clientWidth*.4)+'px')};
-drawWheel();sizeWheel();addEventListener('resize',sizeWheel);
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+$$('.rv,.pair').forEach(el=>io.observe(el));
+const lio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting&&e.intersectionRatio>.4)),{threshold:[0,.4,.7]});
+$$('.obj').forEach(o=>{lio.observe(o);o.addEventListener('pointermove',e=>{const r=o.getBoundingClientRect();o.style.setProperty('--x',(e.clientX-r.left)+'px');o.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+const sheet=$('#sheet');let sxAuto=true,stkVis=false;new IntersectionObserver(es=>{stkVis=es[0].isIntersecting}).observe(sheet);
+$('.obj.stk').addEventListener('pointermove',e=>{sxAuto=false;const r=sheet.getBoundingClientRect();sheet.style.setProperty('--sx',((e.clientX-r.left)/r.width*140-20)+'%')});
+
+/* bars */
+const turb=$('#turb'),disp=$('#disp'),stage=$('#stage');let dispS=22,dispT=22,barsVis=false,bt=0;
+new IntersectionObserver(es=>{barsVis=es[0].isIntersecting}).observe(stage);
+$$('.means button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m,on=stage.dataset.m!==m;$$('.means button').forEach(x=>x.setAttribute('aria-pressed',String(on&&x===b)));stage.dataset.m=on?m:'-1';dispT=on?0:22;tone([392,440,494][m],.18,.6)}));
+const base=['بار','دار','نار','جار','عار'];let mine=[];try{mine=JSON.parse(localStorage.getItem('flow-bars')||'[]').slice(-6)}catch(e){}
+const drawR=()=>{$('#rhyme').innerHTML=base.concat(mine).map((w,i)=>`<span class="${i>=base.length?'mine':''}">${w}</span>`).join('')};drawR();
 $('#barsform').addEventListener('submit',e=>{e.preventDefault();const v=$('#barin').value.trim().replace(/[\u064B-\u0652]/g,'');const m=$('#barmsg');
- if(!/^[\u0600-\u06FF]{2,12}$/.test(v)){m.innerHTML=T('Arabic letters only, one word.','حروف عربي بس، كلمة وحدة.');return}
- if(!/ار$/.test(v)){m.innerHTML=T('It has to end on the same sound: ـار','لازم تقفل على نفس الصوت: ـار');return}
- if(words.concat(mine).includes(v)){m.innerHTML=T('Already on the wheel.','موجودة في الدايرة.');return}
- mine.push(v);drawWheel();$('#barin').value='';m.innerHTML=T('On the wheel. That is how the challenge starts.','دخلت الدايرة. كدا يبدأ التحدي.');window.__note&&window.__note('up')});
+ if(!/^[\u0621-\u064A]{2,12}$/.test(v)){m.innerHTML=T('Arabic letters only, one word.','حروف عربي بس وكلمة وحدة');return}
+ if(!/ار$/.test(v)){m.innerHTML=T('It has to end on the same sound: ـار','لازم تقفل على نفس الصوت ـار');return}
+ if(base.concat(mine).includes(v)){m.innerHTML=T('Already in the line.','موجودة في السطر');return}
+ mine.push(v);mine=mine.slice(-6);try{localStorage.setItem('flow-bars',JSON.stringify(mine))}catch(e){}drawR();$('#barin').value='';m.innerHTML=T('In the line. For now only this phone sees it.','دخلت السطر وحاليا تبان على جوالك بس');tone(523,.2,.6)});
 
-/* merch: colourways + zoom */
-$$('[data-way]').forEach(b=>b.addEventListener('click',()=>{$$('[data-way]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const img=$('#hoodimg');img.style.opacity=.2;
- const n=new Image();n.onload=()=>{img.src=n.src;img.alt=b.dataset.way==='foam'?'Back of a foam white hoodie printed with FLOWING and a sun-to-night wave disc':'Back of a midnight blue hoodie printed with FLOWING, a sun-to-night wave disc and the words turn the noise into melody';img.style.opacity=1};n.src=`flowing/hoodie-${b.dataset.way}.webp`}));
-const lb=$('#lb');let lastF=null;
-const closeLb=()=>{lb.classList.remove('open');lastF&&lastF.focus()};
-$$('[data-zoom]').forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');const open=()=>{const i=f.querySelector('img');lastF=f;const big=i.currentSrc||i.src;lb.querySelector('img').src=big.replace('.webp','-l.webp');lb.querySelector('img').onerror=function(){this.onerror=null;this.src=big};lb.querySelector('img').alt=i.alt;lb.classList.add('open');lb.querySelector('button').focus()};
- f.addEventListener('click',open);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('button'))closeLb()});addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+/* voices */
+const lp={a:0,b:0};
+const ping=w=>{const el=w==='j'?$('#oj'):$('#os');el.classList.add('ping');setTimeout(()=>el.classList.remove('ping'),520);if(w==='j'){lp.a=2.6;tone(440,.22,.9)}else{lp.b=2.6;tone(659.25,.2,.9)}};
+$$('.tap').forEach(b=>b.addEventListener('click',()=>{const w=b.dataset.v;ping(w);setTimeout(()=>ping(w==='j'?'s':'j'),620)}));
 
-/* time of day follows the scroll */
-let phase=0;const clk=$('#clk');
-const readPhase=()=>{const m=Math.max(1,document.documentElement.scrollHeight-innerHeight);const p=Math.min(1,Math.max(0,scrollY/m));phase=p;
- const tone=p>.58?'night':'day';if(H.dataset.tone!==tone)H.dataset.tone=tone;
- const mins=Math.round((6*60+p*21*60))%(24*60);const s=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');clk.textContent=H.classList.contains('ar')?toAr(s):s;
- const fb=$('#fallback');if(fb){const d=[[121,195,227],[230,243,244],[43,124,147],[12,51,70]],k=[[64,58,140],[246,163,139],[120,80,120],[30,20,60]],n=[[3,5,22],[20,26,70],[6,10,40],[2,3,14]];
-  const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const pick=i=>p<.5?mix(d[i],k[i],p*2):mix(k[i],n[i],(p-.5)*2);
-  ['--fs1','--fs2','--fs3','--fs4'].forEach((v,i)=>fb.style.setProperty(v,`rgb(${pick(i).join(',')})`))}};
-addEventListener('scroll',readPhase,{passive:true});addEventListener('resize',readPhase);readPhase();
-window.__phase=()=>phase;
-}
-</script>
+/* where the two lights sit: behind the orbs when they are on screen */
+const LP={a:[-.34,.04],b:[.36,-.06]};const oj=$('#oj .dot'),os=$('#os .dot'),vsec=$('#voices');
+function aimLights(k){const r=vsec.getBoundingClientRect();let ta,tb;const rtl=H.dir==='rtl';
+ if(r.top<innerHeight&&r.bottom>0){const f=el=>{const b=el.getBoundingClientRect();return [(b.left+b.width/2-innerWidth/2)/innerHeight,(innerHeight/2-(b.top+b.height/2))/innerHeight]};ta=f(oj);tb=f(os)}
+ else{ta=rtl?[.34,.04]:[-.34,.04];tb=rtl?[-.36,-.06]:[.36,-.06]}
+ for(let i=0;i<2;i++){LP.a[i]+=(ta[i]-LP.a[i])*k;LP.b[i]+=(tb[i]-LP.b[i])*k}}
+/* depth */
+const K=[[0,.5,5.5,.3,.85,0],[.12,.38,7,.15,.88,0],[.3,.25,11,.04,.86,0],[.5,-.05,20,0,.72,0],[.68,-.32,32,0,.58,.15],[.8,-.18,42,0,.5,1],[1,-.05,48,0,.46,.55]];
+const S={pitch:K[0][1],depth:K[0][2],warm:K[0][3],expo:K[0][4],lights:0};let P=0;
+const lerpK=p=>{for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(p<=b[0]){const t=(p-a[0])/(b[0]-a[0]),e=t*t*(3-2*t),l=j=>a[j]+(b[j]-a[j])*e;return {pitch:l(1),depth:l(2),warm:l(3),expo:l(4),lights:l(5)}}}const z=K[K.length-1];return {pitch:z[1],depth:z[2],warm:z[3],expo:z[4],lights:z[5]}};
+const meter=$('.meter'),mval=$('#mval'),secs=$$('section[data-d]'),fbi=$$('#fb img');
+function onScroll(){const max=H.scrollHeight-innerHeight;P=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+ const mid=scrollY+innerHeight*.5;let m=0;
+ for(let i=0;i<secs.length;i++){const s=secs[i],top=s.offsetTop,nx=secs[i+1],d0=+s.dataset.d,d1=nx?+nx.dataset.d:d0,h=nx?nx.offsetTop-top:s.offsetHeight;if(mid>=top)m=d0+(d1-d0)*Math.min(1,(mid-top)/h)}
+ m=Math.round(m);meter.style.setProperty('--m',Math.min(1,m/1000).toFixed(3));mval.firstChild.nodeValue=m+' ';
+ const idx=P<.25?0:P<.55?1:P<.82?2:3;fbi.forEach((im,i)=>im.classList.toggle('s',i===idx))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script>
-/* ===== the sea: one real-time ocean under a sky that turns day -> dusk -> night, two orbs of water answering each other ===== */
-(()=>{
-const cv=document.getElementById('sea');
-if(!window.THREE){cv.remove();return}
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phone=matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!phone,alpha:false,powerPreference:'high-performance'})}catch(e){cv.remove();return}
-if(!R.getContext()){cv.remove();return}
-document.getElementById('fallback').style.display='none';
-R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
-let dpr=Math.min(devicePixelRatio,phone?1.6:1.75);let q=phone?.42:.6; /* sea resolution scale (adaptive) */
-const cam=new THREE.PerspectiveCamera(phone?62:48,1,.1,600);
-const scene=new THREE.Scene();
-
-/* ---- the ocean, rendered into a smaller target then laid behind everything ---- */
-const seaRT=new THREE.WebGLRenderTarget(4,4,{depthBuffer:false});
-const U={uT:{value:0},uPh:{value:0},uRes:{value:new THREE.Vector2(4,4)},uCamW:{value:new THREE.Matrix4()},uInvP:{value:new THREE.Matrix4()},uCam:{value:new THREE.Vector3()},
- uRip:{value:[new THREE.Vector4(0,0,-99,0),new THREE.Vector4(0,0,-99,0),new THREE.Vector4(0,0,-99,0),new THREE.Vector4(0,0,-99,0),new THREE.Vector4(0,0,-99,0),new THREE.Vector4(0,0,-99,0)]},
- uOrb:{value:[new THREE.Vector4(0,2,-9,1),new THREE.Vector4(1,2,-9,.7)]},uGlow:{value:new THREE.Vector2(0,0)},
- uTint:{value:new THREE.Vector3(1,1,1)},uSpeed:{value:1},uChop:{value:.55},uSteps:{value:phone?40:70}};
-const seaFrag=`
-precision highp float;
-uniform float uT,uPh,uSpeed,uChop,uSteps;uniform vec2 uRes,uGlow;uniform mat4 uCamW,uInvP;uniform vec3 uCam,uTint;uniform vec4 uRip[6];uniform vec4 uOrb[2];
-varying vec2 vUv;
-float h21(vec2 p){p=fract(p*vec2(233.34,851.73));p+=dot(p,p+23.45);return fract(p.x*p.y);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),u.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),u.x),u.y);}
-float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
-float W(vec2 p,int n){
- float h=0.,a=.42,f=.16,t=uT*uSpeed*.9;vec2 d=vec2(.94,.34);
- mat2 r=mat2(.8,-.6,.6,.8);
- for(int i=0;i<6;i++){if(i>=n)break;
-  d=r*d;float fi=float(i);
-  float x=dot(d,p)*f+t*(.9+.28*fi)+vn(p*f*.6+fi*3.1)*1.6;
-  float s=.5+.5*sin(x);
-  h+=a*pow(s,1.2+uChop*1.9);
-  a*=.47;f*=1.93;}
- // ripples
- for(int k=0;k<6;k++){vec4 R=uRip[k];float dt=uT-R.z;if(dt<0.||dt>9.)continue;float r=length(p-R.xy);
-  float front=dt*2.6;h+=R.w*sin(r*3.4-dt*7.)*exp(-.32*r)*exp(-.45*dt)*smoothstep(front+.6,front-1.2,r);}
- return h-.3;}
-vec3 sunDir(){float e=mix(.42,-.16,smoothstep(0.,.62,uPh));return normalize(vec3(.55,e,-1.));}
-vec3 moonDir(){float e=mix(-.25,.30,smoothstep(.5,1.,uPh));return normalize(vec3(-.6,e,-1.));}
-vec3 W3(){float d=1.-smoothstep(.0,.5,uPh),n=smoothstep(.5,1.,uPh);return vec3(d,1.-d-n,n);}
-vec3 sky(vec3 rd){
- vec3 w=W3();float e=max(rd.y,0.);
- vec3 top=vec3(.20,.52,.86)*w.x+vec3(.18,.18,.48)*w.y+vec3(.008,.012,.05)*w.z;
- vec3 hor=vec3(.84,.94,.97)*w.x+vec3(1.,.60,.50)*w.y+vec3(.06,.08,.22)*w.z;
- vec3 mid=vec3(.55,.80,.94)*w.x+vec3(.78,.52,.78)*w.y+vec3(.03,.04,.13)*w.z;
- vec3 c=mix(hor,mid,smoothstep(0.,.18,e));c=mix(c,top,smoothstep(.12,.75,e));
- vec3 sd=sunDir();float s=max(dot(rd,sd),0.);float up=1.-w.z;
- c+=vec3(1.,.86,.66)*(pow(s,1400.)*14.+pow(s,60.)*.5+pow(s,6.)*.18*w.y)*up;
- vec3 md=moonDir();float m=max(dot(rd,md),0.);
- c+=vec3(.86,.9,1.)*(smoothstep(.99955,.9997,m)*1.6+pow(m,90.)*.22)*w.z;
- // stars + a soft milky band
- if(w.z>.01&&rd.y>0.){vec2 sp=rd.xz/(rd.y+.25)*90.;vec2 id=floor(sp);float hh=h21(id);
-  float st=step(.982,hh)*smoothstep(.45,.0,length(fract(sp)-.5))*(.55+.45*sin(uT*2.+hh*60.));
-  c+=vec3(.9,.95,1.)*st*w.z*smoothstep(0.,.12,rd.y);
-  c+=vec3(.35,.3,.6)*fbm(rd.xz/(rd.y+.3)*2.+vec2(3.,0.))*.10*w.z*smoothstep(.05,.5,rd.y);}
- // dream clouds
- vec2 cp=rd.xz/(rd.y+.08)*.9+vec2(uT*.006,uT*.002);
- float cl=smoothstep(.48,.85,fbm(cp*1.3+fbm(cp*.7)*.8));
- vec3 cc=vec3(1.)*w.x+vec3(1.,.72,.72)*w.y+vec3(.16,.18,.36)*w.z;
- c=mix(c,cc*mix(1.,.82,e),cl*smoothstep(.02,.22,e)*smoothstep(.95,.3,e)*.7);
- return c;}
-float trace(vec3 ro,vec3 rd,out vec3 p){
- p=ro;if(rd.y>-.0005)return -1.;
- float t=max(0.,(ro.y-.7)/-rd.y);float tmax=min(320.,(ro.y+.6)/-rd.y);float lh=1.,dt=.0;
- for(int i=0;i<80;i++){if(float(i)>=uSteps)break;
-  p=ro+rd*t;float h=W(p.xz,t<40.?6:4);float d=p.y-h;
-  if(d<0.){t=t-dt+dt*lh/(lh-d);p=ro+rd*t;return t;}
-  lh=d;dt=max(d*.62,.015+t*.006);t+=dt;if(t>tmax)break;}
- return -1.;}
-vec3 nrm(vec2 p,float t){float e=.006+t*.0016;int n=t<40.?6:4;
- return normalize(vec3(W(p-vec2(e,0),n)-W(p+vec2(e,0),n),2.*e,W(p-vec2(0,e),n)-W(p+vec2(0,e),n)));}
-float sphHit(vec3 ro,vec3 rd,vec4 s){vec3 o=ro-s.xyz;float b=dot(o,rd),c=dot(o,o)-s.w*s.w,h=b*b-c;if(h<0.)return -1.;return -b-sqrt(h);}
+/* the water */
+const cv=$('#sea');let glOK=false;
+const mobile=matchMedia('(max-width:760px),(pointer:coarse)').matches;
+let gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'})}catch(e){}
+if(gl){
+ const STEPS=mobile?22:34;
+ const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ const fs=`precision highp float;uniform vec2 R;uniform float T,PITCH,DEPTH,LA,LB,WARM,EXPO,CHOP;uniform vec3 TINT;uniform vec2 PA,PB;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float wave(vec2 p){float h=0.,a=.5;vec2 d=vec2(1,.3);mat2 m=mat2(1.6,1.2,-1.2,1.6);
+ for(int i=0;i<5;i++){h+=a*(1.-abs(sin(dot(p,d)*.9+T*(.6+float(i)*.17)+n2(p*.7)*2.)));p=m*p;a*=.48;d=d.yx*vec2(-1,1);}return h;}
+vec3 wn(vec2 p){float e=.03;float c=wave(p);return normalize(vec3(c-wave(p+vec2(e,0)),e*28./CHOP,c-wave(p+vec2(0,e))));}
+float caust(vec2 p){float c=0.;vec2 q=p;for(int i=0;i<2;i++){float t=T*(.35+.1*float(i));vec2 g=vec2(n2(q*1.3+t),n2(q*1.3-t+7.));float v=abs(sin((q.x+g.x*1.8)*2.1)*sin((q.y+g.y*1.8)*2.3));c+=pow(1.-v,9.)*(.7-.2*float(i));q=q*1.7+3.1;}return c;}
+vec3 sky(vec3 d){vec3 top=mix(vec3(.85,.95,1.),vec3(1.,.93,.8),WARM);vec3 hz=mix(vec3(.45,.72,.85),vec3(.95,.62,.5),WARM);vec3 sd=normalize(vec3(.25,.85,-.45));
+ float s=pow(max(dot(d,sd),0.),300.)*40.+pow(max(dot(d,sd),0.),8.)*1.2;float cl=n2(d.xz/max(d.y,.1)*2.)*.5+n2(d.xz/max(d.y,.1)*5.)*.25;
+ return mix(hz,top,pow(max(d.y,0.),.5))*(.75+.35*cl)+s*mix(vec3(1.,.97,.9),vec3(1.,.75,.5),WARM);}
+vec3 ACES(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){
- vec2 ndc=vUv*2.-1.;
- vec4 v=uInvP*vec4(ndc,1.,1.);vec3 rd=normalize((uCamW*vec4(normalize(v.xyz/v.w),0.)).xyz);
- vec3 ro=uCam;vec3 w=W3();
- vec3 col;vec3 p;float t=trace(ro,rd,p);
- vec3 hor=vec3(.84,.94,.97)*w.x+vec3(1.,.60,.50)*w.y+vec3(.06,.08,.22)*w.z;
- if(rd.y>-.0005){col=sky(rd);}
- else{
-  vec3 n;float dist;
-  if(t<0.){t=(ro.y)/-rd.y;p=ro+rd*t;n=vec3(0,1,0);dist=t;}else{n=nrm(p.xz,t);dist=t;}
-  n=normalize(mix(n,vec3(0,1,0),smoothstep(60.,260.,dist)));
-  float fr=pow(clamp(1.-dot(n,-rd),0.,1.),4.)*.86+.035;
-  vec3 rf=reflect(rd,n);rf.y=abs(rf.y);
-  vec3 refl=sky(rf);
-  // the orbs show up in the water
-  for(int k=0;k<2;k++){float th=sphHit(p,rf,uOrb[k]);if(th>0.){vec3 oc=k==0?vec3(.55,.95,1.):vec3(1.,.72,.84);refl=mix(refl,oc*(.5+.8*w.z)+refl*.4,.55);}}
-  vec3 deep=vec3(.02,.20,.30)*w.x+vec3(.10,.07,.20)*w.y+vec3(.004,.012,.05)*w.z;
-  vec3 shal=vec3(.10,.62,.66)*w.x+vec3(.62,.36,.48)*w.y+vec3(.02,.16,.22)*w.z;
-  float hh=W(p.xz,3);
-  vec3 body=mix(deep,shal,clamp(hh*.75+.35,0.,1.)*(.35+.65*max(dot(n,sunDir()),0.)))*uTint;
-  col=mix(body,refl,fr);
-  vec3 sd=sunDir();col+=vec3(1.,.88,.7)*pow(max(dot(rf,sd),0.),260.)*3.2*(1.-w.z)*smoothstep(-.1,.05,sd.y);
-  col+=vec3(.85,.9,1.)*pow(max(dot(rf,moonDir()),0.),160.)*1.1*w.z;
-  // night: bioluminescent crests + light pools under the orbs + glow where you touched
-  float crest=smoothstep(.35,.7,hh)*(.35+.65*vn(p.xz*2.2+uT*.6));
-  col+=vec3(.25,1.,.92)*crest*w.z*.32*uTint;
-  for(int k=0;k<2;k++){float d=length(p.xz-uOrb[k].xz);vec3 oc=k==0?vec3(.4,1.,.95):vec3(1.,.62,.8);col+=oc*exp(-d*d*.35)*(.12+.45*w.z)*(1.+uGlow[k]*2.5);}
-  for(int k=0;k<6;k++){vec4 R=uRip[k];float dt=uT-R.z;if(dt<0.||dt>6.)continue;float r=length(p.xz-R.xy);col+=vec3(.4,1.,.95)*exp(-abs(r-dt*2.6)*1.6)*exp(-dt*.6)*R.w*(.08+.5*w.z);}
-  col=mix(col,hor*(1.-.15*w.z),1.-exp(-dist*.011));
- }
- // gentle grade
- col=pow(max(col,0.),vec3(.95));
- col*=1.-.18*dot(ndc*vec2(.7,.9),ndc*vec2(.7,.9));
- gl_FragColor=vec4(col,1.);
-}`;
-const seaMat=new THREE.ShaderMaterial({uniforms:U,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:seaFrag,depthTest:false,depthWrite:false});
-const seaScene=new THREE.Scene();const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),seaMat);quad.frustumCulled=false;seaScene.add(quad);
-const ortho=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
-/* lay the sea behind the 3D objects (also seen through the water orbs) */
-const bgMat=new THREE.ShaderMaterial({uniforms:{map:{value:seaRT.texture}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,.9999,1.);}`,
- fragmentShader:`uniform sampler2D map;varying vec2 vUv;void main(){vec3 c=texture2D(map,vUv).rgb;gl_FragColor=vec4(pow(c,vec3(2.2)),1.);
-#include <encodings_fragment>
-}`,depthWrite:false,toneMapped:false});
-/* the target stores display colour; bring it back to linear so tone mapping + sRGB output give the same picture */
-const bg=new THREE.Mesh(new THREE.PlaneGeometry(2,2),bgMat);bg.frustumCulled=false;bg.renderOrder=-10;scene.add(bg);
-
-/* ---- environment for the water orbs: a sky dome, re-baked as the day turns ---- */
-const pm=new THREE.PMREMGenerator(R);
-const skyScene=new THREE.Scene();
-const skyU={uT:U.uT,uPh:U.uPh};
-const skyDome=new THREE.Mesh(new THREE.SphereGeometry(50,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:Object.assign({},U),depthWrite:false,
- vertexShader:`varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:seaFrag.split('void main(){')[0]+`varying vec3 vD;void main(){vec3 rd=normalize(vD);vec3 c=rd.y>0.?sky(rd):mix(sky(vec3(rd.x,.02,rd.z))*.35,vec3(.02,.06,.1),.5);gl_FragColor=vec4(pow(c,vec3(2.2)),1.);}`}));
-skyScene.add(skyDome);
-let envRT=null,envPh=-1;
-const bake=()=>{const old=envRT;envRT=pm.fromScene(skyScene,.02);[J.mat,S.mat,dropMat].forEach(m=>{m.envMap=envRT.texture;if(!old)m.needsUpdate=true});if(old)old.dispose();envPh=U.uPh.value};
-
-/* ---- two orbs made of water: Junior and Shadow ---- */
-const wob=(mat,u)=>{mat.onBeforeCompile=s=>{s.uniforms.uT=U.uT;s.uniforms.uP=u;
- s.vertexShader='uniform float uT;uniform float uP;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
- float wv=sin(position.x*3.1+uT*1.7)*sin(position.y*2.7+uT*1.3)*sin(position.z*2.9+uT*1.1);
- float rip=sin(length(position.xy)*9.-uT*9.)*uP*.05;
- transformed+=normal*(wv*.055*(1.+uP*2.2)+rip);`)}};
-const mkOrb=(tint,att)=>{const u={value:0};const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.03,transmission:1,thickness:1.6,ior:1.33,
- attenuationColor:new THREE.Color(att),attenuationDistance:2.4,iridescence:.55,iridescenceIOR:1.32,iridescenceThicknessRange:[220,560],clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.25,specularIntensity:1});
- wob(mat,u);const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,phone?24:40),mat);
- const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(tint),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.0,toneMapped:false}));
- glow.scale.setScalar(3.2);m.add(glow);scene.add(m);return {m,mat,u,glow,pulse:0,base:new THREE.Vector3()}};
-function glowTex(c){const s=64,d=new Uint8Array(s*s*4),col=new THREE.Color(c);
- for(let y=0;y<s;y++)for(let x=0;x<s;x++){const dx=(x+.5)/s*2-1,dy=(y+.5)/s*2-1,r=Math.min(1,Math.hypot(dx,dy));const a=Math.pow(1-r,2.2);const i=(y*s+x)*4;
-  d[i]=col.r*255;d[i+1]=col.g*255;d[i+2]=col.b*255;d[i+3]=a*255}
- const t=new THREE.DataTexture(d,s,s);t.needsUpdate=true;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearFilter;return t}
-const J=mkOrb(0x6ff7ea,0x7fe9f2),S=mkOrb(0xff9fc0,0xf4b2cf);
-S.m.scale.setScalar(.72);
-/* droplets travelling between them */
-const dropMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.02,transmission:1,thickness:.3,ior:1.33,clearcoat:1,envMapIntensity:1.3});
-const ND=phone?10:18,drops=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,3),dropMat,ND);scene.add(drops);
-const dseed=[...Array(ND)].map((_,i)=>({o:i/ND,s:.04+Math.random()*.06,w:Math.random()*6.28}));
-const dm=new THREE.Object3D();
-
-const L1=new THREE.DirectionalLight(0xffffff,1.2);L1.position.set(3,6,2);scene.add(L1);
-scene.add(new THREE.HemisphereLight(0xdff6ff,0x0a2030,.5));
-
-/* ---- sizing, adaptive quality ---- */
-let W=0,Hh=0;
-const size=()=>{W=innerWidth;Hh=Math.max(window.visualViewport?visualViewport.height:innerHeight,innerHeight);
- R.setPixelRatio(dpr);R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.fov=W<700?64:48;cam.updateProjectionMatrix();
- const sw=Math.max(2,Math.round(W*dpr*q)),sh=Math.max(2,Math.round(Hh*dpr*q));seaRT.setSize(sw,sh);U.uRes.value.set(sw,sh)};
-size();addEventListener('resize',size);
-
-/* ---- interaction: look around, tap the water, tap an orb ---- */
-let mx=0,my=0,tmx=0,tmy=0;
-addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1},{passive:true});
-let rk=0;const ripple=(x,z,a)=>{U.uRip.value[rk].set(x,z,U.uT.value,a);rk=(rk+1)%6};
-const ray=new THREE.Raycaster(),nd=new THREE.Vector2();
-const call=(who,silent)=>{const a=who==='j'?J:S,b=who==='j'?S:J;a.pulse=1;ripple(a.m.position.x,a.m.position.z,.22);window.__voice&&!silent&&window.__voice(who,0);
- setTimeout(()=>{b.pulse=1;ripple(b.m.position.x,b.m.position.z,.18);window.__voice&&!silent&&window.__voice(who==='j'?'s':'j',1)},620);
- document.querySelectorAll('.voice').forEach(v=>{v.classList.toggle('on',v.dataset.voice===who);setTimeout(()=>v.classList.toggle('on',v.dataset.voice!==who),620);setTimeout(()=>v.classList.remove('on'),1400)})};
-window.__call=call;
-document.querySelectorAll('.voice').forEach(v=>v.addEventListener('click',()=>call(v.dataset.voice)));
-document.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,figure,.lb,form,.glass'))return;
- nd.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));ray.setFromCamera(nd,cam);
- const hit=ray.intersectObjects([J.m,S.m],false)[0];if(hit){call(hit.object===J.m?'j':'s');return}
- const o=ray.ray.origin,d=ray.ray.direction;if(d.y<-.01){const t=-o.y/d.y;ripple(o.x+d.x*t,o.z+d.z*t,.26);window.__drop&&window.__drop()}},{passive:true});
-
-/* ---- loop ---- */
-let t0=performance.now(),last=t0,lastR=t0,running=true,frames=0,acc=0,nextCall=5;
-const camPos=new THREE.Vector3();const tint=new THREE.Vector3(1,1,1);
-document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running){last=lastR=performance.now();requestAnimationFrame(loop)}});
-function loop(now){if(!running)return;requestAnimationFrame(loop);
- const dt=Math.min(.05,(now-last)/1000);last=now;const rdt=Math.min(1,(now-lastR)/1000);lastR=now;const t=U.uT.value+=dt*(reduce?.25:1);
- // phase eases toward the scroll position
- const tp=window.__phase?window.__phase():0;U.uPh.value+=(tp-U.uPh.value)*(1-Math.exp(-rdt*2.2));
- const md=window.__mood||{speed:1,chop:.55,tint:[1,1,1]};
- U.uSpeed.value+=(md.speed-U.uSpeed.value)*dt*1.2;U.uChop.value+=(md.chop-U.uChop.value)*dt*1.2;
- tint.lerp(new THREE.Vector3(...md.tint),dt*1.2);U.uTint.value.copy(tint);
- // camera drifts over the sea; pointer looks around a little
- mx+=(tmx-mx)*dt*2;my+=(tmy-my)*dt*2;
- const z=-t*(reduce?0:.55);camPos.set(Math.sin(t*.07)*1.2,2.15+Math.sin(t*.4)*.06+U.uPh.value*.5,z);
- cam.position.copy(camPos);cam.rotation.set(-.075-my*.035-U.uPh.value*.02,-mx*.07+Math.sin(t*.05)*.03,Math.sin(t*.3)*.006,'YXZ');
- cam.updateMatrixWorld();
- // orbs: hover over the water ahead, circling each other
- const narrow=W<760;const ax=narrow?.15:2.65,ay=narrow?.48:.5,az=narrow?-4.8:-5.6;
- const c=new THREE.Vector3(ax,ay,az).applyEuler(new THREE.Euler(0,cam.rotation.y,0)).add(new THREE.Vector3(camPos.x,0,camPos.z));
- const a=t*.32;
- const sp=narrow?.55:.55;J.m.position.set(c.x+Math.cos(a)*sp,c.y+Math.sin(t*.9)*.12+Math.sin(a)*.08,c.z+Math.sin(a)*.35);
- S.m.position.set(c.x-Math.cos(a)*sp*1.25,c.y+.2+Math.sin(t*.9+2.)*.14-Math.sin(a)*.08,c.z-Math.sin(a)*.45);
- [J,S].forEach((o,i)=>{o.pulse*=Math.pow(.18,dt);o.u.value=o.pulse;const sc=(i?.72:1)*(narrow?.38:.44)*(1+o.pulse*.12);o.m.scale.setScalar(sc);
-  o.m.rotation.y+=dt*(.25+i*.1);o.glow.material.opacity=Math.min(1,.18+.55*U.uPh.value+o.pulse*.9)*(i?.9:1);
-  U.uOrb.value[i].set(o.m.position.x,o.m.position.y,o.m.position.z,sc);});
- U.uGlow.value.set(J.pulse,S.pulse);
- // droplets: a stream from one voice to the other
- for(let i=0;i<ND;i++){const d=dseed[i];const u=(d.o+t*.07)%1;const p=new THREE.Vector3().lerpVectors(J.m.position,S.m.position,u);
-  p.y+=Math.sin(u*Math.PI)*(narrow?.3:.45)+Math.sin(t*1.3+d.w)*.08;p.x+=Math.sin(t+d.w)*.12;dm.position.copy(p);dm.scale.setScalar(d.s*(Math.sin(u*Math.PI)*.8+.25));dm.updateMatrix();drops.setMatrixAt(i,dm.matrix)}
- drops.instanceMatrix.needsUpdate=true;
- // auto call and response
- if(t>nextCall){call(Math.random()<.5?'j':'s',true);nextCall=t+7+Math.random()*4}
- // render the sea small, then everything
- U.uCam.value.copy(cam.position);U.uCamW.value.copy(cam.matrixWorld);U.uInvP.value.copy(cam.projectionMatrixInverse);
- if(Math.abs(U.uPh.value-envPh)>.035||!envRT)bake();
- R.setRenderTarget(seaRT);R.render(seaScene,ortho);R.setRenderTarget(null);R.render(scene,cam);
- // adapt resolution to keep it smooth
- frames++;acc+=dt;if(acc>2){const fps=frames/acc;frames=0;acc=0;
-  if(fps<44&&q>.3){q=Math.max(.3,q-.08);size()}else if(fps<36&&dpr>1){dpr=Math.max(1,dpr-.25);size()}else if(fps>58&&q<(phone?.5:.72)){q=Math.min(phone?.5:.72,q+.04);size()}}
+ vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro=vec3(0.,-DEPTH,0.);
+ float cp=cos(PITCH),sp=sin(PITCH);vec3 fw=normalize(vec3(0.,sp,-cp)),rt=normalize(cross(fw,vec3(0,1,0))),up=cross(rt,fw);
+ vec3 rd=normalize(fw*1.35+uv.x*rt+uv.y*up);
+ vec3 deep=vec3(.0008,.004,.008),fogc=vec3(.004,.03,.045)*TINT;
+ vec3 col;float tw=rd.y>0.?(-ro.y)/rd.y:1e5;
+ if(rd.y>0.&&tw<120.){vec3 hp=ro+rd*tw;vec3 n=wn(hp.xz*.55);vec3 nn=normalize(vec3(-n.x*.9,1.,-n.z*.9));vec3 rf=refract(rd,-nn,1.33);vec3 inside;
+  if(dot(rf,rf)<.01){vec3 rl=reflect(rd,-nn);inside=mix(deep,fogc*.6,.5+.5*rl.y)*.7;}
+  else{inside=sky(rf)*.85;float fr=pow(1.-max(dot(-rd,-nn),0.),5.);inside=mix(inside,fogc*.5,clamp(fr,0.,.6));}
+  float ext=exp(-tw*.16);col=mix(fogc*1.4,inside,ext);
+ }else{col=mix(fogc*1.4,deep,clamp(-rd.y*1.6,0.,1.));}
+ float L=min(tw,40.);vec3 acc=vec3(0.);float st=L/${STEPS}.;float jit=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));vec3 sdir=normalize(vec3(.18,1.,-.3));
+ for(int i=0;i<${STEPS};i++){float d=(float(i)+jit)*st;vec3 p=ro+rd*d;if(p.y>0.)break;vec2 sp2=p.xz-sdir.xz/sdir.y*p.y;
+  float sh=pow(caust(sp2*.35),1.6)*1.2;float sh2=pow(n2(sp2*.18+T*.05),8.)*1.1;float att=exp(p.y*.22)*exp(-d*.09);acc+=(sh*.55+sh2)*att*st;}
+ col+=acc*mix(vec3(.3,.7,.8),vec3(.9,.72,.55),WARM)*TINT*.11;
+ float tl=T*.25;vec3 la=ro+normalize(fw*1.35+(PA.x+.02*sin(tl))*rt+(PA.y+.02*sin(tl*.7))*up)*6.;vec3 lb=ro+normalize(fw*1.35+(PB.x+.02*cos(tl*.8))*rt+(PB.y+.02*cos(tl*.6))*up)*7.;
+ for(int k=0;k<2;k++){vec3 lp=k==0?la:lb;vec3 lc=k==0?vec3(.45,1.,.92):vec3(1.,.55,.62);float I=k==0?LA:LB;
+  vec3 oc=lp-ro;float b=dot(oc,rd);vec3 cl=ro+rd*max(b,0.);float dd=length(lp-cl);col+=lc*(.035/(dd*dd+.012))*I*exp(-b*.05);col+=lc*exp(-dd*1.1)*.12*I;}
+ for(int k=0;k<3;k++){vec2 g=uv*(8.+float(k)*5.)+vec2(0.,T*.05*(float(k)+1.));vec2 id=floor(g);vec2 f=fract(g)-.5;float r=h21(id+float(k)*13.);
+  if(r>.86){vec2 o=vec2(h21(id+1.7),h21(id+3.1))-.5;float d=length(f-o*.7);col+=vec3(.7,.9,1.)*smoothstep(.06,.0,d)*.25*(1.-float(k)*.25)*(r-.86)*7.;}}
+ col*=EXPO;col=ACES(col);col=pow(col,vec3(1.3));col=mix(col,col*col*(3.-2.*col),.55);col*=vec3(.96,1.,1.03);float v=1.-dot(uv*.85,uv*.85)*.6;col*=v;
+ gl_FragColor=vec4(pow(col,vec3(1./2.2)),1.);}`;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o};
+ const v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);
+ if(v&&f){const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);glOK=true;
+   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+   const U={};['R','T','PITCH','DEPTH','LA','LB','WARM','EXPO','CHOP','TINT','PA','PB'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+   let scale=mobile?.62:.5;const MIN=.3,MAX=mobile?.95:.75;
+   const size=()=>{const w=Math.max(160,Math.round(innerWidth*scale)),h=Math.max(120,Math.round(innerHeight*scale));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}};
+   size();addEventListener('resize',size);
+   let t=3,last=performance.now(),acc=0,n=0,first=true,run=!document.hidden;
+   const draw=()=>{gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform1f(U.PITCH,S.pitch);gl.uniform1f(U.DEPTH,S.depth);
+    gl.uniform1f(U.LA,S.lights+lp.a);gl.uniform1f(U.LB,S.lights+lp.b);gl.uniform1f(U.WARM,S.warm);gl.uniform1f(U.EXPO,S.expo);
+    gl.uniform1f(U.CHOP,mood.chop);gl.uniform3f(U.TINT,mood.tint[0],mood.tint[1],mood.tint[2]);gl.uniform2f(U.PA,LP.a[0],LP.a[1]);gl.uniform2f(U.PB,LP.b[0],LP.b[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+   const loop=now=>{if(!run)return;const dt=Math.min(.1,(now-last)/1000);last=now;
+    const tg=lerpK(P),k=1-Math.pow(.02,dt);for(const key in tg)S[key]+=(tg[key]-S[key])*k;
+    const k2=k*.6;mood.speed+=(moodT.speed-mood.speed)*k2;mood.chop+=(moodT.chop-mood.chop)*k2;for(let i=0;i<3;i++)mood.tint[i]+=(moodT.tint[i]-mood.tint[i])*k2;
+    lp.a*=Math.pow(.25,dt);lp.b*=Math.pow(.25,dt);aimLights(k);
+    bars(dt,k);
+    if(!RM)t+=dt*mood.speed;
+    draw();if(first){first=false;cv.classList.add('on');setTimeout(()=>$('#fb').classList.add('off'),1800)}
+    acc+=dt;n++;if(n===40){const avg=acc/n;if(avg>.028&&scale>MIN){scale=Math.max(MIN,scale*.82);size()}else if(avg<.014&&scale<MAX){scale=Math.min(MAX,scale*1.1);size()}acc=0;n=0}
+    requestAnimationFrame(loop)};
+   document.addEventListener('visibilitychange',()=>{const was=run;run=!document.hidden;if(run&&!was){last=performance.now();requestAnimationFrame(loop)}});
+   if(run)requestAnimationFrame(loop);
+  }}
 }
-requestAnimationFrame(loop);
-})();
-</script>
-
-<script>
-/* ===== sound: off until you ask. The sea breathes; Junior calls, Shadow answers a third above. ===== */
-(()=>{
-const btn=document.getElementById('sound');let ctx=null,master=null,rev=null,on=false,seaG=null;
-const scale=[293.66,329.63,369.99,440,493.88,587.33,659.25,739.99,880];
-const init=()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();
- master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
- rev=ctx.createConvolver();const len=ctx.sampleRate*3.4,ir=ctx.createBuffer(2,len,ctx.sampleRate);
- for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
- rev.buffer=ir;const rg=ctx.createGain();rg.gain.value=.55;rev.connect(rg);rg.connect(master);
- // the sea: filtered noise that swells and settles
- const nb=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate),nd=nb.getChannelData(0);let b=0;for(let i=0;i<nd.length;i++){b=(b+.02*(Math.random()*2-1))/1.02;nd[i]=b*3.5}
- const src=ctx.createBufferSource();src.buffer=nb;src.loop=true;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;
- seaG=ctx.createGain();seaG.gain.value=.12;const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.11;lg.gain.value=.08;lfo.connect(lg);lg.connect(seaG.gain);
- src.connect(lp);lp.connect(seaG);seaG.connect(master);src.start();lfo.start();return true};
-const note=(f,pan,vel=.16,len=2.6)=>{if(!ctx||!on)return;const t=ctx.currentTime;const g=ctx.createGain(),p=ctx.createStereoPanner?ctx.createStereoPanner():null;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+.03);g.gain.exponentialRampToValueAtTime(.0008,t+len);
- const o1=ctx.createOscillator(),o2=ctx.createOscillator();o1.type='sine';o2.type='triangle';o1.frequency.value=f;o2.frequency.value=f*2.003;
- const g2=ctx.createGain();g2.gain.value=.22;o1.connect(g);o2.connect(g2);g2.connect(g);
- if(p){p.pan.value=pan;g.connect(p);p.connect(master);p.connect(rev)}else{g.connect(master);g.connect(rev)}
- o1.start(t);o2.start(t);o1.stop(t+len+.1);o2.stop(t+len+.1)};
-let lastJ=2;
-window.__voice=(who,answer)=>{if(!on)return;if(!answer){lastJ=Math.floor(Math.random()*5);note(scale[lastJ],who==='j'?-.4:.4)}else{note(scale[Math.min(8,lastJ+2)],who==='j'?-.4:.4,.13)}};
-window.__note=dir=>{if(!on)return;const i=dir==='up'?4+Math.floor(Math.random()*4):Math.floor(Math.random()*4);note(scale[i],0,.1,2)};
-window.__drop=()=>{if(!on)return;note(scale[5+Math.floor(Math.random()*4)]*2,Math.random()-.5,.05,1.2)};
-btn.addEventListener('click',()=>{if(!ctx&&!init())return;on=!on;btn.setAttribute('aria-pressed',String(on));if(ctx.state==='suspended')ctx.resume();
- master.gain.cancelScheduledValues(ctx.currentTime);master.gain.linearRampToValueAtTime(on?.8:0,ctx.currentTime+.8);if(on){note(scale[0],-.3);setTimeout(()=>note(scale[2],.3,.12),620)}});
+function bars(dt,k){bt+=dt;if(sxAuto&&stkVis)sheet.style.setProperty('--sx',(50+60*Math.sin(bt*.5))+'%');if(!barsVis)return;dispS+=(dispT-dispS)*Math.min(1,k*.8);
+ if(!RM)turb.setAttribute('baseFrequency',(0.006+0.0012*Math.sin(bt*.5)).toFixed(4)+' '+(0.022+0.004*Math.sin(bt*.7)).toFixed(4));
+ disp.setAttribute('scale',dispS.toFixed(1))}
+if(!glOK){let l2=performance.now();const bl=now=>{const dt=Math.min(.1,(now-l2)/1000);l2=now;bars(dt,1-Math.pow(.02,dt));requestAnimationFrame(bl)};requestAnimationFrame(bl)}
+onScroll();
+window.__flow={get glOK(){return glOK},S,K};
 })();
 </script>
 </body>
