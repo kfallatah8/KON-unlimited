@@ -22,7 +22,7 @@ export interface Copy {
   need: {
     q: string; title: string[]; lede: string
     paths: { k: string; t: string; b: string; get: string }[]
-    docsK: string; docs: { k: string; b: string }[]
+    docsK: string; docs: string[]
     forK: string; outcomes: string[]
   }
   begin: {
@@ -93,9 +93,9 @@ const ar: Copy = {
     gem: 'حجر فحم يتحول إلى ألماس كلما تقدمت في الصفحة',
   },
   who: {
-    q: 'من أنتم؟',
+    q: 'من نحن',
     title: ['نرى عملك بعين ثانية', 'ونبني معك ما ينقصه'],
-    lede: 'تطوير الأعمال عبارة كبيرة ومعناها بسيط\nنجد أين يستطيع عملك أن يكبر  ونمشي معك حتى يكبر فعلا',
+    lede: 'نجد أين يستطيع عملك أن يكبر\nونمشي معك حتى يكبر فعلا',
     rows: [
       { k: 'نقرأ', b: 'أين أنت اليوم وأين تريد أن تصل\nأرقامك وفريقك وعميلك' },
       { k: 'نجد', b: 'الفجوة التي تأخذ منك بصمت\nوالفرصة التي أمامك ولم يقف عندها أحد' },
@@ -104,15 +104,15 @@ const ar: Copy = {
     anchor: 'لديك محاسب للأرقام\nومحام للعقود\nونحن للنمو',
     pillarsK: 'ثلاثة في بيت واحد',
     pillars: [
-      { k: 'مشورة', b: 'رأي مستقل يسبق القرار  نقول لك ما نراه لا ما تحب سماعه' },
-      { k: 'بحث وتطوير', b: 'ندرس السوق وسلوك الناس  ونجرب الحل على أنفسنا قبل أن نقترحه عليك' },
-      { k: 'تنفيذ', b: 'نبني ونشغّل معك  ونبقى حتى تظهر النتيجة' },
+      { k: 'مشورة', b: 'رأي مستقل يسبق القرار' },
+      { k: 'بحث وتطوير', b: 'حلول نجربها على أنفسنا أولا' },
+      { k: 'تنفيذ', b: 'نبني ونشغّل معك حتى النتيجة' },
     ],
   },
   need: {
-    q: 'وماذا تقدمون لي تحديدا؟',
+    q: 'طريقك',
     title: ['ما تحتاجه', 'لا أكثر ولا أقل'],
-    lede: 'من يأتينا واحد من ثلاثة\nولكل واحد طريق واضح',
+    lede: 'ثلاثة طرق  وأنت من يختار',
     paths: [
       {
         k: 'الطريق الأول', t: 'أعرف ما أحتاج',
@@ -121,26 +121,17 @@ const ar: Copy = {
       },
       {
         k: 'الطريق الثاني', t: 'لا أعرف أين الخلل',
-        b: 'وهذا طبيعي\nمن يقف داخل الصورة يصعب عليه أن يرى إطارها\nنشخّص أولا  ثم نفصّل لك حلا على مقاسك',
-        get: 'تبدأ بدراسة حالة لوضعك  تريك أين يذهب دخلك وأين فرصتك',
+        b: 'نشخّص أولا\nثم نفصّل لك حلا على مقاسك',
+        get: 'تبدأ بدراسة حالة لوضعك',
       },
       {
         k: 'الطريق الثالث', t: 'أريد حلا جاهزا',
-        b: 'أنظمة بنيناها لقطاعات بعينها\nتركّبها في عملك وتبدأ\nالنظام كاملا أو الجزء الذي تحتاجه فقط',
+        b: 'أنظمة بنيناها لقطاعات بعينها\nكاملة أو الجزء الذي تحتاجه',
         get: 'تختار نظام قطاعك وتراه يعمل قبل أن تقرر',
       },
     ],
-    docsK: 'ومما نعدّه لك',
-    docs: [
-      { k: 'دراسة حالة', b: 'أين عملك اليوم  وأين يمكن أن يكون' },
-      { k: 'خطة نمو', b: 'من أين يأتي الدخل القادم وبأي ترتيب' },
-      { k: 'استراتيجية دخول سوق', b: 'كيف تدخل مدينة أو شريحة جديدة بأقل مخاطرة' },
-      { k: 'خطة استدامة', b: 'كيف يستمر العمل ويربح بعد سنوات  لا هذا العام فقط' },
-      { k: 'ملف استثماري', b: 'عملك مكتوبا بلغة يفهمها المستثمر' },
-      { k: 'دراسة أفضل استخدام', b: 'ما أنفع ما يفعل بأرض أو أصل تملكه' },
-      { k: 'خطة تخارج', b: 'كيف تبيع حصتك أو تسلّم العمل بأعلى قيمة' },
-      { k: 'صورة العلامة ومكانتها', b: 'كيف يراك عميلك  ولماذا يختارك أنت' },
-    ],
+    docsK: 'مما نعدّه',
+    docs: ['دراسة حالة', 'خطة نمو', 'دخول سوق جديد', 'خطة استدامة', 'ملف للمستثمر', 'أفضل استخدام لأصل تملكه', 'خطة تخارج', 'مكانة العلامة'],
     forK: 'وما يخرج به عملاؤنا',
     outcomes: [
       'ربح أعلى من الموارد نفسها',
@@ -152,12 +143,12 @@ const ar: Copy = {
     ],
   },
   begin: {
-    q: 'ومن أين تبدأون؟',
+    q: 'طريقتنا',
     title: ['منك أنت', 'قبل عملك'],
-    lede: 'قبل أي خطة نسألك خمسة أسئلة\nثم نقرأ معك ما تقوله أرقامك',
+    lede: 'نقرأ أرقامك وفريقك وعميلك\nثم نبني',
     questions: ['أين أنت اليوم؟', 'أين تريد أن تصل؟', 'ما الأرقام التي تتابعها؟', 'ما الذي يوقفك؟', 'ما طموحك لو لم تكن هناك حدود؟'],
     quote: ['وراء كل رقم في شركتك قرار', 'ووراء كل قرار إنسان'],
-    readsK: 'ما نقرؤه معك',
+    readsK: 'نقرأ معك',
     reads: [
       { k: 'مؤشرات الأداء KPIs', b: 'الأرقام التي تقيس بها عملك اليوم' },
       { k: 'الأهداف والنتائج OKRs', b: 'ما تريد بلوغه وكيف تعرف أنك بلغته' },
@@ -165,8 +156,8 @@ const ar: Copy = {
       { k: 'البيانات المالية', b: 'ما تختار مشاركته فقط' },
       { k: 'الفكرة وصاحبها', b: 'إن كنت في البداية  نبدأ منك ومن فكرتك' },
     ],
-    oursK: 'ولنا مؤشراتنا الخاصة',
-    oursB: 'خمسة أرقام نقرأ بها أي عمل في أسبوع  ولا تظهر في التقارير المعتادة',
+    oursK: 'ومؤشرات كُن',
+    oursB: 'خمسة أرقام لا تظهر في التقارير المعتادة',
     ours: [
       { k: 'المال القريب', b: 'دخل تستطيع تحصيله مما تملكه اليوم  قبل أي إنفاق جديد' },
       { k: 'فجوة الوضوح', b: 'الفرق بين ما يفهمه عميلك منك وما تقدمه له فعلا' },
@@ -199,9 +190,9 @@ const ar: Copy = {
     hint: 'اضغط أي خيط',
   },
   doors: {
-    q: 'وقطاعي أنا؟',
+    q: 'قطاعك',
     title: ['لكل قطاع بابه'],
-    lede: 'أدر القرص وقف عند قطاعك',
+    lede: 'تخصصنا ما يتكرر في كل قطاع\nالنمو والإنسان الذي وراءه',
     open: 'افتح الباب', prev: 'السابق', next: 'التالي',
     tail: 'لم تجد قطاعك؟ الأبواب أكثر مما يكتب',
     tailGo: 'أخبرنا عن عملك',
@@ -227,9 +218,9 @@ const ar: Copy = {
     ],
   },
   own: {
-    q: 'وهل تبنون لأنفسكم ما تنصحون به غيركم؟',
+    q: 'ما بنيناه',
     title: ['ما ننصح به', 'بنيناه أولا'],
-    lede: 'هذا مختبرنا  نبحث ونجرب على أنفسنا قبل أن ننصح أحدا\nوبعض ما نؤمن به لم ننتظر عميلا ليطلبه\nبنيناه علامات ومنصات وأنظمة  لكل واحدة اسمها وشخصيتها',
+    lede: 'مختبرنا\nنجرب على أنفسنا قبل أن ننصح أحدا',
     with: 'كُن',
     venturesK: 'منصاتنا ومشاريعنا',
     ventures: [
@@ -281,9 +272,9 @@ const ar: Copy = {
     gapK: 'الفجوة', whyK: 'لماذا بنيناها', givesK: 'ما تقدمه', more: 'التفاصيل', close: 'إغلاق',
   },
   cases: {
-    q: 'أرني شيئا حدث فعلا',
+    q: 'شواهد',
     title: ['ثلاث قصص', 'كل واحدة من عالم'],
-    lede: 'اتصالات وترفيه وعصير\nثلاثة قطاعات لا يجمعها شيء  إلا طريقة القراءة',
+    lede: 'اتصالات وترفيه وعصير',
     wasK: 'ما كان', sawK: 'كيف رأيناه', didK: 'ما صار',
     items: [
       {
@@ -313,14 +304,14 @@ const ar: Copy = {
     yoursGo: 'اطلب دراسة حالتك',
   },
   price: {
-    q: 'وكم يكلفني هذا؟',
+    q: 'القيمة',
     title: ['لا نضع رقما', 'أنت من يحدده'],
-    lede: 'القيمة تختلف من شركة إلى أخرى\nوأنت أعرف الناس بما أضافه العمل إليك\nلذلك نسلّمك العمل أولا  ثم تقدّر أنت قيمته',
+    lede: 'نسلّمك العمل أولا\nثم تقدّر أنت قيمته',
     steps: [
-      { k: 'نلتقي ونفهم', b: 'تجيب عن الأسئلة ونجلس معك  ونقرأ وضعك وأرقامك وما تريد بلوغه' },
+      { k: 'نلتقي ونفهم', b: 'وضعك وأرقامك وما تريد بلوغه' },
       { k: 'نسلّمك العمل', b: 'دراسة الحالة أو الخطة أو الاستراتيجية  مكتوبة وكاملة' },
-      { k: 'تقرؤه مع فريقك', b: 'خذ وقتك  ناقشه مع شركائك وانظر ما فتحه أمامك' },
-      { k: 'تحدد قيمته', b: 'نرسل لك رابطا  تكتب فيه الرقم الذي تراه وتدفع' },
+      { k: 'تقرؤه مع فريقك', b: 'خذ وقتك' },
+      { k: 'تحدد قيمته', b: 'تكتب الرقم الذي تراه' },
     ],
     rows: [
       { k: 'ولماذا لا تضعون سعرا؟', b: 'لأن الرقم الواحد يظلم أحد الطرفين  ولأننا لا نريد أن يبدأ عملنا معك بمفاوضة' },
@@ -345,9 +336,9 @@ const ar: Copy = {
     ],
   },
   team: {
-    q: 'ومن سيعمل معي؟',
+    q: 'من معك',
     title: ['أناس عاشوا القطاعات', 'لا قرأوا عنها'],
-    lede: 'لا نأتي لنعلّمك عملك\nنأتي لنرى معك ما يصعب أن يظهر وأنت داخله',
+    lede: 'نرى معك ما يصعب أن يظهر وأنت داخله',
     members: [
       { name: 'فهد الشريف', role: 'العقار', b: 'أكثر من 20 سنة  دراسات أفضل استخدام والمبيعات والتسويق العقاري' },
       { name: 'موسى البرناوي', role: 'الضيافة والسياحة', b: 'تشغيل المنتجعات والفنادق والاستثمار الفندقي' },
@@ -365,9 +356,9 @@ const ar: Copy = {
     talentGo: 'سجّل موهبتك',
   },
   partner: {
-    q: 'وهل أستطيع أن أكون جزءا من هذا؟',
+    q: 'الشراكة',
     title: ['نكمل بعضنا', 'ولا يكتمل أحد وحده'],
-    lede: 'مجتمع كُن شركاء يضيف كل واحد منهم ما لا يملكه الآخر\nخبرة وتقنية ومال وعلاقات ومعرفة  تجتمع فتصنع قيمة لم تكن عند أحد منهم',
+    lede: 'مجتمع كُن\nشركاء يضيف كل واحد منهم ما لا يملكه الآخر',
     whoK: 'من ينضم إلينا',
     who: [
       { k: 'خبراء القطاعات', b: 'من عاش قطاعا ويعرف ما لا يكتب عنه' },
@@ -402,7 +393,7 @@ const ar: Copy = {
   start: {
     done: 'كانت هنا منذ البداية',
     title: ['الآن دورك', 'أخبرنا أين أنت'],
-    lede: 'الأسئلة نفسها التي نبدأ بها مع كل عميل\nدقيقتان  ونأتيك ونحن نفهم وضعك',
+    lede: 'دقيقتان  ونأتيك ونحن نفهم وضعك',
     steps: [
       { q: 'من أنت؟', options: ['صاحب شركة', 'مدير تنفيذي أو مدير قسم', 'مستثمر', 'رائد أعمال في البداية'] },
       { q: 'أين أنت اليوم؟', options: ['أبدأ من فكرة', 'أعمل والدخل ثابت في مكانه', 'أكبر والفوضى تكبر معي', 'لدي فرصة وأريد دراستها', 'أعرف ما أحتاج تحديدا'] },
@@ -443,9 +434,9 @@ const en: Copy = {
     gem: 'A piece of coal that turns into a diamond as you move through the page',
   },
   who: {
-    q: 'So, who are you?',
+    q: 'Who we are',
     title: ['A second pair of eyes on your business', 'and the hands to build what is missing'],
-    lede: 'Business development is a big phrase with a simple meaning\nWe find where your business can grow, and walk with you until it does',
+    lede: 'We find where your business can grow\nand walk with you until it does',
     rows: [
       { k: 'We read', b: 'Where you are today and where you want to be\nYour numbers, your people and your customer' },
       { k: 'We find', b: 'The gap that quietly drains you\nand the opportunity in front of you that nobody stopped at' },
@@ -454,15 +445,15 @@ const en: Copy = {
     anchor: 'You have an accountant for the numbers and a lawyer for the contracts\nWe are for growth',
     pillarsK: 'Three under one roof',
     pillars: [
-      { k: 'Advisory', b: 'An independent view before the decision. We tell you what we see, not what is pleasant to hear' },
-      { k: 'Research and development', b: 'We study the market and how people behave, and test a solution on ourselves before we propose it to you' },
-      { k: 'Execution', b: 'We build and run it with you, and stay until the result shows' },
+      { k: 'Advisory', b: 'An independent view before the decision' },
+      { k: 'Research and development', b: 'Solutions we test on ourselves first' },
+      { k: 'Execution', b: 'We build and run it with you, through to the result' },
     ],
   },
   need: {
-    q: 'And what exactly do you offer me?',
+    q: 'Your road',
     title: ['What you need', 'no more, no less'],
-    lede: 'Everyone who comes to us is one of three\nand each has a clear road',
+    lede: 'Three roads. You choose',
     paths: [
       {
         k: 'The first road', t: 'I know what I need',
@@ -480,17 +471,8 @@ const en: Copy = {
         get: 'You pick your sector’s system and see it working before you decide',
       },
     ],
-    docsK: 'What we prepare for you',
-    docs: [
-      { k: 'Case study', b: 'Where your business stands today and where it could be' },
-      { k: 'Growth plan', b: 'Where the next income comes from, and in what order' },
-      { k: 'Market entry strategy', b: 'How to enter a new city or segment with the least risk' },
-      { k: 'Sustainability plan', b: 'How the business keeps earning years from now, not only this year' },
-      { k: 'Investment file', b: 'Your business written in the language an investor reads' },
-      { k: 'Highest and best use study', b: 'The most valuable thing to do with a land or asset you own' },
-      { k: 'Exit plan', b: 'How to sell your share or hand over at the highest value' },
-      { k: 'Brand image and standing', b: 'How your client sees you, and why they choose you' },
-    ],
+    docsK: 'What we prepare',
+    docs: ['Case study', 'Growth plan', 'New market entry', 'Sustainability plan', 'Investor file', 'Best use of an asset you own', 'Exit plan', 'Brand standing'],
     forK: 'What people leave with',
     outcomes: [
       'More profit from the same resources',
@@ -502,12 +484,12 @@ const en: Copy = {
     ],
   },
   begin: {
-    q: 'Where do you start?',
+    q: 'Our method',
     title: ['With you', 'before your business'],
-    lede: 'Before any plan we ask you five questions\nthen we read with you what your numbers say',
+    lede: 'We read your numbers, your team and your client\nThen we build',
     questions: ['Where are you today?', 'Where do you want to be?', 'Which numbers matter to you?', 'What is holding you back?', 'What would you aim for with no limits?'],
     quote: ['Behind every number in your company is a decision', 'and behind every decision is a human'],
-    readsK: 'What we read with you',
+    readsK: 'We read with you',
     reads: [
       { k: 'KPIs', b: 'The numbers you measure your business by today' },
       { k: 'OKRs', b: 'What you want to reach, and how you will know you reached it' },
@@ -515,8 +497,8 @@ const en: Copy = {
       { k: 'Financial data', b: 'Only what you choose to share' },
       { k: 'The idea and its owner', b: 'If you are at the start, we begin with you and your idea' },
     ],
-    oursK: 'And we have our own measures',
-    oursB: 'Five numbers we read any business by in a week. They do not appear in the usual reports',
+    oursK: 'And KON’s own measures',
+    oursB: 'Five numbers the usual reports do not show',
     ours: [
       { k: 'Near money', b: 'Income you can collect from what you already own, before any new spending' },
       { k: 'Clarity gap', b: 'The distance between what your customer understands and what you actually offer' },
@@ -549,9 +531,9 @@ const en: Copy = {
     hint: 'Tap any thread',
   },
   doors: {
-    q: 'And my sector?',
+    q: 'Your sector',
     title: ['Every sector has its door'],
-    lede: 'Turn the dial and stop at yours',
+    lede: 'Our specialty is what repeats in every sector\ngrowth, and the human behind it',
     open: 'Open the door', prev: 'Previous', next: 'Next',
     tail: 'Can’t find your sector? There are more doors than we can list',
     tailGo: 'Tell us what you do',
@@ -577,9 +559,9 @@ const en: Copy = {
     ],
   },
   own: {
-    q: 'Do you build for yourselves what you advise others to build?',
+    q: 'What we built',
     title: ['What we advise', 'we built first'],
-    lede: 'This is our lab: we research and test on ourselves before we advise anyone\nSome of what we believe in did not wait for a client to ask\nWe built it as brands, platforms and systems, each with its own name and character',
+    lede: 'Our lab\nWe test on ourselves before we advise anyone',
     with: 'KON',
     venturesK: 'Our platforms and ventures',
     ventures: [
@@ -631,9 +613,9 @@ const en: Copy = {
     gapK: 'The gap', whyK: 'Why we built it', givesK: 'What it gives', more: 'Details', close: 'Close',
   },
   cases: {
-    q: 'Show me something that actually happened',
+    q: 'Evidence',
     title: ['Three stories', 'each from a different world'],
-    lede: 'Telecom, entertainment and juice\nThree sectors with nothing in common, except how they were read',
+    lede: 'Telecom, entertainment and juice',
     wasK: 'What was there', sawK: 'How we saw it', didK: 'What happened',
     items: [
       {
@@ -663,9 +645,9 @@ const en: Copy = {
     yoursGo: 'Request your case study',
   },
   price: {
-    q: 'And what will this cost me?',
+    q: 'Value',
     title: ['We do not set a number', 'you do'],
-    lede: 'Value differs from one company to another\nand nobody knows better than you what the work added\nSo we deliver the work first, then you decide what it is worth',
+    lede: 'We deliver the work first\nThen you decide what it is worth',
     steps: [
       { k: 'We meet and understand', b: 'You answer the questions and we sit with you. We read your situation, your numbers and what you want to reach' },
       { k: 'We deliver the work', b: 'The case study, the plan or the strategy, written and complete' },
@@ -695,9 +677,9 @@ const en: Copy = {
     ],
   },
   team: {
-    q: 'And who will work with me?',
+    q: 'Who is with you',
     title: ['People who lived these sectors', 'not read about them'],
-    lede: 'We do not come to teach you your business\nWe come to see with you what is hard to see from inside',
+    lede: 'We see with you what is hard to see from inside',
     members: [
       { name: 'Fahad Al-Sharif', role: 'Real estate', b: '20+ years. Highest and best use studies, real estate sales and marketing' },
       { name: 'Mousa Al-Barnawi', role: 'Hospitality and tourism', b: 'Resort and hotel operations, hotel investment' },
@@ -715,9 +697,9 @@ const en: Copy = {
     talentGo: 'Register your talent',
   },
   partner: {
-    q: 'Can I be part of this?',
+    q: 'Partnership',
     title: ['We complete each other', 'nobody is complete alone'],
-    lede: 'The KON community is partners who each add what the other lacks\nExpertise, technology, capital, relationships and knowledge, brought together into value none of them held alone',
+    lede: 'The KON community\nPartners who each add what the other lacks',
     whoK: 'Who joins us',
     who: [
       { k: 'Sector experts', b: 'Those who lived a sector and know what is never written about it' },
@@ -752,7 +734,7 @@ const en: Copy = {
   start: {
     done: 'It was here from the beginning',
     title: ['Now it is your turn', 'tell us where you are'],
-    lede: 'The same questions we begin with for every client\nTwo minutes, and we arrive already understanding your situation',
+    lede: 'Two minutes, and we arrive already understanding your situation',
     steps: [
       { q: 'Who are you?', options: ['Business owner', 'Executive or department head', 'Investor', 'Founder at the start'] },
       { q: 'Where are you today?', options: ['Starting from an idea', 'Running, but income is flat', 'Growing, and the chaos grows with me', 'I have an opportunity to study', 'I know exactly what I need'] },

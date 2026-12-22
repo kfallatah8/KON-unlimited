@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { addSlot, gem, onRevealed, type GemMode } from '../lib/gemBus'
 import { copy, slogan, EMAIL, HALQA, WHATSAPP, type Brand, type Copy, type Lang } from './content'
 import { Drum } from './Drum'
-import { Weave } from './Weave'
 import { Onboard } from './Onboard'
 import { sendLead } from '../lib/lead'
 import { startSilk } from './Silk'
@@ -169,23 +168,12 @@ function Who({ c }: { c: Copy }) {
   return (
     <Chapter n="01" id="who" q={w.q} ask={c.ask} title={w.title} lede={w.lede}>
       <div className="pillars" data-r>
-        <p className="lab">{w.pillarsK}</p>
         <ul>
           {w.pillars.map((r, i) => (
             <li key={i}><h3>{r.k}</h3><p>{r.b}</p></li>
           ))}
         </ul>
       </div>
-      <ol className="rows">
-        {w.rows.map((r, i) => (
-          <li key={i} data-r style={{ ['--i' as string]: i }}>
-            <span className="rows-n">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{r.k}</h3>
-            <p><Lines t={r.b} /></p>
-          </li>
-        ))}
-      </ol>
-      <p className="anchor" data-r><Lines t={w.anchor} /></p>
     </Chapter>
   )
 }
@@ -193,7 +181,7 @@ function Who({ c }: { c: Copy }) {
 function Need({ c }: { c: Copy }) {
   const n = c.need
   return (
-    <Chapter n="02" id="need" q={n.q} title={n.title} lede={n.lede}>
+    <Chapter n="03" id="need" q={n.q} title={n.title} lede={n.lede}>
       <div className="paths is-3">
         {n.paths.map((p, i) => (
           <article key={i} data-r style={{ ['--i' as string]: i }}>
@@ -206,13 +194,7 @@ function Need({ c }: { c: Copy }) {
       </div>
       <div className="docs" data-r>
         <p className="lab">{n.docsK}</p>
-        <ul className="docs-g">{n.docs.map((d, i) => <li key={i}><b>{d.k}</b><span>{d.b}</span></li>)}</ul>
-      </div>
-      <div className="out">
-        <p className="lab" data-r>{n.forK}</p>
-        <ul>
-          {n.outcomes.map((o, i) => <li key={i} data-r style={{ ['--i' as string]: i }}>{o}</li>)}
-        </ul>
+        <ul className="chips">{n.docs.map((d, i) => <li key={i}>{d}</li>)}</ul>
       </div>
     </Chapter>
   )
@@ -221,48 +203,27 @@ function Need({ c }: { c: Copy }) {
 function Begin({ c }: { c: Copy }) {
   const b = c.begin
   return (
-    <Chapter n="03" id="begin" q={b.q} title={b.title} lede={b.lede}>
-      <div className="begin">
-        <ol className="five">
-          {b.questions.map((q, i) => (
-            <li key={i} data-r style={{ ['--i' as string]: i }}><span>{i + 1}</span>{q}</li>
-          ))}
-        </ol>
+    <Chapter n="04" id="begin" q={b.q} title={b.title} lede={b.lede}>
+      <Seq steps={b.steps} label={b.q} prev={c.doors.prev} next={c.doors.next} />
+      <div className="reads">
         <figure className="begin-stone" data-r>
           <GemSlot mode="interactive" label={c.hero.gem} />
           <blockquote>{b.quote.map((l, i) => <span className="l" key={i}>{l}</span>)}</blockquote>
+          <figcaption>
+            <span className="lab">{b.readsK}</span>
+            <ul className="chips">{b.reads.slice(0, 4).map((r, i) => <li key={i}>{r.k}</li>)}</ul>
+          </figcaption>
         </figure>
-      </div>
-      <div className="reads">
-        <div>
-          <p className="lab" data-r>{b.readsK}</p>
-          <ul className="reads-l">
-            {b.reads.map((r, i) => (
-              <li key={i} data-r style={{ ['--i' as string]: i }}><b>{r.k}</b><span>{r.b}</span></li>
-            ))}
-          </ul>
-        </div>
-        <div className="reads-ours">
-          <p className="lab is-gold" data-r>{b.oursK}</p>
-          <p className="reads-b" data-r>{b.oursB}</p>
+        <div className="reads-ours" data-r>
+          <p className="lab is-gold">{b.oursK}</p>
+          <p className="reads-b">{b.oursB}</p>
           <ol className="reads-l is-ours">
             {b.ours.map((r, i) => (
-              <li key={i} data-r style={{ ['--i' as string]: i }}><i aria-hidden="true">{i + 1}</i><b>{r.k}</b><span>{r.b}</span></li>
+              <li key={i}><i aria-hidden="true">{i + 1}</i><b>{r.k}</b><span>{r.b}</span></li>
             ))}
           </ol>
         </div>
       </div>
-      <Seq steps={b.steps} label={b.stepsK} prev={c.doors.prev} next={c.doors.next} />
-    </Chapter>
-  )
-}
-
-function Craft({ c }: { c: Copy }) {
-  const k = c.craft
-  return (
-    <Chapter n="04" id="craft" q={k.q} title={k.title} lede={k.lede}>
-      <Weave threads={k.threads} cols={k.cols} hint={k.hint} />
-      <p className="anchor" data-r><Lines t={k.anchor} /></p>
     </Chapter>
   )
 }
@@ -270,7 +231,7 @@ function Craft({ c }: { c: Copy }) {
 function Doors({ c, lang }: { c: Copy; lang: Lang }) {
   const d = c.doors
   return (
-    <Chapter n="05" id="doors" q={d.q} title={d.title} lede={d.lede} wide>
+    <Chapter n="02" id="doors" q={d.q} title={d.title} lede={d.lede} wide>
       <Drum items={d.items} open={d.open} prev={d.prev} next={d.next} lang={lang} />
       <p className="tail" data-r>{d.tail} <a href="#start">{d.tailGo}</a></p>
     </Chapter>
@@ -280,7 +241,7 @@ function Doors({ c, lang }: { c: Copy; lang: Lang }) {
 function Cases({ c }: { c: Copy }) {
   const k = c.cases
   return (
-    <Chapter n="07" id="cases" q={k.q} title={k.title} lede={k.lede}>
+    <Chapter n="06" id="cases" q={k.q} title={k.title} lede={k.lede}>
       <div className="cases">
         {k.items.map((it, i) => (
           <article key={i} data-r>
@@ -352,7 +313,7 @@ function Own({ c }: { c: Copy }) {
   const o = c.own
   const [open, setOpen] = useState<Brand | null>(null)
   return (
-    <Chapter n="06" id="own" q={o.q} title={o.title} lede={o.lede}>
+    <Chapter n="07" id="own" q={o.q} title={o.title} lede={o.lede}>
       <p className="lab" data-r>{o.venturesK}</p>
       <div className="own">
         {o.ventures.map((b, i) => (
@@ -395,7 +356,7 @@ function Own({ c }: { c: Copy }) {
 function Price({ c }: { c: Copy }) {
   const p = c.price
   return (
-    <Chapter n="08" id="price" q={p.q} title={p.title} lede={p.lede}>
+    <Chapter n="05" id="price" q={p.q} title={p.title} lede={p.lede}>
       <Seq gold steps={p.steps} label={p.q} prev={c.doors.prev} next={c.doors.next} last={
         <div className="blank" aria-hidden="true">
           <span className="blank-line"><i /></span>
@@ -404,29 +365,14 @@ function Price({ c }: { c: Copy }) {
       } />
       <div className="qa" data-r>
         {p.rows.map((r, i) => (
-          <details key={i} name="kon-price" open={i === 0}>
+          <details key={i} name="kon-price">
             <summary><span>{r.k}</span><i aria-hidden="true" /></summary>
             <p>{r.b}</p>
           </details>
         ))}
       </div>
+      <ul className="vows" data-r>{c.trust.rows.map((r, i) => <li key={i}>{r.k}</li>)}</ul>
       <p className="anchor" data-r><Lines t={p.anchor} /></p>
-    </Chapter>
-  )
-}
-
-function Trust({ c }: { c: Copy }) {
-  const t = c.trust
-  return (
-    <Chapter n="09" id="trust" q={t.q} title={t.title} lede={t.lede}>
-      <ul className="pledge">
-        {t.rows.map((r, i) => (
-          <li key={i} data-r style={{ ['--i' as string]: i % 2 }}>
-            <h3>{r.k}</h3>
-            <p>{r.b}</p>
-          </li>
-        ))}
-      </ul>
     </Chapter>
   )
 }
@@ -434,7 +380,7 @@ function Trust({ c }: { c: Copy }) {
 function Team({ c }: { c: Copy }) {
   const t = c.team
   return (
-    <Chapter n="10" id="team" q={t.q} title={t.title} lede={t.lede}>
+    <Chapter n="08" id="team" q={t.q} title={t.title} lede={t.lede}>
       <ul className="team">
         {t.members.map((m, i) => (
           <li key={i} data-r style={{ ['--i' as string]: i % 4 }}>
@@ -474,17 +420,9 @@ function Partner({ c, lang }: { c: Copy; lang: Lang }) {
     setDone(true)
   }
   return (
-    <Chapter n="11" id="partner" q={p.q} title={p.title} lede={p.lede}>
+    <Chapter n="09" id="partner" q={p.q} title={p.title} lede={p.lede}>
       <div className="pt">
-        <div>
-          <p className="lab" data-r>{p.whoK}</p>
-          <ul className="reads-l">
-            {p.who.map((r, i) => (
-              <li key={i} data-r style={{ ['--i' as string]: i }}><b>{r.k}</b><span>{r.b}</span></li>
-            ))}
-          </ul>
-          <p className="pt-rule" data-r><Lines t={p.rule} /></p>
-        </div>
+        <p className="pt-rule" data-r><Lines t={p.rule} /></p>
         {done ? (
           <div className="ob pt-form is-done" role="status"><h3>{p.okT}</h3><p>{p.okB}</p></div>
         ) : (
@@ -585,8 +523,8 @@ export default function Journey() {
   useGem()
   useEffect(() => startSilk(document.body), [])
   const index = useMemo(() => ([
-    ['who', c.who.q], ['need', c.need.q], ['begin', c.begin.q], ['craft', c.craft.q], ['doors', c.doors.q], ['own', c.own.q],
-    ['cases', c.cases.q], ['price', c.price.q], ['trust', c.trust.q], ['team', c.team.q], ['partner', c.partner.q],
+    ['who', c.who.q], ['doors', c.doors.q], ['need', c.need.q], ['begin', c.begin.q], ['price', c.price.q],
+    ['cases', c.cases.q], ['own', c.own.q], ['team', c.team.q], ['partner', c.partner.q],
   ] as const).map(([id, q], i) => ({ id, q, n: String(i + 1).padStart(2, '0') })), [c])
   return (
     <div className="jr" key={lang}>
@@ -595,14 +533,12 @@ export default function Journey() {
       <main>
         <Hero c={c} />
         <Who c={c} />
+        <Doors c={c} lang={lang} />
         <Need c={c} />
         <Begin c={c} />
-        <Craft c={c} />
-        <Doors c={c} lang={lang} />
-        <Own c={c} />
-        <Cases c={c} />
         <Price c={c} />
-        <Trust c={c} />
+        <Cases c={c} />
+        <Own c={c} />
         <Team c={c} />
         <Partner c={c} lang={lang} />
         <Founder c={c} />
