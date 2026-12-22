@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d1517">
+<title>كُن × حلقة · مجتمعك ودروسك في بيتك</title>
+<meta name="description" content="حلقة من كُن · منصة مجتمع وتعلم باسمك ولونك">
+<meta property="og:title" content="كُن × حلقة"><meta property="og:description" content="مجتمعك ودروسك ومواعيدك في مكان واحد يعرف من حضر ومن غاب">
+<link rel="icon" href="app/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--b:#0d1517;--b2:#131e21;--b3:#18262a;--pr:#ede6d8;--mu:#9aa6a3;--a:#c9a35b;--a2:#e2c88f;--ln:rgba(237,230,216,.1);--ease:cubic-bezier(.2,.7,.2,1);--f:'IBM Plex Sans Arabic',system-ui,sans-serif;--fd:'Amiri',serif}
+html{background:var(--b);color:var(--pr);font-family:var(--f);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-size:16.5px;line-height:1.9;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.bar .w{display:flex;align-items:center;gap:14px;height:64px}
+.lock{display:flex;align-items:baseline;gap:9px;font-size:19px;margin-inline-end:auto;white-space:nowrap}
+.lock .k{font-family:var(--fd);font-size:24px;font-weight:700}.lock .x{font-size:13px;color:var(--a)}.lock .n{font-family:var(--fd);font-size:24px;color:var(--a);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--ln);transition:transform .2s var(--ease),background .25s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn.p{background:var(--a);border-color:var(--a);color:var(--b)}.btn.p:hover{opacity:.92}.btn.g:hover{background:var(--b3)}
+.btn.s{min-height:40px;padding:0 18px;font-size:14px}
+.hero{padding:40px 0 30px;text-align:center;position:relative}
+.k3{height:300px;max-width:520px;margin:0 auto;opacity:0;transition:opacity 1.2s ease}.k3.k3d-on{opacity:1}.k3 canvas{cursor:grab}
+.cap{font-size:12px;color:var(--mu);margin-top:-8px;opacity:.8}
+.eyebrow{display:inline-block;font-size:13px;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 35%,transparent);border-radius:999px;padding:3px 14px;margin:18px 0 14px}
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:1.35;max-width:820px;margin:0 auto}
+.lead{color:var(--mu);font-size:18px;max-width:640px;margin:16px auto 26px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+section{padding:64px 0;border-top:1px solid var(--ln)}
+.sh{font-size:13px;color:var(--a);margin-bottom:8px;letter-spacing:.02em}
+h2{font-family:var(--fd);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.4;margin-bottom:18px;max-width:760px}
+.why p{font-size:19px;max-width:760px;margin-bottom:10px;color:color-mix(in srgb,var(--pr) 88%,var(--mu))}
+.why p:first-of-type{color:var(--pr)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.c{background:var(--b2);border:1px solid var(--ln);border-radius:18px;padding:20px}
+.c b{display:block;font-size:17px;font-weight:600;margin-bottom:4px}.c p{font-size:14.5px;color:var(--mu);line-height:1.8}
+.leak b{color:var(--a2)}
+.n{font-family:var(--fd);font-size:30px;color:var(--a);line-height:1;margin-bottom:10px;display:block}
+.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.part{display:flex;gap:14px;align-items:flex-start;background:var(--b2);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;cursor:pointer;transition:border-color .2s,opacity .2s;text-align:start;color:inherit;font:inherit;width:100%}
+.part .t{flex:1}.part b{display:block;font-size:16px;font-weight:600}.part p{font-size:14px;color:var(--mu);line-height:1.75}.part small{font-size:11.5px;color:var(--a)}
+.tick{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--a);display:grid;place-items:center;flex:none;margin-top:3px;background:var(--a);transition:.2s}
+.tick svg{width:14px;height:14px;stroke:var(--b);stroke-width:3;fill:none}
+.part.off{opacity:.45}.part.off .tick{background:transparent}.part.off .tick svg{opacity:0}
+.plug{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plug .c{position:relative;padding-top:22px}
+.plug .c i{position:absolute;top:-1px;right:20px;width:36px;height:3px;background:var(--a);border-radius:0 0 3px 3px}
+.plug a.c:hover{border-color:color-mix(in srgb,var(--a) 50%,var(--ln))}
+.kpi{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi li{display:flex;gap:12px;align-items:center;background:var(--b2);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.kpi li span{display:flex;gap:6px;font-size:12px;color:var(--mu);margin-inline-start:auto;white-space:nowrap}.kpi em{font-style:normal;color:var(--a)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps .c::before{counter-increment:s;content:counter(s);font-family:var(--fd);font-size:28px;color:var(--a);display:block;line-height:1;margin-bottom:10px}
+.who{display:flex;flex-wrap:wrap;gap:8px}.who span{border:1px solid var(--ln);border-radius:999px;padding:7px 16px;font-size:14.5px}
+.demo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.demo a{display:block;border-radius:18px;padding:22px;border:1px solid var(--ln);transition:transform .25s var(--ease),border-color .2s}
+.demo a:hover{transform:translateY(-3px);border-color:var(--a)}
+.demo .m{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;font-family:var(--fd);font-weight:700;font-size:20px;margin-bottom:12px}
+.demo b{display:block;font-size:18px}.demo p{font-size:14px;color:var(--mu)}.demo small{display:inline-block;margin-top:10px;font-size:13px;color:var(--a)}
+.val{text-align:center}.val h2{margin:0 auto 12px}.val p{color:var(--mu);max-width:560px;margin:0 auto 24px}
+footer{border-top:1px solid var(--ln);padding:30px 0 50px;font-size:13px;color:var(--mu);text-align:center}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3,.plug,.steps,.demo{grid-template-columns:1fr}.parts,.kpi{grid-template-columns:1fr}}
+@media(max-width:560px){.w{padding:0 16px}.k3{height:230px}.lead{font-size:16.5px}.why p{font-size:17px}section{padding:48px 0}.bar .btn.g{display:none}.kpi li{flex-wrap:wrap}.kpi li span{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="w">
+  <a class="lock" href="./"><span class="k">كُن</span><span class="x">×</span><span class="n">حلقة</span></a>
+  <a class="btn g s" href="https://kon-brands.vercel.app">كل حلول كُن</a>
+  <a class="btn p s" href="app/">افتح الحلقة</a>
+</div></header>
+
+<main>
+<div class="hero w">
+  <div class="k3" data-kon3d="gyro" data-accent="#c9a35b" data-primary="#ede6d8" data-tint="#7fb3a6" data-shadow="0"></div>
+  <p class="cap">اسحب الحلقات</p>
+  <span class="eyebrow">حلقة من كُن</span>
+  <h1>مجتمعك ودروسك ومواعيدك في بيت واحد يعرف من حضر ومن غاب</h1>
+  <p class="lead">منصة مجتمع وتعلم باسمك ولونك · نقاش يومي وفصول قصيرة وتقويم ومستويات تجعل العضو يعود من تلقاء نفسه</p>
+  <div class="cta"><a class="btn p" href="app/">جرب الحلقة الآن</a><a class="btn g" href="#plug">كيف تشبك مع كُن</a></div>
+</div>
+
+<section class="why"><div class="w">
+  <p class="sh">لماذا بنيناها</p>
+  <h2>المجتمع أصل لا يملكه إلا من يجمعه في بيته</h2>
+  <p>رأينا مدربين وعيادات واستوديوهات وجمعيات يبنون جمهورهم في مجموعات واتساب</p>
+  <p>الرسائل تضيع والدروس في روابط متفرقة والمواعيد في صور تنسى</p>
+  <p>ولا أحد يعرف من توقف قبل أن يغادر</p>
+  <p>بنينا حلقة لتجمع هذا كله في مكان واحد يحمل اسمك ويقيس ما يحدث فيه</p>
+</div></section>
+
+<section><div class="w">
+  <p class="sh">أين تتسرب القيمة اليوم</p>
+  <h2>أربع فجوات نراها في كل مجتمع</h2>
+  <div class="g4">
+    <div class="c leak rv"><b>قيمة تضيع في المحادثة</b><p>أفضل إجابة كتبت قبل شهر ولا أحد يجدها اليوم</p></div>
+    <div class="c leak rv"><b>دروس بلا متابعة</b><p>المحتوى موجود لكن لا أحد يعرف من أكمل ومن توقف في المنتصف</p></div>
+    <div class="c leak rv"><b>عضو يغادر بصمت</b><p>يقل حضوره أسبوعا بعد أسبوع ثم يلغي دون أن يسأله أحد</p></div>
+    <div class="c leak rv"><b>جمهور على منصة غيرك</b><p>إذا تغيرت قواعد التطبيق خسرت الوصول إلى أعضائك</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <p class="sh">ما في الحلقة</p>
+  <h2>اختر الأجزاء التي تحتاجها</h2>
+  <p class="mu" style="color:var(--mu);margin:-8px 0 18px">كلها مفعلة · اضغط على أي جزء لإزالته من طلبك</p>
+  <div class="parts" id="parts">
+    <button class="part" data-p="community"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>المجتمع</small><b>نقاش مرتب بالتصنيفات</b><p>منشورات وتعليقات وتثبيت وبحث يجد الإجابة القديمة في ثوان</p></span></button>
+    <button class="part" data-p="classroom"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>الفصول</small><b>دروس قصيرة تقيس التقدم</b><p>فيديو ونص وسؤال في نهاية الدرس وشهادة عند الإكمال</p></span></button>
+    <button class="part" data-p="calendar"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>التقويم</small><b>مواعيد بتذكير تلقائي</b><p>حضوري أو عن بعد مع تسجيل الحضور وإضافة الموعد إلى تقويم الجوال</p></span></button>
+    <button class="part" data-p="levels"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>المستويات</small><b>من الفحم إلى الماس</b><p>نقاط من تفاعل الأعضاء وإكمال الدروس ومستويات تفتح محتوى جديدا</p></span></button>
+    <button class="part" data-p="membership"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>العضويات</small><b>عضويات بالدفع المحلي</b><p>مدى وApple Pay والبطاقات مع فاتورة إلكترونية تلقائية</p></span></button>
+    <button class="part" data-p="pulse"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>نبض الحلقة</small><b>لوحة صاحب الحلقة</b><p>من نشط ومن توقف وما الذي يحرك النقاش مع تقرير كل أحد</p></span></button>
+    <button class="part" data-p="whatsapp"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>التذكير</small><b>لمسة قبل أن يغادر العضو</b><p>رسالة واتساب رسمية باسمك للعضو الذي غاب أسبوعين</p></span></button>
+    <button class="part" data-p="app"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><small>الجوال</small><b>تطبيق على الشاشة الرئيسية</b><p>يفتح من الجوال كتطبيق باسمك دون متجر تطبيقات</p></span></button>
+  </div>
+</div></section>
+
+<section id="plug"><div class="w">
+  <p class="sh">كُن تشبك</p>
+  <h2>حلقة لا تعمل وحدها</h2>
+  <div class="plug">
+    <a class="c rv" href="https://kon-guide.vercel.app"><i></i><b>دليل كُن</b><p>الدورات المصغرة في الدليل تصبح فصولا داخل الحلقة ومن يكملها يدخل مجلس أصحاب الأعمال</p></a>
+    <a class="c rv" href="https://kon-brands.vercel.app/zeena"><i></i><b>زينة</b><p>الاستوديو يعطي عضواته حلقة بين الحصص فيرتفع الحضور ويقل الإلغاء</p></a>
+    <a class="c rv" href="https://kon-brands.vercel.app/athar"><i></i><b>أثر</b><p>حلقة للمتطوعين والمتبرعين ترى من يعود ومن يحتاج شكرا</p></a>
+    <a class="c rv" href="https://kon-brands.vercel.app/diwan"><i></i><b>ديوان</b><p>ورش توعية قانونية لعملاء المكتب في حلقة خاصة تبني الثقة قبل القضية</p></a>
+    <a class="c rv" href="https://kon-sign.vercel.app"><i></i><b>توقيع كُن</b><p>اتفاقية العضوية والشروط توقع إلكترونيا عند الانضمام</p></a>
+    <a class="c rv" href="app/?t=team"><i></i><b>فريق كُن</b><p>كل موظف جديد يبدأ من حلقة الفريق · الدليل والقواعد والمواعيد في أول ثلاثين يوما</p></a>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <p class="sh">لمن صممت</p>
+  <h2>لكل من يجمع الناس حول معرفة</h2>
+  <div class="who"><span>مدربون وأكاديميات</span><span>عيادات ونواد</span><span>استوديوهات لياقة</span><span>جمعيات ومتطوعون</span><span>فرق الشركات</span><span>علامات تبني ولاء</span><span>مكاتب مهنية</span><span>فنانون وجمهورهم</span></div>
+</div></section>
+
+<section><div class="w">
+  <p class="sh">ما نقيسه</p>
+  <h2>نبدأ برقمك كما هو اليوم ونقيس عليه</h2>
+  <ul class="kpi">
+    <li>الأعضاء النشطون كل أسبوع<span>قبل <em>·</em> بعد</span></li>
+    <li>نسبة إكمال الدروس<span>قبل <em>·</em> بعد</span></li>
+    <li>الحضور الفعلي في المواعيد<span>قبل <em>·</em> بعد</span></li>
+    <li>الأعضاء الذين عادوا بعد التذكير<span>قبل <em>·</em> بعد</span></li>
+    <li>أعضاء جدد جاؤوا بدعوة عضو<span>قبل <em>·</em> بعد</span></li>
+    <li>تجديد العضويات<span>قبل <em>·</em> بعد</span></li>
+  </ul>
+</div></section>
+
+<section><div class="w">
+  <p class="sh">كيف نبدأ</p>
+  <h2>ثلاث خطوات</h2>
+  <div class="steps">
+    <div class="c rv"><b>نقرأ مجتمعك الحالي</b><p>أين يجتمع أعضاؤك اليوم وما الذي يضيع وأين يتوقفون</p></div>
+    <div class="c rv"><b>نبني حلقتك</b><p>باسمك ولونك مع أول فصلين وتقويم الشهر ونقل أعضائك بدعوة واحدة</p></div>
+    <div class="c rv"><b>نقيس معك</b><p>تقرير كل أحد ومراجعة بعد ثلاثين يوما على الأرقام نفسها</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <p class="sh">جربها بنفسك</p>
+  <h2>حلقة واحدة بثلاثة وجوه</h2>
+  <div class="demo">
+    <a href="app/?t=kon" style="background:#131e21"><span class="m" style="background:#c9a35b;color:#0d1517">كُن</span><b>حلقة كُن</b><p>مجلس أصحاب الأعمال</p><small>افتح</small></a>
+    <a href="app/?t=zeena" style="background:#f6f0ea;color:#3a2a2c"><span class="m" style="background:#b56f6f;color:#fffaf5">زينة</span><b>حلقة زينة</b><p style="color:#8a7472">عضوات استوديو بيلاتس</p><small style="color:#b56f6f">افتح</small></a>
+    <a href="app/?t=team" style="background:#102927"><span class="m" style="background:#6fc2a8;color:#0b1f1e">كُن</span><b>حلقة الفريق</b><p>تهيئة فريق كُن</p><small style="color:#6fc2a8">افتح</small></a>
+  </div>
+</div></section>
+
+<section class="val"><div class="w">
+  <h2>القيمة تحددها أنت</h2>
+  <p>نبني حلقتك ونقيس معك ثم تقرر قيمتها بعد أن ترى النتيجة</p>
+  <div class="cta"><a class="btn p" id="send" href="https://kon-unlimited.com?solution=halqa">أرسل اختياري</a><a class="btn g" href="app/">افتح الحلقة</a></div>
+</div></section>
+</main>
+<footer><div class="w">كُن × حلقة</div></footer>
+<script>
+(function(){
+var parts=[].slice.call(document.querySelectorAll('.part')),send=document.getElementById('send');
+function upd(){var on=parts.filter(function(p){return !p.classList.contains('off')}).map(function(p){return p.dataset.p});send.href='https://kon-unlimited.com?solution=halqa&parts='+on.join(',')}
+parts.forEach(function(p){p.setAttribute('aria-pressed','true');p.addEventListener('click',function(){p.classList.toggle('off');p.setAttribute('aria-pressed',!p.classList.contains('off'));upd()})});upd();
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+var s=document.createElement('script');s.src='kon3d.js';s.async=true;document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
