@@ -1318,3 +1318,73 @@ body { font-size: var(--t-sm); }
     radial-gradient(50rem 40rem at 50% 118%, rgb(197 165 101 / 0.06), transparent 60%),
     linear-gradient(180deg, transparent 50%, rgb(0 7 5 / 0.6));
 }
+
+/* =====================================================================================
+   Royal (khalid 2026-12-22 21:06Z: "enhance the 3 versions fully, more responsive and
+   optimized, timeless and vintage ROYAL"). One classical display face, engraved hairline
+   details, a type scale that grows with the screen. Structure and copy unchanged.
+   ===================================================================================== */
+/* --- a classical naskh for every Arabic title; body text stays the clean sans --- */
+:root[lang='ar'] { --f-d: var(--f-royal, 'KON Naskh'), 'Zain', 'IBM Plex Sans Arabic', Tahoma, serif; }
+:root[lang='ar'] :is(.h-hero h1, .h-head h2, h1.ttl, .ttl) { font-weight: 400; line-height: 1.5; }
+:root[lang='ar'] :is(.h-rows h3, .h-doors a) { font-weight: 400; }
+
+/* --- the whole scale grows on large screens instead of leaving the page small in the middle --- */
+@media (min-width: 1500px) { html { font-size: clamp(16px, 0.5vw + 8.5px, 21px); } }
+
+/* --- an engraved frame around the window, as on a certificate or a book plate --- */
+@media (min-width: 900px) and (min-height: 600px) {
+  .jr::before, .jr::after { content: ''; position: fixed; pointer-events: none; z-index: 29; }
+  .jr::before { inset: 0.62rem; border: 1px solid rgb(var(--gold-rgb) / 0.2); }
+  .jr::after { inset: 0.92rem; border: 1px solid rgb(var(--gold-rgb) / 0.08); }
+}
+
+/* --- section openers: a fading gold rule with a lozenge at its heart --- */
+.h-sec { position: relative; }
+.h-sec::before { content: ''; position: absolute; inset-block-start: calc(var(--sec) * 0.382); left: 50%; width: min(38.2%, 20rem); height: 0.62rem; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgb(var(--gold-rgb) / 0.55) 30% 70%, transparent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8 9.2 5 5 9.2 .8 5Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 0.62rem 0.62rem no-repeat,
+    linear-gradient(90deg, #000 calc(50% - 0.9rem), transparent 0 calc(50% + 0.9rem), #000 0) center / 100% 1px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8 9.2 5 5 9.2 .8 5Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 0.62rem 0.62rem no-repeat,
+    linear-gradient(90deg, #000 calc(50% - 0.9rem), transparent 0 calc(50% + 0.9rem), #000 0) center / 100% 1px no-repeat; }
+.h-sec { padding-block-start: calc(var(--sec) * 1.15); }
+
+/* --- labels: small, wide, with a short rule, like a chapter heading in an old book --- */
+.h-k { display: inline-flex; align-items: center; gap: var(--s2); }
+.h-k::before { content: ''; width: var(--s4); height: 1px; background: currentColor; opacity: 0.6; }
+
+/* --- the primary action: ivory seal with an engraved outer ring --- */
+.btn.is-solid { outline: 1px solid rgb(var(--gold-rgb) / 0.45); outline-offset: 4px; transition: outline-offset 0.6s var(--e), background-color 0.5s var(--e), border-color 0.5s; }
+.btn.is-solid:hover:not(:disabled) { outline-offset: 6px; }
+.btn.is-solid:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; }
+
+/* --- panels: a double hairline, the inner one in gold --- */
+.ob { position: relative; border-radius: 3px; }
+.ob::after { content: ''; position: absolute; inset: 0.4rem; border: 1px solid rgb(var(--gold-rgb) / 0.14); border-radius: 2px; pointer-events: none; }
+
+/* --- numbers of record: ruled above and below in gold --- */
+.h-proof ul { border-block-color: rgb(var(--gold-rgb) / 0.28); }
+
+/* --- responsive: tablets get the two-column reading layout, small phones keep their margins,
+       phones held sideways do not lose the first screen, notched phones keep clear edges --- */
+@media (min-width: 700px) and (max-width: 820px) {
+  .h-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); gap: var(--s4); }
+  .h-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-hero .wrap { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); }
+  .h-hero { align-items: center; }
+}
+@media (max-width: 359px) { :root { --pad: 1.05rem; } .h-cta { flex-wrap: wrap; } .h-proof b { font-size: var(--t-1); } }
+@media (max-height: 520px) and (orientation: landscape) { .h-hero { min-height: 0; padding-block-start: var(--s6); } }
+.jh { padding-inline: max(var(--pad), env(safe-area-inset-left)) max(var(--pad), env(safe-area-inset-right)); padding-block-start: max(0.9rem, env(safe-area-inset-top)); }
+.jf { padding-block-end: max(var(--s4), env(safe-area-inset-bottom)); }
+@media (hover: none) { .h-proof a:hover { background: none; } .h-doors a:hover { padding-inline-start: 0; } }
+@media (max-width: 820px) { :root[lang='ar'] .h-head h2 { font-size: min(6.3vw, 1.7rem); } :root[lang='ar'] .h-hero h1 { font-size: min(10.6vw, 2.7rem); } }
+.h-split .h-head h2 { font-size: clamp(var(--t-1), 2.05vw, 1.9rem); }
+@media (min-width: 900px) and (min-height: 600px) {
+  .jr::before { border-color: rgb(var(--gold-rgb) / 0.3); }
+  .jr::after { border-color: rgb(var(--gold-rgb) / 0.12); }
+}
+/* the closing mark: still, solid, old gold. A seal does not shimmer */
+.jf-mark, :root[data-theme='dark'] .jf-mark { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--gold-hi); animation: none; filter: none; font-size: var(--t-4); line-height: 1.6; }
+.jf-mark::after { content: ''; display: block; width: var(--s5); height: 1px; margin: var(--s2) auto 0; background: rgb(var(--gold-rgb) / 0.5); }
+.h-head h2 .l, .h-hero h1 .l, .ttl .ln { text-wrap: balance; }
