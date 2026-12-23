@@ -24,7 +24,8 @@ export default function handler(req, res) {
   if (f == null) { res.statusCode = 404; return res.end('Not found') }
   res.setHeader('Content-Type', TYPES[p.split('.').pop()] || 'text/plain; charset=utf-8')
   // Entry to the code-locked contracts section (served from «توقيع كُن» through /contracts)
-  if (p === 'index.html') return res.end(f + CONTRACTS_BTN)
+  if (p === 'index.html') return res.end(f + CONTRACTS_BTN + ACADEMY_BTN)
   res.end(f)
 }
+const ACADEMY_BTN = '<a href="/academy/" id="kon-academy-btn" title="أكاديمية كُن: رحلة ٢٤ ساعة وملفات الفريق" style="position:fixed;left:14px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9999;display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:14px;background:#0E1A1C;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);border:1px solid rgba(184,150,90,.5)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8965A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20"/></svg>الأكاديمية</a>'
 const CONTRACTS_BTN = '<a href="/contracts" id="kon-contracts-btn" title="قسم العقود (برمز)" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:14px;background:#0E1A1C;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);border:1px solid rgba(184,150,90,.5)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8965A" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>العقود</a>'

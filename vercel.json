@@ -15,6 +15,14 @@
   },
   "rewrites": [
     {
+      "source": "/academy/",
+      "destination": "https://kon-academy.vercel.app/"
+    },
+    {
+      "source": "/academy/:path*",
+      "destination": "https://kon-academy.vercel.app/:path*"
+    },
+    {
       "source": "/contracts",
       "destination": "https://kon-sign.vercel.app/vault/"
     },
@@ -52,6 +60,13 @@
           "value": "same-origin"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/academy",
+      "destination": "/academy/",
+      "permanent": false
     }
   ]
 }
