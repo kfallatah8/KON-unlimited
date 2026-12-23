@@ -267,6 +267,9 @@ function Team({ c }: { c: Copy }) {
       <ul className="team">
         {t.members.map((m, i) => (
           <li key={i} data-r style={{ ['--i' as string]: i % 4 }}>
+            <span className={'team-ph' + (m.photo ? ' has-photo' : '')} aria-hidden={m.photo ? undefined : true}>
+              {m.photo ? <img src={m.photo} alt={m.name} width={480} height={600} loading="lazy" decoding="async" /> : <b>{m.name.trim()[0]}</b>}
+            </span>
             <p className="team-r">{m.role}</p>
             <h3>{m.name}</h3>
             <p className="team-b">{m.b}</p>
