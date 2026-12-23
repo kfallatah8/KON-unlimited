@@ -52,7 +52,7 @@ export interface Copy {
   }
   trust: { q: string; title: string[]; lede: string; rows: { k: string; b: string }[] }
   team: {
-    q: string; title: string[]; lede: string; members: { name: string; role: string; b: string }[]
+    q: string; title: string[]; lede: string; members: { name: string; role: string; b: string; photo?: string }[]
     behind: string; talentK: string; talentT: string; talentB: string; talentGo: string
   }
   partner: {
@@ -341,7 +341,7 @@ const ar: Copy = {
     lede: 'نرى معك ما يصعب أن يظهر وأنت داخله',
     members: [
       { name: 'فهد الشريف', role: 'العقار', b: 'أكثر من 20 سنة  دراسات أفضل استخدام والمبيعات والتسويق العقاري' },
-      { name: 'موسى البرناوي', role: 'الضيافة والسياحة', b: 'تشغيل المنتجعات والفنادق والاستثمار الفندقي' },
+      { name: 'موسى البرناوي', role: 'الضيافة والسياحة', b: 'تشغيل المنتجعات والفنادق والاستثمار الفندقي', photo: '/team/mousa.webp' },
       { name: 'عمار تكر', role: 'التشغيل', b: 'مدير عمليات  رفع الكفاءة والتطوير' },
       { name: 'يحيى ربيع', role: 'التجزئة', b: 'قطاع التجزئة ونماذج الأعمال' },
       { name: 'عبدالرحمن بيلدر', role: 'التقنية', b: 'الذكاء الاصطناعي والأتمتة والأنظمة الداخلية' },
@@ -682,7 +682,7 @@ const en: Copy = {
     lede: 'We see with you what is hard to see from inside',
     members: [
       { name: 'Fahad Al-Sharif', role: 'Real estate', b: '20+ years. Highest and best use studies, real estate sales and marketing' },
-      { name: 'Mousa Al-Barnawi', role: 'Hospitality and tourism', b: 'Resort and hotel operations, hotel investment' },
+      { name: 'Mousa Al-Barnawi', role: 'Hospitality and tourism', b: 'Resort and hotel operations, hotel investment', photo: '/team/mousa.webp' },
       { name: 'Ammar Takar', role: 'Operations', b: 'Operations manager. Efficiency and development' },
       { name: 'Yahya Rabie', role: 'Retail', b: 'Retail and business models' },
       { name: 'Abdulrahman Builder', role: 'Technology', b: 'AI, automation and internal systems' },
