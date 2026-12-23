@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1a1b">
+<title>تُرجمان كُن · خطة الخدمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1a1b; --deep:#0f2526; --panel:#132e2f; --line:#24484a;
+  --teal:#2f7c78; --ivory:#ece6d8; --muted:#a9b6b0; --brass:#b89a5e; --red:#b5654f;
+  --w:min(1040px, 92vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--ivory);font:400 16.5px/1.85 "IBM Plex Sans Arabic",system-ui,sans-serif;}
+a{color:var(--brass)}
+.wrap{width:var(--w);margin-inline:auto}
+h1,h2,h3{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.35}
+h2{font-size:clamp(1.55rem,4.2vw,2.15rem);margin-bottom:.4rem}
+h3{font-size:1.16rem;margin-bottom:.3rem}
+p{color:var(--ivory)}
+.muted{color:var(--muted)}
+.kicker{font-size:.78rem;letter-spacing:.12em;color:var(--brass);text-transform:uppercase;margin-bottom:.6rem;display:block}
+header.hero{min-height:88vh;min-height:86svh;display:flex;align-items:flex-end;padding:14vh 0 9vh;
+  background:radial-gradient(ellipse 80% 60% at 70% 20%,#163638 0%,transparent 70%),var(--ink);border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.3rem,8vw,4.6rem);letter-spacing:-.01em}
+.hero .lead{font-size:clamp(1.08rem,2.6vw,1.35rem);max-width:40ch;margin-top:1rem;color:var(--ivory)}
+.hero .meta{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;font-size:.85rem;color:var(--muted)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(11,26,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:1.3rem;overflow-x:auto;padding:.75rem 0;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:.88rem}
+nav.toc a:hover{color:var(--ivory)}
+section{padding:12vh 0 4vh;scroll-margin-top:52px}
+.intro{max-width:62ch;margin-bottom:2.2rem}
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.cell{background:var(--deep);padding:1.5rem 1.4rem}
+.cell .n{font-family:"Noto Naskh Arabic",serif;color:var(--brass);font-size:.95rem;display:block;margin-bottom:.35rem}
+.cell p{font-size:.95rem;color:var(--muted)}
+.cell p b{color:var(--ivory);font-weight:500}
+.quote{font-family:"Noto Naskh Arabic",serif;font-size:clamp(1.3rem,3.6vw,1.9rem);line-height:1.6;max-width:30ch;border-right:2px solid var(--brass);padding-right:1.2rem;margin:2rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.85rem .7rem;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--brass);font-weight:500;font-size:.82rem}
+td{color:var(--muted)} td b{color:var(--ivory);font-weight:500}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--deep)}
+.stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stage .cell h3 small{display:block;font-family:"IBM Plex Sans Arabic";font-weight:400;font-size:.8rem;color:var(--brass);margin-top:.2rem}
+ul.clean{list-style:none}
+ul.clean li{padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+ul.clean li b{color:var(--ivory);font-weight:500}
+ul.clean li:last-child{border:0}
+.tag{display:inline-block;font-size:.72rem;padding:.1rem .55rem;border:1px solid var(--line);color:var(--brass);margin-inline-start:.4rem;vertical-align:middle}
+.tag.red{color:var(--red);border-color:#5a3329}
+.note{border:1px solid var(--line);background:var(--panel);padding:1.2rem 1.3rem;font-size:.93rem;color:var(--muted);margin-top:1.6rem}
+.note b{color:var(--ivory);font-weight:500}
+/* x-ray tool */
+.xray{border:1px solid var(--line);background:var(--deep);padding:1.4rem}
+.q{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.q:last-of-type{border:0}
+.q span{flex:1}
+.seg{display:flex;border:1px solid var(--line);flex-shrink:0}
+.seg button{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;padding:.35rem .8rem;cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}
+.result{margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--brass)}
+.bar{height:6px;background:var(--line);margin:.6rem 0 1rem}
+.bar i{display:block;height:100%;background:var(--brass);width:0;transition:width .5s}
+.result h3{font-size:1.3rem}
+.lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.lenses div{background:var(--deep);padding:1.1rem 1rem}
+.lenses b{font-family:"Noto Naskh Arabic",serif;font-size:1.15rem;display:block}
+.lenses span{font-size:.85rem;color:var(--muted)}
+.timeline{border-right:1px solid var(--line);padding-right:1.4rem}
+.timeline > div{position:relative;padding-bottom:1.6rem}
+.timeline > div::before{content:"";position:absolute;right:-1.72rem;top:.6rem;width:9px;height:9px;background:var(--brass)}
+footer{padding:10vh 0 8vh;border-top:1px solid var(--line);margin-top:10vh;color:var(--muted);font-size:.85rem}
+.slogan{font-family:Georgia,serif;font-style:italic;color:var(--ivory);font-size:1.05rem;direction:ltr;text-align:right;margin-bottom:.8rem}
+@media (max-width:560px){ .q{flex-direction:column;align-items:flex-start;gap:.5rem} th,td{padding:.7rem .5rem}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">خطة خدمة جديدة · داخلية للفريق · ٢٣ ديسمبر ٢٠٢٦</span>
+    <h1>تُرجمان كُن</h1>
+    <p class="lead">نجلس في صفك من الطاولة قبل الاجتماع وأثناءه وبعده حتى لا يضيع منك شيء بين اللغة والثقافة والأرقام والعقد</p>
+    <div class="meta"><span>B2B و B2C</span><span>الدفع حسب القيمة</span><span>الاسم مقترح وينتظر اعتمادك</span></div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#why">الفكرة</a><a href="#gaps">الفجوات السبع</a><a href="#who">لمن</a><a href="#offer">الخدمات</a><a href="#new">الابتكارات</a><a href="#xray">أشعة الصفقة</a><a href="#method">المنهج</a><a href="#plug">كُن تشبك</a><a href="#law">الحدود النظامية</a><a href="#ops">التشغيل</a><a href="#value">القيمة والقبول</a><a href="#gtm">أول ٩٠ يوم</a><a href="#kpi">المؤشرات</a><a href="#risk">محامي الشيطان</a><a href="#decide">قراراتك</a>
+</div></nav>
+
+<main>
+
+<section id="why"><div class="wrap">
+  <span class="kicker">الفكرة</span>
+  <h2>المترجم ينقل الكلمات · التُرجمان ينقل النية</h2>
+  <div class="intro">
+    <p>في التاريخ كان «التُرجمان» هو من يقف بين التجار والسفراء ويحمل الكلام والعرف والمصلحة معا · لم يكن ناقل كلمات بل كان شريكا في نجاح الصفقة</p>
+    <p class="muted" style="margin-top:.8rem">أغلب الصفقات لا تخسر بسبب السعر · تخسر بسبب معلومة ناقصة أو جملة فهمت خطأ أو بند لم يقرأ أو وعد قيل في الاجتماع ولم يكتب · هذه الخدمة تبيع شيئا واحدا: أن تدخل الطاولة وأنت ترى كل شيء</p>
+  </div>
+  <p class="quote">«لا تدخل أي طاولة وحدك»</p>
+  <div class="grid g3">
+    <div class="cell"><span class="n">ما نبيعه</span><p><b>الوضوح والثقة على الطاولة</b> · لا ساعات ترجمة ولا عدد صفحات</p></div>
+    <div class="cell"><span class="n">لماذا كُن تحديدا</span><p>خلفية خالد في <b>علم النفس وتحليل السلوك وأنماط الشخصية</b> وأكثر من ٤٢٠٠ ساعة استشارية · هذا ما لا يملكه مكتب ترجمة ولا مكتب محاماة</p></div>
+    <div class="cell"><span class="n">النتيجة التي نقيسها</span><p>صفقة أوضح · بنود أقل خطرا · وعود مكتوبة · قرار أسرع · علاقة باقية بعد التوقيع</p></div>
+  </div>
+</div></section>
+
+<section id="gaps"><div class="wrap">
+  <span class="kicker">المشكلة</span>
+  <h2>الفجوات السبع التي تضيع فيها الصفقات</h2>
+  <p class="intro muted">كل فجوة تقابلها عدسة في منهجنا وخدمة تغلقها</p>
+  <div class="grid g2">
+    <div class="cell"><span class="n">١ · اللغة</span><p><b>الكلمة الصحيحة بمعنى خاطئ</b> · مثل «نعم» عند الصيني التي تعني «سمعتك» لا «موافق» · ومصطلحات مالية تترجم حرفيا فتغير الالتزام</p></div>
+    <div class="cell"><span class="n">٢ · الثقافة</span><p><b>عرف لم يحترم</b> · توقيت الكلام عن المال · من يتكلم أولا · معنى الضيافة · ما يعد إهانة صامتة عند الطرف الآخر</p></div>
+    <div class="cell"><span class="n">٣ · المعلومة الناقصة</span><p><b>لا تعرف من أمامك</b> · ملكيته وسمعته وقضاياه وصفقاته السابقة ومن يملك القرار فعلا عنده</p></div>
+    <div class="cell"><span class="n">٤ · الأرقام</span><p><b>عرض يبدو جيدا وهو ليس كذلك</b> · عائد محسوب على افتراضات مخفية · عملة · ضريبة · مدة استرداد · تكلفة خروج</p></div>
+    <div class="cell"><span class="n">٥ · العقد</span><p><b>بند صغير بثمن كبير</b> · حصرية مفتوحة · تجديد تلقائي · قانون أجنبي · تحكيم مكلف · نسخة إنجليزية تخالف العربية</p></div>
+    <div class="cell"><span class="n">٦ · القوة والنفس</span><p><b>من يفاوض من</b> · ضغط الوقت المصطنع · الاستعجال · المجاملة على حساب المصلحة · قراءة شخصية الطرف الآخر</p></div>
+    <div class="cell"><span class="n">٧ · ما بعد الاجتماع</span><p><b>الوعود تتبخر</b> · لا محضر · لا متابعة · كل طرف يتذكر الاجتماع بطريقته · الصفقة تموت بهدوء خلال أسبوعين</p></div>
+    <div class="cell" style="background:var(--panel)"><span class="n">الخلاصة</span><p>مكتب الترجمة يغلق الفجوة الأولى فقط · المحامي يغلق الخامسة فقط · <b>كُن تغلق السبع وتشبكها ببعض</b></p></div>
+  </div>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <span class="kicker">العملاء</span>
+  <h2>لمن هذه الخدمة</h2>
+  <p class="intro muted">الشرط المشترك: عنده لحظة مهمة قادمة · اجتماع أو صفقة أو استثمار أو توقيع · والخطأ فيها مكلف</p>
+  <div class="tablewrap"><table>
+    <tr><th>الشريحة</th><th>لحظة الألم</th><th>ما يشتريه فعلا</th></tr>
+    <tr><td><b>شركات أجنبية تدخل السوق السعودي</b></td><td>اجتماع مع جهة حكومية أو شريك محلي أو مطور · لا يفهم العرف ولا من يقرر</td><td>دليل ثقافي وتجهيز الاجتماع وحضور على الطاولة وشبكة علاقات حقيقية</td></tr>
+    <tr><td><b>شركات سعودية مع موردين أو شركاء أجانب</b></td><td>صفقة مع مصنع صيني أو شريك تركي أو إندونيسي · عقد بالإنجليزية</td><td>تفاوض بلغتين وقراءة العقد وحماية الحصرية والدفع</td></tr>
+    <tr><td><b>شركات عائلية وملاك أمام صندوق أو مستثمر</b></td><td>عرض استحواذ أو شراكة أو تمويل · لغة الصناديق غريبة عليهم</td><td>ترجمة لغة المال إلى لغة الملاك وفحص العرض بمعايير «حصانة كُن»</td></tr>
+    <tr><td><b>مطورون عقاريون وصناديق</b></td><td>جولة مستثمرين أو شريك خليجي أو أجنبي</td><td>تجهيز العرض وتحويله لكل ثقافة مستثمر وإدارة المتابعة</td></tr>
+    <tr><td><b>رواد أعمال ومنشآت ناشئة</b></td><td>جولة استثمار · اتفاقية شركاء · امتياز تجاري · أول عقد كبير</td><td>رفيق توقيع يشرح لهم ما يوقعون عليه بلغة بسيطة</td></tr>
+    <tr><td><b>أفراد</b> <span class="tag">B2C</span></td><td>شراء على الخارطة · شراكة مع صديق · عقد إيجار تجاري · عقد فنان أو مؤثر</td><td>جلسة واحدة قبل التوقيع تحميه من بند لا يفهمه</td></tr>
+    <tr><td><b>مستثمرون ومقيمون أجانب أفراد</b> <span class="tag">B2C</span></td><td>تأسيس نشاط أو شراء عقار بعد نظام تملك غير السعوديين</td><td>مرافقة من أول سؤال حتى التوقيع · مربوطة بـ«دليل كُن» للأجانب</td></tr>
+    <tr><td><b>جهات حكومية وغير ربحية</b></td><td>وفد أجنبي · مذكرة تفاهم دولية · شراكة مع منظمة</td><td>تُرجمان وفود وصياغة محاضر وتتبع الالتزامات</td></tr>
+  </table></div>
+</div></section>
+
+<section id="offer"><div class="wrap">
+  <span class="kicker">الخدمات</span>
+  <h2>أربع مراحل حول الطاولة · وثلاث صيغ للعلاقة</h2>
+  <p class="intro muted">كل مرحلة تباع وحدها أو ضمن رحلة كاملة · المدخل الطبيعي هو المرحلة الأولى لأنها أسرع قرار وأوضح قيمة</p>
+  <div class="stage">
+    <div class="cell"><h3>قبل الطاولة<small>Pre-Table Brief · خلال ٤٨ ساعة</small></h3>
+      <ul class="clean">
+        <li><b>ملف الطرف الآخر</b> · ملكية وسمعة وقضايا وصفقات وصاحب القرار الحقيقي</li>
+        <li><b>قراءة شخصية</b> المفاوض من ظهوره العام وطريقة كلامه</li>
+        <li><b>موجز ثقافي</b> بما يفعل وما يتجنب</li>
+        <li><b>خريطة المصالح</b> ما يريده هو وما تريده أنت وأين يلتقيان</li>
+        <li><b>أسئلة يجب أن تسألها</b> وخطوطك الحمراء وبديلك إن لم تتم الصفقة</li>
+        <li><b>بروفة تفاوض</b> نلعب فيها دور الطرف الآخر</li>
+      </ul></div>
+    <div class="cell"><h3>على الطاولة<small>At the Table · حضوري أو عن بعد</small></h3>
+      <ul class="clean">
+        <li><b>تُرجمان استراتيجي</b> ينقل المعنى والنبرة لا الكلمات فقط</li>
+        <li><b>قناة صامتة</b> رسائل لحظية لك أثناء الاجتماع: انتبه · اسأل الآن · لا توافق بعد</li>
+        <li><b>تدوين مزدوج</b> بلغتين مع رصد كل وعد ورقم</li>
+        <li><b>إدارة الإيقاع</b> متى نطلب استراحة ومتى نؤجل القرار</li>
+      </ul></div>
+    <div class="cell"><h3>ما بين السطور<small>Contract Reading</small></h3>
+      <ul class="clean">
+        <li><b>قراءة تجارية</b> بلغة بسيطة: ماذا يكلفك كل بند ومتى</li>
+        <li><b>البنود الناقصة</b> التي يجب أن تطلبها</li>
+        <li><b>مقارنة النسختين</b> العربية والأجنبية سطرا بسطر</li>
+        <li><b>رأي قانوني موقع</b> من المحامي الشريك <span class="tag">شريك مرخص</span></li>
+        <li><b>ترجمة معتمدة</b> من مكتب مرخص <span class="tag">شريك مرخص</span></li>
+      </ul></div>
+    <div class="cell"><h3>بعد الطاولة<small>After · خلال ٢٤ ساعة</small></h3>
+      <ul class="clean">
+        <li><b>محضر بلغتين</b> يرسل للطرفين ليصبح هو الذاكرة الرسمية</li>
+        <li><b>سجل الوعود</b> من وعد بماذا ومتى مع تذكير تلقائي</li>
+        <li><b>رسائل متابعة</b> جاهزة بثقافة الطرف الآخر</li>
+        <li><b>توقيع إلكتروني</b> لمذكرة التفاهم عبر «توقيع كُن»</li>
+      </ul></div>
+  </div>
+
+  <h3 style="margin-top:3rem">صيغ العلاقة</h3>
+  <div class="grid g3" style="margin-top:.8rem">
+    <div class="cell"><span class="n">جلسة واحدة</span><p><b>رفيق التوقيع</b> للأفراد ورواد الأعمال · ساعة قبل التوقيع تشرح كل بند وما يجب تغييره</p></div>
+    <div class="cell"><span class="n">صفقة كاملة</span><p><b>رحلة الطاولة</b> من أول اجتماع حتى التوقيع والتنفيذ الأول · فريق ثابت يعرف القصة كاملة</p></div>
+    <div class="cell"><span class="n">مكتب دائم</span><p><b>مكتب الصفقات</b> للشركات ذات التعاملات الدولية المستمرة · تُرجمان تحت الطلب وذاكرة كاملة لكل الشركاء</p></div>
+  </div>
+  <div class="note"><b>تدريب مكمل:</b> «مدرسة الطاولة» ورش للفرق عن التفاوض بين الثقافات وقراءة الشخصيات وكتابة المحاضر · تبنى من الحالات الحقيقية بعد إزالة الأسماء · وتغذي «أكاديمية كُن» و«حلقة»</div>
+</div></section>
+
+<section id="new"><div class="wrap">
+  <span class="kicker">ما لا يقدمه غيرنا</span>
+  <h2>عشرة ابتكارات تجعل الخدمة صعبة التقليد</h2>
+  <div class="grid g2">
+    <div class="cell"><span class="n">أشعة الصفقة</span><p>تقييم سريع من ١٢ سؤالا يكشف أين تقف صفقتك في الفجوات السبع · <b>أداة مجانية تجلب العملاء</b> وتجربتها في هذه الصفحة</p></div>
+    <div class="cell"><span class="n">المفاوض الظل</span><p>خبير من كُن يتابع الاجتماع عن بعد ويرسل لك إشارات لحظية دون أن يعلم الطرف الآخر بوجوده · <b>مع احترام شرط الإفصاح إن طلبه الطرف الآخر</b></p></div>
+    <div class="cell"><span class="n">ثمن البند</span><p>حاسبة تحول كل بند خطر إلى رقم: كم ستدفع لو حدث السيناريو الأسوأ · <b>العميل يرى الخطر بالريال لا بالكلمات</b></p></div>
+    <div class="cell"><span class="n">سجل الوعود</span><p>كل ما قيل في الاجتماع يتحول إلى قائمة التزامات بأسماء وتواريخ · يرسل للطرفين · <b>يحول الكلام إلى ذاكرة مشتركة</b></p></div>
+    <div class="cell"><span class="n">قاموس العميل</span><p>معجم خاص لكل عميل بمصطلحاته وأسماء منتجاته بكل لغة · يتراكم مع كل اجتماع · <b>يصعب على العميل تركنا</b></p></div>
+    <div class="cell"><span class="n">جواز الثقافة</span><p>بطاقة من صفحة واحدة لكل جنسية يتعامل معها العميل: التحية · المال · الوقت · الرفض · الهدايا · <b>تحدث باستمرار</b></p></div>
+    <div class="cell"><span class="n">ما قبل الفشل</span><p>جلسة نفترض فيها أن الصفقة فشلت بعد سنة ونسأل لماذا · ثم نغلق الأسباب قبل التوقيع</p></div>
+    <div class="cell"><span class="n">بصمة الشخصية</span><p>قراءة نمط شخصية المفاوض المقابل وأفضل طريقة لعرض الفكرة عليه · <b>هنا تظهر خبرة خالد النفسية</b></p></div>
+    <div class="cell"><span class="n">الطاولة المعكوسة</span><p>نفس الخدمة لمن يستقبل وفدا أجنبيا في مكتبه: ترتيب الجلسة والضيافة والهدية والعرض بثقافة الضيف</p></div>
+    <div class="cell"><span class="n">شبكة المواهب اللغوية</span><p>مترجمون ومتحدثون بلغات نادرة من «حاضنة كُن للمواهب» · طلاب ومقيمون بمواهب مدفونة · <b>تكلفة أقل وجودة أعلى وأثر اجتماعي</b></p></div>
+  </div>
+</div></section>
+
+<section id="xray"><div class="wrap">
+  <span class="kicker">أداة</span>
+  <h2>أشعة الصفقة</h2>
+  <p class="intro muted">هذه نسخة أولى من الأداة المجانية التي تفتح الحوار مع العميل · أجب عن صفقة حقيقية قادمة</p>
+  <div class="xray" id="xr"></div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <span class="kicker">المنهج</span>
+  <h2>ميزان الطاولة · سبع عدسات</h2>
+  <p class="intro muted">كل صفقة تقرأ بالعدسات السبع قبل الاجتماع وبعده · وكل عدسة لها مالك في الفريق ومخرج مكتوب</p>
+  <div class="lenses">
+    <div><b>اللسان</b><span>ماذا قيل وماذا قصد</span></div>
+    <div><b>العرف</b><span>ما المتوقع وما الممنوع</span></div>
+    <div><b>المعلومة</b><span>من أمامنا فعلا</span></div>
+    <div><b>الرقم</b><span>هل العرض جيد بعد كل الافتراضات</span></div>
+    <div><b>البند</b><span>ماذا يكلف كل سطر</span></div>
+    <div><b>النفس</b><span>من يقرر وكيف يفكر</span></div>
+    <div><b>التوقيت</b><span>لماذا الآن ومتى نتحرك</span></div>
+  </div>
+  <div class="grid g3" style="margin-top:2rem">
+    <div class="cell"><span class="n">الخطوة ١</span><p><b>الاستماع</b> · ماذا تريد من هذه الطاولة ولماذا الآن</p></div>
+    <div class="cell"><span class="n">الخطوة ٢</span><p><b>الكشف</b> · ملف الطرف الآخر والعدسات السبع</p></div>
+    <div class="cell"><span class="n">الخطوة ٣</span><p><b>التجهيز</b> · الخطة والأسئلة والبروفة</p></div>
+    <div class="cell"><span class="n">الخطوة ٤</span><p><b>الحضور</b> · التُرجمان والقناة الصامتة والتدوين</p></div>
+    <div class="cell"><span class="n">الخطوة ٥</span><p><b>التثبيت</b> · المحضر وسجل الوعود والعقد</p></div>
+    <div class="cell"><span class="n">الخطوة ٦</span><p><b>القياس</b> · ماذا تحقق فعلا وكم يساوي · ثم يحدد العميل قيمة عملنا</p></div>
+  </div>
+</div></section>
+
+<section id="plug"><div class="wrap">
+  <span class="kicker">كُن تشبك</span>
+  <h2>كيف تتصل الخدمة ببقية كُن</h2>
+  <p class="intro muted">الخدمة ليست جزيرة · هي الباب الذي يدخل منه العميل إلى بقية منظومة كُن · وكل طاولة تفتح فرصة جديدة</p>
+  <div class="tablewrap"><table>
+    <tr><th>ما نشبكه</th><th>كيف</th></tr>
+    <tr><td><b>حصانة كُن</b></td><td>كل فرصة استثمار على الطاولة تمر بالحصانات السبع قبل أن يقول العميل نعم</td></tr>
+    <tr><td><b>توقيع كُن</b></td><td>مذكرات التفاهم والمحاضر توقع إلكترونيا وتختم وتتحقق</td></tr>
+    <tr><td><b>مكتبة عقود كُن</b></td><td>نقطة البداية لصياغة بديلة حين يكون عقد الطرف الآخر ضعيفا · بمراجعة المحامي</td></tr>
+    <tr><td><b>ديوان كُن</b> ومكاتب المحاماة</td><td>المحامي الشريك يوقع الرأي القانوني · ونحن نجلب له عملاء جاهزين · مكسب للطرفين</td></tr>
+    <tr><td><b>متعهد</b> وحلول الضمان</td><td>حين تكون الثقة ضعيفة بين الطرفين نقترح دفعا عبر حساب ضمان</td></tr>
+    <tr><td><b>DigetPay</b></td><td>تحصيل أتعاب الخدمة وخصوصا للعملاء الأجانب</td></tr>
+    <tr><td><b>دليل كُن</b> للأجانب</td><td>محتوى مجاني يجذب المستثمر الأجنبي ثم يحوله إلى عميل مرافقة</td></tr>
+    <tr><td><b>حاضنة كُن للمواهب</b></td><td>مصدر التراجمة والمتحدثين بلغات نادرة · ومسار مهني لهم</td></tr>
+    <tr><td><b>مِحفظة كُن</b> و<b>مشاريع ٨٨</b></td><td>المستثمر الذي جهزناه لطاولة يرى فرص كُن الأخرى · والمشروع الذي يحتاج مستثمرا أجنبيا يجد تُرجمانه</td></tr>
+    <tr><td><b>كُن نفسها</b></td><td>أول عميل هو كُن: صفقة «هولو كُن» مع المصنع الصيني وشراكة Telkomsel وشراكات الفنانين · نجرب المنهج على أنفسنا ثم نبيعه</td></tr>
+  </table></div>
+</div></section>
+
+<section id="law"><div class="wrap">
+  <span class="kicker">الحدود النظامية</span>
+  <h2>ما نفعله وما يفعله شريك مرخص</h2>
+  <p class="intro muted">هذه الحدود هي ما يجعل الخدمة مستدامة وموثوقة · والوضوح فيها نقطة بيع لا نقطة ضعف</p>
+  <div class="grid g2">
+    <div class="cell"><span class="n">الاستشارة القانونية مهنة منظمة</span><p>نظام المحاماة السعودي يعد تقديم الاستشارات القانونية من أعمال المحاماة ويشترط القيد في وزارة العدل · لذلك <b>كُن تقدم قراءة تجارية للعقد</b> ولا تقدم رأيا قانونيا · والرأي القانوني يصدر ويوقع من محام مرخص شريك</p></div>
+    <div class="cell"><span class="n">الترجمة المعتمدة مهنة مرخصة</span><p>مكاتب الترجمة تحتاج ترخيصا من وزارة التجارة · وتأسيس الشركات الأجنبية يحتاج ترجمة عربية معتمدة · لذلك <b>الترجمة الرسمية للوثائق عبر مكتب شريك مرخص</b> · وكُن تقدم الترجمة الشفهية والاستراتيجية في الاجتماعات</p></div>
+    <div class="cell"><span class="n">تعارض المصالح</span><p><b>لا نخدم طرفين في نفس الصفقة</b> إلا بموافقة مكتوبة من الطرفين وبدور محايد معلن · فحص التعارض قبل قبول أي طلب</p></div>
+    <div class="cell"><span class="n">السرية والبيانات</span><p>اتفاقية عدم إفصاح قبل أول ورقة · التزام بنظام حماية البيانات الشخصية · <b>لا ترفع مستندات العميل إلى أدوات ذكاء اصطناعي عامة</b> دون موافقته وبأدوات لا تحتفظ بالبيانات</p></div>
+    <div class="cell"><span class="n">الاستثمار والوساطة</span><p>لا نعرض أوراقا مالية ولا نجمع أموالا ولا نتوسط عقاريا دون ترخيص · ما يحتاج ترخيص هيئة السوق المالية أو فال يمر عبر جهة مرخصة</p></div>
+    <div class="cell"><span class="n">لا وعد بالنتيجة</span><p>نعد بالوضوح والتجهيز والحضور · <b>لا نعد بإتمام الصفقة</b> · القرار يبقى للعميل</p></div>
+  </div>
+  <div class="note"><b>تنبيه أمانة:</b> التفاصيل النظامية أعلاه من بحث عام وليست رأيا قانونيا · يجب أن يراجعها محام مرخص قبل الإطلاق وأن يصاغ بند «حدود الخدمة» في العقد بيده</div>
+</div></section>
+
+<section id="ops"><div class="wrap">
+  <span class="kicker">التشغيل</span>
+  <h2>الفريق والأدوات والوعود الزمنية</h2>
+  <div class="grid g2">
+    <div class="cell"><h3>الأدوار</h3><ul class="clean">
+      <li><b>قائد الطاولة</b> · يملك العلاقة والاستراتيجية · خالد في البداية</li>
+      <li><b>التُرجمان</b> · لغة وثقافة وحضور · من شبكة المواهب بالقطعة</li>
+      <li><b>محلل الصفقة</b> · ملف الطرف الآخر والأرقام وثمن البند</li>
+      <li><b>المدون</b> · المحضر وسجل الوعود · يمكن دمجه مع المحلل</li>
+      <li><b>المحامي الشريك</b> · الرأي القانوني والصياغة</li>
+      <li><b>مكتب الترجمة الشريك</b> · الوثائق الرسمية</li>
+    </ul></div>
+    <div class="cell"><h3>وعود زمنية</h3><ul class="clean">
+      <li><b>٢٤ ساعة</b> · رد أول على الطلب وفحص التعارض</li>
+      <li><b>٤٨ ساعة</b> · ملف «قبل الطاولة» كاملا</li>
+      <li><b>٢٤ ساعة</b> بعد الاجتماع · المحضر وسجل الوعود</li>
+      <li><b>٧٢ ساعة</b> · القراءة التجارية لعقد حتى ٣٠ صفحة</li>
+      <li><b>طوارئ</b> · طاولة غدا · بفريق جاهز ومسار مختصر</li>
+    </ul></div>
+    <div class="cell"><h3>الأدوات</h3><ul class="clean">
+      <li><b>نماذج ثابتة</b> لملف الطرف الآخر والموجز الثقافي والمحضر</li>
+      <li><b>نسخ صوتي ثنائي اللغة</b> بموافقة الحاضرين فقط</li>
+      <li><b>قاموس العميل</b> وسجل الوعود داخل CRM كُن</li>
+      <li><b>مصادر التحقق</b> السجل التجاري والمواقع الرسمية وقواعد بيانات الشركات · وفق قاعدة التحقق من مصادر متعددة دون تخمين</li>
+    </ul></div>
+    <div class="cell"><h3>اللغات في البداية</h3><ul class="clean">
+      <li><b>العربية والإنجليزية</b> · الأساس</li>
+      <li><b>الصينية</b> · الموردون والمصانع</li>
+      <li><b>الإندونيسية</b> · شراكة Telkomsel والعمرة والضيافة</li>
+      <li><b>التركية والأردية</b> · المقاولات والمطاعم والعمالة</li>
+      <li>بقية اللغات عند الطلب من شبكة المواهب</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="value"><div class="wrap">
+  <span class="kicker">القيمة والقبول</span>
+  <h2>الدفع حسب القيمة · ومعايير من نقبل</h2>
+  <p class="intro muted">وفق قاعدة كُن: لا سعر معلن · العميل يرى ملف «قبل الطاولة» أو نتيجة الطاولة ثم يحدد المبلغ · وفي الصفقات الكبيرة يحدد العميل نسبة من القيمة التي حفظناها أو أضفناها</p>
+  <div class="grid g2">
+    <div class="cell"><h3>من نقبل</h3><ul class="clean">
+      <li>عنده لحظة حقيقية بتاريخ محدد</li>
+      <li>الصفقة نظامية وتمر بالبوابة الخماسية</li>
+      <li>لا تعارض مع عميل حالي</li>
+      <li>يقبل أن نقول له «لا توقع» إن رأينا ذلك</li>
+      <li>صاحب القرار عنده متاح لنا</li>
+    </ul></div>
+    <div class="cell"><h3>الأطراف الستة تربح</h3><ul class="clean">
+      <li><b>العميل</b> · صفقة أوضح وخطر أقل</li>
+      <li><b>الطرف الآخر</b> · تواصل أنظف ووعود مكتوبة · وهذا يرفع فرصة الإتمام</li>
+      <li><b>الشركاء المرخصون</b> · عملاء جاهزون</li>
+      <li><b>المواهب</b> · دخل ومسار مهني</li>
+      <li><b>المجتمع والدولة</b> · استثمار أجنبي يدخل بثقة ونزاعات أقل</li>
+      <li><b>كُن</b> · دخل وعلاقات وفرص جديدة من كل طاولة</li>
+    </ul></div>
+  </div>
+  <div class="note">الأمثلة الرقمية وهوامش الربح للفريق فقط وتضاف في نسخة داخلية منفصلة عند طلبك · لا أرقام على أي صفحة عامة</div>
+</div></section>
+
+<section id="gtm"><div class="wrap">
+  <span class="kicker">الإطلاق</span>
+  <h2>أول ٩٠ يوما</h2>
+  <div class="timeline">
+    <div><h3>الأيام ١ إلى ٣٠ · التأسيس والتجربة على أنفسنا</h3><p class="muted">اعتماد الاسم · اتفاق مع محام مرخص ومكتب ترجمة معتمد · بناء النماذج الثلاثة · تجربة المنهج على صفقة «هولو كُن» وطاولة شريك قائم · نشر «أشعة الصفقة» صفحة مستقلة · ٥ جلسات «رفيق التوقيع» مجانية مقابل إذن بدراسة حالة بلا أسماء</p></div>
+    <div><h3>الأيام ٣١ إلى ٦٠ · أول العملاء</h3><p class="muted">التواصل مع الشركات الأجنبية الجديدة في جدة والرياض · مجالس الأعمال الثنائية في الغرفة التجارية · مكاتب المحاماة كقناة إحالة · مستثمرو حملة «قراءة» · هدف: ١٠ ملفات «قبل الطاولة» و٣ رحلات طاولة كاملة</p></div>
+    <div><h3>الأيام ٦١ إلى ٩٠ · التثبيت</h3><p class="muted">أول عقدين «مكتب صفقات» دائم · أول ورشة «مدرسة الطاولة» · ضم ٥ تراجمة من شبكة المواهب · إضافة صفحة الخدمة إلى موقع كُن ضمن غابة الصفحات بعد اعتمادك</p></div>
+  </div>
+</div></section>
+
+<section id="kpi"><div class="wrap">
+  <span class="kicker">القياس</span>
+  <h2>المؤشرات</h2>
+  <div class="tablewrap"><table>
+    <tr><th>المؤشر</th><th>لماذا</th></tr>
+    <tr><td><b>نسبة الطاولات التي وصلت لقرار واضح</b></td><td>القيمة الأساسية هي الوضوح لا الإتمام</td></tr>
+    <tr><td><b>قيمة البنود الخطرة التي عدلت</b> بالريال</td><td>هذا ما يحدد عليه العميل قيمة عملنا</td></tr>
+    <tr><td><b>نسبة الوعود المنفذة</b> من سجل الوعود</td><td>تثبت أن ما بعد الطاولة يعمل</td></tr>
+    <tr><td><b>زمن تسليم ملف قبل الطاولة</b></td><td>وعد ٤٨ ساعة هو أول اختبار ثقة</td></tr>
+    <tr><td><b>نسبة العملاء العائدين</b> والمحولين لمكتب دائم</td><td>الاستدامة</td></tr>
+    <tr><td><b>الإحالات</b> من العملاء والمحامين والطرف الآخر</td><td>الطرف الآخر الذي أعجبه أسلوبنا هو أفضل عميل قادم</td></tr>
+    <tr><td><b>رضا العميل بعد ٣٠ يوما</b> لا يوم الاجتماع</td><td>قاعدة سلوك المستهلك: الرضا الحقيقي يظهر بعد التنفيذ</td></tr>
+    <tr><td><b>صفر</b> تسرب سري · <b>صفر</b> تعارض</td><td>خط أحمر لا مؤشر</td></tr>
+  </table></div>
+</div></section>
+
+<section id="risk"><div class="wrap">
+  <span class="kicker">محامي الشيطان</span>
+  <h2>ما قد يفشل الخدمة · وكيف نمنعه</h2>
+  <div class="grid g2">
+    <div class="cell"><span class="n">«مجرد مترجم غالي»</span><p>إن بيعت كترجمة ستقارن بسعر الساعة · <b>الحل:</b> لا نبيع ساعات أبدا · المدخل دائما ملف «قبل الطاولة» الذي يرى فيه العميل ما لم يكن يعرفه</p></div>
+    <div class="cell"><span class="n">الاعتماد على خالد</span><p>القيمة الأعلى في قراءته النفسية · <b>الحل:</b> تحويل خبرته إلى نماذج وبنك أسئلة وتدريب فريق خلال ٩٠ يوما · خالد يقود الطاولات الكبيرة فقط</p></div>
+    <div class="cell"><span class="n">خطأ في المعلومة</span><p>معلومة خاطئة في ملف الطرف الآخر تضر العميل · <b>الحل:</b> كل معلومة بمصدرين وتصنيف ثقة · وما لم يتأكد يكتب «غير مؤكد»</p></div>
+    <div class="cell"><span class="n">تجاوز حدود المحاماة</span><p>العميل يطلب «هل أوقع؟» · <b>الحل:</b> نقول ما يكلفه البند تجاريا ونحيل السؤال القانوني للمحامي الشريك · مكتوب في العقد</p></div>
+    <div class="cell"><span class="n">التسعير حسب القيمة يضعف الدخل</span><p>بعض العملاء يدفعون قليلا · <b>الحل:</b> معايير القبول · وتوثيق القيمة بالريال قبل أن يحدد العميل المبلغ</p></div>
+    <div class="cell"><span class="n">المنافسون الكبار</span><p>مكاتب المحاماة الدولية وشركات الاستشارات تقدم أجزاء من هذا · <b>الحل:</b> هم بطيئون ومكلفون ولا يجلسون على الطاولة · نحن أسرع وأقرب ونغلق الفجوات السبع معا</p></div>
+  </div>
+</div></section>
+
+<section id="decide"><div class="wrap">
+  <span class="kicker">ينتظر قرارك</span>
+  <h2>قرارات قبل الإطلاق</h2>
+  <ul class="clean" style="max-width:62ch">
+    <li><b>الاسم</b> · «تُرجمان كُن» مقترح · بدائل: «سفير كُن» · «طاولة كُن» · «لسان كُن»</li>
+    <li><b>المحامي الشريك</b> · من تثق به · وهل نعرض الفكرة على مكتب شيماء الشاخي</li>
+    <li><b>مكتب الترجمة المعتمد</b> الشريك</li>
+    <li><b>اللغات</b> التي نبدأ بها</li>
+    <li><b>هل نقبل دور الوسيط المحايد</b> بين طرفين بموافقتهما</li>
+    <li><b>أول طاولة تجريبية</b> · هل نبدأ بصفقة «هولو كُن»</li>
+    <li><b>النسخة الداخلية بالأرقام</b> · هل تريدها الآن</li>
+  </ul>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <p class="slogan">Any challenge...Any way...Anywhere…We'll be there</p>
+  <p>كُن · خطة داخلية للفريق · ليست للنشر · المراجع النظامية: <a href="https://www.moj.gov.sa/English/Ministry/Departments/Mohammah/Pages/legalSystem.aspx" rel="noopener">نظام المحاماة · وزارة العدل</a> · <a href="https://www.trade.gov/index.php/country-commercial-guides/saudi-arabia-licensing-requirements-professional-services" rel="noopener">ترخيص المهن والترجمة</a> · <a href="https://www.clydeco.com/en/insights/2025/09/ksa-investment-law-implementing-regulations" rel="noopener">اللائحة التنفيذية لنظام الاستثمار</a></p>
+</div></footer>
+
+<script>
+(function(){
+  const Q=[
+    ["هل تعرف من يملك القرار فعلا عند الطرف الآخر",2],
+    ["هل تعرف ملكية الطرف الآخر وسمعته وقضاياه",2],
+    ["هل يتكلم الطرفان نفس اللغة الأم",1],
+    ["هل تعرف أعراف الطرف الآخر في التفاوض والمال",1],
+    ["هل حددت خطوطك الحمراء وبديلك إن لم تتم الصفقة",3],
+    ["هل فحصت افتراضات الأرقام في العرض",3],
+    ["هل قرأ العقد شخص غيرك بعين تجارية",5],
+    ["هل النسخة العربية والأجنبية من العقد متطابقتان",5],
+    ["هل القانون الحاكم ومكان النزاع في صالحك",5],
+    ["هل لديك وقت كاف قبل القرار دون ضغط",6],
+    ["هل سيكتب محضر بعد الاجتماع ويرسل للطرفين",7],
+    ["هل تعرف لماذا الطرف الآخر مستعجل أو متأخر",6]
+  ];
+  const gapName={1:"اللغة والثقافة",2:"المعلومة الناقصة",3:"الأرقام والبديل",5:"العقد",6:"القوة والتوقيت",7:"ما بعد الاجتماع"};
+  const fix={1:"تُرجمان على الطاولة وجواز الثقافة",2:"ملف الطرف الآخر",3:"بروفة تفاوض وفحص الأرقام",5:"قراءة ما بين السطور مع المحامي الشريك",6:"قراءة الشخصية وإدارة الإيقاع",7:"المحضر وسجل الوعود"};
+  const ans=new Array(Q.length).fill(null);
+  const el=document.getElementById('xr');
+  el.innerHTML=Q.map((q,i)=>`<div class="q"><span>${q[0]}</span><div class="seg" data-i="${i}"><button data-v="1">نعم</button><button data-v="0.5">لا أعرف</button><button data-v="0">لا</button></div></div>`).join('')+
+    `<div class="result" id="xres"><p class="muted">أجب عن الأسئلة لتظهر النتيجة</p></div>`;
+  el.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    s.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    ans[+s.dataset.i]=+b.dataset.v; draw();
+  }));
+  function draw(){
+    const done=ans.filter(a=>a!==null).length;
+    const sum=ans.reduce((t,a)=>t+(a||0),0);
+    const pct=Math.round(sum/Q.length*100);
+    const weak={};
+    ans.forEach((a,i)=>{ if(a!==null && a<1){ const g=Q[i][1]; weak[g]=(weak[g]||0)+(1-a);} });
+    const top=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    let verdict = pct>=80?"صفقتك واضحة · يكفيك رفيق توقيع للتأكد":pct>=55?"فجوات تحتاج إغلاقا قبل الطاولة":"لا تدخل هذه الطاولة وحدك";
+    document.getElementById('xres').innerHTML=
+      `<p class="muted">${done} من ${Q.length} · درجة الوضوح</p><div class="bar"><i style="width:${pct}%"></i></div>`+
+      `<h3>${pct}٪ · ${verdict}</h3>`+
+      (top.length?`<ul class="clean" style="margin-top:.6rem">${top.map(([g])=>`<li><b>${gapName[g]}</b> · الحل: ${fix[g]}</li>`).join('')}</ul>`:'');
+  }
+})();
+</script>
+</body>
+</html>
