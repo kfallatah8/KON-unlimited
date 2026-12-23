@@ -30,7 +30,7 @@ export default async function handler(req, res){
     if(req.method === 'GET'){
       if(q.get('list')){ const idx = await readJSON(ROOT+'index.json') || {}; return send(200, { list: idx }) }
       const id = (q.get('id')||'').toUpperCase(); if(!ID.test(id)) return send(400, { error:'id' });
-      const p = await readJSON(ROOT+'p/'+id+'.json'); if(!p) return send(404, { error:'notfound' });
+      const p = await readJSON(ROOT+'p/'+id+'.json'); if(!p || p.removed) return send(404, { error:'notfound' });
       if(q.get('k')){ if(q.get('k').toUpperCase() !== p.k) return send(403, { error:'key' }); return send(200, { report:p.report, state:p.state, savedAt:p.savedAt }) }
       return send(200, { report:p.report, savedAt:p.savedAt });
     }
@@ -38,9 +38,16 @@ export default async function handler(req, res){
       if(!originOK(req)) return send(403, { error:'origin' });
       const b = await body(req);
       const id = String(b.id||'').toUpperCase(), k = String(b.k||'').toUpperCase();
-      if(!ID.test(id) || !/^[A-Z0-9]{6,12}$/.test(k) || !b.report || !b.state) return send(400, { error:'bad' });
+      if(!ID.test(id) || !/^[A-Z0-9]{6,12}$/.test(k)) return send(400, { error:'bad' });
       const prev = await readJSON(ROOT+'p/'+id+'.json');
       if(prev && prev.k !== k) return send(403, { error:'key' });
+      if(b.remove){ // owner removes their profile from the team list
+        if(!prev) return send(404, { error:'notfound' });
+        await write(ROOT+'p/'+id+'.json', { k, removed:true, savedAt:Date.now() });
+        const idx = await readJSON(ROOT+'index.json') || {}; delete idx[id]; await write(ROOT+'index.json', idx);
+        return send(200, { ok:true });
+      }
+      if(!b.report || !b.state) return send(400, { error:'bad' });
       const savedAt = Date.now(), R = b.report;
       await write(ROOT+'p/'+id+'.json', { k, report:R, state:b.state, savedAt });
       const idx = await readJSON(ROOT+'index.json') || {};
