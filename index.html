@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>أدوات بيانات العملاء — مقارنة وأسعار | كُن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1416;--card:#11201f;--line:#1f3634;--ink:#e9efe9;--mut:#9db2ad;--teal:#2f8f86;--brass:#c8a96a;--ok:#5fbf8f;--warn:#e0a458;--bad:#d9736b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+.w{max-width:1020px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(24px,5vw,34px);margin:6px 0 4px;font-weight:700}
+h2{font-size:21px;margin:38px 0 12px;color:var(--brass);font-weight:600}
+h3{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-inline-end:6px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.big{font-size:26px;font-weight:700;color:var(--brass)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--mut);font-weight:500;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
+.scroll table{min-width:720px}
+ul{padding-inline-start:20px;margin:6px 0}li{margin:3px 0}
+.verdict{border-color:var(--teal);background:linear-gradient(160deg,#123230,#0f1f1e)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+small,.src{color:var(--mut);font-size:12.5px}
+a{color:#7fd1c7}
+.steps li{margin:8px 0}
+</style>
+</head>
+<body><div class="w">
+
+<span class="tag">داخلي لفريق كُن</span><span class="tag">الأسعار كما في 23 ديسمبر 2026</span>
+<h1>أدوات بيانات العملاء: مقارنة كاملة وأسعار</h1>
+<p class="sub">خرائط Google (Places API) و Apollo و Lusha و LinkedIn Sales Navigator. ما الذي تعطيه كل أداة فعلا، كم تكلف، أين تضعف في السعودية، وكيف نجمعها في نظام واحد يحقق قاعدة مدير المبيعات: لا رقم ولا إيميل بدون تأكيد من مصدرين.</p>
+
+<div class="card verdict">
+<h3>الخلاصة في سطرين</h3>
+<p style="margin:4px 0">الأدوات الأربع لا تتنافس، كل واحدة تسد فجوة مختلفة: <b>Google</b> يعطي رقم المنشأة الرسمي، <b>Sales Navigator</b> يعطي اسم صاحب القرار ومنصبه، و<b>Apollo / Lusha</b> يعطيان إيميله وجواله. البداية المقترحة تكلف تقريبا <b class="num">670</b> ريال شهريا، وقبل أي اشتراك سنوي نختبر Apollo و Lusha مجانا على 50 صاحب قرار سعودي نعرف أرقامهم، لأن تغطية الجوالات السعودية عندهم غير مثبتة.</p>
+</div>
+
+<h2>1. ماذا تعطي كل أداة</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Google Places API</th><th>Sales Navigator</th><th>Apollo</th><th>Lusha</th></tr>
+<tr><th>نوع البيانات</th><td>منشآت: الاسم، العنوان، الهاتف، الموقع، التقييم، ساعات العمل، الحالة</td><td>أشخاص: الاسم، المنصب، الشركة، مدة المنصب، تغيّر الوظيفة</td><td>أشخاص + شركات: إيميل عمل، جوال، منصب، حجم الشركة، تقنياتها</td><td>أشخاص + شركات: إيميل عمل، جوال مباشر، منصب</td></tr>
+<tr><th>رقم الجوال الشخصي</th><td class="bad">لا، رقم المنشأة فقط</td><td class="bad">لا</td><td class="ok">نعم (8 رصيد للرقم)</td><td class="ok">نعم (5 رصيد للرقم)</td></tr>
+<tr><th>الإيميل</th><td class="bad">لا (الموقع فقط)</td><td class="bad">لا</td><td class="ok">نعم (1 رصيد)</td><td class="ok">نعم (1 رصيد)</td></tr>
+<tr><th>اسم صاحب القرار</th><td class="bad">لا</td><td class="ok">أقوى مصدر</td><td class="ok">نعم</td><td class="ok">نعم</td></tr>
+<tr><th>قوتها في السعودية</th><td class="ok">ممتازة، أغلب المحلات والمكاتب مسجلة</td><td class="ok">جيدة جدا للشركات المتوسطة والكبيرة</td><td class="warn">جيدة للشركات الكبيرة، ضعيفة للمحلات الصغيرة، الجوالات غير مثبتة</td><td class="warn">مراجعات تمدح بيانات الشرق الأوسط، لكن لا يوجد اختبار مستقل سعودي</td></tr>
+<tr><th>أفضل استخدام عندنا</th><td>قوائم المحلات والعيادات والمكاتب ومقارنة الأرقام القديمة</td><td>معرفة من نطلب بالاسم في الشركات والمطورين والصناديق</td><td>إيميلات أصحاب القرار + تسلسل رسائل</td><td>جوال مباشر لصاحب القرار عند الحاجة</td></tr>
+</table></div>
+
+<h2>2. الأسعار بالتفصيل</h2>
+<p class="sub">التحويل على 3.75 ريال للدولار. الأسعار قبل ضريبة القيمة المضافة.</p>
+
+<div class="card">
+<h3>Google Maps Platform — Places API (New)</h3>
+<p class="sub" style="margin-top:0">الدفع حسب الاستخدام. منذ مارس 2025 ألغت Google رصيد 200 دولار واستبدلته بحد مجاني شهري لكل خدمة.</p>
+<div class="scroll"><table>
+<tr><th>الخدمة (SKU)</th><th>مجانا كل شهر</th><th>بعدها لكل 1,000 طلب</th><th>ماذا تعطي</th></tr>
+<tr><td>Text Search Pro</td><td class="num">5,000</td><td class="num">$32</td><td>الاسم، العنوان، الحالة، رابط الخريطة. <b>بدون هاتف</b></td></tr>
+<tr><td><b>Text Search Enterprise</b></td><td class="num">1,000</td><td class="num">$35</td><td><b>الهاتف، الموقع، التقييم، عدد التقييمات، ساعات العمل</b></td></tr>
+<tr><td>Text Search Enterprise + Atmosphere</td><td class="num">1,000</td><td class="num">$40</td><td>كل ما سبق + نص المراجعات</td></tr>
+<tr><td>Place Details Enterprise</td><td class="num">1,000</td><td class="num">$20</td><td>تفاصيل منشأة واحدة مع الهاتف</td></tr>
+<tr><td>Place Details Enterprise + Atmosphere</td><td class="num">1,000</td><td class="num">$25</td><td>مع المراجعات</td></tr>
+<tr><td>Nearby Search Enterprise</td><td class="num">1,000</td><td class="num">$35</td><td>منشآت حول نقطة مع الهاتف</td></tr>
+</table></div>
+<p><b>الحساب العملي:</b> طلب البحث الواحد يرجع حتى 20 منشأة، والفوترة على الطلب وليس على النتيجة. يعني الحد المجاني (1,000 طلب) يغطي حتى <b class="num">20,000</b> منشأة بأرقامها شهريا بدون تكلفة، وبعدها المنشأة تكلف أقل من <b class="num">1</b> هللة (<span class="num">$0.00175</span>).</p>
+<p class="warn"><b>تنبيه مهم:</b> شروط Google لا تسمح بتخزين بيانات الأماكن (الهاتف وغيره) بشكل دائم في قاعدة بياناتنا، المسموح تخزينه دائما هو Place ID فقط. الطريقة الصحيحة: نخزن Place ID، ونسحب الرقم الحي لحظة الاتصال أو عند التحديث. هذا أصلا يخدم قاعدة التحقق لأن الرقم يكون محدثا دائما.</p>
+</div>
+
+<div class="card">
+<h3>LinkedIn Sales Navigator</h3>
+<div class="scroll"><table>
+<tr><th>الخطة</th><th>شهري</th><th>سنوي (للشهر)</th><th>أهم ما فيها</th></tr>
+<tr><td><b>Core</b></td><td class="num">$119.99 ≈ 450 ر.س</td><td class="num">$89.99 ≈ 337 ر.س</td><td>أكثر من 50 فلتر بحث، حفظ قوائم، تنبيهات تغيّر الوظيفة، 50 رسالة InMail شهريا</td></tr>
+<tr><td>Advanced</td><td class="num">$159.99 ≈ 600 ر.س</td><td class="num">$149.99 ≈ 562 ر.س</td><td>+ TeamLink (معارف الفريق)، Smart Links لتتبع فتح العروض، إشارات نية الشراء، إدارة فريق</td></tr>
+<tr><td>Advanced Plus</td><td colspan="2">بعرض سعر فقط</td><td>+ ربط CRM كامل (Salesforce / HubSpot / Dynamics)</td></tr>
+</table></div>
+<p class="sub">لا يعطي إيميلات ولا جوالات. قيمته في الاسم والمنصب الصحيح وتوقيت تغيّر الوظيفة، وهو أفضل مصدر لتأكيد أن الشخص ما زال في منصبه.</p>
+</div>
+
+<div class="card">
+<h3>Apollo.io</h3>
+<div class="scroll"><table>
+<tr><th>الخطة</th><th>السعر لكل مستخدم (سنوي)</th><th>الرصيد</th><th>كم جوال يغطي شهريا</th></tr>
+<tr><td>Free</td><td>مجانا</td><td>محدود جدا</td><td>للتجربة فقط</td></tr>
+<tr><td><b>Basic</b></td><td class="num">$49 ≈ 184 ر.س</td><td class="num">≈ 2,500 / شهر</td><td class="num">≈ 310 جوال أو 2,500 إيميل</td></tr>
+<tr><td>Professional</td><td class="num">$79 ≈ 296 ر.س</td><td class="num">≈ 4,000 / شهر</td><td class="num">≈ 500 جوال</td></tr>
+<tr><td>Organization</td><td class="num">$119 ≈ 446 ر.س (3 مستخدمين حد أدنى)</td><td class="num">≈ 6,000 / شهر لكل مستخدم</td><td class="num">≈ 750 جوال لكل مستخدم</td></tr>
+</table></div>
+<ul>
+<li>الإيميل = 1 رصيد، الجوال = 8 أرصدة. الرصيد لا ينتقل للشهر التالي.</li>
+<li>الدفع الشهري أعلى بنحو 20% (حوالي 59 دولار لـ Basic)، والمصادر تختلف فيه، والرقم النهائي يظهر داخل الحساب.</li>
+<li>فيه أداة تسلسل رسائل إيميل وربط CRM، يعني ممكن يغني عن أداة إرسال منفصلة.</li>
+<li>الاتصال الدولي من داخله إضافة مستقلة (<span class="num">$119</span> شهريا للفريق) ولا نحتاجها.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Lusha</h3>
+<div class="scroll"><table>
+<tr><th>الخطة</th><th>شهري</th><th>سنوي (للشهر)</th><th>الرصيد الشهري</th><th>كم جوال</th><th>المستخدمون</th></tr>
+<tr><td>Free</td><td>0</td><td>0</td><td class="num">40</td><td class="num">8</td><td>1</td></tr>
+<tr><td>Starter</td><td class="num">$49.90 ≈ 187 ر.س</td><td class="num">$37.45 ≈ 140 ر.س</td><td class="num">400</td><td class="num">80</td><td>—</td></tr>
+<tr><td><b>Pro</b></td><td class="num">$69.90 ≈ 262 ر.س</td><td class="num">$52.45 ≈ 197 ر.س</td><td class="num">600</td><td class="num">120</td><td>2 حتى 10</td></tr>
+<tr><td>Premium</td><td class="num">$399.90 ≈ 1,500 ر.س</td><td class="num">$299.95 ≈ 1,125 ر.س</td><td class="num">3,400</td><td class="num">680</td><td>5 حتى 25</td></tr>
+<tr><td>Scale</td><td colspan="5">بعرض سعر: SSO، فريق نجاح، قائمة عدم الاتصال</td></tr>
+</table></div>
+<p class="sub">الإيميل = 1 رصيد، الجوال = 5 أرصدة. خطة Pro وما فوق ترحّل الرصيد حتى ضعف الحد الشهري. Lusha أغلى للرقم الواحد لكنه أدق في الجوالات المباشرة حسب أغلب المراجعات.</p>
+</div>
+
+<h2>3. تكلفة الرقم الواحد</h2>
+<div class="grid">
+<div class="card"><small>رقم منشأة من Google</small><div class="big num">0 – 0.007 ر.س</div><small>مجاني حتى 20 ألف منشأة شهريا</small></div>
+<div class="card"><small>جوال من Apollo Basic</small><div class="big num">≈ 0.59 ر.س</div><small>إذا استُهلك الرصيد كله</small></div>
+<div class="card"><small>جوال من Lusha Pro</small><div class="big num">≈ 1.64 ر.س</div><small>أدق غالبا، أقل كمية</small></div>
+<div class="card"><small>اسم ومنصب من Sales Navigator</small><div class="big num">اشتراك ثابت</div><small>بدون حد للبحث، الحد على InMail</small></div>
+</div>
+<p class="sub">الرقم الرخيص الخاطئ أغلى من الرقم الغالي الصحيح: عشر مكالمات خاطئة تكلف وقت مدير المبيعات وسمعة كُن. لذلك المقياس الحقيقي هو <b>تكلفة المكالمة الناجحة</b>، وهذا ما يقيسه الاختبار أدناه.</p>
+
+<h2>4. نقاط الضعف التي يجب أن نعرفها</h2>
+<div class="card">
+<ul>
+<li><b>لا يوجد اختبار مستقل لدقة Apollo و Lusha في السعودية.</b> أرقام الدقة المنشورة من الشركات نفسها (Lusha تقول 86% عالميا، واختبار مستقل غير خليجي وجد 62–68%).</li>
+<li><b>المحلات والعيادات والمكاتب الصغيرة</b> غالبا غير موجودة في Apollo و Lusha أصلا. لهذه الفئة Google هو المصدر الأول، ثم حساب إنستقرام والموقع للتأكيد.</li>
+<li><b>نظام حماية البيانات الشخصية السعودي (PDPL)</b> يقيّد إرسال المواد التسويقية للأفراد بدون موافقة. الاتصال المهني بصاحب قرار على شأن عمل أخف خطرا من رسائل جماعية للجوالات، ونحتاج نص إلغاء اشتراك واضح وسجل مصدر كل رقم. يستحسن مراجعة قانونية قصيرة قبل أي حملة واتساب جماعية.</li>
+<li><b>شروط Google</b> تمنع بناء قاعدة بيانات دائمة من بياناتها (التفصيل في قسم الأسعار).</li>
+<li><b>Sales Navigator</b> يمنع استخراج البيانات آليا من داخله. نستخدمه يدويا للتحقق من الاسم والمنصب فقط.</li>
+</ul>
+</div>
+
+<h2>5. كيف نجمعها في نظام واحد (كُن تشبك)</h2>
+<div class="card">
+<ol class="steps">
+<li><b>المنشأة</b>: Google Places يعطي القائمة والرقم الرسمي الحي والتقييم (والتقييم السلبي إشارة أن العميل ما وصل للاستقبال، كما في قاعدة قراءة العواقب).</li>
+<li><b>صاحب القرار</b>: Sales Navigator يحدد الاسم والمنصب ويؤكد أنه ما زال في الشركة.</li>
+<li><b>طريقة الوصول</b>: Apollo يعطي الإيميل والجوال، و Lusha يُستخدم للتأكيد الثاني أو عندما لا يجد Apollo جوالا.</li>
+<li><b>قاعدة التحقق</b>: الرقم لا يدخل القائمة إلا إذا تطابق في مصدرين مستقلين، وكل رقم يحمل مصدره وتاريخه، وإذا لم يتأكد يُكتب «لم نحصل».</li>
+<li><b>التغذية الراجعة</b>: كل مكالمة تُسجَّل (صحيح / خاطئ / لا يرد) في CRM كُن، فنعرف أي مصدر دقيق في أي قطاع ونوقف ما لا ينفع.</li>
+</ol>
+</div>
+
+<h2>6. التوصية والميزانية</h2>
+<div class="card verdict">
+<div class="scroll"><table>
+<tr><th>المرحلة</th><th>ماذا نشترك</th><th>شهريا تقريبا</th></tr>
+<tr><td><b>الأسبوعان الأولان (اختبار)</b></td><td>Google Places (مجاني) + Apollo Free + Lusha Free + تجربة Sales Navigator المجانية (شهر عادة)</td><td class="num">0 ر.س</td></tr>
+<tr><td><b>البداية بعد الاختبار</b></td><td>Google Places + Sales Navigator Core شهري لمدير المبيعات + Apollo Basic شهري</td><td class="num">≈ 670 ر.س</td></tr>
+<tr><td>إذا أثبت Lusha دقة أعلى في الجوالات</td><td>نضيف Lusha Pro (مستخدمان) أو نستبدل به Apollo</td><td class="num">+ ≈ 262 ر.س</td></tr>
+<tr><td>عند توسع الفريق (3 بائعين+)</td><td>Sales Navigator Advanced للفريق + Apollo Professional، والتحويل للسنوي</td><td class="num">≈ 2,500 – 3,000 ر.س</td></tr>
+</table></div>
+<p style="margin-bottom:0"><b>لماذا الشهري أولا:</b> السنوي يوفر 20–25%، لكنه التزام قبل أن نعرف الدقة الفعلية في السعودية. نحول للسنوي بعد شهرين من الأرقام الحقيقية.</p>
+</div>
+
+<h2>7. اختبار الأسبوعين (يحدد من يستحق الدفع)</h2>
+<div class="card">
+<ol class="steps">
+<li>نختار <b>50 صاحب قرار سعودي</b> نعرف جوالاتهم وإيميلاتهم يقينا (عملاء، معارف، فريق).</li>
+<li>نبحث عنهم في Apollo و Lusha بالحسابات المجانية ونسجل: هل وجد الشخص؟ هل الجوال صحيح؟ هل الإيميل صحيح؟</li>
+<li>نختار 100 منشأة من قوائمنا القديمة ونقارن أرقامها بالرقم الحي من Google.</li>
+<li>القرار بالأرقام: الأداة التي تعطي <b>أعلى نسبة جوال صحيح</b> هي التي ندفع لها. إذا كانت النسبة أقل من 40% في الاثنين، نكتفي بـ Google + Sales Navigator + الاتصال على الرقم الموحد وطلب الشخص بالاسم.</li>
+</ol>
+</div>
+
+<h2>المصادر</h2>
+<p class="src">
+<a href="https://developers.google.com/maps/billing-and-pricing/pricing">Google Maps Platform pricing</a> ·
+<a href="https://developers.google.com/maps/documentation/places/web-service/data-fields">Places API data fields and SKUs</a> ·
+<a href="https://cloud.google.com/maps-platform/terms/maps-service-terms">Google Maps service terms (caching)</a> ·
+<a href="https://business.linkedin.com/sell/sales-navigator/compare-plans">LinkedIn Sales Navigator compare plans</a> ·
+<a href="https://www.lusha.com/pricing/">Lusha pricing</a> ·
+<a href="https://www.apollo.io/pricing">Apollo pricing</a> ·
+<a href="https://www.landbase.com/blog/apollo-pricing">Apollo pricing breakdown (Landbase)</a> ·
+<a href="https://pipeline.zoominfo.com/sales/apollo-pricing">Apollo credits (ZoomInfo)</a> ·
+<a href="https://pipeline.zoominfo.com/sales/apollo-vs-lusha">Apollo vs Lusha accuracy</a> ·
+<a href="https://www.trustradius.com/reviews/lusha-2025-11-18-08-20-44">Lusha Middle East review</a>
+<br>صفحة Apollo الرسمية لا تعرض الأرقام بدون تسجيل دخول، فأرقامها من مصدرين مستقلين متطابقين في السعر السنوي. تأكد من الرقم داخل الحساب قبل الدفع.
+</p>
+</div></body></html>
