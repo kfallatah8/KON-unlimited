@@ -1,1 +1,5 @@
-{"headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}]}
+{"headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}],
+ "rewrites": [
+  {"source": "/", "has": [{"type": "host", "value": "shaima-alshakhi.vercel.app"}], "destination": "/shaima-live/"},
+  {"source": "/:path((?!shaima-live/).*)", "has": [{"type": "host", "value": "shaima-alshakhi.vercel.app"}], "destination": "/shaima-live/:path"}
+ ]}
