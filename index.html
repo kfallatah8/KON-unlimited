@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>آل مبارك العقارية · اسعد بدارك</title>
+<meta name="description" content="سلسلة سهل من آل مبارك العقارية · عمارات سكنية في الزهراء وأبحر الجنوبية والمروة بجدة">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15121a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="i/hero-night.webp" fetchpriority="high">
+<style>
+:root{
+  --bg:#15121a;--bg2:#1c1822;--bg3:#241f2b;
+  --ink:#efe9e0;--soft:#c9c0b4;--mute:#958b80;--line:rgba(239,233,224,.13);
+  --lamp:#dcbd8c;--lamp2:#b8955f;
+  --disp:"Markazi Text",serif;--ui:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,6rem);--max:1440px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.skip{position:absolute;top:-80px;inset-inline-start:1rem}
+.skip:focus{top:1rem;z-index:99;background:var(--ink);color:var(--bg);padding:.5rem 1rem}
+.cols>*,.head>*,.row>*{min-width:0}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1.05;margin:0;letter-spacing:0}
+p{margin:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.6rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:16px;transition:background .25s,transform .25s}
+.btn:hover{background:var(--lamp)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(239,233,224,.35)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink);background:transparent}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* header */
+.top{position:absolute;inset-inline:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.4rem var(--pad)}
+.top .logo img{height:54px;width:auto}
+.top nav{display:flex;gap:2.2rem;font-size:16px;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.top .wa{font-size:15px;min-height:44px;padding:0 1.15rem}
+
+/* opening */
+.open{position:relative;min-height:100svh;display:grid;grid-template-columns:44fr 56fr;background:var(--bg)}
+.open-pic{grid-column:2;grid-row:1;margin:0;position:relative;overflow:hidden;min-height:100svh}
+.open-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.open-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,transparent 60%,rgba(21,18,26,.55)),linear-gradient(to top,rgba(21,18,26,.5),transparent 35%)}
+@keyframes settle{to{transform:scale(1)}}
+.open-pic figcaption{position:absolute;bottom:1.4rem;inset-inline-start:1.6rem;z-index:2;font-size:13px;color:rgba(239,233,224,.75)}
+.open-copy{grid-column:1;grid-row:1;align-self:end;position:relative;z-index:3;padding:0 var(--pad) clamp(3rem,9vh,6.5rem)}
+.open-copy .by{font-size:15px;color:var(--mute);margin-bottom:1.4rem}
+.open h1{font-size:clamp(5rem,11.2vw,12.5rem);font-weight:600;line-height:.86;margin-inline-end:-14vw;white-space:nowrap}
+.open .lead{font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.7;color:var(--soft);max-width:30ch;margin:2rem 0 2.4rem}
+.open .acts{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* section heads */
+section{position:relative}
+.sec{padding-block:clamp(5rem,12vw,10rem)}
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.head h2{font-size:clamp(3rem,6.4vw,6.5rem)}
+.head p{color:var(--soft);font-size:18px;max-width:42ch;margin-top:1rem}
+
+/* series */
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 3rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line);margin-bottom:clamp(2rem,4vw,3.2rem)}
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem 2rem}
+.tabs button{font-size:18px;color:var(--mute);padding:.35rem 0;position:relative;transition:color .2s}
+.tabs button sup{font-size:12px;margin-inline-start:.25rem;color:var(--mute);top:-.6em}
+.tabs button[aria-pressed=true]{color:var(--ink)}
+.tabs button[aria-pressed=true]::after{content:"";position:absolute;inset-inline:0;bottom:-1.45rem;height:2px;background:var(--lamp)}
+.rooms{display:flex;align-items:center;gap:.25rem;font-size:15px;color:var(--mute)}
+.rooms span{margin-inline-end:.6rem}
+.rooms button{min-width:44px;height:40px;padding:0 .8rem;border-radius:999px;color:var(--soft);transition:background .2s,color .2s}
+.rooms button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2.6rem,4vw,4rem) clamp(1rem,2vw,2rem)}
+.tile{display:block;text-align:start;width:100%}
+.tile .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg2)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(.92)}
+.tile:hover img{transform:scale(1.035);filter:saturate(1.05)}
+.tile .cap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1rem}
+.tile .nm{font-family:var(--disp);font-size:34px;line-height:1}
+.tile .dt{font-size:14px;color:var(--mute)}
+.tile .ty{font-size:15px;color:var(--soft);margin-top:.35rem}
+.grid .tile:nth-child(5n+1){grid-column:span 2}
+.grid .tile:nth-child(5n+1) .ph{aspect-ratio:16/10}
+.empty{grid-column:1/-1;padding:4rem 0;color:var(--mute);font-size:18px}
+.more{display:flex;justify-content:center;margin-top:4rem}
+
+/* inside */
+.inside{background:var(--bg2)}
+.inside .cols{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,6vw,7rem);align-items:center}
+.inside figure{margin:0;position:relative}
+.inside figure img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.inside figure .inset{position:absolute;width:42%;bottom:-3rem;inset-inline-end:-2.2rem;aspect-ratio:auto;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.inside figcaption{font-size:13px;color:var(--mute);margin-top:1rem}
+.inside h2{font-size:clamp(2.8rem,5.4vw,5.6rem);margin-bottom:2.6rem}
+.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 2.4rem}
+.feat li{padding:1.3rem 0;border-top:1px solid var(--line)}
+.feat b{display:block;font-family:var(--disp);font-weight:500;font-size:30px;line-height:1.15}
+.feat span{font-size:15px;color:var(--mute)}
+
+/* warranty */
+.war h2{font-size:clamp(3rem,6.4vw,6.5rem);max-width:12ch}
+.war .intro{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:clamp(3rem,6vw,5rem)}
+.war .intro p{color:var(--soft);font-size:18px;max-width:38ch}
+.bars{display:grid;gap:0}
+.bar{display:grid;grid-template-columns:minmax(12rem,22rem) 1fr;align-items:center;gap:2rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+.bar:last-child{border-bottom:1px solid var(--line)}
+.bar .lb{font-size:18px;color:var(--soft)}
+.bar .tr{position:relative;height:clamp(3.6rem,6vw,5.4rem);display:flex;align-items:center}
+.bar .fill{height:2px;background:linear-gradient(to left,var(--lamp),var(--lamp2));width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.bar .yr{font-family:var(--disp);font-size:clamp(3.4rem,6vw,5.6rem);line-height:1;color:var(--lamp);margin-inline-start:1.2rem;white-space:nowrap}
+.bar .yr small{font-family:var(--ui);font-size:15px;color:var(--mute);margin-inline-start:.4rem}
+.scale{display:grid;grid-template-columns:minmax(12rem,22rem) 1fr;gap:2rem;margin-top:.8rem;font-size:13px;color:var(--mute)}
+.scale div{display:flex;justify-content:space-between}
+
+/* districts */
+.dist .row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,2rem)}
+.dcard{display:flex;flex-direction:column}
+.dcard .ph{aspect-ratio:3/4;overflow:hidden}
+.dcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.dcard:hover .ph img{transform:scale(1.03)}
+.dcard h3{font-size:clamp(2.6rem,3.6vw,3.6rem);margin-top:1.4rem}
+.dcard .pl{font-size:15px;color:var(--lamp);margin-top:.3rem}
+.dcard ul{list-style:none;padding:0;margin:1.2rem 0 1.6rem;color:var(--soft);font-size:16px}
+.dcard li{padding:.45rem 0;border-top:1px solid var(--line)}
+.dcard .go{margin-top:auto;align-self:start;font-size:16px;border-bottom:1px solid var(--lamp);padding-bottom:.2rem}
+
+/* trust */
+.trust{background:var(--bg2)}
+.trust .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,7rem)}
+.trust h2{font-size:clamp(2.8rem,5vw,5rem)}
+.trust .sub{color:var(--soft);margin:1.2rem 0 2.4rem;font-size:18px;max-width:36ch}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.certs figure{margin:0}
+.certs .doc{background:#f4efe7;aspect-ratio:3/4;display:grid;place-items:center;padding:.8rem;overflow:hidden}
+.certs .doc img{max-height:100%;object-fit:contain}
+.certs figcaption{font-size:14px;color:var(--soft);margin-top:.8rem;line-height:1.5}
+.certs figcaption span{display:block;color:var(--mute);font-size:13px}
+.courses{list-style:none;padding:0;margin:0;columns:2;column-gap:2rem}
+.courses li{break-inside:avoid;padding:.85rem 0;border-top:1px solid var(--line);font-size:17px}
+.founder{font-size:17px;color:var(--soft);margin:2.4rem 0 1rem;max-width:40ch}
+.partners{margin-top:clamp(4rem,8vw,7rem);padding-top:2.4rem;border-top:1px solid var(--line)}
+.partners h3{font-family:var(--ui);font-size:15px;font-weight:500;color:var(--mute);margin-bottom:2rem}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:2.2rem 3.2rem}
+.logos img{height:34px;width:auto;filter:grayscale(1) invert(1) brightness(1.4);mix-blend-mode:screen;opacity:.55;transition:opacity .2s}
+.logos img:hover{opacity:.9}
+
+/* contact */
+.contact .cols{display:grid;grid-template-columns:6fr 5fr;gap:clamp(2rem,6vw,7rem);align-items:start}
+.contact h2{font-size:clamp(3.2rem,7vw,7.2rem)}
+.contact .sub{color:var(--soft);font-size:18px;margin-top:1.4rem;max-width:34ch}
+.lines{margin-top:3rem;display:grid;gap:0}
+.lines a{display:flex;justify-content:space-between;padding:1.1rem 0;border-top:1px solid var(--line);font-size:18px}
+.lines a span{color:var(--mute);font-size:15px}
+.lines a:last-child{border-bottom:1px solid var(--line)}
+form{display:grid;gap:1.2rem;background:var(--bg2);padding:clamp(1.5rem,3vw,2.6rem)}
+label{display:grid;gap:.45rem;font-size:14px;color:var(--mute)}
+input,select{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(239,233,224,.28);padding:.6rem 0;border-radius:0;appearance:none;-webkit-appearance:none}
+select{background:linear-gradient(45deg,transparent 50%,var(--mute) 50%) left .3rem center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--mute) 50%) left calc(.3rem + 6px) center/6px 6px no-repeat}
+select option{background:var(--bg2)}
+input:focus,select:focus{outline:0;border-bottom-color:var(--lamp)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+form .btn{justify-content:center;margin-top:.6rem}
+form small{font-size:13px;color:var(--mute)}
+
+footer{border-top:1px solid var(--line);padding:2.4rem 0 3rem;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.4rem}
+footer nav{display:flex;gap:1.6rem}
+footer a:hover{color:var(--ink)}
+
+/* sheet */
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,8,12,.7)}
+.sheet{display:grid;grid-template-columns:7fr 5fr;height:100%;position:relative}
+.sheet .pic{position:relative;background:#0e0c11;overflow:hidden}
+.sheet .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sheet .info{overflow:auto;padding:clamp(1.5rem,4vw,4rem);display:flex;flex-direction:column}
+.sheet .x{position:fixed;top:1.2rem;left:1.2rem;z-index:3;width:48px;height:48px;border-radius:50%;background:rgba(21,18,26,.7);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:22px}
+.sheet .loc{font-size:15px;color:var(--lamp)}
+.sheet h2{font-size:clamp(4rem,7vw,7rem);margin:.6rem 0 1rem}
+.sheet .facts{list-style:none;padding:0;margin:0 0 2rem;color:var(--soft);font-size:16px}
+.sheet .facts li{padding:.35rem 0}
+.sheet .facts li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--lamp);margin-inline-end:.7rem;vertical-align:middle}
+.units{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:1rem}
+.units th{text-align:start;font-weight:400;font-size:13px;color:var(--mute);padding:.6rem 0;border-bottom:1px solid var(--line)}
+.units td{padding:.9rem 0;border-bottom:1px solid var(--line)}
+.units td:last-child,.units th:last-child{text-align:end}
+.sheet .note{font-size:13px;color:var(--mute);margin-bottom:2rem}
+.sheet .acts{margin-top:auto;display:flex;gap:.8rem;flex-wrap:wrap;padding-top:1rem}
+
+.band{position:relative;height:min(92svh,64vw);overflow:hidden;display:flex;align-items:flex-end}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(21,18,26,.85),transparent 45%)}
+.band .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(2rem,5vw,4.5rem)}
+.band p{font-family:var(--disp);font-size:clamp(2.4rem,5vw,5rem);line-height:1.05}
+.band p span{display:block;font-family:var(--ui);font-size:17px;color:var(--soft);margin-top:.8rem}
+@media (max-width:760px){.band{height:78svh}.band img{object-position:40% 60%}}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid .tile:nth-child(5n+1){grid-column:span 2}
+  .top nav{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top{padding:1rem 1.25rem}
+  .top .logo img{height:42px}
+  .open{display:block;min-height:0}
+  .open-pic{min-height:0;height:68svh}
+  .open-pic::after{background:linear-gradient(to top,var(--bg) 2%,rgba(21,18,26,.2) 40%,rgba(21,18,26,.35))}
+  .open-pic figcaption{display:none}
+  .open-copy{margin-top:-6.5rem;padding:0 1.25rem 3.5rem}
+  .open h1{font-size:clamp(4.6rem,24vw,7rem);margin:0;white-space:normal}
+  .open .lead{margin:1.4rem 0 2rem;font-size:1.1rem}
+  .open .acts .btn{flex:1;justify-content:center}
+  .head{grid-template-columns:1fr}
+  .ctl{flex-direction:column;align-items:stretch;gap:1rem}
+  .tabs{gap:.2rem 1.4rem;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin-inline:-1.25rem;padding-inline:1.25rem}
+  .tabs button{white-space:nowrap;font-size:17px}
+  .tabs button[aria-pressed=true]::after{bottom:-.2rem}
+  .ctl{border-bottom:0;padding-bottom:0}
+  .rooms{flex-wrap:wrap}
+  .grid{gap:2.2rem .8rem}
+  .tile .nm{font-size:27px}
+  .tile .cap{flex-direction:column;gap:.15rem;align-items:flex-start;margin-top:.7rem}
+  .tile .ty{font-size:13px;margin-top:.1rem}
+  .grid .tile:nth-child(5n+1) .ph{aspect-ratio:4/3}
+  .inside .cols,.trust .cols,.contact .cols,.war .intro{grid-template-columns:1fr}
+  .inside figure{margin-bottom:3rem;margin-inline-end:2rem}
+  .inside figure .inset{inset-inline-end:-2rem;width:46%}
+  .feat{grid-template-columns:1fr}
+  .feat b{font-size:26px}
+  .bar,.scale{grid-template-columns:1fr;gap:.4rem}
+  .scale div:first-child{display:none}
+  .bar .tr{height:3.6rem}
+  .dist .row{grid-template-columns:1fr;gap:3.4rem}
+  .dcard .ph{aspect-ratio:4/3}
+  .certs{grid-template-columns:repeat(3,1fr);gap:.6rem}
+  .certs figcaption{font-size:12px}
+  .courses{columns:1}
+  .logos{gap:1.6rem 2.2rem}
+  .logos img{height:26px}
+  .two{grid-template-columns:1fr}
+  .sheet{display:block;overflow:auto}
+  .sheet .pic{height:62svh}
+  .sheet .pic img{object-fit:cover}
+  .sheet .info{overflow:visible;padding:1.6rem 1.25rem 2.4rem}
+  .sheet .acts .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .open-pic img{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخط إلى المحتوى</a>
+<header class="top">
+  <a class="logo" href="#" rel="home" aria-label="آل مبارك العقارية"><img src="i/logo-light.webp" alt="آل مبارك العقارية" width="310" height="150"></a>
+  <nav aria-label="الأقسام"><a href="#series">سلسلة سهل</a><a href="#districts">الأحياء</a><a href="#warranty">الضمان</a><a href="#contact">تواصل</a></nav>
+  <a class="btn ghost wa" href="https://wa.me/966550800300" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> واتساب المبيعات</a>
+</header>
+
+<main id="main">
+<section class="open" aria-label="المقدمة">
+  <figure class="open-pic"><img src="i/hero-night.webp" alt="واجهة عمارة سهل 6 بأقواسها مضاءة في المساء" width="1500" height="1833" fetchpriority="high"><figcaption>سهل 6 في المساء</figcaption></figure>
+  <div class="open-copy">
+    <p class="by">آل مبارك العقارية · جدة</p>
+    <h1>اسعد بدارك</h1>
+    <p class="lead">أكثر من خمسين عمارة سكنية في سلسلة سهل · في الزهراء وأبحر الجنوبية والمروة</p>
+    <div class="acts"><a class="btn" href="#series">تصفح السلسلة</a><a class="btn ghost" href="https://wa.me/966550800300" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> كلم المبيعات</a></div>
+  </div>
+</section>
+
+<section class="sec" id="series" aria-labelledby="s-h">
+  <div class="wrap">
+    <div class="head rv"><div><h2 id="s-h">سلسلة سهل</h2><p>لكل عمارة اسمها ورقمها · اختر الحي وعدد الغرف ثم افتح العمارة لترى وحداتها ومساحاتها</p></div></div>
+    <div class="ctl rv">
+      <div class="tabs" role="group" aria-label="الحي" id="tabs"></div>
+      <div class="rooms" role="group" aria-label="عدد الغرف" id="rooms"><span>الغرف</span></div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="more"><button class="btn ghost" id="more" hidden>عرض عمارات أكثر</button></div>
+  </div>
+</section>
+
+<section class="band" aria-label="فلل سهل 10">
+  <img src="i/villa-eve.webp" alt="فلل سهل 10 في المساء" width="1500" height="1650" loading="lazy">
+  <div class="wrap"><p class="rv">فلل سهل 10 و 11 في الزهراء<span>مسبح خاص لكل فيلا</span></p></div>
+</section>
+
+<section class="sec inside" aria-labelledby="in-h">
+  <div class="wrap cols">
+    <figure class="rv"><img src="i/arch.webp" alt="واجهة سهل 16 و 17 بقوس كبير في المنتصف" width="1172" height="1756" loading="lazy"><img class="inset" src="i/detail.webp" alt="تفصيل من نقوش القوس" width="515" height="703" loading="lazy"><figcaption>سهل 16 و 17 · على شارع حراء</figcaption></figure>
+    <div class="rv">
+      <h2 id="in-h">ما تجده في كل شقة</h2>
+      <ul class="feat">
+        <li><b>أسقف مرتفعة</b><span>رحابة في كل غرفة</span></li>
+        <li><b>مصعد واسع</b><span>مريح للعائلة كل يوم</span></li>
+        <li><b>سمارت هوم كامل</b><span>إضاءة وتكييف وأمان من جوالك</span></li>
+        <li><b>تأسيس سبليت</b><span>جاهزة لتركيب المكيفات</span></li>
+        <li><b>مكانس مركزية</b><span>نظافة يومية أسهل</span></li>
+        <li><b>غرفة سائق</b><span>لكل شقة</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec war" id="warranty" aria-labelledby="w-h">
+  <div class="wrap">
+    <div class="intro rv"><h2 id="w-h">ضمان مكتوب بالسنين</h2><p>تعرف من يوم الاستلام ما يغطيه كل بند ومتى ينتهي</p></div>
+    <div class="bars" id="bars">
+      <div class="bar"><div class="lb">القواطع والأفياش الكهربائية</div><div class="tr"><i class="fill" data-y="25"></i><span class="yr">25<small>سنة</small></span></div></div>
+      <div class="bar"><div class="lb">الهيكل الإنشائي</div><div class="tr"><i class="fill" data-y="15"></i><span class="yr">15<small>سنة</small></span></div></div>
+      <div class="bar"><div class="lb">أعمال السباكة والكهرباء</div><div class="tr"><i class="fill" data-y="5"></i><span class="yr">5<small>سنوات</small></span></div></div>
+      <div class="bar"><div class="lb">اتحاد الملاك والخدمات المشتركة</div><div class="tr"><i class="fill" data-y="1"></i><span class="yr">1<small>سنة</small></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dist" id="districts" aria-labelledby="d-h">
+  <div class="wrap">
+    <div class="head rv"><div><h2 id="d-h">ثلاثة أحياء في جدة</h2><p>مواقع قريبة من الطرق الرئيسية والمدارس والمساجد والأسواق</p></div></div>
+    <div class="row">
+      <article class="dcard rv"><div class="ph"><img src="i/zahra.webp" alt="عمارة من سلسلة سهل في الزهراء" width="1172" height="1756" loading="lazy"></div><h3>الزهراء</h3><p class="pl">حيث بدأت السلسلة</p><ul><li>شارع الأمير سلطان وشارع عبدالله الجاسر</li><li>قرب مول اليو ووك وسوق الشاطئ</li><li>دقائق عن الكورنيش والمطار</li></ul><button class="go" data-d="الزهراء">عمارات الزهراء <span data-c="الزهراء"></span></button></article>
+      <article class="dcard rv"><div class="ph"><img src="i/obhur.webp" alt="عمارات سهل في مخطط العليا هيلز" width="1500" height="1500" loading="lazy"></div><h3>أبحر الجنوبية</h3><p class="pl">مخطط العليا هيلز</p><ul><li>نافذ على طريق المدينة</li><li>قرب قناة مرافي المائية وكورنيش أبحر</li><li>إطلالات على برج جدة</li></ul><button class="go" data-d="أبحر الجنوبية">عمارات أبحر الجنوبية <span data-c="أبحر الجنوبية"></span></button></article>
+      <article class="dcard rv"><div class="ph"><img src="i/marwa.webp" alt="عمارات سهل في مخطط درة المروة" width="1239" height="1239" loading="lazy"></div><h3>المروة</h3><p class="pl">مخطط درة المروة</p><ul><li>على شارعين بعرض 20 مترا</li><li>قرب شارع ابن باز وبالم ووك</li><li>نحو 10 دقائق عن المطار</li></ul><button class="go" data-d="المروة">عمارات المروة <span data-c="المروة"></span></button></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec trust" aria-labelledby="t-h">
+  <div class="wrap">
+    <div class="cols">
+      <div class="rv">
+        <h2 id="t-h">مرخصون ومؤهلون</h2>
+        <p class="sub">شهادات رسمية تستطيع التحقق منها قبل أن تشتري</p>
+        <div class="certs">
+          <figure><div class="doc"><img src="i/cert-rega.webp" alt="شهادة تأهيل مطور عقاري" loading="lazy" width="900" height="636"></div><figcaption>تأهيل مطور عقاري<span>منصة إتمام</span></figcaption></figure>
+          <figure><div class="doc"><img src="i/cert-wafi.webp" alt="شهادة وافي" loading="lazy" width="900" height="636"></div><figcaption>وافي<span>البيع على الخارطة</span></figcaption></figure>
+          <figure><div class="doc"><img src="i/cert-fal.webp" alt="رخصة فال" loading="lazy" width="700" height="990"></div><figcaption>رخصة فال<span>الهيئة العامة للعقار</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="rv">
+        <p class="founder">أتم مؤسس الشركة سعد عبدالله آل مبارك دورات المعهد العقاري السعودي في</p>
+        <ul class="courses"><li>التسويق العقاري</li><li>إدارة التسويق في التطوير العقاري</li><li>إدارة التصاميم</li><li>تنفيذ المشاريع</li><li>القيادة العقارية</li><li>الإدارة المالية</li><li>إدارة العقود العقارية</li><li>جمعيات الملاك</li></ul>
+      </div>
+    </div>
+    <div class="partners rv"><h3>نبني مع</h3><div class="logos" id="logos"></div></div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="c-h">
+  <div class="wrap cols">
+    <div class="rv">
+      <h2 id="c-h">اختر دارك<br>ونكمل معك</h2>
+      <p class="sub">أخبرنا بما تبحث عنه ويرد عليك فريق المبيعات بالوحدات المتاحة وأسعارها</p>
+      <div class="lines">
+        <a href="https://wa.me/966550800300" target="_blank" rel="noopener">واتساب<span dir="ltr">055 080 0300</span></a>
+        <a href="tel:+966592292229">المبيعات<span dir="ltr">059 229 2229</span></a>
+        <a href="https://www.google.com/maps/place/@21.5665787,39.2213233,17z" target="_blank" rel="noopener">المكتب<span>افتح الخريطة</span></a>
+      </div>
+    </div>
+    <form id="f" class="rv">
+      <label>الاسم<input name="n" autocomplete="name" required></label>
+      <div class="two">
+        <label>الحي<select name="d"><option value="">أي حي</option><option>الزهراء</option><option>أبحر الجنوبية</option><option>المروة</option></select></label>
+        <label>عدد الغرف<select name="r"><option value="">أي عدد</option><option>غرفتان</option><option>3 غرف</option><option>4 غرف</option><option>5 غرف أو أكثر</option></select></label>
+      </div>
+      <label>العمارة إن اخترت واحدة<input name="p" id="fp" placeholder="مثل سهل 35"></label>
+      <button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> أرسل عبر واتساب</button>
+      <small>تفتح رسالة جاهزة في واتساب · لا يحفظ هذا النموذج أي بيانات</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>آل مبارك العقارية · اسعد بدارك</span>
+    <nav><a href="https://www.instagram.com/almubarak_jed/" target="_blank" rel="noopener">انستقرام</a><a href="https://www.tiktok.com/@almubarak_jed" target="_blank" rel="noopener">تيك توك</a><a href="https://www.youtube.com/@AlMubarak_JED" target="_blank" rel="noopener">يوتيوب</a><a href="https://snapchat.com/t/kiEEUt96" target="_blank" rel="noopener">سناب شات</a></nav>
+    <span>تصور تصميمي مقترح · الصور والبيانات من الموقع الحالي للشركة</span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dn">
+  <div class="sheet">
+    <button class="x" id="dx" aria-label="إغلاق">×</button><div class="pic"><img id="dimg" alt=""></div>
+    <div class="info">
+      <p class="loc" id="dl"></p>
+      <h2 id="dn"></h2>
+      <ul class="facts" id="df"></ul>
+      <table class="units"><thead><tr><th>الوحدة</th><th>الموقع</th><th>المساحة</th></tr></thead><tbody id="du"></tbody></table>
+      <p class="note">المساحات كما يعلنها الموقع الحالي · السعر والتوفر عند فريق المبيعات</p>
+      <div class="acts"><a class="btn" id="dwa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> <span id="dwat"></span></a><button class="btn ghost" id="dfm">سجل اهتمامك</button></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const P=[{"id": "1", "n": "1", "d": "الزهراء", "p": "", "img": "p1", "facts": [], "villa": false, "u": [["شقة", 5, "أمامية", "", 200.0], ["روف", 5, "", "", 203.0]]}, {"id": "2", "n": "2", "d": "الزهراء", "p": "", "img": "p2", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 141.0], ["شقة", 3, "داخلية", "", 145.0]]}, {"id": "3", "n": "3", "d": "الزهراء", "p": "", "img": "p3", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "شارعين", 170.0], ["شقة", 3, "أمامية", "شارع", 170.0], ["روف", 5, "", "", 273.0]]}, {"id": "4", "n": "4", "d": "الزهراء", "p": "", "img": "p4", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 136.0], ["شقة", 3, "داخلية", "", 133.0], ["روف", 3, "", "", 198.0]]}, {"id": "5", "n": "5", "d": "الزهراء", "p": "", "img": "p5", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "شارع", 165.0], ["شقة", 3, "أمامية", "شارعين", 147.0], ["شقة", 3, "داخلية", "", 157.0], ["روف", 5, "", "", 228.0]]}, {"id": "6", "n": "6", "d": "الزهراء", "p": "", "img": "p6", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 135.0], ["شقة", 3, "داخلية", "", 137.0], ["روف", 5, "", "", 277.0]]}, {"id": "7", "n": "7", "d": "الزهراء", "p": "", "img": "p7", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 143.0], ["شقة", 3, "داخلية", "", 144.0], ["روف", 5, "", "", 293.0]]}, {"id": "8", "n": "8", "d": "الزهراء", "p": "", "img": "p8", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 126.0], ["شقة", 3, "داخلية", "", 125.0], ["روف", 5, "", "", 255.0]]}, {"id": "9", "n": "9", "d": "الزهراء", "p": "", "img": "p9", "facts": [], "villa": false, "u": [["شقة", 6, "أمامية", "", 253.0], ["روف", 5, "", "", 247.0]]}, {"id": "10", "n": "10", "d": "الزهراء", "p": "", "img": "p10", "facts": ["مسبح خاص لكل فيلا"], "villa": true, "u": [["فيلا", 3, "", "", 325.0]]}, {"id": "11", "n": "11", "d": "الزهراء", "p": "", "img": "p11", "facts": ["مسبح خاص لكل فيلا"], "villa": true, "u": [["فيلا", 3, "", "", 325.0]]}, {"id": "12", "n": "12", "d": "الزهراء", "p": "", "img": "p12", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 125.0], ["شقة", 3, "داخلية", "", 126.0], ["روف", 5, "", "", 253.5]]}, {"id": "13", "n": "13", "d": "الزهراء", "p": "", "img": "p13", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "شارع", 130.0], ["شقة", 3, "أمامية", "شارعين", 130.0], ["شقة", 3, "داخلية", "", 132.0], ["روف", 5, "أمامية", "شارعين", 264.0], ["روف", 5, "أمامية", "شارع", 264.0]]}, {"id": "14", "n": "14", "d": "الزهراء", "p": "", "img": "p14", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 142.0], ["شقة", 3, "داخلية", "", 142.0], ["روف", 5, "", "", 285.0]]}, {"id": "15", "n": "15", "d": "الزهراء", "p": "", "img": "p15", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 142.0], ["شقة", 3, "داخلية", "", 138.0], ["روف", 5, "", "", 212.59]]}, {"id": "16-17", "n": "16 و 17", "d": "الزهراء", "p": "", "img": "p16-17", "facts": ["على شارع حراء"], "villa": false, "u": [["معرض", null, "", "", 27.8], ["معرض", null, "", "", 31.8]]}, {"id": "18", "n": "18", "d": "الزهراء", "p": "", "img": "p18", "facts": ["على شارع الأمير سلطان"], "villa": false, "u": [["معرض", null, "", "", 29.0], ["معرض", null, "", "", 31.92], ["معرض", null, "", "", 32.2], ["معرض", null, "", "", 99.0]]}, {"id": "19", "n": "19", "d": "الزهراء", "p": "", "img": "p19", "facts": ["قرب مول اليو ووك", "على شارع عبدالله الجاسر"], "villa": false, "u": [["شقة", 3, "أمامية", "شارعين", 104.0], ["شقة", 3, "أمامية", "شارع", 104.0], ["شقة", 2, "أمامية", "", 88.0], ["شقة", 3, "داخلية", "", 104.0], ["شقة", 2, "داخلية", "", 90.0], ["روف", 5, "أمامية", "شارع", 301.0], ["روف", 5, "أمامية", "شارعين", 314.0]]}, {"id": "20", "n": "20", "d": "الزهراء", "p": "", "img": "p20", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 129.0], ["شقة", 3, "داخلية", "", 133.0], ["روف", 5, "", "", 265.0]]}, {"id": "21", "n": "21", "d": "الزهراء", "p": "", "img": "p21", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 126.0], ["شقة", 3, "داخلية", "", 126.7], ["روف", 5, "", "", 254.0]]}, {"id": "22", "n": "22", "d": "الزهراء", "p": "", "img": "p22", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 132.85], ["شقة", 3, "داخلية", "", 137.35], ["روف", 5, "", "", 270.71]]}, {"id": "27", "n": "27", "d": "الزهراء", "p": "", "img": "p27", "facts": [], "villa": false, "u": [["شقة", 3, "أمامية", "", 129.0], ["شقة", 3, "داخلية", "", 133.0], ["روف", 5, "", "", 265.0]]}, {"id": "28", "n": "28", "d": "الزهراء", "p": "", "img": "p28", "facts": ["قرب مول اليو ووك", "على شارع عبدالله الجاسر"], "villa": false, "u": [["شقة", 2, "أمامية", "شارعين", 106.85], ["شقة", 2, "أمامية", "شارع", 106.85], ["شقة", 2, "أمامية", "شارع", 97.0], ["شقة", 2, "داخلية", "", 99.0], ["شقة", 2, "داخلية", "", 106.85], ["شقة", 2, "داخلية", "", 100.0], ["روف", 5, "أمامية", "شارع", 264.0], ["روف", 5, "أمامية", "شارعين", 258.0]]}, {"id": "29", "n": "29", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p29", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية", "إطلالة على برج جدة", "عمارتان ولاند سكيب في الوسط"], "villa": false, "u": [["شقة", 3, "أمامية", "حديقة ومسجد", 116.5], ["شقة", 3, "أمامية", "شارع 20م", 116.5], ["شقة", 2, "داخلية", "", 85.0], ["روف", 5, "", "", 203.0]]}, {"id": "30", "n": "30", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p30", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية", "إطلالة على برج جدة", "عمارتان ولاند سكيب في الوسط"], "villa": false, "u": [["شقة", 4, "أمامية", "حديقة ومسجد", 193.8], ["شقة", 4, "أمامية", "شارع 20م", 193.8], ["روف", 4, "", "", 192.81]]}, {"id": "31", "n": "31", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p31", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية", "إطلالة على برج جدة", "عمارتان ولاند سكيب في الوسط"], "villa": false, "u": [["شقة", 3, "أمامية", "مسجد وحديقة", 116.5], ["شقة", 3, "أمامية", "شارع 20م", 116.5], ["شقة", 2, "داخلية", "", 85.0], ["روف", 5, "", "", 203.0]]}, {"id": "32", "n": "32", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p32", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية", "إطلالة على برج جدة", "عمارتان ولاند سكيب في الوسط"], "villa": false, "u": [["شقة", 3, "أمامية", "حديقة ومسجد", 127.8], ["شقة", 3, "أمامية", "شارع 20م", 127.8], ["شقة", 2, "داخلية", "", 91.0], ["روف", 5, "", "", 220.6]]}, {"id": "33", "n": "33", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p33", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية", "إطلالة على برج جدة"], "villa": false, "u": [["شقة", 3, "أمامية", "مسجد وحديقة", 123.25], ["شقة", 3, "أمامية", "مسجد وحديقة", 119.4], ["شقة", 3, "أمامية", "مول وشارع 20م", 131.28], ["شقة", 2, "أمامية", "حديقة ومسجد", 97.57], ["شقة", 2, "أمامية", "مول وشارع 20م", 106.99], ["شقة", 2, "أمامية", "مول وشارع 20م", 93.36], ["شقة", 2, "أمامية", "ممر عرض 6 متر", 96.26], ["روف", 6, "أمامية", "مسجد وحديقة", 321.34], ["روف", 4, "أمامية", "مول وشارع 20", 225.89], ["روف", 4, "أمامية", "مول وشارع 20", 243.97]]}, {"id": "34", "n": "34", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p34", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية", "إطلالة على برج جدة"], "villa": false, "u": [["شقة", 3, "أمامية", "مسجد وحديقة", 125.47], ["شقة", 3, "أمامية", "مسجد وحديقة", 124.47], ["شقة", 3, "أمامية", "مول وشارع 20م", 125.47], ["شقة", 2, "أمامية", "مسجد وحديقة", 110.1], ["شقة", 2, "أمامية", "مول وشارع 20م", 106.5], ["روف", 3, "أمامية", "مسجد وحديقة", 182.4], ["روف", 3, "أمامية", "مول وشارع 20م", 182.6]]}, {"id": "35", "n": "35", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p35", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية", "إطلالة على برج جدة", "ثلاث واجهات"], "villa": false, "u": [["شقة", 3, "أمامية", "مسجد وحديقة", 138.71], ["شقة", 3, "أمامية", "مسجد وحديقة", 146.23], ["شقة", 3, "أمامية", "مول وشارع 20", 138.71], ["شقة", 2, "أمامية", "القناة المائية ومول وشارع 20", 127.59], ["شقة", 2, "أمامية", "القناة المائية وشارع 20م", 100.95], ["شقة", 2, "أمامية", "القناة المائية وشارع 20م", 78.86], ["شقة", 2, "أمامية", "مول وشارع 20م", 107.89], ["روف", 5, "أمامية", "مسجد وحديقة", 302.0], ["روف", 5, "أمامية", "مول وشارع 20م", 270.0], ["روف", 3, "أمامية", "مول وشارع 20م", 281.72]]}, {"id": "36", "n": "36", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p36", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية"], "villa": false, "u": [["شقة", 3, "أمامية", "شارعين", 115.0], ["شقة", 3, "أمامية", "شارع 20م", 138.0], ["شقة", 3, "أمامية", "شارع 20م", 118.0], ["شقة", 2, "أمامية", "شارع 20م", 90.0], ["شقة", 3, "داخلية", "", 135.0], ["روف", 5, "أمامية", "شارع 20م", 220.0], ["روف", 3, "أمامية", "شارعين", 191.0], ["روف", 3, "أمامية", "شارع 20م", 188.0]]}, {"id": "37", "n": "37", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p37", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية"], "villa": false, "u": [["شقة", 3, "أمامية", "شارع 20م", 104.0], ["شقة", 3, "داخلية", "", 105.0], ["شقة", 2, "أمامية", "شارع 20م", 93.0], ["شقة", 2, "داخلية", "", 89.0], ["روف", 4, "أمامية", "شارع 20م", 324.0], ["روف", 4, "أمامية", "شارع 20م", 302.0]]}, {"id": "38", "n": "38", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p38", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية"], "villa": false, "u": [["شقة", 3, "أمامية", "شارع 20م", 127.0], ["شقة", 3, "أمامية", "شارع 20م", 114.0], ["شقة", 3, "داخلية", "", 122.0], ["شقة", 3, "داخلية", "", 118.0], ["شقة", 2, "أمامية", "شارع 20م", 100.0], ["شقة", 2, "داخلية", "", 103.0], ["روف", 5, "أمامية", "شارع 20م", 367.0], ["روف", 5, "أمامية", "شارع 20م", 347.0]]}, {"id": "39", "n": "39", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p39", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية"], "villa": false, "u": [["شقة", 4, "أمامية", "شارع 20م", 132.0], ["شقة", 4, "داخلية", "", 140.0], ["روف", 4, "أمامية", "شارع 20م", 283.0], ["روف", 4, "أمامية", "شارع 20م", 283.0]]}, {"id": "39b", "n": "39 ب", "d": "أبحر الجنوبية", "p": "العليا هيلز", "img": "p39b", "facts": ["نافذ على طريق المدينة", "قرب قناة مرافي المائية"], "villa": false, "u": [["شقة", 4, "أمامية", "شارع 20م", 125.0], ["شقة", 3, "أمامية", "شارعين 20م", 109.0], ["شقة", 3, "أمامية", "شارع 20م", 98.0], ["شقة", 4, "داخلية", "", 121.0], ["روف", 3, "أمامية", "شارعين 20م", 195.0], ["روف", 4, "أمامية", "شارع 20م", 237.0]]}, {"id": "44", "n": "44", "d": "المروة", "p": "درة المروة", "img": "p44", "facts": ["قرب بالم ووك", "قرب شارع الشيخ عبدالعزيز بن باز", "5 دقائق عن لولو ماركت المروة", "10 دقائق عن المطار"], "villa": false, "u": [["شقة", 4, "أمامية", "شارعين 20م", 116.0], ["شقة", 4, "أمامية", "شارع 20م", 111.0], ["شقة", 3, "أمامية", "شارع 20م", 96.0], ["شقة", 4, "داخلية", "", 114.0], ["روف", 4, "أمامية", "شارعين 20م", 212.0], ["روف", 4, "أمامية", "شارع 20م", 224.0]]}, {"id": "45", "n": "45", "d": "المروة", "p": "درة المروة", "img": "p45", "facts": ["قرب بالم ووك", "قرب شارع الشيخ عبدالعزيز بن باز", "5 دقائق عن لولو ماركت المروة", "10 دقائق عن المطار"], "villa": false, "u": [["شقة", 4, "أمامية", "شارعين 20م ومطلة على حديقة", 113.0], ["شقة", 4, "أمامية", "شارع 20م ومطلة على حديقة", 119.0], ["شقة", 3, "أمامية", "شارع 20م", 108.0], ["شقة", 4, "داخلية", "", 117.0], ["روف", 3, "أمامية", "شارعين 20م ومطل على حديقة", 213.0], ["روف", 3, "أمامية", "شارع 20م ومطل على حديقة", 227.0]]}, {"id": "46", "n": "46", "d": "المروة", "p": "درة المروة", "img": "p46", "facts": ["قرب بالم ووك", "قرب شارع الشيخ عبدالعزيز بن باز", "5 دقائق عن لولو ماركت المروة", "10 دقائق عن المطار"], "villa": false, "u": [["شقة", 3, "أمامية", "شارع 20م", 95.0], ["شقة", 3, "داخلية", "", 95.0], ["روف", 3, "أمامية", "شارع 20م", 180.0], ["روف", 3, "أمامية", "شارع 20م", 180.0]]}, {"id": "47", "n": "47", "d": "المروة", "p": "درة المروة", "img": "p47", "facts": ["قرب بالم ووك", "قرب شارع الشيخ عبدالعزيز بن باز", "5 دقائق عن لولو ماركت المروة", "10 دقائق عن المطار"], "villa": false, "u": [["شقة", 3, "أمامية", "شارع 20م ومطلة على حديقة", 99.0], ["شقة", 3, "داخلية", "", 99.0], ["روف", 3, "أمامية", "شارع 20م ومطل على حديقة", 186.0], ["روف", 3, "أمامية", "شارع 20م ومطل على حديقة", 186.0]]}, {"id": "50", "n": "50", "d": "المروة", "p": "درة المروة", "img": "p50", "facts": ["قرب بالم ووك", "قرب شارع الشيخ عبدالعزيز بن باز", "5 دقائق عن لولو ماركت المروة", "10 دقائق عن المطار"], "villa": false, "u": [["شقة", 3, "أمامية", "شارع 20م", 94.0], ["شقة", 2, "أمامية", "شارعين 20م", 86.0], ["شقة", 3, "أمامية", "شارع 20م", 95.0], ["شقة", 3, "داخلية", "", 95.0], ["روف", 3, "أمامية", "شارعين 20م", 175.0], ["روف", 3, "أمامية", "شارع 20م", 166.0]]}, {"id": "51", "n": "51", "d": "المروة", "p": "درة المروة", "img": "p51", "facts": ["قرب بالم ووك", "قرب شارع الشيخ عبدالعزيز بن باز", "5 دقائق عن لولو ماركت المروة", "10 دقائق عن المطار"], "villa": false, "u": [["شقة", 3, "أمامية", "شارع 20م", 97.0], ["شقة", 2, "أمامية", "شارعين 20م", 89.0], ["شقة", 3, "أمامية", "شارع 20م", 98.0], ["شقة", 3, "داخلية", "", 99.0], ["روف", 3, "أمامية", "شارعين 20م", 173.0], ["روف", 3, "أمامية", "شارع 20م", 183.0]]}];
+const LOGOS=["020", "021", "022", "023", "024", "025", "026", "027", "028", "029", "031", "033", "035", "036"];
+const WA='966550800300';
+const $=s=>document.querySelector(s);
+const D=['الزهراء','أبحر الجنوبية','المروة'];
+const st={d:'',r:0,lim:10};
+const rTxt=r=>r==2?'غرفتان':r+' غرف';
+const ar=n=>String(n);
+function span(p){
+  const flats=p.u.filter(u=>u[0]=='شقة'||u[0]=='روف').map(u=>u[1]).filter(Boolean);
+  const kinds=[...new Set(p.u.map(u=>u[0]))];
+  if(p.villa) return 'فلل بمسبح خاص';
+  let t=kinds.includes('شقة')?'شقق':kinds.includes('روف')?'أروف':kinds.join(' و ');
+  if(kinds.includes('شقة')&&kinds.includes('روف')) t='شقق وأروف';
+  if(kinds.includes('معرض')) t+=' ومعارض';
+  if(flats.length){const a=Math.min(...flats),b=Math.max(...flats);t+=a==b?' · '+rTxt(a):' · من '+a+' إلى '+b+' غرف'}
+  return t;
+}
+function match(p){
+  if(st.d&&p.d!=st.d) return false;
+  if(st.r){return p.u.some(u=>st.r==5?u[1]>=5:u[1]==st.r)}
+  return true;
+}
+function tabs(){
+  const t=$('#tabs');t.innerHTML='';
+  [['',P.length,'كل الأحياء'],...D.map(d=>[d,P.filter(p=>p.d==d).length,d])].forEach(([v,c,l])=>{
+    const b=document.createElement('button');b.type='button';b.innerHTML=l+'<sup>'+c+'</sup>';b.setAttribute('aria-pressed',st.d==v);b.onclick=()=>{st.d=v;st.lim=10;tabs();grid()};t.appendChild(b)});
+  const r=$('#rooms');r.querySelectorAll('button').forEach(b=>b.remove());
+  [[0,'الكل'],[2,'2'],[3,'3'],[4,'4'],[5,'5+']].forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',st.r==v);b.setAttribute('aria-label',v?rTxt(v)+(v==5?' أو أكثر':''):'كل الأعداد');b.onclick=()=>{st.r=v;st.lim=10;tabs();grid()};r.appendChild(b)});
+}
+function grid(){
+  const g=$('#grid');const L=P.filter(match);
+  g.innerHTML=L.length?'':'<p class="empty">لا توجد عمارة بهذه الشروط في الموقع الحالي · جرب حيا آخر أو عددا آخر من الغرف</p>';
+  L.slice(0,st.lim).forEach((p,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='tile';
+    b.innerHTML=`<div class="ph"><img src="i/${p.img}.webp" alt="واجهة سهل ${p.n}" loading="${i<3?'eager':'lazy'}"></div><div class="cap"><span class="nm">سهل ${p.n}</span><span class="dt">${p.d}${p.p?' · '+p.p:''}</span></div><p class="ty">${span(p)}</p>`;
+    b.onclick=()=>openP(p);g.appendChild(b)});
+  const m=$('#more');m.hidden=L.length<=st.lim;m.textContent='عرض '+(L.length-st.lim)+' عمارات أخرى';
+}
+$('#more').onclick=()=>{st.lim+=10;grid()};
+document.querySelectorAll('.go').forEach(b=>{b.onclick=()=>{st.d=b.dataset.d;st.r=0;st.lim=10;tabs();grid();$('#series').scrollIntoView({behavior:'smooth'})}});
+document.querySelectorAll('[data-c]').forEach(s=>s.textContent='('+P.filter(p=>p.d==s.dataset.c).length+')');
+const dlg=$('#dlg');let cur=null;
+function openP(p){
+  cur=p;$('#dimg').src='i/'+p.img+'.webp';$('#dimg').alt='واجهة سهل '+p.n;
+  $('#dl').textContent=p.d+(p.p?' · '+p.p:'');$('#dn').textContent='سهل '+p.n;
+  $('#df').innerHTML=p.facts.map(f=>'<li>'+f+'</li>').join('');
+  $('#du').innerHTML=p.u.map(u=>`<tr><td>${u[0]}${u[1]?' · '+rTxt(u[1]):''}</td><td>${[u[2],u[3]?'على '+u[3]:''].filter(Boolean).join(' · ')}</td><td>${u[4]?Math.round(u[4]*100)/100+' م²':''}</td></tr>`).join('');
+  $('#dwat').textContent='اسأل عن سهل '+p.n;
+  $('#dwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم · أرغب في معرفة الوحدات المتاحة وأسعارها في سهل '+p.n+' · '+p.d);
+  dlg.showModal();dlg.querySelector('.info').scrollTop=0;dlg.querySelector('.sheet').scrollTop=0;$('#dx').focus({preventScroll:true});
+}
+$('#dx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#dfm').onclick=()=>{dlg.close();$('#fp').value='سهل '+cur.n;const s=D.indexOf(cur.d);if(s>-1)$('#f').d.value=cur.d;$('#contact').scrollIntoView({behavior:'smooth'})};
+$('#f').onsubmit=e=>{e.preventDefault();const f=e.target;
+  const t=['السلام عليكم · أنا '+f.n.value.trim(),f.d.value?'أبحث في '+f.d.value:'',f.r.value?'عدد الغرف '+f.r.value:'',f.p.value.trim()?'العمارة '+f.p.value.trim():''].filter(Boolean).join(' · ');
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener')};
+$('#logos').innerHTML=LOGOS.map(l=>`<img src="i/l/${l}.webp" alt="" loading="lazy">`).join('');
+tabs();grid();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.fill').forEach(f=>f.style.width='calc('+(f.dataset.y/25)+' * (100% - 9rem))');bo.disconnect()}}),{threshold:.3});
+bo.observe($('#bars'));
+</script>
+</body>
+</html>
