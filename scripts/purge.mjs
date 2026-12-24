@@ -18,7 +18,7 @@ function walk(dir, out = []) {
 }
 
 export function usedTokens(root) {
-  const files = [...walk(join(root, 'src')), join(root, 'index.html'), join(root, 'scripts/prerender.mjs')]
+  const files = [...walk(join(root, 'src')), join(root, 'index.html'), join(root, 'site.html'), join(root, 'scripts/prerender.mjs')]
   const words = new Set(), prefixes = []
   // classes some libraries add at runtime
   for (const w of ['lenis', 'lenis-smooth', 'lenis-stopped', 'lenis-scrolling', 'lenis-autoToggle', 'is-ready', 'grecaptcha-badge']) words.add(w)

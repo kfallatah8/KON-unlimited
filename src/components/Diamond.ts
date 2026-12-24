@@ -695,6 +695,11 @@ export function startDiamond({ reduced, touch, high, edition }: DiamondOpts): ()
     void now
     const el = clock
     void el
+    if (gem.drive) {
+      const d = Math.min(1, Math.max(0, gem.drive()))
+      if (d > gem.reveal) { gem.reveal = d; if (!gem.how) gem.how = 'scroll' }
+      return gem.reveal
+    }
     // The hand paints the burn where it touches; once about half the stone is uncovered the rest
     // follows on its own. Scrolling also turns it. If nobody touches it, it turns by itself after
     // a quiet moment, slowly and evenly, and waits while a hand is at work.

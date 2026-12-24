@@ -1,4 +1,4 @@
-// Renders the «الكشف» hero to static HTML and puts it inside #root of dist/index.html, so the headline
+// Renders the «الكشف» hero to static HTML and puts it inside #root of dist/site.html, so the headline
 // shows from the HTML itself (fast LCP) before the JavaScript has downloaded. React then
 // replaces it with the same markup. Arabic only (the default); English visitors get the shell
 // hidden by a tiny inline script and see the app as before.
@@ -26,7 +26,7 @@ const { html: raw } = await import(pathToFileURL(tmp).href)
 const { arClean } = await import('./arclean.mjs')
 const html = arClean(raw)
 rmSync(tmp)
-const file = 'dist/index.html'
+const file = 'dist/site.html'
 const page = readFileSync(file, 'utf8')
 if (!page.includes('<!--hero-shell-->')) throw new Error('prerender: marker <!--hero-shell--> missing in index.html')
 writeFileSync(file, page.replace('<!--hero-shell-->', `<div class="app app-shell"><main id="main">${html}</main></div>`))
@@ -36,7 +36,7 @@ console.log(`prerender: hero shell ${html.length} chars`)
 // paints after a single round trip instead of two.
 {
   const out = readFileSync(file, 'utf8')
-  const m = out.match(/<link rel="stylesheet"[^>]*href="\.?\/?(assets\/index-[^"]+\.css)"[^>]*>/)
+  const m = out.match(/<link rel="stylesheet"[^>]*href="\.?\/?(assets\/(?:index|site)-[^"]+\.css)"[^>]*>/)
   if (m) {
     // round 30: drop rules that can never match before inlining (see scripts/purge.mjs)
     const { purgeCss } = await import('./purge.mjs')
