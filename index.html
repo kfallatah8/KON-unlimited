@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مسار جدة · مسار ريزيدنس 2 في الموسى فيو</title>
+<meta name="description" content="شقق وفلل روف جاهزة في مسار ريزيدنس 2 بمخطط الموسى فيو شمال جدة">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="i/h-geo.webp" fetchpriority="high">
+<style>
+:root{
+  --paper:#f3f0ea;--sand:#e8e2d6;--stone:#d9d1c2;--ink:#1d1c1a;--soft:#4a4640;--mute:#7a736a;--line:rgba(29,28,26,.13);
+  --gold:#a37b37;--gold2:#c9a35c;
+  --disp:"Alexandria",system-ui,sans-serif;--ui:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,6rem);--max:1440px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 var(--ui);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;top:-80px;inset-inline-start:1rem}
+.skip:focus{top:1rem;z-index:99;background:var(--ink);color:var(--paper);padding:.5rem 1rem}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.cols>*,.head>*,.row>*{min-width:0}
+h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1.12;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.6rem;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;font-size:16px;transition:background .25s}
+.btn:hover{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(29,28,26,.3)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(243,240,234,.88);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.sc{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem;height:76px}
+.brand{display:flex;align-items:center;gap:.8rem}
+.brand img{height:42px;width:auto}
+.brand b{font-family:var(--disp);font-weight:500;font-size:19px;line-height:1.1;display:block}
+.brand small{font-size:12px;color:var(--mute);display:block}
+.top nav{display:flex;gap:2rem;font-size:15.5px;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:44px;font-size:15px;padding:0 1.15rem}
+
+/* opening */
+.open{display:grid;grid-template-columns:40fr 60fr;min-height:calc(100svh - 76px)}
+.open-copy{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(2rem,5vw,4rem) var(--pad) clamp(3rem,8vh,6rem)}
+.open .by{font-size:15px;color:var(--mute);margin-bottom:1.6rem;display:flex;align-items:center;gap:.7rem}
+.open .by i{display:inline-block;width:28px;height:1px;background:var(--gold)}
+.open h1{font-size:clamp(3.2rem,5.6vw,6.2rem);font-weight:500;line-height:1.22}
+.open .lead{font-size:clamp(1.08rem,1.35vw,1.3rem);color:var(--soft);max-width:33ch;margin:1.8rem 0 2.4rem}
+.open .acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.open-pic{margin:0;position:relative;overflow:hidden}
+.open-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;animation:settle 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.06)}to{transform:none}}
+.open-pic figcaption{position:absolute;bottom:1.2rem;left:1.4rem;font-size:13px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+
+/* numbers */
+.nums{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div{padding:2.4rem 0;padding-inline-end:1.5rem}
+.nums div+div{border-inline-start:1px solid var(--line);padding-inline-start:1.8rem}
+.nums b{display:block;font-family:var(--disp);font-weight:300;font-size:clamp(2.4rem,4.2vw,4.4rem);line-height:1.05}
+.nums b small{font-size:.42em;font-weight:400;margin-inline-start:.2rem}
+.nums span{font-size:15px;color:var(--mute)}
+
+.sec{padding-block:clamp(5rem,11vw,9.5rem)}
+.head{display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:2rem 4rem;margin-bottom:clamp(2.4rem,5vw,4rem)}
+.head h2{font-size:clamp(2.6rem,5.2vw,5.4rem)}
+.head p{color:var(--soft);font-size:18px;max-width:42ch}
+
+/* finder */
+.ask{display:flex;flex-wrap:wrap;gap:1.2rem 3.2rem;align-items:flex-end;padding-bottom:2rem;margin-bottom:2.6rem;border-bottom:1px solid var(--line)}
+.q{display:grid;gap:.7rem}
+.q>span{font-size:14px;color:var(--mute)}
+.seg{display:flex;gap:.35rem;flex-wrap:wrap}
+.seg button{height:46px;padding:0 1.25rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;color:var(--soft);transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{box-shadow:inset 0 0 0 1px rgba(29,28,26,.4)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+.count{margin-inline-start:auto;font-size:16px;color:var(--soft);padding-bottom:.6rem}
+.count b{font-family:var(--disp);font-weight:500;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2.4rem,4vw,3.6rem) clamp(1rem,2vw,2rem)}
+.card{text-align:start;display:block;width:100%}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.035)}
+.card .tag{position:absolute;top:1rem;inset-inline-start:1rem;background:rgba(243,240,234,.92);font-size:13px;padding:.3rem .8rem;border-radius:999px}
+.card .row1{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.1rem}
+.card h3{font-size:22px;font-weight:500}
+.card .pr{font-family:var(--disp);font-size:20px;white-space:nowrap}
+.card .pr small{font-size:13px;color:var(--mute);font-family:var(--ui)}
+.card .meta{font-size:15px;color:var(--mute);margin-top:.25rem}
+.empty{grid-column:1/-1;color:var(--mute);font-size:18px;padding:3rem 0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-top:3.6rem}
+.foot p{font-size:14px;color:var(--mute);max-width:52ch}
+
+/* inside */
+.inside{background:var(--sand)}
+.inside .cols{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,7rem);align-items:center}
+.inside h2{font-size:clamp(2.6rem,4.6vw,4.6rem);margin-bottom:2.4rem}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:1.3rem 0;border-top:1px solid var(--line)}
+.list b{display:block;font-family:var(--disp);font-weight:500;font-size:22px;line-height:1.35}
+.list span{font-size:15.5px;color:var(--soft)}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:1rem;height:min(80vh,760px)}
+.mosaic img{width:100%;height:100%;min-height:0;object-fit:cover}
+.mosaic img:first-child{grid-row:span 2}
+
+/* place */
+.place .cols{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,6vw,7rem);align-items:center}
+.plan{position:relative;background:#fbfaf7;border:1px solid var(--line);aspect-ratio:1/1;max-height:720px}
+.plan svg{width:100%;height:100%}
+.sides{list-style:none;padding:0;margin:2rem 0 2.4rem}
+.sides li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--line);font-size:16px}
+.sides li b{font-family:var(--disp);font-weight:500;color:var(--gold)}
+.place h2{font-size:clamp(2.6rem,4.6vw,4.6rem)}
+.place .sub{color:var(--soft);font-size:18px;margin-top:1.2rem}
+.link{border-bottom:1px solid var(--gold);padding-bottom:.15rem;font-size:16px}
+
+/* path */
+.path{background:var(--ink);color:var(--paper)}
+.path .head p{color:#bdb5a8}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,2rem)}
+.steps::before{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:rgba(243,240,234,.18)}
+.steps .gl{position:absolute;top:0;inset-inline-start:0;height:2px;width:0;background:linear-gradient(to left,var(--gold2),var(--gold));transition:width 2.2s cubic-bezier(.2,.7,.2,1)}
+.step{padding-top:2rem;position:relative}
+.step::before{content:"";position:absolute;top:-5px;inset-inline-start:0;width:11px;height:11px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 2px var(--gold2)}
+.step .ph{aspect-ratio:4/3;overflow:hidden;background:#2a2825;margin-bottom:1.3rem}
+.step .ph img{width:100%;height:100%;object-fit:cover}
+.step .ph.mark{display:grid;place-items:center}
+.step .ph.mark img{width:auto;height:46%;object-fit:contain;opacity:.9}
+.step small{font-size:14px;color:#a39a8c}
+.step h3{font-size:24px;margin:.2rem 0 .6rem}
+.step p{font-size:15px;color:#cfc7ba}
+.step .st{display:inline-block;margin-top:1rem;font-size:13px;padding:.25rem .8rem;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,240,234,.25)}
+.step .st.on{background:var(--gold2);color:var(--ink);box-shadow:none}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(4rem,7vw,6rem);border-top:1px solid rgba(243,240,234,.16)}
+.totals div{padding:2rem 0}
+.totals div+div{border-inline-start:1px solid rgba(243,240,234,.16);padding-inline-start:1.8rem}
+.totals b{display:block;font-family:var(--disp);font-weight:300;font-size:clamp(2.4rem,4.6vw,4.6rem);line-height:1.1;color:var(--gold2)}
+.totals span{color:#bdb5a8;font-size:15px}
+
+/* works */
+.works .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.works figure{margin:0}
+.works figure.big{grid-column:span 2;grid-row:span 2}
+.works .ph{overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
+.works figure.big .ph{aspect-ratio:auto;height:calc(100% - 3.6rem)}
+.works img{width:100%;height:100%;object-fit:cover}
+.works figcaption{font-size:15px;margin-top:.6rem;line-height:1.4}
+.works figcaption span{display:block;color:var(--mute);font-size:13.5px}
+.rent{display:grid;grid-template-columns:1fr 2fr;gap:clamp(2rem,6vw,6rem);margin-top:clamp(4rem,8vw,7rem);padding-top:3rem;border-top:1px solid var(--line)}
+.rent h3{font-size:clamp(2rem,3.4vw,3.2rem)}
+.rent>div>p{color:var(--soft);margin-top:1rem;max-width:32ch}
+.rent ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.rent li .ph{aspect-ratio:4/3;overflow:hidden}
+.rent li img{width:100%;height:100%;object-fit:cover}
+.rent li b{display:block;font-weight:500;margin:.7rem 0 .2rem;font-size:16px}
+.rent li a{font-size:14px;color:var(--gold);border-bottom:1px solid currentColor}
+
+/* trust */
+.trust{background:var(--sand)}
+.trust .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,7rem)}
+.trust h2{font-size:clamp(2.4rem,4.2vw,4.2rem)}
+.trust .sub{color:var(--soft);font-size:18px;margin:1.2rem 0 2.4rem}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.certs figure{margin:0}
+.certs .doc{background:#fff;aspect-ratio:3/4;display:grid;place-items:center;padding:.6rem}
+.certs .doc img{max-height:100%;object-fit:contain}
+.certs figcaption{font-size:14px;margin-top:.7rem;line-height:1.5}
+.certs figcaption span{display:block;font-size:13px;color:var(--mute)}
+.sup{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.sup li{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-top:1px solid var(--line);font-size:17px}
+.sup li span{color:var(--mute);font-size:14px}
+
+/* contact */
+.contact .cols{display:grid;grid-template-columns:6fr 5fr;gap:clamp(2rem,6vw,7rem)}
+.contact h2{font-size:clamp(3rem,6vw,6.2rem)}
+.contact .sub{color:var(--soft);font-size:18px;margin-top:1.4rem;max-width:34ch}
+.lines{margin-top:2.8rem}
+.lines a,.lines p{display:flex;justify-content:space-between;padding:1rem 0;border-top:1px solid var(--line);font-size:17px}
+.lines span{color:var(--mute);font-size:15px}
+form{display:grid;gap:1.2rem;background:#fbfaf7;border:1px solid var(--line);padding:clamp(1.5rem,3vw,2.6rem)}
+label{display:grid;gap:.4rem;font-size:14px;color:var(--mute)}
+input,select{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(29,28,26,.25);padding:.6rem 0;border-radius:0;-webkit-appearance:none;appearance:none}
+select{background:linear-gradient(45deg,transparent 50%,var(--mute) 50%) left .3rem center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--mute) 50%) left calc(.3rem + 6px) center/6px 6px no-repeat}
+input:focus,select:focus{outline:0;border-bottom-color:var(--gold)}
+form .btn{justify-content:center;margin-top:.4rem}
+form small{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:2.4rem 0 3rem;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem}
+footer nav{display:flex;gap:1.5rem}
+
+/* sheet */
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(20,19,17,.55)}
+.sheet{display:grid;grid-template-columns:3fr 2fr;height:100%}
+.gal{display:flex;flex-direction:column;background:#e4ded2;min-height:0}
+.stage{flex:1;position:relative;min-height:0}
+.stage img,.stage iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0;background:#e4ded2}
+.stage .lab{position:absolute;bottom:1rem;inset-inline-start:1rem;background:rgba(29,28,26,.75);color:#fff;font-size:13px;padding:.3rem .8rem;border-radius:999px}
+.thumbs{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto;scrollbar-width:thin;flex:none}
+.thumbs button{flex:none;width:76px;height:58px;overflow:hidden;opacity:.6;outline-offset:-2px;position:relative}
+.thumbs button[aria-current=true]{opacity:1;outline:2px solid var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs .v{display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:12px}
+.info{overflow:auto;padding:clamp(1.5rem,3.6vw,3.6rem);display:flex;flex-direction:column}
+.x{position:fixed;top:1rem;left:1rem;z-index:5;width:48px;height:48px;border-radius:50%;background:rgba(243,240,234,.92);box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:22px;display:grid;place-items:center}
+.info .code{font-size:13px;color:var(--mute);letter-spacing:.02em}
+.info h2{font-size:clamp(1.9rem,2.6vw,2.6rem);margin:.4rem 0 .5rem}
+.info .where{color:var(--soft)}
+.info .price{display:flex;align-items:baseline;gap:.6rem;margin:2rem 0 .3rem}
+.info .price b{font-family:var(--disp);font-weight:400;font-size:clamp(2.4rem,3.6vw,3.4rem)}
+.info .pn{font-size:13.5px;color:var(--mute)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin:2rem 0}
+.facts div{padding:.9rem 0;border-top:1px solid var(--line)}
+.facts span{display:block;font-size:13px;color:var(--mute)}
+.facts b{font-weight:500;font-size:17px}
+.info .amen{font-size:15px;color:var(--soft);background:var(--sand);padding:1rem 1.2rem;margin-bottom:1.6rem}
+.info .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:.7rem;padding-top:.6rem}
+.info .lic{font-size:12.5px;color:var(--mute);margin-top:1.2rem}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){.top nav{display:none}.cards{grid-template-columns:repeat(2,1fr)}.works .grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top .wrap{height:64px}
+  .brand img{height:34px}.brand small{display:none}
+  .open{display:flex;flex-direction:column-reverse;min-height:0}
+  .open-pic{height:52svh}
+  .open-copy{padding:2.2rem 1.25rem 3rem}
+  .open h1{font-size:clamp(2.7rem,12vw,3.6rem);margin:0}
+  .open .acts .btn{flex:1;justify-content:center}
+  .nums .wrap{grid-template-columns:1fr 1fr}
+  .nums div{padding:1.5rem 0}
+  .nums div+div{padding-inline-start:0;border-inline-start:0}
+  .nums div:nth-child(even){border-inline-start:1px solid var(--line);padding-inline-start:1.2rem}
+  .nums div:nth-child(n+3){border-top:1px solid var(--line)}
+  .head{grid-template-columns:1fr}
+  .ask{gap:1.2rem;flex-direction:column;align-items:stretch}
+  .count{margin:0;padding:0}
+  .seg button{flex:1;padding:0 .8rem}
+  .cards{gap:2.2rem .8rem}
+  .card h3{font-size:16.5px}.card .pr{font-size:16px}
+  .card .row1{flex-direction:column;gap:.1rem;margin-top:.7rem}
+  .card .meta{font-size:13px}
+  .card .tag{font-size:11.5px;top:.6rem;inset-inline-start:.6rem}
+  .inside .cols,.place .cols,.trust .cols,.contact .cols,.rent{grid-template-columns:1fr}
+  .mosaic{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .mosaic img{aspect-ratio:3/4}
+  .mosaic img:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr;gap:2.6rem}
+  .steps::before,.steps .gl{display:none}
+  .step{padding-top:0;padding-inline-start:1.6rem;border-inline-start:1px solid rgba(243,240,234,.2)}
+  .step::before{top:.3rem;inset-inline-start:-6px}
+  .totals{grid-template-columns:1fr}
+  .totals div+div{border-inline-start:0;padding-inline-start:0;border-top:1px solid rgba(243,240,234,.16)}
+  .works figure.big{grid-row:auto}
+  .works figure.big .ph{aspect-ratio:4/3;height:auto}
+  .rent ul{grid-template-columns:1fr}
+  .sup{grid-template-columns:1fr}
+  .certs{gap:.6rem}.certs figcaption{font-size:12px}
+  .sheet{display:block;overflow:auto}
+  .gal{height:auto}
+  .stage{flex:none;aspect-ratio:4/3}
+  .info{overflow:visible;padding:1.6rem 1.25rem 2.6rem}
+  .info .acts .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخط إلى المحتوى</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" rel="home"><img src="i/mark-gold.webp" alt="" width="200" height="287"><span><b>مسار جدة</b><small>للتطوير والاستثمار العقاري</small></span></a>
+    <nav aria-label="الأقسام"><a href="#units">الوحدات</a><a href="#inside">داخل الوحدة</a><a href="#place">الموقع</a><a href="#path">مسارنا</a><a href="#works">المقاولات</a></nav>
+    <a class="btn ghost" href="https://wa.me/966552445065" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> واتساب</a>
+  </div>
+</header>
+<main id="main">
+<section class="open" aria-label="المقدمة">
+  <div class="open-copy">
+    <p class="by"><i></i>مسار جدة · مسارك نحو التطور</p>
+    <h1>بيت جاهز<br>في الموسى فيو</h1>
+    <p class="lead">مسار ريزيدنس 2 شمال جدة · شقق وفلل روف من 4 إلى 6 غرف نوم مع غرفة خادمة وغرفة سائق في كل وحدة</p>
+    <div class="acts"><a class="btn" href="#units">اختر وحدتك</a><a class="btn ghost" href="#place">أين يقع المشروع</a></div>
+  </div>
+  <figure class="open-pic"><img src="i/h-geo.webp" alt="واجهة إحدى عمارات مسار ريزيدنس في الموسى فيو" width="1280" height="960" fetchpriority="high"><figcaption>مسار ريزيدنس · الموسى فيو</figcaption></figure>
+</section>
+
+<section class="nums" aria-label="المشروع بالأرقام">
+  <div class="wrap">
+    <div class="rv"><b>10</b><span>عمارات سكنية</span></div>
+    <div class="rv"><b>164</b><span>وحدة سكنية</span></div>
+    <div class="rv"><b>157 إلى 327<small>م²</small></b><span>مساحات الوحدات</span></div>
+    <div class="rv"><b>10,240<small>م²</small></b><span>مساحة الأرض</span></div>
+  </div>
+</section>
+
+<section class="sec" id="units" aria-labelledby="u-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="u-h">اختر وحدتك</h2><p>الوحدات المعلنة في عمارات A إلى F · اختر عدد الغرف والنوع ثم افتح الوحدة لترى صورها ومخططها ومكانها في المشروع</p></div>
+    <div class="ask rv">
+      <div class="q"><span>غرف النوم</span><div class="seg" id="qr"></div></div>
+      <div class="q"><span>النوع</span><div class="seg" id="qk"></div></div>
+      <div class="q"><span>الترتيب</span><div class="seg" id="qs"></div></div>
+      <p class="count" id="cnt"></p>
+    </div>
+    <div class="cards" id="cards" aria-live="polite"></div>
+    <div class="foot"><p>الأسعار كما أعلنتها الشركة على موقعها الحالي · اسأل المبيعات عن التوفر والسعر اليوم</p><button class="btn ghost" id="more" hidden></button></div>
+  </div>
+</section>
+
+<section class="sec inside" id="inside" aria-labelledby="i-h">
+  <div class="wrap cols">
+    <div class="rv">
+      <h2 id="i-h">داخل كل وحدة</h2>
+      <ul class="list">
+        <li><b>غرفة خادمة وغرفة سائق</b><span>في كل وحدة من الوحدات المعلنة</span></li>
+        <li><b>فلل روف بسطح خاص</b><span>يصل السطح في بعضها إلى 200 م²</span></li>
+        <li><b>ثلاث إطلالات</b><span>أمامية على شوارع 20 و30 م · على الممشى · أو خلفية بخصوصية أكثر</span></li>
+        <li><b>مرافق عمارة A</b><span>في البدروم مسبح وساونا وجاكوزي وبخار وصالة رياضية وصالة مناسبات وغرفة أطفال</span></li>
+        <li><b>جولة فيديو</b><span>لأغلب الوحدات قبل أن تحجز موعد المعاينة</span></li>
+      </ul>
+    </div>
+    <div class="mosaic rv"><img src="i/p2002_1.webp" alt="صالة واسعة بأرضية رخام فاتحة" loading="lazy"><img src="i/p1580_2.webp" alt="غرفة نوم بنافذة كبيرة" loading="lazy"><img src="i/p2025_6.webp" alt="دورة مياه بمغسلتين" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec place" id="place" aria-labelledby="p-h">
+  <div class="wrap cols">
+    <div class="plan rv" aria-hidden="true"><svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Arabic, sans-serif" role="img">
+<rect width="600" height="600" fill="#fbfaf7"/>
+<g fill="#e9e4da">
+<rect x="0" y="118" width="600" height="40"/>
+<rect x="470" y="0" width="40" height="600"/>
+<rect x="128" y="0" width="28" height="600"/>
+<rect x="0" y="470" width="600" height="62"/>
+</g>
+<line x1="156" y1="168" x2="470" y2="168" stroke="#c9a35c" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="166" y="176" width="296" height="220" fill="#f3f0ea" stroke="#1d1c1a" stroke-width="1.2"/>
+<g fill="#1d1c1a" opacity=".86">
+<rect x="180" y="190" width="46" height="84"/><rect x="236" y="190" width="46" height="84"/><rect x="292" y="190" width="46" height="84"/><rect x="348" y="190" width="46" height="84"/><rect x="404" y="190" width="46" height="84"/>
+<rect x="180" y="298" width="46" height="84"/><rect x="236" y="298" width="46" height="84"/><rect x="292" y="298" width="46" height="84"/><rect x="348" y="298" width="46" height="84"/><rect x="404" y="298" width="46" height="84"/>
+</g>
+<g fill="none" stroke="#a37b37" stroke-width="1.2">
+<rect x="24" y="200" width="88" height="70"/><rect x="24" y="286" width="88" height="44"/><rect x="24" y="346" width="88" height="44"/>
+</g>
+<g font-size="12" fill="#4a4640" text-anchor="middle">
+<text x="68" y="232">مدارس</text><text x="68" y="249">ورياض أطفال</text>
+<text x="68" y="313">حديقة</text><text x="68" y="373">جامع</text>
+<text x="68" y="414" fill="#a37b37">3 دقائق مشيا</text>
+</g>
+<g font-size="13" fill="#1d1c1a">
+<text x="313" y="143" text-anchor="middle">شارع 30 م</text>
+<text x="313" y="166" font-size="11" fill="#a37b37" text-anchor="middle" dy="-0">ممشى</text>
+<text x="142" y="460" text-anchor="middle" transform="rotate(-90 142 460)">شارع 20 م</text>
+<text x="490" y="300" text-anchor="middle" transform="rotate(-90 490 300)">شارع 30 م</text>
+<text x="300" y="506" text-anchor="middle">شارع 52 م · قرب جدة جنقل</text>
+</g>
+<g font-size="12" fill="#7a736a" text-anchor="middle">
+<text x="313" y="432">50 م</text>
+<line x1="313" y1="398" x2="313" y2="418" stroke="#7a736a"/><line x1="313" y1="440" x2="313" y2="468" stroke="#7a736a"/>
+<text x="555" y="300" transform="rotate(-90 555 300)">طريق المدينة المنورة ←</text>
+<text x="300" y="568">طريق عسفان ↓</text>
+</g>
+<text x="314" y="290" font-size="13" fill="#fbfaf7" text-anchor="middle" style="paint-order:stroke" stroke="#1d1c1a" stroke-width="6">مسار ريزيدنس 2</text>
+<g transform="translate(560 48)"><path d="M0 -20 L7 6 L0 0 L-7 6Z" fill="#1d1c1a"/><text y="22" font-size="12" text-anchor="middle" fill="#1d1c1a">ش</text></g>
+<text x="20" y="588" font-size="10.5" fill="#7a736a">مخطط توضيحي مبسط من وصف الملف التعريفي · ليس بمقياس رسم</text>
+</svg>
+</div>
+    <div class="rv">
+      <h2 id="p-h">بين طريق المدينة وطريق عسفان</h2>
+      <p class="sub">مسار ريزيدنس 2 في مخطط الموسى فيو شمال جدة · عشر عمارات تحيط بها الشوارع من أربع جهات</p>
+      <ul class="sides">
+        <li><b>شمالا</b><span>شارع عرضه 30 م وممشى</span></li>
+        <li><b>غربا</b><span>شارع 20 م ومجمع مدارس ورياض أطفال وحديقة وجامع على بعد 3 دقائق مشيا</span></li>
+        <li><b>شرقا</b><span>شارع عرضه 30 م</span></li>
+        <li><b>جنوبا</b><span>شارع 52 م على بعد 50 م قرب جدة جنقل</span></li>
+      </ul>
+      <a class="link" href="https://www.google.com/maps?q=21.82778,39.15365" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec path" id="path" aria-labelledby="pa-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="pa-h">مسارنا منذ 2020</h2><p>بدأت الشركة بمشروع سندس في حي الواحة ثم انتقلت إلى الموسى فيو على ثلاث مراحل</p></div>
+    <div class="steps" id="steps"><i class="gl"></i>
+      <article class="step rv"><div class="ph"><img src="i/x-sundus2.webp" alt="عمارات مشروع سندس" loading="lazy"></div><small>المرحلة الأولى</small><h3>مسار سندس</h3><p>حي الواحة · 10 عمارات و147 وحدة من 145 إلى 430 م²</p><span class="st">تم البيع</span></article>
+      <article class="step rv"><div class="ph"><img src="i/x-view1.webp" alt="الموسى فيو 1" loading="lazy"></div><small>الموسى فيو</small><h3>الموسى فيو 1</h3><p>أول مراحل المخطط شمال جدة</p><span class="st">بدأ البيع</span></article>
+      <article class="step rv"><div class="ph"><img src="i/h-geo.webp" alt="مسار ريزيدنس 2" loading="lazy"></div><small>الموسى فيو</small><h3>الموسى فيو 2</h3><p>مسار ريزيدنس 2 · الوحدات المعروضة في هذه الصفحة</p><span class="st on">بدأ البيع</span></article>
+      <article class="step rv"><div class="ph mark"><img src="i/mark-gold.webp" alt="" loading="lazy"></div><small>الموسى فيو</small><h3>الموسى فيو 3</h3><p>المرحلة التالية في المخطط نفسه</p><span class="st">تحت التطوير</span></article>
+    </div>
+    <div class="totals">
+      <div class="rv"><b>+25</b><span>مشروعا مكتملا</span></div>
+      <div class="rv"><b>+400</b><span>وحدة سكنية</span></div>
+      <div class="rv"><b>+100,000 م²</b><span>مساحة مشاريعنا</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec works" id="works" aria-labelledby="w-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="w-h">مقاولات لعملائنا</h2><p>ننفذ فللا وعمارات ومباني تجارية وأعمال ترميم في أحياء جدة</p></div>
+    <div class="grid">
+      <figure class="big rv"><div class="ph"><img src="i/c7.webp" alt="مجمع درايف ثرو على طريق الملك سعود" loading="lazy"></div><figcaption>مجمع درايف ثرو<span>طريق الملك سعود</span></figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="i/c8.webp" alt="" loading="lazy"></div><figcaption>مجمع فلل سكني<span>درة العروس</span></figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="i/c3.webp" alt="" loading="lazy"></div><figcaption>فيلا سكنية خاصة<span>حي المحمدية</span></figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="i/c2.webp" alt="" loading="lazy"></div><figcaption>عمارة سكنية خاصة<span>حي الزهراء</span></figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="i/c6.webp" alt="" loading="lazy"></div><figcaption>مبنى تجاري سكني<span>حي الفنار</span></figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="i/c4.webp" alt="" loading="lazy"></div><figcaption>فيلا سكنية خاصة<span>درة العروس</span></figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="i/c5.webp" alt="" loading="lazy"></div><figcaption>مبنى تجاري إداري<span>طريق الملك سعود</span></figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="i/c1.webp" alt="" loading="lazy"></div><figcaption>ترميم مبنى إداري<span>حي الروضة</span></figcaption></figure>
+    </div>
+    <div class="rent rv">
+      <div><h3>محلات للإيجار</h3><p>مساحات تجارية في طريق الملك سعود وحي الفنار للمطاعم والمقاهي والتجزئة والخدمات</p></div>
+      <ul>
+        <li><div class="ph"><img src="i/r1.webp" alt="" loading="lazy"></div><b>مركز تجاري حي الفنار</b><a href="#" data-ask="مركز تجاري حي الفنار">اسأل عن المساحات المتاحة</a></li>
+        <li><div class="ph"><img src="i/r3.webp" alt="" loading="lazy"></div><b>مركز تجاري طريق الملك سعود</b><a href="#" data-ask="مركز تجاري طريق الملك سعود">اسأل عن المساحات المتاحة</a></li>
+        <li><div class="ph"><img src="i/r2.webp" alt="" loading="lazy"></div><b>أكشاك طريق الملك سعود</b><a href="#" data-ask="أكشاك طريق الملك سعود">اسأل عن المساحات المتاحة</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec trust" aria-labelledby="t-h">
+  <div class="wrap cols">
+    <div class="rv">
+      <h2 id="t-h">مطور مؤهل رسميا</h2>
+      <p class="sub">شهادات تستطيع التحقق منها قبل أن تشتري</p>
+      <div class="certs">
+        <figure><div class="doc"><img src="i/cert1.webp" alt="شهادة تأهيل مطور عقاري" loading="lazy"></div><figcaption>تأهيل مطور عقاري<span>منصة إتمام</span></figcaption></figure>
+        <figure><div class="doc"><img src="i/cert2.webp" alt="اعتماد تصنيف مقدمي خدمات المدن" loading="lazy"></div><figcaption>تصنيف مقدمي خدمات المدن<span>وزارة البلديات والإسكان</span></figcaption></figure>
+        <figure><div class="doc"><img src="i/cert3.webp" alt="شهادة تأهيل مطور عقاري للبيع على الخارطة" loading="lazy"></div><figcaption>تأهيل مطور عقاري<span>لجنة البيع على الخارطة</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="rv">
+      <h2 style="font-size:clamp(1.8rem,2.6vw,2.6rem);margin-bottom:1.6rem">من موردينا</h2>
+      <ul class="sup"><li>Sigma<span>مصاعد</span></li><li>RAK Ceramics<span>سيراميك</span></li><li>Jotun<span>دهانات</span></li><li>بيت الإباء<span>مورد</span></li><li>New Power<span>مورد</span></li><li>Traco تراكو<span>مورد</span></li><li>ELBA · Candy<span>أجهزة منزلية</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="c-h">
+  <div class="wrap cols">
+    <div class="rv">
+      <h2 id="c-h">احجز موعد معاينة</h2>
+      <p class="sub">اكتب اسمك وما تبحث عنه وتصل رسالتك إلى المبيعات على واتساب مباشرة</p>
+      <div class="lines">
+        <a href="https://wa.me/966552445065" target="_blank" rel="noopener">المبيعات · واتساب<span dir="ltr">055 244 5065</span></a>
+        <a href="tel:+966535575829">هاتف<span dir="ltr">053 557 5829</span></a>
+        <a href="tel:+966535491522">هاتف<span dir="ltr">053 549 1522</span></a>
+        <a href="mailto:info@masarjeddah.com.sa">البريد<span>info@masarjeddah.com.sa</span></a>
+      </div>
+    </div>
+    <form id="f" class="rv">
+      <label>الاسم<input name="n" autocomplete="name" required></label>
+      <label>أبحث عن<select name="w"><option>شقة في الموسى فيو</option><option>فيلا روف بسطح خاص</option><option>محل تجاري للإيجار</option><option>تنفيذ مشروع مقاولات</option><option>استفسار آخر</option></select></label>
+      <label>الوحدة إن اخترت واحدة<input name="u" id="fu" placeholder="مثل MS02A TYPE A"></label>
+      <button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> أرسل عبر واتساب</button>
+      <small>تفتح الرسالة في واتساب لترسلها بنفسك · لا تحفظ هذه الصفحة أي بيانات</small>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>شركة مسار جدة للتطوير والاستثمار العقاري</span><nav><a href="https://www.instagram.com/masarjeddah" target="_blank" rel="noopener">إنستغرام</a><a href="https://x.com/masarjeddah" target="_blank" rel="noopener">إكس</a><a href="https://www.tiktok.com/@masarjeddah" target="_blank" rel="noopener">تيك توك</a><a href="https://www.facebook.com/masarjeddah" target="_blank" rel="noopener">فيسبوك</a></nav><span>تصور تصميمي مقترح · الصور والأسعار من الموقع الحالي للشركة وملفها التعريفي</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" id="dx" aria-label="إغلاق">×</button>
+  <div class="sheet">
+    <div class="gal"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs"></div></div>
+    <div class="info">
+      <p class="code" id="dc" dir="ltr" style="text-align:right"></p>
+      <h2 id="dt"></h2>
+      <p class="where" id="dw"></p>
+      <div class="price"><b id="dp"></b><span>ريال</span></div>
+      <p class="pn">السعر المعلن على موقع الشركة · اسأل عن التوفر والسعر اليوم</p>
+      <div class="facts" id="df"></div>
+      <p class="amen" id="da" hidden>عمارة A · في البدروم مسبح وساونا وجاكوزي وبخار وصالة رياضية وصالة مناسبات وغرفة أطفال وجلسات خارجية</p>
+      <div class="acts"><a class="btn" id="dwa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> اسأل عن هذه الوحدة</a><button class="btn ghost" id="dbook">احجز معاينة</button></div>
+      <p class="lic" id="dl"></p>
+    </div>
+  </div>
+</dialog>
+<script>
+const U=[{"id": "1416", "b": "A", "type": "A", "title": "MS02A TYPE A شقة 5 غرف امامية", "kind": "flat", "rooms": 5, "face": "front", "area": 213, "baths": 5, "roof": 0, "price": 900000, "loc": "على شارعين شرقي وشمالي عرض 30 م", "lic": ["6200227680", "7200249791"], "video": "_X9ob4viXgc", "n": 9, "plan": null, "amen": true, "map": ["21.827826597826", "39.153696735914"]}, {"id": "1476", "b": "A", "type": "B", "title": "MS02A TYPE B شقة 5 غرف امامية", "kind": "flat", "rooms": 5, "face": "front", "area": 217, "baths": 5, "roof": 0, "price": 920000, "loc": "واجهة شرقية على شارع 30 م", "lic": ["6200227751", "7200248615"], "video": "VzYPBFiewn4", "n": 10, "plan": null, "amen": true, "map": ["21.827619354392", "39.153561190884"]}, {"id": "1564", "b": "A", "type": "C", "title": "MS02A TYPE C شقة 6 غرف امامية", "kind": "flat", "rooms": 6, "face": "front", "area": 229, "baths": 5, "roof": 0, "price": 940000, "loc": "واجهة شمالية على شارع 30 م وحديقة", "lic": ["6200227732", "7200248621"], "video": "jd-na9Ql8Oc", "n": 8, "plan": "f1564.webp", "amen": true, "map": ["21.827753311445", "39.153654423424"]}, {"id": "1580", "b": "A", "type": "R-A", "title": "MS02A TYPE R-A فيلا روف (ملحق)", "kind": "roof", "rooms": 6, "face": "front", "area": 222, "baths": 5, "roof": 90, "price": 1000000, "loc": "على شارعين شرقي وشمالي عرض 30 م", "lic": ["6200227745", "7200248620"], "video": "_djMUQCAggc", "n": 10, "plan": "f1580.webp", "amen": true, "map": ["21.827689403835", "39.153645108554"]}, {"id": "1602", "b": "A", "type": "R-B", "title": "MS02A TYPE R-B فيلا روف(ملحق)", "kind": "roof", "rooms": 6, "face": "front", "area": 231, "baths": 5, "roof": 130, "price": 1050000, "loc": "على شارع 30 م شرقي", "lic": ["6200227755", "7200248614"], "video": null, "n": 10, "plan": "f1602.webp", "amen": true, "map": ["21.827764267111", "39.153643749767"]}, {"id": "1622", "b": "B", "type": "A+B", "title": "MS02B TYPE A+B شقة 6 غرف امامية", "kind": "flat", "rooms": 6, "face": "front", "area": 220, "baths": 5, "roof": 0, "price": 760000, "loc": "على شارع 30 م شرقا", "lic": ["6200070517", "7200052183"], "video": null, "n": 0, "plan": null, "amen": false, "map": ["21.827833818623", "39.153691229987"]}, {"id": "1628", "b": "B", "type": "C", "title": "MS02B TYPE C شقة 5 غرف خلفية", "kind": "flat", "rooms": 5, "face": "back", "area": 200, "baths": 4, "roof": 0, "price": 660000, "loc": "خلفية بخصوصية أكثر", "lic": ["6200070524", "7200052214"], "video": "hUvWSbCvIi8", "n": 10, "plan": "f1628.webp", "amen": false, "map": ["21.827774226751", "39.15363321139"]}, {"id": "1649", "b": "B", "type": "R", "title": "MS02B TYPE R فيلا روف(ملحق)", "kind": "roof", "rooms": 5, "face": "front", "area": 250, "baths": 4, "roof": 81, "price": 950000, "loc": "على شارع 20 م بواجهة شرقية", "lic": ["6200073454", "7200052309"], "video": "HP6eYRX7VuU", "n": 10, "plan": null, "amen": false, "map": ["21.827841537279", "39.153707584899"], "roofnote": "65 م² سطح للمجلس و16 م² سطح داخلي"}, {"id": "1670", "b": "C", "type": "A", "title": "MS02C TYPE A شقة 6 غرف امامية", "kind": "flat", "rooms": 6, "face": "front", "area": 225, "baths": 5, "roof": 0, "price": 780000, "loc": "أمامية على شارع 30 م", "lic": ["6200227778", "7200248612"], "video": "RE1RvinohU0", "n": 10, "plan": "f1670.webp", "amen": false, "map": ["21.827517766408", "39.153689901317"]}, {"id": "1686", "b": "C", "type": "B", "title": "MS02C TYPE B شقة 6 غرف امامية", "kind": "flat", "rooms": 6, "face": "front", "area": 245, "baths": 5, "roof": 0, "price": 870000, "loc": "على شارع 30 م شرقي وممشى 6 م جنوبا", "lic": ["6200227784", "7200248609"], "video": "ePe8Ld5zWq4", "n": 10, "plan": "f1686.webp", "amen": false, "map": ["21.827758789278", "39.153633024491"]}, {"id": "1706", "b": "C", "type": "C", "title": "MS02C TYPE C شقة 6 غرف مطله على ممشى", "kind": "flat", "rooms": 6, "face": "walk", "area": 223, "baths": 5, "roof": 0, "price": 750000, "loc": "على ممشى عرض 6 م جنوبا", "lic": ["6200227789", "7200248608"], "video": "wp1yIyOKarU", "n": 10, "plan": "f1706.webp", "amen": false, "map": ["21.827557605033", "39.153561176644"]}, {"id": "1725", "b": "C", "type": "D", "title": "MS02C TYPE D شقة 6 غرف خلفية", "kind": "flat", "rooms": 6, "face": "back", "area": 220, "baths": 5, "roof": 0, "price": 720000, "loc": "خلفية بخصوصية أكثر", "lic": ["6200227798", "7200248607"], "video": "mOgY-3AXt8I", "n": 10, "plan": "f1725.webp", "amen": false, "map": ["21.827597443646", "39.153604084868"]}, {"id": "1751", "b": "C", "type": "R-A", "title": "MS02C TYPE R-A فيلا روف(ملحق)", "kind": "roof", "rooms": 6, "face": "front", "area": 277, "baths": 5, "roof": 195, "price": 1250000, "loc": "على شارع 30 م شرقا وممشى 6 م جنوبا", "lic": ["6200227802", "7200248605"], "video": null, "n": 0, "plan": null, "amen": false, "map": ["21.827728910505", "39.153654396724"]}, {"id": "1761", "b": "C", "type": "R-B", "title": "MS02C TYPE R-B فيلا روف(ملحق)", "kind": "roof", "rooms": 6, "face": "front", "area": 277, "baths": 5, "roof": 175, "price": 1200000, "loc": "على شارع 30 م شرقا", "lic": ["6200227813", "7200248603"], "video": "vWpjAKtAbcI", "n": 10, "plan": null, "amen": false, "map": ["21.827748829789", "39.153611541899"]}, {"id": "1781", "b": "F", "type": "A+D", "title": "MS02F TYPE A+D شقة 4 غرف امامية", "kind": "flat", "rooms": 4, "face": "front", "area": 175, "baths": 3, "roof": 0, "price": 620000, "loc": "واجهتان: شارع 30 م شمالا مع حديقة وشارع 20 م غربا", "lic": ["6200227919", "7200248561"], "video": "p1zABlgLquY", "n": 10, "plan": null, "amen": false, "map": ["21.827597443646", "39.153603643431"]}, {"id": "1797", "b": "F", "type": "B+C", "title": "MS02F TYPE B+C شقة 4 غرف خلفية و امامية", "kind": "flat", "rooms": 4, "face": "mixed", "area": 160, "baths": 3, "roof": 0, "price": 550000, "loc": "على شارع 20 م غربا", "lic": ["6200227906", "7200248564"], "video": "kU3odTpi29M", "n": 10, "plan": null, "amen": false, "map": ["21.827677120839", "39.153689901317"]}, {"id": "1831", "b": "F", "type": "R-A", "title": "MS02F TYPE R-A فيلا روف(ملحق)", "kind": "roof", "rooms": 6, "face": "front", "area": 266, "baths": 5, "roof": 77, "price": 1100000, "loc": "على شارع 30 م مقابل حديقة", "lic": ["6200227925", "7200248555"], "video": "rOviicpgZUs", "n": 10, "plan": null, "amen": false, "map": ["21.827758125616", "39.153622985166"]}, {"id": "1854", "b": "F", "type": "R-B", "title": "MS02F TYPE R-B فيلا روف(ملحق)", "kind": "roof", "rooms": 6, "face": "front", "area": 225, "baths": 5, "roof": 113, "price": 1020000, "loc": "واجهتان أمام حديقة على شارع 30 م وشارع 20 م", "lic": ["6200227928", "7200248554"], "video": "43Uz47S6fiw", "n": 10, "plan": null, "amen": false, "map": ["21.827638609877", "39.153709175412"]}, {"id": "1873", "b": "D", "type": "A", "title": "MS02D TYPE A شقة 5 غرف مطله على ممشى", "kind": "flat", "rooms": 5, "face": "walk", "area": 223, "baths": 4, "roof": 0, "price": 750000, "loc": "على ممشى عرض 6 م جنوبا", "lic": ["6200227833", "7200248585"], "video": null, "n": 10, "plan": null, "amen": false, "map": ["21.827708991066", "39.153590103807"]}, {"id": "1888", "b": "D", "type": "B", "title": "MS02D TYPE B شقة امامية 6 غرف", "kind": "flat", "rooms": 6, "face": "front", "area": 300, "baths": 6, "roof": 0, "price": 1150000, "loc": "على شارع 20 م غربي وممشى 6 م جنوبا", "lic": ["6200227840", "7200248581"], "video": "ArOpAQER5us", "n": 10, "plan": null, "amen": false, "map": ["21.82775679738", "39.153646993092"]}, {"id": "1908", "b": "D", "type": "C", "title": "MS02D TYPE C شقة 5 غرف امامية", "kind": "flat", "rooms": 5, "face": "front", "area": 218, "baths": 4, "roof": 0, "price": 740000, "loc": "على شارع 20 م غربا", "lic": ["6200227848", "7200248577"], "video": "5njXGBGy6tg", "n": 10, "plan": null, "amen": false, "map": ["21.827637282248", "39.153604277107"]}, {"id": "1923", "b": "D", "type": "D", "title": "MS02D TYPE D شقة 5 غرف خلفية", "kind": "flat", "rooms": 5, "face": "back", "area": 212, "baths": 4, "roof": 0, "price": 720000, "loc": "خلفية بخصوصية أكثر", "lic": ["6200227860", "7200248575"], "video": "UisOLNv8jXM", "n": 9, "plan": null, "amen": false, "map": ["21.827796636546", "39.153646993092"]}, {"id": "1937", "b": "D", "type": "R-A", "title": "MS02D TYPE R-A فيلا روف(ملحق)", "kind": "roof", "rooms": 6, "face": "front", "area": 335, "baths": 5, "roof": 200, "price": 1300000, "loc": "على شارع 20 م غربي وممشى 6 م جنوبي", "lic": ["6200227882", "7200248571"], "video": "iy9plm8rlXI", "n": 10, "plan": null, "amen": false, "map": ["21.82775679738", "39.15364732773"]}, {"id": "1961", "b": "D", "type": "R-B", "title": "MS02D TYPE R-B فيلا روف(ملحق)", "kind": "roof", "rooms": 6, "face": "front", "area": 325, "baths": 5, "roof": 147, "price": 1200000, "loc": "على شارع 20 م بواجهة غربية", "lic": ["6200227871", "7200248573"], "video": "68npeQncJHk", "n": 10, "plan": null, "amen": false, "map": ["21.827836475093", "39.153389543747"]}, {"id": "1979", "b": "E", "type": "A+D", "title": "MS02E TYPE A+D شقة 4 غرف خلفية", "kind": "flat", "rooms": 4, "face": "back", "area": 160, "baths": 3, "roof": 0, "price": 530000, "loc": "خلفية بخصوصية أكثر", "lic": ["6200073456", "7200052313"], "video": "dyRNhdINiUc", "n": 10, "plan": null, "amen": false, "map": ["21.827828506898", "39.153697283588"]}, {"id": "2002", "b": "E", "type": "B+C", "title": "MS02E TYPE B+C شقة 5 غرف امامية", "kind": "flat", "rooms": 5, "face": "front", "area": 175, "baths": 4, "roof": 0, "price": 620000, "loc": "على شارع 20 م غربا", "lic": ["6200073458", "7200052339"], "video": "Tz_8BfqzQlU", "n": 10, "plan": null, "amen": false, "map": ["21.7714", "39.15395"]}, {"id": "2025", "b": "E", "type": "R", "title": "MS02E TYPE R فيلا روف (ملحق)", "kind": "roof", "rooms": 6, "face": "front", "area": 240, "baths": 5, "roof": 100, "price": 930000, "loc": "على شارع 20 م بواجهة غربية", "lic": ["6200227889", "7200248568"], "video": "Wf8Iu5Y33ew", "n": 10, "plan": null, "amen": false, "map": ["21.827798627987", "39.153654031826"]}];const WA='966552445065';
+const $=s=>document.querySelector(s);
+const st={r:0,k:'',s:'p',lim:12};
+const FACE={front:'أمامية',walk:'على الممشى',back:'خلفية',mixed:'أمامية وخلفية'};
+const kindT=u=>u.kind=='roof'?'فيلا روف':'شقة';
+const price=p=>p>=1e6?(p==1e6?'مليون':(Math.round(p/1e5)/10)+' مليون'):Math.round(p/1000)+' ألف';
+const fmt=n=>n.toLocaleString('en-US');
+const cover=u=>u.n?`i/p${u.id}_0.webp`:`i/s${u.id}.webp`;
+function seg(el,opts,key){el.innerHTML='';opts.forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',st[key]===v);b.onclick=()=>{st[key]=v;st.lim=12;ui()};el.appendChild(b)})}
+function list(){let L=U.filter(u=>(!st.r||u.rooms==st.r)&&(!st.k||u.kind==st.k));L.sort((a,b)=>st.s=='p'?a.price-b.price:st.s=='a'?b.area-a.area:0);return L}
+function ui(){
+  seg($('#qr'),[[0,'الكل'],[4,'4'],[5,'5'],[6,'6']],'r');
+  seg($('#qk'),[['','الكل'],['flat','شقة'],['roof','فيلا روف']],'k');
+  seg($('#qs'),[['p','الأقل سعرا'],['a','الأكبر مساحة']],'s');
+  const L=list();const c=$('#cards');
+  $('#cnt').innerHTML=L.length?`<b>${L.length}</b> ${L.length>10||L.length<3?(L.length==1?'وحدة':L.length==2?'وحدتان':'وحدة'):'وحدات'} · من ${price(Math.min(...L.map(u=>u.price)))} ريال`:'';
+  c.innerHTML=L.length?'':'<p class="empty">لا توجد وحدة بهذه الشروط بين الوحدات المعلنة · جرب عددا آخر من الغرف</p>';
+  L.slice(0,st.lim).forEach((u,i)=>{const b=document.createElement('button');b.type='button';b.className='card';
+    b.innerHTML=`<div class="ph"><img src="${cover(u)}" alt="" loading="${i<3?'eager':'lazy'}"><span class="tag">عمارة ${u.b} · ${FACE[u.face]||''}</span></div><div class="row1"><h3>${kindT(u)} ${u.rooms} غرف · ${u.area} م²</h3><span class="pr">${price(u.price)} <small>ريال</small></span></div><p class="meta">${u.roof?'سطح خاص '+u.roof+' م² · ':''}${u.baths} دورات مياه · غرفة خادمة وسائق</p>`;
+    b.onclick=()=>openU(u);c.appendChild(b)});
+  const m=$('#more');m.hidden=L.length<=st.lim;m.textContent='عرض '+(L.length-st.lim)+' وحدات أخرى';
+}
+$('#more').onclick=()=>{st.lim+=12;ui()};
+const dlg=$('#dlg');let cur,items,idx;
+function show(i){idx=i;const it=items[i];const s=$('#stage');
+  s.innerHTML=it.v?`<iframe src="https://www.youtube-nocookie.com/embed/${it.v}?autoplay=1&rel=0" title="جولة الوحدة" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`:`<img src="${it.src}" alt="${it.l}">`+(it.l?`<span class="lab">${it.l}</span>`:'');
+  document.querySelectorAll('#thumbs button').forEach((b,j)=>b.setAttribute('aria-current',j==i));
+  const tb=document.querySelectorAll('#thumbs button')[i];if(tb){const t=$('#thumbs');t.scrollBy({left:tb.getBoundingClientRect().left-t.getBoundingClientRect().left-40,behavior:'smooth'})}}
+function openU(u){cur=u;
+  items=[{src:`i/s${u.id}.webp`,t:`i/s${u.id}.webp`,l:'مكان الوحدة في المشروع'}];
+  if(u.plan) items.push({src:'i/'+u.plan,t:'i/'+u.plan,l:'المخطط'});
+  for(let k=0;k<u.n;k++) items.push({src:`i/p${u.id}_${k}.webp`,t:`i/t${u.id}_${k}.webp`,l:''});
+  if(u.video) items.push({v:u.video});
+  $('#thumbs').innerHTML=items.map((it,i)=>it.v?`<button type="button" class="v" aria-label="جولة الفيديو">جولة</button>`:`<button type="button" aria-label="صورة ${i+1}"><img src="${it.t}" alt="" loading="lazy"></button>`).join('');
+  document.querySelectorAll('#thumbs button').forEach((b,i)=>b.onclick=()=>show(i));
+  $('#dc').textContent=u.title.replace(/[^\x00-\x7F]+.*$/,'').trim();
+  $('#dt').innerHTML=`${kindT(u)} ${u.rooms} غرف نوم · <span style="white-space:nowrap">${u.area} م²</span>`;
+  $('#dw').textContent=`عمارة ${u.b} في مسار ريزيدنس 2 · ${u.loc}`;
+  $('#dp').textContent=fmt(u.price);
+  $('#df').innerHTML=[['مساحة الوحدة',u.area+' م²'],['غرف النوم',u.rooms],['دورات المياه',u.baths],['الإطلالة',FACE[u.face]||''],['غرف الخدمة','خادمة وسائق'],u.roof?['السطح الخاص',u.roof+' م²']:['العمارة والنموذج',u.b+' · '+u.type]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  $('#da').hidden=!u.amen;
+  $('#dl').textContent=u.lic&&u.lic.length?'عقد الوساطة '+u.lic[0]+(u.lic[1]?' · رخصة الإعلان '+u.lic[1]:''):'';
+  $('#dwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم · أسأل عن توفر وسعر الوحدة '+$('#dc').textContent+' · '+$('#dt').textContent.replace(/\s+/g,' ')+' في مسار ريزيدنس 2');
+  show(0);dlg.showModal();$('.sheet').scrollTop=0;$('.info').scrollTop=0;$('#dx').focus({preventScroll:true});
+}
+function closeD(){$('#stage').innerHTML='';dlg.close()}
+$('#dx').onclick=closeD;dlg.addEventListener('cancel',e=>{e.preventDefault();closeD()});
+dlg.addEventListener('keydown',e=>{if(!items)return;if(e.key=='ArrowLeft')show(Math.min(items.length-1,idx+1));if(e.key=='ArrowRight')show(Math.max(0,idx-1))});
+$('#dbook').onclick=()=>{closeD();$('#fu').value=$('#dc').textContent;$('#contact').scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('[data-ask]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم · أسأل عن المساحات المتاحة للإيجار في '+a.dataset.ask));
+document.querySelectorAll('[data-ask]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+$('#f').onsubmit=e=>{e.preventDefault();const f=e.target;const t=['السلام عليكم · أنا '+f.n.value.trim(),'أبحث عن '+f.w.value,f.u.value.trim()?'الوحدة '+f.u.value.trim():'','أرغب في موعد معاينة'].filter(Boolean).join(' · ');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener')};
+ui();
+addEventListener('scroll',()=>$('#top').classList.toggle('sc',scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const go=new IntersectionObserver(es=>{if(es[0].isIntersecting){$('.gl').style.width='70%';go.disconnect()}},{threshold:.3});go.observe($('#steps'));
+</script>
+</body>
+</html>
