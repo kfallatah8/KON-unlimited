@@ -749,6 +749,57 @@ body.past .mbar{transform:none}
 .tlw .tabs button[aria-selected="true"]{color:var(--night)}
 .way{padding:clamp(28px,3.4vw,44px)}
 @media (max-width:760px){.way{padding:0}.way.hi{padding:28px 22px}}
+
+/* type.css — Arabic typography pass (loaded last). Amiri's tall ascenders and dots need more air than Latin defaults */
+body{line-height:1.95;letter-spacing:0;word-spacing:.02em;font-kerning:normal}
+p,li,dd{text-wrap:pretty}
+p{margin:0 0 1.2em}
+li{line-height:1.9}
+li+li{margin-top:.35em}
+
+/* headings */
+h1,h2,h3,h4,legend{letter-spacing:0;text-wrap:balance}
+h1,.po h1{line-height:1.45}
+h2,.ph h2,.sit h2,.cols3 h2,.cbf h2,.book h2,.story h2{line-height:1.5}
+h3,.door h3,.law h3,.ledger h3,.way h3,.duo h3,.limits h3,.done h3,.fcard .q,.pane .q{line-height:1.55}
+h4{line-height:1.7}
+.ph h2{margin-bottom:.45em}
+h2+p,h3+p{margin-top:.2em}
+.form legend{line-height:1.6;margin-bottom:18px}
+.sign{line-height:1.7}
+.pull{line-height:1.65}
+.po h1 span,.po h1 em{display:block}
+
+/* small labels: never below 14px, never jammed */
+.ribbon{font-size:13px;line-height:1.7}
+.brand small{font-size:13px;line-height:1.6}
+.tg-h,.p.sub,.sub{font-size:14.5px;line-height:1.7}
+.form .note,.cbf .note,.res small,.draft{font-size:14px;line-height:1.85}
+.days button small{font-size:13px;line-height:1.5}
+.ph .n,.tl .st,.law .role,.duo .role{font-size:14px;line-height:1.6;letter-spacing:0}
+.way .tag{font-size:13.5px;line-height:1.5}
+footer,footer p,footer span,footer a{line-height:1.9}
+footer span{font-size:14px}
+
+/* buttons and chips: wrap cleanly if text breaks */
+.btn{line-height:1.35;padding-block:10px;text-align:center}
+button{line-height:1.5}
+.fcard .ans{line-height:2}
+
+@media (max-width:760px){
+  body{font-size:17px;line-height:2}
+  h1,.po h1{line-height:1.4}
+  .po h1{font-size:clamp(2.7rem,13.5vw,4.2rem)}
+  .ph h2{font-size:clamp(2rem,8.6vw,2.6rem);line-height:1.5}
+  .pull{font-size:2rem;line-height:1.7}
+  .door .k{line-height:1.2}
+}
+.po h1{line-height:1.3}
+@media (max-width:760px){.po h1{line-height:1.4}}
+h4,.box h4,aside h4{font-size:15px;line-height:1.7}
+/* section headers: lead line sits under its heading, not across the page */
+.ph{grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+.ph p{font-size:1.12rem;line-height:1.95;max-width:52ch;margin-top:4px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["LegalService", "LocalBusiness"], "@id": "https://shaima-alshakhi.vercel.app/#office", "name": "مكتب شيماء حسن الشيخي للمحاماة والاستشارات القانونية والشرعية", "alternateName": "Shaima H. AlShakhi for Advocates and Legal Consultants", "url": "https://shaima-alshakhi.vercel.app/", "logo": "https://shaima-alshakhi.vercel.app/img/mark.svg", "telephone": "+966500000000", "address": {"@type": "PostalAddress", "addressLocality": "جدة", "addressRegion": "منطقة مكة المكرمة", "addressCountry": "SA"}, "areaServed": [{"@type": "City", "name": "جدة"}, {"@type": "Country", "name": "المملكة العربية السعودية"}], "knowsAbout": ["القضايا الجنائية", "قضايا المخدرات", "قضايا الأحداث", "قضايا التحرش والاعتداء", "الاعتراض على الأحكام", "تحصيل المستحقات التجارية", "نزاعات المطاعم والمقاهي", "الشيكات والسندات لأمر", "المنازعات المصرفية والتمويلية", "نزاعات الشركاء"], "employee": [{"@type": "Person", "name": "شيماء حسن الشيخي", "jobTitle": "محامية ومستشارة قانونية"}, {"@type": "Person", "name": "المستشارة", "jobTitle": "مستشارة قانونية، بحث قانوني ومذكرات"}], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "13:00"}], "availableLanguage": ["ar", "en"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحصّل مبلغًا لي عند شركة لم تدفع؟", "acceptedAnswer": {"@type": "Answer", "text": "ابدأ بما في يدك من مستندات. الشيك والسند لأمر سندات تنفيذية يمكن طلب تنفيذها مباشرة أمام محكمة التنفيذ. أما الفواتير والعقود فتمر غالبًا بإنذار مكتوب ثم المحكمة التجارية. فحص المستندات أولًا يحدد الطريق الأقصر والكلفة المتوقعة."}}, {"@type": "Question", "name": "ما الفرق بين الفاتورة والسند لأمر في التحصيل؟", "acceptedAnswer": {"@type": "Answer", "text": "السند لأمر والشيك سندان تنفيذيان يُطلب تنفيذهما مباشرة. الفاتورة تحتاج غالبًا حكمًا أولًا من المحكمة التجارية."}}, {"@type": "Question", "name": "هل يمكن التسوية قبل المحكمة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، وكثير من المطالبات تنتهي بإنذار مكتوب جيد أو تسوية موثقة."}}, {"@type": "Question", "name": "هل تتولون مطالبات شهرية لشركتي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، ضمن الاشتراك الشهري للشركات: متابعة دورية للمتأخرات وإنذارات ودعاوى عند الحاجة."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://shaima-alshakhi.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "مستحقات لم تُدفع", "item": "https://shaima-alshakhi.vercel.app/dues/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "كيف أحصّل مبلغًا لي عند شركة لم تدفع؟", "step": [{"@type": "HowToStep", "name": "اجمع ما يثبت المبلغ", "text": "العقد، وأوامر الشراء، والفواتير، وإيصالات التسليم، والمراسلات التي تقر بالدين."}, {"@type": "HowToStep", "name": "رتّب التواريخ", "text": "متى سُلمت البضاعة أو الخدمة، ومتى استحق الدفع، ومتى طالبت آخر مرة."}, {"@type": "HowToStep", "name": "أوقف التعامل الجديد مؤقتًا", "text": "إلى أن نعرف موقفك، حتى لا يكبر المبلغ المعلّق."}]}</script>
 </head><body>
