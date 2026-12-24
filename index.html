@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03241b">
+<title>ترجمان كُن · لا تدخل أي طاولة وحدك</title>
+<meta name="description" content="ترجمان كُن يجلس في صفك قبل الاجتماع وأثناءه وبعده  لغة وثقافة ومعلومة وأرقام وعقد  حتى تدخل كل صفقة وأنت ترى كل شيء">
+<meta property="og:title" content="ترجمان كُن · لا تدخل أي طاولة وحدك">
+<meta property="og:description" content="نجلس في صفك قبل الاجتماع وأثناءه وبعده حتى لا يضيع منك شيء بين اللغة والثقافة والأرقام والعقد">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Zain:wght@400;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --em:#06402e; --em2:#075238; --em3:#0a5e42; --night:#03261b;
+  --line:rgba(211,180,111,.18); --line2:rgba(236,226,200,.09);
+  --ivory:#eee6d2; --sage:#a9bfb2; --gold:#d3b46f; --champ:#ecdcae; --jade:#2fbf8a;
+  --w:min(1120px, 90vw); --sec:clamp(96px,16vh,180px);
+  --serif:"Zain","IBM Plex Sans Arabic",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
+body{color:var(--ivory);font:300 17.5px/1.95 "IBM Plex Sans Arabic",system-ui,sans-serif;
+  background:#063f2c}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(90% 60% at 85% 0%,#13805b 0%,transparent 60%),
+             radial-gradient(70% 50% at 0% 60%,#0a5c41 0%,transparent 65%),
+             linear-gradient(180deg,#0b5a3f 0%,#074430 55%,#05341f 100%)}
+::selection{background:var(--gold);color:var(--night)}
+a{color:inherit}
+.wrap{width:var(--w);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.2;letter-spacing:0}
+h2{font-size:clamp(2rem,5.4vw,3.3rem)}
+h3{font-size:1.45rem;font-weight:700}
+.eyebrow{display:flex;align-items:center;gap:.8rem;color:var(--gold);font-size:.95rem;font-weight:400;margin-bottom:1.4rem}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);opacity:.7}
+.lede{font-size:clamp(1.1rem,2.3vw,1.3rem);color:var(--sage);max-width:46ch;margin-top:1.2rem}
+section{padding:var(--sec) 0 0}
+.sep{height:1px;width:var(--w);margin:var(--sec) auto 0;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.top.on{background:rgba(4,50,34,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line2)}
+header .bar{width:var(--w);margin:auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.mark{display:flex;align-items:baseline;gap:.7rem;text-decoration:none}
+.mark b{font-family:var(--serif);font-size:1.9rem;font-weight:800;color:var(--champ);line-height:1}
+.mark span{color:var(--sage);font-size:.95rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;cursor:pointer;border:0;font:500 1rem "IBM Plex Sans Arabic",sans-serif;
+  color:#1c1606;background:linear-gradient(180deg,#ecdcae,#c9a75e);padding:.75rem 1.4rem;border-radius:999px;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 30px -12px rgba(211,180,111,.55);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 16px 36px -12px rgba(211,180,111,.7)}
+.btn.ghost{background:none;color:var(--champ);box-shadow:none;border:1px solid var(--line);padding:.7rem 1.3rem}
+header .btn{padding:.55rem 1.1rem;font-size:.95rem}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:110px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero .k{color:var(--gold);font-size:1rem;margin-bottom:1.6rem;display:block}
+.hero h1{font-size:clamp(3rem,11vw,7.2rem);font-weight:800;color:var(--ivory);max-width:11ch}
+.hero p{font-size:clamp(1.15rem,2.6vw,1.45rem);color:var(--sage);max-width:34ch;margin-top:1.6rem}
+.hero .acts{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.6rem}
+.bridge{position:absolute;inset:auto 0 0 0;height:46%;z-index:1;pointer-events:none;opacity:.9}
+.bridge path{fill:none;stroke:url(#g);stroke-width:1}
+.bridge .p2{opacity:.45}
+.bridge circle{fill:var(--champ)}
+@media (prefers-reduced-motion:no-preference){
+  .bridge .p1{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s cubic-bezier(.6,.1,.2,1) .4s forwards}
+  .bridge .p2{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.8s cubic-bezier(.6,.1,.2,1) .9s forwards}
+  .bridge circle{opacity:0;animation:glow 4s ease-in-out 3s infinite}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes glow{0%,100%{opacity:0}50%{opacity:.9}}
+
+/* intent */
+.intent{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:end}
+.intent .big{font-family:var(--serif);font-size:clamp(2rem,5vw,3.4rem);font-weight:700;line-height:1.25}
+.intent .big em{font-style:normal;color:var(--gold)}
+.intent p{color:var(--sage);font-size:1.12rem}
+.intent p+p{margin-top:1.1rem}
+
+/* gaps */
+.gaps{margin-top:3.4rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));border-top:1px solid var(--line)}
+.gap{padding:1.7rem 0 1.8rem;border-bottom:1px solid var(--line2);padding-inline-end:1.6rem}
+.gap .n{font-family:"Instrument Serif",serif;font-style:italic;color:var(--gold);font-size:1.3rem;direction:ltr;display:block;text-align:right}
+.gap h3{margin:.3rem 0 .4rem}
+.gap p{color:var(--sage);font-size:1rem}
+
+/* stages */
+.stages{margin-top:3.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stage{background:linear-gradient(180deg,rgba(7,58,43,.92),rgba(3,36,27,.96));padding:2rem 1.6rem 2.2rem}
+.stage .when{color:var(--jade);font-size:.92rem}
+.stage h3{margin:.4rem 0 1rem;font-size:1.6rem}
+.stage ul{list-style:none}
+.stage li{color:var(--sage);font-size:1rem;padding:.55rem 0;border-top:1px solid var(--line2)}
+.forms{margin-top:2.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.forms div{border:1px solid var(--line2);border-radius:18px;padding:1.4rem 1.5rem}
+.forms b{font-family:var(--serif);font-size:1.3rem;font-weight:700;display:block;color:var(--champ)}
+.forms span{color:var(--sage);font-size:1rem}
+
+/* who */
+.who{margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem)}
+.who h3{color:var(--gold);font-size:1.15rem;font-family:"IBM Plex Sans Arabic";font-weight:500;margin-bottom:.8rem}
+.who ul{list-style:none}
+.who li{padding:.95rem 0;border-bottom:1px solid var(--line2);font-size:1.08rem}
+.who li small{display:block;color:var(--sage);font-size:.98rem}
+
+/* powers */
+.powers{margin-top:3.2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line2);border-block:1px solid var(--line2)}
+.power{background:linear-gradient(180deg,#05392a,#042f22);padding:1.6rem 1.4rem 1.7rem;transition:background .4s}
+.power:hover{background:linear-gradient(180deg,#08503a,#05392a)}
+.power b{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--champ);display:block}
+.power span{color:var(--sage);font-size:.99rem}
+.power.lead{grid-column:1/-1;padding:2.2rem 1.6rem}
+.power.lead b{font-size:2rem}
+.power.lead span{font-size:1.08rem;max-width:72ch;display:block;margin-top:.4rem}
+
+/* xray */
+.xr{margin-top:3rem;display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.qs{border-top:1px solid var(--line)}
+.q{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--line2)}
+.q span{font-size:1.04rem}
+.seg{display:flex;gap:.3rem;flex-shrink:0}
+.seg button{font:400 .92rem "IBM Plex Sans Arabic",sans-serif;color:var(--sage);background:none;border:1px solid var(--line2);border-radius:999px;padding:.4rem .9rem;cursor:pointer;transition:all .25s;min-height:38px}
+.seg button:hover{border-color:var(--line);color:var(--ivory)}
+.seg button.on{background:var(--jade);border-color:var(--jade);color:#02170f;font-weight:500}
+.dial{position:sticky;top:96px;border:1px solid var(--line);border-radius:22px;padding:2rem 1.7rem;background:linear-gradient(180deg,rgba(7,58,43,.9),rgba(2,23,16,.95))}
+.dial .pct{font-family:"Instrument Serif",serif;font-size:5rem;line-height:1;color:var(--champ);direction:ltr;text-align:right}
+.dial .meter{height:3px;background:var(--line2);border-radius:3px;margin:1.2rem 0}
+.dial .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--jade));border-radius:3px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.dial h3{font-size:1.4rem}
+.dial ul{list-style:none;margin-top:1rem}
+.dial li{color:var(--sage);font-size:.98rem;padding:.5rem 0;border-top:1px solid var(--line2)}
+.dial li b{color:var(--ivory);font-weight:500}
+.dial .btn{margin-top:1.4rem;width:100%;justify-content:center}
+
+/* method */
+.steps{margin-top:3rem;display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem;counter-reset:s}
+.steps div{border-top:1px solid var(--gold);padding-top:1.1rem;counter-increment:s}
+.steps div::before{content:counter(s,arabic-indic);font-family:var(--serif);color:var(--gold);font-size:1.2rem}
+.steps b{display:block;font-family:var(--serif);font-size:1.45rem;font-weight:700;margin:.2rem 0}
+.steps span{color:var(--sage);font-size:.98rem}
+.lenses{margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.lenses span{border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font-size:.98rem;color:var(--champ)}
+
+/* bounds */
+.bounds{margin-top:3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.bounds div{padding:1.6rem 0;border-top:1px solid var(--line)}
+.bounds b{font-family:var(--serif);font-size:1.4rem;font-weight:700;display:block;margin-bottom:.3rem}
+.bounds span{color:var(--sage);font-size:1rem}
+
+/* value */
+.value{border:1px solid var(--line);border-radius:28px;padding:clamp(2.2rem,6vw,4.5rem);background:radial-gradient(80% 120% at 100% 0%,rgba(47,191,138,.12),transparent 60%),linear-gradient(180deg,rgba(7,58,43,.7),rgba(2,23,16,.7));display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.value .amount{border:1px dashed var(--line);border-radius:999px;padding:1rem 1.6rem;color:var(--sage);display:flex;justify-content:space-between;align-items:center;font-size:1rem}
+.value .amount i{font-style:normal;font-family:"Instrument Serif",serif;font-size:1.6rem;color:var(--champ);direction:ltr}
+.value ol{list-style:none;margin-top:1.2rem;counter-reset:v}
+.value li{padding:.7rem 0;border-bottom:1px solid var(--line2);color:var(--sage);font-size:1.02rem;counter-increment:v;display:flex;gap:.8rem}
+.value li::before{content:counter(v,arabic-indic);color:var(--gold);font-family:var(--serif)}
+
+/* langs */
+.langs{margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;font-family:var(--serif);font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:700;color:var(--sage)}
+.langs span:nth-child(-n+2){color:var(--ivory)}
+.langs small{font-family:"IBM Plex Sans Arabic";font-weight:300;font-size:1rem;align-self:end;color:var(--sage)}
+
+/* request */
+.req{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
+label{display:block;font-size:.95rem;color:var(--sage)}
+label.full{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;margin-top:.4rem;font:400 1.02rem "IBM Plex Sans Arabic",sans-serif;color:var(--ivory);background:rgba(2,23,16,.55);border:1px solid var(--line2);border-radius:14px;padding:.85rem 1rem;transition:border-color .25s,background .25s;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:18px 52%,12px 52%;background-size:6px 6px;background-repeat:no-repeat}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:rgba(7,58,43,.6)}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.chips button{font:400 .95rem "IBM Plex Sans Arabic";color:var(--sage);background:none;border:1px solid var(--line2);border-radius:999px;padding:.45rem .95rem;cursor:pointer;min-height:40px}
+.chips button.on{border-color:var(--gold);color:var(--champ);background:rgba(211,180,111,.08)}
+.hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.sent{grid-column:1/-1;border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.5rem;display:none}
+.sent b{font-family:var(--serif);font-size:1.5rem;font-weight:700;display:block;color:var(--champ)}
+.note{color:var(--sage);font-size:.92rem;grid-column:1/-1}
+.err{color:#e4a48c}
+
+footer{margin-top:var(--sec);padding:4rem 0 3rem;border-top:1px solid var(--line2)}
+footer .f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;align-items:end}
+footer .slogan{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--champ);direction:ltr}
+footer .small{color:var(--sage);font-size:.92rem}
+footer .kon{font-family:var(--serif);font-weight:800;font-size:clamp(5rem,18vw,12rem);line-height:.9;
+  background:linear-gradient(120deg,#0d5a42,#2fbf8a 40%,#ecdcae 55%,#0d5a42 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.55;margin-top:2rem}
+@media (prefers-reduced-motion:no-preference){ footer .kon{animation:sheen 12s ease-in-out infinite} }
+@keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+@media (max-width:980px){
+  .stages{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:2rem}
+  .xr,.value,.req,.intent{grid-template-columns:1fr}
+  .dial{position:static}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  header .mark span{display:none}
+  .stages,.forms,.who,.bounds{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  form{grid-template-columns:1fr}
+  .q{flex-direction:column;align-items:flex-start;gap:.6rem}
+  .hero h1{max-width:9ch}
+  .stage{padding:1.6rem 1.3rem}
+  .powers{grid-template-columns:1fr 1fr}
+  .power{padding:1.3rem 1rem}
+  .power b{font-size:1.3rem}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="bar">
+    <a class="mark" href="https://kon-unlimited.com" aria-label="كُن"><b>كُن</b><span>ترجمان</span></a>
+    <a class="btn" href="#request">اطلب جلسة</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-label="ترجمان كُن">
+  <svg class="bridge" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2fbf8a" stop-opacity="0"/><stop offset=".5" stop-color="#ecdcae"/><stop offset="1" stop-color="#2fbf8a" stop-opacity="0"/></linearGradient></defs>
+    <path class="p1" d="M-20 500 C 360 500, 470 330, 720 330 S 1080 500, 1460 500"/>
+    <path class="p2" d="M-20 515 C 380 515, 500 390, 720 390 S 1060 515, 1460 515"/>
+    <circle cx="720" cy="330" r="2.4"/>
+  </svg>
+  <div class="wrap">
+    <span class="k rv">ترجمان كُن</span>
+    <h1 class="rv">لا تدخل أي طاولة وحدك</h1>
+    <p class="rv">نجلس في صفك قبل الاجتماع وأثناءه وبعده  حتى لا يضيع منك شيء بين اللغة والثقافة والأرقام والعقد</p>
+    <div class="acts rv">
+      <a class="btn" href="#xray">افحص صفقتك القادمة</a>
+      <a class="btn ghost" href="#how">كيف نعمل</a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-intent">
+  <div class="wrap intent">
+    <div class="rv">
+      <div class="eyebrow">لماذا ترجمان</div>
+      <h2 id="t-intent" class="big">المترجم ينقل الكلمات  <em>الترجمان ينقل النية</em></h2>
+    </div>
+    <div class="rv">
+      <p>كان الترجمان في تاريخ التجارة هو من يقف بين التجار والسفراء  يحمل الكلام والعرف والمصلحة معا  ويخرج الطرفان وقد فهم كل منهما الآخر</p>
+      <p>أغلب الصفقات لا تخسر بسبب السعر  تخسر بمعلومة ناقصة أو جملة فهمت على غير معناها أو بند لم يقرأ أو وعد قيل ولم يكتب</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-gaps">
+  <div class="wrap">
+    <div class="eyebrow rv">أين تضيع الصفقات</div>
+    <h2 id="t-gaps" class="rv">سبع فجوات بين الطرفين</h2>
+    <p class="lede rv">مكتب الترجمة يغلق واحدة  ومكتب المحاماة يغلق أخرى  ونحن نغلقها معا</p>
+    <div class="gaps">
+      <div class="gap rv"><span class="n">01</span><h3>اللغة</h3><p>كلمة صحيحة بمعنى خاطئ  ومصطلح مالي يترجم حرفيا فيغير الالتزام</p></div>
+      <div class="gap rv"><span class="n">02</span><h3>الثقافة</h3><p>متى يذكر المال  ومن يتكلم أولا  وما يعد رفضا صامتا عند الطرف الآخر</p></div>
+      <div class="gap rv"><span class="n">03</span><h3>المعلومة</h3><p>من أمامك فعلا  ومن يملك القرار عنده  وما سجله وسمعته</p></div>
+      <div class="gap rv"><span class="n">04</span><h3>الأرقام</h3><p>عرض يبدو جيدا على افتراضات لم تذكر  عملة وضريبة ومدة استرداد وتكلفة خروج</p></div>
+      <div class="gap rv"><span class="n">05</span><h3>العقد</h3><p>بند صغير بثمن كبير  ونسخة أجنبية لا تطابق العربية</p></div>
+      <div class="gap rv"><span class="n">06</span><h3>النفس والقوة</h3><p>ضغط وقت مصطنع  ومجاملة على حساب المصلحة  وشخصية لم تقرأ</p></div>
+      <div class="gap rv"><span class="n">07</span><h3>ما بعد الاجتماع</h3><p>لا محضر ولا متابعة  فيتذكر كل طرف الاجتماع بطريقته وتموت الصفقة بهدوء</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="t-how">
+  <div class="wrap">
+    <div class="eyebrow rv">ما نفعله</div>
+    <h2 id="t-how" class="rv">أربع مراحل حول الطاولة</h2>
+    <p class="lede rv">تطلب مرحلة واحدة أو الرحلة كاملة  وغالبا تبدأ الثقة من المرحلة الأولى</p>
+    <div class="stages">
+      <div class="stage rv"><span class="when">خلال ٤٨ ساعة</span><h3>قبل الطاولة</h3><ul>
+        <li>ملف الطرف الآخر وصاحب القرار</li><li>قراءة شخصية المفاوض</li><li>موجز ثقافي لما تفعل وما تتجنب</li><li>خريطة المصالح وخطوطك الحمراء</li><li>بروفة نلعب فيها دور الطرف الآخر</li></ul></div>
+      <div class="stage rv"><span class="when">حضوري أو عن بعد</span><h3>على الطاولة</h3><ul>
+        <li>ترجمان ينقل المعنى والنبرة</li><li>قناة صامتة تصلك أثناء الاجتماع</li><li>تدوين بلغتين لكل وعد ورقم</li><li>إدارة الإيقاع ومتى يؤجل القرار</li></ul></div>
+      <div class="stage rv"><span class="when">ما بين السطور</span><h3>العقد</h3><ul>
+        <li>قراءة تجارية بلغة واضحة لما يكلفه كل بند</li><li>البنود الناقصة التي تطلبها</li><li>مطابقة النسختين سطرا بسطر</li><li>رأي قانوني من محام مرخص شريك</li><li>ترجمة معتمدة من مكتب مرخص</li></ul></div>
+      <div class="stage rv"><span class="when">خلال ٢٤ ساعة</span><h3>بعد الطاولة</h3><ul>
+        <li>محضر بلغتين يرسل للطرفين</li><li>سجل وعود بأسماء وتواريخ</li><li>رسائل متابعة بثقافة الطرف الآخر</li><li>توقيع إلكتروني لمذكرة التفاهم</li></ul></div>
+    </div>
+    <div class="forms">
+      <div class="rv"><b>رفيق التوقيع</b><span>جلسة واحدة قبل أن توقع  نشرح فيها كل بند وما يجب تغييره</span></div>
+      <div class="rv"><b>رحلة الصفقة</b><span>فريق ثابت من أول اجتماع حتى التوقيع وأول خطوة تنفيذ</span></div>
+      <div class="rv"><b>مكتب الصفقات</b><span>للشركات ذات التعاملات الدولية المستمرة  ترجمان تحت الطلب وذاكرة لكل شريك</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-who">
+  <div class="wrap">
+    <div class="eyebrow rv">لمن</div>
+    <h2 id="t-who" class="rv">لكل من أمامه لحظة لا تحتمل الخطأ</h2>
+    <div class="who">
+      <div class="rv"><h3>الشركات</h3><ul>
+        <li>شركات أجنبية تدخل السوق السعودي<small>اجتماع مع شريك محلي أو جهة حكومية أو مطور</small></li>
+        <li>شركات سعودية مع موردين وشركاء من الخارج<small>مصنع أو شريك أو عقد بلغة أخرى</small></li>
+        <li>شركات عائلية أمام صندوق أو مستثمر<small>عرض شراكة أو استحواذ أو تمويل</small></li>
+        <li>مطورون وصناديق أمام مستثمرين من ثقافات مختلفة<small>جولة عرض أو شراكة خليجية أو دولية</small></li>
+        <li>جهات تستقبل وفودا أجنبية<small>مذكرة تفاهم أو زيارة أو شراكة</small></li>
+      </ul></div>
+      <div class="rv"><h3>الأفراد ورواد الأعمال</h3><ul>
+        <li>رائد أعمال قبل جولة استثمار<small>اتفاقية شركاء أو مستثمر أول</small></li>
+        <li>صاحب فكرة قبل أول عقد كبير<small>امتياز تجاري أو إيجار تجاري أو توزيع</small></li>
+        <li>مشتر قبل التوقيع<small>عقار على الخارطة أو شراكة مع صديق</small></li>
+        <li>فنان أو صانع محتوى أمام عقد<small>إدارة أو إنتاج أو رعاية</small></li>
+        <li>مستثمر أو مقيم أجنبي في المملكة<small>من أول سؤال حتى التوقيع</small></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-pw">
+  <div class="wrap">
+    <div class="eyebrow rv">ما نحمله إلى طاولتك</div>
+    <h2 id="t-pw" class="rv">أكثر من لغة</h2>
+    <p class="lede rv">الترجمة هي الباب فقط  وما يصنع الفرق هو ما يأتي معها</p>
+    <div class="powers">
+      <div class="power lead rv"><b>الارتقاء</b><span>بكل ما خلف الصفقة  المنتج والخدمة والصورة الذهنية والعلامة  البيع والتسويق وسلوك المستهلك  الناس من موظفين وعملاء ومشترين وبائعين  البحث والتطوير وسير العمل والإنتاجية والرضا  حتى الفكرة نفسها والطريقة التي تفكر بها</span></div>
+      <div class="power rv"><b>التقصي</b><span>نعرف من أمامك قبل أن تجلس  وكل معلومة من مصدرين</span></div>
+      <div class="power rv"><b>التواصل</b><span>ننقل النية والنبرة والعرف لا الكلمات وحدها</span></div>
+      <div class="power rv"><b>التفاوض</b><span>بروفة قبل الطاولة وقراءة للشخصية وإيقاع محسوب</span></div>
+      <div class="power rv"><b>بناء الجسور</b><span>علاقة حقيقية مع أناس حقيقيين تبقى بعد التوقيع</span></div>
+      <div class="power rv"><b>الشبك</b><span>نصل الصفقة بما ينقصها من شريك أو ضامن أو ممول أو حل</span></div>
+      <div class="power rv"><b>كشف الفجوات</b><span>نرى أين تخسر قبل أن تخسر</span></div>
+      <div class="power rv"><b>اكتشاف الفرص</b><span>سوق مجاور أو حصرية أو توقيت في صالحك لم يطرحه أحد</span></div>
+      <div class="power rv"><b>صنع القيمة</b><span>من حيث لا يراها أحد  وأحيانا من لا شيء</span></div>
+      <div class="power rv"><b>اكتشاف المواهب</b><span>من في فريقك يجب أن يجلس على الطاولة القادمة</span></div>
+      <div class="power rv"><b>تسريع النمو</b><span>أشهر من التعارف وسوء الفهم تختصر في أيام</span></div>
+      <div class="power rv"><b>التطوير والتطور</b><span>كل طاولة تضيف إلى ذاكرتك وقاموسك فلا تبدأ من الصفر</span></div>
+      <div class="power rv"><b>الاستدامة</b><span>اتفاق مصمم ليعيش  لكل طرف فيه سبب ليستمر</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="xray" aria-labelledby="t-xr">
+  <div class="wrap">
+    <div class="eyebrow rv">أداة مجانية</div>
+    <h2 id="t-xr" class="rv">أشعة الصفقة</h2>
+    <p class="lede rv">فكر في صفقة أو اجتماع قادم  وأجب عن اثني عشر سؤالا  لترى أين تقف</p>
+    <div class="xr">
+      <div class="qs" id="qs"></div>
+      <aside class="dial rv" aria-live="polite">
+        <div class="pct" id="pct">—</div>
+        <div class="meter"><i id="bar"></i></div>
+        <h3 id="verdict">أجب لتظهر النتيجة</h3>
+        <ul id="fixes"></ul>
+        <a class="btn" href="#request" id="xrgo" hidden>أرسل النتيجة واطلب جلسة</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-m">
+  <div class="wrap">
+    <div class="eyebrow rv">طريقتنا</div>
+    <h2 id="t-m" class="rv">ست خطوات وسبع عدسات</h2>
+    <div class="steps">
+      <div class="rv"><b>نستمع</b><span>ماذا تريد من هذه الطاولة ولماذا الآن</span></div>
+      <div class="rv"><b>نكشف</b><span>الطرف الآخر والعدسات السبع</span></div>
+      <div class="rv"><b>نجهز</b><span>الخطة والأسئلة والبروفة</span></div>
+      <div class="rv"><b>نحضر</b><span>الترجمان والقناة الصامتة والتدوين</span></div>
+      <div class="rv"><b>نثبت</b><span>المحضر وسجل الوعود والعقد</span></div>
+      <div class="rv"><b>نقيس</b><span>ماذا تحقق فعلا وكم يساوي</span></div>
+    </div>
+    <div class="lenses rv"><span>اللسان</span><span>العرف</span><span>المعلومة</span><span>الرقم</span><span>البند</span><span>النفس</span><span>التوقيت</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-b">
+  <div class="wrap">
+    <div class="eyebrow rv">حدودنا واضحة</div>
+    <h2 id="t-b" class="rv">ثقة تبدأ من الوضوح</h2>
+    <div class="bounds">
+      <div class="rv"><b>رأي قانوني من أهله</b><span>نقرأ العقد بعين تجارية  والرأي القانوني يصدره ويوقعه محام مرخص شريك</span></div>
+      <div class="rv"><b>ترجمة معتمدة</b><span>الوثائق الرسمية تترجم عبر مكتب ترجمة مرخص شريك</span></div>
+      <div class="rv"><b>طرف واحد</b><span>لا نخدم طرفين في صفقة واحدة إلا بموافقة مكتوبة منهما ودور محايد معلن</span></div>
+      <div class="rv"><b>سرية قبل أول ورقة</b><span>اتفاقية عدم إفصاح والتزام بنظام حماية البيانات الشخصية</span></div>
+      <div class="rv"><b>مستنداتك لك</b><span>لا ترفع إلى أي أداة عامة دون إذنك</span></div>
+      <div class="rv"><b>القرار قرارك</b><span>نعدك بالوضوح والتجهيز والحضور  ولا نعدك بإتمام الصفقة</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-v">
+  <div class="wrap value rv">
+    <div>
+      <div class="eyebrow">القيمة</div>
+      <h2 id="t-v">لا نضع رقما  أنت من يحدده</h2>
+      <p class="lede">بعد أن ترى ملف ما قبل الطاولة أو نتيجة الطاولة  تحدد أنت قيمة عملنا  وفي الصفقات الكبيرة تحدد نسبة مما حفظناه أو أضفناه</p>
+    </div>
+    <div>
+      <div class="amount"><span>قيمة عملنا</span><i>— — —</i></div>
+      <ol>
+        <li>نتفق على اللحظة والهدف</li>
+        <li>نعمل ونسلم</li>
+        <li>نوثق ما تغير</li>
+        <li>تحدد القيمة</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-l">
+  <div class="wrap">
+    <div class="eyebrow rv">اللغات</div>
+    <h2 id="t-l" class="rv">نبدأ بهذه  ونصل إلى غيرها</h2>
+    <div class="langs rv"><span>العربية</span><span>الإنجليزية</span><span>الصينية</span><span>الإندونيسية</span><span>التركية</span><span>الأردية</span><small>وغيرها عند الطلب</small></div>
+  </div>
+</section>
+
+<section id="request" aria-labelledby="t-r">
+  <div class="wrap req">
+    <div class="rv">
+      <div class="eyebrow">ابدأ</div>
+      <h2 id="t-r">أخبرنا عن طاولتك القادمة</h2>
+      <p class="lede">نرد خلال يوم عمل  ونفحص قبل أي شيء أنه لا تعارض مع عميل آخر</p>
+    </div>
+    <form id="f" class="rv" novalidate>
+      <label>الاسم<input name="name" autocomplete="name" required></label>
+      <label>الجوال<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"></label>
+      <label>البريد<input name="email" type="email" autocomplete="email" dir="ltr"></label>
+      <label>الجهة<input name="company" autocomplete="organization" placeholder="اختياري"></label>
+      <label class="full">ما اللحظة القادمة
+        <span class="chips" id="moment">
+          <button type="button">اجتماع</button><button type="button">صفقة</button><button type="button">فرصة استثمار</button><button type="button">عقد قبل التوقيع</button><button type="button">وفد أجنبي</button><button type="button">غير ذلك</button>
+        </span></label>
+      <label>متى<input name="when" placeholder="مثلا الأسبوع القادم"></label>
+      <label>اللغات<input name="langs" placeholder="مثلا العربية والصينية"></label>
+      <label class="full">ما الذي تريد أن تعرفه أو تحميه<textarea name="brief" placeholder="سطران يكفيان"></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full" style="grid-column:1/-1;display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+        <button class="btn" type="submit" id="send">أرسل الطلب</button>
+        <span class="note" id="msg" role="status"></span>
+      </div>
+      <div class="sent" id="sent"><b>وصل طلبك</b><span class="lede" style="margin:0;display:block">سنتواصل معك خلال يوم عمل  وكل ما كتبته يبقى بيننا</span></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f">
+      <p class="slogan">Any challenge...Any way...Anywhere…We'll be there</p>
+      <p class="small">ترجمان كُن  من <a href="https://kon-unlimited.com">كُن</a></p>
+    </div>
+    <div class="kon" aria-hidden="true">كُن</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // header
+  var top=document.getElementById('top');
+  addEventListener('scroll',function(){top.classList.toggle('on',scrollY>40)},{passive:true});
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  // deal x-ray
+  var Q=[["تعرف من يملك القرار فعلا عند الطرف الآخر",3],["تعرف ملكيته وسمعته وسجله",3],["يتكلم الطرفان نفس اللغة الأم",1],["تعرف أعرافه في التفاوض والمال",2],["حددت خطوطك الحمراء وبديلك إن لم تتم الصفقة",6],["فحصت الافتراضات خلف الأرقام",4],["قرأ العقد غيرك بعين تجارية",5],["النسختان العربية والأجنبية متطابقتان",5],["القانون الحاكم ومكان النزاع في صالحك",5],["لديك وقت كاف قبل القرار",6],["سيكتب محضر ويرسل للطرفين",7],["تعرف لماذا الطرف الآخر مستعجل أو متأخر",6]];
+  var G={1:"اللغة",2:"الثقافة",3:"المعلومة",4:"الأرقام",5:"العقد",6:"النفس والتوقيت",7:"ما بعد الاجتماع"};
+  var F={1:"ترجمان على الطاولة",2:"موجز ثقافي قبل الاجتماع",3:"ملف الطرف الآخر",4:"فحص الأرقام وبروفة التفاوض",5:"قراءة العقد مع المحامي الشريك",6:"قراءة الشخصية وإدارة الإيقاع",7:"المحضر وسجل الوعود"};
+  var A=Q.map(function(){return null}), qs=document.getElementById('qs');
+  qs.innerHTML=Q.map(function(q,i){return '<div class="q"><span>'+q[0]+'</span><div class="seg" data-i="'+i+'" role="group" aria-label="'+q[0]+'"><button type="button" data-v="1">نعم</button><button type="button" data-v="0.5">لا أعرف</button><button type="button" data-v="0">لا</button></div></div>'}).join('');
+  var summary='';
+  qs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.parentNode;
+    s.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');
+    A[+s.dataset.i]=+b.dataset.v;draw()});
+  function draw(){
+    var done=A.filter(function(a){return a!==null}).length, sum=A.reduce(function(t,a){return t+(a||0)},0);
+    var p=Math.round(sum/Q.length*100), w={};
+    A.forEach(function(a,i){if(a!==null&&a<1){var g=Q[i][1];w[g]=(w[g]||0)+(1-a)}});
+    var top=Object.keys(w).sort(function(a,b){return w[b]-w[a]}).slice(0,3);
+    var v=p>=80?"صفقتك واضحة  ويكفيك رفيق توقيع للتأكد":p>=55?"فجوات تحتاج إغلاقا قبل الطاولة":"لا تدخل هذه الطاولة وحدك";
+    document.getElementById('pct').textContent=p+'%';
+    document.getElementById('bar').style.width=p+'%';
+    document.getElementById('verdict').textContent=done<Q.length?v+'  ('+done+' من '+Q.length+')':v;
+    document.getElementById('fixes').innerHTML=top.map(function(g){return '<li><b>'+G[g]+'</b>  '+F[g]+'</li>'}).join('');
+    document.getElementById('xrgo').hidden=done<4;
+    summary=p+'% · '+top.map(function(g){return G[g]}).join(' · ');
+  }
+
+  // request form
+  var moment='', mc=document.getElementById('moment');
+  mc.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    mc.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');moment=b.textContent});
+  var f=document.getElementById('f'), msg=document.getElementById('msg'), send=document.getElementById('send');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); msg.className='note'; msg.textContent='';
+    var d=Object.fromEntries(new FormData(f).entries());
+    if(!d.name.trim()){msg.className='note err';msg.textContent='اكتب اسمك';f.elements.name.focus();return}
+    if(!d.phone.trim()&&!d.email.trim()){msg.className='note err';msg.textContent='اكتب جوالك أو بريدك لنرد عليك';f.elements.phone.focus();return}
+    d.moment=moment; d.xray=summary; d.lang='ar'; d.page=location.pathname+location.search; d.referrer=document.referrer;
+    send.disabled=true; send.textContent='يرسل الآن';
+    fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json()}).then(function(o){
+        if(!o.ok) throw 0;
+        f.querySelectorAll('label,.full,.hp').forEach(function(x){x.style.display='none'});
+        document.getElementById('sent').style.display='block';
+      }).catch(function(){
+        send.disabled=false; send.textContent='أرسل الطلب';
+        msg.className='note err'; msg.textContent='لم يصل الطلب  حاول مرة أخرى بعد لحظة';
+      });
+  });
+})();
+</script>
+</body>
+</html>
