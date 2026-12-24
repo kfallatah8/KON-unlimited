@@ -1398,3 +1398,18 @@ body { font-size: var(--t-sm); }
 .team-ph b { font-family: var(--f-d); font-weight: 400; font-size: var(--t-3); line-height: 1; color: rgb(var(--gold-rgb) / 0.6); }
 :root[lang='en'] .team-ph b { font-family: var(--f-n); }
 @media (max-width: 820px) { :root[data-theme='emerald'] .team-ph { width: 7.4rem; } }
+
+/* --- Headline sizes (khalid 2026-12-24: "increase the size of headlines such as كيف نعمل and
+       ensure all the font sizes are done properly"). The section name is now the headline of its
+       section: largest and gold. The statement under it supports it. Small labels move up a step. --- */
+.h-k { font-family: var(--f-d); font-weight: 400; font-size: clamp(1.95rem, 3.3vw, var(--t-3)); line-height: 1.4; color: var(--gold-hi); margin-block-end: var(--s2); gap: var(--s3); }
+:root[lang='en'] .h-k { line-height: 1.15; }
+.h-k::before { width: var(--s5); opacity: 0.5; }
+.h-head h2, .h-split .h-head h2, .h-net .h-head h2 { font-size: clamp(1.5rem, 2.05vw, 1.9rem); color: var(--ink); }
+@media (max-width: 820px) {
+  :root[lang='ar'] .h-head h2, .h-head h2 { font-size: min(6.2vw, 1.6rem); }
+  .h-rows h3 { font-size: 1.6rem; }
+}
+.lab { font-family: var(--f-d); font-weight: 400; font-size: var(--t-lg); line-height: 1.5; }
+.team-b, .h-proof a, .h-stone figcaption, .start-stone .hint { font-size: var(--t-sm); }
+.team-r { font-size: var(--t-sm); }
