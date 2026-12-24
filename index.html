@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>مقر كُن · المتر الذي يؤجر مرتين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0f3b3a;--teal2:#16504e;--ink:#132826;--cream:#f4efe4;--paper:#faf7f0;--copper:#a8512b;--line:#d9d1bf;--mute:#5d6b68}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.85 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--copper)}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+header.cover{background:var(--teal);color:var(--cream);padding:70px 0 56px}
+.cover .k{font:600 13px/1 "IBM Plex Sans Arabic";letter-spacing:.08em;color:#c9b99a;opacity:.9}
+.cover h1{font:700 44px/1.25 "Noto Naskh Arabic",serif;margin:18px 0 10px}
+.cover p.lead{font-size:19px;max-width:640px;opacity:.92;margin:0}
+.cover .meta{margin-top:30px;font-size:13.5px;opacity:.7;border-top:1px solid rgba(244,239,228,.2);padding-top:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;padding:12px 12px;font-size:14px;color:var(--teal);text-decoration:none}
+nav.toc a:hover{color:var(--copper)}
+section{padding:54px 0 10px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font:700 29px/1.35 "Noto Naskh Arabic",serif;color:var(--teal);margin:0 0 6px}
+h2 .n{color:var(--copper);font:600 15px/1 "IBM Plex Sans Arabic";display:block;margin-bottom:10px;letter-spacing:.05em}
+h3{font:600 19px/1.5 "IBM Plex Sans Arabic";color:var(--teal);margin:30px 0 6px}
+p{margin:10px 0}
+.sub{color:var(--mute);font-size:15px}
+.verdict{border-right:3px solid var(--copper);padding:6px 18px 6px 0;margin:22px 0;font-size:18px}
+ol.steps,ul.clean{padding-inline-start:22px;margin:10px 0}
+ol.steps li,ul.clean li{margin:7px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--teal);border-bottom:1.5px solid var(--teal)}
+td.num,th.num{text-align:left;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--line);border-radius:20px;color:var(--mute);margin-inline-start:6px}
+.ok{color:#2f6b45}.warn{color:var(--copper)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;margin:18px 0;border-top:1px solid var(--line)}
+.grid3>div{padding:18px 0 18px 18px;border-bottom:1px solid var(--line)}
+.grid3 b{display:block;color:var(--teal);font-size:17px;margin-bottom:4px}
+.big{font:700 34px/1.2 "IBM Plex Sans Arabic";color:var(--teal);direction:ltr;text-align:right}
+.src{font-size:13px;color:var(--mute)}
+.plate{background:var(--teal);color:var(--cream);padding:40px 0;margin-top:0}
+.plate h2{color:var(--cream)}
+.plate h2 .n{color:#d48a5f}
+.plate .sub{color:#c9c2b0}
+/* calculator */
+.calc{margin:22px 0}
+.row{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(244,239,228,.14)}
+.row label{font-size:15px}
+.row input[type=range]{grid-column:1/3;width:100%;accent-color:#d48a5f}
+.row output{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;font-weight:600}
+.seg{display:flex;gap:0;margin:8px 0 18px;border:1px solid rgba(244,239,228,.35);border-radius:4px;overflow:hidden;width:max-content}
+.seg button{background:none;border:0;color:var(--cream);padding:10px 16px;font:500 15px "IBM Plex Sans Arabic";cursor:pointer}
+.seg button.on{background:var(--cream);color:var(--teal)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin-top:22px;border-top:1px solid rgba(244,239,228,.3)}
+.res>div{padding:14px 0 14px 14px;border-bottom:1px solid rgba(244,239,228,.14)}
+.res span{display:block;font-size:13px;color:#c9c2b0}
+.res strong{font:700 23px/1.3 "IBM Plex Sans Arabic";direction:ltr;display:block;text-align:right}
+.res .stress strong{color:#e3a27b}
+#r_pb,#r_be,#r_kon{direction:rtl}
+canvas{width:100%;height:190px;margin-top:18px}
+footer{padding:40px 0 70px;color:var(--mute);font-size:13.5px}
+@media(max-width:600px){.cover h1{font-size:33px}h2{font-size:24px}body{font-size:16px}.big{font-size:28px}}
+@media print{nav.toc{display:none}.plate{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+ <div class="wrap">
+  <div class="k">كُن · دراسة جدوى وخطة دخول ونمو · داخلي للفريق</div>
+  <h1>مقر كُن<br>المتر الذي يؤجر مرتين</h1>
+  <p class="lead">مكاتب افتراضية لرواد الأعمال تعمل داخل مباني الملاك الحالية. المبنى يؤجر مساحته مرة كمكاتب فعلية، ومرة ثانية كعنوان ومقر نظامي وخدمات لعشرات المنشآت التي لا تحتاج مكتبا كاملا.</p>
+  <div class="meta">24 ديسمبر 2026 · الاسم «مقر كُن» اسم عمل مؤقت · الأرقام افتراضات مبنية على مصادر السوق المذكورة ويجب اختبارها في التجربة الأولى</div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="المحتويات">
+ <a href="#s1">الخلاصة</a><a href="#s2">الفكرة</a><a href="#s3">السوق</a><a href="#s4">النظام</a><a href="#s5">النماذج</a><a href="#s6">الأرقام</a><a href="#calc">الحاسبة</a><a href="#s7">من يربح</a><a href="#s8">الدخول للسوق</a><a href="#s9">النمو</a><a href="#s10">ربط كُن</a><a href="#s11">المخاطر</a><a href="#s12">قرارات</a>
+</nav>
+
+<main class="wrap">
+
+<section id="s1">
+ <h2><span class="n">01</span>الخلاصة</h2>
+ <div class="verdict"><b>القرار المقترح: ابدأ، بشرط واحد.</b> الفكرة مربحة لكل الأطراف إذا تأكدنا أولا من طريقة توثيق عقود الأعضاء في منصة إيجار لعدد كبير من المنشآت على نفس الوحدة. هذا هو السؤال الذي يحدد سقف الأرباح كله، ويُحسم في أسبوع واحد مع إيجار ووزارة التجارة ومحامٍ.</div>
+ <div class="grid3">
+  <div><b>نقطة البداية</b>«ركن العنوان» داخل ردهة مبنى مكاتب مؤجر أصلا في جدة. 60 م² فقط، بدون مخاطرة على المالك.</div>
+  <div><b>رأس المال</b>نحو 145 ألف ريال للركن الأول، ونحو 630 ألف لدور كامل لاحقا.</div>
+  <div><b>نقطة التعادل</b>نحو 65 عضوا افتراضيا للركن، متوقعة بين الشهر الخامس والسابع. يسترد المستثمر رأس ماله في نحو 23 شهرا.</div>
+  <div><b>صافي التشغيل عند النضج</b>نحو 311 ألف ريال سنويا للركن، ونحو 1.06 مليون للدور الكامل.</div>
+  <div><b>الأثر الأكبر لكُن</b>كل منشأة جديدة تمر من باب كُن. الأعضاء قناة عملاء دائمة لبقية حلول كُن.</div>
+  <div><b>الهدف حتى نهاية 2029</b>12 موقعا في 4 مدن، ونحو 2,400 عضو، ونظام تشغيل يُرخّص للملاك.</div>
+ </div>
+</section>
+
+<section id="s2">
+ <h2><span class="n">02</span>الفكرة: ثلاث طبقات على نفس المتر</h2>
+ <p>المبنى المكتبي يبيع شيئا واحدا اليوم: المساحة. لكن رائد الأعمال في بداية طريقه لا يحتاج المساحة، يحتاج ما تمنحه المساحة: عنوانا نظاميا لسجله التجاري، وعقدا موثقا، ومكانا يستقبل بريده، وغرفة يقابل فيها عميله مرتين في الشهر. نحن نفصل هذه الحاجات عن المتر، ونبيع كل واحدة منها لعدد كبير من المنشآت.</p>
+ <h3>الطبقة الأولى · العنوان <span class="tag">الإيراد الأساسي</span></h3>
+ <p>عنوان وطني وعقد موثق ومقر نظامي للسجل التجاري، مع استقبال البريد ومسحه، ورقم هاتف، ورصيد ساعات في غرفة الاجتماعات. المبنى مؤجر فعليا لمستأجريه، ويؤجر مرة ثانية كعنوان.</p>
+ <h3>الطبقة الثانية · الوقت</h3>
+ <p>غرف الاجتماعات والمكاتب الخاصة تُحجز بالساعة واليوم. ساعات المساء ونهاية الأسبوع التي يدفع المالك تكلفتها وهي فارغة تتحول إلى دخل. هذا تطبيق مباشر لمبدأ كُن في الساعات الميتة.</p>
+ <h3>الطبقة الثالثة · الغرف الخاملة</h3>
+ <p>كثير من المستأجرين لديهم غرف لا يستخدمونها. بموافقة المالك المكتوبة تُدخل هذه الغرف في شبكة الحجز، ويتقاسم المستأجر والمالك وكُن الدخل. هذه الطبقة تأتي في المرحلة الثانية لأنها تحتاج موافقة ثلاثة أطراف.</p>
+</section>
+
+<section id="s3">
+ <h2><span class="n">03</span>السوق بالأرقام</h2>
+ <div class="tbl"><table>
+  <tr><th>المؤشر</th><th class="num">الرقم</th><th>المصدر</th></tr>
+  <tr><td>سجلات تجارية جديدة، الربع الأول 2026</td><td class="num">≈ 71,000</td><td class="src">وزارة التجارة عبر أرقام</td></tr>
+  <tr><td>سجلات جديدة، الربع الثاني 2026 (≈788 يوميا، 47% لسيدات)</td><td class="num">≈ 71,000</td><td class="src">واس، الوطن</td></tr>
+  <tr><td>سجلات جديدة، الربع الثالث 2026 (انخفاض ≈61% عن العام السابق)</td><td class="num">≈ 50,000</td><td class="src">أرقام</td></tr>
+  <tr><td>إجمالي السجلات القائمة</td><td class="num">≈ 1.91M</td><td class="src">نشرة قطاع الأعمال الربع الثاني</td></tr>
+  <tr><td>حصة منطقة مكة المكرمة من السجلات الجديدة</td><td class="num">21%</td><td class="src">نشرة الربع الأول</td></tr>
+  <tr><td>إيجار مكاتب جدة الفئة ب للمتر سنويا</td><td class="num">960 SAR</td><td class="src">JLL الربع الأول 2026 عبر SAT</td></tr>
+  <tr><td>إيجار مكاتب جدة الفئة أ للمتر سنويا</td><td class="num">1,320 SAR</td><td class="src">JLL الربع الأول 2026</td></tr>
+  <tr><td>شغور المكاتب الممتازة في الرياض بعد معروض المركز المالي</td><td class="num">16.3%</td><td class="src">JLL الربع الثالث 2026 عبر أرقام</td></tr>
+  <tr><td>سيرفكورب جدة، باقة العنوان شهريا (عقد 12 شهرا)</td><td class="num">650–700 SAR</td><td class="src">موقع سيرفكورب</td></tr>
+  <tr><td>سيرفكورب جدة، المكتب الافتراضي الكامل شهريا</td><td class="num">1,200 SAR</td><td class="src">موقع سيرفكورب</td></tr>
+  <tr><td>سيرفكورب المدينة، المكتب الافتراضي شهريا</td><td class="num">900–1,000 SAR</td><td class="src">موقع سيرفكورب</td></tr>
+  <tr><td>متوسط السوق المحلي للمكتب الافتراضي شهريا</td><td class="num">350–900 SAR</td><td class="src">دليل Enterprise Hub 2026</td></tr>
+  <tr><td>رسوم توثيق العقد التجاري في إيجار سنويا</td><td class="num">200 SAR</td><td class="src">ejar.sa</td></tr>
+ </table></div>
+ <h3>ماذا تقول الأرقام</h3>
+ <ol class="steps">
+  <li><b>الطلب كبير ومستمر</b> حتى بعد تراجع الربع الثالث: نحو 190 ألف سجل جديد في تسعة أشهر، منها قرابة 40 ألفا سنويا في منطقة مكة. يكفي أن نخدم أقل من 1% منها في جدة لنملأ ثلاثة مواقع.</li>
+  <li><b>فجوة السعر واضحة.</b> المشغل العالمي يبيع العنوان بنحو 650–700 ريال شهريا، والمكاتب المحلية الرخيصة تبيع عنوانا بلا خدمة ولا ثقة. المنطقة بينهما فارغة: عنوان موثق في مبنى محترم، مع خدمة حقيقية، بسعر 350–550 ريالا.</li>
+  <li><b>تراجع الربع الثالث تحذير وليس مانعا.</b> لهذا نبدأ بنموذج الركن قليل التكلفة، ولا نستأجر أو نجهز دورا كاملا حتى نرى ستة أشهر من الأرقام الحقيقية.</li>
+  <li><b>الملاك يحتاجون دخلا إضافيا.</b> شغور الفئة الممتازة في الرياض قفز إلى 16.3%، والمعروض الجديد يضغط على مباني الفئة ب القديمة. المالك الذي يضيف طبقة عنوان على مبناه يدافع عن قيمة أصله.</li>
+ </ol>
+</section>
+
+<section id="s4">
+ <h2><span class="n">04</span>النظام والترخيص</h2>
+ <p class="sub">ما تأكد من مصادر، وما يجب التحقق منه قبل توقيع أي عقد. لم نجد نصا رسميا واحدا ينظم المكاتب الافتراضية في السعودية، لذلك نبني على ممارسة السوق ونتحقق من كل نقطة رسميا.</p>
+ <div class="tbl"><table>
+  <tr><th>النقطة</th><th>الوضع</th></tr>
+  <tr><td>العنوان الوطني شرط لإصدار السجل التجاري، ويقبل مقرا افتراضيا لبعض الأنشطة كالتجارة الإلكترونية والاستشارات والتقنية</td><td class="ok">مصادر قانونية متعددة، غير رسمية</td></tr>
+  <tr><td>استخدام العنوان الافتراضي في السجل يحتاج عقدا موثقا في إيجار من المزوّد</td><td class="ok">ممارسة السوق، يؤكدها أكثر من مزود</td></tr>
+  <tr><td>مزودون محليون يوثقون عقد المكتب الافتراضي على مساحة صغيرة محددة بالمتر (مثال: 7 م² حدا أدنى في الرياض)</td><td class="ok">صفحة مزود منشورة</td></tr>
+  <tr><td><b>كم عقدا موثقا يمكن تسجيله على وحدة واحدة أو مركز أعمال واحد؟</b></td><td class="warn">السؤال الحاسم. يُسأل لإيجار ووزارة التجارة رسميا</td></tr>
+  <tr><td>ترخيص بلدي لنشاط مركز أعمال أو مساحة عمل مشتركة، واشتراطات المكاتب (المكتب في المساحة المفتوحة لا يقل عن 18 م²)</td><td class="warn">يُتحقق في منصة بلدي للنشاط الدقيق</td></tr>
+  <tr><td>تأجير المستأجر لغرفه لطرف آخر (الطبقة الثالثة)</td><td class="warn">يحتاج موافقة المالك المكتوبة، ومراجعة العقد الموحد</td></tr>
+  <tr><td>المستثمر الأجنبي: ترخيص وزارة الاستثمار يطلب مقرا</td><td class="warn">يُتحقق هل يُقبل المقر الافتراضي لكل نشاط</td></tr>
+  <tr><td>مكافحة التستر: لا نقبل أي منشأة دون التحقق من هويتها ونشاطها الفعلي</td><td class="ok">قاعدة تشغيل لدينا، غير قابلة للتفاوض</td></tr>
+ </table></div>
+ <h3>خطة التحقق في أسبوع</h3>
+ <ol class="steps">
+  <li>اتصال رسمي بمنصة إيجار وسؤال مكتوب عن توثيق عقود أعضاء متعددين داخل مركز أعمال مرخص.</li>
+  <li>سؤال وزارة التجارة والمركز السعودي للأعمال عن قبول العنوان لكل نشاط في قائمتنا.</li>
+  <li>طلب رأي محامٍ في صيغة العقد مع العضو (عقد خدمات مع مساحة محددة، أم عقد إيجار).</li>
+  <li>زيارة مشغل قائم في جدة كعميل، وتوثيق ما يقدمه وكيف يوثق عقده.</li>
+ </ol>
+</section>
+
+<section id="s5">
+ <h2><span class="n">05</span>ثلاثة نماذج تشغيل</h2>
+ <h3>أ · ركن العنوان <span class="tag">نبدأ به</span></h3>
+ <p>60 م² في ردهة مبنى مكاتب قائم ومؤجر: استقبال، غرفة بريد بصناديق مقفلة، غرفة اجتماعات واحدة، وركن انتظار. المالك يقدم المساحة، ومستثمر يمول التجهيز، وكُن تشغل وتبيع. المستأجرون الحاليون في المبنى يستفيدون من غرفة الاجتماعات، فيرتفع رضاهم وتطول عقودهم.</p>
+ <h3>ب · دور الأعمال الكامل</h3>
+ <p>400 م² في دور شاغر أو قديم: 10 مكاتب خاصة، 30 مقعدا مرنا، غرفتا اجتماعات، وطبقة عنوان لـ150 عضوا أو أكثر. لا ننتقل له إلا بعد ستة أشهر من أرقام الركن الأول.</p>
+ <h3>ج · نظام كُن للملاك</h3>
+ <p>المالك الذي يريد أن يشغل بنفسه يحصل على نظام تشغيل كامل باسمه: موقع حجز، ملف عضو، صندوق بريد رقمي، فوترة متكررة، توقيع إلكتروني، تقارير. هذا يتبع قاعدة كُن في بناء نظام تشغيل لكل قطاع، ويصبح منتجا قابلا للتوسع دون أن نملك أو نشغل كل موقع.</p>
+ <div class="tbl"><table>
+  <tr><th></th><th>أ · الركن</th><th>ب · الدور</th><th>ج · النظام</th></tr>
+  <tr><td>المساحة</td><td>60 م²</td><td>400 م²</td><td>لدى المالك</td></tr>
+  <tr><td>رأس المال</td><td class="num">≈145k</td><td class="num">≈630k</td><td>تكلفة بناء النظام مرة واحدة</td></tr>
+  <tr><td>مخاطرة المالك</td><td>شبه صفرية</td><td>متوسطة</td><td>منخفضة</td></tr>
+  <tr><td>دور كُن</td><td>تشغيل وبيع</td><td>تشغيل وبيع</td><td>ترخيص ودعم ونمو</td></tr>
+  <tr><td>متى</td><td>فبراير 2027</td><td>بعد 6 أشهر من البيانات</td><td>2028</td></tr>
+ </table></div>
+</section>
+
+<section id="s6">
+ <h2><span class="n">06</span>الأرقام · اقتصاديات الوحدة</h2>
+ <h3>الباقات المقترحة للعضو</h3>
+ <div class="tbl"><table>
+  <tr><th>الباقة</th><th>ما فيها</th><th class="num">شهريا (افتراض)</th></tr>
+  <tr><td>العنوان</td><td>عنوان وطني، عقد موثق، استقبال البريد ومسحه، ساعتان اجتماعات</td><td class="num">350</td></tr>
+  <tr><td>المكتب الافتراضي</td><td>ما سبق + رقم هاتف باسم المنشأة + رد على المكالمات + 5 ساعات</td><td class="num">550</td></tr>
+  <tr><td>الحضور</td><td>ما سبق + 4 أيام مكتب خاص شهريا + اسم على لوحة المبنى</td><td class="num">900</td></tr>
+ </table></div>
+ <p class="sub">متوسط الإيراد المفترض للعضو: 420 ريالا في الركن و450 في الدور، مع 10–12% إضافية من البريد المحول وساعات الاجتماعات الإضافية والخدمات المرتبطة. الأسعار النهائية تُختبر في أول 60 عضوا، وتُعرض بالسنة مع خصم.</p>
+
+ <h3>الركن عند النضج (الشهر 12)</h3>
+ <div class="tbl"><table>
+  <tr><th>البند</th><th class="num">شهريا</th></tr>
+  <tr><td>120 عضوا × 420</td><td class="num">50,400</td></tr>
+  <tr><td>خدمات إضافية 12%</td><td class="num">6,050</td></tr>
+  <tr><th>الإيراد</th><th class="num">56,450</th></tr>
+  <tr><td>موظفا استقبال بنظام نوبتين + جزء من مدير المواقع</td><td class="num">16,000</td></tr>
+  <tr><td>إنترنت وهاتف وبرامج</td><td class="num">2,500</td></tr>
+  <tr><td>رسوم توثيق إيجار (200 ريال سنويا لكل عقد)</td><td class="num">2,000</td></tr>
+  <tr><td>تسويق</td><td class="num">6,000</td></tr>
+  <tr><td>نظافة وكهرباء ومتفرقات</td><td class="num">4,000</td></tr>
+  <tr><th>التشغيل</th><th class="num">30,500</th></tr>
+  <tr><th>صافي التشغيل</th><th class="num">25,950</th></tr>
+ </table></div>
+
+ <h3>الدور الكامل عند النضج</h3>
+ <div class="tbl"><table>
+  <tr><th>البند</th><th class="num">شهريا</th></tr>
+  <tr><td>10 مكاتب خاصة × 4,500 × إشغال 80%</td><td class="num">36,000</td></tr>
+  <tr><td>30 مقعدا مرنا × 1,200 × إشغال 70%</td><td class="num">25,200</td></tr>
+  <tr><td>حجوزات اجتماعات خارجية</td><td class="num">10,000</td></tr>
+  <tr><td>150 عضوا افتراضيا × 450 + خدمات</td><td class="num">77,500</td></tr>
+  <tr><th>الإيراد</th><th class="num">148,700</th></tr>
+  <tr><th>التشغيل (فريق 4، خدمات، تسويق، رسوم)</th><th class="num">60,000</th></tr>
+  <tr><th>صافي التشغيل</th><th class="num">88,700</th></tr>
+ </table></div>
+ <p>للمقارنة: لو أُجّر نفس الدور تقليديا بسعر الفئة ب في جدة (960 ريالا للمتر) لكان دخل المالك نحو 384 ألف ريال سنويا. حصة المالك المقترحة من صافي التشغيل (40%) تعطيه نحو 426 ألفا، أي أكثر من الإيجار التقليدي، وهو ما زال يملك الطبقة الأولى من الإيجار في بقية المبنى.</p>
+</section>
+</main>
+
+<section id="calc" class="plate">
+ <div class="wrap">
+  <h2><span class="n">الحاسبة</span>جرّب الأرقام بنفسك</h2>
+  <p class="sub">كل الأرقام بالريال. الإيراد يتدرج من الصفر حتى يصل للهدف في الشهر الذي تحدده، ثم يثبت. الضغط يعني: الأعضاء والإشغال أقل 15%، والتكاليف أعلى 15%.</p>
+  <div class="seg" role="tablist"><button class="on" data-m="a">ركن العنوان</button><button data-m="b">دور الأعمال</button></div>
+  <div class="calc" id="inputs"></div>
+  <div class="res">
+   <div><span>الإيراد الشهري عند النضج</span><strong id="r_rev">–</strong></div>
+   <div><span>صافي التشغيل السنوي</span><strong id="r_noi">–</strong></div>
+   <div><span>نقطة التعادل (أعضاء افتراضيون)</span><strong id="r_be">–</strong></div>
+   <div><span>استرداد رأس المال</span><strong id="r_pb">–</strong></div>
+   <div><span>حصة المالك سنويا</span><strong id="r_own">–</strong></div>
+   <div><span>حصة المستثمر سنويا / عائده</span><strong id="r_inv">–</strong></div>
+   <div><span>حصة كُن سنويا</span><strong id="r_kon">–</strong></div>
+   <div class="stress"><span>صافي التشغيل تحت الضغط</span><strong id="r_st">–</strong></div>
+  </div>
+  <canvas id="cv" width="800" height="190" aria-label="منحنى النقد التراكمي للمستثمر"></canvas>
+  <p class="sub" style="font-size:13px">المنحنى: النقد التراكمي للمستثمر خلال 36 شهرا، يبدأ برأس المال سالبا.</p>
+ </div>
+</section>
+
+<main class="wrap">
+<section id="s7">
+ <h2><span class="n">07</span>من يربح · معيار القيمة في كُن</h2>
+ <div class="tbl"><table>
+  <tr><th>الطرف</th><th>ماذا يكسب</th><th>المؤشر</th></tr>
+  <tr><td>رائد الأعمال</td><td>سجل تجاري وعنوان محترم وعقد موثق بأقل من نصف سعر المشغل العالمي، ومكان يقابل فيه عميله</td><td>تكلفة الحضور النظامي سنويا، ووقت الإصدار</td></tr>
+  <tr><td>مالك المبنى</td><td>دخل ثان من نفس المبنى، وقيمة أعلى للأصل، ومستأجرون أكثر رضا</td><td>الدخل للمتر مقارنة بالإيجار التقليدي</td></tr>
+  <tr><td>المستثمر</td><td>عائد نقدي من تشغيل حقيقي برأس مال صغير لكل موقع، وتكرار سهل</td><td>مدة الاسترداد والعائد النقدي السنوي</td></tr>
+  <tr><td>المستأجرون الحاليون</td><td>غرفة اجتماعات واستقبال دون تكلفة إضافية في الركن</td><td>نسبة تجديد عقودهم</td></tr>
+  <tr><td>المجتمع والدولة</td><td>منشآت نظامية بعناوين حقيقية بدل عناوين وهمية، وتحقق من الهوية يدعم مكافحة التستر</td><td>نسبة الأعضاء الموثقين 100%</td></tr>
+  <tr><td>كُن</td><td>دخل متكرر، وباب يمر منه كل رائد أعمال جديد إلى بقية حلول كُن</td><td>الأعضاء الذين يشترون حلا آخر من كُن</td></tr>
+ </table></div>
+ <h3>البوابة الخماسية</h3>
+ <ul class="clean">
+  <li><b>نظامي:</b> مشروط بنتيجة أسبوع التحقق في الفصل الرابع.</li>
+  <li><b>مربح للجميع:</b> نعم في الحالة الأساسية، والجدول أعلاه يوضح.</li>
+  <li><b>يصمد تحت الضغط:</b> الركن يبقى موجبا تحت الضغط، والدور يبقى موجبا لكن الاسترداد يطول. جرّبها في الحاسبة.</li>
+  <li><b>له مخرج:</b> التجهيز بسيط وقابل للنقل، وعقد الإدارة بمدة تجربة 12 شهرا.</li>
+  <li><b>مرتبط بالصورة الكبيرة:</b> رؤية 2030 والتحول الرقمي للسجلات وتمكين المرأة (47% من السجلات الجديدة) ونمو التجارة الإلكترونية.</li>
+ </ul>
+</section>
+
+<section id="s8">
+ <h2><span class="n">08</span>الدخول للسوق</h2>
+ <h3>الجهة الأولى · الملاك</h3>
+ <ul class="clean">
+  <li><b>من:</b> عائلات وشركات تملك مباني مكاتب فئة ب في جدة (الروضة، الأندلس، طريق الأمير سلطان، الحمراء) فيها شغور أو مستأجرون صغار.</li>
+  <li><b>الرسالة:</b> مبناك مؤجر، ويمكن أن يؤجر مرة ثانية دون أن تخلي أحدا ودون أن تدفع ريالا.</li>
+  <li><b>العرض:</b> تجربة 12 شهرا، المالك يقدم 60 م²، كُن والمستثمر يتحملان التجهيز والتشغيل، والمالك يأخذ حصته من أول ريال صافٍ.</li>
+  <li><b>القناة:</b> شبكة كُن في العقار، ورادار كُن لقوائم المطورين والملاك، وغرفة جدة، ووسطاء التأجير التجاري.</li>
+ </ul>
+ <h3>الجهة الثانية · رواد الأعمال</h3>
+ <div class="tbl"><table>
+  <tr><th>الشريحة</th><th>لماذا يحتاجنا</th><th>القناة</th></tr>
+  <tr><td>أصحاب المتاجر الإلكترونية</td><td>سجل وعنوان دون محل</td><td>شراكات مع سلة وزد ومقدمي خدمات التجار</td></tr>
+  <tr><td>المستقلون والمستشارون</td><td>تحويل العمل الحر إلى منشأة نظامية</td><td>محركات البحث «مكتب افتراضي جدة»، لينكدإن</td></tr>
+  <tr><td>رائدات الأعمال من المنزل</td><td>عنوان مهني لا يكشف المنزل، ومكان آمن للقاء العملاء</td><td>فريق كُن النسائي، مجتمعات رائدات الأعمال</td></tr>
+  <tr><td>الشركات الخليجية والأجنبية الداخلة</td><td>حضور في جدة قبل افتتاح مكتب كامل</td><td>مكاتب تأسيس الشركات، وزارة الاستثمار، عرض المستثمرين في كُن</td></tr>
+  <tr><td>المقاولون ومقدمو الخدمات للحكومة</td><td>عنوان في مدينة جديدة لعقود ومنافسات</td><td>منصة اعتماد، المكاتب المحاسبية</td></tr>
+  <tr><td>الفروع والعلامات من مدن أخرى</td><td>عنوان فرع في جدة ومكة والمدينة</td><td>البيع المباشر</td></tr>
+ </table></div>
+ <h3>محرك الإحالة</h3>
+ <p>أكبر مصدر للعضو الجديد هو من يصدر السجل له: المكاتب المحاسبية ومكاتب خدمات الأعمال والمحامون. نعطيهم برنامج إحالة متكرر وصفحة حجز باسمهم، فيصبح «مقر كُن» الخطوة التالية الطبيعية بعد إصدار كل سجل يتعاملون معه.</p>
+ <h3>أول 90 يوما</h3>
+ <ol class="steps">
+  <li><b>الأسبوع 1–2 (يناير 2027):</b> أسبوع التحقق النظامي، واختيار الاسم، وصيغة عقد العضو مع المحامي.</li>
+  <li><b>الأسبوع 2–4:</b> 15 لقاء مع ملاك من قائمة الرادار، وتوقيع مالك واحد ومستثمر واحد.</li>
+  <li><b>الأسبوع 3–6:</b> تجهيز الركن، وإطلاق صفحة الحجز، وبدء بيع العضويات المسبقة بخصم المؤسسين لأول 40 عضوا.</li>
+  <li><b>الأسبوع 6–8:</b> 10 شراكات إحالة مع مكاتب محاسبة وخدمات أعمال.</li>
+  <li><b>الأسبوع 8–12:</b> الافتتاح، والهدف 50 عضوا مدفوعا بنهاية الشهر الثالث.</li>
+ </ol>
+</section>
+
+<section id="s9">
+ <h2><span class="n">09</span>خطة النمو 2027–2029</h2>
+ <div class="tbl"><table>
+  <tr><th>المرحلة</th><th>ماذا نبني</th><th>بوابة الانتقال</th></tr>
+  <tr><td>1 · الإثبات (فبراير–يوليو 2027)</td><td>ركن واحد في جدة</td><td>100 عضو، تجديد 85%، صافي تشغيل موجب 3 أشهر متتالية</td></tr>
+  <tr><td>2 · التكرار (أغسطس–ديسمبر 2027)</td><td>ركنان إضافيان في جدة + أول دور كامل</td><td>كل ركن جديد يتعادل في أقل من 6 أشهر</td></tr>
+  <tr><td>3 · المدن المقدسة (2028)</td><td>مكة والمدينة: شركات العمرة والضيافة والتجارة، والمستثمر الأجنبي بعد نظام التملك الجديد</td><td>6 مواقع، 1,000 عضو</td></tr>
+  <tr><td>4 · المنصة (2028–2029)</td><td>نظام كُن للملاك يُرخّص، والرياض عبر ملاك المباني المتأثرة بالشغور</td><td>12 موقعا، 2,400 عضو، 30% من الأعضاء يشترون حلا آخر من كُن</td></tr>
+ </table></div>
+ <h3>المؤشرات التي نتابعها أسبوعيا</h3>
+ <ul class="clean">
+  <li>أعضاء جدد، ومصدر كل عضو، وتكلفة اكتسابه.</li>
+  <li>نسبة التجديد الشهرية والسنوية (الهدف أعلى من 85%).</li>
+  <li>إشغال غرفة الاجتماعات بالساعة، وساعات الذروة.</li>
+  <li>الدخل لكل متر مقارنة بإيجار الفئة ب.</li>
+  <li>رضا العضو بعد أول زيارة وبعد 90 يوما.</li>
+  <li>نسبة الأعضاء الذين اشتروا حلا آخر من كُن.</li>
+ </ul>
+</section>
+
+<section id="s10">
+ <h2><span class="n">10</span>كيف يشبك مع بقية كُن</h2>
+ <ul class="clean">
+  <li><b>توقيع كُن:</b> عقد العضو يوقع إلكترونيا في دقائق، مع تحقق من الهوية.</li>
+  <li><b>DigetPay:</b> الاشتراكات المتكررة والتحصيل وتقسيم الحصص بين المالك والمستثمر وكُن آليا.</li>
+  <li><b>مرسم كُن ودليل كُن:</b> كل عضو جديد يحتاج هوية وموقعا ومحتوى. نعرض عليه ما يحتاجه فعلا، لا كل شيء.</li>
+  <li><b>حلقة:</b> مجتمع أعضاء «مقر كُن» ودوراته ولقاءاته الشهرية، وهو ما يرفع التجديد.</li>
+  <li><b>رادار كُن وشبكة العقار:</b> قوائم الملاك والمباني ذات الشغور، وعمارة الضيوف للمباني غير المباعة.</li>
+  <li><b>عرض المستثمرين وحصانة كُن:</b> كل موقع جديد فرصة استثمار صغيرة تُقيّم بحصانة كُن قبل عرضها.</li>
+  <li><b>أكاديمية كُن:</b> تدريب موظفي الاستقبال على تجربة عضو هادئة وراقية.</li>
+ </ul>
+</section>
+
+<section id="s11">
+ <h2><span class="n">11</span>المخاطر وكيف نتعامل معها</h2>
+ <div class="tbl"><table>
+  <tr><th>الخطر</th><th>الأثر</th><th>الرد</th></tr>
+  <tr><td>قيد على عدد العقود الموثقة لكل وحدة</td><td>يحدد سقف الأعضاء لكل موقع</td><td>أسبوع التحقق قبل أي التزام، والبديل تخصيص مساحات صغيرة محددة أو ترخيص مركز أعمال</td></tr>
+  <tr><td>استمرار تراجع إصدار السجلات</td><td>نمو أبطأ</td><td>نموذج الركن قليل التكلفة، والتركيز على الشركات الداخلة والفروع لا على المبتدئين فقط</td></tr>
+  <tr><td>حرب أسعار مع العناوين الرخيصة</td><td>ضغط على السعر</td><td>لا ننافس على السعر بل على الثقة: مبنى حقيقي، استقبال حقيقي، عقد سليم</td></tr>
+  <tr><td>عضو يستخدم العنوان لنشاط مخالف أو تستر</td><td>سمعة ومسؤولية</td><td>تحقق كامل من الهوية والنشاط، وحق إنهاء فوري في العقد</td></tr>
+  <tr><td>المالك يكرر الفكرة وحده بعد سنة</td><td>خسارة الموقع</td><td>عقد إدارة 3 سنوات بعد التجربة، والنظام والأعضاء والعلامة لدى كُن</td></tr>
+  <tr><td>إلغاء العضويات بعد إصدار السجل</td><td>تسرب</td><td>عقد سنوي بخصم، وقيمة متجددة: بريد، اجتماعات، مجتمع، فرص</td></tr>
+ </table></div>
+</section>
+
+<section id="s12">
+ <h2><span class="n">12</span>قرارات تحتاج خالد</h2>
+ <ol class="steps">
+  <li>الموافقة على البدء بركن العنوان في جدة قبل الدور الكامل.</li>
+  <li>اسم العلامة (مقر كُن اسم عمل).</li>
+  <li>اقتسام صافي التشغيل المقترح: المالك 35–40%، المستثمر 35–40%، كُن 25%، أو صيغة أخرى.</li>
+  <li>أول ثلاثة ملاك أو مبانٍ نعرض عليهم، من شبكتك أو من الرادار.</li>
+  <li>المحامي الذي يراجع صيغة عقد العضو وأسئلة إيجار.</li>
+ </ol>
+</section>
+</main>
+
+<footer class="wrap">
+ المصادر: <a href="https://www.argaam.com/ar/article/articledetail/id/1895271">أرقام الربع الأول</a> · <a href="https://www.spa.gov.sa/N2630754">واس الربع الثاني</a> · <a href="https://www.alwatan.com.sa/article/1182991">الوطن</a> · <a href="https://www.argaam.com/ar/article/articledetail/id/1944000">أرقام الربع الثالث</a> · <a href="https://www.satestate.com/insights/office-leasing-jeddah">SAT، إيجارات جدة عن JLL</a> · <a href="https://argaam.com/en/article/articledetail/id/1959181">JLL الرياض الربع الثالث</a> · <a href="https://www.servcorp.com.sa/en/virtual-offices/prices-locations/saudi-arabia/">أسعار سيرفكورب</a> · <a href="https://enterprisehub.sa/blog/virtual-office-price-in-saudi-arabia-the-2026-comprehensive-cost-guide/">دليل أسعار Enterprise Hub</a> · <a href="https://superoffice.sa/en/services/virtual-office">SuperOffice الرياض</a> · <a href="https://www.ejar.sa/ar/help/user-manual/236009">إيجار، العقد التجاري</a> · <a href="https://istitlaa.ncc.gov.sa/ar/Municipality/momra/Office/Pages/default.aspx">اشتراطات المكاتب</a>
+ <br><br>وثيقة داخلية لفريق كُن. الأرقام افتراضات للتخطيط وليست وعودا.
+</footer>
+
+<script>
+const M={
+ a:{label:'ركن العنوان',f:[
+  ['mem','الأعضاء الافتراضيون عند النضج',20,400,5,120],
+  ['price','متوسط الاشتراك الشهري',250,900,10,420],
+  ['add','خدمات إضافية %',0,30,1,12],
+  ['opex','التشغيل الشهري',10000,80000,500,30500],
+  ['capex','رأس المال',50000,400000,5000,145000],
+  ['ramp','شهر الوصول للنضج',3,24,1,12],
+  ['own','حصة المالك %',10,60,1,35],
+  ['inv','حصة المستثمر %',10,60,1,40]],phys:false},
+ b:{label:'دور الأعمال',f:[
+  ['mem','الأعضاء الافتراضيون عند النضج',20,600,5,150],
+  ['price','متوسط الاشتراك الشهري',250,900,10,450],
+  ['add','خدمات إضافية %',0,30,1,15],
+  ['offices','عدد المكاتب الخاصة',0,30,1,10],
+  ['oprice','سعر المكتب الخاص شهريا',2000,9000,100,4500],
+  ['desks','عدد المقاعد المرنة',0,80,1,30],
+  ['dprice','سعر المقعد شهريا',500,2500,50,1200],
+  ['occ','الإشغال الفعلي %',30,100,1,75],
+  ['meet','حجوزات اجتماعات خارجية شهريا',0,40000,500,10000],
+  ['opex','التشغيل الشهري',20000,150000,1000,60000],
+  ['capex','رأس المال',200000,1500000,10000,630000],
+  ['ramp','شهر الوصول للنضج',3,24,1,12],
+  ['own','حصة المالك %',10,60,1,40],
+  ['inv','حصة المستثمر %',10,60,1,35]],phys:true}
+};
+let mode='a',v={};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function build(){
+ const box=document.getElementById('inputs');box.innerHTML='';v={};
+ M[mode].f.forEach(([k,l,mn,mx,st,d])=>{v[k]=d;
+  const r=document.createElement('div');r.className='row';
+  r.innerHTML=`<label for="i_${k}">${l}</label><output id="o_${k}">${fmt(d)}</output><input type="range" id="i_${k}" min="${mn}" max="${mx}" step="${st}" value="${d}">`;
+  box.appendChild(r);
+  r.querySelector('input').addEventListener('input',e=>{v[k]=+e.target.value;document.getElementById('o_'+k).textContent=fmt(v[k]);calc()});
+ });calc();
+}
+function revAt(f,s){ // s stress factor 1 or .85
+ const virt=v.mem*f*s*v.price*(1+v.add/100);
+ let phys=0;
+ if(M[mode].phys){const o=Math.min(100,v.occ*s)/100;phys=(v.offices*v.oprice+v.desks*v.dprice)*o*Math.min(1,f*1.2)+v.meet*f*s}
+ return virt+phys;
+}
+function calc(){
+ const rev=revAt(1,1),noi=(rev-v.opex)*12;
+ const stress=(revAt(1,.85)-v.opex*1.15)*12;
+ const perMem=v.price*(1+v.add/100);
+ let fixedNet=v.opex; if(M[mode].phys){fixedNet-= (v.offices*v.oprice+v.desks*v.dprice)*v.occ/100+v.meet}
+ const be=Math.max(0,Math.ceil(fixedNet/perMem));
+ const kon=Math.max(0,100-v.own-v.inv);
+ const own=Math.max(0,noi)*v.own/100,inv=Math.max(0,noi)*v.inv/100,ko=Math.max(0,noi)*kon/100;
+ // cash curve
+ let cum=-v.capex,pb=null,pts=[cum];
+ for(let m=1;m<=36;m++){const f=Math.min(1,m/v.ramp);const n=revAt(f,1)-v.opex;cum+=Math.max(0,n)*v.inv/100;pts.push(cum);if(pb===null&&cum>=0)pb=m}
+ set('r_rev',fmt(rev));set('r_noi',fmt(noi));set('r_be',be===0?'المكاتب تغطي التشغيل':(be>v.mem?fmt(be)+' ⚠':fmt(be)));
+ set('r_pb',pb?pb+' شهرا':'أكثر من 36 شهرا');
+ set('r_own',fmt(own));set('r_inv',fmt(inv)+' / '+(v.capex?Math.round(inv/v.capex*100):0)+'%');set('r_kon',fmt(ko)+' ('+kon+'%)');
+ set('r_st',fmt(stress));draw(pts);
+}
+function set(id,t){document.getElementById(id).textContent=t}
+function draw(p){
+ const c=document.getElementById('cv'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+ const mn=Math.min(...p,0),mx=Math.max(...p,0),pad=14,sy=y=>H-pad-(y-mn)/(mx-mn||1)*(H-2*pad),sx=i=>W-pad-i/(p.length-1)*(W-2*pad);
+ x.strokeStyle='rgba(244,239,228,.3)';x.lineWidth=1;x.beginPath();x.moveTo(pad,sy(0));x.lineTo(W-pad,sy(0));x.stroke();
+ x.strokeStyle='#e3a27b';x.lineWidth=2.5;x.beginPath();p.forEach((y,i)=>i?x.lineTo(sx(i),sy(y)):x.moveTo(sx(i),sy(y)));x.stroke();
+ x.fillStyle='rgba(244,239,228,.6)';x.font='13px IBM Plex Sans Arabic';x.fillText('الشهر 36',pad,H-2);x.textAlign='right';x.fillText('اليوم',W-pad,H-2);x.textAlign='left';
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(z=>z.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;build()});
+build();
+</script>
+</body>
+</html>
