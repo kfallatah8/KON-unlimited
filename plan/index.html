@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1817">
+<title>ختم كُن · منظومة التقييم والتكريم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1817; --deep:#0e2221; --panel:#122b2a; --line:#244644; --line2:#1b3735;
+  --teal:#2c716c; --ivory:#ece4d3; --muted:#a3b3ad; --brass:#b5955c; --brass2:#d2b679; --red:#b4644e;
+  --w:min(1060px,92vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--ivory);font:400 16.5px/1.9 "IBM Plex Sans Arabic",system-ui,sans-serif}
+a{color:var(--brass2)}
+.wrap{width:var(--w);margin-inline:auto}
+h1,h2,h3,h4{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.4}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:.5rem}
+h3{font-size:1.13rem;margin-bottom:.25rem}
+.muted{color:var(--muted)}
+.kicker{display:block;font-size:.76rem;letter-spacing:.14em;color:var(--brass);margin-bottom:.6rem}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}
+section{padding:4.5rem 0;border-top:1px solid var(--line2)}
+.note{font-size:.84rem;color:var(--muted);border-inline-start:2px solid var(--brass);padding-inline-start:.8rem;margin-top:1rem}
+
+/* hero */
+header.hero{min-height:92svh;display:flex;align-items:center;position:relative;overflow:hidden}
+header.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 70% 30%,#16403d55,transparent 60%),radial-gradient(700px 400px at 10% 90%,#b5955c14,transparent 60%)}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.3rem,8vw,4.6rem);font-weight:700;letter-spacing:-.01em}
+.hero h1 small{display:block;font-family:"IBM Plex Sans Arabic";font-weight:300;font-size:clamp(1rem,2.6vw,1.3rem);color:var(--muted);margin-top:.6rem;letter-spacing:0}
+.hero .thesis{margin-top:2rem;max-width:58ch;font-size:1.1rem}
+.badge-internal{display:inline-block;border:1px solid var(--line);color:var(--muted);font-size:.74rem;padding:.2rem .7rem;border-radius:2px;margin-bottom:1.6rem}
+.mark{width:92px;height:92px;margin-bottom:1.8rem}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:#0a1817ee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+nav.toc .wrap{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;padding:.55rem 0}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.86rem;padding:.35rem .75rem;border-radius:2px}
+nav.toc a:hover,nav.toc a.on{color:var(--ivory);background:var(--panel)}
+
+/* grids & cards */
+.grid{display:grid;gap:1px;background:var(--line2);border:1px solid var(--line2);margin-top:2rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.cell{background:var(--ink);padding:1.4rem 1.3rem}
+.cell .n{font-family:"Noto Naskh Arabic";color:var(--brass);font-size:.9rem;display:block;margin-bottom:.3rem}
+.cell p{color:var(--muted);font-size:.95rem}
+.cell .tag{display:inline-block;font-size:.72rem;color:var(--brass2);border:1px solid var(--line);padding:0 .5rem;margin-top:.6rem}
+
+/* pipeline */
+.pipe{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem}
+.agent{border:1px solid var(--line);padding:1rem;background:var(--deep);position:relative;transition:border-color .4s,background .4s}
+.agent .i{font-size:.72rem;color:var(--brass)}
+.agent h4{font-size:1.02rem;margin:.15rem 0}
+.agent p{font-size:.86rem;color:var(--muted);line-height:1.7}
+.agent.live{border-color:var(--brass);background:#1a3433}
+.agent.done{border-color:var(--teal)}
+.agent .h{position:absolute;top:.7rem;left:.8rem;font-size:.66rem;color:var(--muted)}
+.agent.human .h{color:var(--brass2)}
+.console{margin-top:1rem;border:1px solid var(--line);background:#071211;font:400 .84rem/1.8 "IBM Plex Sans Arabic";padding:1rem;min-height:170px;max-height:260px;overflow:auto;color:var(--muted)}
+.console b{color:var(--ivory);font-weight:500}
+.btn{text-decoration:none;display:inline-block;font:500 .95rem "IBM Plex Sans Arabic";background:var(--brass);color:#14110a;border:0;padding:.7rem 1.4rem;border-radius:2px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ivory);border:1px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:1.6rem;font-size:.93rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line2);padding:.75rem .5rem;text-align:start;vertical-align:top}
+.tbl th{color:var(--brass);font-weight:500;font-size:.8rem}
+.tbl td.w{color:var(--brass2);font-family:"Noto Naskh Arabic";white-space:nowrap}
+.tbl td .muted{font-size:.85rem}
+.scroll{overflow-x:auto}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem;margin-top:2rem}
+.tier{border:1px solid var(--line);padding:1.3rem 1rem;text-align:center;background:var(--deep)}
+.tier svg{width:96px;height:96px;margin:0 auto .6rem;display:block}
+.tier h3{font-size:1.15rem}
+.tier .sc{font-size:.8rem;color:var(--brass)}
+.tier p{font-size:.86rem;color:var(--muted);margin-top:.4rem;line-height:1.7}
+.tier.legacy{border-color:var(--brass)}
+
+/* tools */
+.tool{border:1px solid var(--line);background:var(--deep);padding:1.4rem;margin-top:2rem}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.8rem 0 .3rem}
+input,select{width:100%;font:400 1rem "IBM Plex Sans Arabic";background:var(--ink);color:var(--ivory);border:1px solid var(--line);padding:.6rem .7rem;border-radius:2px}
+.seg{display:flex;border:1px solid var(--line);width:max-content;max-width:100%}
+.seg button{font:400 .9rem "IBM Plex Sans Arabic";background:transparent;border:0;color:var(--muted);padding:.5rem 1rem;cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--ivory)}
+.q{border-bottom:1px solid var(--line2);padding:.9rem 0}
+.q .lens{font-size:.72rem;color:var(--brass)}
+.q p{font-size:.97rem;margin:.15rem 0 .5rem}
+.opts{display:flex;gap:.35rem;flex-wrap:wrap}
+.opts button{font:400 .82rem "IBM Plex Sans Arabic";background:var(--ink);border:1px solid var(--line);color:var(--muted);padding:.35rem .7rem;cursor:pointer;border-radius:2px}
+.opts button.on{border-color:var(--brass);color:var(--ivory);background:#1f3a38}
+.result{margin-top:1.6rem;display:none}
+.result.show{display:block}
+.score{font-family:"Noto Naskh Arabic";font-size:3.2rem;color:var(--brass2);line-height:1}
+.bars{margin-top:1rem}
+.bar{display:grid;grid-template-columns:130px 1fr 44px;gap:.6rem;align-items:center;font-size:.85rem;margin:.35rem 0}
+.bar i{display:block;height:6px;background:var(--line2);position:relative}
+.bar i b{position:absolute;inset-block:0;inset-inline-start:0;background:var(--brass)}
+.gaps li{margin:.5rem 0;color:var(--muted);font-size:.93rem;list-style:none;border-inline-start:2px solid var(--red);padding-inline-start:.7rem}
+.gaps li b{color:var(--ivory);font-weight:500}
+
+/* certificate */
+.certwrap{margin-top:1.4rem;background:#071211;border:1px solid var(--line);padding:1rem;display:flex;justify-content:center}
+.certwrap svg{width:100%;max-width:900px;height:auto;display:block;box-shadow:0 20px 60px #0008}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 1rem}
+
+/* horizons */
+.hz{margin-top:2rem;border-inline-start:1px solid var(--line);padding-inline-start:1.4rem}
+.hz .step{position:relative;padding:0 0 2rem}
+.hz .step:before{content:"";position:absolute;inset-inline-start:calc(-1.4rem - 5px);top:.55rem;width:9px;height:9px;background:var(--brass);transform:rotate(45deg)}
+.hz .t{font-size:.78rem;color:var(--brass)}
+.hz ul{margin-top:.4rem;padding-inline-start:1.1rem;color:var(--muted);font-size:.94rem}
+.hz li{margin:.2rem 0}
+
+.devil .cell{border-top:2px solid var(--red)}
+.dec li{margin:.55rem 0;color:var(--muted)}
+.dec li b{color:var(--ivory);font-weight:500}
+footer{padding:3rem 0 4rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line2)}
+
+/* hero v2 */
+header.hero{min-height:100svh;padding:6rem 0 4rem;background:radial-gradient(120% 90% at 30% 40%,#123230 0%,#0a1817 55%,#070f0f 100%)}
+header.hero:before{display:none}
+.lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 420px at var(--lx,28%) var(--ly,38%),#d2b6791a,transparent 70%);transition:background .2s}
+.herogrid{display:grid;grid-template-columns:1.618fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3rem,10vw,6.2rem);line-height:1.1;font-weight:700;color:#efe6d2}
+.hero .sub{font-size:clamp(1.02rem,2.4vw,1.22rem);color:var(--muted);margin-top:.9rem;max-width:40ch;font-weight:300}
+.thesis{margin-top:2.4rem;border-inline-start:1px solid var(--brass);padding-inline-start:1.2rem}
+.thesis p{font-size:1.12rem;line-height:2.1}
+.thesis p.em{font-family:"Noto Naskh Arabic";font-size:1.5rem;color:var(--brass2);margin:.3rem 0}
+.thesis p.muted{font-size:.92rem;margin-top:.6rem}
+.heroseal svg{width:100%;max-width:400px;height:auto;display:block;margin-inline:auto;filter:drop-shadow(0 30px 50px #0009)}
+.scrollhint{position:absolute;bottom:1.4rem;inset-inline:0;text-align:center;font-size:.74rem;color:#6f8580;letter-spacing:.04em}
+@media (max-width:820px){.herogrid{grid-template-columns:1fr;gap:2rem}.heroseal{order:-1}.heroseal svg{max-width:220px}header.hero{padding-top:3.5rem}}
+section{position:relative}
+section .kicker{font-family:"Noto Naskh Arabic";font-size:.9rem;letter-spacing:.02em}
+
+
+.words{margin-top:2rem;display:grid;gap:1.2rem}
+.word{border:1px solid var(--line);background:linear-gradient(180deg,#0f2423,#0b1a19);display:grid;grid-template-columns:220px 1fr;gap:0}
+.word .meta{padding:1.4rem 1.2rem;border-inline-end:1px solid var(--line2)}
+.word .meta .n{font-family:"Noto Naskh Arabic";color:var(--brass);font-size:.82rem}
+.word .meta h3{margin:.2rem 0 .4rem}
+.word .meta .who{font-size:.8rem;color:var(--muted)}
+.word .body{padding:1.5rem 1.6rem}
+.word blockquote{font-family:"Noto Naskh Arabic";font-size:1.08rem;line-height:2.15;color:#efe6d2;white-space:pre-line}
+.word .why{margin-top:1rem;font-size:.86rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.8rem}
+.word .why b{color:var(--brass2);font-weight:500}
+.copy{font:400 .78rem "IBM Plex Sans Arabic";background:transparent;border:1px solid var(--line);color:var(--muted);padding:.25rem .7rem;margin-top:.8rem;cursor:pointer;border-radius:2px}
+.copy.ok{color:var(--brass2);border-color:var(--brass)}
+@media (max-width:720px){.word{grid-template-columns:1fr}.word .meta{border-inline-end:0;border-bottom:1px solid var(--line2)}}
+
+@media (max-width:560px){
+  section{padding:3.4rem 0}
+  .bar{grid-template-columns:96px 1fr 38px}
+  .cell{padding:1.15rem 1rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="lamp" aria-hidden="true"></div>
+  <div class="wrap herogrid">
+    <div class="herotext">
+      <span class="badge-internal">وثيقة داخلية لفريق كُن · مسودة أولى · ديسمبر ٢٠٢٦</span>
+      <h1>ختم كُن</h1>
+      <p class="sub">منظومة تقيس الأثر الحقيقي للشركات والجهات الحكومية وتمنح من يستحق ختما يبقى</p>
+      <div class="thesis">
+        <p>في كل سوق أسماء يعرفها الناس دون أن يسألوا</p>
+        <p>لكن هذه المعرفة لا تكتب في أي مكان</p>
+        <p class="em">ختم كُن يكتبها</p>
+        <p class="muted">يمنح ولا يطلب · يستحق ولا يشترى · ويسحب إذا تغير الحال</p>
+      </div>
+      <div class="row"><a class="btn" href="#agents">كيف تعمل المنظومة</a><a class="btn ghost" href="#words">الكلمات الجاهزة</a></div>
+    </div>
+    <div class="heroseal" id="heroSeal" aria-hidden="true"></div>
+  </div>
+  <div class="scrollhint" aria-hidden="true">٧٢٦ سنة عمر أقدم ختم للذهب لا يزال يستخدم في لندن</div>
+</header>
+
+<nav class="toc" aria-label="أقسام">
+  <div class="wrap">
+    <a href="#idea">الفكرة</a><a href="#agents">الوكلاء</a><a href="#index">المؤشر</a><a href="#tiers">المراتب</a><a href="#rate">قيم</a><a href="#cert">الشهادة</a><a href="#gift">الهدية والمراسم</a><a href="#words">الكلمات</a><a href="#gov">الجهات الحكومية</a><a href="#strategy">الاستراتيجية</a><a href="#frames">الأطر</a><a href="#marketing">التسويق</a><a href="#model">النموذج</a><a href="#law">النظام</a><a href="#devil">محامي الشيطان</a><a href="#next">القرارات</a>
+  </div>
+</nav>
+
+<!-- IDEA -->
+<section id="idea"><div class="wrap">
+  <span class="kicker">١ · الفكرة</span>
+  <h2>المكانة لا تعلن · يمنحها طرف يثق به الناس</h2>
+  <p class="lead">الجائزة التي تباع تنسى في سنتها الثانية · والختم الذي يستحق يكبر كل سنة · ميشلان بدأت دليلا مجانيا لسائقي السيارات من شركة إطارات وصارت أهم ختم في المطاعم لأن مفتشيها مجهولون ولا يدفع لها شيء</p>
+  <div class="grid g3">
+    <div class="cell"><span class="n">ما هو</span><h3>ختم مستقل بمؤشر علني</h3><p>منظومة وكلاء ذكية ترصد وتختبر وتقيس كل شركة أو جهة بمعايير منشورة · ثم مجلس بشري يقرر · ثم ختم وشهادة يمكن التحقق منها في أي لحظة</p></div>
+    <div class="cell"><span class="n">لماذا كُن</span><h3>يخدم كل ما بنيناه</h3><p>الختم يفتح باب كل جهة بلا عرض بيع · من يكرم يريد أن يحافظ على مرتبته · ومن لم يصل يريد أن يعرف الطريق · والطريق هو خدمات كُن</p></div>
+    <div class="cell"><span class="n">القاعدة الذهبية</span><h3>الختم لا يباع أبدا</h3><p>التقييم مجاني وغير مطلوب · الدخل يأتي من التقرير الخاص ومسار التطوير والشراكات والبيانات · وبين فريق التقييم وفريق المبيعات جدار لا يخترق</p></div>
+  </div>
+  <p class="note">الاسم مقترح · بدائل: «وسام كُن» · «مقام كُن» · «صفوة كُن» · اخترنا «ختم» لأنه هادئ وقديم ومفهوم لكل الناس ولا يدعي أنه «اعتماد» أو «شهادة مطابقة» وهما مصطلحان منظمان نظاما</p>
+</div></section>
+
+<!-- AGENTS -->
+<section id="agents"><div class="wrap">
+  <span class="kicker">٢ · المنظومة الذكية</span>
+  <h2>عشرة وكلاء · ودورة واحدة لا تتوقف</h2>
+  <p class="lead">الآلة ترى أكثر مما يرى أي فريق · لكن الحكم يبقى للإنسان · لا يصدر ختم واحد من آلة</p>
+  <div class="pipe" id="pipe"></div>
+  <div class="row"><button class="btn" id="runPipe">شغل دورة تجريبية</button><span class="muted" style="font-size:.85rem">مثال على جهة وهمية · البيانات للعرض فقط</span></div>
+  <div class="console" id="console" aria-live="polite">جاهز</div>
+  <div class="grid g2" style="margin-top:2rem">
+    <div class="cell"><span class="n">التقنية المقترحة</span><p>وكلاء على Vercel Workflows مع AI Gateway · قاعدة Supabase للجهات والأدلة والمراتب · Google Places وسجلات وزارة التجارة واعتماد ومواقع الجهات مصادر للرصد · «توقيع كُن» لختم الشهادة رقميا وصفحة تحقق علنية · كل ما سبق نملكه أو نستخدمه اليوم</p></div>
+    <div class="cell"><span class="n">قاعدة الدليل</span><p>لا تحسب أي نقطة بلا دليل محفوظ من مصدرين على الأقل مع تاريخ ورابط أو صورة · نفس قاعدة التحقق التي اعتمدناها لقوائم العملاء · ما لم يعثر عليه يكتب «غير موجود» ولا يستنتج</p></div>
+  </div>
+</div></section>
+
+<!-- INDEX -->
+<section id="index"><div class="wrap">
+  <span class="kicker">٣ · مؤشر ختم كُن</span>
+  <h2>ثماني عدسات · ألف نقطة</h2>
+  <p class="lead">المؤشر يقيس ما يعيشه العميل والمستفيد فعلا لا ما تقوله الجهة عن نفسها · وسلوك المستهلك ورضاه في قلب كل عدسة</p>
+  <div class="scroll"><table class="tbl" id="lensTable">
+    <thead><tr><th>العدسة</th><th>الوزن</th><th>ماذا تقيس في الشركات</th><th>ماذا تقيس في الجهات الحكومية</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note">مثال على عمق القراءة: التقييم السلبي في خرائط قوقل غالبا يعني أن العميل حاول الوصول للاستقبال أو الهاتف أو البريد وفشل قبل أن يكتب · لذلك عدسة «الوصول» تختبر بمكالمات ورسائل حقيقية لا بقراءة الموقع فقط</p>
+</div></section>
+
+<!-- TIERS -->
+<section id="tiers"><div class="wrap">
+  <span class="kicker">٤ · المراتب</span>
+  <h2>خمس مراتب · وحرف لكل سنة</h2>
+  <p class="lead">على طريقة أختام الذهب القديمة · كل ختم يحمل حرف السنة · «أ» لسنة ٢٠٢٧ ثم «ب» وهكذا · فيصبح عمر المرتبة جزءا من قيمتها</p>
+  <div class="tiers" id="tiersBox"></div>
+  <p class="note">الندرة مقصودة · مرتبة «صفوة» لا تتجاوز ثمانية في كل قطاع في كل مدينة في السنة · و«إرث» لا تتجاوز ثمانية في المملكة في السنة · الندرة هي ما يصنع القيمة</p>
+</div></section>
+
+<!-- RATE -->
+<section id="rate"><div class="wrap">
+  <span class="kicker">٥ · أداة التقييم</span>
+  <h2>قيم جهة الآن</h2>
+  <p class="lead">نسخة مختصرة من المؤشر · ستة عشر سؤالا · تعطي الدرجة والمرتبة المتوقعة وأهم ثلاث فجوات · للاستخدام الداخلي في الاجتماعات والقراءات الأولى</p>
+  <div class="tool">
+    <div class="seg" id="typeSeg" role="tablist"><button class="on" data-t="biz">شركة أو منشأة</button><button data-t="gov">جهة حكومية</button></div>
+    <label for="entName">اسم الجهة</label>
+    <input id="entName" placeholder="مثال: مطعم على البحر في جدة">
+    <div id="qs"></div>
+    <div class="row"><button class="btn" id="calc">احسب النتيجة</button><button class="btn ghost" id="reset">ابدأ من جديد</button></div>
+    <div class="result" id="result">
+      <div class="row" style="align-items:flex-end;gap:1.4rem">
+        <div><div class="muted" style="font-size:.8rem">الدرجة من ١٠٠٠</div><div class="score" id="sc">0</div></div>
+        <div><div class="muted" style="font-size:.8rem">المرتبة المتوقعة</div><div id="tierOut" style="font-family:'Noto Naskh Arabic';font-size:1.5rem"></div></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <h3 style="margin-top:1.4rem">أهم ثلاث فجوات · وما يقابلها من كُن</h3>
+      <ul class="gaps" id="gaps"></ul>
+      <div class="row"><button class="btn ghost" id="toCert">انقل النتيجة إلى الشهادة</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CERT -->
+<section id="cert"><div class="wrap">
+  <span class="kicker">٦ · الشهادة</span>
+  <h2>تبدو عادية من بعيد · ومن قريب تشعر بها</h2>
+  <p class="lead">ورق قطني ثقيل · إطار نحاسي رفيع · لا ذهب لامع ولا أشرطة · الختم محفور بارزا بلا حبر · ورمز تحقق يفتح صفحة علنية تثبت المرتبة وتاريخها ويمكن سحبها لو تراجعت الجهة</p>
+  <div class="tool">
+    <div class="formgrid">
+      <div><label for="cName">اسم الجهة</label><input id="cName" value="اسم الجهة هنا"></div>
+      <div><label for="cSector">القطاع والمدينة</label><input id="cSector" value="الضيافة · جدة"></div>
+      <div><label for="cTier">المرتبة</label><select id="cTier"></select></div>
+      <div><label for="cYear">السنة</label><select id="cYear"><option value="2027">٢٠٢٧ · حرف أ</option><option value="2028">٢٠٢٨ · حرف ب</option><option value="2029">٢٠٢٩ · حرف ت</option></select></div>
+    </div>
+    <div class="row"><button class="btn" id="dl">نزل الشهادة صورة</button><span class="muted" style="font-size:.85rem">نموذج تصميم · الإصدار الحقيقي يمر بالمجلس ثم «توقيع كُن»</span></div>
+    <div class="certwrap" id="certBox"></div>
+  </div>
+</div></section>
+
+<!-- GIFT -->
+<section id="gift"><div class="wrap">
+  <span class="kicker">٧ · الهدية والمراسم</span>
+  <h2>طقس لا ينسى · لا حفلة صاخبة</h2>
+  <p class="lead">الناس تتذكر الطقوس لا الجوائز · لذلك لكل مرتبة طقس هادئ له نفس الترتيب كل سنة</p>
+  <div class="grid g2">
+    <div class="cell"><span class="n">الظرف المختوم</span><h3>الخبر يصل قبل أي إعلان</h3><p>رسالة ورقية بختم شمع تصل إلى مكتب صاحب القرار دون موعد · فيها سطر واحد «تم رصدكم» ورابط خاص بنتيجتكم · لا اتصال قبلها ولا طلب · هذا أول تواصل لكُن مع الجهة وهو هدية لا عرض</p></div>
+    <div class="cell"><span class="n">قطعة الختم</span><h3>قطعة نحاس ثقيلة بلا كتابة ظاهرة</h3><p>كتلة نحاس مصقولة باليد · الختم محفور في أسفلها فقط · توضع على المكتب ولا يعرف معناها إلا من يقلبها · نفس روح بطاقات كُن التي تبدو عادية حتى تمسكها</p></div>
+    <div class="cell"><span class="n">مجلس الختم</span><h3>جلسة مغلقة مرة في السنة</h3><p>عشاء لا يتجاوز ٨٨ مقعدا لأصحاب مراتب «صفوة» و«إرث» فقط · بلا كاميرات وبلا رعاة على المنصة · تعلن الأسماء بعد الجلسة لا أثناءها · الدعوة لا تشترى</p></div>
+    <div class="cell"><span class="n">كتاب الختم</span><h3>كتاب سنوي يطبع بعدد محدود</h3><p>سيرة كل جهة نالت «صفوة» أو «إرث» مكتوبة كقصة لا كإعلان · يهدى للجهات ولمكتبات الجامعات والغرف التجارية · ويصبح أرشيفا يكبر كل سنة</p></div>
+    <div class="cell"><span class="n">هدية الفريق</span><h3>التكريم يصل لمن صنع النتيجة</h3><p>شهادات شخصية لموظفي الخط الأمامي الذين ذكرهم العملاء بالاسم في المراجعات · أقوى ما يمكن أن تقدمه جهة لفريقها · ويجعل الموظفين سفراء للختم</p></div>
+    <div class="cell"><span class="n">هدية من لم يصل</span><h3>قراءة مجانية مختصرة</h3><p>من قيم ولم يصل لمرتبة لا ينشر اسمه أبدا · يصله تقرير خاص من صفحة واحدة فيه أهم ثلاث فجوات · هذا هو الباب الطبيعي لخدمات كُن بلا ضغط</p></div>
+  </div>
+</div></section>
+
+<!-- WORDS -->
+<section id="words"><div class="wrap">
+  <span class="kicker">٨ · الكلمات</span>
+  <h2>الكلمة التي تقال هي نصف الختم</h2>
+  <p class="lead">نصوص جاهزة بصوت مستشار يعرف قيمته · لا يمدح ولا يطلب ولا يستعجل · تحت كل نص سطر يشرح لماذا يعمل في عقل من يقرأه</p>
+  <div class="words" id="wordsBox"></div>
+</div></section>
+
+<!-- GOV -->
+<section id="gov"><div class="wrap">
+  <span class="kicker">٩ · مسار الجهات الحكومية</span>
+  <h2>نكرم الجهة لا الموظف · ونقدم الأثر لا الهدية</h2>
+  <p class="lead">الجهات الحكومية لها قواعد صارمة في الهدايا والتبرعات · لذلك مسارها مختلف تماما ومصمم ليكون نظاميا من اليوم الأول</p>
+  <div class="grid g3">
+    <div class="cell"><span class="n">ما نقدمه</span><h3>تقرير تجربة المستفيد</h3><p>متسوق خفي يختبر الخدمة كما يعيشها المواطن والمقيم والمستثمر · زمن الرد · وضوح المتطلبات · القنوات الرقمية · يسلم للجهة نفسها أولا ولا ينشر إلا المراتب العليا</p></div>
+    <div class="cell"><span class="n">ما لا نقدمه</span><h3>لا هدايا شخصية للمسؤولين</h3><p>لا نقد ولا هدايا عينية للأفراد · التكريم لوحة للجهة تسلم رسميا وتسجل لديها · وأي ضيافة في المراسم بحدود البروتوكول المعروف</p></div>
+    <div class="cell"><span class="n">كيف نكسب</span><h3>من باب المنافسة الرسمي فقط</h3><p>لا تكريم مقابل عقد · ولا عرض تجاري لأي جهة كرمناها في نفس السنة · الخدمات الحكومية تمر عبر «اعتماد» وإجراءات المنافسة · الختم يبني السمعة والعقد يكسب بالطريقة النظامية</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="cell"><span class="n">مكانه بين الجوائز القائمة</span><p>جائزة الملك عبدالعزيز للجودة وقياس التحول الرقمي من هيئة الحكومة الرقمية وجوائز التميز الحكومي العربي تقيس من الداخل بطلب الجهة · ختم كُن يقيس من الخارج بعين المستفيد ودون طلب · مكمل لها لا منافس · ويمكن أن يكون أداة تحضير للجهات قبل التقدم لتلك الجوائز</p></div>
+    <div class="cell"><span class="n">الشريك الطبيعي</span><p>الغرف التجارية وبرامج جودة الحياة وأمانات المدن والهيئات القطاعية · نعرض عليهم المؤشر شريكا علميا لا راعيا · ونترك لهم الإعلان إن أرادوا · كل شراكة بعقد واضح ومراجعة محام</p></div>
+  </div>
+</div></section>
+
+<!-- STRATEGY -->
+<section id="strategy"><div class="wrap">
+  <span class="kicker">١٠ · الاستراتيجية</span>
+  <h2>من تسعين يوما إلى ثمانية آلاف سنة</h2>
+  <p class="lead">«البداية هي النهاية» · نبدأ من الصورة الأخيرة ونمشي للخلف حتى أول خطوة غدا</p>
+  <div class="hz">
+    <div class="step"><span class="t">الصورة الأخيرة · ٨٨٨٨ سنة</span><h3>مؤسسة تعيش أطول من مؤسسيها</h3><ul><li>الختم مملوك لوقف أو صندوق أمانة مستقل بحوكمة مكتوبة لا لشخص ولا لشركة واحدة</li><li>أرشيف كامل لكل ختم صدر منذ «أ ٢٠٢٧» محفوظ في أكثر من مكان</li><li>المنهج منشور ويراجع كل عشر سنوات بمجلس مستقل · هكذا عاشت أختام الذهب سبعة قرون</li></ul></div>
+    <div class="step"><span class="t">٢٥ سنة</span><h3>المرجع الخليجي للتجربة الحقيقية</h3><ul><li>الختم معروف في الخليج كما تعرف ميشلان في المطاعم</li><li>المستهلك يبحث عن الختم قبل أن يختار</li><li>مؤشر سنوي للمدن والقطاعات تستشهد به الصحافة والجامعات</li></ul></div>
+    <div class="step"><span class="t">١٠ سنوات</span><h3>المؤشر يصبح بيانات لها سوق</h3><ul><li>تقرير قطاعي سنوي تشتريه الصناديق والمطورون والمستثمرون الأجانب</li><li>نسخ للإمارات وقطر والكويت بمجالس محلية</li><li>«مدرسة الختم» تخرج مقيمين معتمدين من كُن</li></ul></div>
+    <div class="step"><span class="t">٣ سنوات</span><h3>ثلاث مدن · ثمانية قطاعات · قائمة ٨٨ السنوية</h3><ul><li>جدة ثم الرياض ثم المدينة ومكة</li><li>قائمة «٨٨» السنوية لكل مدينة تنتظر كل سنة</li><li>مسار الجهات الحكومية بشراكة مع غرفة أو جهة قطاعية</li><li>ملف للتقدم بطلب اعتماد جهة مانحة من المركز السعودي للاعتماد إن قررنا الدخول في مجال المطابقة</li></ul></div>
+    <div class="step"><span class="t">سنة واحدة · ٢٠٢٧</span><h3>الإصدار الأول «حرف أ»</h3><ul><li>قطاعان في جدة · الضيافة والعيادات الخاصة · حيث يكتب الناس مراجعات كثيرة ونملك أدوات جاهزة</li><li>تقييم ٥٠٠ جهة · منح أقل من ٦٠ ختما · الندرة تبدأ من اليوم الأول</li><li>أول مجلس ختم مغلق في الربع الرابع</li><li>المؤشر ومنهجه منشوران للعامة</li></ul></div>
+    <div class="step"><span class="t">٩٠ يوما · يناير إلى مارس ٢٠٢٧</span><h3>نثبت المنهج قبل أن نعلن</h3><ul><li>الأسبوع ١ إلى ٢ · مراجعة محام للاسم والمصطلحات والنشر وحماية البيانات · تسجيل العلامة</li><li>الأسبوع ٣ إلى ٦ · بناء الوكلاء على بيانات ١٠٠ جهة · مقارنة نتائج الآلة بحكم إنسان على ٢٠ منها</li><li>الأسبوع ٧ · تشكيل مجلس الختم من ثلاثة إلى خمسة أشخاص مستقلين عن المبيعات</li><li>الأسبوع ٨ إلى ١٠ · أول ثمانية أظرف مختومة تصل دون إعلان</li><li>الأسبوع ١١ إلى ١٢ · قياس الأثر · كم جهة ردت · كم طلبت التقرير الخاص · كم دخلت مسار التطوير</li></ul></div>
+    <div class="step"><span class="t">غدا</span><h3>أول خطوة</h3><ul><li>تختار اسما وقطاعين · ونرسل المؤشر لمحام · ونبدأ رصد أول ١٠٠ جهة من قوائم جدة الجاهزة لدينا</li></ul></div>
+  </div>
+</div></section>
+
+<!-- FRAMES -->
+<section id="frames"><div class="wrap">
+  <span class="kicker">١١ · الأطر</span>
+  <h2>ثمانية أطر تحكم كل قرار</h2>
+  <div class="grid g4" id="framesBox"></div>
+</div></section>
+
+<!-- MARKETING -->
+<section id="marketing"><div class="wrap">
+  <span class="kicker">١٢ · التسويق</span>
+  <h2>لا نعلن عن الختم · نجعل الناس يسألون عنه</h2>
+  <p class="lead">من يملك المكانة لا يطارد أحدا · كل فكرة هنا تجعل غيرنا يتحدث عنا بدل أن نتحدث عن أنفسنا</p>
+  <div class="grid g3" id="mktBox"></div>
+</div></section>
+
+<!-- MODEL -->
+<section id="model"><div class="wrap">
+  <span class="kicker">١٣ · نموذج العمل</span>
+  <h2>الختم مجاني · والقيمة حوله</h2>
+  <p class="lead">بلا أسعار · كل ما يدفع هنا يحدد بالقيمة كما هي قاعدة كُن · العميل يحدد المبلغ بعد أن يرى التقرير أو الخطة</p>
+  <div class="grid g3">
+    <div class="cell"><span class="n">١</span><h3>التقرير الكامل</h3><p>الجهة التي تريد أن ترى كل الأدلة والدرجات التفصيلية ومقارنتها بأفضل ثلاثة في قطاعها · لا يغير التقرير مرتبتها أبدا</p></div>
+    <div class="cell"><span class="n">٢</span><h3>مسار الارتقاء</h3><p>من يريد الوصول للمرتبة التالية · خدمات كُن وأنظمتها القطاعية · زينة وديوان ومعمار وغيرها · مع شرط صريح أن فريق التطوير لا يقيم عميله</p></div>
+    <div class="cell"><span class="n">٣</span><h3>شركاء المراسم</h3><p>جهات لا تخضع للتقييم في نفس القطاع · بنوك وفنادق ودور طباعة وحرفيون · تشارك في الطقوس والكتاب دون أي كلمة في النتائج</p></div>
+    <div class="cell"><span class="n">٤</span><h3>بيانات المؤشر</h3><p>تقارير قطاعية للمستثمرين والصناديق والمطورين · تربط بحصانة كُن ومحفظة كُن · من أين تأتي التجربة الأفضل في كل مدينة</p></div>
+    <div class="cell"><span class="n">٥</span><h3>ترخيص المنهج</h3><p>لاحقا · جهات كبيرة تريد تقييم فروعها ومورديها بمؤشر الختم داخليا · مع بقاء الختم العلني بيد كُن وحدها</p></div>
+    <div class="cell"><span class="n">٦</span><h3>مدرسة الختم</h3><p>تدريب مقيمين ومديري تجربة عملاء · ورابط مباشر بأكاديمية كُن وحاضنة المواهب</p></div>
+  </div>
+  <h3 style="margin-top:2.6rem">معيار الأطراف الستة</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>الطرف</th><th>كيف يربح</th><th>مؤشر النجاح</th></tr></thead>
+    <tbody>
+      <tr><td class="w">الجهة المكرمة</td><td>سمعة لا تشترى وطريق واضح للتحسن</td><td class="muted">ارتفاع التقييمات والحجوزات بعد الختم</td></tr>
+      <tr><td class="w">العميل والمستفيد</td><td>دليل موثوق يختار به</td><td class="muted">عدد مرات البحث عن الختم وصفحات التحقق</td></tr>
+      <tr><td class="w">الموظف</td><td>تكريم باسمه لما صنعه</td><td class="muted">عدد الموظفين المكرمين سنويا</td></tr>
+      <tr><td class="w">المستثمر</td><td>بيانات تجربة حقيقية قبل القرار</td><td class="muted">تقارير البيانات المطلوبة</td></tr>
+      <tr><td class="w">المجتمع والدولة</td><td>رفع جودة الخدمة وجودة الحياة</td><td class="muted">تحسن متوسط درجات القطاع سنة بعد سنة</td></tr>
+      <tr><td class="w">كُن</td><td>أبواب مفتوحة بلا عرض بيع وأصل يكبر مع الزمن</td><td class="muted">نسبة من طلب التقرير ومن دخل مسار الارتقاء</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- LAW -->
+<section id="law"><div class="wrap">
+  <span class="kicker">١٤ · النظام والحوكمة</span>
+  <h2>قواعد تحمي الختم قبل أن تحمينا</h2>
+  <div class="grid g2">
+    <div class="cell"><span class="n">المصطلحات</span><p>لا نستخدم «شهادة مطابقة» أو «اعتماد» أو «معتمد» · هذه أعمال تقييم مطابقة يعتمد الجهات المؤهلة لها المركز السعودي للاعتماد · نستخدم «ختم» و«مرتبة» و«تكريم»</p></div>
+    <div class="cell"><span class="n">الهدايا والرشوة</span><p>نظام مكافحة الرشوة يشمل القطاع الخاص منذ ٢٠١٩ ويعد الهدية رشوة إن ارتبطت بعمل · لذلك لا ختم مقابل عقد ولا هدية مقابل فرصة · والقواعد الحكومية تمنع الهدية النقدية وتضع حدودا للهدايا العينية للمسؤولين وتمنع أن يترتب على التبرع معاملة تفضيلية</p></div>
+    <div class="cell"><span class="n">البيانات الشخصية</span><p>المتسوق الخفي لا يسجل صوت أو صورة موظف دون أساس نظامي · نحفظ أدلة الخدمة لا بيانات الأشخاص · ونطبق نظام حماية البيانات الشخصية</p></div>
+    <div class="cell"><span class="n">النشر</span><p>لا ننشر أي درجة منخفضة ولا ترتيبا للأسوأ · ننشر من نال مرتبة فقط · هذا يحمينا من دعاوى التشهير ويحفظ كرامة كل جهة</p></div>
+    <div class="cell"><span class="n">الجدار</span><p>مجلس الختم مستقل عن المبيعات · لا يعرف المجلس من هو عميل لكُن · ومن يعمل في التطوير لا يقيم عميله · ويعلن هذا الفصل في المنهج</p></div>
+    <div class="cell"><span class="n">التظلم والسحب</span><p>لكل جهة حق التظلم خلال ٣٠ يوما · والختم يراجع كل سنة ويسحب علنا من صفحة التحقق إن تراجعت الجهة · السحب هو ما يعطي الختم قيمته</p></div>
+  </div>
+  <p class="note">قراءة عامة من بحث على الويب وليست رأيا قانونيا · تحتاج مراجعة محام قبل أي إطلاق · ومصادرها: نظام مكافحة الرشوة وتعديل ٢٠١٩ · قواعد قبول المسؤولين للهدايا في الزيارات والمناسبات الرسمية · قواعد تلقي الجهات الحكومية للهبات والتبرعات · تعريف المركز السعودي للاعتماد</p>
+</div></section>
+
+<!-- DEVIL -->
+<section id="devil"><div class="wrap">
+  <span class="kicker">١٥ · محامي الشيطان</span>
+  <h2>لماذا قد يفشل هذا · وكيف نمنعه</h2>
+  <div class="grid g2 devil">
+    <div class="cell"><h3>«جائزة مدفوعة أخرى»</h3><p>السوق مليء بجوائز تباع · لو شك أحد أن الختم يشترى انتهى · العلاج: لا رسوم تقدم أبدا · منهج منشور · ختم يسحب · وأول ثمانية أختام تمنح لجهات ليست عملاء لكُن ولن تكون</p></div>
+    <div class="cell"><h3>تضارب المصالح</h3><p>كُن تقيم ثم تبيع التطوير لمن قيمته · هذا أخطر نقطة · العلاج: الجدار · وإعلان أن دخول مسار الارتقاء لا يرفع المرتبة · ومراجع خارجي سنوي</p></div>
+    <div class="cell"><h3>أخطاء الذكاء الاصطناعي</h3><p>وكيل يقرأ مراجعة خطأ أو يخلط بين فرعين · العلاج: مصدران لكل نقطة · ومجلس بشري يرى الأدلة لا الدرجة فقط · ولا ختم بلا توقيع إنسان</p></div>
+    <div class="cell"><h3>غضب من لم يذكر</h3><p>جهة كبيرة تغضب لأنها لم تنل شيئا · العلاج: لا ننشر من لم يصل · ونرسل له التقرير الخاص بهدوء · والغاضب اليوم هو العميل غدا</p></div>
+    <div class="cell"><h3>التشتت</h3><p>لدى كُن مشاريع كثيرة · هذا مشروع سنوات لا أسابيع · العلاج: قطاعان في مدينة واحدة فقط في ٢٠٢٧ · وفريق صغير ثابت</p></div>
+    <div class="cell"><h3>الكلفة الخفية</h3><p>المتسوق الخفي والمكالمات والقطع النحاسية والطقوس لها كلفة قبل أي دخل · العلاج: ٨ أختام أولى فقط · وقياس نسبة من يطلب التقرير قبل التوسع · الأرقام الداخلية في ملف منفصل للفريق</p></div>
+  </div>
+</div></section>
+
+<!-- NEXT -->
+<section id="next"><div class="wrap">
+  <span class="kicker">١٦ · قرارات تحتاجك</span>
+  <h2>خمسة قرارات قبل أن نبني</h2>
+  <ol class="dec" style="padding-inline-start:1.2rem;margin-top:1.4rem">
+    <li><b>الاسم</b> · ختم كُن أو وسام كُن أو مقام كُن أو اسم مستقل لا يحمل «كُن» حتى يبدو أكثر استقلالا</li>
+    <li><b>القطاعان الأولان</b> · المقترح الضيافة والعيادات الخاصة في جدة</li>
+    <li><b>مجلس الختم</b> · من ثلاثة إلى خمسة أسماء مستقلة تثق بها ويثق بها السوق</li>
+    <li><b>المحامي</b> · مكتب شيماء الشاخي أو غيره لمراجعة المصطلحات والنشر والبيانات والعلامة</li>
+    <li><b>الجهات الحكومية</b> · نبدأ بها في ٢٠٢٧ عبر شريك مثل الغرفة · أو ننتظر حتى يثبت الختم في القطاع الخاص · المقترح الانتظار</li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap">ختم كُن · وثيقة داخلية لفريق كُن · ديسمبر ٢٠٢٦ · Any challenge...Any way...Anywhere…We'll be there</div></footer>
+
+<script>
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+/* agents */
+const AGENTS=[
+ ['الراصد','يكتشف الجهات من الخرائط والسجل التجاري واعتماد والأخبار والشبكات ويبني ملفا لكل جهة',0],
+ ['المتسوق الخفي','يتصل ويراسل ويحجز ويقيس زمن الرد ووضوح الجواب كما يعيشه العميل',0],
+ ['القارئ','يقرأ آلاف المراجعات ويفهم ما وراءها لا عددها فقط',0],
+ ['المحلل','يحسب العدسات الثماني ويقارن بالقطاع والمدينة',0],
+ ['المدقق','يرفض أي نقطة بلا دليل من مصدرين ويكتب «غير موجود» عند الغياب',0],
+ ['مجلس الختم','بشر مستقلون يرون الأدلة ويقررون المرتبة · لا ختم بلا توقيعهم',1],
+ ['الكاتب','يكتب التقرير الخاص وسطر الاستشهاد العلني بلغة هادئة',0],
+ ['الصائغ','يصدر الشهادة والختم الرقمي برمز تحقق عبر توقيع كُن',0],
+ ['المراسم','يرتب الظرف المختوم والقطعة والمجلس والكتاب وتوقيت كل خطوة',1],
+ ['الحارس','يراقب الجهة طوال السنة وينبه عند التراجع ويقترح السحب',0]
+];
+const LOG=[
+ 'رصد ٤٢ مصدرا · ملف الجهة جاهز · ٣ فروع · سجل تجاري نشط',
+ '٣ مكالمات · رد على ٢ خلال ٤٠ ثانية · رسالة واتساب بلا رد ٢٦ ساعة',
+ '٦١٢ مراجعة · ١٨٪ منها شكوى من صعوبة الوصول للهاتف · ٣ موظفين ذكروا بالاسم إيجابا',
+ 'الدرجة الأولية ٧٤٨ · أقوى عدسة التجربة · أضعفها الوصول',
+ 'رفضت نقطتان لعدم وجود مصدر ثان · الدرجة بعد التدقيق ٧٣٦',
+ 'بانتظار المجلس · ٣ من ٣ وافقوا على مرتبة «راسخ»',
+ 'تقرير خاص من ٤ صفحات · سطر علني: «تجربة ضيافة ثابتة يصنعها فريق يعرفه ضيوفه بالأسماء»',
+ 'شهادة رقم KH-2027-0417 · رمز تحقق صادر',
+ 'ظرف مختوم يصل صباح الأحد · شهادات شخصية للموظفين الثلاثة',
+ 'مراقبة مستمرة · المراجعة القادمة بعد ٣٦٥ يوما'
+];
+const pipe=document.getElementById('pipe');
+AGENTS.forEach((a,i)=>{const d=document.createElement('div');d.className='agent'+(a[2]?' human':'');d.innerHTML=`<span class="h">${a[2]?'إنسان':'وكيل ذكي'}</span><span class="i">${AR(i+1)}</span><h4>${a[0]}</h4><p>${a[1]}</p>`;pipe.appendChild(d)});
+let running=false;
+document.getElementById('runPipe').onclick=async()=>{
+  if(running)return;running=true;const c=document.getElementById('console');c.innerHTML='';const els=[...pipe.children];els.forEach(e=>e.className=e.className.replace(/ (live|done)/g,''));
+  for(let i=0;i<els.length;i++){els[i].classList.add('live');c.innerHTML+=`<div><b>${AGENTS[i][0]}</b> · ${LOG[i]}</div>`;c.scrollTop=c.scrollHeight;await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?80:900));els[i].classList.remove('live');els[i].classList.add('done')}
+  c.innerHTML+='<div style="color:#d2b679">الدورة اكتملت · الختم لا يصدر إلا بعد توقيع المجلس</div>';running=false;
+};
+
+/* lenses */
+const LENS=[
+ ['الوصول',150,'هل يصل العميل لإنسان بسرعة في الهاتف والواتساب والبريد والموقع','هل يصل المستفيد لإجابة وخدمة دون زيارة أو واسطة'],
+ ['الوعد والوفاء',150,'هل ما يعلن هو ما يسلم · مواعيد · أسعار · جودة','هل تتحقق مدد الخدمة المعلنة فعلا'],
+ ['التجربة',150,'ما يشعر به العميل من أول لحظة حتى بعد البيع','سهولة الرحلة ووضوح المتطلبات واحترام الوقت'],
+ ['الفريق',110,'موظفون يذكرهم العملاء بالاسم واستقرار الفريق','كفاءة الموظف وتمكينه من حل المشكلة'],
+ ['الهوية والحضور',100,'هوية متسقة وموقع حي وحضور هادئ يليق بمكانتها','وضوح القنوات الرقمية وتحديث المحتوى'],
+ ['الثقة والحوكمة',120,'سجل نظامي سليم وشفافية في الأسعار والسياسات والشكاوى','الشفافية ونشر البيانات والرد على الملاحظات'],
+ ['الأثر',120,'أثرها على الحي والموردين المحليين والتوظيف والمجتمع','أثر الجهة على جودة الحياة والاقتصاد المحلي'],
+ ['الاستمرارية والتجديد',100,'تتحسن كل سنة · تبتكر · تبقى','التحسن عبر الزمن وتبني الحلول الجديدة']
+];
+const tb=document.querySelector('#lensTable tbody');
+LENS.forEach(l=>tb.innerHTML+=`<tr><td class="w">${l[0]}</td><td class="w">${AR(l[1])}</td><td class="muted">${l[2]}</td><td class="muted">${l[3]}</td></tr>`);
+
+/* tiers */
+const TIERS=[
+ ['معتبر','٦٠٠ فأكثر','جهة تفي بوعدها بثبات · أول اعتراف علني',1],
+ ['راسخ','٧٢٠ فأكثر','تجربة ثابتة يعرفها العملاء ويعودون لها',2],
+ ['متقن','٨٢٠ فأكثر','إتقان في التفاصيل يندر في قطاعها',3],
+ ['صفوة','٩٠٠ فأكثر','الأفضل في قطاعها ومدينتها · ثمانية فقط كل سنة',4],
+ ['إرث','بقرار المجلس','ثلاث سنوات متتالية في الصفوة وأثر يتجاوزها · ثمانية في المملكة كل سنة',5]
+];
+function guilloche(R,r,d,n,cx,cy,steps){let p='';const k=(R-r)/r;for(let i=0;i<=steps;i++){const t=i/steps*Math.PI*2*n;const x=cx+(R-r)*Math.cos(t)+d*Math.cos(k*t);const y=cy-(R-r)*Math.sin(t)+d*Math.sin(k*t);p+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}return p}
+function cartouche(cx,cy,h,c){return `M${cx-h+c} ${cy-h}H${cx+h-c}L${cx+h} ${cy-h+c}V${cy+h-c}L${cx+h-c} ${cy+h}H${cx-h+c}L${cx-h} ${cy+h-c}V${cy-h+c}Z`}
+let SID=0;
+function hallmark(level,opt={}){
+  const id='h'+(SID++);const letter=opt.letter||'أ';const big=opt.big;
+  const ring=guilloche(60,big?11.5:13,big?17:15,big?23:13,100,100,big?2400:900);
+  let lines='';for(let i=0;i<Math.min(level,4);i++){const h=94-i*5.5;lines+=`<path d="${cartouche(100,100,h,16-i*1.2)}" fill="none" stroke="url(#${id}g)" stroke-width="${i===0?2.2:.9}"/>`}
+  const crown=level>=5?`<path d="M88 4h24l-4 7h-16z" fill="url(#${id}g)"/>`:'';
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="ختم">
+  <defs>
+   <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d39f"/><stop offset=".45" stop-color="#b5955c"/><stop offset=".7" stop-color="#8a6c3c"/><stop offset="1" stop-color="#d9bf85"/></linearGradient>
+   <radialGradient id="${id}f" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#1c4441"/><stop offset="1" stop-color="#0b1c1b"/></radialGradient>
+   <filter id="${id}e" x="-10%" y="-10%" width="120%" height="120%"><feOffset dx="-.8" dy="-.8" in="SourceAlpha" result="a"/><feFlood flood-color="#fff4d6" flood-opacity=".35"/><feComposite in2="a" operator="in" result="hi"/><feOffset dx="1.2" dy="1.4" in="SourceAlpha" result="b"/><feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="hi"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <path d="${cartouche(100,100,97,18)}" fill="url(#${id}f)"/>
+  <g filter="url(#${id}e)">${lines}${crown}
+   <path d="${ring}" fill="none" stroke="url(#${id}g)" stroke-width="${big?.32:.4}" opacity=".8"/>
+   <circle cx="100" cy="100" r="${big?37:38}" fill="url(#${id}f)" stroke="url(#${id}g)" stroke-width=".8"/>
+   <text x="100" y="${big?111:112}" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="${big?34:36}" fill="url(#${id}g)">كُن</text>
+   <text x="100" y="131" text-anchor="middle" font-family="Noto Naskh Arabic" font-size="11" fill="url(#${id}g)">${letter}</text>
+  </g></svg>`;
+}
+function sealSVG(level){return hallmark(level)}
+const tbx=document.getElementById('tiersBox');
+TIERS.forEach(t=>tbx.innerHTML+=`<div class="tier${t[3]===5?' legacy':''}">${sealSVG(t[3])}<h3>${t[0]}</h3><div class="sc">${t[1]}</div><p>${t[2]}</p></div>`);
+const cTier=document.getElementById('cTier');TIERS.forEach((t,i)=>cTier.innerHTML+=`<option value="${i}" ${i===3?'selected':''}>${t[0]}</option>`);
+
+/* rating tool */
+const QB={biz:[
+ ['كم يستغرق الرد على مكالمة في وقت الذروة','لا أحد يرد','دقائق','أقل من دقيقة','إنسان فورا'],
+ ['هل يرد على الواتساب والبريد في نفس اليوم','نادرا','أحيانا','غالبا','دائما وبإجابة كاملة'],
+ ['هل ما يعلن عنه هو ما يسلم','كثيرا ما يختلف','يختلف أحيانا','غالبا مطابق','مطابق دائما وأكثر'],
+ ['هل تحترم المواعيد ومدد التسليم','نادرا','أحيانا','غالبا','دائما'],
+ ['متوسط التقييم في الخرائط مع عدد كاف من المراجعات','أقل من ٣٫٥','٣٫٥ إلى ٤','٤ إلى ٤٫٥','أعلى من ٤٫٥'],
+ ['كيف تعامل الشكوى علنا','تتجاهل','رد عام','رد شخصي','رد شخصي وحل ظاهر'],
+ ['هل يذكر العملاء موظفين بالاسم إيجابا','لا','نادرا','أحيانا','كثيرا'],
+ ['استقرار الفريق','دوران مرتفع','متوسط','مستقر','مستقر ويرقى من الداخل'],
+ ['الموقع والهوية','لا موقع','موقع قديم','موقع جيد','حضور متسق يليق بمكانتها'],
+ ['وضوح القنوات والمعلومات','مشتتة','ناقصة','واضحة','واضحة ومحدثة'],
+ ['السجل النظامي والتراخيص','غير واضح','ناقص','سليم','سليم ومنشور'],
+ ['شفافية الأسعار والسياسات','غائبة','جزئية','واضحة','واضحة ومكتوبة قبل الشراء'],
+ ['الأثر على المجتمع والموردين المحليين','لا يظهر','محدود','واضح','جزء من هويتها'],
+ ['التوظيف المحلي وتطوير الكفاءات','لا يظهر','محدود','جيد','نموذج يحتذى'],
+ ['التحسن خلال آخر سنتين','تراجع','ثبات','تحسن','تحسن ظاهر ومستمر'],
+ ['الابتكار في الخدمة','لا شيء','تقليد','بعض الجديد','تسبق قطاعها']
+],gov:[
+ ['هل يصل المستفيد لإجابة دون زيارة','نادرا','بعد عناء','غالبا','دائما وبسرعة'],
+ ['زمن الرد في مركز الاتصال والقنوات','طويل جدا','طويل','مقبول','سريع'],
+ ['هل تتحقق مدد الخدمة المعلنة','نادرا','أحيانا','غالبا','دائما'],
+ ['وضوح المتطلبات من المرة الأولى','غامضة','ناقصة','واضحة','واضحة ومجمعة في مكان واحد'],
+ ['سهولة الرحلة الرقمية','معقدة','متوسطة','سهلة','سهلة ومن أي جهاز'],
+ ['احترام وقت المستفيد في الزيارة','انتظار طويل','متوسط','جيد','بمواعيد دقيقة'],
+ ['تمكين الموظف من حل المشكلة','يحيل دائما','يحيل غالبا','يحل غالبا','يحل من أول مرة'],
+ ['تعامل الموظفين','جاف','عادي','محترم','يذكر بالثناء'],
+ ['تحديث المحتوى الرقمي','قديم','متأخر','محدث','محدث ومفيد'],
+ ['وضوح القنوات الرسمية','مشتتة','ناقصة','واضحة','موحدة'],
+ ['نشر البيانات والتقارير','غائب','قليل','جيد','منتظم ومفتوح'],
+ ['الرد على الملاحظات العامة','يتجاهل','متأخر','يرد','يرد ويصلح ويعلن'],
+ ['الأثر على جودة الحياة','لا يظهر','محدود','واضح','ملموس'],
+ ['دعم الاقتصاد المحلي والمستثمر','لا يظهر','محدود','جيد','مبادر'],
+ ['التحسن خلال آخر سنتين','تراجع','ثبات','تحسن','تحسن ظاهر'],
+ ['تبني الحلول الجديدة','لا شيء','بطيء','جيد','رائد']
+]};
+const GAPFIX={biz:[
+ 'الوصول','اختبار وصول أسبوعي ونظام رد موحد · ومركز تواصل من كُن',
+ 'الوعد والوفاء','مواءمة الوعد مع التسليم · مراجعة العروض والإعلانات',
+ 'التجربة','خريطة رحلة العميل ونظام القطاع من كُن مثل زينة أو معمار',
+ 'الفريق','تكريم الموظفين ومسار تطوير · أكاديمية كُن',
+ 'الهوية والحضور','موقع وهوية بمستوى المكانة · استوديو كُن',
+ 'الثقة والحوكمة','سياسات مكتوبة وعقود واضحة · مكتبة عقود كُن وتوقيع كُن',
+ 'الأثر','برنامج أثر محلي مرتبط بالهوية',
+ 'الاستمرارية والتجديد','دورة تحسين ربع سنوية ومختبر ابتكار'],
+gov:[
+ 'الوصول','خريطة قنوات موحدة واختبار وصول دوري',
+ 'الوعد والوفاء','مراقبة مدد الخدمة المعلنة',
+ 'التجربة','إعادة تصميم رحلة المستفيد',
+ 'الفريق','تمكين الموظف بصلاحيات حل من أول مرة',
+ 'الهوية والحضور','تحديث المحتوى الرقمي',
+ 'الثقة والحوكمة','نشر البيانات والرد العلني',
+ 'الأثر','قياس الأثر على جودة الحياة',
+ 'الاستمرارية والتجديد','مختبر حلول جديدة']};
+let type='biz',ans={};
+function renderQ(){const box=document.getElementById('qs');box.innerHTML='';ans={};
+  QB[type].forEach((q,i)=>{const l=LENS[Math.floor(i/2)][0];const d=document.createElement('div');d.className='q';d.innerHTML=`<span class="lens">${l}</span><p>${q[0]}</p><div class="opts">${q.slice(1).map((o,k)=>`<button data-q="${i}" data-v="${k}">${o}</button>`).join('')}</div>`;box.appendChild(d)});
+  box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const q=b.dataset.q;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ans[q]=+b.dataset.v});
+  document.getElementById('result').classList.remove('show');}
+document.querySelectorAll('#typeSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');type=b.dataset.t;renderQ()});
+renderQ();
+let last=null;
+document.getElementById('calc').onclick=()=>{
+  const n=Object.keys(ans).length;if(n<16){alertBox(`أجب عن كل الأسئلة · بقي ${AR(16-n)}`);return}
+  let total=0;const per=LENS.map((l,i)=>{const v=((ans[i*2]+ans[i*2+1])/6);total+=v*l[1];return [l[0],v]});
+  total=Math.round(total);
+  let t='دون المراتب · يصله تقرير خاص';let ti=-1;[600,720,820,900].forEach((th,i)=>{if(total>=th){t=TIERS[i][0];ti=i}});
+  document.getElementById('sc').textContent=AR(total);document.getElementById('tierOut').textContent=t;
+  document.getElementById('bars').innerHTML=per.map(p=>`<div class="bar"><span>${p[0]}</span><i><b style="width:${Math.round(p[1]*100)}%"></b></i><span class="muted">${AR(Math.round(p[1]*100))}٪</span></div>`).join('');
+  const fx=GAPFIX[type];const map={};for(let i=0;i<fx.length;i+=2)map[fx[i]]=fx[i+1];
+  const weak=[...per].map((p,i)=>[p[0],p[1]*LENS[i][1],LENS[i][1]]).sort((a,b)=>(a[1]-a[2])-(b[1]-b[2])).slice(0,3);
+  document.getElementById('gaps').innerHTML=weak.map(w=>`<li><b>${w[0]}</b> · ${map[w[0]]}</li>`).join('');
+  document.getElementById('result').classList.add('show');
+  last={name:document.getElementById('entName').value.trim(),ti};
+};
+document.getElementById('reset').onclick=renderQ;
+document.getElementById('toCert').onclick=()=>{if(last){if(last.name)document.getElementById('cName').value=last.name;if(last.ti>=0)cTier.value=last.ti;drawCert();location.hash='cert'}};
+function alertBox(m){const r=document.getElementById('result');r.classList.add('show');document.getElementById('sc').textContent='—';document.getElementById('tierOut').textContent=m;document.getElementById('bars').innerHTML='';document.getElementById('gaps').innerHTML=''}
+
+/* certificate */
+const YL={2027:'أ',2028:'ب',2029:'ت'};
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function serial(name,y){let h=0;for(const ch of name+y)h=(h*31+ch.charCodeAt(0))>>>0;return 'KH-'+y+'-'+String(h%9000+1000)}
+function waveBand(x0,y0,x1,y1,side){/* interlaced sine lines along a straight edge */
+  let out='';const L=side==='h'?x1-x0:y1-y0;const N=Math.round(L/1.2);
+  for(let k=0;k<6;k++){let d='';const ph=k*Math.PI/3;for(let i=0;i<=N;i++){const t=i/N;const u=t*L;const w=Math.sin(u/9+ph)*5+Math.sin(u/23+ph*1.7)*2;const x=side==='h'?x0+u:x0+w;const y=side==='h'?y0+w:y0+u;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}out+=`<path d="${d}" fill="none" stroke="#a88a52" stroke-width=".55" opacity=".75"/>`}
+  return out}
+function drawCert(){
+  const name=esc(document.getElementById('cName').value||'اسم الجهة');const sec=esc(document.getElementById('cSector').value||'');
+  const ti=+cTier.value;const y=document.getElementById('cYear').value;const t=TIERS[ti];const s=serial(name,y);const L=YL[y];
+  const ros=guilloche(170,23,46,23,700,470,3000);
+  let rings='';for(let i=0;i<Math.min(t[3],4);i++){const h=74-i*6;rings+=`<path d="${cartouche(0,0,h,13-i)}" fill="none" stroke="#e9e0cc" stroke-width="${i===0?2.4:1.2}"/>`}
+  const sealRing=guilloche(53,9,10,23,0,0,1600);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 990" direction="rtl">
+  <defs><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .44  0 0 0 0 .34  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="blind" x="-20%" y="-20%" width="140%" height="140%"><feOffset dx="-1.4" dy="-1.4" in="SourceAlpha" result="a"/><feFlood flood-color="#fffaf0" flood-opacity=".95"/><feComposite in2="a" operator="in" result="hi"/><feOffset dx="1.6" dy="1.8" in="SourceAlpha" result="b"/><feGaussianBlur in="b" stdDeviation=".7" result="bb"/><feFlood flood-color="#6d5a3a" flood-opacity=".55"/><feComposite in2="bb" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="hi"/></feMerge></filter></defs>
+  <rect width="1400" height="990" fill="#efe8d8"/><rect width="1400" height="990" fill="#efe8d8" filter="url(#paper)"/>
+  <path d="${ros}" fill="none" stroke="#b39a6a" stroke-width=".35" opacity=".16"/>
+  <rect x="40" y="40" width="1320" height="910" fill="none" stroke="#8f7445" stroke-width="1.6"/>
+  ${waveBand(62,58,1338,0,'h')}${waveBand(62,932,1338,0,'h')}${waveBand(58,62,0,928,'v')}${waveBand(1342,62,0,928,'v')}
+  <rect x="76" y="76" width="1248" height="838" fill="none" stroke="#8f7445" stroke-width=".7"/>
+  <text x="700" y="168" text-anchor="middle" font-family="Noto Naskh Arabic" font-size="24" letter-spacing="4" fill="#7a6a4f">ختم كُن</text>
+  <line x1="650" y1="192" x2="750" y2="192" stroke="#8f7445" stroke-width=".8"/>
+  <text x="700" y="262" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="23" fill="#5c5446">يشهد مجلس الختم بأن</text>
+  <text x="700" y="356" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="66" fill="#16302d">${name}</text>
+  <text x="700" y="408" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="22" fill="#7a6a4f">${sec}</text>
+  <text x="700" y="478" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="23" fill="#5c5446">نالت بعد رصد واختبار وتدقيق مستقل مرتبة</text>
+  <text x="700" y="572" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="88" fill="#8a6c3c">${t[0]}</text>
+  <text x="700" y="630" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="21" fill="#5c5446">${t[2]}</text>
+  <g transform="translate(700 790)"><g filter="url(#blind)">${rings}<path d="${sealRing}" fill="none" stroke="#e9e0cc" stroke-width=".6"/><circle r="31" fill="none" stroke="#e9e0cc" stroke-width="1"/><text y="14" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="40" fill="#e9e0cc">كُن</text><text y="40" text-anchor="middle" font-family="Noto Naskh Arabic" font-size="16" fill="#e9e0cc">${L}</text></g></g>
+  <g font-family="IBM Plex Sans Arabic" font-size="17" fill="#6b604d">
+   <line x1="1110" y1="772" x2="1280" y2="772" stroke="#8f7445" stroke-width=".8"/><text x="1195" y="802" text-anchor="middle">رئيس مجلس الختم</text>
+   <line x1="120" y1="772" x2="290" y2="772" stroke="#8f7445" stroke-width=".8"/><text x="205" y="802" text-anchor="middle" direction="ltr" unicode-bidi="embed">${s}</text><text x="205" y="830" text-anchor="middle" font-size="14">رمز التحقق</text>
+   <text x="700" y="892" text-anchor="middle" font-size="14" fill="#8b7f68">سنة ${L} · ${AR(y)} · يراجع كل عام ويمكن التحقق منه في صفحة ختم كُن العلنية</text>
+  </g></svg>`;
+  document.getElementById('certBox').innerHTML=svg;
+}
+['cName','cSector','cTier','cYear'].forEach(id=>document.getElementById(id).addEventListener('input',drawCert));
+drawCert();
+document.getElementById('dl').onclick=async()=>{
+  const svg=document.querySelector('#certBox svg');await document.fonts.ready;
+  const xml=new XMLSerializer().serializeToString(svg);const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=2800;c.height=1980;const x=c.getContext('2d');x.drawImage(img,0,0,2800,1980);const a=document.createElement('a');a.download='khatm-kon.png';a.href=c.toDataURL('image/png');a.click()};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+};
+
+document.getElementById('heroSeal').innerHTML=hallmark(4,{big:1});
+const lamp=document.querySelector('.lamp');document.querySelector('header.hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();lamp.style.setProperty('--lx',((e.clientX-r.left)/r.width*100)+'%');lamp.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%')});
+
+/* words */
+const WD=[
+ ['رسالة الظرف المختوم','تصل ورقية إلى مكتب صاحب القرار دون موعد',
+`السلام عليكم ورحمة الله
+
+خلال الأشهر الماضية رصد فريق ختم كُن تجربة عملائكم كما يعيشونها هم
+لم تطلبوا ذلك ولم نخبركم به
+وهذا ما يعطي النتيجة قيمتها
+
+نتيجتكم في الرابط المرفق باسمكم وحدكم
+لا يطلع عليها غيركم إلا إذا قررتم أنتم
+
+مجلس ختم كُن`,
+'<b>الفضول والاستقلال</b> · الرسالة لا تقول النتيجة فتخلق فجوة فضول لا تغلق إلا بالفتح · و«لم تطلبوا ذلك» تثبت الاستقلال قبل أي ادعاء · و«إلا إذا قررتم أنتم» تعطي القارئ السيطرة فيخف دفاعه'],
+ ['صفحة التحقق العلنية','ما يراه أي شخص يمسح رمز الشهادة',
+`هذا الختم صحيح
+
+الجهة · {الاسم}
+المرتبة · {المرتبة}
+منذ سنة · {الحرف}
+آخر مراجعة · {التاريخ}
+
+ختم كُن يمنح بعد رصد واختبار وتدقيق مستقل ولا يطلب ولا يشترى
+ويراجع كل عام ويسحب إذا تغير الحال`,
+'<b>الدليل الاجتماعي الموثق</b> · المستهلك لا يصدق ما تقوله الجهة عن نفسها لكنه يصدق طرفا ثالثا يمكن التحقق منه · وجملة «يسحب إذا تغير الحال» هي أقوى سطر في الصفحة لأنها تثبت أن للختم ثمنا'],
+ ['المكالمة الأولى بعد الظرف','لمن فتح الرابط أو اتصل يسأل',
+`أهلا بك
+نحن لا نتصل لنبيع شيئا
+اتصلنا لأن نتيجتكم تستحق أن تشرح لا أن تقرأ فقط
+
+عندي سؤال واحد قبل أن أبدأ
+ما الذي تظن أن عملاءك يقولونه عنكم حين لا تكونون في الغرفة
+
+بعدها أخبرك بما قالوه فعلا`,
+'<b>السؤال قبل الجواب</b> · حين يجيب صاحب القرار أولا يكشف صورته عن نفسه · ثم تأتي النتيجة فتقارن نفسها بتلك الصورة دون أن نقول نحن إنه مخطئ · هو من يكتشف الفجوة فيملكها'],
+ ['افتتاح التقرير لمن لم يصل','الصفحة الأولى من التقرير الخاص',
+`لم تصلوا إلى مرتبة هذا العام
+وهذا لا ينشر ولن ينشر
+
+لكن ما وجدناه يستحق أن تعرفوه قبل غيركم
+ثلاث فجوات فقط
+كل واحدة منها يراها عملاؤكم كل يوم
+وكل واحدة منها يمكن إغلاقها قبل الدورة القادمة`,
+'<b>الكرامة ثم الخسارة</b> · نبدأ بحماية السمعة فيهدأ القارئ · ثم «يراها عملاؤكم كل يوم» تحرك النفور من الخسارة وهو أقوى من الرغبة في الربح · و«قبل الدورة القادمة» تعطي موعدا لا ضغطا'],
+ ['دعوة مجلس الختم','بطاقة ورقية لأصحاب صفوة وإرث فقط',
+`يسر مجلس ختم كُن أن يدعوكم
+إلى المجلس السنوي لسنة {الحرف}
+
+ثمانية وثمانون مقعدا
+لا كاميرات ولا منصة ولا كلمات طويلة
+فقط من يعرف أحدهم الآخر من عمله
+
+الدعوة شخصية ولا تنقل`,
+'<b>الانتماء والندرة</b> · الرقم المحدد يجعل المقعد ملموسا · و«لا كاميرات» تقول إن الحضور قيمة في ذاته لا مادة للنشر · و«لا تنقل» تحول البطاقة إلى رمز مكانة يحتفظ به'],
+ ['حين يسأل كم التكلفة','رد الفريق على أول سؤال مالي',
+`الختم لا ثمن له
+لو كان له ثمن لما كان له قيمة
+
+ما يمكن أن تختاره أنتم هو التقرير الكامل بكل أدلته
+أو أن نرافقكم إلى المرتبة التالية
+وفي الحالتين أنتم من يحدد المبلغ بعد أن تروا القيمة
+
+ولن يغير أي منهما مرتبتكم هذا العام`,
+'<b>الاتساق يصنع الثقة</b> · الجملة الثانية تعيد صياغة الرفض كدليل على النزاهة · والدفع بالقيمة ينقل القرار للعميل فيختفي ضغط البيع · والسطر الأخير يغلق باب الشك في التضارب'],
+ ['حين يسأل من أنتم لتقيمونا','رد هادئ على الاعتراض الأصعب',
+`سؤال في محله
+نحن لا نقيمكم
+عملاؤكم يقيمونكم كل يوم
+نحن فقط نجمع ما قالوه وما عاشوه ونتحقق منه من مصدرين
+ثم يقرر مجلس مستقل لا يعرف من هو عميلنا ومن ليس عميلنا
+
+المنهج منشور كاملا لمن أراد أن يراجعه`,
+'<b>نقل السلطة</b> · نعيد مصدر الحكم إلى العميل الحقيقي فلا يبقى شيء يعترض عليه في أشخاصنا · ونشر المنهج يحول الشك إلى دعوة للتحقق'],
+ ['رسالة إلى جهة حكومية','تسليم تقرير تجربة المستفيد',
+`سعادة {المنصب} حفظه الله
+
+ضمن مؤشر ختم كُن لتجربة المستفيد في {المدينة}
+أجرى فريقنا اختبارا مستقلا لقنوات خدمتكم كما يعيشها المواطن والمقيم والمستثمر
+
+نضع النتائج بين أيديكم قبل أي نشر
+ولا نطلب مقابلها شيئا
+ونسعد بأي ملاحظة على المنهج`,
+'<b>الاحترام دون تملق</b> · لغة رسمية قصيرة · «قبل أي نشر» تمنح الجهة السبق والسيطرة · و«لا نطلب مقابلها شيئا» تحمي الطرفين نظاما قبل أن تكون كرما'],
+ ['رسالة سحب الختم','حين تتراجع جهة عن مرتبتها',
+`نكتب إليكم قبل أن يتغير شيء في صفحة التحقق
+
+مراجعة هذا العام أظهرت تراجعا في {العدسة}
+والمنهج الذي منحكم الختم هو نفسه الذي يطلب سحبه
+
+أمامكم ثلاثون يوما للتظلم أو للتصحيح
+وبابنا مفتوح في الحالتين`,
+'<b>العدالة الإجرائية</b> · الناس تتقبل القرار الصعب إذا رأت أن الإجراء عادل · الإنذار المسبق والمهلة والمنهج الواحد تجعل السحب محترما فيبقى الباب مفتوحا للعودة'],
+ ['سطر الاستشهاد العلني','يكتب تحت اسم كل جهة مكرمة',
+`تجربة ضيافة ثابتة يصنعها فريق يعرفه ضيوفه بالأسماء`,
+'<b>التحديد يصنع المصداقية</b> · سطر واحد فيه تفصيل لا يمكن اختراعه أقوى من عشرة أوصاف عامة · ويذكر الفريق فيصبح الموظفون سفراء للختم']
+];
+document.getElementById('wordsBox').innerHTML=WD.map((w,i)=>`<article class="word"><div class="meta"><span class="n">${AR(i+1)}</span><h3>${w[0]}</h3><div class="who">${w[1]}</div></div><div class="body"><blockquote>${w[2]}</blockquote><button class="copy" data-i="${i}">انسخ النص</button><div class="why">${w[3]}</div></div></article>`).join('');
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(WD[b.dataset.i][2]);b.textContent='نسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='انسخ النص';b.classList.remove('ok')},1600)}catch(e){}});
+
+/* frames */
+const FR=[
+ ['الندرة','كل مرتبة لها سقف عددي · ما يمنح لكل أحد لا قيمة له'],
+ ['الإشارة المكلفة','الختم قيم لأنه صعب الحصول عليه ويمكن أن يسحب · لا لأنه غال'],
+ ['الاستقلال','منهج منشور · مجلس مستقل · جدار مع المبيعات · مراجع خارجي'],
+ ['الطقس','نفس الترتيب كل سنة · الظرف ثم القطعة ثم المجلس ثم الكتاب'],
+ ['النسب','حرف السنة يجعل عمر المرتبة قيمة · «صفوة منذ أ» جملة تقال بفخر'],
+ ['عين المستفيد','نقيس ما يعيشه الناس لا ما تقوله الجهة · سلوك المستهلك ورضاه أولا'],
+ ['الأطراف الستة','لا ختم ولا خدمة إلا إذا ربح الجميع · معيار كُن للقيمة'],
+ ['البداية هي النهاية','نبدأ من المؤسسة التي تعيش بعدنا ونمشي للخلف إلى خطوة الغد']
+];
+document.getElementById('framesBox').innerHTML=FR.map((f,i)=>`<div class="cell"><span class="n">${AR(i+1)}</span><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+/* marketing */
+const MK=[
+ ['الإطلاق الصامت','لا إعلان عن الختم قبل أن يصل أول ثمانية أظرف · الجهات المكرمة هي من تعلن عنه','أول ٩٠ يوما'],
+ ['صفحة التحقق','كل ختم له صفحة علنية · كل جهة تنشر رابطها فتبني لنا سمعة وروابط بحث دون إعلان','دائم'],
+ ['دفتر المفتش','قصص قصيرة مجهولة الأسماء عما رآه المتسوق الخفي · محتوى لا يستطيع غيرنا كتابته','أسبوعي'],
+ ['قائمة ٨٨','قائمة سنوية لكل مدينة تنتظر وتتداول · الرقم توقيع كُن','سنوي'],
+ ['ترشيح الناس','العملاء يرشحون جهة أو موظفا · الترشيح لا يمنح ختما لكنه يفتح ملفا','دائم'],
+ ['الختم في الرد','الجهات المكرمة ترد على مراجعاتها بسطر الختم · فيراه كل من يقرأ','دائم'],
+ ['يوم السحب','نعلن السحب بهدوء كما نعلن المنح · هذا وحده يقنع السوق أن الختم حقيقي','سنوي'],
+ ['الكتاب','كتاب الختم يهدى لا يباع في سنته الأولى · ثم يصبح أرشيفا يقتنى','سنوي'],
+ ['الموظف بطلا','شهادات للموظفين بأسمائهم · ينشرونها في حساباتهم فيصل الختم لعائلاتهم ومعارفهم','دائم'],
+ ['مؤشر المدينة','تقرير عام عن متوسط التجربة في كل مدينة وقطاع دون أسماء · تقتبسه الصحافة','نصف سنوي'],
+ ['قبل الموسم','قراءة مختومة قبل رمضان والصيف وكأس آسيا ٢٠٢٧ · من يستعد للزوار','موسمي'],
+ ['كُن × الجهة','الجهات المكرمة تدخل مجتمع شركاء كُن وتظهر في صفحات القطاعات بموافقتها','دائم']
+];
+document.getElementById('mktBox').innerHTML=MK.map((m,i)=>`<div class="cell"><span class="n">${AR(i+1)}</span><h3>${m[0]}</h3><p>${m[1]}</p><span class="tag">${m[2]}</span></div>`).join('');
+
+/* toc active */
+const links=[...document.querySelectorAll('nav.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
