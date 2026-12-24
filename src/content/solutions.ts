@@ -27,6 +27,20 @@ export interface Extra {
   title?: T
   line?: T
 }
+/** KON's own software for a sector, opened in its own site. */
+export interface Product {
+  id: string
+  name: T
+  tag: T
+  line: T
+  points: T[]
+  href: string
+  cta: T
+  /** The free tool this product takes further; its result panel points to the product. */
+  after?: ToolId
+  /** What the product adds to that tool's one-off answer. */
+  afterLine?: T
+}
 export interface SolSector {
   id: SectorId
   name: T
@@ -37,6 +51,7 @@ export interface SolSector {
   next: Partial<Record<ToolId, string>>
   picks: Pick[]
   extras: Extra[]
+  product?: Product
 }
 
 const p = (id: string, app: string, title: T, pain: T): Pick => ({ id, app, title, pain })
@@ -71,6 +86,27 @@ export const solSectors: SolSector[] = [
       p('food-dash', 'metabase', t('ربح اليوم على جوالك', 'Today’s profit on your phone'), t('تعرف مبيعات اليوم، لكن ربحه الحقيقي تعرفه آخر الشهر', 'You know today’s sales. You find out its real profit at month end')),
     ],
     extras: [svc('maps'), svc('guest'), studio.reels, studio.season, svc('sales')],
+    product: {
+      id: 'tadqeeq',
+      name: t('تدقيق من كُن', 'Tadqeeq by KON'),
+      tag: t('منتج كُن', 'A KON product'),
+      line: t(
+        'وقّعت على 20٪ وتدفع 27٪؟ تدقيق يراجع كل طلب في كشوفات هنقرستيشن وكيتا مقابل عقدك، ويكشف ما خُصم بالزيادة، ويجهّز مطالبة التسوية',
+        'Signed for 20% and paying 27%? Tadqeeq checks every order in your HungerStation and Keeta statements against your contract, finds what was over-charged, and builds the settlement claim',
+      ),
+      points: [
+        t('العمولة الفعلية لكل فرع وكل تطبيق', 'True commission per branch and per app'),
+        t('عمولة زائدة، رسوم ملغاة، استردادات ليست عليك', 'Over-rates, fees on cancelled orders, refunds you don’t owe'),
+        t('مطالبة مرتبة بالطلبات جاهزة للإرسال', 'An itemised claim, ready to send'),
+      ],
+      href: 'https://tadqeeq-sable.vercel.app/',
+      cta: t('جرّب تدقيق', 'Try Tadqeeq'),
+      after: 'delivery',
+      afterLine: t(
+        'الحاسبة تقدّر طلبًا واحدًا. تدقيق يراجع كل طلبات الشهر مقابل عقدك، ويحسب لك المبلغ الذي تسترده',
+        'The calculator estimates one order. Tadqeeq checks every order of the month against your contract and tells you how much to claim back',
+      ),
+    },
   },
   {
     id: 're',

@@ -303,3 +303,23 @@ html.sheet-open { overflow: hidden; }
 .sol-how li b::before { content: counter(h); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 500 0.72rem var(--mono); color: #011214; background: var(--gold); flex: none; }
 .sol-how li span { font-size: 0.86rem; line-height: 1.75; color: var(--text-2); }
 @media (max-width: 760px) { .sol-how ol { grid-template-columns: 1fr; } }
+
+/* ---------- KON product in a sector (e.g. Tadqeeq for restaurants) ---------- */
+.sol-product {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.2rem 2rem;
+  margin: 0 auto 1.8rem; padding: clamp(1.1rem, 2.6vw, 1.7rem); border-radius: 22px;
+  border: 1px solid rgba(95, 227, 210, 0.32);
+  background: linear-gradient(120deg, rgba(95, 227, 210, 0.13), rgba(214, 192, 143, 0.07) 60%, rgba(1, 14, 16, 0.6));
+}
+.sol-product-tag { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; color: var(--gold); }
+.sol-product-tag .sol-extra-gem { width: 18px; height: 18px; }
+.sol-product h3 { margin: 0.35rem 0 0.4rem; font-family: var(--display); font-size: clamp(1.25rem, 2.2vw, 1.6rem); color: #fff; text-shadow: none; line-height: 1.4; }
+.sol-product p { margin: 0; color: var(--text-2); font-size: 0.95rem; line-height: 1.75; max-width: 40rem; }
+.sol-product ul { list-style: none; margin: 0.8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sol-product li { font-size: 0.8rem; color: var(--text-2); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.7rem; background: rgba(1, 14, 16, 0.45); }
+.sol-product .btn { min-width: 11rem; }
+.sol-product-next { margin-top: 1rem; }
+@media (max-width: 700px) {
+  .sol-product { grid-template-columns: 1fr; }
+  .sol-product .btn { width: 100%; }
+}
