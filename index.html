@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>خريطة المعلنين في السعودية · كُن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4efe4;--paper2:#ebe4d5;--ink:#0e3634;--ink2:#2f5754;--mute:#6f7f7a;--line:#d8cfbd;--acc:#a8512b;--good:#2f6b4f;--warn:#a8512b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:var(--ink);color:var(--paper);padding:56px 0 40px}
+header .eyebrow{font-size:13px;letter-spacing:.04em;opacity:.7}
+header h1{font-weight:600;font-size:clamp(28px,6vw,46px);line-height:1.3;margin:10px 0 14px}
+header p{max-width:680px;opacity:.85;font-weight:300}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:34px;border-top:1px solid rgba(244,239,228,.2)}
+.kpis div{padding:16px 0 4px;border-left:1px solid rgba(244,239,228,.12);padding-left:14px}
+.kpis b{display:block;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpis span{font-size:12.5px;opacity:.7}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;padding:14px 12px;font-size:14px;color:var(--ink2);border-bottom:2px solid transparent}
+nav.tabs a.on{color:var(--ink);border-color:var(--acc);font-weight:600}
+section{padding:46px 0;border-bottom:1px solid var(--line);display:none}
+section.on{display:block}
+h2{font-size:26px;font-weight:600;margin-bottom:6px}
+h3{font-size:18px;font-weight:600;margin:28px 0 8px}
+.lede{color:var(--ink2);max-width:720px;margin-bottom:22px}
+.note{font-size:13px;color:var(--mute)}
+.rule{border:0;border-top:1px solid var(--line);margin:26px 0}
+.facts{display:grid;gap:0}
+.facts p{padding:12px 0;border-bottom:1px solid var(--line)}
+.facts p b{color:var(--acc);font-weight:600}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.ctrl input,.ctrl select{font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);background:#fbf8f1;color:var(--ink);border-radius:2px}
+.ctrl input{flex:1 1 200px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12.5px;padding:5px 10px;border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:20px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;text-align:right;color:var(--mute);font-size:12px;padding:8px 6px;border-bottom:1px solid var(--ink);white-space:nowrap;cursor:pointer}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+td.n{white-space:nowrap}
+td .nm{font-weight:500}
+td .sc{font-size:12px;color:var(--mute)}
+.bar{height:4px;background:var(--paper2);margin-top:6px;width:90px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.q{font-size:11.5px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.q1{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.q2{border-color:var(--acc);color:var(--acc)}
+.q3{border-color:var(--good);color:var(--good)}
+.more{display:block;margin:18px auto 0;font:inherit;padding:10px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tblwrap{overflow-x:auto}
+.rank{counter-reset:r}
+.rank li{list-style:none;display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rank li::before{counter-increment:r;content:counter(r);color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+.rank .v{font-variant-numeric:tabular-nums;font-weight:600}
+.rank .s{font-size:12px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.hide-m{display:none}}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.calc label{font-size:12.5px;color:var(--mute);display:block}
+.calc input,.calc select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);background:#fbf8f1;color:var(--ink)}
+.ladder{margin-top:10px}
+.ladder div{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line)}
+.ladder div b{font-variant-numeric:tabular-nums}
+.ladder div.big{border-bottom:1px solid var(--ink)}
+.ladder div.big b{font-size:20px}
+.ladder .neg b{color:var(--acc)}
+.ladder .pos b{color:var(--good)}
+.frame{padding:20px 0;border-bottom:1px solid var(--line)}
+.frame .k{font-size:19px;font-weight:600}
+.frame .e{font-size:12px;color:var(--mute);margin-right:8px}
+.frame .t{color:var(--acc);margin:2px 0 6px}
+.frame .u{font-size:14px;margin-top:6px;color:var(--ink2)}
+.frame .u::before{content:"الاستخدام في كُن ← ";color:var(--mute)}
+.case{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 14px}
+.case .r{font-size:22px;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;text-align:left}
+.case .m{grid-column:1/-1;font-size:13.5px;color:var(--ink2)}
+.case .src{font-size:12px;color:var(--mute)}
+.quad{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin:18px 0}
+.quad div{padding:16px;border:1px solid var(--line);min-height:120px}
+.quad b{display:block}
+.quad span{font-size:13px;color:var(--ink2)}
+.quad em{font-style:normal;font-size:24px;font-weight:600;color:var(--acc)}
+footer{padding:40px 0 70px;font-size:13px;color:var(--mute)}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;margin:2px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="eyebrow">كُن · ملف داخلي للفريق · 25 ديسمبر 2026</div>
+ <h1>من يعلن في السعودية ومن ينفق أكثر وكم يعود عليه</h1>
+ <p>مسح مباشر لمكتبة إعلانات ميتا في السعودية لكل معلن نشط وجدناه · مرتب حسب القطاع وحرارة الإنفاق وطول النفس · مع أرقام حقيقية منشورة عن عائد الحملات وحاسبة توضح ماذا يحقق المليون فعلا · ثم مناهج كُن وأفكارها للاستفادة من كل ذلك</p>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+
+<section id="sum">
+ <h2>الخلاصة</h2>
+ <p class="lede">ما نعرفه بيقين وما نقدره وما يعنيه لكُن</p>
+ <div class="facts" id="facts"></div>
+ <h3>السوق بالأرقام</h3>
+ <div class="facts" id="market"></div>
+ <h3>الأعلى تذكرا في إعلاناتهم 2026 (YouGov)</h3>
+ <p class="note">زيادة نقاط الوعي بالإعلان خلال الشهر · تقيس أثر الإعلان على الناس لا حجم الإنفاق</p>
+ <div class="facts" id="yougov"></div>
+</section>
+
+<section id="list">
+ <h2>القائمة الكاملة</h2>
+ <p class="lede">كل معلن نشط على فيسبوك وانستقرام وواتساب وثريدز في السعودية وجدناه في المسح · اضغط اسم المعلن لفتح إعلاناته الحية في مكتبة ميتا</p>
+ <div class="chips" id="secChips"></div>
+ <div class="ctrl">
+  <input id="qq" placeholder="ابحث باسم المعلن">
+  <select id="sortBy"><option value="heat">الأعلى حرارة</option><option value="a">الأكثر إعلانات نشطة</option><option value="L">الأطول نفسا</option><option value="l90">الأكثر إعلانات رابحة (+90 يوم)</option><option value="pl">الأكثر منصات</option></select>
+  <select id="quadSel"><option value="">كل الأرباع</option><option value="1">رابح ثابت</option><option value="2">متجدد سريع</option><option value="3">صغير ثابت</option><option value="4">تجريبي</option></select>
+ </div>
+ <div class="note" id="cnt"></div>
+ <div class="tblwrap"><table><thead><tr><th>المعلن</th><th>الحرارة</th><th>إعلانات نشطة</th><th>أقدم إعلان حي</th><th class="hide-m">+90 يوم</th><th class="hide-m">المنصات</th><th>الربع</th><th class="hide-m">فئة الإنفاق التقديرية</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <button class="more" id="moreBtn">عرض المزيد</button>
+</section>
+
+<section id="pay">
+ <h2>من ينفق أكثر</h2>
+ <p class="lede">الإنفاق الفعلي لا يُكشف علنا في السعودية · نرتب حسب مقياس الحرارة (عدد الإعلانات النشطة والمنصات والاستمرار) ونضيف فئة إنفاق تقديرية شهرية على منصات ميتا وحدها · أكبر ثلاثة معلنين رقميين حسب Sensor Tower هم SHEIN ثم Trendyol ثم Temu</p>
+ <div class="two"><div><h3>أعلى 25 حرارة في السعودية</h3><ol class="rank" id="topHeat"></ol></div><div><h3>الأعلى حرارة في كل قطاع</h3><div id="bySec"></div></div></div>
+</section>
+
+<section id="long">
+ <h2>الأطول نفسا</h2>
+ <p class="lede">نعرض هنا المعلنين الذين لديهم 10 إعلانات نشطة فأكثر · المعلن الذي يبقي الإعلان نفسه حيا شهورا وجد إعلانا يربح ولا يريد إيقافه · هذه مكتبة جاهزة لدراسة ما ينجح في السعودية</p>
+ <div class="two"><div><h3>أقدم إعلان ما زال يعمل</h3><ol class="rank" id="topLong"></ol></div><div><h3>أكثر عدد إعلانات تجاوزت 90 يوما</h3><ol class="rank" id="top90"></ol></div></div>
+ <h3>الأرباع الأربعة</h3>
+ <div class="quad" id="quad"></div>
+</section>
+
+<section id="mil">
+ <h2>المليون: كم يعود فعلا</h2>
+ <p class="lede">أرقام منشورة لحملات سعودية حقيقية ثم حاسبة تحول أي ميزانية إلى ظهور ونقرات وطلبات وربح · مع الطبقات الثلاث للحقيقة</p>
+ <h3>الحاسبة</h3>
+ <div class="calc">
+  <div><label>القطاع</label><select id="cSec"></select></div>
+  <div><label>الميزانية (ريال)</label><input id="cB" type="number" value="1000000"></div>
+  <div><label>تكلفة الألف ظهور</label><input id="cCpm" type="number" step="0.5"></div>
+  <div><label>نسبة النقر %</label><input id="cCtr" type="number" step="0.1"></div>
+  <div><label>نسبة الشراء من الزوار %</label><input id="cCvr" type="number" step="0.01"></div>
+  <div><label>متوسط الطلب (ريال)</label><input id="cAov" type="number"></div>
+  <div><label>هامش الربح الإجمالي %</label><input id="cMg" type="number"></div>
+  <div><label>تكرار الشراء في السنة</label><input id="cRep" type="number" step="0.1"></div>
+  <div><label>الجزء الإضافي الحقيقي %</label><input id="cInc" type="number" value="55"></div>
+  <div><label>مرات الظهور لكل شخص</label><input id="cFreq" type="number" value="4" step="0.5"></div>
+ </div>
+ <div class="two"><div class="ladder" id="lad1"></div><div class="ladder" id="lad2"></div></div>
+ <p class="note" style="margin-top:12px">الافتراضات من حالات منشورة ومعايير وكالات سعودية · غيّرها بأرقام العميل الحقيقية · «الجزء الإضافي الحقيقي» هو نسبة المبيعات التي ما كانت لتحدث دون الإعلان وتقاس بمختبر المدن المحجوبة</p>
+ <h3>حالات منشورة بأرقام</h3>
+ <p class="note">كلها منشورة من المنصة أو الوكالة نفسها لذلك فيها انحياز للنجاح · الرقم الكبير هو العائد على الإنفاق الإعلاني ROAS</p>
+ <div id="cases"></div>
+ <h3>ماذا تقول الحالات عن المليون</h3>
+ <div class="facts" id="milLessons"></div>
+</section>
+
+<section id="fw">
+ <h2>مناهج كُن</h2>
+ <p class="lede">أدوات تفكير تحول هذه القائمة إلى مال · كل منهج معه طريقة استخدامه في كُن</p>
+ <div id="frames"></div>
+</section>
+
+<section id="ideas">
+ <h2>أفكار وبمن نبدأ</h2>
+ <div id="ideaList" class="facts"></div>
+ <h3>أول من نتواصل معه</h3>
+ <p class="lede">«متجدد سريع» بحرارة عالية: ينفق كثيرا ولم يثبت إعلانا رابحا بعد · هؤلاء أسرع من يدفع لمحتوى وقياس جديد</p>
+ <ol class="rank" id="first"></ol>
+</section>
+
+<section id="src">
+ <h2>المنهجية والمصادر</h2>
+ <div class="facts" id="method"></div>
+</section>
+</main>
+<footer class="wrap">كُن · ملف داخلي · البيانات من المصادر العامة المذكورة ولم يتم التواصل مع أي معلن</footer>
+
+<script src="data.js"></script>
+<script src="cases.js"></script>
+<script src="frame.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), fmt=n=>Math.round(n).toLocaleString('en-US');
+const SEC_AR={"Retail & e-commerce":"تجزئة وتسوق إلكتروني","Home & furniture":"أثاث ومنزل","Grocery & quick commerce":"بقالة وتموينات","Delivery & super-apps":"توصيل وتطبيقات","Restaurants & coffee":"مطاعم ومقاهي","FMCG food & beverage":"أغذية ومشروبات","FMCG home care":"منظفات وعناية منزلية","Telecom":"اتصالات","Banks":"بنوك وتمويل","Fintech & BNPL":"تقنية مالية وتقسيط","Insurance":"تأمين","Real estate":"عقار","Autos":"سيارات","Travel & airlines":"سفر وطيران","Hospitality":"ضيافة وفنادق","Tourism & giga-projects":"سياحة ومشاريع كبرى","Entertainment & events":"ترفيه وفعاليات","Pharmacy & health":"صيدليات وصحة","Clinics & aesthetics":"عيادات وتجميل طبي","Fitness":"لياقة","Beauty, perfume & personal care":"عطور وتجميل وعناية","Fashion & abaya":"أزياء وعبايات","Electronics & tech":"إلكترونيات وتقنية","Education & jobs":"تعليم ووظائف","Government & public":"حكومي وعام","Charities & nonprofit":"جمعيات وغير ربحي","Construction & B2B":"مقاولات وخدمات أعمال","Gaming & apps":"ألعاب وتطبيقات","Other":"أخرى"};
+const sar=s=>SEC_AR[s]||s;
+// A rows: [name, sectorIdx, active, longestDays, live90, live30, sample, platforms, pageId base36, src]
+const toId=b=>{let n=0n;for(const c of b)n=n*36n+BigInt(parseInt(c,36));return n.toString()};
+const R=(window.A||[]).map(r=>{const o={n:r[0],s:SECS[r[1]],a:r[2],L:r[3],l90:r[4],l30:r[5],smp:r[6],pl:r[7],pid:toId(r[8]),src:r[9]};
+ o.heat=Math.round(70*Math.log10(o.a+1)/Math.log10(1201)+15*Math.min(o.pl,5)/5+15*(o.smp?Math.min(o.l30/o.smp,1):0));
+ const hi=o.a>=60, lg=o.L>=90||o.l90>=3; o.qd=hi&&lg?1:hi?2:lg?3:4;
+ o.band=o.a>=600?"3 مليون+":o.a>=200?"1 إلى 3 مليون":o.a>=50?"250 ألف إلى مليون":o.a>=10?"50 إلى 250 ألف":"أقل من 50 ألف";
+ return o;});
+const QN={1:"رابح ثابت",2:"متجدد سريع",3:"صغير ثابت",4:"تجريبي"};
+const libUrl=pid=>`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=SA&view_all_page_id=${pid}`;
+// tabs
+const T=[["sum","الخلاصة"],["list","القائمة الكاملة"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
+$('#tabs').innerHTML=T.map(([i,t])=>`<a href="#${i}" data-t="${i}">${t}</a>`).join('');
+const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));};
+window.addEventListener('hashchange',()=>{show(location.hash.slice(1)||'sum');window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})});
+show(location.hash.slice(1)||'sum');
+// KPIs
+const totAds=R.reduce((s,r)=>s+r.a,0), secs=[...new Set(R.map(r=>r.s))];
+const k=[[fmt(R.length),"معلن نشط في المسح"],[fmt(totAds),"إعلان حي الآن"],[secs.length,"قطاع"],[fmt(R.filter(r=>r.L>=90).length),"معلن لديه إعلان عمره +90 يوم"],[CASES.length,"حالة عائد منشورة"]];
+$('#kpis').innerHTML=k.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+// summary
+const byHeat=[...R].sort((a,b)=>b.heat-a.heat), byLong=R.filter(r=>r.a>=10).sort((a,b)=>b.L-a.L);
+const facts=[
+ `<b>ما هو مؤكد</b> عدد الإعلانات الحية لكل معلن وتاريخ بدايتها ومنصاتها مأخوذ مباشرة من مكتبة إعلانات ميتا للسعودية يوم 25 ديسمبر 2026`,
+ `<b>ما هو تقدير</b> قيمة الإنفاق · ميتا لا تكشفها خارج أوروبا والإعلانات السياسية · سناب وتيك توك لا تكشفان مكتبة إعلانات للسعودية · فالإنفاق هنا فئة تقديرية من حجم النشاط`,
+ `<b>الأعلى حرارة الآن</b> ${byHeat.slice(0,6).map(r=>r.n).join(' · ')}`,
+ `<b>الأطول نفسا</b> ${byLong.slice(0,5).map(r=>`${r.n} (${fmt(r.L)} يوم)`).join(' · ')}`,
+ `<b>أكبر قصة للمليون</b> علامة تجميل أنفقت قرابة 1.97 مليون ريال على سناب في 4 سنوات وحققت 3.8 مليون إيراد · عائد 1.94 · بعد هامش ربح 60% يبقى ربح صافٍ قرابة 320 ألف فقط · الإيراد الكبير لا يعني ربحا كبيرا`,
+ `<b>أسرع عائد منشور</b> فزهة عباية في رمضان 2026: قرابة 142 ألف ريال على تيك توك جلبت قرابة 1.68 مليون إيراد · 7,231 طلب بتكلفة 19.59 ريال للطلب`,
+ `<b>اكتشاف</b> موردون يدفعون إعلانات توجه لمتاجر غيرهم (BenQ وSamsung إلى جرير · Dexcom وNIDO إلى النهدي) · ميزانية تعاونية يمكن لكُن فتحها لأي متجر`,
+ `<b>اكتشاف</b> علامات كبيرة مثل جاهز والنهدي وتابي وفيمتو لم نجد لها إعلانات نشطة باسمها على ميتا اليوم · غالبا تركز على سناب وتيك توك أو تعلن عبر شركاء`
+];
+$('#facts').innerHTML=facts.map(f=>`<p>${f}</p>`).join('');
+$('#market').innerHTML=Object.values(MARKET).map(f=>`<p>${f}</p>`).join('');
+$('#yougov').innerHTML=YOUGOV.map(([m,t])=>`<p><b>${m}</b> ${t}</p>`).join('');
+// list
+let cur="all",shown=60;
+const secCount={};R.forEach(r=>secCount[r.s]=(secCount[r.s]||0)+1);
+$('#secChips').innerHTML=`<button class="chip on" data-s="all">الكل ${R.length}</button>`+Object.entries(secCount).sort((a,b)=>b[1]-a[1]).map(([s,c])=>`<button class="chip" data-s="${s}">${sar(s)} ${c}</button>`).join('');
+$('#secChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.s;document.querySelectorAll('#secChips .chip').forEach(c=>c.classList.toggle('on',c===b));shown=60;draw();});
+['#qq','#sortBy','#quadSel'].forEach(s=>$(s).addEventListener('input',()=>{shown=60;draw()}));
+$('#moreBtn').addEventListener('click',()=>{shown+=120;draw()});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){const q=$('#qq').value.trim().toLowerCase(),sb=$('#sortBy').value,qd=$('#quadSel').value;
+ let L=R.filter(r=>(cur==="all"||r.s===cur)&&(!q||r.n.toLowerCase().includes(q))&&(!qd||r.qd==qd));
+ L.sort((a,b)=>b[sb]-a[sb]||b.a-a.a);
+ $('#cnt').textContent=`${fmt(L.length)} معلن`;
+ $('#tb').innerHTML=L.slice(0,shown).map(r=>`<tr><td><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}</div></td><td class="n">${r.heat}<div class="bar"><i style="width:${r.heat}%"></i></div></td><td class="n">${fmt(r.a)}</td><td class="n">${r.L?fmt(r.L)+' يوم':'—'}</td><td class="n hide-m">${r.l90}</td><td class="hide-m">${r.pl}</td><td><span class="q q${r.qd}">${QN[r.qd]}</span></td><td class="hide-m n">${r.band}</td></tr>`).join('');
+ $('#moreBtn').style.display=L.length>shown?'block':'none';}
+draw();
+// pay
+const li=(r,v,s)=>`<li><div><a href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="s">${s}</div></div><span class="v">${v}</span></li>`;
+$('#topHeat').innerHTML=byHeat.slice(0,25).map(r=>li(r,r.heat,`${sar(r.s)} · ${fmt(r.a)} إعلان · ${r.band}`)).join('');
+const bs={};R.forEach(r=>{(bs[r.s]=bs[r.s]||[]).push(r)});
+$('#bySec').innerHTML=Object.entries(bs).sort((a,b)=>b[1].length-a[1].length).map(([s,l])=>{l.sort((a,b)=>b.heat-a.heat);return `<div class="frame" style="padding:12px 0"><b>${sar(s)}</b><div class="note">${l.slice(0,5).map(r=>`${esc(r.n)} ${r.heat}`).join(' · ')}</div></div>`}).join('');
+// long
+$('#topLong').innerHTML=byLong.slice(0,25).map(r=>li(r,fmt(r.L)+' يوم',`${sar(r.s)} · ${fmt(r.a)} إعلان نشط`)).join('');
+$('#top90').innerHTML=R.filter(r=>r.a>=10).sort((a,b)=>b.l90-a.l90).slice(0,25).map(r=>li(r,r.l90,`${sar(r.s)} · من أصل ${r.smp} أعلى إعلانات ظهورا`)).join('');
+const qc={1:0,2:0,3:0,4:0};R.forEach(r=>qc[r.qd]++);
+const qd=[[1,"حرارة عالية وعمر طويل","يحتاج قياسا حقيقيا وتوسعا وشراكة نتيجة"],[2,"حرارة عالية وعمر قصير","ينفق ويبدل باستمرار · أكبر هدر وأسرع قرار شراء"],[3,"حرارة منخفضة وعمر طويل","لديه إعلان رابح لم يوسعه · خطة توسع"],[4,"حرارة منخفضة وعمر قصير","في البداية · يحتاج أساسا متينا"]];
+$('#quad').innerHTML=qd.map(([i,a,b])=>`<div><em>${fmt(qc[i])}</em><b>${QN[i]}</b><span>${a}<br>${b}</span></div>`).join('');
+// calc
+$('#cSec').innerHTML=Object.keys(PRESETS).map(s=>`<option>${s}</option>`).join('');
+const setP=()=>{const p=PRESETS[$('#cSec').value];$('#cCpm').value=p.cpm;$('#cCtr').value=p.ctr;$('#cCvr').value=p.cvr;$('#cAov').value=p.aov;$('#cMg').value=p.mg;$('#cRep').value=p.rep;calc();};
+$('#cSec').addEventListener('change',setP);
+document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc));
+function calc(){const v=id=>+$(id).value||0;const B=v('#cB'),imp=B/v('#cCpm')*1000,reach=imp/Math.max(v('#cFreq'),1),clk=imp*v('#cCtr')/100,ord=clk*v('#cCvr')/100,rev=ord*v('#cAov'),inc=rev*v('#cInc')/100,gp=inc*v('#cMg')/100,net=gp-B,ltv=gp*Math.max(v('#cRep'),1)-B;
+ const row=(t,x,c='')=>`<div class="${c}"><span>${t}</span><b>${x}</b></div>`;
+ $('#lad1').innerHTML=row('الميزانية',fmt(B)+' ريال','big')+row('مرات الظهور',fmt(imp))+row('أشخاص وصلهم الإعلان',fmt(Math.min(reach,35e6)))+row('نقرات',fmt(clk))+row('طلبات أو مبيعات',fmt(ord))+row('الإيراد كما تعلنه المنصة',fmt(rev)+' ريال')+row('العائد كما تعلنه المنصة',(rev/B).toFixed(2)+'x','big');
+ $('#lad2').innerHTML=row('الإيراد الإضافي الحقيقي',fmt(inc)+' ريال')+row('العائد الإضافي الحقيقي',(inc/B).toFixed(2)+'x')+row('الربح الإجمالي من الإضافي',fmt(gp)+' ريال')+row('صافي بعد الميزانية (أول شراء)',fmt(net)+' ريال','big '+(net<0?'neg':'pos'))+row('صافي مع تكرار الشراء لسنة',fmt(ltv)+' ريال','big '+(ltv<0?'neg':'pos'))+row('نقطة التعادل: العائد المطلوب من المنصة',(100/(v('#cMg')*v('#cInc')/100)).toFixed(2)+'x');}
+setP();
+// cases
+$('#cases').innerHTML=CASES.map(c=>`<div class="case"><div><b>${esc(c.b)}</b> <span class="note">${sar(c.s)} · ${c.p} · ${c.t}</span>${c.spend?`<div class="note">إنفاق ${fmt(c.spend)} ريال ← إيراد ${fmt(c.rev)} ريال</div>`:''}</div><div class="r">${c.roas?c.roas+'x':'—'}</div><div class="m">${c.note}</div><div class="src"><a href="${c.u}" target="_blank" rel="noopener">${c.d}</a></div></div>`).join('');
+const lessons=[
+ `<b>العائد ينخفض كلما كبرت الميزانية</b> فزهة عباية حققت 11.8x على قرابة 142 ألف · لو ضاعفت إلى مليون لن تحقق 11.8 مليون إيراد لأن الجمهور الأسهل يُستهلك أولا · الحالة الوحيدة الطويلة والكبيرة (تجميل على سناب 4 سنوات) استقرت عند 1.94x`,
+ `<b>نقطة التعادل تحدد كل شيء</b> بهامش ربح 55% وجزء إضافي حقيقي 55% يحتاج المعلن عائد منصة 3.3x فقط ليتعادل · أي رقم أقل يعني أن المليون يخسر حتى لو بدا الإيراد كبيرا`,
+ `<b>التتبع وحده يرفع العائد</b> سمنان وروكسا وأروماتيك رفعت العائد بربط Conversions API قبل أي تغيير في الإعلان · أرخص تحسين وأسرع عائد`,
+ `<b>المحتوى يتفوق على الميزانية</b> ريفي +371% بفيديو متعدد المنتجات · هوم سنتر -44% تكلفة بعشرة صناع محتوى · فانيلا 36x بأسلوب Spark Ads`,
+ `<b>المواسم تضاعف</b> أغلب أعلى الأرقام في رمضان واليوم الوطني والجمعة البيضاء`,
+ `<b>الوعي له قيمة تقاس</b> جبل عمر +16 نقطة وعي بعدسات رمضان والحج · Annalect وجدت أن تخصيص 40 إلى 70% للوعي يرفع العائد الكلي 1.5x`
+];
+$('#milLessons').innerHTML=lessons.map(f=>`<p>${f}</p>`).join('');
+// frames
+$('#frames').innerHTML=FRAMES.map(f=>`<div class="frame"><span class="k">${f.k}</span><span class="e">${f.e}</span><div class="t">${f.t}</div><div>${f.b}</div><div class="u">${f.use}</div></div>`).join('');
+$('#ideaList').innerHTML=IDEAS.map(([a,b])=>`<p><b>${a}</b> ${b}</p>`).join('');
+$('#first').innerHTML=R.filter(r=>r.qd===2).sort((a,b)=>b.heat-a.heat).slice(0,30).map(r=>li(r,r.heat,`${sar(r.s)} · ${fmt(r.a)} إعلان · أقدم إعلان ${r.L} يوم`)).join('');
+// method
+const M=[
+ `<b>المصدر الأساسي</b> مكتبة إعلانات ميتا للسعودية (facebook.com/ads/library) يوم 25 ديسمبر 2026 · لكل معلن: عدد الإعلانات النشطة وتواريخ بداية أعلى 30 إعلانا ظهورا ومنصاتها`,
+ `<b>كيف بنينا القائمة</b> بحثنا عن 201 علامة سعودية وخليجية معروفة في 27 قطاعا ثم بحثنا بخمسين كلمة قطاعية (شقق للبيع · عيادة · عطر · تمويل · مطعم وغيرها) وأضفنا كل معلن ظهر في النتائج ثم قرأنا صفحته`,
+ `<b>حدود البيانات</b> ميتا تعرض للسعودية الإعلانات النشطة فقط · العمر محسوب من أعلى 30 إعلانا ظهورا لكل معلن · المعلن الذي يعلن بأكثر من صفحة يظهر بصفحته الأكبر · بعض الصفحات عالمية تستهدف السعودية ضمن دول أخرى`,
+ `<b>فئة الإنفاق</b> تقدير من كُن لا رقم منشور · مبني على أن المعلن لا يبقي مئات الإعلانات نشطة إلا بميزانية كبيرة: أقل من 10 إعلانات أقل من 50 ألف شهريا · 10 إلى 49 من 50 إلى 250 ألف · 50 إلى 199 من 250 ألف إلى مليون · 200 إلى 599 من مليون إلى 3 · 600 فأكثر فوق 3 ملايين · الثقة منخفضة ويستخدم للترتيب فقط`,
+ `<b>المنصات الأخرى</b> سناب وتيك توك لا تكشفان مكتبة إعلانات تجارية للسعودية (تيك توك تكشف لأوروبا فقط) · مركز شفافية قوقل يعرض الإعلانات بلا إنفاق · لذلك أرقامهما من حالات منشورة`,
+ `<b>السوق</b> Sensor Tower عبر <a href="https://jawlah.co/en/65711" target="_blank" rel="noopener">جولة</a> · <a href="https://yougov.com/articles/53984-ksa-advertisers-of-the-month" target="_blank" rel="noopener">YouGov</a> · <a href="https://www.zawya.com/en/press-release/companies-news/snapchat-delivered-a-14-higher-roi-than-the-grouped-channel-average-d1kliio8" target="_blank" rel="noopener">Annalect MMM</a> · معايير تكلفة الظهور من <a href="https://rankrushksa.com/blog/social-media/snapchat-meta-tiktok-ksa-benchmarks/" target="_blank" rel="noopener">وكالات سعودية</a>`,
+ `<b>لم نتواصل</b> مع أي معلن ولم نرسل شيئا`
+];
+$('#method').innerHTML=M.map(f=>`<p>${f}</p>`).join('');
+})();
+</script>
+</body>
+</html>
