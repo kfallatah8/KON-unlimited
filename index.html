@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-l="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فكاك | نظام التعافي من الحب المؤذي</title>
+<meta name="description" content="فكاك نظام رقمي من 30 يوما يفك التعلق بشخص يؤذيك خطوة بخطوة">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3ede4">
+<meta property="og:title" content="فكاك | نظام التعافي من الحب المؤذي">
+<meta property="og:description" content="ليس ضعفا منك إنه تعلق وكل تعلق يمكن فكه">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--paper:#f3ede4;--paper2:#ebe3d7;--ink:#1f1b1a;--soft:#5e5550;--line:#d6ccbe;--clay:#9a4632;--clay2:#7d3726;--night:#1c1918;--nightink:#efe7dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;font-size:18px;line-height:1.75;font-weight:400}
+html[data-l=en] body{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6}
+html[data-l=ar] [lang=en]{display:none!important}
+html[data-l=en] [lang=ar]{display:none!important}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.narrow{width:min(680px,100% - 40px);margin-inline:auto}
+header.top{position:fixed;inset-inline:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{font-weight:700;font-size:20px;letter-spacing:0;text-decoration:none}
+.brand small{font-weight:400;color:var(--soft);font-size:14px;margin-inline-start:8px}
+.top nav{display:flex;gap:6px;align-items:center}
+.lang{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-size:17px;font-weight:500;text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.btn:hover{background:#000;transform:translateY(-1px)}
+.btn:focus-visible,.lang:focus-visible,.opt:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.clay{background:var(--clay)}.btn.clay:hover{background:var(--clay2)}
+.btn.sm{min-height:42px;font-size:15px;padding:0 18px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-content:center;padding:110px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(44px,8.4vw,104px);line-height:1.08;font-weight:700;letter-spacing:-.01em;max-width:11ch}
+html[data-l=en] .hero h1{letter-spacing:-.03em;max-width:12ch}
+.hero p.lead{margin-top:26px;font-size:clamp(19px,2.1vw,23px);color:var(--soft);max-width:34ch}
+.hero .acts{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.thread{position:relative;height:170px;margin-top:6vh;pointer-events:none}
+.thread svg{width:100%;height:100%}
+.thread path{fill:none;stroke:var(--clay);stroke-width:1.6;stroke-linecap:round}
+.hero .note{margin-top:22px;font-size:14px;color:var(--soft)}
+
+section{padding:clamp(80px,12vw,150px) 0}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.2;font-weight:700;max-width:18ch}
+html[data-l=en] h2{letter-spacing:-.02em}
+h3{font-size:21px;font-weight:700;line-height:1.4}
+p+p{margin-top:14px}
+.muted{color:var(--soft)}
+
+/* why */
+.why .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start;margin-top:50px}
+.why .big{font-size:clamp(22px,2.4vw,28px);line-height:1.6}
+.why dl{display:grid;gap:34px}
+.why dt{font-weight:700;font-size:20px}
+.why dd{color:var(--soft);margin-top:6px}
+
+/* quiz */
+.quiz{background:var(--paper2)}
+.qbox{margin-top:40px;background:var(--paper);border-radius:28px;padding:clamp(22px,4vw,48px);box-shadow:0 1px 0 var(--line)}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--soft)}
+.bar{height:3px;background:var(--line);border-radius:3px;margin:14px 0 30px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--clay);transition:width .35s ease}
+.qtext{font-size:clamp(22px,2.6vw,30px);font-weight:500;line-height:1.5;min-height:3em}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.opt{border:1px solid var(--line);background:transparent;border-radius:16px;padding:16px 10px;font:inherit;font-size:16px;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--ink)}
+.opt.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.qnav{display:flex;justify-content:space-between;margin-top:22px}
+.qnav button{background:none;border:0;font:inherit;font-size:15px;color:var(--soft);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.result{display:none}
+.result.show{display:block}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score b{font-size:clamp(64px,9vw,110px);line-height:1;font-weight:700;color:var(--clay)}
+.score span{font-size:22px;font-weight:700}
+.meter{height:10px;border-radius:10px;background:linear-gradient(90deg,#c9bfae 0,#b0715f 60%,var(--clay) 100%);position:relative;margin:24px 0 8px}
+html[dir=rtl] .meter{transform:scaleX(-1)}
+.meter i{position:absolute;top:-6px;width:4px;height:22px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.rtext{margin-top:26px;font-size:19px}
+.capture{margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
+.capture form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.capture input[type=text]{flex:1 1 240px;min-height:52px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 20px;font:inherit;font-size:17px;color:var(--ink)}
+.capture label.c{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);margin-top:12px}
+.capture .ok{display:none;margin-top:14px;font-weight:500;color:var(--clay)}
+
+/* sos */
+.sos{background:var(--night);color:var(--nightink)}
+.sos .muted{color:#b4aa9f}
+.sos .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;margin-top:46px}
+.ring{position:relative;width:min(340px,80vw);aspect-ratio:1;margin-inline:auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3}
+.ring .bg{stroke:#3a3431}.ring .fg{stroke:#d08a72;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16%}
+.ring .t{font-size:64px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.ring .p{font-size:17px;margin-top:12px;min-height:3.4em;color:#d9cfc3}
+.sos .btn{background:var(--nightink);color:var(--night)}
+.sos .btn.ghost{background:transparent;color:var(--nightink);border-color:#6b625c}
+.sos textarea{width:100%;min-height:130px;margin-top:16px;border-radius:18px;border:1px solid #4a423e;background:#24201e;color:var(--nightink);padding:16px;font:inherit;font-size:16px;resize:vertical}
+.held{margin-top:16px;font-size:15px;color:#b4aa9f}
+
+/* inside */
+.stages{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.stage{padding:26px 22px 10px 0;border-inline-end:1px solid var(--line)}
+html[dir=rtl] .stage{padding:26px 0 10px 22px}
+.stage:last-child{border-inline-end:0}
+.stage .d{font-size:14px;color:var(--soft)}
+.stage h3{font-size:30px;margin:6px 0 12px}
+.stage ul{list-style:none;display:grid;gap:8px;color:var(--soft);font-size:16px}
+.formats{margin-top:50px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--soft);font-size:16px}
+.formats b{color:var(--ink);font-weight:500}
+
+/* who */
+.who .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);margin-top:46px}
+.who ul{list-style:none;display:grid;gap:16px}
+.who li{padding-inline-start:26px;position:relative}
+.who li:before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:12px;height:1.5px;background:var(--clay)}
+.who .no li:before{background:var(--soft)}
+
+/* maker */
+.maker{background:var(--paper2)}
+.maker blockquote{font-size:clamp(24px,3vw,36px);line-height:1.55;font-weight:500;max-width:28ch}
+.maker .by{margin-top:26px;color:var(--soft)}
+
+/* price */
+.plans{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:26px;padding:30px 26px;display:flex;flex-direction:column;gap:14px;background:var(--paper)}
+.plan.main{border-color:var(--ink);background:#fff}
+.plan .pr{font-size:44px;font-weight:700;line-height:1}
+.plan .pr small{font-size:16px;font-weight:400;color:var(--soft);margin-inline-start:6px}
+.plan ul{list-style:none;display:grid;gap:8px;color:var(--soft);font-size:16px;flex:1}
+.plan .btn{width:100%}
+.guar{margin-top:34px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:26px}
+.guar p{max-width:60ch}
+.gift{margin-top:16px}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{cursor:pointer;font-size:20px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-weight:300;font-size:26px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin-top:12px;color:var(--soft)}
+
+.close{text-align:center}
+.close h2{margin-inline:auto}
+.close .acts{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:40px 0 60px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .safe{max-width:70ch}
+.stick{position:fixed;inset-inline:12px;bottom:12px;z-index:30;display:none}
+.stick .btn{width:100%;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+ body{font-size:17px}
+ .why .grid,.sos .grid,.who .cols{grid-template-columns:1fr}
+ .stages{grid-template-columns:1fr 1fr}
+ .stage:nth-child(2){border-inline-end:0}
+ .plans{grid-template-columns:1fr}
+ .opts{grid-template-columns:1fr 1fr}
+ .top .btn{display:none}
+ .stick.on{display:block}
+ .thread{height:120px;margin-top:40px}
+}
+@media (max-width:520px){.stages{grid-template-columns:1fr}.stage{border-inline-end:0!important;border-bottom:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* v2 */
+.capture input[type=text]{min-width:0;width:100%}
+.capture form{display:grid!important;grid-template-columns:1fr auto}
+@media (max-width:520px){.capture form{grid-template-columns:1fr}}
+.sub{margin-top:16px;max-width:52ch;font-size:clamp(17px,1.8vw,20px)}
+.slot .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center;margin-top:46px}
+.machine{background:var(--night);color:var(--nightink);border-radius:30px;padding:clamp(22px,4vw,40px);display:grid;gap:18px;justify-items:center;text-align:center}
+.screen{width:100%;min-height:150px;border-radius:20px;background:#24201e;display:grid;place-items:center;padding:20px;font-size:clamp(19px,2.2vw,24px);line-height:1.5;transition:background .3s}
+.screen .ph{color:#8f857b;font-size:16px}
+.screen.warm{background:#5a2a1f;color:#fff}
+.screen .who{display:block;font-size:13px;color:#a79c90;margin-bottom:6px}
+.screen.spin{animation:jig .35s ease}
+@keyframes jig{0%{transform:translateY(0)}30%{transform:translateY(-6px)}60%{transform:translateY(3px)}100%{transform:none}}
+.pull{min-width:180px}
+.tally{font-size:14px;color:#b4aa9f;font-variant-numeric:tabular-nums}
+.slot .big{font-size:clamp(20px,2.2vw,26px);line-height:1.65}
+.insight{margin-top:22px;font-weight:500;color:var(--clay);min-height:1.5em;font-size:19px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,60px);margin-top:70px;border-top:1px solid var(--ink);padding-top:28px}
+.three dt{font-weight:700;font-size:20px}
+.three dd{color:var(--soft);margin-top:6px;font-size:16px}
+.who-toggle{display:flex;align-items:center;gap:8px;margin-top:26px;font-size:15px;color:var(--soft)}
+.seg{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 18px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.seg.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.racts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.sample{padding-top:0}
+.paper{max-width:640px;margin-inline:auto;background:#fffdf9;border:1px solid var(--line);border-radius:6px;padding:clamp(26px,5vw,54px);box-shadow:0 30px 60px -40px rgba(60,40,30,.35)}
+.ptop{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:24px}
+.pday{font-variant-numeric:tabular-nums}
+.paper h3{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
+.paper p{color:var(--ink)}
+.lines{list-style:none;margin-top:26px;display:grid;gap:26px;counter-reset:l}
+.lines li{border-bottom:1px solid var(--line);height:30px;position:relative;counter-increment:l}
+.lines li:before{content:counter(l);position:absolute;inset-inline-start:0;bottom:4px;font-size:14px;color:var(--clay)}
+.pfoot{margin-top:24px;font-size:14px;color:var(--soft)}
+.lbl{display:block;margin-top:26px;font-size:15px;color:#b4aa9f}
+.sos .row{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:860px){.slot .grid{grid-template-columns:1fr}.three{grid-template-columns:1fr;gap:24px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="#top"><span lang="ar">فكاك</span><span lang="en">Fikak</span><small lang="ar">نظام التعافي من الحب المؤذي</small><small lang="en">toxic love recovery</small></a>
+ <nav>
+  <a class="btn sm" href="#price" data-ev="cta_top"><span lang="ar">النظام الكامل</span><span lang="en">Get the system</span></a>
+  <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+ </nav>
+</header>
+
+<main id="top">
+<!-- 1 hero -->
+<section class="hero">
+ <div class="wrap">
+  <h1><span lang="ar">ليس ضعفا منك<br>إنه تعلق<br>وكل تعلق يمكن فكه</span><span lang="en">It isn’t weakness. It’s a bond, and every bond can be untied.</span></h1>
+  <p class="lead"><span lang="ar">فكاك نظام رقمي من 30 يوما يفك التعلق بشخص يؤذيك خطوة بخطوة<br>صممه أخصائي نفسي يعمل مع الناس منذ 2007</span><span lang="en">Fikak is a 30-day digital system that loosens your attachment to someone who hurts you, one step at a time. Designed by a psychologist working with people since 2007.</span></p>
+  <div class="acts">
+   <a class="btn" href="#quiz" data-ev="cta_quiz"><span lang="ar">اختبار التعلق في 3 دقائق</span><span lang="en">Take the 3-minute test</span></a>
+   <a class="btn ghost" href="#price" data-ev="cta_hero_buy"><span lang="ar">النظام الكامل</span><span lang="en">Get the system</span></a>
+  </div>
+  <p class="note"><span lang="ar">للنساء والرجال · خاص تماما ولا يعرف أحد بشرائك</span><span lang="en">For women and men · completely private</span></p>
+ </div>
+ <div class="thread" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path id="knot"/></svg></div>
+</section>
+
+<!-- 2 slot machine -->
+<section class="slot" id="why">
+ <div class="wrap">
+  <h2><span lang="ar">لماذا يعود الناس إلى من يؤذيهم</span><span lang="en">Why people go back to someone who hurts them</span></h2>
+  <p class="muted sub"><span lang="ar">جرب بنفسك قبل أن تقرأ الشرح<br>اسحب الذراع وانتظر الرسالة الحلوة</span><span lang="en">Try it before you read the explanation. Pull the lever and wait for the sweet message.</span></p>
+  <div class="grid">
+   <div class="machine">
+    <div class="screen" id="slotScreen" aria-live="polite"><span class="ph"><span lang="ar">ماذا سيصلك هذه المرة</span><span lang="en">What will you get this time?</span></span></div>
+    <button class="btn clay pull" type="button" id="pull"><span lang="ar">اسحب</span><span lang="en">Pull</span></button>
+    <div class="tally"><span lang="ar">السحبات</span><span lang="en">Pulls</span> <span id="tPull">0</span> · <span lang="ar">الرسائل الحلوة</span><span lang="en">Sweet</span> <span id="tSweet">0</span></div>
+   </div>
+   <div class="explain" id="explain">
+    <p class="big rv" lang="ar">هذه هي آلة الحظ التي يصنعها الحب المؤذي<br>قسوة وتجاهل في أغلب الأيام<br>ثم حنان مفاجئ لا تعرف متى يأتي<br>العقل يتعلق بالمكافأة غير المتوقعة أكثر من تعلقه بالمكافأة الثابتة<br>ويسمي علماء النفس ذلك التعزيز المتقطع</p>
+    <p class="big rv" lang="en">This is the slot machine a hurtful love builds. Coldness most days, then sudden warmth you can’t predict. The mind bonds harder to unpredictable rewards than to steady ones. Psychologists call it intermittent reinforcement.</p>
+    <p class="insight" id="insight"></p>
+   </div>
+  </div>
+  <dl class="three rv">
+   <div><dt><span lang="ar">الجرعة</span><span lang="en">The dose</span></dt><dd><span lang="ar">رسالة واحدة بعد غياب تمنح راحة كبيرة وتعيد العداد إلى الصفر</span><span lang="en">One message after a silence brings huge relief and resets the clock.</span></dd></div>
+   <div><dt><span lang="ar">الذاكرة الانتقائية</span><span lang="en">The selective memory</span></dt><dd><span lang="ar">العقل يحفظ الأيام الحلوة القليلة ويخفف الباقي حتى يبدو الرجوع منطقيا</span><span lang="en">The mind keeps the few good days and softens the rest, so going back feels reasonable.</span></dd></div>
+   <div><dt><span lang="ar">الفراغ</span><span lang="en">The emptiness</span></dt><dd><span lang="ar">الخوف من المكان الفارغ أحيانا أكبر من الخوف من الشخص نفسه</span><span lang="en">Fear of the empty space can feel bigger than fear of the person.</span></dd></div>
+  </dl>
+ </div>
+</section>
+
+<!-- 3 quiz -->
+<section class="quiz" id="quiz">
+ <div class="narrow">
+  <h2><span lang="ar">اختبار التعلق</span><span lang="en">The attachment test</span></h2>
+  <p class="muted sub"><span lang="ar">ثماني عبارات قصيرة ثم سؤال عن مرحلتك<br>النتيجة تظهر فورا ولا نحفظ إجاباتك</span><span lang="en">Eight short statements, then one question about where you are. Your result shows instantly. We don’t store your answers.</span></p>
+  <div class="who-toggle" role="group" aria-label="The other person">
+   <span lang="ar">الطرف الآخر</span><span lang="en">The other person</span>
+   <button type="button" class="seg on" data-g="m"><span lang="ar">هو</span><span lang="en">He</span></button>
+   <button type="button" class="seg" data-g="f"><span lang="ar">هي</span><span lang="en">She</span></button>
+  </div>
+  <div class="qbox" id="qbox">
+   <div id="qrun">
+    <div class="qhead"><span id="qcount"></span><span lang="ar">اختر الأقرب لحالك</span><span lang="en">Pick what fits best</span></div>
+    <div class="bar"><i id="qbar"></i></div>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <div class="qnav"><button type="button" id="qback"><span lang="ar">السؤال السابق</span><span lang="en">Previous</span></button></div>
+   </div>
+   <div class="result" id="result" aria-live="polite">
+    <div class="score"><b id="rs">0</b><span id="rl"></span></div>
+    <div class="meter"><i id="rm"></i></div>
+    <div class="scale"><span lang="ar">خفيف</span><span lang="ar">متوسط</span><span lang="ar">عميق</span><span lang="en">Light</span><span lang="en">Moderate</span><span lang="en">Deep</span></div>
+    <p class="rtext" id="rt"></p>
+    <div class="racts">
+     <a class="btn clay" href="#price" data-ev="cta_result"><span lang="ar">بدء النظام</span><span lang="en">Start the system</span></a>
+     <button class="btn ghost" type="button" id="share"><span lang="ar">حفظ النتيجة صورة</span><span lang="en">Save result as image</span></button>
+     <button class="btn ghost" type="button" id="again"><span lang="ar">إعادة الاختبار</span><span lang="en">Retake</span></button>
+    </div>
+    <div class="capture">
+     <h3><span lang="ar">خطة أول ثلاثة أيام مجانا</span><span lang="en">The first 3 days, free</span></h3>
+     <p class="muted"><span lang="ar">رسالة قصيرة كل مساء لمدة ثلاثة أيام على واتساب أو البريد حسب نتيجتك<br>وتتوقف بكلمة واحدة متى شئت</span><span lang="en">One short message each evening for three days on WhatsApp or email, matched to your result. Stop anytime with one word.</span></p>
+     <form id="cap" novalidate>
+      <input type="text" id="contact" inputmode="email" autocomplete="email" aria-label="WhatsApp or email">
+      <button class="btn" type="submit"><span lang="ar">أرسلوا الخطة</span><span lang="en">Send me the plan</span></button>
+     </form>
+     <label class="c"><input type="checkbox" id="consent"> <span><span lang="ar">أوافق على استلام رسائل فكاك وأستطيع إيقافها في أي وقت</span><span lang="en">I agree to receive Fikak messages and can stop them anytime.</span></span></label>
+     <p class="ok" id="capok"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 sos tool -->
+<section class="sos" id="sos">
+ <div class="wrap">
+  <h2><span lang="ar">قبل أن ترسل الرسالة</span><span lang="en">Before you send that message</span></h2>
+  <p class="muted sub"><span lang="ar">الرغبة في التواصل تشتد ثم تهدأ خلال دقائق<br>امنحها تسعين ثانية هنا قبل أن تقرر</span><span lang="en">The urge to reach out rises, then falls within minutes. Give it ninety seconds here before you decide.</span></p>
+  <div class="grid">
+   <div class="ring" role="timer" aria-live="off">
+    <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="fg" id="ringfg" cx="60" cy="60" r="56" stroke-dasharray="351.86" stroke-dashoffset="0"/></svg>
+    <div class="in"><div><div class="t" id="tt">1:30</div><div class="p" id="tp"></div></div></div>
+   </div>
+   <div>
+    <div class="row">
+     <button class="btn" type="button" id="tgo"><span lang="ar">بدء التسعين ثانية</span><span lang="en">Start 90 seconds</span></button>
+     <button class="btn ghost" type="button" id="treset"><span lang="ar">من جديد</span><span lang="en">Reset</span></button>
+    </div>
+    <label for="letter" class="lbl"><span lang="ar">اكتب الرسالة هنا بدل إرسالها</span><span lang="en">Write the message here instead of sending it</span></label>
+    <textarea id="letter"></textarea>
+    <p class="held" id="held"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 inside -->
+<section class="inside" id="inside">
+ <div class="wrap">
+  <h2><span lang="ar">ثلاثون يوما في أربع مراحل</span><span lang="en">Thirty days in four stages</span></h2>
+  <p class="muted sub"><span lang="ar">كل يوم مهمة واحدة واضحة من عشر إلى عشرين دقيقة<br>بالترتيب الذي يحتاجه العقل ليفك التعلق</span><span lang="en">One clear task a day, ten to twenty minutes, in the order the mind needs to let go.</span></p>
+  <div class="stages rv">
+   <div class="stage"><div class="d"><span lang="ar">الأيام 1 إلى 7</span><span lang="en">Days 1 to 7</span></div><h3><span lang="ar">الفك</span><span lang="en">Release</span></h3><ul><li lang="ar">خطة أول 72 ساعة</li><li lang="ar">قطع التواصل بطريقة يمكن الالتزام بها</li><li lang="ar">خريطة اللحظات التي تضعفك</li><li lang="en">The first 72 hours plan</li><li lang="en">No contact you can actually keep</li><li lang="en">Your trigger map</li></ul></div>
+   <div class="stage"><div class="d"><span lang="ar">الأيام 8 إلى 14</span><span lang="en">Days 8 to 14</span></div><h3><span lang="ar">الفراغ</span><span lang="en">Space</span></h3><ul><li lang="ar">روتين الليل</li><li lang="ar">رسائل لا ترسل</li><li lang="ar">ملء المكان الفارغ بما يخصك</li><li lang="en">A night routine</li><li lang="en">Letters you never send</li><li lang="en">Filling the space with yours</li></ul></div>
+   <div class="stage"><div class="d"><span lang="ar">الأيام 15 إلى 21</span><span lang="en">Days 15 to 21</span></div><h3><span lang="ar">الفهم</span><span lang="en">Clarity</span></h3><ul><li lang="ar">لماذا حدث الانجذاب من البداية</li><li lang="ar">نمط تعلقك</li><li lang="ar">العلامات التي تحميك لاحقا</li><li lang="en">Why the pull started</li><li lang="en">Your attachment pattern</li><li lang="en">Signs that protect you later</li></ul></div>
+   <div class="stage"><div class="d"><span lang="ar">الأيام 22 إلى 30</span><span lang="en">Days 22 to 30</span></div><h3><span lang="ar">البناء</span><span lang="en">Rebuild</span></h3><ul><li lang="ar">حدود جديدة</li><li lang="ar">قيمتك بعيدا عن رأيه أو رأيها</li><li lang="ar">شكل الحب الصحي لك</li><li lang="en">New boundaries</li><li lang="en">Your worth apart from their opinion</li><li lang="en">What healthy love looks like for you</li></ul></div>
+  </div>
+  <div class="formats"><span><b lang="ar">كراسات للطباعة</b><b lang="en">Printable workbooks</b></span><span><b lang="ar">تسجيلات صوتية قصيرة</b><b lang="en">Short audio guides</b></span><span><b lang="ar">بطاقات للجوال</b><b lang="en">Phone cards</b></span><span><b lang="ar">متتبع يومي</b><b lang="en">Daily tracker</b></span></div>
+ </div>
+</section>
+
+<!-- 6 day one sample -->
+<section class="sample">
+ <div class="wrap">
+  <div class="paper rv">
+   <div class="ptop"><span lang="ar">عينة من اليوم الأول</span><span lang="en">A sample from day one</span><span class="pday">01 / 30</span></div>
+   <h3><span lang="ar">ثلاث حقائق قبل النوم</span><span lang="en">Three truths before sleep</span></h3>
+   <p lang="ar">العقل في الليل يعرض عليك أجمل اللقطات فقط<br>اكتب الليلة ثلاثة مواقف آلمتك فعلا كما حدثت بالتفصيل<br>واحفظها في جوالك باسم الحقيقة<br>في المرة القادمة التي يشتد فيها الشوق اقرأها قبل أي قرار</p>
+   <p lang="en">At night the mind replays only the best scenes. Tonight, write down three moments that truly hurt you, exactly as they happened. Save them on your phone as “The truth”. Next time the longing peaks, read them before deciding anything.</p>
+   <ol class="lines"><li></li><li></li><li></li></ol>
+   <p class="pfoot"><span lang="ar">مدة التمرين عشر دقائق</span><span lang="en">Ten minutes</span></p>
+  </div>
+ </div>
+</section>
+
+<!-- 7 who -->
+<section class="who">
+ <div class="wrap">
+  <h2><span lang="ar">لمن هذا النظام</span><span lang="en">Who it is for</span></h2>
+  <div class="cols">
+   <ul class="rv">
+    <li><span lang="ar">لمن خرج من علاقة ثم عاد إليها أكثر من مرة</span><span lang="en">You left and went back more than once</span></li>
+    <li><span lang="ar">لمن انتهت علاقته منذ شهور وما زالت تسكن تفكيره</span><span lang="en">It ended months ago and still lives in your head</span></li>
+    <li><span lang="ar">لمن ما زال في العلاقة ويسأل نفسه هل المشكلة فيه</span><span lang="en">You are still in it and wonder if you are the problem</span></li>
+    <li><span lang="ar">لمن يريد أن يفهم نفسه حتى لا تتكرر القصة</span><span lang="en">You want to understand yourself so it doesn’t repeat</span></li>
+    <li><span lang="ar">ولمن يحب شخصا يمر بهذا ويريد أن يساعده بهدوء</span><span lang="en">And for anyone who loves someone going through this</span></li>
+   </ul>
+   <ul class="no rv">
+    <li><span lang="ar">في حالة الخطر الآن هذا ليس وقت البرنامج<br>اتصل على 1919 أو 911</span><span lang="en">If you are in danger right now, this isn’t the moment for a program. In Saudi Arabia call 1919 or 911.</span></li>
+    <li><span lang="ar">فكاك برنامج تعليمي للمساعدة الذاتية ولا يغني عن العلاج النفسي عند مختص مرخص</span><span lang="en">Fikak is educational self-help. It doesn’t replace therapy with a licensed specialist.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- 8 maker -->
+<section class="maker">
+ <div class="wrap">
+  <blockquote><span lang="ar">الناس تعرف قيمة الألماس وتنسى أنها أغلى منه<br>فكاك يعيد إليك القيمة التي ضاعت في علاقة لم ترها</span><span lang="en">People know what a diamond is worth and forget they are worth more. Fikak gives back the value a relationship couldn’t see.</span></blockquote>
+  <p class="by"><span lang="ar">صمم النظام أخصائي نفسي يعمل في الإرشاد منذ 2007 وتجاوزت ساعات استشاراته 4200 ساعة</span><span lang="en">Designed by a psychologist in counselling practice since 2007, with more than 4,200 consulting hours.</span></p>
+ </div>
+</section>
+
+<!-- 9 price -->
+<section class="price" id="price">
+ <div class="wrap">
+  <h2><span lang="ar">اختر طريقتك</span><span lang="en">Choose your way in</span></h2>
+  <div class="plans">
+   <div class="plan">
+    <h3><span lang="ar">النظام</span><span lang="en">The system</span></h3>
+    <div class="pr">149<small><span lang="ar">ريال مرة واحدة</span><span lang="en">SAR once</span></small></div>
+    <ul><li lang="ar">الثلاثون يوما كاملة</li><li lang="ar">كل الكراسات والتسجيلات</li><li lang="ar">لك مدى الحياة</li><li lang="en">All thirty days</li><li lang="en">Every workbook and audio</li><li lang="en">Yours for life</li></ul>
+    <a class="btn ghost buy" href="#" data-p="core" data-ev="buy_core"><span lang="ar">النظام 149</span><span lang="en">The system · 149</span></a>
+   </div>
+   <div class="plan main">
+    <h3><span lang="ar">النظام مع حقيبة الليل</span><span lang="en">System and the night kit</span></h3>
+    <div class="pr">189<small><span lang="ar">ريال مرة واحدة</span><span lang="en">SAR once</span></small></div>
+    <ul><li lang="ar">كل ما في النظام</li><li lang="ar">تسجيلات للساعات الصعبة بعد منتصف الليل</li><li lang="ar">بطاقات قبل الإرسال</li><li lang="en">Everything in the system</li><li lang="en">Audio for the hard hours after midnight</li><li lang="en">Before-you-send cards</li></ul>
+    <a class="btn buy" href="#" data-p="night" data-ev="buy_night"><span lang="ar">النظام والحقيبة 189</span><span lang="en">System and kit · 189</span></a>
+   </div>
+   <div class="plan">
+    <h3><span lang="ar">النظام مع رفيق الثلاثين يوما</span><span lang="en">System and a 30-day companion</span></h3>
+    <div class="pr">299<small><span lang="ar">ريال مرة واحدة</span><span lang="en">SAR once</span></small></div>
+    <ul><li lang="ar">كل ما في الحقيبة</li><li lang="ar">متابعة يومية قصيرة على واتساب</li><li lang="ar">تذكير في الأيام الصعبة</li><li lang="en">Everything in the kit</li><li lang="en">A short daily WhatsApp check-in</li><li lang="en">A nudge on the hard days</li></ul>
+    <a class="btn ghost buy" href="#" data-p="companion" data-ev="buy_companion"><span lang="ar">مع رفيق 299</span><span lang="en">With a companion · 299</span></a>
+   </div>
+  </div>
+  <div class="guar">
+   <p><span lang="ar">جرب الأيام السبعة الأولى وإن لم تشعر بفرق نعيد المبلغ كاملا خلال 14 يوما من الشراء</span><span lang="en">Do the first seven days. If you feel no difference, we refund you in full within 14 days of purchase.</span></p>
+   <a class="btn ghost sm buy" href="#" data-p="gift" data-ev="buy_gift"><span lang="ar">إهداء النظام لشخص تحبه</span><span lang="en">Gift it to someone</span></a>
+  </div>
+ </div>
+</section>
+
+<!-- 10 faq -->
+<section class="faq">
+ <div class="narrow">
+  <h2><span lang="ar">أسئلة قبل البداية</span><span lang="en">Before you start</span></h2>
+  <div class="fq">
+   <details><summary><span lang="ar">هل سيعرف أحد بشرائي</span><span lang="en">Will anyone know I bought it?</span></summary><p><span lang="ar">لا<br>يصلك الرابط على بريدك أو جوالك ولا نتواصل مع أي شخص غيرك</span><span lang="en">No. The link reaches your email or phone and we never contact anyone else.</span></p></details>
+   <details><summary><span lang="ar">هل يناسب من ما زال في العلاقة</span><span lang="en">Does it work if I am still in it?</span></summary><p><span lang="ar">نعم<br>المرحلة الثالثة تساعدك على رؤية الصورة بوضوح واتخاذ القرار بهدوء ودون ضغط من أحد</span><span lang="en">Yes. Stage three helps you see clearly and decide calmly, without pressure from anyone.</span></p></details>
+   <details><summary><span lang="ar">هل يناسب الرجال</span><span lang="en">Is it for men too?</span></summary><p><span lang="ar">نعم<br>التعلق المؤذي يصيب الرجال والنساء والتمارين نفسها تنفع الطرفين</span><span lang="en">Yes. A hurtful bond can hold anyone, and the exercises work the same way.</span></p></details>
+   <details><summary><span lang="ar">هل هذا علاج نفسي</span><span lang="en">Is this therapy?</span></summary><p><span lang="ar">لا<br>فكاك برنامج تعليمي للمساعدة الذاتية<br>إن كنت تعاني من اكتئاب شديد أو أفكار بإيذاء النفس فتواصل مع مختص مرخص أو اتصل على 937</span><span lang="en">No. Fikak is educational self-help. If you are facing severe depression or thoughts of harming yourself, please reach a licensed specialist or call 937 in Saudi Arabia.</span></p></details>
+   <details><summary><span lang="ar">كم يحتاج من وقتي</span><span lang="en">How much time does it take?</span></summary><p><span lang="ar">من عشر إلى عشرين دقيقة يوميا<br>وتتقدم بالسرعة التي تناسبك</span><span lang="en">Ten to twenty minutes a day, at your own pace.</span></p></details>
+   <details><summary><span lang="ar">كيف تصل الهدية</span><span lang="en">How does a gift arrive?</span></summary><p><span lang="ar">تصل برسالة هادئة تقول إن شخصا يحبك أهداك هذا<br>ويبقى اسمك مخفيا إن أردت</span><span lang="en">It arrives with a quiet note saying someone who cares sent it. Your name can stay hidden.</span></p></details>
+  </div>
+ </div>
+</section>
+
+<!-- 11 close -->
+<section class="close">
+ <div class="wrap">
+  <h2><span lang="ar">اليوم الأول يبدأ الليلة</span><span lang="en">Day one starts tonight</span></h2>
+  <div class="acts">
+   <a class="btn" href="#price" data-ev="cta_close"><span lang="ar">النظام الكامل</span><span lang="en">Get the system</span></a>
+   <a class="btn ghost" href="#quiz" data-ev="cta_close_quiz"><span lang="ar">البدء بالاختبار</span><span lang="en">Start with the test</span></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p class="safe"><span lang="ar">فكاك برنامج تعليمي للمساعدة الذاتية ولا يقدم تشخيصا أو علاجا<br>في حالة الخطر في السعودية اتصل على 1919 لبلاغات العنف الأسري أو 911 للطوارئ</span><span lang="en">Fikak is educational self-help and offers no diagnosis or treatment. If you are in danger in Saudi Arabia, call 1919 (family violence line) or 911 (emergency).</span></p>
+  <p class="cp">© 2026 <span lang="ar">فكاك</span><span lang="en">Fikak</span></p>
+ </div>
+</footer>
+<div class="stick" id="stick"><a class="btn" href="#price" data-ev="cta_sticky"><span lang="ar">النظام الكامل</span><span lang="en">Get the system</span></a></div>
+<canvas id="cv" width="1080" height="1920" hidden></canvas>
+
+<script>
+(function(){
+/* ---- settings: paste checkout links in BUY when ready ---- */
+var WA='966562399592';
+var BUY={core:'',night:'',companion:'',gift:''}; /* Salla, Zid, Gumroad or DigetPay links. Empty = WhatsApp order */
+var SB='https://brizppbqttdxhvorzvtc.supabase.co/rest/v1/';
+var KEY='sb_publishable_2cAbZ8ntpw-GFgzBrxVmag_eahu5g4I';
+var SITE='fikak-sa.vercel.app';
+
+var $=function(id){return document.getElementById(id)};
+var root=document.documentElement,L=localStorage.getItem('fk_l')||'ar',G=localStorage.getItem('fk_g')||'m';
+var qs=new URLSearchParams(location.search);if(qs.get('lang')==='en')L='en';if(qs.get('lang')==='ar')L='ar';if(qs.get('g')==='f')G='f';if(qs.get('g')==='m')G='m';
+var src=['utm_source','utm_medium','utm_campaign','utm_content','ref'].map(function(k){return qs.get(k)?k.replace('utm_','')+'='+qs.get(k):''}).filter(Boolean).join('&').slice(0,190)||document.referrer.slice(0,190);
+var sid=sessionStorage.getItem('fk_s')||Math.random().toString(36).slice(2,12);sessionStorage.setItem('fk_s',sid);
+function ev(name,v){try{fetch(SB+'fk_events',{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ev:name,sid:sid,src:src,lang:L,v:v==null?null:v})})}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)ev(a.dataset.ev)});
+
+/* knot that loosens as you scroll */
+var path=$('knot');
+function knot(k){var d='',W=1200,n=7,r=W/(n*2*Math.PI),dd=r*(.15+2.1*k),N=420;
+ for(var i=0;i<=N;i++){var th=i/N*n*2*Math.PI,x=r*th-dd*Math.sin(th),y=100+(dd*Math.cos(th))*.9;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}path.setAttribute('d',d)}
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,kk=1,tk=1,ticking=false;
+function onScroll(){var h=innerHeight;tk=Math.max(0,1-scrollY/(h*.7));$('stick').classList.toggle('on',scrollY>h*.9)}
+function loop(){kk+=(tk-kk)*.08;knot(kk);if(Math.abs(tk-kk)>.002)requestAnimationFrame(loop);else{knot(tk);ticking=false}}
+addEventListener('scroll',function(){onScroll();if(reduce){knot(tk);return}if(!ticking){ticking=true;requestAnimationFrame(loop)}},{passive:true});
+knot(1);onScroll();
+
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+/* slot machine: intermittent reinforcement felt, not explained */
+var SL={
+ harsh:{ar:['أنت تبالغ كالعادة','لا تبدأ الآن','مشغول','كل مرة نفس الكلام','لا أعرف لماذا تكبر الأمور'],en:['You’re overreacting, as usual','Not now','Busy','Same thing every time','I don’t know why you make it a big deal']},
+ silent:{ar:['تمت القراءة ولا رد','آخر ظهور قبل دقيقة','يكتب الآن ثم يتوقف'],en:['Seen. No reply','Last seen a minute ago','Typing… then nothing']},
+ warm:{ar:['اشتقت لك والله','أنت الوحيد الذي يفهمني','آسف كنت متعبا وأنت أهم شيء عندي'],en:['I miss you, honestly','You’re the only one who gets me','Sorry, I was tired. You matter most to me']}};
+var SLf={harsh:{ar:['أنت تبالغ كالعادة','لا تبدأ الآن','مشغولة','كل مرة نفس الكلام','لا أعرف لماذا تكبر الأمور'],en:SL.harsh.en},silent:{ar:['تمت القراءة ولا رد','آخر ظهور قبل دقيقة','تكتب الآن ثم تتوقف'],en:SL.silent.en},warm:{ar:['اشتقت لك والله','أنت الوحيد الذي يفهمني','آسفة كنت متعبة وأنت أهم شيء عندي'],en:SL.warm.en}};
+var pulls=0,sweet=0,lastWarm=0,lastKind=null,lastIdx=0;
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function drawPull(){var r=Math.random(),k=r<.15?'warm':r<.40?'silent':'harsh';
+ if(pulls<2&&k==='warm')k='harsh'; if(pulls-lastWarm>=6)k='warm'; return k}
+function showSlot(){var scr=$('slotScreen');if(!lastKind)return;var set=(G==='f'?SLf:SL)[lastKind][L];var t=set[lastIdx%set.length];
+ scr.className='screen'+(lastKind==='warm'?' warm':'');scr.innerHTML='';var w=document.createElement('span');w.className='who';w.textContent=L==='ar'?(G==='f'?'هي':'هو'):(G==='f'?'Her':'Him');scr.appendChild(w);scr.appendChild(document.createTextNode(t));void scr.offsetWidth;scr.classList.add('spin')}
+function insight(){var el=$('insight');if(pulls<5){el.textContent='';return}
+ function cnt(n,one,few){return n+' '+(n>2&&n<11?few:one)}
+ var sw=sweet===0?'ولم تصلك أي رسالة حلوة':sweet===1?'ووصلتك رسالة حلوة واحدة فقط':sweet===2?'ووصلتك رسالتان حلوتان فقط':'ووصلتك '+cnt(sweet,'رسالة حلوة','رسائل حلوة')+' فقط';
+ el.textContent=L==='ar'?('سحبت '+cnt(pulls,'مرة','مرات')+' '+sw+' ومع ذلك ما زلت تنتظر القادمة'):('You pulled '+pulls+' times and got only '+sweet+' sweet message'+(sweet===1?'':'s')+', yet you still want the next one')}
+$('pull').addEventListener('click',function(){pulls++;var k=drawPull();lastKind=k;lastIdx=Math.floor(Math.random()*5);if(k==='warm'){sweet++;lastWarm=pulls}
+ showSlot();$('tPull').textContent=pulls;$('tSweet').textContent=sweet;insight();if(pulls===1)ev('slot_start');if(pulls===5)ev('slot_insight',sweet)});
+
+/* quiz */
+var Qm={ar:['أبرر تصرفاته لنفسي وللناس','أعود لأفتح حسابه أو محادثتنا القديمة','يوم واحد جميل معه يمحو أسابيع من الأذى','أخاف من الفراغ بعده أكثر من خوفي منه','أشك في نفسي وأسأل هل المشكلة في','أقرر الابتعاد ثم أعود','مزاجي كله مرتبط برده أو صمته','ابتعدت عن أهلي وأصدقائي بسببه','أين أنت الآن من العلاقة'],
+ en:['I justify his behaviour to myself and others','I keep checking his profile or our old chats','One good day with him erases weeks of hurt','I fear the emptiness after him more than I fear him','I doubt myself and wonder if I am the problem','I decide to leave, then go back','My whole mood depends on his reply or his silence','I’ve drifted from family and friends because of him','Where are you right now?']};
+var Qf={ar:['أبرر تصرفاتها لنفسي وللناس','أعود لأفتح حسابها أو محادثتنا القديمة','يوم واحد جميل معها يمحو أسابيع من الأذى','أخاف من الفراغ بعدها أكثر من خوفي منها','أشك في نفسي وأسأل هل المشكلة في','أقرر الابتعاد ثم أعود','مزاجي كله مرتبط بردها أو صمتها','ابتعدت عن أهلي وأصدقائي بسببها','أين أنت الآن من العلاقة'],
+ en:['I justify her behaviour to myself and others','I keep checking her profile or our old chats','One good day with her erases weeks of hurt','I fear the emptiness after her more than I fear her','I doubt myself and wonder if I am the problem','I decide to leave, then go back','My whole mood depends on her reply or her silence','I’ve drifted from family and friends because of her','Where are you right now?']};
+var O={ar:['أبدا','أحيانا','غالبا','دائما'],en:['Never','Sometimes','Often','Always']};
+var S={ar:['ما زلت فيها','خرجت منذ أقل من شهر','من شهر إلى ستة أشهر','منذ أكثر من ستة أشهر'],en:['Still in it','Left under a month ago','One to six months ago','Over six months ago']};
+var ans=[],qi=0,done=false,started=false,qtext=$('qtext'),opts=$('opts');
+function Q(){return G==='f'?Qf:Qm}
+function renderQ(){if(done)return;var last=qi===8;qtext.textContent=Q()[L][qi];$('qcount').textContent=(L==='ar'?'العبارة ':'Statement ')+(qi+1)+(L==='ar'?' من 9':' of 9');$('qbar').style.width=(qi/9*100)+'%';
+ opts.innerHTML='';(last?S:O)[L].forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='opt'+(ans[qi]===i?' on':'');b.textContent=t;b.addEventListener('click',function(){pick(i)});opts.appendChild(b)});
+ $('qback').style.visibility=qi?'visible':'hidden'}
+function pick(i){if(!started){started=true;ev('quiz_start')}ans[qi]=i;if(qi<8){qi++;renderQ()}else{done=true;ev('quiz_done',score());showResult()}}
+function score(){var s=0;for(var i=0;i<8;i++)s+=ans[i]||0;return Math.round(s/24*100)}
+function level(s){return s<35?0:s<66?1:2}
+var LV={ar:['تعلق خفيف','تعلق متوسط','تعلق عميق'],en:['Light attachment','Moderate attachment','Deep attachment']};
+var RT={ar:[['العقل ما زال يقرأ الإشارات بوضوح','والمرحلة الثالثة من النظام تمنحك صورة كاملة لقرار هادئ'],['التعلق موجود وما زال في بدايته','الأيام السبعة الأولى في النظام مكتوبة لهذه اللحظة بالضبط','وهي أصعب أيام يمر بها أغلب الناس'],['التعلق أصبح عميقا','والخبر الجيد أن العمق يعني أن للتمارين مكانا واضحا تعمل فيه','البداية الليلة بخطة أول 72 ساعة'],['مرور ستة أشهر مع بقاء الحضور يعني أن المكان الفارغ لم يمتلئ بعد','المرحلتان الثانية والرابعة مكتوبتان لك']],
+ en:[['Your mind still reads the signals clearly. Stage three gives you the full picture for a calm decision.'],['The bond is there and still early. The first seven days are written for exactly this moment, the hardest days most people go through.'],['The bond runs deep. The good news is that depth gives the exercises somewhere clear to work. Start tonight with the 72-hour plan.'],['Six months on and still present means the empty space was never filled. Stages two and four are written for you.']]};
+var CARD={ar:['ليس ضعفا','إنه تعلق','وكل تعلق يمكن فكه'],en:['It isn’t weakness','It’s a bond','and every bond can be untied']};
+function pickText(){var lv=level(score());return ans[8]===3&&lv>0?3:lv}
+function showResult(){var s=score(),lv=level(s);$('qrun').style.display='none';$('result').classList.add('show');
+ $('rs').textContent=s;$('rl').textContent=LV[L][lv];$('rm').style.left='calc('+s+'% - 2px)';
+ var rt=$('rt');rt.innerHTML='';RT[L][pickText()].forEach(function(t,i){if(i)rt.appendChild(document.createElement('br'));rt.appendChild(document.createTextNode(t))})}
+$('qback').addEventListener('click',function(){if(qi>0){qi--;renderQ()}});
+$('again').addEventListener('click',function(){ans=[];qi=0;done=false;$('result').classList.remove('show');$('qrun').style.display='';renderQ()});
+document.querySelectorAll('.seg').forEach(function(b){b.addEventListener('click',function(){G=b.dataset.g;localStorage.setItem('fk_g',G);setG();ev('g_'+G)})});
+function setG(){document.querySelectorAll('.seg').forEach(function(b){b.classList.toggle('on',b.dataset.g===G)});renderQ();showSlot()}
+
+/* shareable story card 1080x1920 */
+function wrapLines(ctx,t,maxW){var w=t.split(' '),out=[],cur='';w.forEach(function(x){var tt=cur?cur+' '+x:x;if(ctx.measureText(tt).width>maxW&&cur){out.push(cur);cur=x}else cur=tt});if(cur)out.push(cur);return out}
+function makeCard(){var c=$('cv'),x=c.getContext('2d'),s=score(),lv=level(s),ar=L==='ar',F=ar?'"IBM Plex Sans Arabic"':'"IBM Plex Sans"';
+ x.fillStyle='#f3ede4';x.fillRect(0,0,1080,1920);
+ x.strokeStyle='#9a4632';x.lineWidth=4;x.beginPath();var n=5,W=1080,r=W/(n*2*Math.PI),dd=r*.5;for(var i=0;i<=300;i++){var th=i/300*n*2*Math.PI,px=r*th-dd*Math.sin(th),py=1480+dd*Math.cos(th)*.9;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+ x.direction=ar?'rtl':'ltr';x.textAlign=ar?'right':'left';var X=ar?980:100;
+ x.fillStyle='#1f1b1a';x.font='700 56px '+F;x.fillText(ar?'فكاك':'Fikak',X,180);
+ x.fillStyle='#5e5550';x.font='400 38px '+F;x.fillText(ar?'نتيجتي في اختبار التعلق':'My attachment test result',X,330);
+ x.fillStyle='#9a4632';x.font='700 300px '+F;x.textAlign='center';x.direction='ltr';x.fillText(String(s),540,680);
+ x.direction=ar?'rtl':'ltr';x.fillStyle='#1f1b1a';x.font='700 72px '+F;x.fillText(LV[L][lv],540,820);
+ x.textAlign=ar?'right':'left';x.font='500 64px '+F;var y=1020;CARD[L].forEach(function(t){x.fillText(t,X,y);y+=96});
+ x.fillStyle='#5e5550';x.font='400 36px '+F;x.fillText(ar?'الاختبار مجاني وخاص':'The test is free and private',X,1720);x.fillStyle='#1f1b1a';x.font='500 40px '+F;x.direction='ltr';x.textAlign=ar?'right':'left';x.fillText(SITE,X,1785);
+ return c}
+$('share').addEventListener('click',function(){ev('share_card',score());(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){var c=makeCard();c.toBlob(function(b){
+ var f=new File([b],'fikak.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:(L==='ar'?'اختبار التعلق من فكاك ':'Fikak attachment test ')+'https://'+SITE+'/?ref=card'}).catch(function(){})}
+ else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fikak.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')})});
+
+/* lead capture */
+$('cap').addEventListener('submit',function(e){e.preventDefault();var c=$('contact').value.trim(),ok=$('capok');ok.style.display='block';
+ var isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c),digits=c.replace(/[^\d]/g,''),isWa=!isMail&&digits.length>=9&&digits.length<=15;
+ if(!isMail&&!isWa){ok.textContent=L==='ar'?'يرجى كتابة رقم واتساب صحيح أو بريد إلكتروني':'Enter a valid WhatsApp number or email';return}
+ if(!$('consent').checked){ok.textContent=L==='ar'?'يرجى تأكيد الموافقة حتى نتمكن من الإرسال':'Tick the consent box so we can send it';return}
+ ok.textContent=L==='ar'?'جار الإرسال':'Sending';var s=score();
+ fetch(SB+'fk_leads',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({contact:isMail?c:digits,channel:isMail?'email':'whatsapp',score:s,level:['light','moderate','deep'][level(s)],stage:['inside','lt1m','1to6m','gt6m'][ans[8]]||null,lang:L+(G==='f'?'-f':'-m'),src:src,consent:true})})
+ .then(function(r){if(!r.ok)throw 0;ok.textContent=L==='ar'?'وصل طلبك وستصلك الرسالة الأولى خلال يوم':'Got it. Your first message arrives within a day.';ev('lead')})
+ .catch(function(){ok.textContent=L==='ar'?'لم يصل الطلب يرجى المحاولة مرة أخرى':'That didn’t go through. Please try again.'})});
+
+/* 90 second urge timer */
+var P={ar:['نفس عميق واحد','الرغبة الآن في أعلى نقطة وستهدأ','أين تشعر بها في جسمك','ماذا حدث بعد آخر مرة رددت','اكتب الرسالة هنا بدل إرسالها','اقتربنا','هدأت الموجة وما زلت هنا'],en:['One deep breath','The urge is at its peak and will fall','Where do you feel it in your body?','What happened after the last time you replied?','Write it here instead of sending','Almost there','The wave passed and you are still here']};
+var tt=$('tt'),tp=$('tp'),fg=$('ringfg'),T=90,left=T,iv=null;
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function tick(){left--;tt.textContent=fmt(left);fg.style.strokeDashoffset=(351.86*(1-left/T)).toFixed(2);tp.textContent=P[L][Math.min(5,Math.floor((T-left)/15))];
+ if(left<=0){clearInterval(iv);iv=null;tp.textContent=P[L][6];var n=+(localStorage.getItem('fk_held')||0)+1;localStorage.setItem('fk_held',n);renderHeld();ev('sos_done',n)}}
+$('tgo').addEventListener('click',function(){if(iv)return;if(left<=0)reset();ev('sos_start');iv=setInterval(tick,1000)});
+function reset(){clearInterval(iv);iv=null;left=T;tt.textContent=fmt(T);fg.style.strokeDashoffset=0;tp.textContent=P[L][0]}
+$('treset').addEventListener('click',reset);
+var letter=$('letter');letter.value=localStorage.getItem('fk_letter')||'';letter.addEventListener('input',function(){localStorage.setItem('fk_letter',letter.value)});
+function renderHeld(){var n=+(localStorage.getItem('fk_held')||0);$('held').textContent=n?(L==='ar'?'صمدت '+n+' '+(n===1?'مرة':n<11?'مرات':'مرة')+' بدل الإرسال':'You held on '+n+(n===1?' time':' times')+' instead of sending'):''}
+
+/* buy */
+var MSG={core:['أرغب في نظام فكاك بسعر 149 ريالا','I want the Fikak system, 149 SAR'],night:['أرغب في نظام فكاك مع حقيبة الليل بسعر 189 ريالا','I want Fikak with the night kit, 189 SAR'],companion:['أرغب في نظام فكاك مع رفيق الثلاثين يوما بسعر 299 ريالا','I want Fikak with the 30-day companion, 299 SAR'],gift:['أرغب في إهداء نظام فكاك لشخص','I want to gift Fikak to someone']};
+document.querySelectorAll('.buy').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var p=b.dataset.p,u=BUY[p]||('https://wa.me/'+WA+'?text='+encodeURIComponent(MSG[p][L==='ar'?0:1]+(src?' ('+src+')':'')));window.open(u,'_blank','noopener')})});
+
+function setL(l){L=l;root.dataset.l=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';$('lang').textContent=l==='ar'?'EN':'عربي';localStorage.setItem('fk_l',l);
+ $('contact').placeholder=l==='ar'?'رقم الواتساب أو البريد':'WhatsApp number or email';
+ letter.placeholder=l==='ar'?'تبقى على جهازك فقط ولا تصلنا':'It stays on your device and never reaches us';
+ renderQ();renderHeld();if(done)showResult();if(!iv)tp.textContent=P[L][0];showSlot();insight()}
+$('lang').addEventListener('click',function(){setL(L==='ar'?'en':'ar');ev('lang_'+L)});
+setL(L);setG();ev('view');
+})();
+</script>
+</body>
+</html>
