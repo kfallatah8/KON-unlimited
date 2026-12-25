@@ -4,6 +4,8 @@ import { CASE_IDS, Network, ar as plural, type Node } from './Forest'
 import { Lines } from './Kit'
 
 /**
+ * Version "advisory house" (khalid 2026-12-25): the live structure, written in the voice of a
+ * leading global advisory firm, and the first number is the case studies delivered (80+).
  * The home as one story (khalid 2026-12-22 18:19Z: "storytelling, copywriting, positioning and
  * UI/UX/CX are all very bad... change the statement and framing fully"). In order: the promise,
  * the evidence, what we are, how we work (the reader sets the value), who it is for, who is
@@ -11,41 +13,47 @@ import { Lines } from './Kit'
  */
 const hs = {
   ar: breathe({
-    title: ['مهما كان التحدي', 'نكون معك'],
-    sub: 'نقرأ عملك ونبني معك ما ينقصه\nونبقى حتى تظهر النتيجة',
-    go: 'ابدأ من وضعك', how: 'كيف نعمل',
+    title: ['نعمل مع من يقود', 'على ما يدوم'],
+    sub: 'مشورة وبحث وتطوير وتنفيذ للشركات وقادتها\nمن القراءة الأولى حتى نتيجة تقاس',
+    go: 'ناقش تحديك معنا', how: 'منهجنا',
     stone: 'مو كل قيمة تبان من أول نظرة',
-    proofK: 'من الميدان',
+    proofK: 'أثر يقاس',
+    cases: 'دراسة حالة سلمناها', casesEm: 'في قطاعات مختلفة',
     proof: ['ريال إيرادات', 'نمو في 30 يوما', 'ريال إيراد يومي'],
     whatK: 'من نحن',
-    whatT: ['أنت أعرف الناس بعملك', 'ونحن نرى معك ما لا يظهر من الداخل'],
-    whoGo: 'من نحن ومن معك',
-    howK: 'كيف نعمل',
-    howGo: ['أسئلة القيمة', 'الضمانات'],
-    forK: 'لمن',
-    forT: ['لكل قطاع بابه'],
-    forL: 'اختر قطاعك وادخل',
-    ownGo: 'وأنظمة جاهزة بنيناها',
-    netT: ['نكمل بعضنا'], netGo: 'قدّم طلب الشراكة',
+    whatT: ['نرى ما يراه القادة', 'ومعه ما لا يظهر من الداخل'],
+    whoGo: 'عن كُن وفريقها',
+    howK: 'منهجنا',
+    howT: ['أتعابنا تتبع الأثر', 'ويحددها العميل'],
+    howGo: ['أسئلة حول الأتعاب', 'التزاماتنا'],
+    forK: 'القطاعات',
+    forT: ['خبرة تتكرر', 'في كل قطاع'],
+    forL: 'اختر قطاعك',
+    ownGo: 'حلول جاهزة للقطاعات',
+    netK: 'شبكتنا',
+    netT: ['شركاء نعمل معهم'], netGo: 'انضم إلى شبكة الشركاء',
     all: 'كل كُن',
   }),
   en: {
-    title: ['Whatever the challenge', 'we will be there'],
-    sub: 'We read your business, build what it is missing\nand stay until the result shows',
-    go: 'Start from where you are', how: 'How we work',
+    title: ['We work with those who lead', 'on what lasts'],
+    sub: 'Advisory, research and development, and execution for companies and their leaders\nfrom the first reading to a measured result',
+    go: 'Discuss your challenge', how: 'Our approach',
     stone: 'Not every value shows at first sight',
-    proofK: 'From the field',
+    proofK: 'Measured impact',
+    cases: 'case studies delivered', casesEm: 'across sectors',
     proof: ['SAR revenue', 'growth in 30 days', 'SAR daily revenue'],
-    whatK: 'What we are',
-    whatT: ['Nobody knows your business like you', 'We see with you what does not show from inside'],
-    whoGo: 'Who we are and who is with you',
-    howK: 'How we work',
-    howGo: ['Questions on value', 'Assurances'],
-    forK: 'For whom',
-    forT: ['Every sector has its door'],
-    forL: 'Choose your sector and enter',
-    ownGo: 'And ready systems we built',
-    netT: ['We complete each other'], netGo: 'Apply for partnership',
+    whatK: 'Who we are',
+    whatT: ['We see what leaders see', 'and what does not show from inside'],
+    whoGo: 'About KON and its people',
+    howK: 'Our approach',
+    howT: ['Our fees follow the impact', 'and the client sets them'],
+    howGo: ['Questions on fees', 'Our commitments'],
+    forK: 'Sectors',
+    forT: ['Experience that repeats', 'in every sector'],
+    forL: 'Choose your sector',
+    ownGo: 'Ready solutions by sector',
+    netK: 'Our network',
+    netT: ['Partners we work with'], netGo: 'Join the partner network',
     all: 'All of KON',
   },
 }
@@ -83,11 +91,18 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
       <section className="h-proof" aria-label={x.proofK}>
         <div className="wrap">
           <ul data-r>
-            {c.cases.items.map((k, i) => (
+            <li>
+              <a href="#/cases">
+                <b dir="ltr">80+</b>
+                <span>{x.cases}</span>
+                <em>{x.casesEm}</em>
+              </a>
+            </li>
+            {c.cases.items.slice(1).map((k, i) => (
               <li key={i}>
-                <a href={`#/cases/${CASE_IDS[i]}`}>
+                <a href={`#/cases/${CASE_IDS[i + 1]}`}>
                   <b dir="ltr">{k.metric}</b>
-                  <span>{x.proof[i]}</span>
+                  <span>{x.proof[i + 1]}</span>
                   <em>{k.name}</em>
                 </a>
               </li>
@@ -112,7 +127,7 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
 
       <section className="h-sec" id="how" aria-labelledby="how-t">
         <div className="wrap h-split">
-          <Head k={x.howK} t={c.price.title} id="how-t" />
+          <Head k={x.howK} t={x.howT} id="how-t" />
           <div>
             <ol className="h-rows is-gold" data-r>
               {c.price.steps.map((p, i) => (
@@ -141,7 +156,7 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
 
       <section className="h-sec h-net" aria-labelledby="net-t">
         <div className="wrap">
-          <Head k={c.partner.q} t={x.netT} id="net-t" />
+          <Head k={x.netK} t={x.netT} id="net-t" />
           <Network lang={lang} bare />
           <p className="h-more" data-r>
             <a className="go" href="#/partner">{x.netGo}<i aria-hidden="true" /></a>
