@@ -90,13 +90,22 @@ td .sc{font-size:12px;color:var(--mute)}
 .quad em{font-style:normal;font-size:24px;font-weight:600;color:var(--acc)}
 footer{padding:40px 0 70px;font-size:13px;color:var(--mute)}
 .pill{display:inline-block;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;margin:2px}
+.vbtn{margin-top:4px;background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--acc);font-weight:600;cursor:pointer}
+.vbtn::after{content:" +"}.vbtn.on::after{content:" −"}
+tr.vrow td{background:var(--paper2);padding:14px 16px;white-space:normal}
+.val{font-size:14px;width:calc(100vw - 72px);max-width:760px;white-space:normal;position:sticky;right:16px}
+details.val summary{cursor:pointer;color:var(--acc,#a8512b);list-style:none;font-weight:600}
+details.val summary::-webkit-details-marker{display:none}
+.val p{margin:6px 0;line-height:1.7}
+.val ul{margin:4px 0 0;padding-inline-start:18px;color:#555}
+.live{display:inline-block;padding:2px 8px;border-radius:10px;background:#e6f1ec;color:#1d5c48;font-size:12px;font-weight:600}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="eyebrow">كُن · ملف داخلي للفريق · 25 ديسمبر 2026</div>
+ <div class="eyebrow">كُن · ملف داخلي للفريق · تحديث 26 ديسمبر 2026</div>
  <h1>من يعلن في السعودية ومن ينفق أكثر وكم يعود عليه</h1>
- <p>مسح مباشر لمكتبة إعلانات ميتا في السعودية لكل معلن نشط وجدناه · مرتب حسب القطاع وحرارة الإنفاق وطول النفس · مع أرقام حقيقية منشورة عن عائد الحملات وحاسبة توضح ماذا يحقق المليون فعلا · ثم مناهج كُن وأفكارها للاستفادة من كل ذلك</p>
+ <p>كل شركة وجدناها تعلن إعلانات ممولة الآن في السعودية على فيسبوك وانستقرام ومعها المعلنون السعوديون الموثقون على قوقل ويوتيوب · العقار والاستثمار أولا ثم بقية القطاعات · ولكل شركة ما تكسبه هي وما يكسبه عملاؤها · مع أرقام منشورة عن عائد الحملات وحاسبة المليون ومناهج كُن</p>
  <div class="kpis" id="kpis"></div>
 </div></header>
 <nav class="tabs"><div class="wrap" id="tabs"></div></nav>
@@ -115,16 +124,23 @@ footer{padding:40px 0 70px;font-size:13px;color:var(--mute)}
 
 <section id="list">
  <h2>القائمة الكاملة</h2>
- <p class="lede">كل معلن نشط على فيسبوك وانستقرام وواتساب وثريدز في السعودية وجدناه في المسح · اضغط اسم المعلن لفتح إعلاناته الحية في مكتبة ميتا</p>
+ <p class="lede">كل معلن ظهرت له إعلانات نشطة على فيسبوك وانستقرام وواتساب وثريدز في السعودية · اضغط اسم المعلن لفتح إعلاناته الحية في مكتبة ميتا · واضغط «القيمة لهم ولعملائهم» لترى ما يكسبه هو ومن يخدمهم</p>
  <div class="chips" id="secChips"></div>
  <div class="ctrl">
   <input id="qq" placeholder="ابحث باسم المعلن">
-  <select id="sortBy"><option value="heat">الأعلى حرارة</option><option value="a">الأكثر إعلانات نشطة</option><option value="L">الأطول نفسا</option><option value="l90">الأكثر إعلانات رابحة (+90 يوم)</option><option value="pl">الأكثر منصات</option></select>
+  <select id="sortBy"><option value="pri">العقار والاستثمار أولا</option><option value="heat">الأعلى حرارة</option><option value="a">الأكثر إعلانات نشطة</option><option value="L">الأطول نفسا</option><option value="l90">الأكثر إعلانات رابحة (+90 يوم)</option><option value="pl">الأكثر منصات</option></select>
   <select id="quadSel"><option value="">كل الأرباع</option><option value="1">رابح ثابت</option><option value="2">متجدد سريع</option><option value="3">صغير ثابت</option><option value="4">تجريبي</option></select>
  </div>
  <div class="note" id="cnt"></div>
  <div class="tblwrap"><table><thead><tr><th>المعلن</th><th>الحرارة</th><th>إعلانات نشطة</th><th>أقدم إعلان حي</th><th class="hide-m">+90 يوم</th><th class="hide-m">المنصات</th><th>الربع</th><th class="hide-m">فئة الإنفاق التقديرية</th></tr></thead><tbody id="tb"></tbody></table></div>
  <button class="more" id="moreBtn">عرض المزيد</button>
+</section>
+
+<section id="goog">
+ <h2>قوقل ويوتيوب</h2>
+ <p class="lede">المعلنون السعوديون الموثقون في مركز شفافية الإعلانات لدى قوقل · العقار والاستثمار والتمويل فقط في هذه النسخة</p>
+ <div class="note" id="gcnt"></div>
+ <div class="tblwrap"><table><thead><tr><th>المعلن</th><th>إعلانات قوقل المسجلة</th><th>الحالة</th><th class="hide-m">أول إعلان</th></tr></thead><tbody id="gtb"></tbody></table></div>
 </section>
 
 <section id="pay">
@@ -190,34 +206,42 @@ footer{padding:40px 0 70px;font-size:13px;color:var(--mute)}
 <script src="data.js"></script>
 <script src="cases.js"></script>
 <script src="frame.js"></script>
+<script src="values.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), fmt=n=>Math.round(n).toLocaleString('en-US');
-const SEC_AR={"Retail & e-commerce":"تجزئة وتسوق إلكتروني","Home & furniture":"أثاث ومنزل","Grocery & quick commerce":"بقالة وتموينات","Delivery & super-apps":"توصيل وتطبيقات","Restaurants & coffee":"مطاعم ومقاهي","FMCG food & beverage":"أغذية ومشروبات","FMCG home care":"منظفات وعناية منزلية","Telecom":"اتصالات","Banks":"بنوك وتمويل","Fintech & BNPL":"تقنية مالية وتقسيط","Insurance":"تأمين","Real estate":"عقار","Autos":"سيارات","Travel & airlines":"سفر وطيران","Hospitality":"ضيافة وفنادق","Tourism & giga-projects":"سياحة ومشاريع كبرى","Entertainment & events":"ترفيه وفعاليات","Pharmacy & health":"صيدليات وصحة","Clinics & aesthetics":"عيادات وتجميل طبي","Fitness":"لياقة","Beauty, perfume & personal care":"عطور وتجميل وعناية","Fashion & abaya":"أزياء وعبايات","Electronics & tech":"إلكترونيات وتقنية","Education & jobs":"تعليم ووظائف","Government & public":"حكومي وعام","Charities & nonprofit":"جمعيات وغير ربحي","Construction & B2B":"مقاولات وخدمات أعمال","Gaming & apps":"ألعاب وتطبيقات","Other":"أخرى"};
+const SEC_AR={"Retail & e-commerce":"تجزئة وتسوق إلكتروني","Home & furniture":"أثاث ومنزل","Grocery & quick commerce":"بقالة وتموينات","Delivery & super-apps":"توصيل وتطبيقات","Restaurants & coffee":"مطاعم ومقاهي","FMCG food & beverage":"أغذية ومشروبات","FMCG home care":"منظفات وعناية منزلية","Telecom":"اتصالات","Banks":"بنوك وتمويل","Fintech & BNPL":"تقنية مالية وتقسيط","Insurance":"تأمين","Real estate":"عقار","Autos":"سيارات","Travel & airlines":"سفر وطيران","Hospitality":"ضيافة وفنادق","Tourism & giga-projects":"سياحة ومشاريع كبرى","Entertainment & events":"ترفيه وفعاليات","Pharmacy & health":"صيدليات وصحة","Clinics & aesthetics":"عيادات وتجميل طبي","Fitness":"لياقة","Beauty, perfume & personal care":"عطور وتجميل وعناية","Fashion & abaya":"أزياء وعبايات","Electronics & tech":"إلكترونيات وتقنية","Education & jobs":"تعليم ووظائف","Government & public":"حكومي وعام","Charities & nonprofit":"جمعيات وغير ربحي","Construction & B2B":"مقاولات وخدمات أعمال","Gaming & apps":"ألعاب وتطبيقات","Investment & wealth":"استثمار وثروات","Other":"أخرى"};
 const sar=s=>SEC_AR[s]||s;
 // A rows: [name, sectorIdx, active, longestDays, live90, live30, sample, platforms, pageId base36, src]
 const toId=b=>{let n=0n;for(const c of b)n=n*36n+BigInt(parseInt(c,36));return n.toString()};
-const R=(window.A||[]).map(r=>{const o={n:r[0],s:SECS[r[1]],a:r[2],L:r[3],l90:r[4],l30:r[5],smp:r[6],pl:r[7],pid:toId(r[8]),src:r[9]};
+const PRI=['Real estate','Investment & wealth','Banks','Fintech & BNPL','Insurance'];
+const R=(window.A||[]).map(r=>{const o={n:r[0],s:SECS[r[1]],a:r[2],L:r[3],l90:r[4],l30:r[5],smp:r[6],pl:r[7],pid:toId(r[8]),src:r[9],seen:r[10]||0};
+ o.uns=o.a===0;
  o.heat=Math.round(70*Math.log10(o.a+1)/Math.log10(1201)+15*Math.min(o.pl,5)/5+15*(o.smp?Math.min(o.l30/o.smp,1):0));
- const hi=o.a>=60, lg=o.L>=90||o.l90>=3; o.qd=hi&&lg?1:hi?2:lg?3:4;
- o.band=o.a>=600?"3 مليون+":o.a>=200?"1 إلى 3 مليون":o.a>=50?"250 ألف إلى مليون":o.a>=10?"50 إلى 250 ألف":"أقل من 50 ألف";
+ const hi=o.a>=60, lg=o.L>=90||o.l90>=3; o.qd=o.uns?0:hi&&lg?1:hi?2:lg?3:4;
+ const pi=PRI.indexOf(o.s); o.pri=(pi<0?0:(5-pi)*1e6)+o.a*100+o.seen;
+ o.band=o.uns?"لم يقس بعد":o.a>=600?"3 مليون+":o.a>=200?"1 إلى 3 مليون":o.a>=50?"250 ألف إلى مليون":o.a>=10?"50 إلى 250 ألف":"أقل من 50 ألف";
  return o;});
-const QN={1:"رابح ثابت",2:"متجدد سريع",3:"صغير ثابت",4:"تجريبي"};
+const QN={0:"نشط",1:"رابح ثابت",2:"متجدد سريع",3:"صغير ثابت",4:"تجريبي"};
 const libUrl=pid=>`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=SA&view_all_page_id=${pid}`;
 // tabs
-const T=[["sum","الخلاصة"],["list","القائمة الكاملة"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
+const T=[["sum","الخلاصة"],["list","القائمة الكاملة"],["goog","قوقل ويوتيوب"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
 $('#tabs').innerHTML=T.map(([i,t])=>`<a href="#${i}" data-t="${i}">${t}</a>`).join('');
 const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));};
 window.addEventListener('hashchange',()=>{show(location.hash.slice(1)||'sum');window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})});
 show(location.hash.slice(1)||'sum');
 // KPIs
 const totAds=R.reduce((s,r)=>s+r.a,0), secs=[...new Set(R.map(r=>r.s))];
-const k=[[fmt(R.length),"معلن نشط في المسح"],[fmt(totAds),"إعلان حي الآن"],[secs.length,"قطاع"],[fmt(R.filter(r=>r.L>=90).length),"معلن لديه إعلان عمره +90 يوم"],[CASES.length,"حالة عائد منشورة"]];
+const GG=window.G||[];const reN=R.filter(r=>r.s==="Real estate").length, invN=R.filter(r=>r.s==="Investment & wealth"||r.s==="Banks"||r.s==="Fintech & BNPL").length;
+const k=[[fmt(R.length),"شركة تعلن على ميتا الآن"],[fmt(reN),"منها عقار"],[fmt(invN),"استثمار وتمويل"],[fmt(GG.length),"معلن عقار واستثمار على قوقل"],[fmt(totAds),"إعلان حي مقاس"],[secs.length,"قطاع"]];
 $('#kpis').innerHTML=k.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 // summary
-const byHeat=[...R].sort((a,b)=>b.heat-a.heat), byLong=R.filter(r=>r.a>=10).sort((a,b)=>b.L-a.L);
+const RS=R.filter(r=>!r.uns);const byHeat=[...RS].sort((a,b)=>b.heat-a.heat), byLong=RS.filter(r=>r.a>=10).sort((a,b)=>b.L-a.L);
+const topRE=R.filter(r=>r.s==='Real estate').sort((a,b)=>b.pri-a.pri).slice(0,8).map(r=>r.n).join(' · '), topINV=R.filter(r=>r.s==='Investment & wealth').sort((a,b)=>b.pri-a.pri).slice(0,8).map(r=>r.n).join(' · ');
 const facts=[
- `<b>ما هو مؤكد</b> عدد الإعلانات الحية لكل معلن وتاريخ بدايتها ومنصاتها مأخوذ مباشرة من مكتبة إعلانات ميتا للسعودية يوم 25 ديسمبر 2026`,
+ `<b>العقار أولا</b> ${fmt(reN)} شركة عقار تعلن على ميتا الآن · الأكثر نشاطا ${topRE}`,
+ `<b>الاستثمار والتمويل</b> ${fmt(invN)} شركة استثمار وتمويل وتقنية مالية · أبرزها ${topINV}`,
+ `<b>ما هو مؤكد</b> كل شركة هنا ظهرت لها إعلانات نشطة في مكتبة إعلانات ميتا للسعودية بين 25 و26 ديسمبر 2026 · عدد الإعلانات والعمر والمنصات مقاس لـ ${fmt(RS.length)} شركة والبقية مؤكد أنها تعلن الآن وتقاس في التحديث القادم`,
  `<b>ما هو تقدير</b> قيمة الإنفاق · ميتا لا تكشفها خارج أوروبا والإعلانات السياسية · سناب وتيك توك لا تكشفان مكتبة إعلانات للسعودية · فالإنفاق هنا فئة تقديرية من حجم النشاط`,
  `<b>الأعلى حرارة الآن</b> ${byHeat.slice(0,6).map(r=>r.n).join(' · ')}`,
  `<b>الأطول نفسا</b> ${byLong.slice(0,5).map(r=>`${r.n} (${fmt(r.L)} يوم)`).join(' · ')}`,
@@ -231,8 +255,12 @@ $('#market').innerHTML=Object.values(MARKET).map(f=>`<p>${f}</p>`).join('');
 $('#yougov').innerHTML=YOUGOV.map(([m,t])=>`<p><b>${m}</b> ${t}</p>`).join('');
 // list
 let cur="all",shown=60;
+const valBox=r=>{const v=(window.VAL||{})[r.s]||(window.VAL||{})["Other"];if(!v)return"";const sg=r.seen<0?[]:r.uns?["ظهر في "+r.seen+" من بحوثنا عن الإعلانات النشطة عن إعلانات نشطة الآن · عدد إعلاناته يقاس في التحديث القادم"]:(window.SIG?window.SIG(r):[]);return `<div class="val"><p><b>ما تكسبه الشركة</b> ${v.me}</p><p><b>ما يكسبه عملاؤها</b> ${v.them}</p><p><b>باب كُن</b> ${v.door}</p>${sg.length?`<ul>${sg.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`};
+const VB='<button class="vbtn" type="button">القيمة لهم ولعملائهم</button>';
+const vrow=(r,n)=>`<tr class="vrow" hidden><td colspan="${n}">${valBox(r)}</td></tr>`;
+['#tb','#gtb'].forEach(s=>document.querySelector(s).addEventListener('click',e=>{const b=e.target.closest('.vbtn');if(!b)return;const tr=b.closest('tr').nextElementSibling;if(tr&&tr.classList.contains('vrow')){tr.hidden=!tr.hidden;b.classList.toggle('on',!tr.hidden)}}));
 const secCount={};R.forEach(r=>secCount[r.s]=(secCount[r.s]||0)+1);
-$('#secChips').innerHTML=`<button class="chip on" data-s="all">الكل ${R.length}</button>`+Object.entries(secCount).sort((a,b)=>b[1]-a[1]).map(([s,c])=>`<button class="chip" data-s="${s}">${sar(s)} ${c}</button>`).join('');
+$('#secChips').innerHTML=`<button class="chip on" data-s="all">الكل ${R.length}</button>`+Object.entries(secCount).sort((a,b)=>{const x=PRI.indexOf(a[0]),y=PRI.indexOf(b[0]);return (x<0?99:x)-(y<0?99:y)||b[1]-a[1]}).map(([s,c])=>`<button class="chip" data-s="${s}">${sar(s)} ${c}</button>`).join('');
 $('#secChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.s;document.querySelectorAll('#secChips .chip').forEach(c=>c.classList.toggle('on',c===b));shown=60;draw();});
 ['#qq','#sortBy','#quadSel'].forEach(s=>$(s).addEventListener('input',()=>{shown=60;draw()}));
 $('#moreBtn').addEventListener('click',()=>{shown+=120;draw()});
@@ -241,18 +269,22 @@ function draw(){const q=$('#qq').value.trim().toLowerCase(),sb=$('#sortBy').valu
  let L=R.filter(r=>(cur==="all"||r.s===cur)&&(!q||r.n.toLowerCase().includes(q))&&(!qd||r.qd==qd));
  L.sort((a,b)=>b[sb]-a[sb]||b.a-a.a);
  $('#cnt').textContent=`${fmt(L.length)} معلن`;
- $('#tb').innerHTML=L.slice(0,shown).map(r=>`<tr><td><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}</div></td><td class="n">${r.heat}<div class="bar"><i style="width:${r.heat}%"></i></div></td><td class="n">${fmt(r.a)}</td><td class="n">${r.L?fmt(r.L)+' يوم':'—'}</td><td class="n hide-m">${r.l90}</td><td class="hide-m">${r.pl}</td><td><span class="q q${r.qd}">${QN[r.qd]}</span></td><td class="hide-m n">${r.band}</td></tr>`).join('');
+ $('#tb').innerHTML=L.slice(0,shown).map(r=>`<tr><td><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}</div>${VB}</td><td class="n">${r.uns?'—':r.heat}${r.uns?'':`<div class="bar"><i style="width:${r.heat}%"></i></div>`}</td><td class="n">${r.uns?'<span class="live">نشط</span>':fmt(r.a)}</td><td class="n">${r.L?fmt(r.L)+' يوم':'—'}</td><td class="n hide-m">${r.uns?'—':r.l90}</td><td class="hide-m">${r.uns?'—':r.pl}</td><td><span class="q q${r.qd}">${QN[r.qd]}</span></td><td class="hide-m n">${r.band}</td></tr>${vrow(r,8)}`).join('');
  $('#moreBtn').style.display=L.length>shown?'block':'none';}
 draw();
+// google
+const GR=GG.map(g=>({live:g[0]===1,n:g[1],s:SECS[g[2]],ga:g[3],chk:g[4],fm:g[5],uns:true,seen:0})).sort((a,b)=>(b.live-a.live)||((PRI.indexOf(a.s)+100)%100-(PRI.indexOf(b.s)+100)%100)||b.ga-a.ga);
+$('#gcnt').textContent=`${fmt(GR.filter(g=>g.live).length)} معلن عقار وتطوير ظهرت إعلاناته في السعودية خلال آخر أسبوعين · و${fmt(GR.filter(g=>!g.live).length)} معلن عقار واستثمار وتمويل لديه سجل إعلانات على قوقل · من أصل 5,274 معلنا سعوديا موثقا وجدناهم`;
+$('#gtb').innerHTML=GR.map(g=>`<tr><td><span class="nm">${esc(g.n)}</span><div class="sc">${sar(g.s)}</div>${VB}</td><td class="n">${g.ga>=200?fmt(g.ga)+'+':fmt(g.ga)}</td><td>${g.live?'<span class="live">يعلن الآن</span>':'<span class="q q3">سجل إعلانات</span>'}</td><td class="hide-m n">${g.fm||'—'}</td></tr>${vrow(Object.assign({},g,{seen:-1}),4)}`).join('');
 // pay
 const li=(r,v,s)=>`<li><div><a href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="s">${s}</div></div><span class="v">${v}</span></li>`;
 $('#topHeat').innerHTML=byHeat.slice(0,25).map(r=>li(r,r.heat,`${sar(r.s)} · ${fmt(r.a)} إعلان · ${r.band}`)).join('');
-const bs={};R.forEach(r=>{(bs[r.s]=bs[r.s]||[]).push(r)});
+const bs={};RS.forEach(r=>{(bs[r.s]=bs[r.s]||[]).push(r)});
 $('#bySec').innerHTML=Object.entries(bs).sort((a,b)=>b[1].length-a[1].length).map(([s,l])=>{l.sort((a,b)=>b.heat-a.heat);return `<div class="frame" style="padding:12px 0"><b>${sar(s)}</b><div class="note">${l.slice(0,5).map(r=>`${esc(r.n)} ${r.heat}`).join(' · ')}</div></div>`}).join('');
 // long
 $('#topLong').innerHTML=byLong.slice(0,25).map(r=>li(r,fmt(r.L)+' يوم',`${sar(r.s)} · ${fmt(r.a)} إعلان نشط`)).join('');
 $('#top90').innerHTML=R.filter(r=>r.a>=10).sort((a,b)=>b.l90-a.l90).slice(0,25).map(r=>li(r,r.l90,`${sar(r.s)} · من أصل ${r.smp} أعلى إعلانات ظهورا`)).join('');
-const qc={1:0,2:0,3:0,4:0};R.forEach(r=>qc[r.qd]++);
+const qc={0:0,1:0,2:0,3:0,4:0};R.forEach(r=>qc[r.qd]++);
 const qd=[[1,"حرارة عالية وعمر طويل","يحتاج قياسا حقيقيا وتوسعا وشراكة نتيجة"],[2,"حرارة عالية وعمر قصير","ينفق ويبدل باستمرار · أكبر هدر وأسرع قرار شراء"],[3,"حرارة منخفضة وعمر طويل","لديه إعلان رابح لم يوسعه · خطة توسع"],[4,"حرارة منخفضة وعمر قصير","في البداية · يحتاج أساسا متينا"]];
 $('#quad').innerHTML=qd.map(([i,a,b])=>`<div><em>${fmt(qc[i])}</em><b>${QN[i]}</b><span>${a}<br>${b}</span></div>`).join('');
 // calc
@@ -282,12 +314,15 @@ $('#ideaList').innerHTML=IDEAS.map(([a,b])=>`<p><b>${a}</b> ${b}</p>`).join('');
 $('#first').innerHTML=R.filter(r=>r.qd===2).sort((a,b)=>b.heat-a.heat).slice(0,30).map(r=>li(r,r.heat,`${sar(r.s)} · ${fmt(r.a)} إعلان · أقدم إعلان ${r.L} يوم`)).join('');
 // method
 const M=[
- `<b>المصدر الأساسي</b> مكتبة إعلانات ميتا للسعودية (facebook.com/ads/library) يوم 25 ديسمبر 2026 · لكل معلن: عدد الإعلانات النشطة وتواريخ بداية أعلى 30 إعلانا ظهورا ومنصاتها`,
+ `<b>المصدر الأساسي</b> مكتبة إعلانات ميتا للسعودية (facebook.com/ads/library) يومي 25 و26 ديسمبر 2026 · لكل معلن مقاس: عدد الإعلانات النشطة وتواريخ بداية أعلى 30 إعلانا ظهورا ومنصاتها`,
+ `<b>التوسعة الثانية</b> 278 بحثا جديدا عن إعلانات نشطة الآن بكلمات العقار والاستثمار والتمويل أولا ثم بقية القطاعات · ظهرت 2,910 صفحة معلنة · بعد استبعاد الحسابات الشخصية والصفحات الأجنبية والمكررة والإعلانات الاحتيالية بقيت هذه القائمة · أي صفحة تظهر في نتائج الإعلانات النشطة تعلن الآن فعلا · الصفحات التي كتب أمامها «نشط» لم نقس عدد إعلاناتها بعد لأن ميتا تحد عدد الطلبات`,
+ `<b>قوقل ويوتيوب</b> مركز شفافية الإعلانات لدى قوقل (adstransparency.google.com) · جمعنا 5,274 معلنا سعوديا موثقا ثم فحصنا تواريخ آخر ظهور لإعلانات العقار في السعودية · قوقل لا تعرض الإنفاق أيضا`,
  `<b>كيف بنينا القائمة</b> بحثنا عن 201 علامة سعودية وخليجية معروفة في 27 قطاعا ثم بحثنا بخمسين كلمة قطاعية (شقق للبيع · عيادة · عطر · تمويل · مطعم وغيرها) وأضفنا كل معلن ظهر في النتائج ثم قرأنا صفحته`,
  `<b>حدود البيانات</b> ميتا تعرض للسعودية الإعلانات النشطة فقط · العمر محسوب من أعلى 30 إعلانا ظهورا لكل معلن · المعلن الذي يعلن بأكثر من صفحة يظهر بصفحته الأكبر · بعض الصفحات عالمية تستهدف السعودية ضمن دول أخرى`,
  `<b>فئة الإنفاق</b> تقدير من كُن لا رقم منشور · مبني على أن المعلن لا يبقي مئات الإعلانات نشطة إلا بميزانية كبيرة: أقل من 10 إعلانات أقل من 50 ألف شهريا · 10 إلى 49 من 50 إلى 250 ألف · 50 إلى 199 من 250 ألف إلى مليون · 200 إلى 599 من مليون إلى 3 · 600 فأكثر فوق 3 ملايين · الثقة منخفضة ويستخدم للترتيب فقط`,
  `<b>المنصات الأخرى</b> سناب وتيك توك لا تكشفان مكتبة إعلانات تجارية للسعودية (تيك توك تكشف لأوروبا فقط) · مركز شفافية قوقل يعرض الإعلانات بلا إنفاق · لذلك أرقامهما من حالات منشورة`,
  `<b>السوق</b> Sensor Tower عبر <a href="https://jawlah.co/en/65711" target="_blank" rel="noopener">جولة</a> · <a href="https://yougov.com/articles/53984-ksa-advertisers-of-the-month" target="_blank" rel="noopener">YouGov</a> · <a href="https://www.zawya.com/en/press-release/companies-news/snapchat-delivered-a-14-higher-roi-than-the-grouped-channel-average-d1kliio8" target="_blank" rel="noopener">Annalect MMM</a> · معايير تكلفة الظهور من <a href="https://rankrushksa.com/blog/social-media/snapchat-meta-tiktok-ksa-benchmarks/" target="_blank" rel="noopener">وكالات سعودية</a>`,
+ `<b>القيمة لكل شركة</b> لكل قطاع ما تكسبه الشركة وما يكسبه عملاؤها وباب كُن المناسب · ولكل شركة ملاحظات مبنية على بيانات إعلاناتها نفسها · صيغت لتكون حقيقة نافعة لا ادعاء`,
  `<b>لم نتواصل</b> مع أي معلن ولم نرسل شيئا`
 ];
 $('#method').innerHTML=M.map(f=>`<p>${f}</p>`).join('');
