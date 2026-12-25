@@ -4,144 +4,161 @@ import { CASE_IDS, Network, ar as plural, type Node } from './Forest'
 import { Lines } from './Kit'
 
 /**
- * The home as one story (khalid 2026-12-22 18:19Z: "storytelling, copywriting, positioning and
- * UI/UX/CX are all very bad... change the statement and framing fully"). In order: the promise,
- * the evidence, what we are, how we work (the reader sets the value), who it is for, who is
- * with us, and the start. One idea per screen, one alignment, one scale.
+ * Version "prestige" (khalid 2026-12-25): a different home structure for the live teal site.
+ * Elite and effortless, as if the house were long established, without proving anything.
+ * Order: one statement → a quiet ledger of numbers (80+ case studies first) → three beliefs →
+ * what we do → sectors as an index → selected work → how value is set → network → close.
+ * No cards, no badges: type, space and hairlines carry the page.
  */
 const hs = {
   ar: breathe({
-    title: ['مهما كان التحدي', 'نكون معك'],
-    sub: 'نقرأ عملك ونبني معك ما ينقصه\nونبقى حتى تظهر النتيجة',
-    go: 'ابدأ من وضعك', how: 'كيف نعمل',
+    title: ['نعمل بهدوء', 'مع من يبني ما يبقى'],
+    sub: 'مشورة وبحث وتطوير وتنفيذ\nلعدد محدود من الشركات',
+    go: 'اطلب لقاء', how: 'تعرف علينا',
     stone: 'مو كل قيمة تبان من أول نظرة',
-    proofK: 'من الميدان',
-    proof: ['ريال إيرادات', 'نمو في 30 يوما', 'ريال إيراد يومي'],
-    whatK: 'من نحن',
-    whatT: ['أنت أعرف الناس بعملك', 'ونحن نرى معك ما لا يظهر من الداخل'],
-    whoGo: 'من نحن ومن معك',
-    howK: 'كيف نعمل',
-    howGo: ['أسئلة القيمة', 'الضمانات'],
-    forK: 'لمن',
-    forT: ['لكل قطاع بابه'],
-    forL: 'اختر قطاعك وادخل',
+    ledger: 'بالأرقام',
+    led: [
+      { n: '80+', k: 'دراسة حالة سلمناها' },
+      { n: '', k: 'قطاعا نعمل فيه' },
+      { n: '4,200+', k: 'ساعة استشارية منذ 2007' },
+    ],
+    beliefK: 'ما نؤمن به',
+    beliefs: ['نقرأ قبل أن نقترح', 'ونبني ما ننصح به  ونجربه على أنفسنا أولا', 'ونبقى حتى تظهر النتيجة'],
+    doK: 'ما نقدمه',
+    doGo: 'الطرق الثلاثة إلينا',
+    forK: 'القطاعات',
+    forL: 'اختر قطاعك',
     ownGo: 'وأنظمة جاهزة بنيناها',
-    netT: ['نكمل بعضنا'], netGo: 'قدّم طلب الشراكة',
+    workK: 'من أعمالنا',
+    workGo: 'كل أعمالنا',
+    valK: 'القيمة',
+    val: ['لا نضع سعرا', 'يحدد العميل قيمة العمل بعد أن يراه'],
+    valGo: ['أسئلة القيمة', 'التزاماتنا'],
+    netK: 'من شبكتنا', netGo: 'قدّم طلب الشراكة',
+    closeT: ['نختار من نعمل معه', 'كما يختارنا'],
+    closeB: 'نعمل مع من لديه إمكانيات حقيقية واستعداد للتغيير',
     all: 'كل كُن',
   }),
   en: {
-    title: ['Whatever the challenge', 'we will be there'],
-    sub: 'We read your business, build what it is missing\nand stay until the result shows',
-    go: 'Start from where you are', how: 'How we work',
+    title: ['We work quietly', 'with those who build what lasts'],
+    sub: 'Advisory, research and development, and execution\nfor a limited number of companies',
+    go: 'Request a meeting', how: 'Get to know us',
     stone: 'Not every value shows at first sight',
-    proofK: 'From the field',
-    proof: ['SAR revenue', 'growth in 30 days', 'SAR daily revenue'],
-    whatK: 'What we are',
-    whatT: ['Nobody knows your business like you', 'We see with you what does not show from inside'],
-    whoGo: 'Who we are and who is with you',
-    howK: 'How we work',
-    howGo: ['Questions on value', 'Assurances'],
-    forK: 'For whom',
-    forT: ['Every sector has its door'],
-    forL: 'Choose your sector and enter',
+    ledger: 'In numbers',
+    led: [
+      { n: '80+', k: 'case studies delivered' },
+      { n: '', k: 'sectors we work in' },
+      { n: '4,200+', k: 'advisory hours since 2007' },
+    ],
+    beliefK: 'What we believe',
+    beliefs: ['We read before we propose', 'We build what we advise and test it on ourselves first', 'And we stay until the result shows'],
+    doK: 'What we do',
+    doGo: 'The three ways in',
+    forK: 'Sectors',
+    forL: 'Choose your sector',
     ownGo: 'And ready systems we built',
-    netT: ['We complete each other'], netGo: 'Apply for partnership',
+    workK: 'Selected work',
+    workGo: 'All our work',
+    valK: 'Value',
+    val: ['We set no price', 'the client sets the value of the work after seeing it'],
+    valGo: ['Questions on value', 'Our commitments'],
+    netK: 'From our network', netGo: 'Apply for partnership',
+    closeT: ['We choose who we work with', 'as they choose us'],
+    closeB: 'We work with those who have real potential and are ready for change',
     all: 'All of KON',
   },
 }
 
-function Head({ k, t, id }: { k: string; t: string[]; id: string }) {
-  return (
-    <header className="h-head" data-r>
-      <p className="h-k">{k}</p>
-      <h2 id={id}>{t.map((l, i) => <span className="l" key={i}>{l}</span>)}</h2>
-    </header>
-  )
-}
-
 export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: Node[]; stone: React.ReactNode }) {
   const x = hs[lang]
+  const led = x.led.map((l) => (l.n ? l : { ...l, n: String(c.doors.items.length) }))
   return (
-    <>
-      <section className="h-hero" id="top" aria-labelledby="hero-t">
+    <div className="pv">
+      <section className="h-hero pv-hero" id="top" aria-labelledby="hero-t">
         <div className="wrap">
-          <div className="h-copy">
-            <h1 id="hero-t" data-r>{x.title.map((l, i) => <span className="l" key={i}>{l}</span>)}</h1>
-            <p className="h-sub" data-r><Lines t={x.sub} /></p>
-            <p className="h-cta" data-r>
-              <a className="btn is-solid" href="#start">{x.go}</a>
-              <a className="go" href="#how">{x.how}<i aria-hidden="true" /></a>
-            </p>
-          </div>
-          <figure className="h-stone" data-r>
-            {stone}
-            <figcaption>{x.stone}</figcaption>
-          </figure>
+          <figure className="h-stone" data-r>{stone}</figure>
+          <h1 id="hero-t" data-r>{x.title.map((l, i) => <span className="l" key={i}>{l}</span>)}</h1>
+          <p className="h-sub" data-r><Lines t={x.sub} /></p>
+          <p className="h-cta" data-r>
+            <a className="btn is-solid" href="#start">{x.go}</a>
+            <a className="go" href="#what">{x.how}<i aria-hidden="true" /></a>
+          </p>
+          <p className="pv-cap" data-r>{x.stone}</p>
         </div>
       </section>
 
-      <section className="h-proof" aria-label={x.proofK}>
+      <section className="pv-ledger" aria-label={x.ledger}>
         <div className="wrap">
-          <ul data-r>
+          <dl data-r>
+            {led.map((l, i) => (
+              <div key={i}><dt dir="ltr">{l.n}</dt><dd>{l.k}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="pv-sec" id="what" aria-labelledby="bel-t">
+        <div className="wrap">
+          <p className="pv-k" id="bel-t">{x.beliefK}</p>
+          <ol className="pv-beliefs" data-r>
+            {x.beliefs.map((b, i) => <li key={i}>{b}</li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className="pv-sec" aria-labelledby="do-t">
+        <div className="wrap">
+          <p className="pv-k" id="do-t">{x.doK}</p>
+          <ul className="pv-three" data-r>
+            {c.who.pillars.map((p, i) => <li key={i}><h3>{p.k}</h3><p>{p.b}</p></li>)}
+          </ul>
+          <p className="h-more" data-r><a className="go" href="#/need">{x.doGo}<i aria-hidden="true" /></a></p>
+        </div>
+      </section>
+
+      <section className="pv-sec" aria-labelledby="for-t">
+        <div className="wrap">
+          <p className="pv-k" id="for-t">{x.forK}</p>
+          <ul className="pv-index" data-r aria-label={x.forL}>
+            {c.doors.items.map((d) => <li key={d.id}><a href={`#/doors/${d.id}`}>{d.n}</a></li>)}
+          </ul>
+          <p className="h-more" data-r><a className="go" href="#/own">{x.ownGo}<i aria-hidden="true" /></a></p>
+        </div>
+      </section>
+
+      <section className="pv-sec" aria-labelledby="work-t">
+        <div className="wrap">
+          <p className="pv-k" id="work-t">{x.workK}</p>
+          <ul className="pv-work" data-r>
             {c.cases.items.map((k, i) => (
               <li key={i}>
                 <a href={`#/cases/${CASE_IDS[i]}`}>
+                  <span className="pv-w-n">{k.name}</span>
+                  <span className="pv-w-t">{k.tag}</span>
+                  <span className="pv-w-d">{k.did}</span>
                   <b dir="ltr">{k.metric}</b>
-                  <span>{x.proof[i]}</span>
-                  <em>{k.name}</em>
                 </a>
               </li>
             ))}
           </ul>
+          <p className="h-more" data-r><a className="go" href="#/cases">{x.workGo}<i aria-hidden="true" /></a></p>
         </div>
       </section>
 
-      <section className="h-sec" id="what" aria-labelledby="what-t">
-        <div className="wrap h-split">
-          <Head k={x.whatK} t={x.whatT} id="what-t" />
-          <div>
-            <ol className="h-rows" data-r>
-              {c.who.pillars.map((p, i) => (
-                <li key={i}><i aria-hidden="true">{i + 1}</i><h3>{p.k}</h3><p>{p.b}</p></li>
-              ))}
-            </ol>
-            <p className="h-more" data-r><a className="go" href="#/who">{x.whoGo}<i aria-hidden="true" /></a></p>
-          </div>
-        </div>
-      </section>
-
-      <section className="h-sec" id="how" aria-labelledby="how-t">
-        <div className="wrap h-split">
-          <Head k={x.howK} t={c.price.title} id="how-t" />
-          <div>
-            <ol className="h-rows is-gold" data-r>
-              {c.price.steps.map((p, i) => (
-                <li key={i}><i aria-hidden="true">{i + 1}</i><h3>{p.k}</h3><p>{p.b}</p></li>
-              ))}
-            </ol>
-            <p className="h-more" data-r>
-              <a className="go" href="#/price/questions">{x.howGo[0]}<i aria-hidden="true" /></a>
-              <a className="go" href="#/price/trust">{x.howGo[1]}<i aria-hidden="true" /></a>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="h-sec" id="for" aria-labelledby="for-t">
-        <div className="wrap h-split">
-          <Head k={x.forK} t={x.forT} id="for-t" />
-          <div>
-            <ul className="h-doors" data-r aria-label={x.forL}>
-              {c.doors.items.map((d) => <li key={d.id}><a href={`#/doors/${d.id}`}>{d.n}</a></li>)}
-            </ul>
-            <p className="h-more" data-r><a className="go" href="#/own">{x.ownGo}<i aria-hidden="true" /></a></p>
-          </div>
-        </div>
-      </section>
-
-      <section className="h-sec h-net" aria-labelledby="net-t">
+      <section className="pv-sec pv-val" aria-labelledby="val-t">
         <div className="wrap">
-          <Head k={c.partner.q} t={x.netT} id="net-t" />
+          <p className="pv-k">{x.valK}</p>
+          <h2 id="val-t" data-r>{x.val.map((l, i) => <span className="l" key={i}>{l}</span>)}</h2>
+          <p className="h-more" data-r>
+            <a className="go" href="#/price/questions">{x.valGo[0]}<i aria-hidden="true" /></a>
+            <a className="go" href="#/price/trust">{x.valGo[1]}<i aria-hidden="true" /></a>
+          </p>
+        </div>
+      </section>
+
+      <section className="pv-sec" aria-labelledby="net-t">
+        <div className="wrap">
+          <p className="pv-k" id="net-t">{x.netK}</p>
           <Network lang={lang} bare />
           <p className="h-more" data-r>
             <a className="go" href="#/partner">{x.netGo}<i aria-hidden="true" /></a>
@@ -149,6 +166,13 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
           </p>
         </div>
       </section>
-    </>
+
+      <section className="pv-sec pv-close" aria-labelledby="close-t">
+        <div className="wrap">
+          <h2 id="close-t" data-r>{x.closeT.map((l, i) => <span className="l" key={i}>{l}</span>)}</h2>
+          <p className="pv-close-b" data-r>{x.closeB}</p>
+        </div>
+      </section>
+    </div>
   )
 }

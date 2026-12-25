@@ -1413,3 +1413,85 @@ body { font-size: var(--t-sm); }
 .lab { font-family: var(--f-d); font-weight: 400; font-size: var(--t-lg); line-height: 1.5; }
 .team-b, .h-proof a, .h-stone figcaption, .start-stone .hint { font-size: var(--t-sm); }
 .team-r { font-size: var(--t-sm); }
+
+/* =====================================================================================
+   Prestige home (test version 2026-12-25): one centred statement, a ledger, beliefs as
+   lines, an index of sectors, work as editorial rows. Type, space and hairlines only.
+   ===================================================================================== */
+.pv .wrap { width: min(100% - 2 * var(--pad), 62rem); margin-inline: auto; }
+.pv-hero { min-height: 100svh; text-align: center; }
+.pv-hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 0; grid-template-columns: none; }
+.pv-hero .h-stone { margin: 0 0 var(--s4); }
+.pv-hero .h-stone .gem-slot { width: min(38.2vw, 13rem); }
+.pv-hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: 1.45; }
+.pv-hero h1 .l { display: block; white-space: normal; }
+.pv-hero h1 .l + .l { color: var(--gold-hi); }
+.pv-hero .h-sub { margin-block-start: var(--s4); color: var(--dim); font-size: var(--t-lg); line-height: 1.9; }
+.pv-hero .h-cta { justify-content: center; margin-block-start: var(--s5); }
+.pv-cap { margin-block-start: var(--s5); font-size: var(--t-sm); color: var(--faint, var(--dim)); letter-spacing: 0; }
+
+.pv-ledger dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid rgb(var(--gold-rgb) / 0.28); }
+.pv-ledger dl > div { padding: var(--s5) var(--s3); text-align: center; }
+.pv-ledger dl > div + div { border-inline-start: 1px solid var(--line); }
+.pv-ledger dt { font-family: var(--f-n); font-weight: 400; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.05; color: var(--gold-hi); }
+.pv-ledger dd { margin: var(--s2) 0 0; color: var(--dim); font-size: var(--t-sm); line-height: 1.6; }
+
+.pv-sec { padding-block: var(--sec) 0; }
+.pv-sec::before { display: none; }
+.pv-k { display: flex; align-items: center; gap: var(--s3); margin: 0 0 var(--s5); font-size: var(--t-sm); color: var(--gold); letter-spacing: 0; }
+.pv-k::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+.pv-beliefs { list-style: none; margin: 0; padding: 0; }
+.pv-beliefs li { font-family: var(--f-d); font-weight: 400; font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.6; color: var(--ink); text-wrap: balance; }
+.pv-beliefs li + li { margin-block-start: var(--s3); }
+.pv-beliefs li:last-child { color: var(--gold-hi); }
+
+.pv-three { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
+.pv-three h3 { font-family: var(--f-d); font-weight: 400; font-size: var(--t-2); line-height: 1.4; color: var(--ink); }
+.pv-three p { margin-block-start: var(--s2); color: var(--dim); line-height: 1.8; }
+
+.pv-index { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: var(--s5); }
+.pv-index li { break-inside: avoid; }
+.pv-index a { display: block; padding-block: var(--s2); border-block-end: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: var(--t-md); line-height: 1.6; transition: color 0.5s var(--e); }
+.pv-index a:hover, .pv-index a:focus-visible { color: var(--gold-hi); }
+
+.pv-work { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--line); }
+.pv-work a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'n m' 't m' 'd m'; column-gap: var(--s4); padding-block: var(--s4); border-block-end: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background-color 0.6s var(--e); }
+.pv-work a:hover { background: rgb(var(--ink-rgb) / 0.03); }
+.pv-w-n { grid-area: n; font-family: var(--f-d); font-weight: 400; font-size: var(--t-1); line-height: 1.4; }
+.pv-w-t { grid-area: t; font-size: var(--t-xs); color: var(--gold); margin-block-start: 0.2rem; }
+.pv-w-d { grid-area: d; color: var(--dim); line-height: 1.8; margin-block-start: var(--s1); }
+.pv-work b { grid-area: m; align-self: center; font-family: var(--f-n); font-weight: 400; font-size: clamp(var(--t-2), 4vw, var(--t-3)); color: var(--gold-hi); }
+
+.pv-val h2, .pv-close h2 { font-family: var(--f-d); font-weight: 400; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.5; text-wrap: balance; }
+.pv-val h2 .l, .pv-close h2 .l { display: block; }
+.pv-val h2 .l + .l { color: var(--dim); font-size: 0.62em; margin-block-start: var(--s2); }
+.pv-close { padding-block-end: 0; text-align: center; }
+.pv-close h2 .l + .l { color: var(--gold-hi); }
+.pv-close-b { margin-block-start: var(--s4); color: var(--dim); font-size: var(--t-md); }
+.pv .net { margin-block-start: 0; }
+
+@media (max-width: 820px) {
+  .pv-hero { text-align: center; }
+  .pv-hero h1 { font-size: min(10.4vw, 2.75rem); }
+  .pv-hero .h-sub { font-size: var(--t-md); }
+  .pv-ledger dl { grid-template-columns: 1fr; }
+  .pv-ledger dl > div { padding: var(--s4) 0; }
+  .pv-ledger dl > div + div { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+  .pv-beliefs li { font-size: min(7.4vw, 1.9rem); }
+  .pv-three { grid-template-columns: 1fr; gap: var(--s4); }
+  .pv-three li { padding-block-start: var(--s3); border-block-start: 1px solid var(--line); }
+  .pv-index { columns: 2; column-gap: var(--s3); }
+  .pv-index a { font-size: var(--t-sm); }
+  .pv-work a { column-gap: var(--s3); }
+  .pv-val h2, .pv-close h2 { font-size: min(8vw, 2.2rem); }
+}
+.pv-k { font-family: var(--f-d); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.4; color: var(--gold-hi); }
+:root[lang='en'] .pv-k { line-height: 1.15; }
+@media (max-width: 820px) {
+  .pv-ledger dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pv-ledger dl > div { padding: var(--s4) var(--s1); }
+  .pv-ledger dl > div + div { border-block-start: 0; border-inline-start: 1px solid var(--line); }
+  .pv-ledger dt { font-size: min(8.4vw, 2.2rem); }
+  .pv-ledger dd { font-size: var(--t-xs); }
+}
