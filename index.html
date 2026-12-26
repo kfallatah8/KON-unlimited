@@ -99,6 +99,30 @@ details.val summary::-webkit-details-marker{display:none}
 .val p{margin:6px 0;line-height:1.7}
 .val ul{margin:4px 0 0;padding-inline-start:18px;color:#555}
 .live{display:inline-block;padding:2px 8px;border-radius:10px;background:#e6f1ec;color:#1d5c48;font-size:12px;font-weight:600}
+.pf{display:grid;gap:14px;margin-bottom:14px}
+.pf b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.pf-ad{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:start}
+.pf-ad img{width:160px;height:auto;border:1px solid var(--line);background:#fff}
+@media(max-width:560px){.pf-ad{grid-template-columns:1fr}.pf-ad img{width:100%;max-width:320px}}
+.hk{margin:4px 0 6px;line-height:1.7;font-size:14.5px;color:var(--ink)}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tg span{font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;color:var(--ink2)}
+.psy{color:var(--acc);font-style:normal}
+.tg span.psy{border-color:var(--acc)}
+.ccs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cc{font-size:12.5px;padding:4px 10px;border:1px solid var(--ink);border-radius:14px;color:var(--ink);text-decoration:none;white-space:nowrap;direction:ltr;unicode-bidi:plaintext}
+.cc.ad{background:var(--ink);color:var(--paper)}
+.cc.p{border-color:var(--acc);color:var(--acc)}
+.pf-an ul{margin:4px 0 0;padding-inline-start:18px}.pf-an li{margin:3px 0;line-height:1.7}.pf-an p{margin:3px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:16px}
+.gc{border:1px solid var(--line);background:#fbf8f1;display:flex;flex-direction:column}
+.gc img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+.gc .gb{padding:12px 14px}.gc .hk{font-size:13.5px}
+.bxs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:18px 0}
+.bx h3{font-size:15px;margin:0 0 8px}
+.br{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;font-size:13.5px}
+.br .bar{grid-column:1/-1;height:4px;background:var(--line);width:auto;margin-top:2px}.br .bar i{display:block;height:4px;background:var(--acc)}
+.br i.psy{font-size:12px}
 </style>
 </head>
 <body>
@@ -124,7 +148,7 @@ details.val summary::-webkit-details-marker{display:none}
 
 <section id="list">
  <h2>القائمة الكاملة</h2>
- <p class="lede">كل معلن ظهرت له إعلانات نشطة على فيسبوك وانستقرام وواتساب وثريدز في السعودية · اضغط اسم المعلن لفتح إعلاناته الحية في مكتبة ميتا · واضغط «القيمة لهم ولعملائهم» لترى ما يكسبه هو ومن يخدمهم</p>
+ <p class="lede">كل معلن ظهرت له إعلانات نشطة على فيسبوك وانستقرام وواتساب وثريدز في السعودية · اضغط اسم المعلن لفتح إعلاناته الحية في مكتبة ميتا · واضغط «الملف الكامل» لترى إعلانه الحي وتواصله ومواقعه وقراءة كُن والقيمة لهم ولعملائهم» لترى ما يكسبه هو ومن يخدمهم</p>
  <div class="chips" id="secChips"></div>
  <div class="ctrl">
   <input id="qq" placeholder="ابحث باسم المعلن">
@@ -134,6 +158,23 @@ details.val summary::-webkit-details-marker{display:none}
  <div class="note" id="cnt"></div>
  <div class="tblwrap"><table><thead><tr><th>المعلن</th><th>الحرارة</th><th>إعلانات نشطة</th><th>أقدم إعلان حي</th><th class="hide-m">+90 يوم</th><th class="hide-m">المنصات</th><th>الربع</th><th class="hide-m">فئة الإنفاق التقديرية</th></tr></thead><tbody id="tb"></tbody></table></div>
  <button class="more" id="moreBtn">عرض المزيد</button>
+</section>
+
+<section id="ads">
+ <h2>الإعلانات كما يراها العميل</h2>
+ <p class="lede">أقوى إعلان حي الآن لكل معلن عقار واستثمار وتمويل في أعلى القائمة · مع نص الخطاف ووجهة العميل والمحفز النفسي الذي يعتمد عليه · كل بطاقة تفتح الإعلان نفسه في مكتبة ميتا</p>
+ <div class="chips" id="gChips"></div>
+ <div class="note" id="gcount"></div>
+ <div class="gal" id="gal"></div>
+</section>
+
+<section id="an">
+ <h2>تحليل الإعلانات</h2>
+ <p class="lede">قراءة كُن لما يفعله المعلنون الآن · أين يرسلون العميل وما الخطاف الذي يستخدمونه وما المحفز النفسي خلفه وكم يعيش الإعلان · مبني على أقوى إعلان حي لكل معلن مقروء</p>
+ <div class="chips" id="anChips"></div>
+ <div class="facts" id="anIns"></div>
+ <div class="bxs" id="anGrid"></div>
+ <div class="two"><div><h3>أطول الإعلانات عمرا وما زالت تعمل</h3><ol class="rank" id="anLong"></ol></div><div><h3>معلنون من خارج المملكة يستهدفون السعودي</h3><div class="ccs" id="anFor"></div><p class="note">رصدناهم من نص الإعلان أو الصفحة (عملة أو مدينة أو مشروع خارج المملكة) · تحقق قبل التواصل</p></div></div>
 </section>
 
 <section id="goog">
@@ -207,6 +248,7 @@ details.val summary::-webkit-details-marker{display:none}
 <script src="cases.js"></script>
 <script src="frame.js"></script>
 <script src="values.js"></script>
+<script src="ads.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -216,6 +258,7 @@ const sar=s=>SEC_AR[s]||s;
 const toId=b=>{let n=0n;for(const c of b)n=n*36n+BigInt(parseInt(c,36));return n.toString()};
 const PRI=['Real estate','Investment & wealth','Banks','Fintech & BNPL','Insurance'];
 const R=(window.A||[]).map(r=>{const o={n:r[0],s:SECS[r[1]],a:r[2],L:r[3],l90:r[4],l30:r[5],smp:r[6],pl:r[7],pid:toId(r[8]),src:r[9],seen:r[10]||0};
+ o.b=r[8];const ax=(window.AX||{})[r[8]];if(ax&&ax[0]&&!o.a){o.a=+ax[0];o.L=+ax[10]||o.L;o.pl=new Set((ax[6]||'').split('')).size||o.pl;o.ax=1}
  o.uns=o.a===0;
  o.heat=Math.round(70*Math.log10(o.a+1)/Math.log10(1201)+15*Math.min(o.pl,5)/5+15*(o.smp?Math.min(o.l30/o.smp,1):0));
  const hi=o.a>=60, lg=o.L>=90||o.l90>=3; o.qd=o.uns?0:hi&&lg?1:hi?2:lg?3:4;
@@ -225,7 +268,7 @@ const R=(window.A||[]).map(r=>{const o={n:r[0],s:SECS[r[1]],a:r[2],L:r[3],l90:r[
 const QN={0:"نشط",1:"رابح ثابت",2:"متجدد سريع",3:"صغير ثابت",4:"تجريبي"};
 const libUrl=pid=>`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=SA&view_all_page_id=${pid}`;
 // tabs
-const T=[["sum","الخلاصة"],["list","القائمة الكاملة"],["goog","قوقل ويوتيوب"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
+const T=[["sum","الخلاصة"],["list","القائمة الكاملة"],["ads","الإعلانات"],["an","تحليل الإعلانات"],["goog","قوقل ويوتيوب"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
 $('#tabs').innerHTML=T.map(([i,t])=>`<a href="#${i}" data-t="${i}">${t}</a>`).join('');
 const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));};
 window.addEventListener('hashchange',()=>{show(location.hash.slice(1)||'sum');window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})});
@@ -233,7 +276,7 @@ show(location.hash.slice(1)||'sum');
 // KPIs
 const totAds=R.reduce((s,r)=>s+r.a,0), secs=[...new Set(R.map(r=>r.s))];
 const GG=window.G||[];const reN=R.filter(r=>r.s==="Real estate").length, invN=R.filter(r=>r.s==="Investment & wealth"||r.s==="Banks"||r.s==="Fintech & BNPL").length;
-const k=[[fmt(R.length),"شركة تعلن على ميتا الآن"],[fmt(reN),"منها عقار"],[fmt(invN),"استثمار وتمويل"],[fmt(GG.length),"معلن عقار واستثمار على قوقل"],[fmt(totAds),"إعلان حي مقاس"],[secs.length,"قطاع"]];
+const k=[[fmt(R.length),"شركة تعلن على ميتا الآن"],[fmt(reN),"منها عقار"],[fmt(invN),"استثمار وتمويل"],[fmt(GG.length),"معلن عقار واستثمار على قوقل"],[fmt(totAds),"إعلان حي مقاس"],[fmt(Object.keys(window.AX||{}).length),"معلن قرأنا إعلاناته"],[fmt(Object.values(window.CT||{}).filter(c=>c.tel||c.em||c.wa||c.wad).length),"معلن بهاتف أو بريد منشور"],[secs.length,"قطاع"]];
 $('#kpis').innerHTML=k.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 // summary
 const RS=R.filter(r=>!r.uns);const byHeat=[...RS].sort((a,b)=>b.heat-a.heat), byLong=RS.filter(r=>r.a>=10).sort((a,b)=>b.L-a.L);
@@ -256,8 +299,8 @@ $('#yougov').innerHTML=YOUGOV.map(([m,t])=>`<p><b>${m}</b> ${t}</p>`).join('');
 // list
 let cur="all",shown=60;
 const valBox=r=>{const v=(window.VAL||{})[r.s]||(window.VAL||{})["Other"];if(!v)return"";const sg=r.seen<0?[]:r.uns?["ظهر في "+r.seen+" من بحوثنا عن الإعلانات النشطة عن إعلانات نشطة الآن · عدد إعلاناته يقاس في التحديث القادم"]:(window.SIG?window.SIG(r):[]);return `<div class="val"><p><b>ما تكسبه الشركة</b> ${v.me}</p><p><b>ما يكسبه عملاؤها</b> ${v.them}</p><p><b>باب كُن</b> ${v.door}</p>${sg.length?`<ul>${sg.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`};
-const VB='<button class="vbtn" type="button">القيمة لهم ولعملائهم</button>';
-const vrow=(r,n)=>`<tr class="vrow" hidden><td colspan="${n}">${valBox(r)}</td></tr>`;
+const VB='<button class="vbtn" type="button">الملف الكامل</button>';const VBG='<button class="vbtn" type="button">القيمة لهم ولعملائهم</button>';
+const vrow=(r,n)=>`<tr class="vrow" hidden><td colspan="${n}"><div class="val">${r.b?window.PF(r):valBox(r)}</div></td></tr>`;
 ['#tb','#gtb'].forEach(s=>document.querySelector(s).addEventListener('click',e=>{const b=e.target.closest('.vbtn');if(!b)return;const tr=b.closest('tr').nextElementSibling;if(tr&&tr.classList.contains('vrow')){tr.hidden=!tr.hidden;b.classList.toggle('on',!tr.hidden)}}));
 const secCount={};R.forEach(r=>secCount[r.s]=(secCount[r.s]||0)+1);
 $('#secChips').innerHTML=`<button class="chip on" data-s="all">الكل ${R.length}</button>`+Object.entries(secCount).sort((a,b)=>{const x=PRI.indexOf(a[0]),y=PRI.indexOf(b[0]);return (x<0?99:x)-(y<0?99:y)||b[1]-a[1]}).map(([s,c])=>`<button class="chip" data-s="${s}">${sar(s)} ${c}</button>`).join('');
@@ -265,6 +308,53 @@ $('#secChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if
 ['#qq','#sortBy','#quadSel'].forEach(s=>$(s).addEventListener('input',()=>{shown=60;draw()}));
 $('#moreBtn').addEventListener('click',()=>{shown+=120;draw()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ===== v3 ads, contacts, analysis =====
+const AX=window.AX||{},CT=window.CT||{};
+const adUrl=a=>`https://www.facebook.com/ads/library/?id=${toId(a)}`;
+const AXR=b=>{const x=AX[b];if(!x||!x[0])return null;return {c:x[0],slug:x[1],lk:+x[2]||0,cat:x[3],ads:(x[4]||'').split(',').filter(Boolean),fm:x[5]||'',pl:x[6]||'',cta:x[7]||'',land:x[8]||'',dt:+x[9]||0,old:+x[10]||0,hook:/\{\{/.test(x[11]||'')?'{dyn}':(x[11]||'')}};
+const LANDN={form:"نموذج عميل داخل ميتا",wa:"محادثة واتساب",app:"تحميل تطبيق",ig:"حساب انستقرام",fb:"صفحة فيسبوك",msg:"رسائل ماسنجر",call:"اتصال مباشر",bio:"صفحة روابط",web:"موقعهم"};
+const landT=x=>{const l=x.land.toLowerCase(),c=x.cta.toLowerCase();if(/fb\.me/.test(l))return'form';if(/whatsapp|wa\.me/.test(l)||(!l&&/whatsapp/.test(c)))return'wa';if(/play\.google|itunes|apps\.apple|onelink|go\.link|app\.link|adj\.st|page\.link|app-download/.test(l)||/install|download|use app/.test(c))return'app';if(/instagram\.com/.test(l))return'ig';if(/facebook\.com/.test(l))return'fb';if(/linktr|linkin|beacons/.test(l))return'bio';if(!l&&/call/.test(c))return'call';if(!l)return'msg';return'web'};
+const HK=[["price",/\d[\d,٬.]*\s*(ريال|ر\.س|ألف|الف|مليون|جنيه|دينار|درهم|دولار|\$|sar|aed|egp)|[٠-٩]{3,}|\d{3,}/i,"السعر في أول سطر","مرساة السعر"],["pay",/تقسيط|مقدم|دفعة أولى|دفعة اولى|بدون مقدم|أقساط|اقساط|خطة سداد|تمويل/,"سهولة الدفع","تخفيف ألم الدفع"],["disc",/خصم|عرض|عروض|off|%|كاش باك|مجان|هدية|وفّر|وفر/i,"خصم أو عرض","تجنب الخسارة"],["urg",/لفترة محدودة|لفتره محدوده|محدود|فقط|الآن|الان|لا تفوت|آخر فرصة|سارع|ترقبوا|فورا|فوري/,"إلحاح ووقت","الندرة"],["q",/[؟?]/,"سؤال يفتح الحوار","الفضول"],["life",/تخيل|حياة|حياتك|عيش|بيتك|عائلتك|أحلام|احلام|راحة|هدوء|يومك|تسكن/,"صورة حياة","التخيل الذاتي"],["place",/حي |شارع|دقيقة|دقائق|بالقرب|قلب |على بعد|طريق|إطلالة|اطلالة/,"الموقع أولا","الوضوح يقلل التردد"],["auth",/أكبر|اكبر|الأول|الأولى|ريادة|سنوات|خبرة|ثقة|ضمان|موثوق|حكومي|معتمد/,"الثقة والسلطة","الدليل والسلطة"],["inv",/استثمار|استثمر|عائد|عوائد|دخل|أرباح|ارباح/,"وعد العائد","الطموح المالي"]];
+const hookT=h=>{if(h==='{dyn}')return[["dyn","كتالوج يتغير لكل مشاهد","التخصيص"]];if(!h.trim())return[["none","بلا نص مرئي","يعتمد على التصميم وحده"]];const o=HK.filter(k=>k[1].test(h)).map(k=>[k[0],k[2],k[3]]);return o.length?o.slice(0,3):[["plain","وصف مباشر","معلومة بلا محفز"]]};
+const FOR=/جنيه|دينار|درهم|دبي|dubai|مصر|القاهرة|العاصمة الإدارية|العاصمه|التجمع|الشروق|الإسكندرية|الاسكندرية|المقطم|السخن|تبليسي|جورجيا|اسطنبول|إسطنبول|البوسفور|التركية|عمّان|عمان -|الأردن|المفرق|البحرين|صنعاء|hurghada|punawale|كفر الدوار|مدينتي|مدينتى|الواحات|الجيزة|\begy\b|dxb|\.ae\b|india/i;
+const isFor=x=>FOR.test(x.hook+' '+x.slug+' '+x.land);
+const FMN={V:"فيديو",I:"صورة",C:"دوار",D:"نسخ متعددة",M:"متعدد",P:"منشور"},PLN={F:"فيسبوك",I:"انستقرام",A:"شبكة ميتا",M:"ماسنجر",W:"واتساب",T:"ثريدز"};
+const fixes=(r,x)=>{const t=landT(x),f=[],hk=hookT(x.hook).map(h=>h[0]),ct=CT[r.b]||{};
+ if(t==='form')f.push("النموذج داخل ميتا يجلب أرقاما كثيرة وباردة · الرد خلال 5 دقائق وفرز جاد من متردد يحدد قيمة كل ريال");
+ if(t==='wa')f.push("المحادثة تبدأ دافئة ثم تبرد بلا رد فوري وتصنيف · من يرد أولا يكسب المشتري");
+ if(t==='msg'||t==='call')f.push("لا توجد صفحة تحفظ الطلب · كل عميل لا يرد عليه في وقته يضيع بلا أثر");
+ if(!ct.w&&t!=='web'&&t!=='app')f.push("لا يوجد موقع يثبت الثقة · المشتري الكبير يبحث عن الاسم قبل أن يتواصل");
+ if(x.c<=2)f.push("عدد الإعلانات قليل · لا يوجد اختبار بين رسائل مختلفة ليعرف أيها يبيع");
+ if(x.fm&&!/V/.test(x.fm))f.push("صور فقط · الفيديو القصير يرفع وقت المشاهدة والثقة في قرار كبير");
+ if(hk.includes('dyn'))f.push("إعلانات كتالوج آلية · تبيع المنتج لكن لا تبني اسما ولا قصة · إعلان قصة واحد فوقها يرفع قيمة كل نقرة");
+ if(hk.includes('none'))f.push("الإعلان بلا نص · الرسالة كلها معلقة على التصميم");
+ if(x.dt>180)f.push("أقوى إعلان حي عمره أكثر من 6 أشهر · زاويته رابحة وتستحق نسخا جديدة قبل أن تتعب");
+ if(x.c>=50)f.push("حجم إعلانات كبير · الرابح الحقيقي يقاس بالمبيعات والزيارات لا بالنقرات");
+ if(isFor(x))f.push("المعلن من خارج المملكة يستهدف السعودي · المشتري هنا يحتاج من يثق به على الأرض");
+ return f.slice(0,4)};
+const chip=(h,t,c='')=>`<a class="cc ${c}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
+const fbUrl=(r,x)=>x&&x.slug&&!/%|^ig:|^https?:/.test(x.slug)?`https://www.facebook.com/${encodeURIComponent(x.slug)}`:`https://www.facebook.com/${r.pid}`;
+const ctBox=(r,x)=>{const c=CT[r.b]||{};const o=[];
+ if(c.w)o.push(chip('https://'+c.w,c.w,'w'));
+ (c.tel||[]).forEach(t=>o.push(chip('tel:'+t.replace(/[^\d+]/g,''),'هاتف '+t,'p')));
+ [...new Set([...(c.wa||[]),...(c.wad||[])])].slice(0,2).forEach(t=>o.push(chip('https://wa.me/'+t,'واتساب '+t,'p')));
+ (c.em||[]).forEach(t=>o.push(chip('mailto:'+t,t,'p')));
+ if(c.ig)o.push(chip('https://www.instagram.com/'+c.ig,'انستقرام'));
+ if(c.tt)o.push(chip('https://www.tiktok.com/@'+c.tt,'تيك توك'));
+ if(c.sc)o.push(chip('https://www.snapchat.com/add/'+c.sc,'سناب'));
+ if(c.x)o.push(chip('https://x.com/'+c.x,'إكس'));
+ if(c.li)o.push(chip('https://www.linkedin.com/company/'+c.li,'لينكدإن'));
+ if(c.yt)o.push(chip('https://www.youtube.com/'+c.yt,'يوتيوب'));
+ o.push(chip(fbUrl(r,x),'فيسبوك'));
+ const src=[];if(c.tel||c.em||c.wa)src.push('الهاتف والبريد منقولة من موقعهم الرسمي '+c.w);if(c.wad)src.push('رقم الواتساب من رابط إعلانهم نفسه');if(!(c.tel||c.em||c.wa||c.wad))src.push(c.s?'لم نحصل على هاتف أو بريد منشور في موقعهم':'لم نحصل على هاتف أو بريد منشور · التواصل المتاح عبر إعلانهم وصفحاتهم');
+ return `<div class="pf-ct"><b>التواصل</b><div class="ccs">${o.join('')}</div><div class="note">${src.join(' · ')}</div></div>`};
+const adsBox=(r,x)=>{const c=CT[r.b]||{};const img=c.im?`<img src="img/${r.b}_0.webp" alt="" loading="lazy" width="160">`:'';
+ const tags=[x.fm.split('').map(k=>FMN[k]).filter(Boolean).join(' و'),LANDN[landT(x)],x.dt?`يعمل منذ ${fmt(x.dt)} يوم`:'',x.pl.split('').map(k=>PLN[k]).filter(Boolean).join(' · ')].filter(Boolean);
+ return `<div class="pf-ad">${img}<div><b>أقوى إعلان حي الآن</b>${x.hook==='{dyn}'?'<p class="hk note">إعلان كتالوج يتغير منتجه ونصه لكل مشاهد</p>':x.hook?`<p class="hk">${esc(x.hook)}…</p>`:'<p class="hk note">الإعلان بلا نص مرئي</p>'}<div class="tg">${tags.map(t=>`<span>${t}</span>`).join('')}</div>${x.cta?`<div class="note">زر الإعلان ${esc(x.cta)}${x.land?` · يذهب إلى ${esc(x.land)}`:''}</div>`:''}<div class="ccs">${x.ads.map((a,i)=>chip(adUrl(a),i?`إعلان ${i+1}`:'شاهد الإعلان','ad')).join('')}${chip(libUrl(r.pid),`كل إعلاناته ${fmt(x.c)}`,'ad')}</div></div></div>`};
+const anBox=(r,x)=>{const hk=hookT(x.hook);const f=fixes(r,x);
+ return `<div class="pf-an"><b>قراءة كُن للإعلان</b><p>الخطاف ${hk.map(h=>`${h[1]} <span class="psy">${h[2]}</span>`).join(' · ')}</p><p>الوجهة ${LANDN[landT(x)]}${isFor(x)?' · <span class="psy">معلن من خارج المملكة</span>':''}</p>${f.length?`<ul>${f.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}</div>`};
+window.PF=r=>{const x=AXR(r.b);if(!x)return `${ctBox(r,null)}${valBox(r)}`;return `<div class="pf">${adsBox(r,x)}${ctBox(r,x)}${anBox(r,x)}</div>${valBox(r)}`};
+
 function draw(){const q=$('#qq').value.trim().toLowerCase(),sb=$('#sortBy').value,qd=$('#quadSel').value;
  let L=R.filter(r=>(cur==="all"||r.s===cur)&&(!q||r.n.toLowerCase().includes(q))&&(!qd||r.qd==qd));
  L.sort((a,b)=>b[sb]-a[sb]||b.a-a.a);
@@ -272,10 +362,52 @@ function draw(){const q=$('#qq').value.trim().toLowerCase(),sb=$('#sortBy').valu
  $('#tb').innerHTML=L.slice(0,shown).map(r=>`<tr><td><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}</div>${VB}</td><td class="n">${r.uns?'—':r.heat}${r.uns?'':`<div class="bar"><i style="width:${r.heat}%"></i></div>`}</td><td class="n">${r.uns?'<span class="live">نشط</span>':fmt(r.a)}</td><td class="n">${r.L?fmt(r.L)+' يوم':'—'}</td><td class="n hide-m">${r.uns?'—':r.l90}</td><td class="hide-m">${r.uns?'—':r.pl}</td><td><span class="q q${r.qd}">${QN[r.qd]}</span></td><td class="hide-m n">${r.band}</td></tr>${vrow(r,8)}`).join('');
  $('#moreBtn').style.display=L.length>shown?'block':'none';}
 draw();
+// ===== gallery =====
+const GAL=R.filter(r=>(CT[r.b]||{}).im&&AXR(r.b)).sort((a,b)=>b.pri-a.pri);
+let gsec='all';
+const gsecs=[['all','الكل'],['Real estate','عقار'],['fin','استثمار وتمويل'],['for','معلنون من خارج المملكة']];
+$('#gChips').innerHTML=gsecs.map(([k,t])=>`<button class="chip${k==='all'?' on':''}" data-g="${k}">${t}</button>`).join('');
+const FINS=['Investment & wealth','Banks','Fintech & BNPL','Insurance'];
+function gdraw(){const L=GAL.filter(r=>gsec==='all'||(gsec==='fin'?FINS.includes(r.s):gsec==='for'?isFor(AXR(r.b)):r.s===gsec));
+ $('#gcount').textContent=`${fmt(L.length)} إعلان معروض بصورته · صور الإعلانات محفوظة من مكتبة ميتا يوم ${window.AXDATE||''} · اضغط شاهد الإعلان لترى الإعلان كاملا بالفيديو والنص`;
+ $('#gal').innerHTML=L.map(r=>{const x=AXR(r.b);const hk=hookT(x.hook);return `<article class="gc"><img src="img/${r.b}_0.webp" alt="" loading="lazy"><div class="gb"><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)} · ${fmt(x.c)} إعلان · ${x.dt?`منذ ${fmt(x.dt)} يوم`:''}</div>${x.hook&&x.hook!=='{dyn}'?`<p class="hk">${esc(x.hook)}…</p>`:''}<div class="tg"><span>${LANDN[landT(x)]}</span>${hk.slice(0,2).map(h=>`<span class="psy">${h[2]}</span>`).join('')}</div><div class="ccs">${x.ads[0]?chip(adUrl(x.ads[0]),'شاهد الإعلان','ad'):''}${chip(libUrl(r.pid),'كل إعلاناته','ad')}</div></div></article>`}).join('')}
+$('#gChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gsec=b.dataset.g;document.querySelectorAll('#gChips .chip').forEach(c=>c.classList.toggle('on',c===b));gdraw()});
+gdraw();
+// ===== analysis =====
+const AN=R.map(r=>[r,AXR(r.b)]).filter(([r,x])=>x);
+const grp={re:AN.filter(([r])=>r.s==='Real estate'),fin:AN.filter(([r])=>FINS.includes(r.s)),oth:AN.filter(([r])=>r.s!=='Real estate'&&!FINS.includes(r.s))};
+const pct=(n,d)=>d?Math.round(100*n/d):0;
+const bars=(title,list,tot)=>`<div class="bx"><h3>${title}</h3>${list.map(([t,n,s])=>`<div class="br"><span>${t}${s?` <i class="psy">${s}</i>`:''}</span><b>${pct(n,tot)}%</b><div class="bar"><i style="width:${pct(n,tot)}%"></i></div></div>`).join('')}<div class="note">من ${fmt(tot)} معلن مقروء</div></div>`;
+function mix(G){const tot=G.length;const lc={},hc={},fc={},pc={},ag=[0,0,0,0];let fr=0,nosite=0,vid=0;
+ G.forEach(([r,x])=>{const t=landT(x);lc[t]=(lc[t]||0)+1;hookT(x.hook).forEach(h=>{hc[h[0]]=hc[h[0]]||[h[1],0,h[2]];hc[h[0]][1]++});new Set(x.fm.split('')).forEach(k=>{if(FMN[k])fc[k]=(fc[k]||0)+1});new Set(x.pl.split('')).forEach(k=>{if(PLN[k])pc[k]=(pc[k]||0)+1});ag[x.dt<7?0:x.dt<30?1:x.dt<90?2:3]++;if(isFor(x))fr++;if(!(CT[r.b]||{}).w)nosite++;if(/V/.test(x.fm))vid++});
+ return {tot,lc,hc,fc,pc,ag,fr,nosite,vid}}
+const so=o=>Object.entries(o).sort((a,b)=>(b[1][1]||b[1])-(a[1][1]||a[1]));
+function anRender(k){const G=grp[k],m=mix(G);
+ const L=so(m.lc).map(([t,n])=>[LANDN[t],n]);const H=so(m.hc).map(([t,v])=>[v[0],v[1],v[2],t]);const HT=H.filter(h=>!['plain','none','dyn'].includes(h[3]));const F=so(m.fc).map(([t,n])=>[FMN[t],n]);const P=so(m.pc).map(([t,n])=>[PLN[t],n]);
+ const AG=[["أقل من أسبوع",m.ag[0]],["أسبوع إلى شهر",m.ag[1]],["شهر إلى 3 أشهر",m.ag[2]],["أكثر من 3 أشهر",m.ag[3]]];
+ const top=L[0]||['',0];
+ const ins=[
+  `<b>أين يذهب العميل</b> ${pct(top[1],m.tot)}% من المعلنين يرسلون العميل إلى ${top[0]} · هذا يعني أن البيع الحقيقي يحدث بعد الإعلان في الرد والمتابعة لا في الإعلان نفسه`,
+  `<b>بلا موقع</b> ${pct(m.nosite,m.tot)}% لا يرسلون العميل إلى موقع لهم ولم نجد لهم موقعا في إعلاناتهم · المشتري في قرار كبير يبحث عن الاسم قبل أن يكتب رقمه`,
+  `<b>الفيديو</b> ${pct(m.vid,m.tot)}% يستخدمون الفيديو في إعلاناتهم الحية · والبقية تبيع بالصور وحدها`,
+  `<b>عمر الإعلان</b> ${pct(m.ag[3],m.tot)}% أقوى إعلان حي لهم عمره أكثر من 3 أشهر · إما زاوية رابحة تستحق التوسع أو إعلان منسي يستهلك الميزانية`,
+  m.fr?`<b>منافس من الخارج</b> ${fmt(m.fr)} معلن من مصر والإمارات والأردن وتركيا وغيرها يستهدف المشتري السعودي الآن · يبيعون وعدا بعيدا عن عين المشتري ويحتاجون ثقة على الأرض`:'',
+  HT[0]?`<b>أكثر محفز نفسي</b> ${HT[0][2]} عبر ${HT[0][0]} في ${pct(HT[0][1],m.tot)}% من الإعلانات · كلما تشابهت الرسائل صار التميز في الزاوية لا في السعر`:''
+ ].filter(Boolean);
+ $('#anIns').innerHTML=ins.map(t=>`<p>${t}</p>`).join('');
+ $('#anGrid').innerHTML=bars('وجهة العميل بعد الضغط',L,m.tot)+bars('الخطاف والمحفز النفسي',H,m.tot)+bars('شكل الإعلان',F,m.tot)+bars('المنصات',P,m.tot)+bars('عمر أقوى إعلان حي',AG,m.tot);
+ const LG=[...G].filter(([r,x])=>x.hook&&x.hook!=='{dyn}').sort((a,b)=>b[1].dt-a[1].dt).slice(0,15);
+ $('#anLong').innerHTML=LG.map(([r,x])=>`<li><div><a href="${x.ads[0]?adUrl(x.ads[0]):libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="s">${esc(x.hook)}…</div></div><span class="v">${fmt(x.dt)} يوم</span></li>`).join('');
+ const FR=G.filter(([r,x])=>isFor(x)).slice(0,30);
+ $('#anFor').innerHTML=FR.length?FR.map(([r,x])=>`<a class="cc" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a>`).join(''):'<span class="note">لا يوجد في هذه الفئة</span>';}
+$('#anChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#anChips .chip').forEach(c=>c.classList.toggle('on',c===b));anRender(b.dataset.k)});
+$('#anChips').innerHTML=[['re','العقار '+grp.re.length],['fin','الاستثمار والتمويل '+grp.fin.length],['oth','بقية القطاعات '+grp.oth.length]].map(([k,t],i)=>`<button class="chip${i?'':' on'}" data-k="${k}">${t}</button>`).join('');
+anRender('re');
+
 // google
 const GR=GG.map(g=>({live:g[0]===1,n:g[1],s:SECS[g[2]],ga:g[3],chk:g[4],fm:g[5],uns:true,seen:0})).sort((a,b)=>(b.live-a.live)||((PRI.indexOf(a.s)+100)%100-(PRI.indexOf(b.s)+100)%100)||b.ga-a.ga);
 $('#gcnt').textContent=`${fmt(GR.filter(g=>g.live).length)} معلن عقار وتطوير ظهرت إعلاناته في السعودية خلال آخر أسبوعين · و${fmt(GR.filter(g=>!g.live).length)} معلن عقار واستثمار وتمويل لديه سجل إعلانات على قوقل · من أصل 5,274 معلنا سعوديا موثقا وجدناهم`;
-$('#gtb').innerHTML=GR.map(g=>`<tr><td><span class="nm">${esc(g.n)}</span><div class="sc">${sar(g.s)}</div>${VB}</td><td class="n">${g.ga>=200?fmt(g.ga)+'+':fmt(g.ga)}</td><td>${g.live?'<span class="live">يعلن الآن</span>':'<span class="q q3">سجل إعلانات</span>'}</td><td class="hide-m n">${g.fm||'—'}</td></tr>${vrow(Object.assign({},g,{seen:-1}),4)}`).join('');
+$('#gtb').innerHTML=GR.map(g=>`<tr><td><span class="nm">${esc(g.n)}</span><div class="sc">${sar(g.s)}</div>${VBG}</td><td class="n">${g.ga>=200?fmt(g.ga)+'+':fmt(g.ga)}</td><td>${g.live?'<span class="live">يعلن الآن</span>':'<span class="q q3">سجل إعلانات</span>'}</td><td class="hide-m n">${g.fm||'—'}</td></tr>${vrow(Object.assign({},g,{seen:-1}),4)}`).join('');
 // pay
 const li=(r,v,s)=>`<li><div><a href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="s">${s}</div></div><span class="v">${v}</span></li>`;
 $('#topHeat').innerHTML=byHeat.slice(0,25).map(r=>li(r,r.heat,`${sar(r.s)} · ${fmt(r.a)} إعلان · ${r.band}`)).join('');
@@ -323,6 +455,9 @@ const M=[
  `<b>المنصات الأخرى</b> سناب وتيك توك لا تكشفان مكتبة إعلانات تجارية للسعودية (تيك توك تكشف لأوروبا فقط) · مركز شفافية قوقل يعرض الإعلانات بلا إنفاق · لذلك أرقامهما من حالات منشورة`,
  `<b>السوق</b> Sensor Tower عبر <a href="https://jawlah.co/en/65711" target="_blank" rel="noopener">جولة</a> · <a href="https://yougov.com/articles/53984-ksa-advertisers-of-the-month" target="_blank" rel="noopener">YouGov</a> · <a href="https://www.zawya.com/en/press-release/companies-news/snapchat-delivered-a-14-higher-roi-than-the-grouped-channel-average-d1kliio8" target="_blank" rel="noopener">Annalect MMM</a> · معايير تكلفة الظهور من <a href="https://rankrushksa.com/blog/social-media/snapchat-meta-tiktok-ksa-benchmarks/" target="_blank" rel="noopener">وكالات سعودية</a>`,
  `<b>القيمة لكل شركة</b> لكل قطاع ما تكسبه الشركة وما يكسبه عملاؤها وباب كُن المناسب · ولكل شركة ملاحظات مبنية على بيانات إعلاناتها نفسها · صيغت لتكون حقيقة نافعة لا ادعاء`,
+ `<b>الإعلانات نفسها</b> لكل معلن قرأنا أقوى 30 إعلانا حيا · نعرض نص الخطاف وزر الإعلان ووجهة العميل والشكل والمنصات وعمر الإعلان مع رابط كل إعلان في مكتبة ميتا · صور الإعلانات محفوظة عندنا لأن روابط ميتا للصور تنتهي خلال أيام`,
+ `<b>التواصل</b> الموقع هو وجهة إعلانهم نفسه · الهاتف والبريد والحسابات منقولة من موقعهم الرسمي فقط أو من رابط واتساب في إعلانهم · لا نخمن رقما ولا بريدا · إن لم نجد كتبنا لم نحصل · الموقع الذي يتبع منصة أخرى (مثل تطبيق توصيل أو تذاكر) لا ننسب تواصله للمعلن`,
+ `<b>قراءة كُن</b> تصنيف الخطاف والمحفز النفسي آلي من نص الإعلان (مرساة السعر · الندرة · تجنب الخسارة · تخفيف ألم الدفع · الدليل والسلطة · التخيل الذاتي) ثم ملاحظات من بيانات الإعلان نفسه · للفريق لا للنشر`,
  `<b>لم نتواصل</b> مع أي معلن ولم نرسل شيئا`
 ];
 $('#method').innerHTML=M.map(f=>`<p>${f}</p>`).join('');
