@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>JUNIOR · حفلات الحين · منبع الفوضى</title>
+<meta name="theme-color" content="#071214">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071214;--ink:#e9f3f1;--mute:#93aaa7;--line:rgba(150,220,210,.15);--card:rgba(16,34,36,.72);--teal:#5fd3c4;--sil:#c9d3d6;--hot:#ffb38a;--ok:#7dffc4;--warn:#ffd27d;--no:#ff9aa8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:hidden;max-width:100%}.c p,.f small,.lead{overflow-wrap:anywhere}
+body{margin:0;font:15px/1.7 "Readex Pro",Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 80% -10%,#123234 0%,#071214 55%) fixed;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 110px}
+header{padding:46px 0 10px}
+.k{font:700 11px Manrope;letter-spacing:.24em;color:var(--teal);direction:ltr;text-align:right}
+h1{font-weight:600;font-size:clamp(28px,6.4vw,46px);line-height:1.15;margin:.3em 0 .2em}
+h1 span{color:var(--sil);font-weight:300}
+.lead{color:var(--mute);max-width:720px;margin:0}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:22px 0 6px}
+.f{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.f b{display:block;color:var(--hot);font-size:20px;font-weight:600}
+.f small{color:var(--mute);font-size:12.5px}
+nav{position:sticky;top:0;z-index:5;margin:18px -16px 0;padding:10px 16px;background:rgba(7,18,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;font:600 13px "Readex Pro";padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--teal);color:#062320;border-color:var(--teal)}
+h2{font-weight:600;font-size:clamp(21px,4.4vw,28px);margin:40px 0 4px}
+h2+p{color:var(--mute);margin:0 0 14px}
+.list{display:grid;gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;position:relative}
+.c.done{opacity:.55}
+.row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.c h3{margin:0;font-size:18px;font-weight:600;direction:ltr;text-align:right}
+.c .ar{color:var(--sil);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.t{font:700 11px Manrope;padding:3px 8px;border-radius:6px;background:rgba(95,211,196,.12);color:var(--teal)}
+.t.now{background:rgba(125,255,196,.16);color:var(--ok)}.t.jan{background:rgba(255,210,125,.14);color:var(--warn)}.t.later{background:rgba(201,211,214,.12);color:var(--sil)}
+.afro{color:var(--hot);letter-spacing:2px;font-size:12px;white-space:nowrap}
+.c p{margin:.35em 0;font-size:14px}.c p b{color:var(--teal);font-weight:600}
+.ct{list-style:none;padding:0;margin:8px 0 0;font-size:13.5px}
+.ct li{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line);word-break:break-word}
+.v{flex:none;font:700 10px Manrope;padding:2px 6px;border-radius:5px}
+.v-2{background:rgba(125,255,196,.18);color:var(--ok)}.v-own{background:rgba(95,211,196,.14);color:var(--teal)}.v-news{background:rgba(255,210,125,.14);color:var(--warn)}.v-nf{background:rgba(255,154,168,.14);color:var(--no)}
+a{color:var(--teal)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{font:600 13px "Readex Pro";padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(95,211,196,.08);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.wa{background:#1f6f5c;border-color:#1f6f5c}
+.btn.mk{margin-inline-start:auto}
+.msg{display:none;margin-top:10px;white-space:pre-wrap;font-size:13.5px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px}
+.msg.en{direction:ltr;text-align:left;font-family:Manrope}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.box ol,.box ul{margin:6px 0;padding-inline-start:20px}.box li{margin:5px 0}
+.wk{display:grid;gap:0}
+.wk div{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.wk b{color:var(--hot);font-weight:600}
+@media(max-width:560px){.wk div{grid-template-columns:1fr;gap:0}}
+.src{font-size:12px;color:var(--mute);direction:ltr;text-align:left}
+.src a{color:var(--mute)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal);color:#062320;font-weight:600;padding:9px 16px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="k">JUNIOR · SOURCE OF CHAOS · LIVE NOW</div>
+  <h1>حفلات الحين <span>لجونيور قبل نزول الألبوم الجديد</span></h1>
+  <p class="lead">كل مكان ومنظم في جدة أولا ثم الرياض ودبي يقدر يحط جونيور على المسرح في الأسابيع الجاية، مرتبين من الأسرع حجزا والأقرب للأفرو. كل رقم وإيميل هنا مأخوذ من حساب المكان نفسه أو موقعه، وما فيه شيء مخمن. ما تواصلنا مع أحد</p>
+  <div class="facts">
+    <div class="f"><b>6 عطل أسبوعية</b><small>من 1 يناير إلى بداية رمضان (تقريبا 8 فبراير 2027 حسب الرؤية)، بعدها الحفلات تقل</small></div>
+    <div class="f"><b>1 يناير</b><small>مكان برو يفتح ليلة فرق وفنانين محليين، والتسجيل مفتوح الحين. أسرع مسرح متاح</small></div>
+    <div class="f"><b>ليالي أفرو تعتمد على الدي جي</b><small>ما فيها فنان حي غالبا، وهذي فرصتنا: فقرة حية 20 دقيقة تفرق ليلتهم عن غيرها</small></div>
+    <div class="f"><b>كأس آسيا تأجل</b><small>صار 23 ديسمبر 2027 إلى 21 يناير 2028، فما يدخل في خطة الحين</small></div>
+  </div>
+</header>
+
+<nav id="flt">
+  <button class="chip on" data-f="all">الكل</button>
+  <button class="chip" data-f="jed">جدة</button>
+  <button class="chip" data-f="ruh">الرياض</button>
+  <button class="chip" data-f="dxb">دبي</button>
+  <button class="chip" data-f="afro">أفرو فقط</button>
+  <button class="chip" data-f="now">نحجز هالأسبوع</button>
+  <button class="chip" data-f="open">ما تواصلنا</button>
+</nav>
+
+<h2>القائمة</h2>
+<p>اضغط «الرسالة» تطلع جاهزة بالعربي أو الإنجليزي، و«واتساب» يفتح المحادثة والرسالة مكتوبة. علّم «تم التواصل» عشان الفريق يعرف وين وصلنا (يحفظ في جهازك)</p>
+<div class="list" id="list"></div>
+
+<h2 id="pack">ملف الحجز اللي نرسله مع أول رد</h2>
+<p>المنظم يقرر في دقيقة، فنعطيه كل شيء في رسالة وحدة</p>
+<div class="box">
+<ol>
+<li><b>مقطع حي 30 إلى 60 ثانية</b> لجونيور (ومعه شادو لو موجود) قدام جمهور، عمودي للجوال. لو ما عندنا مقطع جديد نصوره هالأسبوع في مكان برو أو ميوزك أند أنتيكس</li>
+<li><b>رابط الألبوم «منبع الفوضى»</b> على قناة JUNIOR. في يوتيوب: <a href="https://www.youtube.com/channel/UCDu43tcEF8nHtpQQ36ze5vw" target="_blank" rel="noopener">youtube.com/channel/UCDu43tcEF8nHtpQQ36ze5vw</a></li>
+<li><b>ثلاث أغاني للحفلة</b>: الأسرع إيقاعا من الألبوم، ومعها Sherlock Holmes مع شادو لأنها نداء ورد وتشغل الجمهور</li>
+<li><b>متطلبات بسيطة</b>: مايكين لاسلكي، تشغيل من لابتوب أو من الدي جي، 20 إلى 30 دقيقة، دخول قبلها بساعة للتجربة</li>
+<li><b>ما نقدمه للمكان</b>: نروج لليلة في حسابات جونيور وكُن، نجيب ضيوف من جمهوره، ونصور الليلة ونعطيهم المقاطع لحساباتهم</li>
+<li><b>الترخيص</b>: رخصة ممارس موسيقي من منصة أبدع وتسجيل في هيئة الترفيه لجونيور وشادو قبل أي حفلة مدفوعة. لو ما خلصت، أول الحفلات تكون ضمن ترخيص المكان أو المنظم</li>
+</ol>
+<p style="color:var(--mute);font-size:13px;margin:8px 0 0">الأجر والنسب يحددها جونيور وشادو بنفسهم حسب قاعدة كُن. اقتراح لأول حفلة مع كل مكان: نقول للمنظم يحدد هو المبلغ بعد الليلة حسب ما شاف، وهذا يشيل عنه المخاطرة ويفتح الباب للحفلة الثانية</p>
+</div>
+
+<h2>خطة الأسابيع الست</h2>
+<p>اقتراح لترتيب التواصل، يتعدل حسب الردود</p>
+<div class="box wk">
+<div><b>26 إلى 31 ديسمبر</b><span>التسجيل في ليلة مكان برو 1 يناير. رسائل لـ OO Experience وذا كونتينر وفايب سكيب وذا ويرهاوس. تصوير المقطع الحي</span></div>
+<div><b>1 يناير</b><span>أول ظهور في مكان برو. نصور كل شيء، وهذا المقطع يصير ملف الحجز للباقي</span></div>
+<div><b>7 إلى 9 يناير</b><span>متابعة الردود. فقرة حية في ليلة أفرو في جدة (OO Experience أو OBE). عرض على ميوزك أند أنتيكس</span></div>
+<div><b>14 إلى 23 يناير</b><span>الرياض: ذا ويرهاوس وكلاود ناين. دبي: هاوس أوف يانوس</span></div>
+<div><b>28 يناير إلى 6 فبراير</b><span>آخر عطلتين قبل رمضان، الطلب على الحفلات أعلى. نحجز أكبر ليلة تقدر توصل لها</span></div>
+<div><b>رمضان</b><span>جلسات وسحور وبرامج ثقافية بدل الحفلات (حي جميل، الويرهاوس جلسات) وتجهيز طلب XPERFORM</span></div>
+</div>
+
+<h2>المصادر</h2>
+<div class="src" id="src"></div>
+<p class="src" style="margin-top:14px">Research 26 Dec 2026 for KON Talent. Labels: TWO = two of the venue's own channels agree; OWN = the venue's own Instagram, site or Linktree; NEWS = one press report; NOT FOUND = no confirmed contact, do not guess.</p>
+</div>
+<div class="toast" id="toast">تم النسخ</div>
+
+<script>
+const SOC="https://www.youtube.com/channel/UCDu43tcEF8nHtpQQ36ze5vw";
+// speed: now = can book this week / Jan, jan = January to Ramadan, later = longer route
+const L=[
+{id:"oo",city:"jed",name:"OO Experience",ar:"منظم ليالي أفرو في جدة",afro:5,speed:"now",
+ facts:"يصف نفسه «The Kings of Afro Experiences». ليالي Savanna (أفروبيتس وأفرو هاوس وأمابيانو في شمال أبحر)، Sudanese Night، Afro Socialize، Afro Beats Night، Black Red Room. حوالي 2,800 متابع",
+ why:"لياليهم كلها دي جي. فنان أفرو سعودي حي يعطيهم شيء ما عند أي ليلة ثانية في جدة، ومقاطع لحساباتهم، وجمهور جونيور يجي معه",
+ ask:"فقرة حية 20 دقيقة في ليلة Savanna أو Afro Beats Night الجاية",
+ hook:"ليالي Savanna وAfro Beats Night",
+ c:[["واتساب الحجز","+966 50 759 7397","https://wa.me/966507597397","own"],["جوال في البايو","+966 50 512 1647","tel:+966505121647","own"],["Instagram","@oo.experience","https://www.instagram.com/oo.experience/","own"]]},
+{id:"container",city:"jed",name:"The Container",ar:"ذا كونتينر · شمال أبحر",afro:4,speed:"now",
+ facts:"مساحة ثقافية جديدة، 14 ألف متابع، صوت Funktion-One. افتتحوا بليلة أفرو هاوس (Dish Dash وLaolu وBKR) وسووا ليلة راب مصري (Ziad Zaza). الليلة الجاية MDLBEAST NYE مع Max Styler يوم 31 ديسمبر. يقولون إنهم يرحبون بالعروض والإقامات الفنية",
+ why:"عندهم جمهور أفرو وجمهور راب، وما عندهم فنان أفرو راب سعودي. ليلة «أفرو سعودي حي» تعطيهم برنامج محلي يميزهم ويقوي صورتهم كمنصة ثقافية",
+ ask:"ليلة عرض لجونيور وشادو في يناير، أو افتتاح قبل دي جي أفرو هاوس",
+ hook:"ليلة الافتتاح الأفرو هاوس وليلة الراب",
+ c:[["واتساب","+966 59 636 6039","https://wa.me/966596366039","own"],["Email","support@thecontainer.group","mailto:support@thecontainer.group","own"],["نموذج التواصل","thecontainerlive.com/contact","https://thecontainerlive.com/contact/","own"],["Instagram","@thecontainerlive","https://www.instagram.com/thecontainerlive/","own"]]},
+{id:"makan",city:"jed",name:"Makan Music PRO",ar:"مكان برو · البساتين",afro:3,speed:"now",
+ facts:"مدرسة موسيقى ومسرح من 2018، 86 ألف متابع، عندهم إدارة فنانين. ليلة رأس السنة: 31 ديسمبر أوبن مايك، و1 يناير فرق وفنانين محليين والقائمة ما انعلنت. تجمع كل جمعة 25 ريال. العنوان 6288 إسماعيل الجوهري، البساتين",
+ why:"أسرع مسرح متاح فعليا، والتسجيل مفتوح. جمهورهم موسيقيين ومهتمين، يعني أفضل مكان نصور فيه المقطع الحي اللي نحتاجه لباقي الحجوزات",
+ ask:"التسجيل في ليلة 1 يناير، وبعدها فقرة في تجمع الجمعة",
+ hook:"ليلة الفنانين المحليين في 1 يناير",
+ c:[["نموذج ليلة رأس السنة","forms.gle/PeWSjX9BLgYEFn9P9","https://forms.gle/PeWSjX9BLgYEFn9P9","own"],["نموذج تجمع الجمعة","forms.gle/5ToweNHKzkfJJ5r49","https://forms.gle/5ToweNHKzkfJJ5r49","own"],["Instagram","@makan.pro و @makanmbar","https://www.instagram.com/makan.pro/","own"],["الجوال","not found","","nf"]]},
+{id:"vibe",city:"jed",name:"VibeScape × SightScape",ar:"فايب سكيب · ليالي أفريقية",afro:5,speed:"jan",
+ facts:"سوّوا «African Night» في مزرعة يزن بجدة (طبول أفريقية ودي جي وعروض، المؤسس خالد هاشم). في حسابهم هايلايت «ليالي أفريقية» و«راس السنة». الشركة الأم SightScape عندها 73 ألف متابع",
+ why:"ليلتهم الأفريقية فيها رقص وطبول بس ما فيها مغني أفرو. جونيور يصير وجه الليلة، وهذا يرفع سعر التذكرة عندهم",
+ ask:"فنان رئيسي حي في ليلتهم الأفريقية الجاية",
+ hook:"ليالي أفريقية",
+ c:[["Instagram","@vibescape.sa","https://www.instagram.com/vibescape.sa/","own"],["Instagram الشركة الأم","@sightscape.sa","https://www.instagram.com/sightscape.sa/","own"],["الموقع","sightscape.com","https://sightscape.com/ar","own"]]},
+{id:"obe",city:"jed",name:"OBE · Out of Body Experience",ar:"أو بي إي · لابلاج",afro:4,speed:"jan",
+ facts:"أكثر منظم ثابت لليالي الأفرو هاوس في جدة (AWEN وTHEMBA وEmanuel Satie في La Plage Beach). ليلة رأس السنة: Kimotion × Marino Canal يوم 31 ديسمبر. التذاكر على Platinumlist",
+ why:"الأفرو هاوس اليوم يمشي مع فوكال حي. جونيور على سيت أفرو هاوس يعطي ليلتهم لحظة ما تتكرر",
+ ask:"فوكال حي فوق سيت دي جي أفرو هاوس، أو فقرة قبل الدي جي الرئيسي",
+ hook:"ليالي الأفرو هاوس في لابلاج",
+ c:[["التذاكر والليالي","Platinumlist Jeddah","https://jeddah.platinumlist.net/nightlife/nightlife-afrobeats","own"],["Instagram","@obe.ksa موجود بس فاضي، غير مؤكد","","nf"],["رقم أو إيميل","not found، نسأل عنهم في La Plage أو من الدي جي BKR وEYAD","","nf"]]},
+{id:"mna",city:"jed",name:"Music & Antiques",ar:"موسيقى وأنتيكة · الزهراء",afro:2,speed:"now",
+ facts:"منصة موسيقى حية ومكتبة ومتجر أسطوانات، 14 ألف متابع. أوبن مايك عدة ليالي في الأسبوع وهايلايت «Talent's». البطرجي، الزهراء",
+ why:"جمهور صغير ومهتم، مناسب نجرب فيه الأغاني ونصور. هم يدورون مواهب، وجونيور يعطيهم ليلة مختلفة عن الجاز والأكوستك",
+ ask:"ليلة «منبع الفوضى» صغيرة أو فقرة في الأوبن مايك",
+ hook:"ليالي الأوبن مايك والمواهب",
+ c:[["Instagram","@musicandantiques","https://www.instagram.com/musicandantiques/","own"],["رقم أو إيميل","not found","","nf"]]},
+{id:"hayy",city:"jed",name:"Hayy Jameel · Hayy Sounds",ar:"حي جميل",afro:2,speed:"jan",
+ facts:"برنامج Hayy Sounds للحفلات والورش طول السنة. استضاف «Spotlight» لهيئة الموسيقى للمواهب السعودية الناشئة في مارس 2026. برنامج 2027 ما انعلن",
+ why:"منصة ثقافية لها وزن، وقصة جونيور (تحويل الفوضى لرسالة) تناسب برامجهم. ظهور هنا يفتح باب هيئة الموسيقى",
+ ask:"اقتراح ليلة استماع «منبع الفوضى» مع حوار، أو مكان في Spotlight الجاي",
+ hook:"برنامج Hayy Sounds وSpotlight",
+ c:[["جوال من موقعهم","+966 55 834 7921","tel:+966558347921","own"],["Instagram","@hayyjameel","https://www.instagram.com/hayyjameel/","own"],["صفحة التواصل","hayyjameel.org/contact","https://hayyjameel.org/contact/","own"]]},
+{id:"4m",city:"jed",name:"4M Events",ar:"فوّرها · مسرح سمرة",afro:3,speed:"jan",
+ facts:"منظم حفلات «فوّرها» في جدة سوبر دوم ضمن موسم جدة (ويجز وعفروتو ومروان بابلو)، 56 ألف متابع، وعندهم «مسرح سمرة» و«فوّرها Winter». المدير التنفيذي حمزة ناصر حسب عكاظ",
+ why:"جمهورهم راب عربي كبير، ويحتاجون فقرات افتتاح محلية. افتتاح لجونيور قدام آلاف أكبر قفزة ممكنة قبل الألبوم",
+ ask:"فقرة افتتاح في حفلتهم الجاية أو ليلة في مسرح سمرة",
+ hook:"حفلات فوّرها ومسرح سمرة",
+ c:[["Instagram","@4m.events","https://www.instagram.com/4m.events/","own"],["رقم أو إيميل","not found","","nf"]]},
+{id:"mdl",city:"jed",name:"MDLBEAST Jeddah",ar:"بلد بيست · بلد سوشال · أونيكس أرينا",afro:4,speed:"later",
+ facts:"بلد بيست 2026 كان 29 و30 يناير، 2027 ما انعلن. بلد سوشال ليالي دي جي في البلد. أونيكس أرينا في موسم جدة الصيفي، وافتتاحها كان فيه Lil Eazy الصومالي من جدة",
+ why:"نفس شركة ساوندستورم. أي ظهور معهم خطوة على طريق 2027",
+ ask:"مكان في بلد بيست 2027 لو انعلن، أو ليلة في بلد سوشال",
+ hook:"بلد بيست وبلد سوشال",
+ c:[["Email","care@mdlbeast.com","mailto:care@mdlbeast.com","own"],["الهاتف","920000208","tel:920000208","own"],["الليبل","records@mdlbeast.com","mailto:records@mdlbeast.com","own"]]},
+{id:"hubjed",city:"jed",name:"Saudi Music Hub · Jeddah",ar:"مركز الموسيقى · وزارة الثقافة",afro:1,speed:"jan",
+ facts:"مسرح خارجي في جدة للفرق وليالي الأوبن مايك والتجمعات الموسيقية. الفعاليات تنزل على موقعهم",
+ why:"مسرح رسمي مجاني، يفيد للتصوير ولسجل الحفلات اللي يطلبه XPERFORM والمهرجانات",
+ ask:"حجز المسرح لليلة عرض أو المشاركة في الأوبن مايك الجاي",
+ hook:"ليالي الأوبن مايك في المركز",
+ c:[["الموقع","musichubs.moc.gov.sa","https://musichubs.moc.gov.sa/en/events","own"]]},
+
+{id:"twh",city:"ruh",name:"The Warehouse",ar:"الويرهاوس · جاكس",afro:4,speed:"jan",
+ facts:"مساحة موسيقية من 2022 شعارها «تمكين الفنانين»، 41 ألف متابع، سلسلة «TWH introduces» للفنانين المحليين. استضافت كلاود ناين وليلة أفرو «Best of Both Worlds» يوليو 2026. برامجهم الحين: شتوية الويرهاوس، جلسات، اللمة",
+ why:"أكثر مكان في الرياض يحط فنانين صاعدين على المسرح ويصورهم، وعنده جمهور أفرو جاهز من ليالي كلاود ناين",
+ ask:"حلقة «TWH introduces» لجونيور، وليلة ضمن شتوية الويرهاوس",
+ hook:"سلسلة TWH introduces وشتوية الويرهاوس",
+ c:[["Email","Reach@thewarehouse.sa","mailto:Reach@thewarehouse.sa","own"],["Instagram","@twh_ksa","https://www.instagram.com/twh_ksa/","own"],["التذاكر","webook.com","https://webook.com/en/search?q=the%20warehouse","own"]]},
+{id:"cloud9",city:"ruh",name:"Cloud 9",ar:"كلاود ناين · ليالي هيب هوب وأفرو",afro:5,speed:"jan",
+ facts:"ليلة هيب هوب وأفروبيتس وأمابيانو وآر أند بي في الرياض، تقام في الويرهاوس (بلوك بارتي أبريل 2024 مع DJ Shaolin، وليلة مع هاوس أوف يانوس 10 يوليو 2026، التذاكر 150 إلى 400 ريال)",
+ why:"أقرب جمهور لجونيور في الرياض بالضبط: أفرو مع هيب هوب. فقرة حية تخلي ليلتهم أكبر من ليلة دي جي",
+ ask:"فقرة حية 20 دقيقة في ليلتهم الجاية",
+ hook:"ليالي الأفروبيتس والهيب هوب",
+ c:[["عن طريق الويرهاوس","Reach@thewarehouse.sa","mailto:Reach@thewarehouse.sa","own"],["Instagram","@cloud9ksa موجود بس صغير، غير مؤكد","","nf"]]},
+{id:"beast",city:"ruh",name:"Beast House",ar:"بيست هاوس · MDLBEAST · جاكس",afro:2,speed:"later",
+ facts:"نادي أعضاء من MDLBEAST فيه ستوديوهات ومسرح، ليالي الخميس والجمعة، أغلبها إلكتروني وهاوس، والتذاكر من 250 ريال",
+ why:"قريب من فريق برمجة ساوندستورم. الأفضل ندخله بجلسة ستوديو أو ليلة خاصة مو كحفلة أفرو عادية",
+ ask:"ليلة عرض أو جلسة تسجيل مع فريق MDLBEAST Records",
+ hook:"ليالي بيست هاوس والستوديوهات",
+ c:[["Email","care@mdlbeast.com","mailto:care@mdlbeast.com","own"],["Instagram الخاص بالمكان","not found","","nf"]]},
+{id:"syrup",city:"ruh",name:"Syrup",ar:"سيروب · شمال الرياض",afro:1,speed:"later",
+ facts:"مسرح صغير 200 شخص من 2019، المؤسس مصطفى شيره. أوبن مايك وكاريوكي وجام",
+ why:"مسرح سهل للتجربة في الرياض لو صار عندنا سفرة",
+ ask:"فقرة في ليلة أوبن مايك",
+ hook:"ليالي الأوبن مايك",
+ c:[["تواصل","not found","","nf"]]},
+{id:"hubruh",city:"ruh",name:"Saudi Music Hub · Riyadh",ar:"مركز الموسيقى · الرياض",afro:1,speed:"jan",
+ facts:"ليالي أوبن مايك مجانية (آخر وحدة منشورة 14 يوليو 2026)",
+ why:"مسرح رسمي مجاني للتصوير والسجل",
+ ask:"المشاركة في الأوبن مايك الجاي",
+ hook:"ليالي الأوبن مايك",
+ c:[["الموقع","musichubs.moc.gov.sa","https://musichubs.moc.gov.sa/en/events","own"]]},
+{id:"xp",city:"ruh",name:"XPERFORM 2027",ar:"إكس بيرفورم · MDLBEAST Foundation",afro:3,speed:"later",
+ facts:"الفائز ياخذ مكان في ساوندستورم. التقديم عادة في الربيع والصيف، 2027 ما انعلن",
+ why:"أقصر طريق مكتوب لساوندستورم، وكل حفلة نسويها الحين تصير مادة في طلب التقديم",
+ ask:"نجهز الطلب في رمضان ونقدم يوم يفتح",
+ hook:"XPERFORM",
+ c:[["Instagram","@xpmusicfutures","https://www.instagram.com/xpmusicfutures/","own"],["الموقع","mdlbeast.com","https://mdlbeast.com/events/xp-music-futures/xperform","own"]]},
+
+{id:"yanos",city:"dxb",name:"House of Yanos",ar:"هاوس أوف يانوس · دبي",afro:5,speed:"jan",
+ facts:"مجموعة أفرو في دبي من حوالي 10 سنين، أكثر من 120 حفلة، جابوا الأمابيانو والأفرو تك للمنطقة، 28 ألف متابع. سووا ليلة في الرياض مع كلاود ناين يوليو 2026",
+ why:"أكبر مجموعة أفرو في الخليج وتشتغل في الرياض ودبي. فنان أفرو سعودي يعطيهم قصة جديدة لليلتهم الجاية في السعودية",
+ ask:"فقرة حية في ليلتهم الجاية في الرياض أو دبي",
+ hook:"ليالي هاوس أوف يانوس في الرياض ودبي",
+ c:[["Instagram","@houseofyanos","https://www.instagram.com/houseofyanos/","own"],["رقم أو إيميل","not found","","nf"]]},
+{id:"fridge",city:"dxb",name:"The Fridge",ar:"ذا فريدج · دبي والرياض",afro:3,speed:"later",
+ facts:"منصة حفلات ومواهب في دبي، ونظمت ليالي في أسبوع الرياض للموسيقى. نموذج المواهب عندهم يقبل فئة الثنائي",
+ why:"تجيب مواهب جديدة وتديرها، وجونيور وشادو ثنائي",
+ ask:"التقديم في نموذج المواهب كثنائي",
+ hook:"برنامج المواهب",
+ c:[["الهاتف","+971 4 347 7793","tel:+97143477793","2"]]},
+{id:"afroloud",city:"dxb",name:"AfroLOUD",ar:"أفرولاود · دبي",afro:5,speed:"later",
+ facts:"مهرجان أفروبيتس وأمابيانو في دبي (آخر نسخة عند عين دبي، أكثر من 10 فنانين عالميين وفرقة حية)، 8 آلاف متابع",
+ why:"جمهور أفرو خالص، وفنان سعودي على المسرح قصة جديدة لهم",
+ ask:"مكان في النسخة الجاية",
+ hook:"مهرجان AfroLOUD",
+ c:[["Instagram","@afroloud","https://www.instagram.com/afroloud/","own"]]}
+];
+
+const CITY={jed:"جدة",ruh:"الرياض",dxb:"دبي"};
+const SPD={now:["نحجز هالأسبوع","now"],jan:["قبل رمضان","jan"],later:["طريق أطول","later"]};
+const VL={"2":"TWO",own:"OWN",news:"NEWS",nf:"NOT FOUND"};
+function msgAR(x){return `السلام عليكم ورحمة الله
+معكم فريق كُن، نمثل الفنان JUNIOR (أفرو مع هيب هوب قديم) وألبومه «منبع الفوضى».
+تابعنا ${x.hook} عندكم، ونشوف إن فقرة حية قصيرة لجونيور تعطي جمهوركم لحظة مختلفة ومقاطع تنتشر لحساباتكم.
+الألبوم هنا: ${SOC}
+لو الفكرة تناسبكم نرسل مقطع حي والتفاصيل`}
+function msgEN(x){return `Hi, this is the KON team. We represent JUNIOR, a Saudi Afro and old-school hip hop artist, and his album "Source of Chaos".
+We follow ${x.name} and think a short live set from Junior would give your crowd a different moment and shareable content for your pages.
+Album: ${SOC}
+If it fits, we will send a live clip and the details.`}
+const st=JSON.parse(localStorage.getItem("jr-shows")||"{}");
+let F="all";
+function render(){
+ const el=document.getElementById("list");el.innerHTML="";
+ L.filter(x=>F=="all"||x.city==F||(F=="afro"&&x.afro>=4)||(F=="now"&&x.speed=="now")||(F=="open"&&!st[x.id])).forEach(x=>{
+  const d=document.createElement("div");d.className="c"+(st[x.id]?" done":"");
+  const wa=x.c.find(c=>c[2].startsWith("https://wa.me"));
+  d.innerHTML=`<div class="row"><div><h3>${x.name}</h3><div class="ar">${x.ar}</div></div><span class="afro" title="قرب المكان من الأفرو">${"●".repeat(x.afro)}${"○".repeat(5-x.afro)}</span></div>
+  <div class="meta"><span class="t">${CITY[x.city]}</span><span class="t ${SPD[x.speed][1]}">${SPD[x.speed][0]}</span></div>
+  <p>${x.facts}</p><p><b>قيمته لهم ولجمهورهم:</b> ${x.why}</p><p><b>نطلب:</b> ${x.ask}</p>
+  <ul class="ct">${x.c.map(c=>`<li><span class="v v-${c[3]}">${VL[c[3]]}</span><span>${c[0]}: ${c[2]?`<a href="${c[2]}" target="_blank" rel="noopener" dir="ltr">${c[1]}</a>`:`<span dir="auto">${c[1]}</span>`}</span></li>`).join("")}</ul>
+  <div class="acts">${wa?`<a class="btn wa" target="_blank" rel="noopener" href="${wa[2]}?text=${encodeURIComponent(msgAR(x))}">واتساب</a>`:""}
+  <button class="btn" data-m="ar">الرسالة عربي</button><button class="btn" data-m="en">English</button>
+  <button class="btn mk">${st[x.id]?"↩ إلغاء":"✓ تم التواصل"}</button></div>
+  <div class="msg"></div><div class="msg en"></div>`;
+  const [ma,me]=d.querySelectorAll(".msg");ma.textContent=msgAR(x);me.textContent=msgEN(x);
+  d.querySelector('[data-m=ar]').onclick=()=>{ma.style.display=ma.style.display=="block"?"none":"block";cp(ma.textContent)};
+  d.querySelector('[data-m=en]').onclick=()=>{me.style.display=me.style.display=="block"?"none":"block";cp(me.textContent)};
+  d.querySelector('.mk').onclick=()=>{st[x.id]=st[x.id]?0:Date.now();if(!st[x.id])delete st[x.id];localStorage.setItem("jr-shows",JSON.stringify(st));render()};
+  el.appendChild(d)});
+}
+function cp(t){navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{const e=document.getElementById("toast");e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1200)}).catch(()=>{})}
+document.querySelectorAll("#flt .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll("#flt .chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");F=b.dataset.f;render()});
+render();
+const S=[["The Container site + contact","https://thecontainerlive.com/contact/"],["The Container Linktree","https://linktr.ee/TheContainerKsa"],["OO Experience Linktree","https://linktr.ee/ooexperience"],["Makan events Linktree","https://linktr.ee/makan.event"],["The Warehouse Linktree","https://linktr.ee/TheWarehouse.ksa"],["Platinumlist Jeddah Afrobeats","https://jeddah.platinumlist.net/nightlife/nightlife-afrobeats"],["OBE AWEN at La Plage","https://jeddah.platinumlist.net/event-tickets/104320/obe-presents-awen-afro-house-night-jeddah"],["Cloud9 × House of Yanos Riyadh","https://riyadh.platinumlist.net/event-tickets/106464/cloud9-house-of-yanos-present-best-of-both-worlds-in-riyadh"],["Cloud 9 at The Warehouse (CairoScene)","https://cairoscene.com/buzz/the-warehouse-hosts-cloud-9-for-hip-hop-party-on-april-19th"],["African Night, VibeScape (Arab News)","https://arabnews.com/node/2580668/amp"],["Spotlight at Hayy Jameel (Arab News)","https://www.arabnews.pk/node/2638054"],["Hayy Jameel contact","https://hayyjameel.org/contact/"],["Fawerha, 4M Events (Okaz)","https://www.okaz.com.sa/ampArticle/2127607"],["Beast House (Arab News)","https://www.arabnews.pk/node/2612443"],["Syrup and Riyadh scene (Arab News)","https://arabnews.com/node/2448736/saudi-arabia"],["The Warehouse profile (MDLBEAST)","https://mdlbeast.com/xp-feed/music-industry/the-warehouse-the-saudi-music-venue-spotlighting-emerging-artists"],["Saudi Music Hub events","https://musichubs.moc.gov.sa/en/events"],["Balad Beast (Arab News)","https://www.arabnews.com/node/2584252/lifestyle"],["Onyx Arena Jeddah (Arab News)","https://www.arabnews.pk/node/2562986/saudi-arabia"],["XPERFORM","https://mdlbeast.com/events/xp-music-futures/xperform"],["AfroLOUD","https://dubai.platinumlist.net/event-tickets/97722/afro-loud"],["AFC Asian Cup 2027 dates","https://en.wikipedia.org/wiki/2027_AFC_Asian_Cup"]];
+document.getElementById("src").innerHTML=S.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(" · ");
+</script>
+</body>
+</html>
