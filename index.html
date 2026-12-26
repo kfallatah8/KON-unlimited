@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>من يدخل السعودية الآن | كُن</title>
+<title>من يدخل السعودية ومن يستثمر فيها | كُن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -13,6 +13,7 @@ h1{font-weight:600;font-size:clamp(28px,6vw,40px);line-height:1.25;margin:0 0 10
 .bar button{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
 .bar button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .bar .csv{margin-inline-start:auto}
+@media(max-width:700px){.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.bar::-webkit-scrollbar{display:none}.bar button{flex:0 0 auto}}
 article{border-bottom:1px solid var(--line);padding:26px 0}
 article h2{font-size:22px;font-weight:600;margin:0;direction:ltr;text-align:right}
 .meta{color:var(--mute);font-size:14px;margin:2px 0 12px}
@@ -24,26 +25,37 @@ dt{color:var(--mute);font-size:14px;padding-top:2px}dd{margin:0;min-width:0;over
 .msg button{font:inherit;font-size:14px;background:none;border:none;color:#8a4020;cursor:pointer;padding:6px 0 0}
 .ok{direction:ltr;unicode-bidi:plaintext}
 section.skip{margin-top:48px}section.skip h3,section.how h3{font-weight:600;font-size:19px;margin:0 0 8px}
-.skip li{margin:2px 0}.how{margin-top:40px;color:var(--mute);font-size:15px}
+.skip li{margin:6px 0}.skip li b{font-weight:600}.warn{color:#8a4020}.how{margin-top:40px;color:var(--mute);font-size:15px}
 .count{font-size:14px;color:var(--mute);margin:14px 0 0}
 @media(max-width:560px){dl{grid-template-columns:1fr}dt{padding-top:8px}}
 </style></head><body><main>
-<h1>من يدخل السعودية الآن ويحتاج من يمهد له الطريق</h1>
-<p class="lead">شركات ومستثمرون أعلنوا خلال الأشهر الأخيرة دخول السوق السعودي ولم يكتمل هبوطهم بعد. لكل اسم ما أعلنه ومصدره والفجوة وكيف تخدمه كُن ومن نطلب وتواصل مؤكد أو «لم نحصل». حتى 25 ديسمبر 2026</p>
+<h1>من يدخل السعودية ومن يريد الاستثمار فيها ويحتاج من يمهد له الطريق</h1>
+<p class="lead">شركات أعلنت دخول السوق السعودي ولم يكتمل هبوطها بعد ومستثمرون من أمريكا وبريطانيا وروسيا ومستثمرون مسلمون يتجهون للسعودية<br>لكل اسم ما أعلنه ومصدره والفجوة وخدمة كُن والقيمة له ولمن يخدمهم وتواصل مؤكد أو «لم نحصل»<br>حتى 26 ديسمبر 2026</p>
 <div class="bar" role="toolbar" aria-label="تصفية">
 <button data-f="all" aria-pressed="true">الكل</button>
 <button data-f="a" aria-pressed="false">اتصل هذا الأسبوع</button>
 <button data-f="b" aria-pressed="false">تابع هذا الشهر</button>
 <button data-f="p" aria-pressed="false">شركاء يجلبون غيرهم</button>
+<button data-f="inv" aria-pressed="false">كل المستثمرين</button>
+<button data-f="mu" aria-pressed="false">مستثمرون مسلمون</button>
+<button data-f="us" aria-pressed="false">أمريكا</button>
+<button data-f="uk" aria-pressed="false">بريطانيا</button>
+<button data-f="ru" aria-pressed="false">روسيا</button>
+<button data-f="g" aria-pressed="false">صناديق عالمية في الرياض</button>
 <button class="csv" id="csv">تنزيل CSV</button>
 </div>
 <p class="count" id="count"></p>
 <div id="list"></div>
+<section class="skip" id="supplyS"><h3>عروض جاهزة نطابقها مع المستثمرين المسلمين</h3><p class="src">مشاريع في مكة تبحث عن مشترين من الخارج، كُن تشبك الطرفين</p><ul id="supply"></ul></section>
+<section class="skip"><h3>الأدوات التي تقوي هذه القائمة</h3><p class="src">بالترتيب، ابدأ بالأولى ولا تشتر الباقي قبل أن تثبت الأولى دقتها على أسماء نعرفها</p><ul id="stack"></ul></section>
 <section class="skip"><h3>لا نتصل بهم الآن</h3><p class="src">دخلوا بشريك كبير أو اكتمل هبوطهم، نحتفظ بهم للمتابعة لاحقا</p><ul id="skip"></ul></section>
 <section class="how"><h3>كيف جمعت القائمة</h3>
+<p>روسيا: لا تواصل مع أي جهة قبل فحصها على قوائم العقوبات الأمريكية والبريطانية والأوروبية، لأن البنوك السعودية ترفض التحويل لأي جهة مدرجة، ولذلك لا نكتب لها رسائل جاهزة. البنوك الروسية الكبرى مثل VTB والصندوق الروسي للاستثمار المباشر خاضعة لعقوبات أمريكية فلم ندرجها.</p>
 <p>أخبار منشورة من 2026 عن نية دخول السوق السعودي، ثم فحص الموقع الرسمي لكل شركة. لا يوجد رقم أو بريد مخمن، وكل تواصل مكتوب معه مصدره. «الموقع الرسمي فقط» يعني مصدرا واحدا فاتصل وتأكد من الاسم أول المكالمة. أغلب الأسماء شركات خارجية، فالطريق الأسرع لها لينكدإن صاحب القرار المذكور في الخبر.</p></section>
 </main>
-<script>window.L=[
+<script>
+window.L=[
+// t: a=اتصل هذا الأسبوع, b=تابع هذا الشهر, p=شريك يجلب غيره ; k: sector
 {t:"a",k:"تقنية",n:"EaseZen Solutions",o:"باكستان",c:"جدة",
 s:"أعلن المؤسس استثمار 5 ملايين ريال في السعودية خلال 12 شهرا من يناير 2027 لمنصة EaseRetail للتجزئة بالذكاء الاصطناعي وإطلاقها منتصف فبراير ومركز أبحاث، وقدم طلبات التراخيص، وسيوظف 5 في تطوير الأعمال والتشغيل داخل السعودية",d:"15 ديسمبر 2026",u:"https://www.arabnews.pk/pakistan/pakistani-tech-entrepreneur-plans-13-million-saudi-investment-in-ai-retail-technology-3010009",
 g:"منتج جاهز وموعد إطلاق قريب بلا عملاء سعوديين معلنين ولا فريق مبيعات بعد",
@@ -193,6 +205,7 @@ s:"تؤسس ARES Naval مع الشريك سات العرب لحوضي بناء �
 g:"حوض جدة يحتاج كوادر وموردين محليين",
 h:"مواهب وموردون في جدة",w:"إدارة ARES Naval",x:[["لم نحصل","—"]],m:"—"},
 
+// شركاء يجلبون غيرهم
 {t:"p",k:"قناة",n:"Miami Chamber of Commerce Riyadh",o:"أمريكا",c:"الرياض",
 s:"غرفة تجارية تربط الشركات الأمريكية بالسعودية في مراكز البيانات والصحة والعقار والبنية التحتية، وقالت إن أكبر العوائق التراخيص والوصول لشريك محلي موثوق",d:"12 ديسمبر 2026",u:"https://www.arabnews.com/business/riyadh-miami-chamber-eyes-new-investment-corridor-linking-saudi-arabia-and-the-americas-3016063",
 g:"العائق الذي سموه هو بالضبط ما تقدمه كُن",
@@ -228,31 +241,184 @@ window.SKIP=[
 ["Abhi","موجودة ولها مديرة عامة سعودية"],
 ["Aksa Power","استحوذت على 51% من شركة سعودية 23 ديسمبر"]
 ];
+
+</script>
+<script>
+// قيمة لكل اسم في القائمة الأولى: [لهم، لمن يخدمونهم]
+window.V={
+"EaseZen Solutions":["أول متاجر تدفع في جدة قبل الإطلاق فيبدأ الاستثمار بإيراد لا بتجربة","المتجر السعودي الصغير يحصل على أدوات تجزئة ذكية كانت حكرا على السلاسل الكبيرة"],
+"EgroBots":["أول مزارع ومصانع سعودية تجرب الروبوت فيصبح لديهم دليل محلي يبيع عنهم","المزارع السعودي يقلل العمالة والهدر ويرفع الإنتاج"],
+"Nawy":["قرار دخول مبني على أرقام الطلب الحقيقية بدل دراسة مكتبية طويلة","المشتري السعودي يجد منصة شراء واضحة ومطورين مفحوصين"],
+"Arada (Arada KSA)":["أراض ومواقع في جدة ومكة قبل المنافسين، وفريق مبيعات جاهز","العائلة السعودية تحصل على مجتمعات سكنية متكاملة بخدماتها"],
+"Emlak Konut (Hayat Makkah)":["مشترون مسلمون من الخارج يصلون مباشرة بعد فتح مكة للتملك","المشتري يعرف تفاصيل التسليم والتشغيل قبل الدفع"],
+"Archipelago International":["تشغيل يبدأ ممتلئا بفضل شراكات المجموعات والحملات","الزائر والمعتمر يحصل على فندق بخدمة ثابتة وسعر واضح"],
+"SMAN (Syarikah Makan Al Na'im)":["مواقع مدروسة قرب الحرمين وتراخيص أسرع فيفتح الفرع في موعده","الحاج والمعتمر الإندونيسي يجد طعامه المألوف قريبا منه"],
+"Bumi Aki Group":["فروع في الأماكن التي يتجمع فيها الزوار فعلا","الزائر الإندونيسي يأكل طعام بلده بجودة ثابتة"],
+"Danantara Indonesia":["فرص سعودية مهيكلة تناسب حجم الصندوق السيادي","الشعب الإندونيسي يحصل على عائد من أصول في أقرب سوق لحجاجه"],
+"4DT.io":["أول عملاء سعوديين يثبتون المنتج للسوق كله","الشركة السعودية تحصل على تقنية تختصر التكلفة"],
+"Aqar Exit":["مستثمرون سعوديون يبحثون عن عقار مصري يصلون له مباشرة","البائع والمشتري يجدان صفقة أوضح بسرعة"],
+"Thndr":["تفهم احتياج المستثمر السعودي الشاب قبل الإطلاق فيأتي المنتج مناسبا","المستثمر الصغير يحصل على تطبيق تداول سهل بالعربية"],
+"Palm Hills Developments":["شريك أرض أو مشروع سعودي جاهز بدل البحث من الصفر","العائلة السعودية تحصل على تجربة مجتمعات سكنية مجربة"],
+"Dabur Middle East (Dabur India)":["موزعون ومصنع وأرض صناعية مفحوصة في مدة أقصر","المستهلك السعودي يحصل على منتج مصنوع محليا بسعر أقل"],
+"Eldera":["أول عملاء سعوديين من دور الرعاية والعائلات","كبار السن في السعودية يحصلون على رفقة وتواصل أكثر"],
+"Graystone Capital":["مكاتب عائلية سعودية تبحث عن تمويل وصفقات تصل له","الشركات السعودية المتوسطة تجد تمويلا أسرع"],
+"Temasek":["فرص سعودية مدروسة قبل أن يفتح المكتب فيبدأ بخطة جاهزة","السعودية تحصل على رأس مال طويل الأجل وخبرة إدارة عالمية"],
+"STATS Group":["عقود صيانة في المنشآت السعودية تبدأ قبل الوصول","المنشأة السعودية توقف أقل وتصلح أسرع"],
+"ARES Shipyard (ARES Naval)":["شريك محلي وموقع تصنيع يرضي شروط المحتوى المحلي","السعودية تحصل على صناعة بحرية ووظائف لأبنائها"],
+"Miami Chamber of Commerce Riyadh":["شريك محلي موثوق تحيل له أعضاءها فيزيد قيمة العضوية","الشركة الأمريكية تدخل السوق بشريك يعرف التراخيص والناس"],
+"KenKo Ventures":["خدمة هبوط كاملة تكمل ما تقدمه لعملائها","الشركة الداخلة توفر شهورا من التجربة والخطأ"],
+"BKPH Limited":["خدمة سعودية يقدمها لعملائه دون أن يبنيها","عميله يدخل السعودية بأقل مخاطرة"],
+"AmCham Saudi Arabia, Jeddah chapter":["خدمة عملية للأعضاء الجدد في جدة ترفع قيمة الفرع","الشركة الأمريكية في جدة تجد مقرا وفريقا وأول عملاء"]
+};
+
+</script>
+<script>
+// المستثمرون: us أمريكا، uk بريطانيا، ru روسيا، mu مستثمرون مسلمون، g صناديق عالمية تفتح الرياض
+// v=[قيمة لهم، قيمة لمن يخدمونهم] ، r=تنبيه
+window.L=window.L.concat([
+{t:"mu",k:"صناديق عقارية متوافقة مع الشريعة",n:"Wahed × SEDCO Capital",o:"أمريكا (نيويورك) والسعودية",c:"مكة والمدينة",
+s:"شراكة لإطلاق حزمة استثمار عقاري متوافقة مع الشريعة ومطروحة طرحا عاما تركز على مكة والمدينة، موجهة لقاعدة واحد المقدرة بنحو 500 ألف مستثمر، وسدكو تدير أكثر من 50 مليار ريال",d:"7 سبتمبر 2026",u:"https://salaamgateway.com/story/wahed-sedco-capital-launch-real-estate-partnership-for-makkah-madinah",
+g:"منتج معلن بلا خبر لاحق عن الإطلاق، ويحتاج أصولا مدروسة في المدينتين ومحتوى يشرح للمستثمر في الخارج ما يملكه فعلا",
+h:"قراءة كُن للأصول المعروضة في مكة والمدينة مع نموذج عمارة الضيوف، وفحص «حصانة كُن» لكل أصل، ومحتوى عربي وإنجليزي يشرح المشروع لقاعدة المستثمرين",
+v:["أصول مختارة بأرقام تشغيل واقعية تسرع الطرح وتقلل مخاطر اختيار أصل ضعيف أمام نصف مليون مستثمر","المستثمر المسلم في أمريكا وبريطانيا يملك حصة في جوار الحرمين بمعلومة واضحة وعائد مبني على تشغيل حقيقي لا على وعد"],
+w:"Mohsin Siddiqui (CEO Wahed) و As'ad Layth (Chief Business Development) و Abdulaziz Alsubaiyel (Head of Investment Banking, SEDCO)",
+x:[["+966 9200 13317","موقع سدكو الرسمي"],["info@sedcocapital.com","موقع سدكو الرسمي"],["linkedin.com/company/sedco-capital","موقع سدكو الرسمي"],["واحد، لم نحصل على رقم أو بريد في موقعها","—"]],
+m:"Congratulations on the Makkah and Madinah suite with SEDCO Capital. We study income properties around the two Haram every week and noticed a few assets that fit what your investors would want to own. Happy to share the reading if it helps the launch."},
+
+{t:"uk",mu:1,k:"وسيط عقاري للمسلمين البريطانيين",n:"Haramain Properties",o:"بريطانيا",c:"مكة والمدينة",
+s:"وكالة بريطانية ترشد المسلمين في بريطانيا لشراء عقار في مكة والمدينة بعد فتح التملك لغير السعوديين من 22 يناير 2026",d:"الموقع الرسمي، ديسمبر 2026",u:"https://www.haramain-properties.com",
+g:"تبيع من بريطانيا لسوق تتغير قواعده كل شهر وتحتاج مخزونا موثقا وفحصا ميدانيا وشريكا داخل مكة",
+h:"قائمة مشاريع مكة والمدينة المفتوحة للأجانب مع حالة كل مشروع، وفحص ميداني و«حصانة كُن» لكل وحدة قبل أن تعرضها على عملائها",
+v:["كل وحدة تعرضها تأتي بملف موثق فتغلق الصفقة أسرع وتبني سمعة لا يملكها منافسوها في لندن","المشتري البريطاني يشتري وهو يعرف المطور والتسليم والتشغيل فلا يدفع ثمن غياب المعلومة"],
+w:"المؤسس أو مسؤول المبيعات",
+x:[["salam@haramain-properties.com","الموقع الرسمي"],["+44 7466 430704 (واتساب)","الموقع الرسمي"]],
+m:"Salam, we follow the Makkah and Madinah projects that opened to foreign Muslim buyers this year and keep a checked file on each one. If it helps your clients in the UK, we can share it with you."},
+
+{t:"uk",mu:1,k:"قناة، مجتمع استثمار إسلامي",n:"Islamic Finance Guru (IFG)",o:"بريطانيا",c:"لندن",
+s:"أكبر مجتمع بريطاني للاستثمار المتوافق مع الشريعة، يخاطب مستثمرين مسلمين أفرادا ومستثمرين ملائكيين، ومع فتح مكة والمدينة للمسلمين غير السعوديين أصبح لديه سؤال جديد عند جمهوره",d:"الموقع الرسمي، ديسمبر 2026",u:"https://www.islamicfinanceguru.com",
+g:"جمهور مهتم بلا مصدر سعودي ميداني يشرح الفرص والقواعد بالأرقام",
+h:"دليل كُن للمستثمر الأجنبي بالعربية والإنجليزية، وجلسة شرح لجمهورهم عن تملك العقار في مكة والمدينة، وقراءة لكل فرصة تطرح عليهم",
+v:["محتوى سعودي موثوق لا يملكه أحد غيرهم في بريطانيا يرفع قيمة مجتمعهم","المستثمر المسلم البريطاني يفهم القواعد والمخاطر قبل أن يدفع"],
+w:"فريق المحتوى والشراكات",
+x:[["ziyad@islamicfinanceguru.com","الموقع الرسمي"],["isabelle@cur8.capital (ذراع الاستثمار Cur8)","الموقع الرسمي"]],
+m:"Hi Ziyad, many British Muslims are now asking how owning property in Makkah and Madinah actually works. We are on the ground in Saudi and keep the rules and the real projects in one guide. Would it be useful for your community?"},
+
+{t:"us",k:"إدارة أصول",n:"State Street (Saudi Arabia)",o:"أمريكا",c:"الرياض",
+s:"توسع في السعودية من نحو 30 موظفا الآن إلى 80 بحلول 2030، يستهدف المكاتب العائلية والأوقاف، ويدرس منتجات متوافقة مع الشريعة وإدارة الثروات",d:"23 ديسمبر 2026",u:"https://jawlah.co/en/70401",
+g:"يحتاج الوصول إلى المكاتب العائلية والأوقاف وتوظيف 50 شخصا سعوديا خلال أربع سنوات",
+h:"خريطة المستثمرين (37 مكتبا عائليا و24 جهة سيادية) مع مدخل كل جهة، وحاضنة كُن للمواهب للتوظيف، وأثر كُن للأوقاف",
+v:["مدخل مدروس لكل مكتب عائلي ووقف بدل سنوات من بناء العلاقات من الصفر","المكتب العائلي والوقف يحصلان على حفظ أمين وخدمات عالمية بلغة يفهمها مجلسهم"],
+w:"Hamza Khashim (CEO Saudi Arabia & Bahrain) و Abdullah Bakharbah (Chairman, Saudi unit) و Emmanuel Lorina (Head of Middle East & Africa)",
+x:[["لم نحصل على رقم أو بريد منشور للفرع السعودي، الطريق لينكدإن للأسماء أعلاه","—"]],
+m:"Hamza, congratulations on the plan to grow the Saudi team to 80. We map Saudi family offices and endowments and know which ones are ready to move. Happy to share the map if it saves your team time."},
+
+{t:"us",k:"بنية تحتية",n:"Burlington Capital",o:"أمريكا",c:"مكة",
+s:"انضمت شريكا استراتيجيا لصندوق البشرى لتطوير البنية التحتية في مكة",d:"مايو 2025",u:"https://www.arabnews.com/node/2600453",
+g:"خبر قديم نسبيا، ومع فتح مكة للتملك في 2026 تظهر فرص بنية تحتية وخدمات حول المشاريع الجديدة تحتاج من يرصدها",
+h:"رصد مشاريع مكة الجديدة (رتاج، مسار، ديار الحرم) وما تحتاجه من خدمات وبنية، وتقديم فرص جاهزة بدراسة",
+v:["فرص جديدة في مكة قبل أن تصل لغيرهم، ومعها قراءة أرقام","سكان مكة وزوارها يحصلون على خدمات وبنية تتبع النمو الجديد"],
+w:"مسؤول الاستثمار في الشرق الأوسط",
+x:[["لم نحصل","—"]],
+m:"We follow the new Makkah projects that opened this year and the infrastructure gaps around them. If Burlington is still active with Al-Bushra, we can share a short reading of what we see."},
+
+{t:"g",k:"بنية تحتية وأسهم خاصة",n:"Brookfield Middle East Partners",o:"كندا وأمريكا",c:"الرياض",
+s:"إغلاق أول لصندوق الشرق الأوسط بملياري دولار والصندوق السيادي مستثمر رئيسي، مع توسيع مكتب الرياض",d:"يوليو 2026",u:"https://enterpriseam.com/ksa/issues/brookfields-saudi-fund-reaches-first-close/",
+g:"تقرير Infralogic في يوليو 2026 قال إن الصناديق العالمية في الخليج تعاني نقص صفقات مؤسسية متكررة ومهيكلة",
+h:"كُن تجد الفرص المخفية وتحزمها بنماذج أعمال ومؤشرات وتثبت الطلب قبل العرض، أي صفقة جاهزة للجنة الاستثمار",
+v:["صفقات سعودية مهيكلة خارج المزادات المزدحمة تساعد على نشر رأس المال في وقته","المستثمرون في الصندوق ومنهم الصندوق السيادي يحصلون على عائد من أصول حقيقية نمت محليا"],
+w:"Head of Middle East / مكتب الرياض",
+x:[["لم نحصل على رقم أو بريد لمكتب الرياض","—"]],
+m:"Congratulations on the first close. Global funds here keep saying good structured deals are the bottleneck. We find and package Saudi opportunities that have not reached the market yet. Would a short look at two of them be useful?"},
+
+{t:"g",k:"بنية تحتية",n:"صناديق البنية التحتية العالمية في الخليج",o:"أمريكا وبريطانيا وأستراليا",c:"الرياض ودبي",
+s:"BlackRock GIP و KKR و Stonepeak و I Squared و Macquarie و Actis و CVC DIF توسعت في الخليج، لكن الصناديق شاركت في نحو 14% فقط من صفقات البنية والطاقة في عشر سنوات مقابل 43% في أوروبا، والسبب نقص الصفقات المؤسسية وضعف الشفافية وصعوبة الخروج",d:"22 يوليو 2026",u:"https://ionanalytics.com/insights/infralogic/why-infra-funds-are-struggling-to-find-gcc-opportunities/",
+g:"مال جاهز وفرق في الرياض بلا صفقات بحجمها، والأصول المحلية لا تقدم بشكل يناسب لجان الاستثمار",
+h:"تحويل أصول محلية إلى ملفات مؤسسية (هيكلة، عائد، مخاطر، خروج) ومطابقتها مع الصندوق المناسب، وتُرجمان كُن على طاولة التفاوض",
+v:["صفقات بحجم مناسب تختصر شهورا من البحث","أصحاب الأصول السعوديون يجدون شريكا عالميا ومالا طويل الأجل، والمدن تحصل على بنية أسرع"],
+w:"Head of Middle East أو مدير الاستثمار في مكتب الرياض لكل صندوق",
+x:[["لم نحصل، الطريق لينكدإن لرؤساء المكاتب","—"]],
+m:"Your peers in the region say the gap is not capital but structured, repeatable deals. That is the part we work on in Saudi. Open to seeing what we have this quarter?"},
+
+{t:"ru",k:"قناة، مجلس أعمال",n:"مجلس الأعمال السعودي الروسي (RSBC)",o:"روسيا والسعودية",c:"الرياض وسانت بطرسبرغ",
+s:"يمثل شركات البلدين، عقد منتدى الاستثمار السعودي الروسي في الرياض 1 ديسمبر 2025 واجتماعا في سانت بطرسبرغ 3 يونيو 2026 عن السياحة المتبادلة. الرئيس من الجانب السعودي الشيخ طارق القحطاني",d:"يونيو 2026",u:"https://rsbc.global/",
+g:"الشركات الروسية تأتي باتفاقيات ولا تجد من ينفذ على الأرض داخل السعودية",
+h:"تمثيل محلي ومقر وتشغيل وتوظيف للشركات المسموح التعامل معها، وفرز مسبق لكل شركة على قوائم العقوبات",
+v:["طريق نظامي وسريع للسوق السعودي لمن يحق له الدخول","المشتري السعودي يحصل على منتج روسي في الغذاء والتقنية من مصدر مفحوص"],
+w:"الشيخ طارق القحطاني (رئيس الجانب السعودي) أو أمانة المجلس",
+x:[["الموقع يعرض نموذج طلب فقط، لم نحصل على رقم أو بريد","الموقع الرسمي"]],
+r:"رئيس الجانب الروسي Vladimir Evtushenkov، تحقق من قوائم العقوبات البريطانية والأمريكية قبل أي تعامل معه أو مع شركاته",
+m:"—"},
+
+{t:"ru",k:"غذاء وأمن غذائي",n:"شركات الغذاء والزراعة الروسية بعد منتدى سانت بطرسبرغ",o:"روسيا",c:"الرياض",
+s:"السعودية ضيف شرف منتدى سانت بطرسبرغ 2026، ووقعت 13 اتفاقية بنحو 1.28 مليار دولار في الأمن الغذائي واللقاحات البيطرية والدواجن والأعلاف وسلاسل الإمداد",d:"يونيو 2026",u:"https://english.aawsat.com/node/5281914",
+g:"اتفاقيات حكومية تحتاج شركات تنفذها ومخازن وموزعين وتوظيفا محليا",
+h:"مطابقة كل اتفاقية بالمصنع أو الموزع السعودي المناسب، ومقر كُن وتمثيل محلي، وفحص العقوبات قبل البدء",
+v:["تنفيذ أسرع لاتفاقيات وقعت فعلا بدل بقائها على الورق","المربي والمصنع السعودي يحصل على أعلاف ولقاحات بتكلفة أقل وإمداد أثبت"],
+w:"مدير التصدير في كل شركة موقعة",
+x:[["لم نحصل، الأسماء تحتاج قائمة الموقعين من وزارة البيئة والمياه والزراعة","—"]],
+r:"افحص كل شركة على قوائم OFAC و OFSI والاتحاد الأوروبي، فالبنوك السعودية ترفض التحويل لأي جهة مدرجة",
+m:"—"},
+
+{t:"ru",k:"صناعة وتقنية",n:"الشركات الروسية في جناح إنوبروم السعودية",o:"روسيا (15 إقليما)",c:"الرياض",
+s:"38 شركة روسية عرضت في جناح «صنع في روسيا» الذي نظمه مركز التصدير الروسي في معرض إنوبروم السعودية بالرياض: كهرباء ومراكز بيانات معيارية وعدادات ذكية",d:"فبراير 2026",u:"https://madeinrussia.com/news/rets-predstavlyaet-tekhnologicheskiy-potentsial-strany-na-vystavke-innoprom-saudovskaya-araviya/",
+g:"عرضوا ولم يعلنوا وكلاء أو عقودا في السعودية بعد",
+h:"وكيل وتمثيل محلي وفتح أبواب المطورين والمصانع ومشاريع المدن الذكية",
+v:["أول عميل سعودي بدل معرض بلا متابعة","المطور السعودي يجد بديلا تقنيا بسعر منافس"],
+w:"مدير التصدير في كل شركة من قائمة العارضين",
+x:[["لم نحصل، المركز تابع لـ VEB.RF","—"]],
+r:"VEB.RF خاضع لعقوبات أمريكية وأوروبية، لا تعامل مع المركز نفسه، وافحص كل شركة على حدة",
+m:"—"},
+
+{t:"ru",k:"حلال",n:"منتجو الحلال في تتارستان",o:"روسيا (تتارستان)",c:"قازان",
+s:"لجنة معايير الحلال في تتارستان تقول إن شهاداتها معترف بها في عمان وقطر والأردن ومركز الاعتماد الخليجي، وتعمل على أسواق شمال أفريقيا. السوق السعودي لم يعلن بعد",d:"مايو 2026",u:"https://kazanforum.ru/en/press-center/news/15953/",
+g:"لا نجد دليلا على اعتراف هيئة الغذاء والدواء السعودية بشهادتهم، وهذا أول ما يحتاجونه قبل البيع هنا",
+h:"خريطة متطلبات مركز الحلال السعودي، وموزع سعودي، ومنتج يناسب مكة والمدينة في المواسم",
+v:["طريق واضح لأكبر سوق حلال في الخليج","الموزع والمستهلك السعودي يحصل على منتج حلال موثق وتنوع أكبر"],
+w:"رئيس اللجنة Abbyas Shlyaposhnikov أو جمعية المصدرين",
+x:[["لم نحصل","—"]],
+r:"افحص كل منتج على قوائم العقوبات وتأكد من شروط مركز الحلال السعودي قبل أي وعد",
+m:"—"}
+]);
+window.SUPPLY=[
+["الرمز، مسار كورنر في مكة","يوم الإطلاق حجوزات بـ 670 مليون ريال من 51 دولة، الأكثر من نيجيريا ثم إندونيسيا وباكستان وأمريكا وتركيا، 541 وحدة في برجين","https://enterpriseam.com/ksa/2026/10/05/alramzs-makkah-project-draws-sar-670-mn-in-off-plan-reservations-from-51-countries-on-launch-day/","5 أكتوبر 2026"],
+["الديار العربية، ديار الحرم المرحلة 2","1,000 وحدة في ثلاثة أبراج من 1.5 إلى 17 مليون ريال، والشركة أعلنت أنها تبحث عن مشترين أجانب","https://tradearabia.com/News/330549/Arabian-Dyar-unveils-Dyar-Al-Haram-Phase-2-with-4-000-units","نوفمبر 2025"],
+["إعمار كونت، حياة مكة","فلل في مكة ومكتب مبيعات في جدة، موجودة في القائمة الأولى","https://www.hayatmakkah.com","2026"]
+];
+window.STACK=[
+["الآن","Apollo.io Basic","أسماء وإيميلات ووظائف مديري الصناديق والمكاتب العائلية في أمريكا وبريطانيا، مع فحص صحة البريد","49 دولارا شهريا للمقعد بالدفع السنوي (فحص 23 ديسمبر)، اختبره أسبوعين على 30 اسما من هذه القائمة"],
+["الآن","LinkedIn Sales Navigator Core","أدق مصدر لمن يدير مكتب الرياض في كل صندوق ومن انتقل حديثا للسعودية","119.99 دولارا شهريا أو 89.99 سنويا (فحص 23 ديسمبر)، لا يعطي أرقاما ولا إيميلات"],
+["الآن","Firecrawl Standard","يقرأ مواقع الصناديق والأخبار والقوائم الرسمية آليا كل أسبوع فتتحدث القائمة وحدها","99 دولارا شهريا أو 83 سنويا، 100 ألف صفحة (صفحة الأسعار الرسمية)"],
+["الآن","Crunchbase Pro","من استثمر وأين ومتى، ومن يملك مكتبا في الخليج","99 دولارا شهريا أو 49 سنويا (مصادر غير رسمية) ، 10 فتح جهات اتصال فقط شهريا"],
+["بعد أول صفقة","PitchBook أو Preqin","حجم كل صندوق ومستثمريه ومن يبحث عن الشرق الأوسط، وهي أقوى مصدر للمستثمرين المؤسسيين","بلا سعر منشور، التقديرات 12 ألف إلى 50 ألف دولار سنويا لمقعد"],
+["لاحقا","Clay","يجمع Apollo و LinkedIn والمواقع في جدول واحد ويكمل النواقص آليا","185 دولارا شهريا (فحص 24 ديسمبر)"],
+["مجاني","OFAC و OFSI و قائمة الاتحاد الأوروبي","فحص كل اسم روسي قبل أي تواصل","مجاني"]
+];
+
 </script>
 <script>
 (function(){
-var T={a:"اتصل هذا الأسبوع",b:"تابع هذا الشهر",p:"شريك يجلب غيره"};
+var T={a:"اتصل هذا الأسبوع",b:"تابع هذا الشهر",p:"شريك يجلب غيره",mu:"مستثمر مسلم",us:"مستثمر من أمريكا",uk:"من بريطانيا",ru:"من روسيا",g:"صندوق عالمي في الرياض"};var INV={mu:1,us:1,uk:1,ru:1,g:1};function pass(r){if(f==="all")return true;if(f==="inv")return !!INV[r.t];if(f==="mu")return r.t==="mu"||!!r.mu;return r.t===f}
 var list=document.getElementById("list"),f="all";
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function row(dl,k,v){dl.appendChild(el("dt",null,k));var d=el("dd");if(typeof v==="string")d.textContent=v;else d.appendChild(v);dl.appendChild(d)}
 function draw(){list.textContent="";var n=0;
-L.forEach(function(r){if(f!=="all"&&r.t!==f)return;n++;
+L.forEach(function(r){if(!pass(r))return;n++;
 var a=el("article");a.appendChild(el("h2",null,r.n));
 var m=el("p","meta");var b=el("b",null,T[r.t]);m.appendChild(b);m.appendChild(document.createTextNode("  ·  "+r.o+"  ·  "+r.c+"  ·  "+r.k));a.appendChild(m);
 var dl=el("dl");
 var s=el("span",null,r.s+" ");var sa=el("a","src","المصدر، "+r.d);sa.href=r.u;sa.target="_blank";sa.rel="noopener";s.appendChild(sa);row(dl,"ما أعلنه",s);
-row(dl,"الفجوة",r.g);row(dl,"خدمة كُن",r.h);row(dl,"نطلب",r.w);
+row(dl,"الفجوة",r.g);row(dl,"خدمة كُن",r.h);var vv=r.v||V[r.n];if(vv){row(dl,"القيمة لهم",vv[0]);row(dl,"لمن يخدمونهم",vv[1])}row(dl,"نطلب",r.w);if(r.r){var rw=el("span","warn",r.r);row(dl,"تنبيه",rw)}
 var c=el("span");r.x.forEach(function(x,i){var l=el("div");var v=el("span","ok",x[0]);l.appendChild(v);if(x[1]!=="—")l.appendChild(el("span","src"," ، "+x[1]));c.appendChild(l)});row(dl,"التواصل",c);
 a.appendChild(dl);
 if(r.m&&r.m!=="—"){var q=el("div","msg");q.appendChild(el("div","ok",r.m));var cb=el("button",null,"نسخ الرسالة");cb.addEventListener("click",function(){navigator.clipboard&&navigator.clipboard.writeText(r.m);cb.textContent="نسخت"});q.appendChild(cb);a.appendChild(q)}
 list.appendChild(a)});
 document.getElementById("count").textContent=n+" اسما"}
 document.querySelectorAll(".bar button[data-f]").forEach(function(btn){btn.addEventListener("click",function(){f=btn.dataset.f;document.querySelectorAll(".bar button[data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===btn)});draw()})});
-var sk=document.getElementById("skip");SKIP.forEach(function(s){sk.appendChild(el("li",null,s[0]+" ، "+s[1]))});
+var su=document.getElementById("supply");SUPPLY.forEach(function(s){var li=el("li",null,s[0]+" ، "+s[1]+" ");var a=el("a","src","المصدر، "+s[3]);a.href=s[2];a.target="_blank";a.rel="noopener";li.appendChild(a);su.appendChild(li)});var st=document.getElementById("stack");STACK.forEach(function(s){var li=el("li");li.appendChild(el("b",null,s[1]));li.appendChild(document.createTextNode(" ، "+s[2]+" "));li.appendChild(el("span","src","("+s[0]+" ، "+s[3]+")"));st.appendChild(li)});var sk=document.getElementById("skip");SKIP.forEach(function(s){sk.appendChild(el("li",null,s[0]+" ، "+s[1]))});
 document.getElementById("csv").addEventListener("click",function(){
-var h=["الأولوية","الاسم","البلد","المدينة","القطاع","ما أعلنه","التاريخ","المصدر","الفجوة","خدمة كن","نطلب","التواصل","الرسالة"];
+var h=["الأولوية","الاسم","البلد","المدينة","القطاع","ما أعلنه","التاريخ","المصدر","الفجوة","خدمة كن","القيمة لهم","لمن يخدمونهم","نطلب","تنبيه","التواصل","الرسالة"];
 var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
-var rows=[h.map(q).join(",")].concat(L.map(function(r){return [T[r.t],r.n,r.o,r.c,r.k,r.s,r.d,r.u,r.g,r.h,r.w,r.x.map(function(x){return x[0]+" ("+x[1]+")"}).join(" | "),r.m].map(q).join(",")}));
+var rows=[h.map(q).join(",")].concat(L.map(function(r){return [T[r.t],r.n,r.o,r.c,r.k,r.s,r.d,r.u,r.g,r.h,(r.v||V[r.n]||["",""])[0],(r.v||V[r.n]||["",""])[1],r.w,r.r||"",r.x.map(function(x){return x[0]+" ("+x[1]+")"}).join(" | "),r.m].map(q).join(",")}));
 var b=new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv"});var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download="kon-saudi-landing-leads.csv";a.click()});
 draw()})();
 </script></body></html>
