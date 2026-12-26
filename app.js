@@ -52,7 +52,7 @@ function fr(y){h=requestAnimationFrame(fr);if(y-last<33)return;last=y;var A=d.do
 d.addEventListener('visibilitychange',function(){cancelAnimationFrame(h);if(!d.hidden)h=requestAnimationFrame(fr)});
 h=requestAnimationFrame(fr);requestAnimationFrame(function(){c.classList.add('is-on')});})();
 /* reveal */
-var sel='.head,.lead,.panel,.truth,.values li,.wheel li,.earn>div,.map li,.mod .txt,.mod .shot,.mod .photos,.who div,.tiers>div,.shot.full,.grid li,.depts li,.win div,.roles>div,.days li,.now,.gift,.go,.glance li';
+var sel='.read header,.read li,.flow li,.dept .dh,.dept .db,.dmap,.head,.lead,.panel,.truth,.values li,.wheel li,.earn>div,.map li,.mod .txt,.mod .shot,.mod .photos,.who div,.tiers>div,.shot.full,.grid li,.depts li,.win div,.roles>div,.days li,.now,.gift,.go,.glance li';
 var els=d.querySelectorAll(sel);
 if(!RM&&'IntersectionObserver' in W){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 [].forEach.call(els,function(e){var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;e.classList.add('rv');e.style.transitionDelay=Math.min(sib,5)*70+'ms';io.observe(e)});}
