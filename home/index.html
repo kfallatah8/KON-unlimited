@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3b3c">
+<title>تمرين البيت · بيان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700\&family=Readex+Pro:wght@300;400;500\&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#0f3b3c;--acc:#b9763f;--paper:#f6f1e8;--ink:#162222;--mute:#5d6967;--line:#e6dfd2}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:radial-gradient(60rem 40rem at 90% -10%,#fff7ea,transparent 60%),var(--paper);min-height:100vh;line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#app{max-width:560px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:14px}
+.top{display:flex;align-items:center;gap:10px;padding:4px 0}
+.lg{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:"Readex Pro"}
+.tt{flex:1}.tt b{display:block;line-height:1.3}.tt small{color:var(--mute);font-size:12.5px}
+.streak,.stars{font-weight:600;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.x{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.bar{flex:1;height:8px;border-radius:4px;background:#ebe3d4;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .4s}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.eyebrow{color:var(--acc);font-size:13.5px;font-weight:500}
+h1{font-family:"Readex Pro";font-weight:400;font-size:clamp(24px,6vw,30px);line-height:1.35;color:var(--brand);margin:4px 0 8px}
+.tips{list-style:none;display:grid;gap:8px;margin:14px 0 18px}
+.tips li{background:var(--paper);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.go{width:100%;min-height:56px;border-radius:16px;background:var(--brand);color:#fff;font-size:18px;font-weight:600}
+.go.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.go:disabled{opacity:.55}
+.sm{color:var(--mute);font-size:13px;margin-top:8px}
+.note{color:var(--mute);font-size:13.5px;text-align:center;padding:0 10px}
+.play{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px 18px 22px;text-align:center;display:grid;justify-items:center;gap:6px}
+.emo{font-size:min(34vw,150px);line-height:1.1;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.word{font-family:"Readex Pro";font-size:clamp(46px,14vw,72px);font-weight:400;color:var(--brand);line-height:1.2}
+.word.sm{font-size:clamp(28px,8vw,40px)}
+.hear{margin-top:6px;background:var(--paper);border-radius:99px;padding:8px 20px;font-size:15.5px}
+.cue{color:var(--mute);font-size:14px}
+.judge{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.j{background:#fff;border:1px solid var(--line);border-radius:20px;min-height:92px;display:grid;place-items:center;font-size:30px;transition:transform .12s}
+.j span{font-size:14.5px;font-weight:500}
+.j:active{transform:scale(.95)}
+.j.ok{background:color-mix(in srgb,var(--brand) 9%,#fff);border-color:color-mix(in srgb,var(--brand) 30%,#fff)}
+.j.pulse{animation:pl .5s}
+@keyframes pl{50%{transform:scale(1.06)}}
+.recw{text-align:center}
+.rec{background:#fff;border:1px dashed var(--acc);border-radius:99px;padding:9px 20px;color:var(--acc);font-weight:500}
+audio{width:100%;margin-top:10px}
+.burst{position:fixed;inset:0;display:grid;place-items:center;font-size:120px;pointer-events:none;animation:bu .9s ease-out forwards;z-index:9}
+@keyframes bu{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.6) translateY(-60px)}}
+.fin{text-align:center}.fin .big{font-size:80px}.fin .sc{font-size:22px;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){.emo,.burst,.j.pulse{animation:none}.burst{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>/* بيان كُن · sector config, demo tenant and data engine (browser only). All names are fictional. */
+(function () {
+  'use strict';
+  var DAY = 864e5;
+  window.SECTOR = {
+    name: 'بيان', full: 'بيان كُن',
+    concerns: {
+      lang: { n: 'تأخر الكلام واللغة', s: 'كلمات قليلة أو جمل قصيرة لعمره' },
+      r: { n: 'نطق حرف الراء', s: 'يقلب الراء لاما أو ياء أو غينا' },
+      s: { n: 'السين والصاد والزاي', s: 'لثغة سينية أو جانبية' },
+      q: { n: 'القاف والكاف', s: 'يقلب الكاف تاء أو القاف همزة' },
+      stut: { n: 'التأتأة', s: 'تكرار أو إطالة أو توقف' },
+      aut: { n: 'التواصل والتوحد', s: 'تواصل اجتماعي ولغة وظيفية' },
+      adult: { n: 'نطق الكبار', s: 'حرف واحد أو تأتأة عند الكبار' },
+      swal: { n: 'البلع والتغذية', s: 'صعوبة مضغ أو بلع' }
+    },
+    modes: { centre: 'في المركز', home: 'في البيت', remote: 'عن بعد' },
+    ladder: ['الصوت', 'المقطع', 'الكلمة', 'الجملة', 'الحديث'],
+    langLadder: ['الانتباه المشترك', 'التقليد', 'أول الكلمات', 'كلمتان معا', 'جمل قصيرة'],
+    skills: { artic: 'النطق', lang: 'اللغة', stut: 'التأتأة', aut: 'التوحد', swal: 'البلع', adult: 'الكبار', voice: 'الصوت' }
+  };
+  window.TENANTS = {
+    nada: { id: 'nada', name: 'مركز ندى للنطق والتخاطب', short: 'ندى', city: 'جدة', area: 'حي الروضة', phone: '+966 12 000 0000', wa: '966500000000', brand: '#0f3b3c', acc: '#b9763f', paper: '#f5f3ef', hours: 'السبت إلى الخميس · 9 صباحا إلى 9 مساء' },
+    sawt: { id: 'sawt', name: 'عيادة صوت للتخاطب', short: 'صوت', city: 'الرياض', area: 'حي الياسمين', phone: '+966 11 000 0000', wa: '966500000001', brand: '#24304a', acc: '#c2924b', paper: '#f4f3f0', hours: 'الأحد إلى الخميس · 10 صباحا إلى 8 مساء' }
+  };
+
+  function rng(seed) { var x = seed >>> 0 || 1; return function () { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  var BOYS = ['يزن', 'فيصل', 'عبدالرحمن', 'سلمان', 'ريان', 'تميم', 'حمزة', 'عمر', 'نواف', 'إياد', 'زياد', 'مالك', 'سعود', 'آدم', 'هشام', 'راكان'];
+  var GIRLS = ['لين', 'جود', 'ريم', 'سارة', 'تالا', 'ديم', 'لمار', 'جنى', 'رهف', 'نوف', 'غلا', 'ميار', 'لجين', 'هيا'];
+  var FAM = ['الغامدي', 'الحربي', 'الزهراني', 'العتيبي', 'القرشي', 'باعشن', 'الشهري', 'الجهني', 'المالكي', 'السلمي', 'بخش', 'الشريف', 'الحارثي', 'العمودي', 'باخشب', 'المطيري', 'فلمبان', 'القحطاني', 'بادحدح', 'كعكي'];
+  var DIST = ['الروضة', 'السلامة', 'أبحر الشمالية', 'الزهراء', 'النعيم', 'المحمدية', 'الشاطئ', 'الحمدانية', 'النهضة', 'البساتين', 'الصفا', 'الفيصلية'];
+  var SRC = ['بحث قوقل', 'طبيب الأطفال', 'الحضانة', 'انستقرام', 'أم أخرى', 'المدرسة'];
+  var INS = ['بوبا', 'التعاونية', 'ميدغلف', 'الراجحي تكافل', 'بدون تأمين', 'بدون تأمين'];
+  var SPECS = [
+    ['s1', 'أ. هند الزهراني', 'f', 'أخصائية نطق ولغة أولى', ['artic', 'lang', 'aut'], ['centre', 'remote'], 1, 30],
+    ['s2', 'أ. ريم باعشن', 'f', 'أخصائية نطق ولغة', ['artic', 'lang'], ['centre', 'home'], 1, 32],
+    ['s3', 'أ. عبدالله الحارثي', 'm', 'أخصائي نطق ولغة', ['artic', 'stut', 'adult'], ['centre', 'remote'], 1, 30],
+    ['s4', 'أ. لمى العمودي', 'f', 'أخصائية نطق ولغة', ['lang', 'aut'], ['centre', 'home'], 1, 28],
+    ['n1', 'أ. نورة القرشي', 'f', 'أخصائية التأتأة', ['stut', 'adult'], ['remote'], 0, 10],
+    ['n2', 'أ. سلطان المالكي', 'm', 'أخصائي البلع والتغذية', ['swal'], ['centre', 'home'], 0, 6],
+    ['n3', 'أ. منى الجهني', 'f', 'أخصائية نطق ولغة', ['artic', 'lang'], ['home', 'remote'], 0, 14],
+    ['n4', 'أ. دانة الأحمدي', 'f', 'أخصائية التوحد والتواصل', ['aut', 'lang'], ['home', 'remote'], 0, 8],
+    ['n5', 'أ. يوسف الرفاعي', 'm', 'أخصائي نطق الكبار والصوت', ['adult', 'voice', 'artic'], ['remote'], 0, 12]
+  ];
+  var GOALS = {
+    lang: [['يطلب ما يريد بكلمة بدل الإشارة', 2], ['يجمع كلمتين معا', 1], ['يفهم أمرين متتاليين', 2]],
+    r: [['نطق الراء في بداية الكلمة', 2], ['نطق الراء في وسط الكلمة', 1]],
+    s: [['السين بلسان خلف الأسنان', 2], ['الصاد والزاي في الكلمة', 1]],
+    q: [['الكاف في الكلمة بدل التاء', 2], ['القاف في الكلمة', 1]],
+    stut: [['الكلام السهل في الجملة', 2], ['الثقة في المواقف الصعبة', 1]],
+    aut: [['التواصل بالعين والإشارة', 2], ['أول الكلمات الوظيفية', 1], ['تبادل الدور في اللعب', 2]],
+    adult: [['نطق الراء في الحديث', 3], ['الراء في المكالمات والعمل', 2]],
+    swal: [['مضغ قوام أصعب بأمان', 2]]
+  };
+
+  function seed(tid) {
+    var R = rng(hash('bayan:' + tid)), now = Date.now();
+    function pick(a) { return a[Math.floor(R() * a.length)]; }
+    function int(a, b) { return a + Math.floor(R() * (b - a + 1)); }
+    var specs = SPECS.map(function (s, i) {
+      return { id: s[0], name: s[1], g: s[2], title: s[3], skills: s[4], modes: s[5], inhouse: !!s[6], hrs: s[7], lic: '1' + (20 + i) + '-' + int(100000, 999999), licExp: now + (i === 2 ? 23 : i === 6 ? 11 : int(80, 700)) * DAY, rating: (4.6 + R() * 0.4).toFixed(1) };
+    });
+    var cases = [], cid = 1040;
+    var concernsPool = ['lang', 'lang', 'lang', 'r', 'r', 's', 's', 'q', 'stut', 'aut', 'aut', 'adult', 'swal'];
+    for (var i = 0; i < 26; i++) {
+      var c = pick(concernsPool), boy = R() < 0.62, adult = c === 'adult';
+      var age = adult ? int(216, 420) : c === 'lang' || c === 'aut' ? int(20, 54) : int(48, 110);
+      var sp = specs.filter(function (s) { return s.skills.indexOf(c === 'r' || c === 's' || c === 'q' ? 'artic' : c) >= 0; });
+      sp = sp.length ? pick(sp) : specs[0];
+      var total = c === 'lang' || c === 'aut' ? 36 : c === 'stut' ? 20 : 16, done = int(2, total - 2);
+      var goals = (GOALS[c] || GOALS.lang).map(function (g) { return { t: g[0], lv: Math.min(4, g[1] + Math.floor(done / total * 2.5)) }; });
+      var mode = pick(sp.modes);
+      var adh = int(15, 100);
+      cases.push({
+        id: 'B-' + (++cid), name: (boy ? pick(BOYS) : pick(GIRLS)) + (adult ? ' ' + pick(FAM) : ''), fam: pick(FAM), boy: boy, age: age, concern: c,
+        guardian: adult ? 'نفسه' : (R() < 0.7 ? 'أم ' : 'أبو ') + pick(BOYS), phone: '05' + int(10000000, 99999999), district: pick(DIST),
+        spec: sp.id, mode: mode, done: done, total: total, goals: goals, adh: adh, streak: adh > 70 ? int(4, 19) : int(0, 3),
+        ins: pick(INS), hearing: R() < 0.82, school: age > 36 && !adult ? pick(['حضانة براعم الروضة', 'مدرسة النخبة الأهلية', 'روضة الزهراء', 'مدارس الفيصلية']) : '',
+        started: now - int(20, 200) * DAY, lastReport: now - int(3, 45) * DAY, src: pick(SRC), consentAudio: R() < 0.8
+      });
+    }
+    cases[0].concern = 'r'; cases[0].name = 'يزن'; cases[0].boy = true; cases[0].age = 68; cases[0].goals = GOALS.r.map(function (g) { return { t: g[0], lv: g[1] + 1 }; }); cases[0].spec = 's2'; cases[0].adh = 86; cases[0].streak = 9; cases[0].hearing = true; cases[0].mode = 'home';
+    cases[1].hearing = false; cases[1].concern = 'lang'; cases[1].age = 30;
+    var wait = [];
+    for (var j = 0; j < 34; j++) {
+      var cc = pick(concernsPool), ad = cc === 'adult', b = R() < 0.6;
+      var ag = ad ? int(216, 380) : cc === 'lang' || cc === 'aut' ? int(18, 48) : int(48, 100);
+      var red = (cc === 'lang' || cc === 'aut') && ag <= 36 ? R() < 0.6 : R() < 0.15;
+      wait.push({ id: 'W-' + (300 + j), name: (b ? pick(BOYS) : pick(GIRLS)) + ' ' + pick(FAM), age: ag, concern: cc, since: now - int(1, 64) * DAY, src: pick(SRC), mode: pick(['centre', 'home', 'remote', 'centre']), district: pick(DIST), flag: red ? 'red' : R() < 0.5 ? 'amber' : 'green', hearing: R() < 0.55, ins: pick(INS), phone: '05' + int(10000000, 99999999), step: R() < 0.2 ? 'home' : 'none' });
+    }
+    // today's schedule
+    var sched = [], hours = ['09:00', '10:00', '11:00', '12:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
+    specs.filter(function (s) { return s.inhouse; }).forEach(function (s) {
+      hours.forEach(function (h, k) {
+        if (R() < 0.12) return;
+        var cs = cases.filter(function (c) { return c.spec === s.id; }); var c = cs.length ? cs[k % cs.length] : cases[k];
+        var st = R() < 0.1 ? 'cancel' : 'plan';
+        sched.push({ id: 'S-' + s.id + h.replace(':', ''), spec: s.id, h: h, kid: c.id, mode: c.mode === 'home' && s.modes.indexOf('home') >= 0 ? 'home' : c.mode === 'remote' && s.modes.indexOf('remote') >= 0 ? 'remote' : 'centre', st: st, room: 'غرفة ' + (1 + (hash(s.id) % 4)) });
+      });
+    });
+    sched.forEach(function (x, k) { if (x.h < '12:00' && x.st === 'plan') x.st = k % 9 === 0 ? 'noshow' : 'done'; });
+    var claims = cases.filter(function (c) { return c.ins !== 'بدون تأمين'; }).slice(0, 9).map(function (c, k) {
+      return { id: 'C-' + (700 + k), kid: c.id, ins: c.ins, ses: int(4, 12), st: ['ready', 'sent', 'paid', 'missing', 'sent', 'ready'][k % 6], miss: k % 6 === 3 ? 'التقرير التشخيصي' : '' };
+    });
+    var refs = [
+      { from: 'د. أحمد بخش · عيادة أطفال', kind: 'doc', n: 7, last: now - 2 * DAY },
+      { from: 'حضانة براعم الروضة', kind: 'school', n: 5, last: now - 5 * DAY },
+      { from: 'مركز سمع الشاطئ', kind: 'ear', n: 4, last: now - 9 * DAY },
+      { from: 'مدرسة النخبة الأهلية', kind: 'school', n: 3, last: now - 12 * DAY },
+      { from: 'د. سارة الشريف · أنف وأذن', kind: 'doc', n: 3, last: now - 15 * DAY }
+    ];
+    var hist = []; for (var w = 11; w >= 0; w--) hist.push({ wk: w, wait: Math.round(38 - (11 - w) * 2.4 + R() * 3), fill: Math.round(71 + (11 - w) * 1.8 + R() * 3), adh: Math.round(34 + (11 - w) * 3.1 + R() * 4) });
+    return { v: 2, tid: tid, specs: specs, cases: cases, wait: wait, sched: sched, claims: claims, refs: refs, hist: hist, outbox: [], netReq: [] };
+  }
+  var KEY = function (t) { return 'kon-bayan:' + t; };
+  window.M = {
+    DAY: DAY,
+    load: function (t) { try { var d = JSON.parse(localStorage.getItem(KEY(t))); if (d && d.v === 2) return d; } catch (e) {} var s = seed(t); localStorage.setItem(KEY(t), JSON.stringify(s)); return s; },
+    save: function (d) { try { localStorage.setItem(KEY(d.tid), JSON.stringify(d)); } catch (e) {} },
+    reset: function (t) { localStorage.removeItem(KEY(t)); },
+    days: function (ts) { return Math.max(0, Math.round((Date.now() - ts) / DAY)); },
+    ageTxt: function (m) { if (m >= 216) return Math.floor(m / 12) + ' سنة'; if (m < 24) return m + ' شهرا'; var y = Math.floor(m / 12), r = m % 12; var t = y === 2 ? 'سنتان' : y + ' سنوات'; return t + (r ? ' و' + r + ' أشهر' : ''); },
+    prio: function (w) {
+      // higher = first. Young + red flags + waiting long + no hearing check
+      var p = M.days(w.since) * 1.2;
+      if (w.flag === 'red') p += 40; else if (w.flag === 'amber') p += 18;
+      if ((w.concern === 'lang' || w.concern === 'aut') && w.age <= 36) p += 22;
+      if (w.concern === 'swal') p += 30;
+      if (!w.hearing && (w.concern === 'lang' || w.concern === 'aut')) p += 8;
+      if (w.step !== 'none') p -= 10;
+      return Math.round(p);
+    },
+    why: function (w) {
+      var r = [];
+      if (w.flag === 'red') r.push('علامات تستدعي البدء');
+      if ((w.concern === 'lang' || w.concern === 'aut') && w.age <= 36) r.push('أقل من 3 سنوات');
+      if (w.concern === 'swal') r.push('بلع وأمان');
+      if (M.days(w.since) > 21) r.push('ينتظر ' + M.days(w.since) + ' يوما');
+      if (!w.hearing && (w.concern === 'lang' || w.concern === 'aut')) r.push('السمع لم يفحص');
+      return r;
+    },
+    match: function (d, slot) {
+      // best waiting families for a freed slot: concern fits specialist skill + mode + priority
+      var s = d.specs.filter(function (x) { return x.id === slot.spec; })[0];
+      return d.wait.filter(function (w) { return w.step !== 'booked'; }).map(function (w) {
+        var need = w.concern === 'r' || w.concern === 's' || w.concern === 'q' ? 'artic' : w.concern;
+        var fit = s.skills.indexOf(need) >= 0 ? 30 : -40;
+        var mfit = w.mode === slot.mode ? 15 : (slot.mode === 'centre' ? 0 : -10);
+        return { w: w, sc: M.prio(w) + fit + mfit };
+      }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 3);
+    }
+  };
+})();
+
+/* بيان · home practice (child + parent, ten minutes a day) */
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var TID = window.TENANTS[Q.get('t')] ? Q.get('t') : 'nada';
+  var T = window.TENANTS[TID], S = window.SECTOR, db = M.load(TID);
+  var st = document.documentElement.style; st.setProperty('--brand', T.brand); st.setProperty('--acc', T.acc);
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s) { return document.querySelector(s); }
+  var cid = (Q.get('c') || 'B-1041').toUpperCase();
+  var k = db.cases.filter(function (x) { return x.id === cid; })[0];
+  var w = k ? null : db.wait.filter(function (x) { return x.id === cid; })[0];
+  var who = k || w || db.cases[1];
+  var concern = who.concern, lv = k ? k.goals[0].lv : 2;
+  var SETS = {
+    r: { snd: 'ر', syl: ['را', 'رو', 'ري', 'ار', 'ور', 'ير'], w: [['رز', '🍚'], ['رمل', '🏖️'], ['رجل', '🦵'], ['قرد', '🐒'], ['بحر', '🌊'], ['زرافة', '🦒'], ['قمر', '🌙'], ['نمر', '🐯'], ['برتقال', '🍊'], ['شجرة', '🌳']], s: [['القمر في السماء', '🌙'], ['القرد يأكل الموز', '🐒'], ['أحب البرتقال', '🍊'], ['نلعب في الرمل', '🏖️']] },
+    s: { snd: 'س', syl: ['سا', 'سو', 'سي', 'اس', 'وس', 'يس'], w: [['سمك', '🐟'], ['سيارة', '🚗'], ['ساعة', '⌚'], ['شمس', '☀️'], ['كرسي', '🪑'], ['موز', '🍌'], ['صقر', '🦅'], ['صندوق', '📦'], ['فرس', '🐎'], ['زرافة', '🦒']], s: [['السمكة في الماء', '🐟'], ['الشمس ساخنة', '☀️'], ['سيارتي سريعة', '🚗'], ['أجلس على الكرسي', '🪑']] },
+    q: { snd: 'ك', syl: ['كا', 'كو', 'كي', 'اك', 'وك', 'يك'], w: [['كلب', '🐕'], ['كرة', '⚽'], ['كتاب', '📖'], ['كعك', '🍪'], ['ديك', '🐓'], ['قطة', '🐈'], ['قمر', '🌙'], ['بقرة', '🐄'], ['قلم', '✏️'], ['ملعقة', '🥄']], s: [['الكلب يلعب بالكرة', '🐕'], ['أكتب بالقلم', '✏️'], ['القطة نائمة', '🐈'], ['أكلت الكعك', '🍪']] },
+    lang: { snd: '', syl: [], w: [['ماء', '💧'], ['كرة', '⚽'], ['بابا', '👨'], ['ماما', '👩'], ['سيارة', '🚗'], ['قطة', '🐈'], ['باي', '👋'], ['هات', '🤲'], ['نام', '😴'], ['تفاح', '🍎']], s: [['ماما ماء', '💧'], ['هات كرة', '⚽'], ['بابا باي', '👋'], ['سيارة راحت', '🚗']] },
+    stut: { snd: '', syl: [], w: [['أنا', '🙂'], ['أريد', '🤲'], ['اليوم', '📅'], ['أمس', '🌙'], ['أين', '🔎'], ['أهلا', '👋'], ['عندي', '🎒'], ['أحب', '❤️'], ['نذهب', '🚶'], ['انظر', '👀']], s: [['أنا أريد ماء', '💧'], ['اليوم ذهبنا للحديقة', '🌳'], ['أين الكرة الحمراء', '⚽'], ['أحب اللعب مع أخي', '🧸']] }
+  };
+  var key = concern === 'aut' ? 'lang' : concern === 'adult' ? 'r' : concern === 'swal' ? 'lang' : SETS[concern] ? concern : 'lang';
+  var set = SETS[key], isLang = key === 'lang', isStut = key === 'stut', adult = concern === 'adult';
+  var stage = isLang || isStut ? 'word' : lv <= 1 ? 'syl' : lv >= 3 ? 'sent' : 'word';
+  var items = stage === 'syl' ? set.syl.map(function (x) { return [x, '🔊']; }) : stage === 'sent' ? set.w.slice(0, 6).concat(set.s) : set.w.slice();
+  if (stage === 'syl') items = items.concat(set.w.slice(0, 4));
+  var TIPS = isLang ? ['قولوا الكلمة ببطء وانتظروا خمس ثوان · أي صوت يحاوله يحسب', 'لا تقولوا قل · قولوا الكلمة أنتم وهو يسمع', 'كرروا كلمته وزيدوا كلمة · ماء ← ماء بارد']
+    : isStut ? ['تكلموا أنتم ببطء وهدوء · الطفل يقلد إيقاعكم', 'لا تكملوا الكلمة عنه ولا تقولوا خذ نفس', 'امدحوا ما قاله لا كيف قاله']
+    : ['قولوا الكلمة صحيحة بعده بهدوء دون أن تطلبوا التكرار', 'إذا تعب توقفوا · خمس كلمات بفرح أفضل من عشر بضيق', 'المرآة تساعده يرى مكان لسانه'];
+  var i = 0, stars = 0, near = 0, rec = null, chunks = [], audioUrl = null;
+  var name = (who.name || '').split(' ')[0];
+
+  function voice(t) {
+    try {
+      if (!('speechSynthesis' in window)) return false;
+      var u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; u.rate = .72;
+      var v = speechSynthesis.getVoices().filter(function (x) { return /^ar/i.test(x.lang); })[0]; if (v) u.voice = v;
+      speechSynthesis.cancel(); speechSynthesis.speak(u); return true;
+    } catch (e) { return false; }
+  }
+  function intro() {
+    $('#app').innerHTML = '<header class="top"><span class="lg">' + esc(T.short.slice(0, 1)) + '</span><span class="tt"><b>تمرين ' + esc(name) + '</b><small>' + esc(T.name) + '</small></span><span class="streak" title="سلسلة الأيام">🔥 ' + (k ? k.streak : 0) + '</span></header>'
+      + '<section class="card hello"><p class="eyebrow">للأم أو الأب قبل البدء</p><h1>' + (adult ? 'عشر دقائق لك اليوم' : 'عشر دقائق مع ' + esc(name) + ' اليوم') + '</h1><p>' + (isLang ? 'نلعب بكلمات قريبة من يومه · أنتم تقولون والطفل يحاول' : isStut ? 'نتكلم ببطء وسهولة · لا يوجد صح أو خطأ' : 'هدف هذا الأسبوع ' + (set.snd ? 'حرف ' + set.snd + ' في ' + ({ syl: 'المقطع', word: 'الكلمة', sent: 'الجملة' })[stage] : '')) + '</p><ul class="tips">' + TIPS.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><button class="go" id="go">نبدأ</button><p class="sm">' + items.length + ' بطاقات · من ' + esc((k && db.specs.filter(function (s) { return s.id === k.spec; })[0] || db.specs[1]).name) + '</p></section>'
+      + (w ? '<p class="note">هذا برنامج بداية حتى موعد التقييم الأولي · يعدله الأخصائي بعد أن يرى طفلكم</p>' : '');
+    $('#go').onclick = card;
+  }
+  function card() {
+    if (i >= items.length) return done();
+    var it = items[i];
+    $('#app').innerHTML = '<header class="top"><button class="x" id="x" aria-label="خروج">✕</button><div class="bar"><i style="width:' + (i / items.length * 100) + '%"></i></div><span class="stars">⭐ ' + stars + '</span></header>'
+      + '<section class="play"><div class="emo" aria-hidden="true">' + it[1] + '</div><div class="word' + (stage === 'sent' ? ' sm' : '') + '">' + esc(it[0]) + '</div><button class="hear" id="hear">🔊 اسمع</button><p class="cue">' + (isLang ? 'قولوها أنتم ببطء · ثم انتظروا' : isStut ? 'قولوها معا ببطء وسهولة' : 'دعوه يقولها · ثم اختاروا') + '</p></section>'
+      + '<section class="judge"><button class="j ok" data-j="2">⭐<span>' + (isLang ? 'حاول' : 'صح') + '</span></button><button class="j nr" data-j="1">👍<span>قريب</span></button><button class="j ag" data-j="0">🔁<span>مرة ثانية</span></button></section>'
+      + '<section class="recw">' + (k && !k.consentAudio ? '<p class="sm">تسجيل الصوت مغلق حتى توافقوا في المركز</p>' : '<button class="rec" id="rec">🎙️ سجل محاولته</button><audio id="pb" controls hidden></audio><p class="sm">التسجيل يبقى في جهازكم ويرسل للأخصائي فقط إذا ضغطتم إرسال في النهاية</p>') + '</section>';
+    $('#x').onclick = intro;
+    $('#hear').onclick = function () { if (!voice(it[0])) $('#hear').textContent = 'قولوها أنتم بصوتكم'; };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-j]'), function (b) {
+      b.onclick = function () {
+        var j = +b.dataset.j;
+        if (j === 2) { stars++; burst('⭐'); } else if (j === 1) { near++; burst('👍'); }
+        if (j === 0) { b.classList.add('pulse'); setTimeout(function () { b.classList.remove('pulse'); }, 500); voice(it[0]); return; }
+        setTimeout(function () { i++; card(); }, 520);
+      };
+    });
+    var r = $('#rec');
+    if (r) r.onclick = function () {
+      if (rec && rec.state === 'recording') { rec.stop(); return; }
+      if (!navigator.mediaDevices || !window.MediaRecorder) { r.textContent = 'التسجيل غير متاح في هذا المتصفح'; return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        chunks = []; rec = new MediaRecorder(s); rec.ondataavailable = function (e) { chunks.push(e.data); };
+        rec.onstop = function () { s.getTracks().forEach(function (t) { t.stop(); }); if (audioUrl) URL.revokeObjectURL(audioUrl); audioUrl = URL.createObjectURL(new Blob(chunks)); var p = $('#pb'); if (p) { p.src = audioUrl; p.hidden = false; } r.textContent = '🎙️ سجل مرة أخرى'; };
+        rec.start(); r.textContent = '⏹ أوقف التسجيل'; setTimeout(function () { if (rec.state === 'recording') rec.stop(); }, 4000);
+      }).catch(function () { r.textContent = 'لم نحصل على إذن الميكروفون'; });
+    };
+  }
+  function burst(e) {
+    var b = document.createElement('div'); b.className = 'burst'; b.textContent = e; document.body.appendChild(b);
+    setTimeout(function () { b.remove(); }, 900);
+  }
+  function done() {
+    var pct = Math.round((stars * 2 + near) / (items.length * 2) * 100);
+    if (k) { k.streak += 1; k.adh = Math.min(100, Math.round(k.adh * .7 + 100 * .3)); M.save(db); }
+    $('#app').innerHTML = '<section class="card fin"><div class="big">🎉</div><h1>أحسنت يا ' + esc(name) + '</h1><p class="sc">⭐ ' + stars + ' · 👍 ' + near + '</p><p>' + (pct >= 70 ? 'يوم ممتاز · ' : 'كل محاولة تحسب · ') + 'السلسلة الآن ' + (k ? k.streak : 1) + ' أيام</p><div class="row"><button class="go" id="send">أرسل للأخصائي</button><button class="go ghost" id="again">مرة أخرى</button></div><p class="sm" id="sent"></p></section>'
+      + '<section class="card"><p class="eyebrow">لكم قبل النوم</p><p>اختاروا كلمة واحدة من اليوم وقولوها في قصة النوم ثلاث مرات · بدون طلب منه</p></section>';
+    $('#send').onclick = function () { db.outbox.unshift({ t: Date.now(), to: 'الأخصائي', txt: 'تمرين ' + who.name + ' اليوم · ' + stars + ' صح و' + near + ' قريب من ' + items.length + (audioUrl ? ' · مع تسجيل' : ''), kind: 'بيان' }); M.save(db); $('#sent').textContent = 'وصل للأخصائي · يرى النتيجة في ملف ' + name; this.disabled = true; };
+    $('#again').onclick = function () { i = 0; stars = 0; near = 0; card(); };
+  }
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  intro();
+})();
+</script>
+</body>
+</html>

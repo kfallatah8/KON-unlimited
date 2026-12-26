@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3b3c">
+<title>مركز النطق والتخاطب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700\&family=Readex+Pro:wght@300;400;500\&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#0f3b3c;--acc:#b9763f;--paper:#f5f3ef;--ink:#152020;--mute:#5b6866;--line:#e2ded6;--card:#fff;--w:1160px;--pad:clamp(18px,5vw,48px);--e:cubic-bezier(.2,.7,.15,1)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--paper)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;background:var(--paper)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+.ic{flex:none;display:inline-block;vertical-align:-3px}
+.mute{color:var(--mute)}.sm{font-size:13px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(var(--pad),calc((100vw - var(--w))/2));background:rgb(245 243 239 / .86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mk{width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:"Readex Pro";font-size:18px}
+.lg b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}.lg small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
+.hd nav{display:flex;gap:22px;margin-inline-start:auto;font-size:14.5px}
+.hd nav a{text-decoration:none;color:var(--mute)}.hd nav a:hover{color:var(--ink)}
+.cta{text-decoration:none;background:var(--brand);color:#fff;padding:7px 20px;border-radius:99px;font-size:14.5px;font-weight:500}
+.hero{max-width:var(--w);margin:0 auto;padding:clamp(56px,10vh,110px) var(--pad) 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.eyebrow{color:var(--acc);font-size:14px;font-weight:500}
+h1{font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(36px,5.4vw,66px);line-height:1.2;letter-spacing:-.01em;margin-top:10px;color:var(--brand)}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(27px,3.4vw,42px);line-height:1.3;color:var(--brand);margin-top:6px}
+h3{font-size:17.5px;font-weight:600}
+.lede{color:var(--mute);font-size:clamp(16.5px,1.4vw,19px);margin-top:18px;max-width:52ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;border:1px solid var(--brand);text-decoration:none;font-weight:500;font-size:15.5px;color:var(--brand);background:transparent;cursor:pointer;transition:transform .15s,background .2s}
+.b:active{transform:scale(.98)}
+.b.p{background:var(--brand);color:#fff}
+.b:disabled{opacity:.5}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--mute);font-size:14px}
+.trust li{display:flex;gap:7px;align-items:center}
+.art svg{width:100%;height:auto;display:block}
+.wv{stroke-dasharray:520;animation:wv 6s var(--e) infinite alternate}
+@keyframes wv{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}
+.sec{max-width:var(--w);margin:0 auto;padding:clamp(64px,10vh,110px) var(--pad) 0}
+.sec.dark{max-width:none;background:var(--brand);color:#fff;padding-bottom:80px;margin-top:clamp(64px,10vh,110px);padding-inline:max(var(--pad),calc((100vw - var(--w))/2))}
+.sec.dark h2{color:#fff}.sec.dark .eyebrow{color:#e5b98d}
+.sh{max-width:680px}.sh .mute{margin-top:8px}
+.chk{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,34px);max-width:820px}
+.q{font-weight:600;font-size:17px}.q.sm{font-size:15px;margin-top:22px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opts button,.opts label span{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--paper);cursor:pointer;font-size:14.5px;transition:.2s}
+.opts.big button{padding:14px 20px;font-size:15.5px;border-radius:14px}
+.opts button:hover,.opts label:hover span{border-color:var(--brand)}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts input:checked+span{background:var(--brand);color:#fff;border-color:var(--brand)}
+.opts input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.bandrow{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lnk{background:none;border:0;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.yn{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.sg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.sg button{border:0;background:var(--card);padding:7px 14px;cursor:pointer;font-size:14px}
+.sg button+button{border-inline-start:1px solid var(--line)}
+.sg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.res{margin-top:22px;padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:var(--paper);display:grid;gap:8px}
+.res b{font-size:19px;font-family:"Readex Pro";font-weight:400}
+.res.r{border-color:#e7c3a7;background:#fbf2ea}.res.r b{color:#9a4f1f}
+.res.a{border-color:#ead9b4;background:#fbf7ec}
+.res.g b{color:var(--brand)}
+.res .tt{font-weight:600;margin-top:6px}
+.res ul{padding-inline-start:20px;color:var(--mute)}
+.res .b{justify-self:start;margin-top:8px}
+.ear{display:flex;gap:8px;align-items:center;color:var(--brand);font-size:14.5px}
+.err{color:#b42318;margin-top:10px}
+.snds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.snd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start}
+.ltr{font-family:"Readex Pro";font-weight:300;font-size:54px;line-height:1;color:var(--acc)}
+.snd p{font-size:14.5px;color:var(--mute)}.snd p span{display:block;color:var(--ink);font-weight:500;font-size:13px}
+.snd a{color:var(--brand);font-weight:500;font-size:14.5px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.two article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.two p{color:var(--mute);font-size:15px;margin-top:6px}
+.honest{margin-top:16px;border-inline-start:3px solid var(--acc);padding:6px 18px}
+.honest p{color:var(--mute);font-size:15px}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;margin-top:34px}
+.flow li{border-top:1px solid rgb(255 255 255 / .22);padding-top:16px}
+.flow em{font-style:normal;color:#e5b98d;font-size:14px}
+.flow b{display:block;font-weight:500;margin-top:2px}
+.flow p{color:rgb(255 255 255 / .72);font-size:14.5px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.modes div{border:1px solid rgb(255 255 255 / .2);border-radius:18px;padding:22px;display:grid;gap:6px}
+.modes p{color:rgb(255 255 255 / .72);font-size:14.5px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.team article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:4px;align-content:start}
+.av{width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);display:grid;place-items:center;font-family:"Readex Pro";font-size:22px;margin-bottom:8px}
+.team p{font-size:14.5px}.team small{color:var(--mute);font-size:12.5px;display:flex;gap:5px;align-items:center;margin-top:6px}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+blockquote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;font-size:15.5px}
+cite{display:block;font-style:normal;color:var(--acc);font-size:13.5px;margin-top:10px}
+.bk{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,34px);display:grid;gap:18px;max-width:820px}
+fieldset{border:0}legend{font-weight:600;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bk label:not(.opts label){display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.bk input:not([type=radio]),.bk select,.pt input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--paper);font-size:16px;color:var(--ink)}
+.bk .b{justify-self:start}
+.pt{display:flex;gap:10px;margin-top:24px;max-width:460px}
+.portal{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:820px;display:grid;gap:16px}
+.ph b{font-family:"Readex Pro";font-weight:400;font-size:22px;color:var(--brand);display:block}.ph span{color:var(--mute);font-size:14.5px}
+.gl p{font-weight:500}
+.lad{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px;counter-reset:l}
+.lad li{font-size:12.5px;text-align:center;padding:8px 2px;border-radius:8px;background:var(--paper);color:var(--mute)}
+.lad li.dn{background:color-mix(in srgb,var(--brand) 16%,#fff);color:var(--brand)}
+.lad li.on{background:var(--brand);color:#fff}
+.pr{display:flex;gap:24px;color:var(--mute);font-size:14.5px}.pr b{color:var(--ink)}
+.portal .b{justify-self:start}
+.ft{max-width:var(--w);margin:110px auto 0;padding:40px var(--pad) 50px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.ft p{color:var(--mute);font-size:14px}.ft div:last-of-type{display:flex;gap:18px}.ft .pw{width:100%;color:var(--mute);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){.wv{animation:none;stroke-dasharray:none}html{scroll-behavior:auto}}
+@media (max-width:980px){.snds,.team{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr;gap:14px}.voices{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .hd nav{display:none}.cta{margin-inline-start:auto}
+  .hero{grid-template-columns:1fr;padding-top:40px}.art{order:-1;max-width:220px}
+  .snds,.team,.two,.modes,.row2{grid-template-columns:1fr}
+  .yn{flex-direction:column;align-items:flex-start;gap:8px}
+  .lad li{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>/* One-colour line icons (Lucide style, ISC). ic(name, size) -> svg string */
+window.ICONS = {
+  now: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  lift: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M12 2.5v19M8 9l-1.5 2h3zM16 15l-1.5-2h3z"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/>',
+  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  map: '<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  route: '<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v.01"/>',
+  arrow: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  id: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9h3M15 13h3"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  bed: '<path d="M2 20V8M2 16h20v4M22 16v-4a3 3 0 0 0-3-3h-8v7"/><circle cx="7" cy="12" r="2"/>',
+  star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+  refund: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.2-5 3.6 0 1 1 1.8 2.5 1.8s2.5-.6 2.5-1.5"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/>',
+  ear: '<path d="M6 8.5a6 6 0 1 1 12 0c0 3-2 4.5-3.5 6S13 18 12 20a2.5 2.5 0 0 1-4.5-1.5"/><path d="M15 8.5a3 3 0 0 0-6 0"/>',
+  book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/>',
+  school: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
+  wait: '<path d="M6 2h12M6 22h12M7 2c0 5 10 5 10 10S7 17 7 22M17 2c0 5-10 5-10 10s10 5 10 10"/>',
+  speech: '<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>'
+};
+window.ic = function (n, s) { return '<svg class="ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (window.ICONS[n] || '') + '</svg>'; };
+
+/* بيان كُن · sector config, demo tenant and data engine (browser only). All names are fictional. */
+(function () {
+  'use strict';
+  var DAY = 864e5;
+  window.SECTOR = {
+    name: 'بيان', full: 'بيان كُن',
+    concerns: {
+      lang: { n: 'تأخر الكلام واللغة', s: 'كلمات قليلة أو جمل قصيرة لعمره' },
+      r: { n: 'نطق حرف الراء', s: 'يقلب الراء لاما أو ياء أو غينا' },
+      s: { n: 'السين والصاد والزاي', s: 'لثغة سينية أو جانبية' },
+      q: { n: 'القاف والكاف', s: 'يقلب الكاف تاء أو القاف همزة' },
+      stut: { n: 'التأتأة', s: 'تكرار أو إطالة أو توقف' },
+      aut: { n: 'التواصل والتوحد', s: 'تواصل اجتماعي ولغة وظيفية' },
+      adult: { n: 'نطق الكبار', s: 'حرف واحد أو تأتأة عند الكبار' },
+      swal: { n: 'البلع والتغذية', s: 'صعوبة مضغ أو بلع' }
+    },
+    modes: { centre: 'في المركز', home: 'في البيت', remote: 'عن بعد' },
+    ladder: ['الصوت', 'المقطع', 'الكلمة', 'الجملة', 'الحديث'],
+    langLadder: ['الانتباه المشترك', 'التقليد', 'أول الكلمات', 'كلمتان معا', 'جمل قصيرة'],
+    skills: { artic: 'النطق', lang: 'اللغة', stut: 'التأتأة', aut: 'التوحد', swal: 'البلع', adult: 'الكبار', voice: 'الصوت' }
+  };
+  window.TENANTS = {
+    nada: { id: 'nada', name: 'مركز ندى للنطق والتخاطب', short: 'ندى', city: 'جدة', area: 'حي الروضة', phone: '+966 12 000 0000', wa: '966500000000', brand: '#0f3b3c', acc: '#b9763f', paper: '#f5f3ef', hours: 'السبت إلى الخميس · 9 صباحا إلى 9 مساء' },
+    sawt: { id: 'sawt', name: 'عيادة صوت للتخاطب', short: 'صوت', city: 'الرياض', area: 'حي الياسمين', phone: '+966 11 000 0000', wa: '966500000001', brand: '#24304a', acc: '#c2924b', paper: '#f4f3f0', hours: 'الأحد إلى الخميس · 10 صباحا إلى 8 مساء' }
+  };
+
+  function rng(seed) { var x = seed >>> 0 || 1; return function () { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  var BOYS = ['يزن', 'فيصل', 'عبدالرحمن', 'سلمان', 'ريان', 'تميم', 'حمزة', 'عمر', 'نواف', 'إياد', 'زياد', 'مالك', 'سعود', 'آدم', 'هشام', 'راكان'];
+  var GIRLS = ['لين', 'جود', 'ريم', 'سارة', 'تالا', 'ديم', 'لمار', 'جنى', 'رهف', 'نوف', 'غلا', 'ميار', 'لجين', 'هيا'];
+  var FAM = ['الغامدي', 'الحربي', 'الزهراني', 'العتيبي', 'القرشي', 'باعشن', 'الشهري', 'الجهني', 'المالكي', 'السلمي', 'بخش', 'الشريف', 'الحارثي', 'العمودي', 'باخشب', 'المطيري', 'فلمبان', 'القحطاني', 'بادحدح', 'كعكي'];
+  var DIST = ['الروضة', 'السلامة', 'أبحر الشمالية', 'الزهراء', 'النعيم', 'المحمدية', 'الشاطئ', 'الحمدانية', 'النهضة', 'البساتين', 'الصفا', 'الفيصلية'];
+  var SRC = ['بحث قوقل', 'طبيب الأطفال', 'الحضانة', 'انستقرام', 'أم أخرى', 'المدرسة'];
+  var INS = ['بوبا', 'التعاونية', 'ميدغلف', 'الراجحي تكافل', 'بدون تأمين', 'بدون تأمين'];
+  var SPECS = [
+    ['s1', 'أ. هند الزهراني', 'f', 'أخصائية نطق ولغة أولى', ['artic', 'lang', 'aut'], ['centre', 'remote'], 1, 30],
+    ['s2', 'أ. ريم باعشن', 'f', 'أخصائية نطق ولغة', ['artic', 'lang'], ['centre', 'home'], 1, 32],
+    ['s3', 'أ. عبدالله الحارثي', 'm', 'أخصائي نطق ولغة', ['artic', 'stut', 'adult'], ['centre', 'remote'], 1, 30],
+    ['s4', 'أ. لمى العمودي', 'f', 'أخصائية نطق ولغة', ['lang', 'aut'], ['centre', 'home'], 1, 28],
+    ['n1', 'أ. نورة القرشي', 'f', 'أخصائية التأتأة', ['stut', 'adult'], ['remote'], 0, 10],
+    ['n2', 'أ. سلطان المالكي', 'm', 'أخصائي البلع والتغذية', ['swal'], ['centre', 'home'], 0, 6],
+    ['n3', 'أ. منى الجهني', 'f', 'أخصائية نطق ولغة', ['artic', 'lang'], ['home', 'remote'], 0, 14],
+    ['n4', 'أ. دانة الأحمدي', 'f', 'أخصائية التوحد والتواصل', ['aut', 'lang'], ['home', 'remote'], 0, 8],
+    ['n5', 'أ. يوسف الرفاعي', 'm', 'أخصائي نطق الكبار والصوت', ['adult', 'voice', 'artic'], ['remote'], 0, 12]
+  ];
+  var GOALS = {
+    lang: [['يطلب ما يريد بكلمة بدل الإشارة', 2], ['يجمع كلمتين معا', 1], ['يفهم أمرين متتاليين', 2]],
+    r: [['نطق الراء في بداية الكلمة', 2], ['نطق الراء في وسط الكلمة', 1]],
+    s: [['السين بلسان خلف الأسنان', 2], ['الصاد والزاي في الكلمة', 1]],
+    q: [['الكاف في الكلمة بدل التاء', 2], ['القاف في الكلمة', 1]],
+    stut: [['الكلام السهل في الجملة', 2], ['الثقة في المواقف الصعبة', 1]],
+    aut: [['التواصل بالعين والإشارة', 2], ['أول الكلمات الوظيفية', 1], ['تبادل الدور في اللعب', 2]],
+    adult: [['نطق الراء في الحديث', 3], ['الراء في المكالمات والعمل', 2]],
+    swal: [['مضغ قوام أصعب بأمان', 2]]
+  };
+
+  function seed(tid) {
+    var R = rng(hash('bayan:' + tid)), now = Date.now();
+    function pick(a) { return a[Math.floor(R() * a.length)]; }
+    function int(a, b) { return a + Math.floor(R() * (b - a + 1)); }
+    var specs = SPECS.map(function (s, i) {
+      return { id: s[0], name: s[1], g: s[2], title: s[3], skills: s[4], modes: s[5], inhouse: !!s[6], hrs: s[7], lic: '1' + (20 + i) + '-' + int(100000, 999999), licExp: now + (i === 2 ? 23 : i === 6 ? 11 : int(80, 700)) * DAY, rating: (4.6 + R() * 0.4).toFixed(1) };
+    });
+    var cases = [], cid = 1040;
+    var concernsPool = ['lang', 'lang', 'lang', 'r', 'r', 's', 's', 'q', 'stut', 'aut', 'aut', 'adult', 'swal'];
+    for (var i = 0; i < 26; i++) {
+      var c = pick(concernsPool), boy = R() < 0.62, adult = c === 'adult';
+      var age = adult ? int(216, 420) : c === 'lang' || c === 'aut' ? int(20, 54) : int(48, 110);
+      var sp = specs.filter(function (s) { return s.skills.indexOf(c === 'r' || c === 's' || c === 'q' ? 'artic' : c) >= 0; });
+      sp = sp.length ? pick(sp) : specs[0];
+      var total = c === 'lang' || c === 'aut' ? 36 : c === 'stut' ? 20 : 16, done = int(2, total - 2);
+      var goals = (GOALS[c] || GOALS.lang).map(function (g) { return { t: g[0], lv: Math.min(4, g[1] + Math.floor(done / total * 2.5)) }; });
+      var mode = pick(sp.modes);
+      var adh = int(15, 100);
+      cases.push({
+        id: 'B-' + (++cid), name: (boy ? pick(BOYS) : pick(GIRLS)) + (adult ? ' ' + pick(FAM) : ''), fam: pick(FAM), boy: boy, age: age, concern: c,
+        guardian: adult ? 'نفسه' : (R() < 0.7 ? 'أم ' : 'أبو ') + pick(BOYS), phone: '05' + int(10000000, 99999999), district: pick(DIST),
+        spec: sp.id, mode: mode, done: done, total: total, goals: goals, adh: adh, streak: adh > 70 ? int(4, 19) : int(0, 3),
+        ins: pick(INS), hearing: R() < 0.82, school: age > 36 && !adult ? pick(['حضانة براعم الروضة', 'مدرسة النخبة الأهلية', 'روضة الزهراء', 'مدارس الفيصلية']) : '',
+        started: now - int(20, 200) * DAY, lastReport: now - int(3, 45) * DAY, src: pick(SRC), consentAudio: R() < 0.8
+      });
+    }
+    cases[0].concern = 'r'; cases[0].name = 'يزن'; cases[0].boy = true; cases[0].age = 68; cases[0].goals = GOALS.r.map(function (g) { return { t: g[0], lv: g[1] + 1 }; }); cases[0].spec = 's2'; cases[0].adh = 86; cases[0].streak = 9; cases[0].hearing = true; cases[0].mode = 'home';
+    cases[1].hearing = false; cases[1].concern = 'lang'; cases[1].age = 30;
+    var wait = [];
+    for (var j = 0; j < 34; j++) {
+      var cc = pick(concernsPool), ad = cc === 'adult', b = R() < 0.6;
+      var ag = ad ? int(216, 380) : cc === 'lang' || cc === 'aut' ? int(18, 48) : int(48, 100);
+      var red = (cc === 'lang' || cc === 'aut') && ag <= 36 ? R() < 0.6 : R() < 0.15;
+      wait.push({ id: 'W-' + (300 + j), name: (b ? pick(BOYS) : pick(GIRLS)) + ' ' + pick(FAM), age: ag, concern: cc, since: now - int(1, 64) * DAY, src: pick(SRC), mode: pick(['centre', 'home', 'remote', 'centre']), district: pick(DIST), flag: red ? 'red' : R() < 0.5 ? 'amber' : 'green', hearing: R() < 0.55, ins: pick(INS), phone: '05' + int(10000000, 99999999), step: R() < 0.2 ? 'home' : 'none' });
+    }
+    // today's schedule
+    var sched = [], hours = ['09:00', '10:00', '11:00', '12:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
+    specs.filter(function (s) { return s.inhouse; }).forEach(function (s) {
+      hours.forEach(function (h, k) {
+        if (R() < 0.12) return;
+        var cs = cases.filter(function (c) { return c.spec === s.id; }); var c = cs.length ? cs[k % cs.length] : cases[k];
+        var st = R() < 0.1 ? 'cancel' : 'plan';
+        sched.push({ id: 'S-' + s.id + h.replace(':', ''), spec: s.id, h: h, kid: c.id, mode: c.mode === 'home' && s.modes.indexOf('home') >= 0 ? 'home' : c.mode === 'remote' && s.modes.indexOf('remote') >= 0 ? 'remote' : 'centre', st: st, room: 'غرفة ' + (1 + (hash(s.id) % 4)) });
+      });
+    });
+    sched.forEach(function (x, k) { if (x.h < '12:00' && x.st === 'plan') x.st = k % 9 === 0 ? 'noshow' : 'done'; });
+    var claims = cases.filter(function (c) { return c.ins !== 'بدون تأمين'; }).slice(0, 9).map(function (c, k) {
+      return { id: 'C-' + (700 + k), kid: c.id, ins: c.ins, ses: int(4, 12), st: ['ready', 'sent', 'paid', 'missing', 'sent', 'ready'][k % 6], miss: k % 6 === 3 ? 'التقرير التشخيصي' : '' };
+    });
+    var refs = [
+      { from: 'د. أحمد بخش · عيادة أطفال', kind: 'doc', n: 7, last: now - 2 * DAY },
+      { from: 'حضانة براعم الروضة', kind: 'school', n: 5, last: now - 5 * DAY },
+      { from: 'مركز سمع الشاطئ', kind: 'ear', n: 4, last: now - 9 * DAY },
+      { from: 'مدرسة النخبة الأهلية', kind: 'school', n: 3, last: now - 12 * DAY },
+      { from: 'د. سارة الشريف · أنف وأذن', kind: 'doc', n: 3, last: now - 15 * DAY }
+    ];
+    var hist = []; for (var w = 11; w >= 0; w--) hist.push({ wk: w, wait: Math.round(38 - (11 - w) * 2.4 + R() * 3), fill: Math.round(71 + (11 - w) * 1.8 + R() * 3), adh: Math.round(34 + (11 - w) * 3.1 + R() * 4) });
+    return { v: 2, tid: tid, specs: specs, cases: cases, wait: wait, sched: sched, claims: claims, refs: refs, hist: hist, outbox: [], netReq: [] };
+  }
+  var KEY = function (t) { return 'kon-bayan:' + t; };
+  window.M = {
+    DAY: DAY,
+    load: function (t) { try { var d = JSON.parse(localStorage.getItem(KEY(t))); if (d && d.v === 2) return d; } catch (e) {} var s = seed(t); localStorage.setItem(KEY(t), JSON.stringify(s)); return s; },
+    save: function (d) { try { localStorage.setItem(KEY(d.tid), JSON.stringify(d)); } catch (e) {} },
+    reset: function (t) { localStorage.removeItem(KEY(t)); },
+    days: function (ts) { return Math.max(0, Math.round((Date.now() - ts) / DAY)); },
+    ageTxt: function (m) { if (m >= 216) return Math.floor(m / 12) + ' سنة'; if (m < 24) return m + ' شهرا'; var y = Math.floor(m / 12), r = m % 12; var t = y === 2 ? 'سنتان' : y + ' سنوات'; return t + (r ? ' و' + r + ' أشهر' : ''); },
+    prio: function (w) {
+      // higher = first. Young + red flags + waiting long + no hearing check
+      var p = M.days(w.since) * 1.2;
+      if (w.flag === 'red') p += 40; else if (w.flag === 'amber') p += 18;
+      if ((w.concern === 'lang' || w.concern === 'aut') && w.age <= 36) p += 22;
+      if (w.concern === 'swal') p += 30;
+      if (!w.hearing && (w.concern === 'lang' || w.concern === 'aut')) p += 8;
+      if (w.step !== 'none') p -= 10;
+      return Math.round(p);
+    },
+    why: function (w) {
+      var r = [];
+      if (w.flag === 'red') r.push('علامات تستدعي البدء');
+      if ((w.concern === 'lang' || w.concern === 'aut') && w.age <= 36) r.push('أقل من 3 سنوات');
+      if (w.concern === 'swal') r.push('بلع وأمان');
+      if (M.days(w.since) > 21) r.push('ينتظر ' + M.days(w.since) + ' يوما');
+      if (!w.hearing && (w.concern === 'lang' || w.concern === 'aut')) r.push('السمع لم يفحص');
+      return r;
+    },
+    match: function (d, slot) {
+      // best waiting families for a freed slot: concern fits specialist skill + mode + priority
+      var s = d.specs.filter(function (x) { return x.id === slot.spec; })[0];
+      return d.wait.filter(function (w) { return w.step !== 'booked'; }).map(function (w) {
+        var need = w.concern === 'r' || w.concern === 's' || w.concern === 'q' ? 'artic' : w.concern;
+        var fit = s.skills.indexOf(need) >= 0 ? 30 : -40;
+        var mfit = w.mode === slot.mode ? 15 : (slot.mode === 'centre' ? 0 : -10);
+        return { w: w, sc: M.prio(w) + fit + mfit };
+      }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 3);
+    }
+  };
+})();
+
+/* بيان · parent website (white label per centre) */
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var TID = window.TENANTS[Q.get('t')] ? Q.get('t') : 'nada';
+  var T = window.TENANTS[TID], S = window.SECTOR, db = M.load(TID);
+  var st = document.documentElement.style; st.setProperty('--brand', T.brand); st.setProperty('--acc', T.acc); st.setProperty('--paper', T.paper);
+  document.title = T.name + ' · نطق وتخاطب في ' + T.city;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* milestone screener · based on published CDC milestones (2022) and common SLP referral guidance. Not a diagnosis. */
+  var BANDS = [
+    { id: 'a', n: 'من 12 إلى 18 شهرا', q: ['يلتفت عندما تنادونه باسمه', 'يشير بإصبعه ليريكم شيئا يريده أو يعجبه', 'يقول كلمة أو أكثر غير ماما وبابا', 'يفهم طلبا بسيطا مثل هات الكرة دون إشارة'] },
+    { id: 'b', n: 'من 18 شهرا إلى سنتين', q: ['يقول ثلاث كلمات على الأقل غير ماما وبابا', 'يشير إلى أشياء في كتاب أو صورة عندما تسألونه', 'يقلد كلمات أو أصواتا جديدة', 'يتبع طلبا من خطوة واحدة'] },
+    { id: 'c', n: 'من سنتين إلى 3 سنوات', q: ['يجمع كلمتين معا مثل ماما ماي', 'عنده تقريبا 50 كلمة أو أكثر', 'يسمي أشياء مألوفة عندما تشيرون إليها', 'يطلب ما يريد بالكلام لا بالبكاء أو السحب فقط'] },
+    { id: 'd', n: 'من 3 إلى 4 سنوات', q: ['يتحدث بجمل من ثلاث كلمات أو أكثر', 'يفهم كلامه أغلب الوقت أشخاص من خارج البيت', 'يتبادل الحديث معكم أكثر من مرة في نفس الموضوع', 'يسأل أسئلة مثل من وأين ولماذا'] },
+    { id: 'e', n: 'من 4 إلى 6 سنوات', q: ['يحكي ما حدث في يومه بترتيب مفهوم', 'يفهمه الغرباء دون أن تترجموا له', 'يجيب عن أسئلة بسيطة عن قصة سمعها', 'ينطق أغلب الحروف بوضوح ما عدا حرفا أو اثنين'] },
+    { id: 'f', n: 'فوق 6 سنوات أو كبير', q: ['ينطق الراء والسين والقاف بوضوح', 'يتكلم بطلاقة دون تكرار أو توقف يضايقه', 'لا يتجنب الكلام في مواقف معينة', 'صوته طبيعي ولا يتعب من الكلام'] }
+  ];
+  var RED = ['فقد كلمات أو مهارات كان يقولها أو يفعلها', 'لا يستجيب للأصوات أو تشكون في سمعه', 'صعوبة في البلع أو اختناق متكرر عند الأكل', 'تأتأة مع شد في الوجه أو تجنب للكلام'];
+
+  var h = '';
+  h += '<header class="hd"><a class="lg" href="#top"><span class="mk">' + esc(T.short.slice(0, 1)) + '</span><span><b>' + esc(T.name) + '</b><small>' + esc(T.city) + ' · ' + esc(T.area) + '</small></span></a><nav><a href="#check">الفحص السريع</a><a href="#sounds">الحروف</a><a href="#how">كيف نعمل</a><a href="#team">الفريق</a><a href="#portal">بوابة الأسرة</a></nav><a class="cta" href="#book">احجز</a></header>';
+  h += '<main id="top"><section class="hero"><div class="in"><p class="eyebrow">نطق ولغة وتأتأة للأطفال والكبار</p><h1>كلام طفلك يستحق بداية اليوم<br><em>لا بعد أسابيع</em></h1><p class="lede">أخصائيات وأخصائيون مرخصون · في المركز أو في بيتكم أو عن بعد<br>ومن أول يوم يبدأ معكم تمرين بيت قصير يحبه الطفل</p><div class="acts"><a class="b p" href="#check">افحص في ثلاث دقائق</a><a class="b" href="#book">احجز تقييما</a></div><ul class="trust"><li>' + ic('shield', 16) + 'رخص الهيئة السعودية للتخصصات الصحية</li><li>' + ic('clock', 16) + 'تقييم أولي خلال 72 ساعة</li><li>' + ic('home', 16) + 'برنامج بيت من اليوم الأول</li></ul></div><div class="art" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--brand)"/></linearGradient></defs><g fill="none" stroke="url(#hg)" stroke-linecap="round">' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<path class="wv" style="animation-delay:' + (i * .35) + 's" stroke-width="' + (2.4 - i * .25) + '" opacity="' + (1 - i * .12) + '" d="M20 ' + (200) + ' C 90 ' + (200 - 40 - i * 18) + ' 140 ' + (200 + 40 + i * 18) + ' 200 200 S 310 ' + (200 - 40 - i * 18) + ' 380 200"/>'; }).join('') + '</g></svg></div></section>';
+
+  h += '<section class="sec" id="check"><div class="sh"><p class="eyebrow">الفحص السريع</p><h2>هل كلام طفلي طبيعي لعمره</h2><p class="mute">أسئلة بسيطة حسب العمر · تساعدكم على معرفة الخطوة التالية · ولا تغني عن تقييم الأخصائي</p></div><div class="chk" id="chk"></div></section>';
+
+  h += '<section class="sec" id="sounds"><div class="sh"><p class="eyebrow">الحروف</p><h2>الحرف الذي تبحثون عنه</h2></div><div class="snds">';
+  [['ر', 'الراء', 'يقلبها لاما أو ياء أو غينا · قمر تصبح قمل أو قمغ', 'من الطبيعي أن تتأخر الراء حتى قرابة السادسة · إذا تجاوزها أو بدأ يتضايق فالتقييم يختصر الطريق', 'قولوا الكلمة صحيحة بعده بهدوء دون أن تطلبوا منه التكرار'],
+   ['س', 'السين والصاد والزاي', 'يخرج اللسان بين الأسنان فتصبح ثاء · أو يخرج الهواء من الجانب', 'خروج اللسان شائع حتى الرابعة والنصف تقريبا · أما خروج الهواء من الجانب فيستحق تقييما في أي عمر', 'العبوا لعبة الثعبان سسس والأسنان مغلقة أمام المرآة'],
+   ['ك', 'القاف والكاف', 'يقلب الكاف تاء والقاف همزة · كلب تصبح تلب', 'شائع عند الصغار ويتحسن غالبا قبل الرابعة · بعدها نقيّم', 'تمرين الغرغرة بالماء يساعده يحس بمؤخرة اللسان'],
+   ['ش', 'الشين والجيم', 'تصبح سينا أو تخرج بلا وضوح', 'تكتمل عند أغلب الأطفال قرب الخامسة', 'قولوا شششش للهدوء كأنكم تنيمون دمية']
+  ].forEach(function (x) { h += '<article class="snd"><b class="ltr">' + x[0] + '</b><h3>' + x[1] + '</h3><p><span>ما تسمعونه</span>' + x[2] + '</p><p><span>متى نقلق</span>' + x[3] + '</p><p><span>جربوا في البيت</span>' + x[4] + '</p><a href="#book" data-c="' + ({ 'ر': 'r', 'س': 's', 'ك': 'q', 'ش': 's' })[x[0]] + '">احجز لهذا الحرف</a></article>'; });
+  h += '</div><div class="two"><article><h3>التأتأة</h3><p>تكرار أو إطالة أو توقف في الكلام · كثير من الأطفال يمرون بها بين الثانية والخامسة وتزول · إذا استمرت أكثر من ستة أشهر أو صاحبها شد أو تجنب للكلام فالتقييم مهم · وللكبار جلسات خاصة عن بعد بخصوصية كاملة</p></article><article><h3>الكبار</h3><p>الراء في الاجتماعات · التأتأة قبل مقابلة عمل · بحة الصوت · جلسات قصيرة عن بعد في وقت يناسبك ولا يعلم بها أحد</p></article></div>';
+  h += '<div class="honest"><b>بصراحة</b><p>لا يوجد دليل علمي على أعشاب أو أدوية تعلم الطفل الكلام · وما ينفع فعلا هو التقييم المبكر وتمرين يومي قصير مع أهله · ولو كانت الميزانية ضيقة نبدأ معكم بخطة بيت وجلسات أقل</p></div></section>';
+
+  h += '<section class="sec dark" id="how"><div class="sh"><p class="eyebrow">كيف نعمل</p><h2>من القلق إلى أول خطوة في ثلاثة أيام</h2></div><ol class="flow"><li><em>1</em><b>تتواصلون أو تفحصون هنا</b><p>نعرف العمر والاحتياج ونسأل عن السمع أولا</p></li><li><em>2</em><b>تقييم أولي خلال 72 ساعة</b><p>عن بعد بالفيديو أو في المركز · وتأخذون رأيا مكتوبا</p></li><li><em>3</em><b>تمرين البيت من نفس اليوم</b><p>عشر دقائق يوميا على الجوال بكلمات طفلكم</p></li><li><em>4</em><b>جلسات حيث يناسبكم</b><p>في المركز أو في البيت أو عن بعد</p></li><li><em>5</em><b>تقدم ترونه</b><p>تقرير شهري بلغة واضحة ومقطع صوت قبل وبعد</p></li></ol><div class="modes"><div>' + ic('building', 22) + '<b>في المركز</b><p>غرف هادئة مجهزة للعب والتعلم</p></div><div>' + ic('home', 22) + '<b>في البيت</b><p>أخصائية تزوركم بحضور أحد الوالدين</p></div><div>' + ic('video', 22) + '<b>عن بعد</b><p>فيديو آمن من أي مدينة وبنفس معايير العيادة</p></div></div></section>';
+
+  h += '<section class="sec" id="team"><div class="sh"><p class="eyebrow">الفريق</p><h2>من سيعمل مع طفلكم</h2></div><div class="team">';
+  db.specs.filter(function (s) { return s.inhouse; }).forEach(function (s) { h += '<article><span class="av">' + esc(s.name.replace('أ. ', '').slice(0, 1)) + '</span><b>' + esc(s.name) + '</b><p>' + esc(s.title) + '</p><p class="mute">' + s.skills.map(function (k) { return S.skills[k]; }).join(' · ') + '</p><small>' + ic('shield', 13) + ' رقم التصنيف ' + s.lic + '</small></article>'; });
+  h += '</div><p class="mute" style="margin-top:14px">ومعنا شبكة أخصائيين مرخصين للتأتأة والبلع والتوحد ونطق الكبار عند الحاجة</p></section>';
+
+  h += '<section class="sec" id="voices"><div class="sh"><p class="eyebrow">من الأسر</p><h2>آراء تكتب بعد اكتمال هدف · لا بعد أول زيارة</h2></div><div class="voices"><blockquote>كنا ننتظر موعدا في مكان آخر شهرين · هنا بدأنا تمرين البيت من أول يوم وصار يطلب الماء بالكلمة بعد ثلاثة أسابيع<cite>أم تميم · هدف أول الكلمات</cite></blockquote><blockquote>التقرير الشهري خلاني أفهم وين وصل ولدي بالضبط · وأرسلته لجدته بدل ما أشرح<cite>أبو يزن · هدف الراء في الكلمة</cite></blockquote><blockquote>جلساتي عن بعد بعد الدوام · ما أحد يعرف · ودخلت المقابلة وأنا مرتاح<cite>سعود · التأتأة عند الكبار</cite></blockquote></div><p class="mute" style="font-size:13px;margin-top:8px">آراء تجريبية للعرض</p></section>';
+
+  h += '<section class="sec" id="book"><div class="sh"><p class="eyebrow">الحجز</p><h2>احجز تقييما</h2><p class="mute">نرد خلال ساعات العمل · ' + esc(T.hours) + '</p></div><form class="bk" id="bk" novalidate>';
+  h += '<fieldset><legend>لمن</legend><div class="opts">' + ['طفل', 'كبير'].map(function (x, i) { return '<label><input type="radio" name="who" value="' + (i ? 'adult' : 'kid') + '"' + (i ? '' : ' checked') + '><span>' + x + '</span></label>'; }).join('') + '</div></fieldset>';
+  h += '<fieldset><legend>ما الذي يقلقكم</legend><div class="opts">' + Object.keys(S.concerns).map(function (k) { return '<label><input type="radio" name="c" value="' + k + '"' + (k === 'lang' ? ' checked' : '') + '><span>' + S.concerns[k].n + '</span></label>'; }).join('') + '</div></fieldset>';
+  h += '<fieldset><legend>أين تفضلون الجلسة</legend><div class="opts">' + Object.keys(S.modes).map(function (k) { return '<label><input type="radio" name="m" value="' + k + '"' + (k === 'centre' ? ' checked' : '') + '><span>' + S.modes[k] + '</span></label>'; }).join('') + '</div></fieldset>';
+  h += '<div class="row2"><label>اسم الطفل أو اسمك<input name="n" required autocomplete="name"></label><label>العمر بالأشهر أو السنوات<input name="a" required inputmode="numeric" placeholder="مثلا 30 شهرا أو 5 سنوات"></label></div>';
+  h += '<div class="row2"><label>الجوال<input name="p" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label><label>الحي<input name="d" placeholder="للزيارات المنزلية"></label></div>';
+  h += '<div class="row2"><label>التأمين<select name="i"><option>لا أعرف</option><option>بدون تأمين</option><option>بوبا</option><option>التعاونية</option><option>ميدغلف</option><option>أخرى</option></select></label><label>هل فحص السمع من قبل<select name="h"><option value="0">لا أو لا أعرف</option><option value="1">نعم</option></select></label></div>';
+  h += '<p class="mute" style="font-size:13px">بياناتكم لا تستخدم إلا لخدمة طفلكم · ولا نسجل صوته إلا بموافقتكم</p><button class="b p" type="submit">أرسل الطلب</button><div id="bkr" aria-live="polite"></div></form></section>';
+
+  h += '<section class="sec" id="portal"><div class="sh"><p class="eyebrow">بوابة الأسرة</p><h2>أين وصل طفلكم</h2><p class="mute">أدخلوا رمز الطفل الذي وصلكم · للتجربة جربوا B-1041</p></div><form class="pt" id="pt"><input name="c" placeholder="B-1041" aria-label="رمز الطفل" value=""><button class="b p" type="submit">افتح</button></form><div id="ptr"></div></section>';
+  h += '</main><footer class="ft"><div><b>' + esc(T.name) + '</b><p>' + esc(T.city) + ' · ' + esc(T.area) + '<br>' + esc(T.hours) + '</p></div><div><a href="https://wa.me/' + T.wa + '">واتساب</a><a href="tel:' + T.phone.replace(/\s/g, '') + '">اتصال</a><a href="#book">احجز</a></div><p class="pw">نظام بيان من كُن · موقع تجريبي لمركز خيالي</p></footer>';
+  document.getElementById('root').innerHTML = h;
+
+  /* screener */
+  var ans = {}, band = null, reds = {};
+  function drawChk() {
+    var c = $('#chk'), x = '';
+    if (!band) {
+      x += '<p class="q">كم عمر طفلكم</p><div class="opts big">' + BANDS.map(function (b) { return '<button type="button" data-b="' + b.id + '">' + b.n + '</button>'; }).join('') + '</div>';
+      c.innerHTML = x; $$('[data-b]', c).forEach(function (b) { b.onclick = function () { band = BANDS.filter(function (y) { return y.id === b.dataset.b; })[0]; ans = {}; reds = {}; drawChk(); }; }); return;
+    }
+    x += '<div class="bandrow"><b>' + band.n + '</b><button type="button" class="lnk" id="chg">غيّر العمر</button></div>';
+    band.q.forEach(function (q, i) { x += '<div class="yn"><span>' + q + '</span><span class="sg"><button type="button" data-q="' + i + '|1" aria-pressed="' + (ans[i] === 1) + '">نعم</button><button type="button" data-q="' + i + '|0" aria-pressed="' + (ans[i] === 0) + '">ليس بعد</button></span></div>'; });
+    x += '<p class="q sm">وهل لاحظتم أيا من هذه</p><div class="opts">' + RED.map(function (r, i) { return '<label><input type="checkbox" data-r="' + i + '"' + (reds[i] ? ' checked' : '') + '><span>' + r + '</span></label>'; }).join('') + '</div>';
+    var answered = Object.keys(ans).length === band.q.length;
+    x += '<div id="res">' + (answered ? result() : '<p class="mute">أجيبوا عن الأسئلة الأربعة لتظهر النتيجة</p>') + '</div>';
+    c.innerHTML = x;
+    $('#chg', c).onclick = function () { band = null; drawChk(); };
+    $$('[data-q]', c).forEach(function (b) { b.onclick = function () { var p = b.dataset.q.split('|'); ans[+p[0]] = +p[1]; drawChk(); }; });
+    $$('[data-r]', c).forEach(function (b) { b.onchange = function () { reds[+b.dataset.r] = b.checked; drawChk(); }; });
+    var rb = $('#resbook', c); if (rb) rb.onclick = function () { var cc = band.id === 'f' ? 'r' : 'lang'; var r = $('input[name=c][value=' + cc + ']'); if (r) r.checked = true; };
+  }
+  function result() {
+    var no = Object.keys(ans).filter(function (k) { return ans[k] === 0; }).length, red = Object.keys(reds).some(function (k) { return reds[k]; });
+    var lvl = red || no >= 2 ? 'r' : no === 1 ? 'a' : 'g';
+    var t = { r: ['يستحق تقييما قريبا', 'ما وصفتموه يستحق أن يراه أخصائي في أقرب وقت · البدء المبكر يفرق كثيرا · وهذا لا يعني أن هناك مشكلة كبيرة بالضرورة'], a: ['راقبوا وابدؤوا بالبيت', 'نقطة واحدة لم تظهر بعد · ابدؤوا بالخطوات أدناه وأعيدوا الفحص بعد شهر · وإذا بقي القلق فالتقييم يطمئنكم'], g: ['يبدو مطمئنا لعمره', 'ما وصفتموه في حدود المتوقع لعمره · استمروا في الحديث واللعب معه يوميا'] }[lvl];
+    var tips = band.id === 'f' ? ['قولوا الكلمة صحيحة بعده دون طلب التكرار', 'عشر دقائق يومية أفضل من ساعة في الأسبوع', 'لا تكملوا الجملة عنه وامنحوه وقته'] : ['صفوا ما يفعله بكلمات قصيرة وهو يلعب · ماء · كرة · طاحت', 'انتظروا خمس ثوان بعد سؤاله قبل أن تجيبوا عنه', 'استبدلوا نصف ساعة شاشة بكتاب صور تتكلمون عنه معا'];
+    var r = '<div class="res ' + lvl + '"><b>' + t[0] + '</b><p>' + t[1] + '</p><p class="tt">هذا الأسبوع</p><ul>' + tips.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    if (reds[1] || band.id !== 'f') r += '<p class="ear">' + ic('ear', 16) + ' إذا لم يفحص سمعه من قبل فهو أول خطوة قبل أي خطة للكلام</p>';
+    r += (lvl !== 'g' ? '<a class="b p" id="resbook" href="#book">احجز تقييما أوليا خلال 72 ساعة</a>' : '<a class="b" href="#sounds">تعرفوا على الحروف</a>') + '<p class="mute sm">الفحص السريع ليس تشخيصا · مبني على مراحل النمو المنشورة من مراكز مكافحة الأمراض الأمريكية 2022</p></div>';
+    return r;
+  }
+  drawChk();
+  $$('[data-c]').forEach(function (a) { a.addEventListener('click', function () { var r = $('input[name=c][value=' + a.dataset.c + ']'); if (r) r.checked = true; }); });
+
+  /* booking → joins the centre waitlist (same browser store) */
+  $('#bk').onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, fd = new FormData(f);
+    var nm = (fd.get('n') || '').trim(), ag = (fd.get('a') || '').trim(), ph = (fd.get('p') || '').replace(/\D/g, '');
+    if (!nm || !ag || ph.length < 9) { $('#bkr').innerHTML = '<p class="err">نحتاج الاسم والعمر ورقم جوال صحيح</p>'; return; }
+    var num = parseInt(ag.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }), 10) || 36;
+    var months = /سن|عام/.test(ag) || num < 15 ? num * 12 : num;
+    if (fd.get('who') === 'adult' && months < 216) months = 240;
+    var id = 'W-' + (900 + db.wait.length);
+    var w = { id: id, name: nm, age: months, concern: fd.get('c'), since: Date.now(), src: 'موقع المركز', mode: fd.get('m'), district: fd.get('d') || '', flag: (fd.get('c') === 'lang' || fd.get('c') === 'aut') && months <= 36 ? 'red' : 'amber', hearing: fd.get('h') === '1', ins: fd.get('i'), phone: ph, step: 'home' };
+    db.wait.push(w); db.outbox.unshift({ t: Date.now(), to: 'أهل ' + nm, txt: 'وصل طلبكم · نتواصل خلال ساعات العمل لموعد التقييم الأولي · وهذا تمرين البيت من اليوم', kind: 'واتساب' }); M.save(db);
+    var pos = db.wait.filter(function (x) { return x.step !== 'booked'; }).sort(function (a, b) { return M.prio(b) - M.prio(a); }).indexOf(w) + 1;
+    $('#bkr').innerHTML = '<div class="res g"><b>وصل طلبكم · رقمه ' + id + '</b><p>نتواصل معكم خلال ساعات العمل لموعد التقييم الأولي خلال 72 ساعة · ترتيبكم في الأولوية الآن ' + pos + '</p><p>لا تنتظروا الموعد لتبدؤوا · هذا تمرين البيت لطفلكم من اليوم</p><a class="b p" href="/home/?t=' + TID + '&c=' + id + '">افتح تمرين البيت</a>' + (w.hearing ? '' : '<p class="ear">' + ic('ear', 16) + ' سنرتب معكم فحص السمع أولا</p>') + '</div>';
+    f.querySelector('button[type=submit]').disabled = true;
+  };
+  /* portal */
+  $('#pt').onsubmit = function (e) {
+    e.preventDefault(); var c = (new FormData(e.target).get('c') || '').trim().toUpperCase() || 'B-1041';
+    var k = db.cases.filter(function (x) { return x.id === c; })[0];
+    if (!k) { $('#ptr').innerHTML = '<p class="err">لم نجد هذا الرمز · جربوا B-1041</p>'; return; }
+    var L = k.concern === 'lang' || k.concern === 'aut' ? S.langLadder : S.ladder;
+    var x = '<div class="portal"><div class="ph"><b>' + esc(k.name) + '</b><span>' + esc(S.concerns[k.concern].n) + ' · ' + k.done + ' من ' + k.total + ' جلسة</span></div>';
+    k.goals.forEach(function (g) { x += '<div class="gl"><p>' + esc(g.t) + '</p><ol class="lad">' + L.map(function (s, i) { return '<li class="' + (i < g.lv ? 'dn' : i === g.lv ? 'on' : '') + '">' + s + '</li>'; }).join('') + '</ol></div>'; });
+    x += '<div class="pr"><span>تمرين البيت هذا الأسبوع <b>' + k.adh + '٪</b></span><span>سلسلة <b>' + k.streak + '</b> أيام</span></div><a class="b p" href="/home/?t=' + TID + '&c=' + k.id + '">تمرين اليوم</a></div>';
+    $('#ptr').innerHTML = x;
+  };
+})();
+</script>
+</body>
+</html>

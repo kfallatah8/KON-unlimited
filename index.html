@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04262a">
+<title>بيان كُن · منظومة مراكز النطق والتخاطب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#04262a;--deep:#021a1d;--ink:#eef7f3;--dim:#c6ddd8;--faint:#86aaa3;--aq:#7fe0d2;--gold:#dcc694;--line:rgb(238 247 243 / .13);--line2:rgb(238 247 243 / .24);--w:1180px;--pad:clamp(20px,5vw,56px);--e:cubic-bezier(.2,.7,.15,1)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--deep)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;background:var(--bg)}
+a{color:inherit}
+.room{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(80rem 54rem at 86% -16%,rgb(18 165 150 / .28),transparent 64%),radial-gradient(64rem 52rem at -14% 40%,rgb(11 96 92 / .32),transparent 62%),linear-gradient(180deg,transparent 40%,rgb(1 13 15 / .6)),var(--bg)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(var(--pad),calc((100vw - var(--w))/2));background:rgb(3 30 33 / .76);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.lock{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
+.lock b{font-size:24px;font-weight:600;line-height:1}
+.lock span{font-size:14px;color:var(--dim)}
+.menu{display:flex;align-items:center;gap:22px;font-size:14.5px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{text-decoration:none;color:var(--dim);white-space:nowrap}
+.menu a:hover{color:var(--ink)}
+.menu .pill{color:var(--ink);border:1px solid var(--line2);padding:5px 16px;border-radius:99px}
+main{overflow:clip}
+.sec{max-width:var(--w);margin:0 auto;padding:clamp(90px,13vh,140px) var(--pad) 0}
+.hero{max-width:var(--w);margin:0 auto;padding:clamp(80px,14vh,150px) var(--pad) 0}
+h1{font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(38px,6vw,78px);line-height:1.17;letter-spacing:-.015em;max-width:16ch;text-wrap:balance}
+h2{font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(29px,3.8vw,48px);line-height:1.27;max-width:22ch;text-wrap:balance}
+h3{font-size:18.5px;font-weight:500}
+.lede{color:var(--dim);font-size:clamp(17px,1.5vw,20px);max-width:56ch;margin-top:20px}
+.k{color:var(--gold)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 24px;border-radius:12px;border:1px solid var(--line2);text-decoration:none;font-size:16px;font-weight:500;transition:background .25s}
+.btn:hover{background:rgb(238 247 243 / .06)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover{background:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--aq);outline-offset:3px}
+.demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:70px;border-top:1px solid var(--line)}
+.demos a{padding:22px 0 22px 22px;text-decoration:none;border-bottom:1px solid var(--line)}
+.demos a b{display:block;font-weight:500;font-size:17px}
+.demos a span{color:var(--faint);font-size:14.5px}
+.demos a:hover b{color:var(--aq)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 50px;margin-top:46px}
+.facts div{padding:26px 0;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(34px,3.6vw,46px);line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.facts p{color:var(--dim);font-size:15.5px;margin-top:8px}
+.facts small{display:block;color:var(--faint);font-size:12.5px;margin-top:4px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:44px}
+.three h3{padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.three ul{list-style:none}
+.three li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15.5px}
+.three li b{color:var(--ink);font-weight:500;display:block}
+.gaps{margin-top:44px;border-top:1px solid var(--line)}
+.gap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:30px;padding:22px 0;border-bottom:1px solid var(--line)}
+.gap b{font-weight:500;font-size:17px}
+.gap p{color:var(--dim);font-size:15px}
+.gap .c{color:#f0b7a4}
+.gap .f{color:var(--aq)}
+.gaphd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:30px;padding:0 0 10px;color:var(--faint);font-size:13px;margin-top:40px}
+.eco{margin-top:50px}
+.eco svg{width:100%;height:auto;display:block}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;margin-top:30px}
+.faces div{padding:20px 0;border-top:1px solid var(--line)}
+.faces p{color:var(--dim);font-size:14.5px;margin-top:6px}
+.faces a{display:inline-block;margin-top:10px;font-size:14px;color:var(--aq);text-decoration:none}
+.radar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:46px;align-items:start}
+.sig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.sig b{font-weight:500}
+.sig p{color:var(--dim);font-size:14.5px}
+.sig em{font-style:normal;color:var(--gold);font-variant-numeric:tabular-nums;font-size:15px}
+.calm{border:1px solid var(--line2);border-radius:18px;padding:26px}
+.calm ol{padding-inline-start:20px;color:var(--dim);display:grid;gap:10px;margin-top:12px;font-size:15.5px}
+.parties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:40px}
+.parties div{padding:22px 0;border-top:1px solid var(--line)}
+.parties p{color:var(--dim);font-size:15px;margin-top:6px}
+.rules{margin-top:40px;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rule p{color:var(--dim);font-size:15px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:44px;align-items:start}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--dim)}
+.calc label output{color:var(--ink);font-variant-numeric:tabular-nums}
+.calc input[type=range]{grid-column:1/-1;width:100%;accent-color:#7fe0d2}
+.res div{padding:16px 0;border-bottom:1px solid var(--line)}
+.res b{display:block;font-family:"Readex Pro",sans-serif;font-weight:300;font-size:40px;color:var(--gold);line-height:1.2;font-variant-numeric:tabular-nums}
+.res span{color:var(--dim);font-size:15px}
+.res small{display:block;color:var(--faint);font-size:12.5px;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;margin-top:40px}
+.steps div{padding:22px 0;border-top:1px solid var(--line2)}
+.steps em{font-style:normal;color:var(--gold);font-size:14px}
+.steps p{color:var(--dim);font-size:15px;margin-top:6px}
+.src{margin-top:30px;color:var(--faint);font-size:13.5px;display:grid;gap:6px}
+.src a{color:var(--dim)}
+.end{max-width:var(--w);margin:0 auto;padding:clamp(100px,15vh,160px) var(--pad) 90px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+  .menu a:not(.pill){display:none}
+  .demos{grid-template-columns:1fr 1fr}.facts,.three,.parties{grid-template-columns:1fr}
+  .gap,.gaphd{grid-template-columns:1fr;gap:6px}.gaphd{display:none}
+  .faces{grid-template-columns:1fr}.radar,.calc,.rule{grid-template-columns:1fr;gap:30px}.rule{gap:4px}
+  .steps{grid-template-columns:1fr 1fr}
+}
+
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:44px}
+.qs div{padding:22px 0;border-top:1px solid var(--line)}
+.qs h3 em{font-style:normal;color:var(--gold);font-size:13px;margin-inline-start:8px;font-weight:400}
+.qs ul{list-style:none;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.qs li{font-size:13.5px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:2px 11px}
+.qs p{color:var(--ink);font-size:15px;margin-top:12px}
+.mind{margin-top:44px;border-top:1px solid var(--line)}
+.mind div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:30px;padding:20px 0;border-bottom:1px solid var(--line)}
+.mind b{font-weight:500}.mind p{color:var(--dim);font-size:15px}.mind .f{color:var(--aq)}
+.ladder{display:flex;gap:0;margin-top:40px;border-top:1px solid var(--line2)}
+.ladder div{flex:1;padding:18px 12px 18px 0;border-left:1px solid var(--line)}
+.ladder div:last-child{border-left:0}
+.ladder em{font-style:normal;color:var(--gold);font-size:13px}
+.ladder b{display:block;font-weight:500;margin-top:4px}
+.ladder p{color:var(--dim);font-size:14px}
+.open{margin-top:40px;border-top:1px solid var(--line)}
+.open div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:30px;padding:18px 0;border-bottom:1px solid var(--line)}
+.open p{color:var(--dim);font-size:15px}
+@media (max-width:900px){.qs{grid-template-columns:1fr}.mind div,.open div{grid-template-columns:1fr;gap:4px}.ladder{flex-direction:column}.ladder div{border-left:0;border-bottom:1px solid var(--line);padding:14px 0}}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+<header class="bar">
+  <a class="lock" href="#top"><b>بيان</b><span>من كُن</span></a>
+  <nav class="menu" aria-label="أقسام الصفحة">
+    <a href="#market">السوق</a><a href="#search">ما يكتبه الأهل</a><a href="#gaps">الفجوات</a><a href="#eco">المنظومة</a><a href="#mind">النفس</a><a href="#value">القيمة</a><a href="#rules">الضوابط</a>
+    <a class="pill" href="#start">كيف نبدأ</a>
+  </nav>
+</header>
+<main id="top">
+
+<section class="hero rv">
+  <p class="k">منظومة تشغيل كاملة لمراكز النطق والتخاطب · تعمل من أول يوم</p>
+  <h1>كل شهر يفرق في كلام الطفل <span class="k">والانتظار أكبر خسارة</span></h1>
+  <p class="lede">الأهل يبحثون اليوم وهم قلقين · والمركز عنده قائمة انتظار طويلة وأخصائيين قليلين<br>بيان يحول الانتظار إلى بداية فورية في البيت · ويحول القائمة إلى جلسات · ويجعل تقدم الطفل شيئا يراه أهله كل أسبوع</p>
+  <div class="acts">
+    <a class="btn p" href="/app/?t=nada">افتح تطبيق المركز</a>
+    <a class="btn" href="/site/?t=nada">موقع الأهل</a>
+  </div>
+  <nav class="demos" aria-label="أجزاء المنظومة">
+    <a href="/app/?t=nada"><b>تطبيق المركز</b><span>الانتظار والجدول والحالات والشبكة</span></a>
+    <a href="/site/?t=nada"><b>موقع الأهل</b><span>فحص سريع وحجز في المركز أو البيت أو عن بعد</span></a>
+    <a href="/home/?c=B-1041"><b>تمرين البيت</b><span>عشر دقائق يوميا مع الطفل بصوته</span></a>
+    <a href="/site/?t=nada#check"><b>الفحص السريع</b><span>ثلاث دقائق حسب عمر الطفل</span></a>
+  </nav>
+</section>
+
+<section class="sec rv" id="market">
+  <p class="k">السوق كما هو</p>
+  <h2>طلب كبير يكبر كل سنة · وأيد قليلة تخدمه</h2>
+  <div class="facts">
+    <div><b>أقل من 1,500</b><p>أخصائي نطق مرخص في مملكة يتجاوز سكانها 36 مليون</p><small>تقدير منشور غير رسمي · يتحقق من سجل الهيئة</small></div>
+    <div><b>29 من 196</b><p>مستشفى حكومي رئيسي فقط فيه خدمة نطق ولغة · و70٪ من أخصائييها في مدينة الرياض</p><small>مسح منشور محكم · المستشفيات الحكومية فقط</small></div>
+    <div><b>45.5٪</b><p>من 617 أسرة قالت إن طفلها دون السابعة قد يكون متأخرا في الكلام</p><small>Cureus 2023 · تقدير الأهل وليس تشخيصا</small></div>
+    <div><b>2.8 ضعف</b><p>احتمال التأخر عند الطفل الذي يشاهد الشاشة أكثر من ثلاث ساعات يوميا</p><small>نفس الدراسة · ومع تاريخ عائلي 4.7 ضعف</small></div>
+    <div><b>9 من 115</b><p>مركز نطق على خرائط قوقل في خمس مدن يتيح حجزا إلكترونيا · ونصفها فقط له موقع خاص</p><small>قراءة كُن للخرائط 26 ديسمبر 2026</small></div>
+    <div><b>15,000 ريال</b><p>سقف تغطية حالات التوحد في الوثيقة الموحدة للتأمين الصحي حسب تعميم المجلس</p><small>منشور صحفي · يتحقق من جدول المنافع</small></div>
+  </div>
+  <div class="three">
+    <div><h3>ما تغير</h3><ul>
+      <li><b>الجلسات عن بعد نظامية</b>أخصائي النطق المرخص يمارس العلاج عن بعد بشرط الفيديو ونفس معايير العيادة</li>
+      <li><b>الوعي أعلى</b>الأمهات يبحثن عن العمر بالشهر وعن الحرف بالاسم وعن تجارب غيرهن</li>
+      <li><b>الشاشات في كل بيت</b>جيل كامل بدأ الجهاز قبل الكلام</li>
+    </ul></div>
+    <div><h3>ما لم يتغير</h3><ul>
+      <li><b>الانتظار</b>المراكز المعروفة ممتلئة والأسر تنتظر أسابيع دون أي خطوة</li>
+      <li><b>الخدمة جانبية</b>أغلب المراكز تأهيل وعلاج طبيعي والنطق قسم صغير داخلها</li>
+      <li><b>الأهل خارج الجلسة</b>45 دقيقة في الأسبوع مقابل 100 ساعة يقضيها الطفل في البيت</li>
+    </ul></div>
+    <div><h3>ما يعنيه ذلك</h3><ul>
+      <li><b>الوقت هو المنتج</b>من يختصر أول أسبوعين يكسب ثقة الأسرة كاملة</li>
+      <li><b>الأخصائي عملة نادرة</b>كل ساعة فارغة عنده خسارة لا تعود</li>
+      <li><b>البيت نصف العلاج</b>من يدرب الأهل يضاعف أثر الجلسة دون أخصائي إضافي</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec rv" id="search">
+  <p class="k">ما يكتبه الأهل في قوقل</p>
+  <h2>1,182 عبارة بحث حقيقية · تقول ماذا يقلقهم وبأي ترتيب</h2>
+  <p class="lede">سحبنا ما يقترحه قوقل في السعودية بعد 520 بداية بحث عن النطق والكلام والتأتأة واللثغة · هذه ليست أحجام بحث بل الكلمات التي يكتبها الناس فعلا</p>
+  <div class="qs">
+    <div><h3>العمر بالشهر<em>أكبر مجموعة</em></h3><ul><li>تأخر الكلام عند الأطفال سنتين</li><li>طفل عمره سنتين ونص</li><li>تاخر النطق عمر سنة ونص</li><li>تأخر الكلام 4 سنوات</li></ul><p>الأم تريد أن تعرف هل طفلها طبيعي لعمره الآن · لذلك يبدأ بيان بفحص حسب العمر بالشهر</p></div>
+    <div><h3>الحرف بالاسم</h3><ul><li>علاج نطق حرف الراء</li><li>السين والصاد والزاي</li><li>حرف القاف والكاف</li><li>بنتي تنطق السين ثاء</li></ul><p>طلب محدد وسريع الحل · مدخل ممتاز لجلسات قصيرة عن بعد للأطفال والكبار</p></div>
+    <div><h3>التأتأة</h3><ul><li>التأتأة المفاجئة عند الأطفال</li><li>التأتأة بعد الصدمة</li><li>التأتأة عند الكبار</li><li>اسباب رجوع التأتأة</li></ul><p>خوف وخجل · والكبار يبحثون بصمت قبل مقابلة أو زواج · يحتاجون خصوصية عن بعد</p></div>
+    <div><h3>البيت وعن بعد</h3><ul><li>اخصائية تخاطب منزلية</li><li>تخاطب اون لاين</li><li>تدريبات تخاطب منزليه</li><li>جدول جلسات تخاطب</li></ul><p>الأسرة تريد العلاج يأتي إليها · وتريد ما تفعله بين الجلسات</p></div>
+    <div><h3>تجارب الأمهات</h3><ul><li>تجارب الأمهات مع تأخر النطق</li><li>تجاربكم مع تأخر النطق</li><li>افضل اخصائي تخاطب في جده</li></ul><p>الثقة تأتي من أم مثلها · لذلك التقييم في بيان يكتب بعد اكتمال خطة لا بعد زيارة</p></div>
+    <div><h3>الحل السريع<em>منطقة خطر</em></h3><ul><li>علاج نطق الأطفال بالأعشاب</li><li>افضل دواء لتاخر النطق</li><li>برامج تخاطب مجانا</li><li>برنامج تخاطب pdf</li></ul><p>يأس أو ضيق ميزانية · نقابله بمحتوى صادق مجاني يكسب الثقة بدل أن يخسرها لصاحب الوعود</p></div>
+  </div>
+</section>
+
+<section class="sec rv" id="gaps">
+  <p class="k">الفجوات</p>
+  <h2>أين يضيع الطفل والأسرة والمركز</h2>
+  <div class="gaphd"><span>الفجوة</span><span>ما يحدث بسببها</span><span>ما يفعله بيان</span></div>
+  <div class="gaps">
+    <div class="gap"><b>قائمة انتظار صامتة</b><p class="c">الأسرة تنتظر أسابيع بلا خطوة · تمل وتذهب لأول مكان يرد · والمركز يخسرها بعد أن دفع ثمن الإعلان</p><p class="f">تقييم أولي عن بعد خلال 72 ساعة · وبرنامج بيت يبدأ في نفس اليوم · ومكان في القائمة واضح برقم وموعد متوقع</p></div>
+    <div class="gap"><b>موعد يلغى ولا يملأ</b><p class="c">ساعة أخصائي فارغة وأسرة تنتظر في نفس اللحظة</p><p class="f">عند أي إلغاء يعرض الموعد آليا على أنسب أسرة في القائمة برسالة واتساب ويثبت لمن يرد أولا</p></div>
+    <div class="gap"><b>السمع يفحص متأخرا</b><p class="c">أشهر من جلسات نطق لطفل مشكلته في السمع</p><p class="f">الفحص السريع يسأل عن السمع أولا · ويحول للفحص قبل أي خطة · وشريك سمعيات في الشبكة</p></div>
+    <div class="gap"><b>التقدم لا يرى</b><p class="c">الأب يسأل بعد شهرين ماذا تغير · ولا يجد جوابا مكتوبا فيوقف الجلسات</p><p class="f">سلم التقدم لكل صوت وهدف · وتقرير شهري بلغة الأهل · ومقطع صوت قبل وبعد</p></div>
+    <div class="gap"><b>البيت خارج العلاج</b><p class="c">الطفل يتقدم في الجلسة وينسى في البيت</p><p class="f">تمرين البيت عشر دقائق يوميا بصوت الطفل · يراه الأخصائي ويعدل عليه</p></div>
+    <div class="gap"><b>المدرسة والحضانة لا تعرف</b><p class="c">المعلمة تصحح الطفل أمام زملائه فيزيد خوفه ويسكت</p><p class="f">ورقة للمعلمة بثلاث خطوات مع رابط تمارين صفية · بإذن الأهل</p></div>
+    <div class="gap"><b>أخصائي واحد لكل شيء</b><p class="c">مركز صغير يرد الحالات الصعبة أو يقبلها بلا خبرة</p><p class="f">شبكة أخصائيين مرخصين بتخصصات محددة · التأتأة والبلع والتوحد والكبار · يأخذ المركز ساعات منهم عند الحاجة</p></div>
+    <div class="gap"><b>زيارة البيت بلا نظام</b><p class="c">مواعيد متضاربة وطرق طويلة وأمان غير واضح للأخصائية</p><p class="f">جدول زيارات بالأحياء · أخصائيات للزيارات النسائية · تسجيل وصول ومغادرة</p></div>
+    <div class="gap"><b>التأمين لغز</b><p class="c">الأسرة تدفع وهي لا تعلم أن جزءا قد يغطى · والمركز يتأخر في المطالبات</p><p class="f">سؤال التغطية عند الحجز · وملف مطالبة جاهز بالتقييم والخطة والحضور</p></div>
+    <div class="gap"><b>تقييمات قليلة لا تقول شيئا</b><p class="c">خمس نجوم من عشرة أشخاص لا تطمئن أحدا</p><p class="f">رسالة تقييم عند اكتمال كل هدف · فتأتي التقييمات من نتائج لا من مجاملة</p></div>
+  </div>
+</section>
+
+<section class="sec rv" id="eco">
+  <p class="k">المنظومة</p>
+  <h2>المركز في الوسط · وكل من حول الطفل متصل به</h2>
+  <div class="eco" aria-label="خريطة المنظومة">
+<svg viewBox="0 0 1000 560" role="img" aria-label="المركز في الوسط تحيط به الأسرة والطفل والأخصائيون والسمعيات والمدرسة والتأمين والجامعات وطبيب الأطفال">
+<defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fe0d2" stop-opacity=".22"/><stop offset="1" stop-color="#7fe0d2" stop-opacity="0"/></radialGradient></defs>
+<circle cx="500" cy="280" r="250" fill="url(#g)"/>
+<g stroke="rgb(238 247 243 / .22)" stroke-width="1" fill="none">
+<path d="M500 280 L500 70"/><path d="M500 280 L790 130"/><path d="M500 280 L860 300"/><path d="M500 280 L760 470"/><path d="M500 280 L500 500"/><path d="M500 280 L240 470"/><path d="M500 280 L140 300"/><path d="M500 280 L210 130"/>
+</g>
+<g stroke="#dcc694" stroke-opacity=".5" stroke-dasharray="3 5" fill="none"><path d="M500 70 Q680 70 790 130"/><path d="M210 130 Q330 70 500 70"/><path d="M240 470 Q370 520 500 500"/></g>
+<circle cx="500" cy="280" r="74" fill="#063237" stroke="#7fe0d2" stroke-opacity=".6"/>
+<text x="500" y="272" text-anchor="middle" fill="#eef7f3" font-size="26" font-family="Readex Pro">المركز</text>
+<text x="500" y="302" text-anchor="middle" fill="#86aaa3" font-size="14">تطبيق بيان</text>
+<g font-family="IBM Plex Sans Arabic" text-anchor="middle">
+<g><circle cx="500" cy="70" r="46" fill="#04262a" stroke="#dcc694"/><text x="500" y="66" fill="#eef7f3" font-size="17">الطفل</text><text x="500" y="86" fill="#86aaa3" font-size="12">تمرين البيت</text></g>
+<g><circle cx="790" cy="130" r="46" fill="#04262a" stroke="#dcc694"/><text x="790" y="126" fill="#eef7f3" font-size="17">الأهل</text><text x="790" y="146" fill="#86aaa3" font-size="12">موقع وبوابة</text></g>
+<g><circle cx="860" cy="300" r="46" fill="#04262a" stroke="rgb(238 247 243 / .35)"/><text x="860" y="296" fill="#eef7f3" font-size="15">شبكة</text><text x="860" y="316" fill="#86aaa3" font-size="12">أخصائيين مرخصين</text></g>
+<g><circle cx="760" cy="470" r="46" fill="#04262a" stroke="rgb(238 247 243 / .35)"/><text x="760" y="466" fill="#eef7f3" font-size="15">السمعيات</text><text x="760" y="486" fill="#86aaa3" font-size="12">فحص أولا</text></g>
+<g><circle cx="500" cy="500" r="46" fill="#04262a" stroke="#dcc694"/><text x="500" y="496" fill="#eef7f3" font-size="15">المدرسة</text><text x="500" y="516" fill="#86aaa3" font-size="12">والحضانة</text></g>
+<g><circle cx="240" cy="470" r="46" fill="#04262a" stroke="rgb(238 247 243 / .35)"/><text x="240" y="466" fill="#eef7f3" font-size="15">التأمين</text><text x="240" y="486" fill="#86aaa3" font-size="12">وجهات العمل</text></g>
+<g><circle cx="140" cy="300" r="46" fill="#04262a" stroke="rgb(238 247 243 / .35)"/><text x="140" y="296" fill="#eef7f3" font-size="15">الجامعات</text><text x="140" y="316" fill="#86aaa3" font-size="12">امتياز بإشراف</text></g>
+<g><circle cx="210" cy="130" r="46" fill="#04262a" stroke="rgb(238 247 243 / .35)"/><text x="210" y="126" fill="#eef7f3" font-size="15">طبيب الأطفال</text><text x="210" y="146" fill="#86aaa3" font-size="12">إحالة ومتابعة</text></g>
+</g></svg>
+  </div>
+  <div class="faces">
+    <div><h3>تطبيق المركز</h3><p>قائمة انتظار ذكية · جدول الغرف والبيوت وعن بعد · الحالات وأهدافها · الشبكة · التأمين · المؤشرات</p><a href="/app/?t=nada">افتح</a></div>
+    <div><h3>موقع الأهل</h3><p>باسم المركز وهويته · فحص سريع بالعمر · دليل الحروف · حجز بثلاث طرق · بوابة الأسرة</p><a href="/site/?t=nada">افتح</a></div>
+    <div><h3>تمرين البيت</h3><p>كلمات الطفل لصوته المستهدف · الأم تسمع وتختار · نجوم وسلسلة أيام · يصل للأخصائي</p><a href="/home/?c=B-1041">افتح</a></div>
+    <div><h3>الشبكة</h3><p>أخصائيون موثقة رخصهم · ساعات متاحة تشاركها المراكز · تخصصات نادرة عند الطلب</p><a href="/app/?t=nada#net">افتح</a></div>
+    <div><h3>الجسور</h3><p>ورقة المعلمة · إحالة طبيب الأطفال · ملف التأمين · كلها تخرج من نفس الحالة</p><a href="/app/?t=nada#bridges">افتح</a></div>
+  </div>
+</section>
+
+<section class="sec rv" id="mind">
+  <p class="k">طبقة النفس</p>
+  <h2>القلق هو أول ما يدخل المركز · فنصمم له قبل أي شيء</h2>
+  <div class="mind">
+    <div><b>القلق</b><p>كل شهر يفرق · والأم تقارن طفلها بابن أختها كل يوم</p><p class="f">جواب في ثلاث دقائق وخطوة لهذا الأسبوع · لا نترك أسرة بلا شيء تفعله</p></div>
+    <div><b>الذنب</b><p>الشاشة · العمل · لغة ثانية في البيت</p><p class="f">لغة لا تلوم · نحول السبب إلى خطة صغيرة · وقت الشاشة يصبح وقت كلام مشترك</p></div>
+    <div><b>كلام العائلة</b><p>أبوه تأخر وتكلم فجأة · لا تستعجلي</p><p class="f">الفحص يعطي الأم رأيا مكتوبا تشاركه مع العائلة بثقة</p></div>
+    <div><b>التعب</b><p>طرق ومواعيد وأطفال آخرون في البيت</p><p class="f">جلسة في البيت أو عن بعد · وتمرين عشر دقائق لا ساعة</p></div>
+    <div><b>الشك</b><p>هل نتقدم فعلا أم ندفع فقط</p><p class="f">سلم تقدم مرئي ومقطع قبل وبعد · فيرى الأهل الفرق بأنفسهم</p></div>
+    <div><b>الطفل نفسه</b><p>الخجل من التصحيح والخوف من الخطأ</p><p class="f">التمرين لعب بلا كلمة خطأ · نقول قريب ونحاول مرة ثانية · ونحتفل بالمحاولة</p></div>
+  </div>
+  <div class="ladder" aria-label="سلم التقدم للصوت">
+    <div><em>1</em><b>الصوت وحده</b><p>ر</p></div>
+    <div><em>2</em><b>المقطع</b><p>را رو ري</p></div>
+    <div><em>3</em><b>الكلمة</b><p>رمان · قمر</p></div>
+    <div><em>4</em><b>الجملة</b><p>أكلت رمانة حمراء</p></div>
+    <div><em>5</em><b>الحديث</b><p>في البيت والمدرسة بلا تذكير</p></div>
+  </div>
+</section>
+
+<section class="sec rv" id="value">
+  <p class="k">القيمة لكل طرف</p>
+  <h2>إذا ربح الطفل ربح الجميع</h2>
+  <div class="parties">
+    <div><h3>الطفل</h3><p>يبدأ أسرع · يتمرن كل يوم بطريقة يحبها · ويصل إلى الحديث الطبيعي قبل أن يبدأ الخجل</p></div>
+    <div><h3>الأهل</h3><p>خطوة فورية بدل الانتظار · جلسة حيث يناسبهم · ويرون التقدم مكتوبا ومسموعا</p></div>
+    <div><h3>الأخصائي</h3><p>جدول ممتلئ بلا فراغ · أهل متعاونون · ساعات إضافية من الشبكة · وتوثيق أسرع</p></div>
+    <div><h3>المركز</h3><p>قائمة الانتظار تتحول إلى جلسات · إلغاء أقل · أسر تبقى حتى نهاية الخطة · وسمعة تبنيها النتائج</p></div>
+    <div><h3>المدرسة والطبيب</h3><p>جهة واحدة واضحة يحيلون لها · ويصلهم ما يحتاجون بإذن الأهل</p></div>
+    <div><h3>التأمين وجهات العمل</h3><p>علاج مبكر أقل كلفة من علاج متأخر · وملفات مطالبة كاملة</p></div>
+  </div>
+</section>
+
+<section class="sec rv">
+  <p class="k">احسبها لمركزك</p>
+  <h2>كم يعود من قائمة الانتظار</h2>
+  <div class="calc">
+    <div>
+      <label>أسر في قائمة الانتظار الآن<output id="o1"></output><input id="r1" type="range" min="10" max="300" value="80"></label>
+      <label>نسبة من يذهب لمركز آخر أثناء الانتظار<output id="o2"></output><input id="r2" type="range" min="10" max="80" value="40"></label>
+      <label>جلسات الخطة المتوسطة لكل طفل<output id="o3"></output><input id="r3" type="range" min="8" max="60" value="24"></label>
+      <label>قيمة الجلسة عندكم بالريال<output id="o4"></output><input id="r4" type="range" min="100" max="600" step="10" value="250"></label>
+      <label>كم من المتسربين يبقى مع بيان<output id="o5"></output><input id="r5" type="range" min="10" max="80" value="50"></label>
+    </div>
+    <div class="res">
+      <div><b id="x1">0</b><span>أسرة تبقى معكم بدل أن تذهب</span></div>
+      <div><b id="x2">0</b><span>جلسة تعود إلى جدولكم</span></div>
+      <div><b id="x3">0</b><span>ريال قيمة تقريبية لهذه الجلسات</span></div>
+      <small>أرقام تقريبية من مدخلاتكم أنتم · ليست وعدا · تقاس فعليا من أول شهر في لوحة المؤشرات</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv" id="rules">
+  <p class="k">الضوابط</p>
+  <h2>ما نلتزم به في كل جزء</h2>
+  <div class="rules">
+    <div class="rule"><b>الفحص السريع ليس تشخيصا</b><p>يرتب الأولوية ويوجه للخطوة التالية · والتشخيص لأخصائي مرخص فقط</p></div>
+    <div class="rule"><b>أخصائيون مرخصون فقط</b><p>رقم التصنيف والمزاولة من الهيئة السعودية للتخصصات الصحية وتاريخ انتهائه ظاهر للمركز · وتنبيه قبل الانتهاء</p></div>
+    <div class="rule"><b>العلاج عن بعد بالفيديو</b><p>حسب قواعد الرعاية الصحية عن بعد · نفس معايير العيادة · والأخصائي خارج المملكة تحت إشراف أخصائي داخلها</p></div>
+    <div class="rule"><b>بيانات الطفل وصوته</b><p>موافقة الأهل لكل استخدام · التسجيلات تبقى داخل ملف الطفل · حسب نظام حماية البيانات الشخصية</p></div>
+    <div class="rule"><b>لا وعود علاجية</b><p>لا نقول علاج مضمون ولا مدة مؤكدة في أي إعلان أو صفحة · نعرض ما نقيسه فقط</p></div>
+    <div class="rule"><b>الزيارات المنزلية</b><p>أخصائية للأسر التي تطلب ذلك · ووجود أحد الوالدين في الجلسة · وتسجيل الوصول والمغادرة</p></div>
+  </div>
+</section>
+
+<section class="sec rv">
+  <p class="k">قراءة السوق</p>
+  <h2>115 مركزا على الخرائط في خمس مدن</h2>
+  <div class="radar">
+    <div>
+      <div class="sig"><div><b>الحجز الإلكتروني نادر</b><p>الأسرة تتصل وتنتظر الرد · ومن لا يرد يخسر</p></div><em>8٪</em></div>
+      <div class="sig"><div><b>نصفها بلا موقع خاص</b><p>انستقرام أو رابط واحد أو لا شيء</p></div><em>50٪</em></div>
+      <div class="sig"><div><b>النطق قسم جانبي</b><p>فقط 44 مصنفة أخصائي تخاطب · والباقي تأهيل وعلاج طبيعي وتعديل سلوك</p></div><em>38٪</em></div>
+      <div class="sig"><div><b>قوية فعلا</b><p>تقييم 4.6 أو أعلى مع 200 رأي أو أكثر</p></div><em>10</em></div>
+      <div class="sig"><div><b>زيارات منزلية معلنة</b><p>جهتان فقط في اسمهما رعاية منزلية</p></div><em>2</em></div>
+    </div>
+    <div class="calm">
+      <h3>من نبدأ معه</h3>
+      <ol>
+        <li>مراكز تخاطب متخصصة بتقييم عال وحجز هاتفي فقط · عندها الطلب وينقصها النظام</li>
+        <li>مراكز تأهيل كبيرة النطق فيها قسم صغير · بيان يكبر القسم دون توظيف كبير</li>
+        <li>أخصائيات مستقلات يعملن من البيت · الشبكة تعطيهن مركزا خلفهن</li>
+        <li>عيادات أطفال وسمعيات · نقطة الإحالة الأولى</li>
+      </ol>
+      <p style="color:var(--faint);font-size:13.5px;margin-top:14px">القائمة الكاملة بالأسماء والأرقام والقيمة لكل مركز ولأسره جاهزة لفريق كُن</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv" id="start">
+  <p class="k">كيف نبدأ</p>
+  <h2>أول 90 يوما مع أول مركز</h2>
+  <div class="steps">
+    <div><em>الأسبوع 1</em><h3>نقرأ المركز</h3><p>قائمة الانتظار الحالية · الجدول · الأخصائيون · مصادر الأسر</p></div>
+    <div><em>الأسبوع 2</em><h3>نشغل بيان</h3><p>الموقع بهوية المركز · نقل القائمة · الفحص السريع · رسائل واتساب</p></div>
+    <div><em>الشهر 1</em><h3>نفرغ الانتظار</h3><p>تقييم أولي عن بعد لكل أسرة · وبرنامج بيت لكل طفل · وملء الإلغاءات</p></div>
+    <div><em>الشهر 3</em><h3>نقيس</h3><p>أيام الانتظار · نسبة الملء · الالتزام بالتمرين · الأهداف المكتملة · رضا الأسر</p></div>
+  </div>
+</section>
+
+<section class="sec rv">
+  <p class="k">قرارات مفتوحة</p>
+  <h2>ما نحتاج رأيك فيه</h2>
+  <div class="open">
+    <div><b>الاسم</b><p>بيان مقترح · من علمه البيان · قصير ويفهمه الجميع</p></div>
+    <div><b>أول مركز</b><p>مركز متخصص في جدة بطلب عال وحجز هاتفي · أو مركز تأهيل كبير</p></div>
+    <div><b>الشبكة</b><p>هل تبدأ بأخصائيات مستقلات في جدة تحت مظلة مركز شريك</p></div>
+    <div><b>المراجعة الإكلينيكية</b><p>أخصائي نطق مرخص يراجع الفحص السريع وكلمات التمرين قبل أي استخدام حقيقي</p></div>
+    <div><b>البناء الفعلي</b><p>الاستضافة داخل المملكة · مزود واتساب · ربط التأمين</p></div>
+  </div>
+  <div class="src">
+    <span>المصادر</span>
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10710226/">Alzahrani et al. Prevalence and risk factors of speech delay in children under seven in Saudi Arabia · Cureus 2023</a>
+    <a href="https://informahealthcare.com/doi/abs/10.1080/17549507.2018.1428686">Survey of speech-language pathology services in Saudi governmental hospitals · International Journal of Speech-Language Pathology</a>
+    <a href="https://www.neelim.com/ar/professions/speech-therapists/saudi-arabia">Neelim · ترخيص أخصائيي النطق في السعودية 2026 (تقدير العدد غير رسمي)</a>
+    <a href="https://www.moh.gov.sa/en/Ministry/Rules/Documents/Legal-Regulations-for-Telehealth-Services.pdf">وزارة الصحة · الضوابط النظامية لخدمات الرعاية الصحية عن بعد</a>
+    <a href="https://dlapiperintelligence.com/telehealth/countries/saudi-arabia/02-regulation-of-telehealth.html">DLA Piper · Telehealth regulation in Saudi Arabia</a>
+    <a href="https://www.aleqtsad.org/?p=55662">مجلس الضمان الصحي · تغطية حالات التوحد في الوثيقة الموحدة (خبر صحفي)</a>
+    <a href="https://www.pubmed.gov/38222477/">Al Awaji et al. Parents' satisfaction with speech-language services for ASD children in Saudi Arabia · JMDH 2024</a>
+    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12907267/">Screen time and language development in Al Qatif · 2024</a>
+    <span>عبارات البحث من اقتراحات قوقل في السعودية وقراءة الخرائط من بيانات كُن · 26 ديسمبر 2026</span>
+  </div>
+</section>
+
+<section class="end rv">
+  <h2>بيان من كُن</h2>
+  <p class="lede">كل الأسماء والأرقام في التطبيق والموقع بيانات تجريبية لمركز خيالي</p>
+  <div class="acts"><a class="btn p" href="/app/?t=nada">ابدأ من تطبيق المركز</a><a class="btn" href="/home/?c=B-1041">جرب تمرين البيت</a></div>
+</section>
+</main>
+<script>
+(function(){
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(x){if(io)io.observe(x);else x.classList.add('in');});
+  function n(x){return Math.round(x).toLocaleString('en-US');}
+  function g(i){return +document.getElementById(i).value;}
+  function calc(){var w=g('r1'),lost=g('r2')/100,ses=g('r3'),val=g('r4'),keep=g('r5')/100;
+    var fam=w*lost*keep, s=fam*ses;
+    document.getElementById('o1').textContent=w;document.getElementById('o2').textContent=g('r2')+'٪';document.getElementById('o3').textContent=ses;document.getElementById('o4').textContent=n(val);document.getElementById('o5').textContent=g('r5')+'٪';
+    document.getElementById('x1').textContent=n(fam);document.getElementById('x2').textContent=n(s);document.getElementById('x3').textContent=n(s*val);}
+  ['r1','r2','r3','r4','r5'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);});calc();
+})();
+</script>
+</body>
+</html>
