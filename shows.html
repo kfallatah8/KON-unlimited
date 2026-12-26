@@ -59,6 +59,8 @@ a{color:var(--teal)}
 .src a{color:var(--mute)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal);color:#062320;font-weight:600;padding:9px 16px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1}
+.c p.psy{border-inline-start:2px solid var(--teal);padding-inline-start:10px}
+.v-list{background:rgba(120,160,255,.14);color:#a9c1ff}
 </style>
 </head>
 <body>
@@ -66,11 +68,12 @@ a{color:var(--teal)}
 <header>
   <div class="k">JUNIOR · SOURCE OF CHAOS · LIVE NOW</div>
   <h1>حفلات الحين <span>لجونيور قبل نزول الألبوم الجديد</span></h1>
-  <p class="lead">كل مكان ومنظم في جدة أولا ثم الرياض ودبي يقدر يحط جونيور على المسرح في الأسابيع الجاية، مرتبين من الأسرع حجزا والأقرب للأفرو. كل رقم وإيميل هنا مأخوذ من حساب المكان نفسه أو موقعه، وما فيه شيء مخمن. ما تواصلنا مع أحد</p>
+  <p class="lead">34 باب في جدة أولا ثم الرياض والخبر والمدينة والإمارات: أماكن ومنظمين ومهرجانات وفنانين للتعاون وليالي الجاليات والمواسم، كلها تقدر يحط جونيور على المسرح في الأسابيع الجاية، مرتبين من الأسرع حجزا والأقرب للأفرو. كل رقم وإيميل هنا مأخوذ من حساب المكان نفسه أو موقعه، وما فيه شيء مخمن. ما تواصلنا مع أحد. تحت كل باب سطر «ليش يقولون نعم» يشرح الدافع النفسي عند صاحب القرار</p>
   <div class="facts">
     <div class="f"><b>6 عطل أسبوعية</b><small>من 1 يناير إلى بداية رمضان (تقريبا 8 فبراير 2027 حسب الرؤية)، بعدها الحفلات تقل</small></div>
     <div class="f"><b>1 يناير</b><small>مكان برو يفتح ليلة فرق وفنانين محليين، والتسجيل مفتوح الحين. أسرع مسرح متاح</small></div>
     <div class="f"><b>ليالي أفرو تعتمد على الدي جي</b><small>ما فيها فنان حي غالبا، وهذي فرصتنا: فقرة حية 20 دقيقة تفرق ليلتهم عن غيرها</small></div>
+    <div class="f"><b>34 باب</b><small>جدة 17، الرياض 8، الخبر 2، المدينة 1، الإمارات 6. الجديد: شواطئ وفنادق ومسارح، منظمين صغار، ليل إيزي للتعاون، ليالي الجاليات السودانية والإريترية، موسم الخبر وشتاء المدينة</small></div>
     <div class="f"><b>كأس آسيا تأجل</b><small>صار 23 ديسمبر 2027 إلى 21 يناير 2028، فما يدخل في خطة الحين</small></div>
   </div>
 </header>
@@ -79,7 +82,9 @@ a{color:var(--teal)}
   <button class="chip on" data-f="all">الكل</button>
   <button class="chip" data-f="jed">جدة</button>
   <button class="chip" data-f="ruh">الرياض</button>
-  <button class="chip" data-f="dxb">دبي</button>
+  <button class="chip" data-f="oth">الخبر والمدينة</button>
+  <button class="chip" data-f="uae">الإمارات</button>
+  <button class="chip" data-f="col">تعاون وجاليات ومواسم</button>
   <button class="chip" data-f="afro">أفرو فقط</button>
   <button class="chip" data-f="now">نحجز هالأسبوع</button>
   <button class="chip" data-f="open">ما تواصلنا</button>
@@ -110,13 +115,14 @@ a{color:var(--teal)}
 <div><b>1 يناير</b><span>أول ظهور في مكان برو. نصور كل شيء، وهذا المقطع يصير ملف الحجز للباقي</span></div>
 <div><b>7 إلى 9 يناير</b><span>متابعة الردود. فقرة حية في ليلة أفرو في جدة (OO Experience أو OBE). عرض على ميوزك أند أنتيكس</span></div>
 <div><b>14 إلى 23 يناير</b><span>الرياض: ذا ويرهاوس وكلاود ناين. دبي: هاوس أوف يانوس</span></div>
+<div><b>15 إلى 30 يناير</b><span>الخبر: سولت البحر ضمن موسم الخبر قبل ما يخلص 5 فبراير. المدينة: شتاء المدينة عن طريق شريكنا هناك. جدة: ريكسوس أبحر وذا ستوري تيلرز</span></div>
 <div><b>28 يناير إلى 6 فبراير</b><span>آخر عطلتين قبل رمضان، الطلب على الحفلات أعلى. نحجز أكبر ليلة تقدر توصل لها</span></div>
 <div><b>رمضان</b><span>جلسات وسحور وبرامج ثقافية بدل الحفلات (حي جميل، الويرهاوس جلسات) وتجهيز طلب XPERFORM</span></div>
 </div>
 
 <h2>المصادر</h2>
 <div class="src" id="src"></div>
-<p class="src" style="margin-top:14px">Research 26 Dec 2026 for KON Talent. Labels: TWO = two of the venue's own channels agree; OWN = the venue's own Instagram, site or Linktree; NEWS = one press report; NOT FOUND = no confirmed contact, do not guess.</p>
+<p class="src" style="margin-top:14px">Research 26 Dec 2026 for KON Talent. Labels: TWO = two of the venue's own channels agree; OWN = the venue's own Instagram, site or Linktree; NEWS = one press report; LISTING = a ticket page for their event, not a direct contact; NOT FOUND = no confirmed contact, do not guess.</p>
 </div>
 <div class="toast" id="toast">تم النسخ</div>
 
@@ -124,127 +130,234 @@ a{color:var(--teal)}
 const SOC="https://www.youtube.com/channel/UCDu43tcEF8nHtpQQ36ze5vw";
 // speed: now = can book this week / Jan, jan = January to Ramadan, later = longer route
 const L=[
-{id:"oo",city:"jed",name:"OO Experience",ar:"منظم ليالي أفرو في جدة",afro:5,speed:"now",
+{id:"oo",psy:"يبي يثبت لقبه «ملوك الأفرو»، وأول من يجيب فنان أفرو سعودي حي يكسب السبق قبل منافسيه",city:"jed",name:"OO Experience",ar:"منظم ليالي أفرو في جدة",afro:5,speed:"now",
  facts:"يصف نفسه «The Kings of Afro Experiences». ليالي Savanna (أفروبيتس وأفرو هاوس وأمابيانو في شمال أبحر)، Sudanese Night، Afro Socialize، Afro Beats Night، Black Red Room. حوالي 2,800 متابع",
  why:"لياليهم كلها دي جي. فنان أفرو سعودي حي يعطيهم شيء ما عند أي ليلة ثانية في جدة، ومقاطع لحساباتهم، وجمهور جونيور يجي معه",
  ask:"فقرة حية 20 دقيقة في ليلة Savanna أو Afro Beats Night الجاية",
  hook:"ليالي Savanna وAfro Beats Night",
  c:[["واتساب الحجز","+966 50 759 7397","https://wa.me/966507597397","own"],["جوال في البايو","+966 50 512 1647","tel:+966505121647","own"],["Instagram","@oo.experience","https://www.instagram.com/oo.experience/","own"]]},
-{id:"container",city:"jed",name:"The Container",ar:"ذا كونتينر · شمال أبحر",afro:4,speed:"now",
+{id:"container",psy:"مكان جديد يبني سمعته، فأي شيء أول مرة في جدة يخدم قصته كمنصة ثقافية",city:"jed",name:"The Container",ar:"ذا كونتينر · شمال أبحر",afro:4,speed:"now",
  facts:"مساحة ثقافية جديدة، 14 ألف متابع، صوت Funktion-One. افتتحوا بليلة أفرو هاوس (Dish Dash وLaolu وBKR) وسووا ليلة راب مصري (Ziad Zaza). الليلة الجاية MDLBEAST NYE مع Max Styler يوم 31 ديسمبر. يقولون إنهم يرحبون بالعروض والإقامات الفنية",
  why:"عندهم جمهور أفرو وجمهور راب، وما عندهم فنان أفرو راب سعودي. ليلة «أفرو سعودي حي» تعطيهم برنامج محلي يميزهم ويقوي صورتهم كمنصة ثقافية",
  ask:"ليلة عرض لجونيور وشادو في يناير، أو افتتاح قبل دي جي أفرو هاوس",
  hook:"ليلة الافتتاح الأفرو هاوس وليلة الراب",
  c:[["واتساب","+966 59 636 6039","https://wa.me/966596366039","own"],["Email","support@thecontainer.group","mailto:support@thecontainer.group","own"],["نموذج التواصل","thecontainerlive.com/contact","https://thecontainerlive.com/contact/","own"],["Instagram","@thecontainerlive","https://www.instagram.com/thecontainerlive/","own"]]},
-{id:"makan",city:"jed",name:"Makan Music PRO",ar:"مكان برو · البساتين",afro:3,speed:"now",
+{id:"makan",psy:"مدرسة تبي تتخرج منها أسماء، ونجاح فنان على مسرحها دليل لطلابها ولجمهورها",city:"jed",name:"Makan Music PRO",ar:"مكان برو · البساتين",afro:3,speed:"now",
  facts:"مدرسة موسيقى ومسرح من 2018، 86 ألف متابع، عندهم إدارة فنانين. ليلة رأس السنة: 31 ديسمبر أوبن مايك، و1 يناير فرق وفنانين محليين والقائمة ما انعلنت. تجمع كل جمعة 25 ريال. العنوان 6288 إسماعيل الجوهري، البساتين",
  why:"أسرع مسرح متاح فعليا، والتسجيل مفتوح. جمهورهم موسيقيين ومهتمين، يعني أفضل مكان نصور فيه المقطع الحي اللي نحتاجه لباقي الحجوزات",
  ask:"التسجيل في ليلة 1 يناير، وبعدها فقرة في تجمع الجمعة",
  hook:"ليلة الفنانين المحليين في 1 يناير",
  c:[["نموذج ليلة رأس السنة","forms.gle/PeWSjX9BLgYEFn9P9","https://forms.gle/PeWSjX9BLgYEFn9P9","own"],["نموذج تجمع الجمعة","forms.gle/5ToweNHKzkfJJ5r49","https://forms.gle/5ToweNHKzkfJJ5r49","own"],["Instagram","@makan.pro و @makanmbar","https://www.instagram.com/makan.pro/","own"],["الجوال","not found","","nf"]]},
-{id:"vibe",city:"jed",name:"VibeScape × SightScape",ar:"فايب سكيب · ليالي أفريقية",afro:5,speed:"jan",
+{id:"vibe",psy:"المؤسس يبيع تجربة ثقافية، والفنان الحي يحول الليلة من حفلة إلى قصة يحكيها الحضور",city:"jed",name:"VibeScape × SightScape",ar:"فايب سكيب · ليالي أفريقية",afro:5,speed:"jan",
  facts:"سوّوا «African Night» في مزرعة يزن بجدة (طبول أفريقية ودي جي وعروض، المؤسس خالد هاشم). في حسابهم هايلايت «ليالي أفريقية» و«راس السنة». الشركة الأم SightScape عندها 73 ألف متابع",
  why:"ليلتهم الأفريقية فيها رقص وطبول بس ما فيها مغني أفرو. جونيور يصير وجه الليلة، وهذا يرفع سعر التذكرة عندهم",
  ask:"فنان رئيسي حي في ليلتهم الأفريقية الجاية",
  hook:"ليالي أفريقية",
  c:[["Instagram","@vibescape.sa","https://www.instagram.com/vibescape.sa/","own"],["Instagram الشركة الأم","@sightscape.sa","https://www.instagram.com/sightscape.sa/","own"],["الموقع","sightscape.com","https://sightscape.com/ar","own"]]},
-{id:"obe",city:"jed",name:"OBE · Out of Body Experience",ar:"أو بي إي · لابلاج",afro:4,speed:"jan",
+{id:"obe",psy:"ليالي أفرو هاوس فخمة، فالمفاجأة الحية تخلي الجمهور يرجع ويصور",city:"jed",name:"OBE · Out of Body Experience",ar:"أو بي إي · لابلاج",afro:4,speed:"jan",
  facts:"أكثر منظم ثابت لليالي الأفرو هاوس في جدة (AWEN وTHEMBA وEmanuel Satie في La Plage Beach). ليلة رأس السنة: Kimotion × Marino Canal يوم 31 ديسمبر. التذاكر على Platinumlist",
  why:"الأفرو هاوس اليوم يمشي مع فوكال حي. جونيور على سيت أفرو هاوس يعطي ليلتهم لحظة ما تتكرر",
  ask:"فوكال حي فوق سيت دي جي أفرو هاوس، أو فقرة قبل الدي جي الرئيسي",
  hook:"ليالي الأفرو هاوس في لابلاج",
  c:[["التذاكر والليالي","Platinumlist Jeddah","https://jeddah.platinumlist.net/nightlife/nightlife-afrobeats","own"],["Instagram","@obe.ksa موجود بس فاضي، غير مؤكد","","nf"],["رقم أو إيميل","not found، نسأل عنهم في La Plage أو من الدي جي BKR وEYAD","","nf"]]},
-{id:"mna",city:"jed",name:"Music & Antiques",ar:"موسيقى وأنتيكة · الزهراء",afro:2,speed:"now",
+{id:"mna",psy:"مقهى ذوق، يكسب لما يكون هو المكان اللي اكتشف الفنان قبل غيره",city:"jed",name:"Music & Antiques",ar:"موسيقى وأنتيكة · الزهراء",afro:2,speed:"now",
  facts:"منصة موسيقى حية ومكتبة ومتجر أسطوانات، 14 ألف متابع. أوبن مايك عدة ليالي في الأسبوع وهايلايت «Talent's». البطرجي، الزهراء",
  why:"جمهور صغير ومهتم، مناسب نجرب فيه الأغاني ونصور. هم يدورون مواهب، وجونيور يعطيهم ليلة مختلفة عن الجاز والأكوستك",
  ask:"ليلة «منبع الفوضى» صغيرة أو فقرة في الأوبن مايك",
  hook:"ليالي الأوبن مايك والمواهب",
  c:[["Instagram","@musicandantiques","https://www.instagram.com/musicandantiques/","own"],["رقم أو إيميل","not found","","nf"]]},
-{id:"hayy",city:"jed",name:"Hayy Jameel · Hayy Sounds",ar:"حي جميل",afro:2,speed:"jan",
+{id:"hayy",psy:"رسالتهم دعم المواهب المحلية، فجونيور يخدم هدفهم المعلن قدام الداعمين",city:"jed",name:"Hayy Jameel · Hayy Sounds",ar:"حي جميل",afro:2,speed:"jan",
  facts:"برنامج Hayy Sounds للحفلات والورش طول السنة. استضاف «Spotlight» لهيئة الموسيقى للمواهب السعودية الناشئة في مارس 2026. برنامج 2027 ما انعلن",
  why:"منصة ثقافية لها وزن، وقصة جونيور (تحويل الفوضى لرسالة) تناسب برامجهم. ظهور هنا يفتح باب هيئة الموسيقى",
  ask:"اقتراح ليلة استماع «منبع الفوضى» مع حوار، أو مكان في Spotlight الجاي",
  hook:"برنامج Hayy Sounds وSpotlight",
  c:[["جوال من موقعهم","+966 55 834 7921","tel:+966558347921","own"],["Instagram","@hayyjameel","https://www.instagram.com/hayyjameel/","own"],["صفحة التواصل","hayyjameel.org/contact","https://hayyjameel.org/contact/","own"]]},
-{id:"4m",city:"jed",name:"4M Events",ar:"فوّرها · مسرح سمرة",afro:3,speed:"jan",
+{id:"4m",psy:"شركة فعاليات تحتاج أسماء جديدة لكل موسم، ونعطيها اسم بقصة وجمهور بدون تكلفة اكتشاف",city:"jed",name:"4M Events",ar:"فوّرها · مسرح سمرة",afro:3,speed:"jan",
  facts:"منظم حفلات «فوّرها» في جدة سوبر دوم ضمن موسم جدة (ويجز وعفروتو ومروان بابلو)، 56 ألف متابع، وعندهم «مسرح سمرة» و«فوّرها Winter». المدير التنفيذي حمزة ناصر حسب عكاظ",
  why:"جمهورهم راب عربي كبير، ويحتاجون فقرات افتتاح محلية. افتتاح لجونيور قدام آلاف أكبر قفزة ممكنة قبل الألبوم",
  ask:"فقرة افتتاح في حفلتهم الجاية أو ليلة في مسرح سمرة",
  hook:"حفلات فوّرها ومسرح سمرة",
  c:[["Instagram","@4m.events","https://www.instagram.com/4m.events/","own"],["رقم أو إيميل","not found","","nf"]]},
-{id:"mdl",city:"jed",name:"MDLBEAST Jeddah",ar:"بلد بيست · بلد سوشال · أونيكس أرينا",afro:4,speed:"later",
+{id:"mdl",psy:"يدورون مواهب سعودية تكبر معهم، فالأرقام والمقاطع من الحفلات الصغيرة هي اللي تفتح الباب",city:"jed",name:"MDLBEAST Jeddah",ar:"بلد بيست · بلد سوشال · أونيكس أرينا",afro:4,speed:"later",
  facts:"بلد بيست 2026 كان 29 و30 يناير، 2027 ما انعلن. بلد سوشال ليالي دي جي في البلد. أونيكس أرينا في موسم جدة الصيفي، وافتتاحها كان فيه Lil Eazy الصومالي من جدة",
  why:"نفس شركة ساوندستورم. أي ظهور معهم خطوة على طريق 2027",
  ask:"مكان في بلد بيست 2027 لو انعلن، أو ليلة في بلد سوشال",
  hook:"بلد بيست وبلد سوشال",
  c:[["Email","care@mdlbeast.com","mailto:care@mdlbeast.com","own"],["الهاتف","920000208","tel:920000208","own"],["الليبل","records@mdlbeast.com","mailto:records@mdlbeast.com","own"]]},
-{id:"hubjed",city:"jed",name:"Saudi Music Hub · Jeddah",ar:"مركز الموسيقى · وزارة الثقافة",afro:1,speed:"jan",
+{id:"hubjed",psy:"جهة حكومية تقيس نجاحها بعدد المواهب المحلية اللي خدمتها",city:"jed",name:"Saudi Music Hub · Jeddah",ar:"مركز الموسيقى · وزارة الثقافة",afro:1,speed:"jan",
  facts:"مسرح خارجي في جدة للفرق وليالي الأوبن مايك والتجمعات الموسيقية. الفعاليات تنزل على موقعهم",
  why:"مسرح رسمي مجاني، يفيد للتصوير ولسجل الحفلات اللي يطلبه XPERFORM والمهرجانات",
  ask:"حجز المسرح لليلة عرض أو المشاركة في الأوبن مايك الجاي",
  hook:"ليالي الأوبن مايك في المركز",
  c:[["الموقع","musichubs.moc.gov.sa","https://musichubs.moc.gov.sa/en/events","own"]]},
 
-{id:"twh",city:"ruh",name:"The Warehouse",ar:"الويرهاوس · جاكس",afro:4,speed:"jan",
+{id:"twh",psy:"مسرح يتفاخر إنه يبرز المواهب الصاعدة، فجونيور يكمل قصتهم",city:"ruh",name:"The Warehouse",ar:"الويرهاوس · جاكس",afro:4,speed:"jan",
  facts:"مساحة موسيقية من 2022 شعارها «تمكين الفنانين»، 41 ألف متابع، سلسلة «TWH introduces» للفنانين المحليين. استضافت كلاود ناين وليلة أفرو «Best of Both Worlds» يوليو 2026. برامجهم الحين: شتوية الويرهاوس، جلسات، اللمة",
  why:"أكثر مكان في الرياض يحط فنانين صاعدين على المسرح ويصورهم، وعنده جمهور أفرو جاهز من ليالي كلاود ناين",
  ask:"حلقة «TWH introduces» لجونيور، وليلة ضمن شتوية الويرهاوس",
  hook:"سلسلة TWH introduces وشتوية الويرهاوس",
  c:[["Email","Reach@thewarehouse.sa","mailto:Reach@thewarehouse.sa","own"],["Instagram","@twh_ksa","https://www.instagram.com/twh_ksa/","own"],["التذاكر","webook.com","https://webook.com/en/search?q=the%20warehouse","own"]]},
-{id:"cloud9",city:"ruh",name:"Cloud 9",ar:"كلاود ناين · ليالي هيب هوب وأفرو",afro:5,speed:"jan",
+{id:"cloud9",psy:"ليالي هيب هوب وأفرو تحتاج لحظة حية تخليها حديث الأسبوع",city:"ruh",name:"Cloud 9",ar:"كلاود ناين · ليالي هيب هوب وأفرو",afro:5,speed:"jan",
  facts:"ليلة هيب هوب وأفروبيتس وأمابيانو وآر أند بي في الرياض، تقام في الويرهاوس (بلوك بارتي أبريل 2024 مع DJ Shaolin، وليلة مع هاوس أوف يانوس 10 يوليو 2026، التذاكر 150 إلى 400 ريال)",
  why:"أقرب جمهور لجونيور في الرياض بالضبط: أفرو مع هيب هوب. فقرة حية تخلي ليلتهم أكبر من ليلة دي جي",
  ask:"فقرة حية 20 دقيقة في ليلتهم الجاية",
  hook:"ليالي الأفروبيتس والهيب هوب",
  c:[["عن طريق الويرهاوس","Reach@thewarehouse.sa","mailto:Reach@thewarehouse.sa","own"],["Instagram","@cloud9ksa موجود بس صغير، غير مؤكد","","nf"]]},
-{id:"beast",city:"ruh",name:"Beast House",ar:"بيست هاوس · MDLBEAST · جاكس",afro:2,speed:"later",
+{id:"beast",psy:"بيت MDLBEAST، يحب يكون أول مكان يطلع فيه الاسم الجاي",city:"ruh",name:"Beast House",ar:"بيست هاوس · MDLBEAST · جاكس",afro:2,speed:"later",
  facts:"نادي أعضاء من MDLBEAST فيه ستوديوهات ومسرح، ليالي الخميس والجمعة، أغلبها إلكتروني وهاوس، والتذاكر من 250 ريال",
  why:"قريب من فريق برمجة ساوندستورم. الأفضل ندخله بجلسة ستوديو أو ليلة خاصة مو كحفلة أفرو عادية",
  ask:"ليلة عرض أو جلسة تسجيل مع فريق MDLBEAST Records",
  hook:"ليالي بيست هاوس والستوديوهات",
  c:[["Email","care@mdlbeast.com","mailto:care@mdlbeast.com","own"],["Instagram الخاص بالمكان","not found","","nf"]]},
-{id:"syrup",city:"ruh",name:"Syrup",ar:"سيروب · شمال الرياض",afro:1,speed:"later",
+{id:"syrup",psy:"مكان صغير وقريب، يحب اللحظات الحميمة اللي الجمهور يحس فيها إنه اكتشف شيء",city:"ruh",name:"Syrup",ar:"سيروب · شمال الرياض",afro:1,speed:"later",
  facts:"مسرح صغير 200 شخص من 2019، المؤسس مصطفى شيره. أوبن مايك وكاريوكي وجام",
  why:"مسرح سهل للتجربة في الرياض لو صار عندنا سفرة",
  ask:"فقرة في ليلة أوبن مايك",
  hook:"ليالي الأوبن مايك",
  c:[["تواصل","not found","","nf"]]},
-{id:"hubruh",city:"ruh",name:"Saudi Music Hub · Riyadh",ar:"مركز الموسيقى · الرياض",afro:1,speed:"jan",
+{id:"hubruh",psy:"نفس منطق مركز جدة: كل فنان محلي يخدمونه رقم في تقريرهم",city:"ruh",name:"Saudi Music Hub · Riyadh",ar:"مركز الموسيقى · الرياض",afro:1,speed:"jan",
  facts:"ليالي أوبن مايك مجانية (آخر وحدة منشورة 14 يوليو 2026)",
  why:"مسرح رسمي مجاني للتصوير والسجل",
  ask:"المشاركة في الأوبن مايك الجاي",
  hook:"ليالي الأوبن مايك",
  c:[["الموقع","musichubs.moc.gov.sa","https://musichubs.moc.gov.sa/en/events","own"]]},
-{id:"xp",city:"ruh",name:"XPERFORM 2027",ar:"إكس بيرفورم · MDLBEAST Foundation",afro:3,speed:"later",
+{id:"xp",psy:"لجنة تبي قصة نمو حقيقية، فكل حفلة قبلها دليل في الطلب",city:"ruh",name:"XPERFORM 2027",ar:"إكس بيرفورم · MDLBEAST Foundation",afro:3,speed:"later",
  facts:"الفائز ياخذ مكان في ساوندستورم. التقديم عادة في الربيع والصيف، 2027 ما انعلن",
  why:"أقصر طريق مكتوب لساوندستورم، وكل حفلة نسويها الحين تصير مادة في طلب التقديم",
  ask:"نجهز الطلب في رمضان ونقدم يوم يفتح",
  hook:"XPERFORM",
  c:[["Instagram","@xpmusicfutures","https://www.instagram.com/xpmusicfutures/","own"],["الموقع","mdlbeast.com","https://mdlbeast.com/events/xp-music-futures/xperform","own"]]},
 
-{id:"yanos",city:"dxb",name:"House of Yanos",ar:"هاوس أوف يانوس · دبي",afro:5,speed:"jan",
+{id:"yanos",psy:"جماعة أفرو تبحث عن صوت خليجي يقربها من جمهور السعودية",city:"dxb",name:"House of Yanos",ar:"هاوس أوف يانوس · دبي",afro:5,speed:"jan",
  facts:"مجموعة أفرو في دبي من حوالي 10 سنين، أكثر من 120 حفلة، جابوا الأمابيانو والأفرو تك للمنطقة، 28 ألف متابع. سووا ليلة في الرياض مع كلاود ناين يوليو 2026",
  why:"أكبر مجموعة أفرو في الخليج وتشتغل في الرياض ودبي. فنان أفرو سعودي يعطيهم قصة جديدة لليلتهم الجاية في السعودية",
  ask:"فقرة حية في ليلتهم الجاية في الرياض أو دبي",
  hook:"ليالي هاوس أوف يانوس في الرياض ودبي",
  c:[["Instagram","@houseofyanos","https://www.instagram.com/houseofyanos/","own"],["رقم أو إيميل","not found","","nf"]]},
-{id:"fridge",city:"dxb",name:"The Fridge",ar:"ذا فريدج · دبي والرياض",afro:3,speed:"later",
+{id:"fridge",psy:"عندهم نموذج تسجيل مواهب مفتوح، يعني هم يدورون، ونسهل عليهم القرار بمقطع حي",city:"dxb",name:"The Fridge",ar:"ذا فريدج · دبي والرياض",afro:3,speed:"later",
  facts:"منصة حفلات ومواهب في دبي، ونظمت ليالي في أسبوع الرياض للموسيقى. نموذج المواهب عندهم يقبل فئة الثنائي",
  why:"تجيب مواهب جديدة وتديرها، وجونيور وشادو ثنائي",
  ask:"التقديم في نموذج المواهب كثنائي",
  hook:"برنامج المواهب",
  c:[["الهاتف","+971 4 347 7793","tel:+97143477793","2"]]},
-{id:"afroloud",city:"dxb",name:"AfroLOUD",ar:"أفرولاود · دبي",afro:5,speed:"later",
+{id:"afroloud",psy:"مهرجان يبي يتوسع في الخليج، وفنان سعودي على مسرحه يفتح له جمهور جديد",city:"dxb",name:"AfroLOUD",ar:"أفرولاود · دبي",afro:5,speed:"later",
  facts:"مهرجان أفروبيتس وأمابيانو في دبي (آخر نسخة عند عين دبي، أكثر من 10 فنانين عالميين وفرقة حية)، 8 آلاف متابع",
  why:"جمهور أفرو خالص، وفنان سعودي على المسرح قصة جديدة لهم",
  ask:"مكان في النسخة الجاية",
  hook:"مهرجان AfroLOUD",
- c:[["Instagram","@afroloud","https://www.instagram.com/afroloud/","own"]]}
+ c:[["Instagram","@afroloud","https://www.instagram.com/afroloud/","own"]]},
+{id:"aogen",city:"ruh",t:"promo",name:"AOGEN Entertainment",ar:"منظم حفلات شباب · الرياض",afro:3,speed:"now",
+ psy:"منظم صغير ينمو بسرعة، وفنان حي يعطيه سبب جديد يبيع فيه التذاكر",
+ facts:"منظم فعاليات في الرياض على Luma. ليلته NEVER DRY حضرها 781 شخص، وعنده RIYADH COACHELLA VOL. II يوم 1 يناير (مع NOURAH)، تشكيلة دي جي. حسابه 760 متابع ومقفل",
+ why:"جمهوره شباب ويتنقل بين الأنواع، وفقرة حية لجونيور تخلي ليلته مختلفة عن ليالي الدي جي الثانية",
+ ask:"فقرة حية في ليلته الجاية بعد 1 يناير",
+ hook:"ليالي NEVER DRY وRiyadh Coachella",
+ c:[["Instagram","@aogen_","https://www.instagram.com/aogen_/","own"],["صفحة الحجز","luma.com/n6j6m8ls","https://luma.com/n6j6m8ls","own"]]},
+{id:"fowg",city:"ruh",t:"venue",name:"FOWG · MDLBEAST Rooftop",ar:"فوق · سطح كافد",afro:2,speed:"jan",
+ psy:"ليالي الخميس عند MDLBEAST، والفنان المحلي اللي يجيب جمهوره يقلل مخاطرة الليلة",
+ facts:"سلسلة حفلات على سطح في مركز الملك عبدالله المالي من MDLBEAST، صارت موعد أسبوعي ليالي الخميس حسب Arab News",
+ why:"فقرة افتتاح محلية تعطي الليلة لون سعودي وتربط MDLBEAST بالمواهب الجاية",
+ ask:"افتتاح قبل الدي جي في ليلة خميس",
+ hook:"ليالي FOWG",
+ c:[["Email","care@mdlbeast.com","mailto:care@mdlbeast.com","own"]]},
+{id:"storytellers",city:"jed",t:"venue",name:"The Storytellers",ar:"ذا ستوري تيلرز · المحمدية",afro:1,speed:"now",
+ psy:"عرضهم مبني على خمس أصوات كل مرة، فهم دايم يحتاجون صوت جديد",
+ facts:"مسرح كوميديا وموسيقى في المحمدية. عرض «5×5» خمس كوميديانات وخمس مغنين على نفس المسرح، وفرق حية مثل Pineapples Band. فعالياتهم على Platinumlist",
+ why:"جونيور يحكي قصة في أغانيه، وهذا يناسب مسرح قايم على الحكي، ويعطيهم نوع ما قدموه",
+ ask:"مكان مغني في عرض 5×5 الجاي",
+ hook:"عرض 5×5",
+ c:[["صفحة العرض","Platinumlist","https://jeddah.platinumlist.net/event-tickets/55-night-five-comedians-five-singers","list"],["Instagram","not found","","nf"]]},
+{id:"natchi",city:"jed",t:"venue",name:"Natchi Beach Club",ar:"ناتشي بيتش · أبحر",afro:4,speed:"jan",
+ psy:"شاطئ يعيش على ليالي الأفرو هاوس، والحي على البحر مقطع ينتشر لحاله",
+ facts:"شاطئ في أبحر استضاف ليلة El Parade أفرو هاوس مع Aaron Sevilla من تنظيم 4M في 17 أبريل",
+ why:"نفس جمهور الأفرو هاوس، وفقرة حية عند الغروب تعطيهم مقاطع للموسم الجاي",
+ ask:"فقرة حية في ليلة أفرو، أو عن طريق 4M Events",
+ hook:"ليلة El Parade",
+ c:[["صفحة الحدث","Platinumlist","https://jeddah.platinumlist.net/event-tickets/105498/elparad","list"],["تواصل مباشر","not found","","nf"]]},
+{id:"aura",city:"jed",t:"venue",name:"Aura Beach",ar:"أورا بيتش · الزمرد",afro:2,speed:"later",
+ psy:"ليالي AURAX تبي تكبر، والفنان الحي يرفعها من حفلة شاطئ إلى حدث",
+ facts:"شاطئ في الزمرد عنده ليالي AURAX Live Night مع دي جي، ومفتوح موسميا من مايو إلى أغسطس حسب Platinumlist",
+ why:"لما يرجع الموسم يحتاجون محتوى جديد، ونجهزه لهم من الحين",
+ ask:"ليلة في الموسم الجاي",
+ hook:"ليالي AURAX",
+ c:[["تواصل مباشر","not found","","nf"]]},
+{id:"rixos",city:"jed",t:"venue",name:"Rixos Obhur Jeddah",ar:"ريكسوس أبحر",afro:2,speed:"jan",
+ psy:"فندق شامل يبيع الترفيه كل ليلة، ويدور فقرات تفرح الضيف وتطلع في صوره",
+ facts:"منتجع فيه مسرح خاص للعروض والحفلات والسهرات، والزوار من خارج الفندق يقدرون يحجزون عشاء مع عرض حسب Arab News",
+ why:"فريق الترفيه يحتاج فقرات متجددة كل أسبوع، وفنان أفرو حي يناسب سهرات الشاطئ",
+ ask:"فقرة في سهرة عشاء مع عرض، أو ليلة شاطئ",
+ hook:"سهرات العشاء مع العرض",
+ c:[["الموقع الرسمي","rixos.com","https://www.rixos.com/hotel-resort/rixos-obhur-jeddah-resort-villas","own"]]},
+{id:"laplage",city:"jed",t:"venue",name:"La Plage Beach",ar:"لا بلاج · جدة",afro:5,speed:"jan",
+ psy:"المكان اللي صار بيت ليالي الأفرو هاوس في جدة، يحب يحافظ على هالصورة",
+ facts:"شاطئ استضاف ليالي OBE الأفرو هاوس (AWEN وTHEMBA) ودي جي Habibeats من لوس أنجلوس",
+ why:"جمهوره جاهز للأفرو، وفنان سعودي حي يربط المكان بالمشهد المحلي",
+ ask:"فقرة حية في ليلة OBE الجاية",
+ hook:"ليالي AWEN وTHEMBA",
+ c:[["ليلة AWEN","Platinumlist","https://jeddah.platinumlist.net/event-tickets/104320/obe-presents-awen-afro-house-night-jeddah","list"],["تواصل مباشر","not found","","nf"]]},
+{id:"lileazy",city:"jed",t:"collab",name:"Lil Eazy",ar:"ليل إيزي · رابر من جدة",afro:3,speed:"jan",
+ psy:"فنان كبير في المشهد يكسب لما يقدم اسم جديد، لأنه يثبت إنه أستاذ المشهد",
+ facts:"أبوبكر الجيلاني، رابر صومالي الأصل تربى في جدة، من أعمدة الهيب هوب السعودي، أغنية Millionaire، وكان في نسخة السعودية من أغنية كأس العالم 2018، ويطلع في حفلات MDLBEAST",
+ why:"جونيور يفتح حفلته أو يطلع ضيف في وصلته، وجمهور ليل إيزي هو نفس جمهور الأفرو راب",
+ ask:"ظهور كضيف في حفلته الجاية أو أغنية مشتركة",
+ hook:"أغنية Millionaire ومسيرتك",
+ c:[["صفحته في MDLBEAST","mdlbeast.com","https://mdlbeast.com/performers/lil-eazy","news"],["Instagram","not found","","nf"]]},
+{id:"sudan",city:"jed",t:"comm",name:"ليالي الجاليات الأفريقية",ar:"السودانية والإريترية · جدة والرياض",afro:5,speed:"jan",
+ psy:"الجالية تحب تشوف واحد يشبهها على المسرح، وهذا ولاء ما ينشرى",
+ facts:"هيئة الترفيه سوت عرض سوداني في «جواز سفر للعالم» بجدة، وفيه أسبوع ثقافي سوداني في حديقة السويدي بالرياض فيه حفلات، ومهرجانات الجالية الإريترية في جدة والرياض بمشاركة الجالية السودانية",
+ why:"جمهور أفرو حقيقي يحضر بالعائلة، وجونيور يعطيهم صوت شاب يمثلهم بالعربي",
+ ask:"فقرة في المهرجان الجاي، عن طريق المنظم أو هيئة الترفيه",
+ hook:"ليالي الجالية",
+ c:[["الأسبوع السوداني بالرياض","Arab News","https://www.arabnews.com/art-culture/riyadh-celebrates-sudanese-heritage-in-cultural-week-finale-2626342","news"],["العرض السوداني بجدة","Arab News","https://www.arabnews.pk/node/2601917","news"],["تواصل المنظم","not found","","nf"]]},
+{id:"salt",city:"khb",t:"venue",name:"SALT Al Bahar",ar:"سولت البحر · الخبر",afro:2,speed:"jan",
+ psy:"علامة شباب تبيع «لحظات»، وفنان حي على الكورنيش لحظة جاهزة",
+ facts:"وجهة على بحر الخبر (SALT وJoe & The Juice وParker's)، 10.5 ألف متابع، عندهم «RISE WEEKEND» وتجارب وفعاليات بتذاكر. موسم الخبر شغال لين 5 فبراير 2027",
+ why:"جمهور شباب، وفقرة حية في الويكند تعطيهم محتوى ما يقدمه غيرهم في الشرقية",
+ ask:"فقرة حية في RISE WEEKEND خلال موسم الخبر",
+ hook:"RISE WEEKEND",
+ c:[["Instagram","@saltalbahar","https://www.instagram.com/saltalbahar/","own"],["صفحة التجارب","saltalbahar.com","https://saltalbahar.com/pages/experiences","own"]]},
+{id:"khobar",city:"khb",t:"season",name:"موسم الخبر 2026-2027",ar:"40 فعالية و10 مواقع",afro:1,speed:"jan",
+ psy:"موسم حكومي يقاس بالتنوع وعدد الزوار، والفنان المحلي يرفع الاثنين",
+ facts:"النسخة الثانية شغالة لين 5 فبراير 2027، أكثر من 40 فعالية و100 تجربة في أكثر من 10 مواقع، وإثراء يقود برنامج الواجهة البحرية",
+ why:"يحتاجون فقرات محلية لعطلات يناير، وجونيور يعطيهم جمهور شباب",
+ ask:"فقرة في برنامج يناير على الكورنيش",
+ hook:"موسم الخبر",
+ c:[["الخبر","Fact Magazine","https://www.factmagazines.com/saudi-arabia/al-khobar/everything-you-need-to-know-about-al-khobar-season","news"],["تواصل المنظم","not found","","nf"]]},
+{id:"madinah",city:"med",t:"season",name:"شتاء المدينة 2026-2027",ar:"«أيامها حياة» · 109 فعالية",afro:1,speed:"jan",
+ psy:"موسم يبي يجذب الشباب للمدينة، والفنان اللي يناسب قيم المدينة يخدم هدفه",
+ facts:"هيئة تطوير منطقة المدينة المنورة أطلقت الموسم بـ109 فعاليات وتجارب على ستة أشهر، ودليل الفعاليات على منصة «روح المدينة»",
+ why:"رسالة جونيور (الإيمان والثقة بالنفس) تناسب روح المدينة، ونقدم نسخة هادئة من أغانيه",
+ ask:"فقرة في فعاليات الشباب، والبداية عن طريق شريكنا في المدينة",
+ hook:"موسم شتاء المدينة",
+ c:[["الموسم","سيدتي","https://www.sayidaty.net/node/1827269","news"],["منصة روح المدينة","visitmadinahsa.com","https://visitmadinahsa.com","own"]]},
+{id:"seven",city:"dxb",t:"promo",name:"Green Circle · AFROWAVE",ar:"أفروويف · سفن شوتس دبي مارينا",afro:5,speed:"later",
+ psy:"منظم أفرو في دبي يتنافس على نفس الجمهور، والضيف السعودي يميزه",
+ facts:"ليلة AFROWAVE في Seven Shots بدبي مارينا (10 مساء إلى 3 الفجر) من تنظيم Green Circle وBaizer وOBAI، أمابيانو وأفروبيتس",
+ why:"جمهور أفرو خالص، وفنان سعودي يجيب لهم جمهور خليجي",
+ ask:"فقرة حية في AFROWAVE الجاية",
+ hook:"ليلة AFROWAVE",
+ c:[["Instagram","@greencircleevent","https://www.instagram.com/greencircleevent/","own"],["صفحة الحدث","Luma","https://luma.com/w6f5ba9n","own"]]},
+{id:"dxbafro",city:"dxb",t:"venue",name:"ليالي أفرو دبي",ar:"VICE · Barasti · Piano Piano",afro:5,speed:"later",
+ psy:"أماكن تعيش على ليالي متكررة، وأي اسم جديد يجدد الليلة بدون ما يغيرون شيء",
+ facts:"AFRO n FRNDS في VICE Downtown، وAfro Beach DXB في Barasti دبي مارينا، وليالي أمابيانو في Piano Piano (FTV). كلها على Platinumlist",
+ why:"أقرب طريق لجمهور أفرو في دبي بعد House of Yanos",
+ ask:"فقرة ضيف في أحد هالليالي",
+ hook:"ليالي الأفرو عندكم",
+ c:[["AFRO n FRNDS","Platinumlist","https://dubai.platinumlist.net/event-tickets/106417/afro-n-frnds-dj-maphorisha-oscar-mbo","list"],["Afro Beach DXB","Platinumlist","https://dubai.platinumlist.net/event-tickets/101513/afro-beach-dxb","list"],["تواصل مباشر","not found","","nf"]]},
+{id:"afrobiano",city:"auh",t:"fest",name:"Afrobiano Fest",ar:"أفروبيانو · أبوظبي",afro:5,speed:"later",
+ psy:"مهرجان كبير يحب يقول إنه يمثل كل الخليج",
+ facts:"مهرجان أفروبيتس وأمابيانو يرجع كل سنة في أبوظبي حسب Fact Magazine",
+ why:"مسرح كبير، وفنان سعودي يعطيهم قصة للإعلام السعودي",
+ ask:"مكان في النسخة الجاية",
+ hook:"مهرجان أفروبيانو",
+ c:[["الخبر","Fact Magazine","https://www.factmagazines.com/uae/abu-dhabi/afrobiano-fest-returns-to-abu-dhabi","news"],["تواصل مباشر","not found","","nf"]]}
 ];
 
-const CITY={jed:"جدة",ruh:"الرياض",dxb:"دبي"};
+const CITY={jed:"جدة",ruh:"الرياض",khb:"الخبر",med:"المدينة",dxb:"دبي",auh:"أبوظبي"};
+const TY={venue:"مكان",promo:"منظم",fest:"مهرجان",collab:"تعاون",comm:"جالية",season:"موسم"};
 const SPD={now:["نحجز هالأسبوع","now"],jan:["قبل رمضان","jan"],later:["طريق أطول","later"]};
-const VL={"2":"TWO",own:"OWN",news:"NEWS",nf:"NOT FOUND"};
+const CO=["jed","ruh","khb","med","dxb","auh"];L.sort((a,b)=>CO.indexOf(a.city)-CO.indexOf(b.city));
+const VL={"2":"TWO",own:"OWN",news:"NEWS",list:"LISTING",nf:"NOT FOUND"};
 function msgAR(x){return `السلام عليكم ورحمة الله
 معكم فريق كُن، نمثل الفنان JUNIOR (أفرو مع هيب هوب قديم) وألبومه «منبع الفوضى».
 تابعنا ${x.hook} عندكم، ونشوف إن فقرة حية قصيرة لجونيور تعطي جمهوركم لحظة مختلفة ومقاطع تنتشر لحساباتكم.
@@ -258,12 +371,12 @@ const st=JSON.parse(localStorage.getItem("jr-shows")||"{}");
 let F="all";
 function render(){
  const el=document.getElementById("list");el.innerHTML="";
- L.filter(x=>F=="all"||x.city==F||(F=="afro"&&x.afro>=4)||(F=="now"&&x.speed=="now")||(F=="open"&&!st[x.id])).forEach(x=>{
+ L.filter(x=>F=="all"||x.city==F||(F=="oth"&&(x.city=="khb"||x.city=="med"))||(F=="uae"&&(x.city=="dxb"||x.city=="auh"))||(F=="col"&&(x.t=="collab"||x.t=="comm"||x.t=="season"))||(F=="afro"&&x.afro>=4)||(F=="now"&&x.speed=="now")||(F=="open"&&!st[x.id])).forEach(x=>{
   const d=document.createElement("div");d.className="c"+(st[x.id]?" done":"");
   const wa=x.c.find(c=>c[2].startsWith("https://wa.me"));
   d.innerHTML=`<div class="row"><div><h3>${x.name}</h3><div class="ar">${x.ar}</div></div><span class="afro" title="قرب المكان من الأفرو">${"●".repeat(x.afro)}${"○".repeat(5-x.afro)}</span></div>
-  <div class="meta"><span class="t">${CITY[x.city]}</span><span class="t ${SPD[x.speed][1]}">${SPD[x.speed][0]}</span></div>
-  <p>${x.facts}</p><p><b>قيمته لهم ولجمهورهم:</b> ${x.why}</p><p><b>نطلب:</b> ${x.ask}</p>
+  <div class="meta"><span class="t">${CITY[x.city]}</span><span class="t">${TY[x.t||"venue"]}</span><span class="t ${SPD[x.speed][1]}">${SPD[x.speed][0]}</span></div>
+  <p>${x.facts}</p><p><b>قيمته لهم ولجمهورهم:</b> ${x.why}</p><p><b>نطلب:</b> ${x.ask}</p>${x.psy?`<p class="psy"><b>ليش يقولون نعم:</b> ${x.psy}</p>`:""}
   <ul class="ct">${x.c.map(c=>`<li><span class="v v-${c[3]}">${VL[c[3]]}</span><span>${c[0]}: ${c[2]?`<a href="${c[2]}" target="_blank" rel="noopener" dir="ltr">${c[1]}</a>`:`<span dir="auto">${c[1]}</span>`}</span></li>`).join("")}</ul>
   <div class="acts">${wa?`<a class="btn wa" target="_blank" rel="noopener" href="${wa[2]}?text=${encodeURIComponent(msgAR(x))}">واتساب</a>`:""}
   <button class="btn" data-m="ar">الرسالة عربي</button><button class="btn" data-m="en">English</button>
@@ -278,7 +391,7 @@ function render(){
 function cp(t){navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{const e=document.getElementById("toast");e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1200)}).catch(()=>{})}
 document.querySelectorAll("#flt .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll("#flt .chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");F=b.dataset.f;render()});
 render();
-const S=[["The Container site + contact","https://thecontainerlive.com/contact/"],["The Container Linktree","https://linktr.ee/TheContainerKsa"],["OO Experience Linktree","https://linktr.ee/ooexperience"],["Makan events Linktree","https://linktr.ee/makan.event"],["The Warehouse Linktree","https://linktr.ee/TheWarehouse.ksa"],["Platinumlist Jeddah Afrobeats","https://jeddah.platinumlist.net/nightlife/nightlife-afrobeats"],["OBE AWEN at La Plage","https://jeddah.platinumlist.net/event-tickets/104320/obe-presents-awen-afro-house-night-jeddah"],["Cloud9 × House of Yanos Riyadh","https://riyadh.platinumlist.net/event-tickets/106464/cloud9-house-of-yanos-present-best-of-both-worlds-in-riyadh"],["Cloud 9 at The Warehouse (CairoScene)","https://cairoscene.com/buzz/the-warehouse-hosts-cloud-9-for-hip-hop-party-on-april-19th"],["African Night, VibeScape (Arab News)","https://arabnews.com/node/2580668/amp"],["Spotlight at Hayy Jameel (Arab News)","https://www.arabnews.pk/node/2638054"],["Hayy Jameel contact","https://hayyjameel.org/contact/"],["Fawerha, 4M Events (Okaz)","https://www.okaz.com.sa/ampArticle/2127607"],["Beast House (Arab News)","https://www.arabnews.pk/node/2612443"],["Syrup and Riyadh scene (Arab News)","https://arabnews.com/node/2448736/saudi-arabia"],["The Warehouse profile (MDLBEAST)","https://mdlbeast.com/xp-feed/music-industry/the-warehouse-the-saudi-music-venue-spotlighting-emerging-artists"],["Saudi Music Hub events","https://musichubs.moc.gov.sa/en/events"],["Balad Beast (Arab News)","https://www.arabnews.com/node/2584252/lifestyle"],["Onyx Arena Jeddah (Arab News)","https://www.arabnews.pk/node/2562986/saudi-arabia"],["XPERFORM","https://mdlbeast.com/events/xp-music-futures/xperform"],["AfroLOUD","https://dubai.platinumlist.net/event-tickets/97722/afro-loud"],["AFC Asian Cup 2027 dates","https://en.wikipedia.org/wiki/2027_AFC_Asian_Cup"]];
+const S=[["The Container site + contact","https://thecontainerlive.com/contact/"],["The Container Linktree","https://linktr.ee/TheContainerKsa"],["OO Experience Linktree","https://linktr.ee/ooexperience"],["Makan events Linktree","https://linktr.ee/makan.event"],["The Warehouse Linktree","https://linktr.ee/TheWarehouse.ksa"],["Platinumlist Jeddah Afrobeats","https://jeddah.platinumlist.net/nightlife/nightlife-afrobeats"],["OBE AWEN at La Plage","https://jeddah.platinumlist.net/event-tickets/104320/obe-presents-awen-afro-house-night-jeddah"],["Cloud9 × House of Yanos Riyadh","https://riyadh.platinumlist.net/event-tickets/106464/cloud9-house-of-yanos-present-best-of-both-worlds-in-riyadh"],["Cloud 9 at The Warehouse (CairoScene)","https://cairoscene.com/buzz/the-warehouse-hosts-cloud-9-for-hip-hop-party-on-april-19th"],["African Night, VibeScape (Arab News)","https://arabnews.com/node/2580668/amp"],["Spotlight at Hayy Jameel (Arab News)","https://www.arabnews.pk/node/2638054"],["Hayy Jameel contact","https://hayyjameel.org/contact/"],["Fawerha, 4M Events (Okaz)","https://www.okaz.com.sa/ampArticle/2127607"],["Beast House (Arab News)","https://www.arabnews.pk/node/2612443"],["Syrup and Riyadh scene (Arab News)","https://arabnews.com/node/2448736/saudi-arabia"],["The Warehouse profile (MDLBEAST)","https://mdlbeast.com/xp-feed/music-industry/the-warehouse-the-saudi-music-venue-spotlighting-emerging-artists"],["Saudi Music Hub events","https://musichubs.moc.gov.sa/en/events"],["Balad Beast (Arab News)","https://www.arabnews.com/node/2584252/lifestyle"],["Onyx Arena Jeddah (Arab News)","https://www.arabnews.pk/node/2562986/saudi-arabia"],["XPERFORM","https://mdlbeast.com/events/xp-music-futures/xperform"],["AfroLOUD","https://dubai.platinumlist.net/event-tickets/97722/afro-loud"],["AFC Asian Cup 2027 dates","https://en.wikipedia.org/wiki/2027_AFC_Asian_Cup"],["AOGEN Riyadh Coachella Vol II","https://luma.com/n6j6m8ls"],["FOWG rooftop (Arab News)","https://arab.news/w8hu6"],["The Storytellers 5x5","https://jeddah.platinumlist.net/event-tickets/55-night-five-comedians-five-singers"],["El Parade at Natchi","https://jeddah.platinumlist.net/event-tickets/105498/elparad"],["Rixos Obhur stage (Arab News)","https://www.arabnews.com/node/2633607/lifestyle"],["Lil Eazy (MDLBEAST)","https://mdlbeast.com/performers/lil-eazy"],["Sudanese culture in Jeddah (Arab News)","https://www.arabnews.pk/node/2601917"],["Khobar Season 2026-27","https://www.factmagazines.com/saudi-arabia/al-khobar/everything-you-need-to-know-about-al-khobar-season"],["Madinah Winter 2026-27 (Sayidaty)","https://www.sayidaty.net/node/1827269"],["SALT Al Bahar experiences","https://saltalbahar.com/pages/experiences"],["AFROWAVE Dubai (Luma)","https://luma.com/w6f5ba9n"],["Afrobiano Fest Abu Dhabi","https://www.factmagazines.com/uae/abu-dhabi/afrobiano-fest-returns-to-abu-dhabi"]];
 document.getElementById("src").innerHTML=S.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(" · ");
 </script>
 </body>
