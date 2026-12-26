@@ -3,7 +3,7 @@
 // in the book. The browser also keeps a local fallback, so a slow or failed call never leaves the reader empty.
 import { generateText } from 'ai';
 
-const MODELS = (process.env.BOOK_MODELS || 'anthropic/claude-haiku-5.5,anthropic/claude-sonnet-5.6,anthropic/claude-opus-5.5,google/gemini-3.5-flash,openai/gpt-5.4-mini').split(',');
+const MODELS = (process.env.BOOK_MODELS || 'zai/glm-5.3,moonshotai/kimi-k3,anthropic/claude-haiku-5.5,google/gemini-3.5-flash').split(',');
 const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 const hits = new Map(); // light per-instance rate limit
 function limited(ip) {
