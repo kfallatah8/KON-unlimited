@@ -123,6 +123,19 @@ details.val summary::-webkit-details-marker{display:none}
 .br{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;font-size:13.5px}
 .br .bar{grid-column:1/-1;height:4px;background:var(--line);width:auto;margin-top:2px}.br .bar i{display:block;height:4px;background:var(--acc)}
 .br i.psy{font-size:12px}
+.nl{display:grid;gap:14px;margin-top:14px}
+.nd{border:1px solid var(--line);background:#fbf8f1;padding:14px 16px;min-width:0;overflow-wrap:anywhere}
+.nd .cc{max-width:100%;overflow:hidden;text-overflow:ellipsis}.nh>*{min-width:0}
+.nh{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.nr{font-size:13px;color:var(--mute);min-width:22px}
+.ns{font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid var(--ink);white-space:nowrap}
+.ns b{margin-inline-start:6px}
+.ns.t1{background:var(--acc);border-color:var(--acc);color:#fff}.ns.t2{border-color:var(--acc);color:var(--acc)}
+.tg span.au{border-style:dashed}
+.nb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px;margin:8px 0}
+.nb p{margin:0;font-size:13.5px;line-height:1.75}.nb b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.morebtn{margin:14px auto 0;display:block;padding:8px 22px;border:1px solid var(--ink);background:none;font:inherit;cursor:pointer}
+.gapl{margin:6px 0 0;padding-inline-start:18px}.gapl li{margin:5px 0;line-height:1.75;font-size:14px}
 </style>
 </head>
 <body>
@@ -144,6 +157,44 @@ details.val summary::-webkit-details-marker{display:none}
  <h3>الأعلى تذكرا في إعلاناتهم 2026 (YouGov)</h3>
  <p class="note">زيادة نقاط الوعي بالإعلان خلال الشهر · تقيس أثر الإعلان على الناس لا حجم الإنفاق</p>
  <div class="facts" id="yougov"></div>
+</section>
+
+<section id="need">
+ <h2>من يحتاجنا أكثر</h2>
+ <p class="lede">لا نعرف كم ينفق كل معلن ولا كم يربح · لكن إعلاناته ومواقعه تكشف أين يتعثر · قرأنا إعلانات كل معلن حي وفحصنا المواقع التي يرسلون إليها عملاءهم على مقاس الجوال · ثم رتبناهم من الأكثر حاجة · كل بطاقة تذكر السبب والقراءة النفسية وأول ما نريه لهم والقيمة لهم ولعملائهم</p>
+ <div class="facts" id="nIns"></div>
+ <div class="chips" id="nChips"></div>
+ <div class="note" id="ncount"></div>
+ <div class="nl" id="nList"></div>
+ <button class="morebtn" id="nMore" type="button">اعرض المزيد</button>
+ <div class="two">
+  <div><h3>توقفت إعلاناتهم منذ مسحنا السابق</h3><div class="ccs" id="nStop"></div><p class="note">قد يكون التوقف لأن النتائج لم تأت · أو انتهاء موسم · نسألهم بلطف ماذا حدث</p></div>
+  <div><h3>كيف يقرأ المؤشر</h3><ul class="gapl">
+   <li>عاجل 60 فأكثر · مرتفع 40 إلى 59 · متوسط 25 إلى 39</li>
+   <li>العلامات بخط متصل من الإعلانات نفسها · والعلامات بخط متقطع من فحص موقعهم</li>
+   <li>نزيد العقار والاستثمار والتمويل درجات لأنها أولويتنا</li>
+   <li>المؤشر يقول أين الألم الظاهر لا حجم الميزانية · معلن كبير قد يكون أحوج من صغير</li>
+  </ul></div>
+ </div>
+ <div class="two">
+  <div><h3>ثغرات وجدناها في بياناتنا وكيف نسدها</h3><ul class="gapl">
+   <li>ميتا تعرض الإعلانات الحية فقط في السعودية بلا إنفاق ولا وصول · لذلك نقرأ السلوك لا المبلغ</li>
+   <li>نقرأ أقوى أربعة إعلانات لكل صفحة · المعلن الكبير قد يخفي في بقية إعلاناته علامات أخرى</li>
+   <li>27 موقعا منعت فحصنا الآلي بجدار حماية · لم نحكم عليها بشيء</li>
+   <li>البكسل الذي يعمل بعد موافقة الزائر على ملفات تعريف الارتباط أو بعد ثوان طويلة قد لا يظهر في فحصنا · نتأكد يدويا قبل أي حديث</li>
+   <li>سناب وتيك توك بلا مكتبة إعلانات عامة للسعودية · معلن يعتمد عليهما يظهر عندنا أقل نشاطا مما هو</li>
+   <li>بعض الصفحات تصنيفها خطأ مثل صفحة مجوهرات ظهرت في العقار · نصححها عند المراجعة</li>
+   <li>18 صفحة في القائمة لم نجد لها اليوم إعلانا حيا · نقلناها إلى قائمة التوقف</li>
+  </ul></div>
+  <div><h3>طرق أخرى لنعرف من يحتاجنا</h3><ul class="gapl">
+   <li>إعلانات وظائف تسويق أو مبيعات متكررة للشركة نفسها · دوران الفريق يعني أن النتائج لا تأتي</li>
+   <li>تقييمات قوقل التي تشكو من عدم الرد على الهاتف أو واتساب · العميل وصل ولم يجد أحدا</li>
+   <li>مشاريع عقارية متأخرة في وافي أو وحدات غير مباعة في سكني مع إعلانات حية · ضغط بيع حقيقي</li>
+   <li>نفس العقار يعاد نشره بسعر أقل في عقار وبيوت · السعر ينزل لأن الطلب لا يأتي</li>
+   <li>تقييم تطبيق الشركة يهبط في متجر التطبيقات · العميل يشتكي بعد التحميل</li>
+   <li>تغير الوكالة أو اختفاء الإعلانات ثم عودتها بأسلوب مختلف تماما</li>
+  </ul></div>
+ </div>
 </section>
 
 <section id="list">
@@ -249,6 +300,7 @@ details.val summary::-webkit-details-marker{display:none}
 <script src="frame.js"></script>
 <script src="values.js"></script>
 <script src="ads.js"></script>
+<script src="need.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -259,6 +311,7 @@ const toId=b=>{let n=0n;for(const c of b)n=n*36n+BigInt(parseInt(c,36));return n
 const PRI=['Real estate','Investment & wealth','Banks','Fintech & BNPL','Insurance'];
 const R=(window.A||[]).map(r=>{const o={n:r[0],s:SECS[r[1]],a:r[2],L:r[3],l90:r[4],l30:r[5],smp:r[6],pl:r[7],pid:toId(r[8]),src:r[9],seen:r[10]||0};
  o.b=r[8];const ax=(window.AX||{})[r[8]];if(ax&&ax[0]&&!o.a){o.a=+ax[0];o.L=+ax[10]||o.L;o.pl=new Set((ax[6]||'').split('')).size||o.pl;o.ax=1}
+ {const fc=(window.FC||{})[r[8]];if(!o.a&&fc){o.a=fc;o.fc=1}}
  o.uns=o.a===0;
  o.heat=Math.round(70*Math.log10(o.a+1)/Math.log10(1201)+15*Math.min(o.pl,5)/5+15*(o.smp?Math.min(o.l30/o.smp,1):0));
  const hi=o.a>=60, lg=o.L>=90||o.l90>=3; o.qd=o.uns?0:hi&&lg?1:hi?2:lg?3:4;
@@ -268,7 +321,7 @@ const R=(window.A||[]).map(r=>{const o={n:r[0],s:SECS[r[1]],a:r[2],L:r[3],l90:r[
 const QN={0:"نشط",1:"رابح ثابت",2:"متجدد سريع",3:"صغير ثابت",4:"تجريبي"};
 const libUrl=pid=>`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=SA&view_all_page_id=${pid}`;
 // tabs
-const T=[["sum","الخلاصة"],["list","القائمة الكاملة"],["ads","الإعلانات"],["an","تحليل الإعلانات"],["goog","قوقل ويوتيوب"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
+const T=[["sum","الخلاصة"],["need","من يحتاجنا أكثر"],["list","القائمة الكاملة"],["ads","الإعلانات"],["an","تحليل الإعلانات"],["goog","قوقل ويوتيوب"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
 $('#tabs').innerHTML=T.map(([i,t])=>`<a href="#${i}" data-t="${i}">${t}</a>`).join('');
 const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));};
 window.addEventListener('hashchange',()=>{show(location.hash.slice(1)||'sum');window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})});
@@ -276,7 +329,7 @@ show(location.hash.slice(1)||'sum');
 // KPIs
 const totAds=R.reduce((s,r)=>s+r.a,0), secs=[...new Set(R.map(r=>r.s))];
 const GG=window.G||[];const reN=R.filter(r=>r.s==="Real estate").length, invN=R.filter(r=>r.s==="Investment & wealth"||r.s==="Banks"||r.s==="Fintech & BNPL").length;
-const k=[[fmt(R.length),"شركة تعلن على ميتا الآن"],[fmt(reN),"منها عقار"],[fmt(invN),"استثمار وتمويل"],[fmt(GG.length),"معلن عقار واستثمار على قوقل"],[fmt(totAds),"إعلان حي مقاس"],[fmt(Object.keys(window.AX||{}).length),"معلن قرأنا إعلاناته"],[fmt(Object.values(window.CT||{}).filter(c=>c.tel||c.em||c.wa||c.wad).length),"معلن بهاتف أو بريد منشور"],[secs.length,"قطاع"]];
+const k=[[fmt(R.length),"شركة تعلن على ميتا الآن"],[fmt(reN),"منها عقار"],[fmt(invN),"استثمار وتمويل"],[fmt(GG.length),"معلن عقار واستثمار على قوقل"],[fmt(totAds),"إعلان حي مقاس"],[fmt(Object.keys(window.FC||{}).length),"معلن قرأنا إعلاناته"],[fmt((window.NEED||[]).filter(x=>x[1]>=60).length),"معلن بعلامات حاجة عاجلة"],[fmt(Object.values(window.CT||{}).filter(c=>c.tel||c.em||c.wa||c.wad).length),"معلن بهاتف أو بريد منشور"],[secs.length,"قطاع"]];
 $('#kpis').innerHTML=k.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 // summary
 const RS=R.filter(r=>!r.uns);const byHeat=[...RS].sort((a,b)=>b.heat-a.heat), byLong=RS.filter(r=>r.a>=10).sort((a,b)=>b.L-a.L);
@@ -403,6 +456,65 @@ function anRender(k){const G=grp[k],m=mix(G);
 $('#anChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#anChips .chip').forEach(c=>c.classList.toggle('on',c===b));anRender(b.dataset.k)});
 $('#anChips').innerHTML=[['re','العقار '+grp.re.length],['fin','الاستثمار والتمويل '+grp.fin.length],['oth','بقية القطاعات '+grp.oth.length]].map(([k,t],i)=>`<button class="chip${i?'':' on'}" data-k="${k}">${t}</button>`).join('');
 anRender('re');
+// ===== who needs us most =====
+const NRS={
+ R:['أطلق إعلانين جديدين أو أكثر خلال 14 يوما',20,'يبحث عن رسالة تنجح · كثرة الإطلاق تعني أن السابق لم يعط النتيجة المطلوبة','قراءة لإعلاناتهم الحية تبين أي رسالة تعمل ولماذا وما الزاوية التي لم يجربوها','يوقفون الإنفاق على التجارب العشوائية ويثبتون على رسالة رابحة','يرى العميل رسالة واضحة واحدة بدل عروض متبدلة تربكه'],
+ D:['خصم 40% أو أكثر في إعلاناته',15,'يضغط على الهامش ليبيع · الخصم العميق غالبا علاج لطلب ضعيف أو مخزون متراكم','خطة عرض تحمي الهامش بقيمة مضافة بدل الخصم العميق','يبيعون دون أن يعلموا السوق انتظار التخفيض','يحصل العميل على قيمة حقيقية لا سعرا مؤقتا يندم بعده'],
+ F:['يرسل العميل إلى نموذج داخل ميتا',10,'يجمع أرقاما لا ثقة · نموذج الدقيقة الواحدة يأتي بعملاء ضعيفي النية ويثقل فريق المبيعات','مسار عميل كامل من الإعلان حتى البيع مع صفحة ثقة وتأهيل قبل الاتصال','يقل الوقت الضائع على أرقام لا ترد ويرتفع الإغلاق','يجد العميل إجاباته قبل أن يطلب الاتصال'],
+ U:['لغة استعجال مثل لفترة محدودة',10,'الاستعجال المتكرر يفقد أثره · غالبا علامة على ضغط هدف شهري','تقويم حملات مبني على مواسم الطلب الحقيقية بدل استعجال دائم','يحتفظون بأثر الندرة لوقت يستحقه','يثق العميل بأن العرض حقيقي حين يقال إنه محدود'],
+ B:['إعلانات كثيرة مقابل جمهور صغير',10,'يشتري الوصول بالمال لأن الاسم لا يجذب وحده · كل عميل يكلف أكثر من منافس معروف','خطة اسم وحضور تجعل الإعلان يعمل على أرض دافئة','تنخفض تكلفة العميل مع كل شهر بدل أن تبقى ثابتة','يتعامل العميل مع اسم يعرفه ويطمئن له'],
+ r:['إعلان جديد خلال 14 يوما',8,'نشط ويختبر الآن · وقت مناسب للحديث قبل أن تثبت ميزانيته','ملاحظات سريعة على إعلانه الجديد قبل أن يصرف عليه أكثر','يصححون في البداية لا بعد صرف الميزانية','يرى العميل إعلانا أوضح من أول يوم'],
+ P:['يعرض تقسيطا أو دفعات',8,'يخفف ألم الدفع لأن السعر وحده لا يقنع','صفحة تقسيط واضحة تحسب الدفعة للعميل بالأرقام','يتحول التقسيط من شعار إلى قرار يتخذه العميل بنفسه','يعرف العميل التزامه الشهري بدقة قبل أن يتواصل'],
+ T:['يظهر في إعلانه نص قالب فارغ مثل {{product.brand}}',8,'خطأ تقني ظاهر للعميل · يدل على حملات آلية بلا مراجعة','لقطة لإعلانهم الذي يظهر فيه نص القالب مع طريقة إصلاحه','يمنعون خطأ يراه كل من يمر على الإعلان','يرى العميل إعلانا سليما يليق بالاسم'],
+ X:['نصف إعلاناته أو أكثر بنفس النص',6,'ينسخ ولا يختبر · نفس الرسالة تتعب الجمهور بسرعة','مكتبة زوايا مختلفة للرسالة نفسها مبنية على دوافع جمهورهم','تعيش الحملة أطول قبل أن يتعب الجمهور','يرى العميل كل مرة سببا جديدا للاهتمام'],
+ W:['يرسل العميل إلى واتساب مباشرة',6,'البيع كله في الرد · بطء الرد أو ضعفه يضيع العميل بعد أن دفع ثمنه','نظام رد وتأهيل ومتابعة على واتساب يقيس كل محادثة','لا يضيع عميل دفعوا ثمن وصوله','يجد العميل ردا سريعا ومفيدا في أي وقت'],
+ N:['ثلاثة إعلانات أو أكثر بلا رابط',6,'يدفع ثمن الانتباه ثم لا يعطي العميل خطوة تالية','خطوة تالية واضحة لكل إعلان من رسالة أو صفحة أو حجز','يتحول الانتباه المدفوع إلى عملاء','يعرف العميل ماذا يفعل بعد أن يهتم'],
+ O:['أقوى إعلان عمره أكثر من 120 يوما بلا تجديد',6,'إما زاوية رابحة لم توسع أو إعلان منسي يستهلك الميزانية','مراجعة أقدم إعلاناتهم مع قرار واضح وسع أو أوقف','تذهب الميزانية إلى ما يعمل الآن','يرى العميل رسالة حديثة تناسب وقته'],
+ V:['يجرب ثلاث نسخ أو أكثر لكل إعلان',5,'يختبر كثيرا · يحتاج من يقرأ النتائج لا من ينتج نسخا أكثر','قراءة نتائج اختباراتهم وتحويلها إلى قاعدة رسائل','يتعلمون من كل اختبار بدل أن يكرروه','يرى العميل الرسالة الأنسب له'],
+ H:['يوزع العملاء على ثلاث وجهات أو أكثر',4,'مسار مشتت · العميل يصل إلى أماكن مختلفة فيصعب قياس أي شيء','مسار واحد واضح يقاس من الإعلان حتى البيع','يعرفون أي إعلان جاء بأي بيع','يجد العميل تجربة واحدة متسقة'],
+ d:['يعتمد على الخصم',5,'السعر هو الحجة الأولى','زوايا قيمة غير السعر مبنية على ما يهم عميلهم','هامش أفضل في كل بيع','يشتري العميل لسبب يبقى بعد انتهاء العرض'],
+ m:['موقعه لا يشغل بكسل ميتا عند الفتح في فحصنا',12,'ينفق على إعلانات ميتا ولا يرى ما يحدث بعد الضغط · لا يستطيع أن يعرف أي إعلان باع','تقرير قصير يبين ما يفوتهم بلا قياس وكيف يركب القياس في يوم واحد','يعرفون العائد الحقيقي لكل ريال ويوقفون ما لا يبيع','يرى العميل إعلانات أقرب لاهتمامه بدل إعلانات عامة'],
+ n:['لا يوجد أي أداة قياس على موقعه في فحصنا',6,'لا ميتا ولا قوقل ولا تيك توك ولا سناب · كل قرار تسويق مبني على التخمين','خطة قياس كاملة من أول ضغطة حتى البيع','تتحول الميزانية من تخمين إلى قرار','تتحسن التجربة لأن ما يزعج العميل يظهر في الأرقام'],
+ s:['موقعه احتاج أكثر من 8 ثوان ليكتمل على مقاس الجوال في فحصنا',6,'جزء من العملاء المدفوع ثمنهم يغادر قبل أن يرى الصفحة','تسجيل شاشة لموقعهم على الجوال مع زمن الفتح وما يبطئه','يصل عدد أكبر ممن دفعوا ثمن ضغطتهم إلى الصفحة','يرى العميل الصفحة فورا'],
+ v:['موقعه غير مهيأ للجوال في فحصنا',6,'الإعلان على الجوال والصفحة ليست له','لقطة لصفحتهم على الجوال مع النسخة المصححة','لا يخسرون عميل الجوال بعد أن وصل','يتصفح العميل براحة من هاتفه'],
+ c:['لا رقم ولا واتساب ولا نموذج ظاهر في موقعه',4,'العميل المهتم لا يجد طريقا سريعا للتواصل','زر تواصل واضح في كل صفحة مع متابعة كل طلب','لا يضيع عميل جاهز','يصل العميل إليهم بضغطة واحدة']
+};
+const NIDX={};(window.NEED||[]).forEach((x,i)=>NIDX[x[0]]=x);
+const NR=R.filter(r=>NIDX[r.b]).map(r=>{const x=NIDX[r.b];const codes=(x[2]+x[3]).split('').filter(c=>NRS[c]);const top=[...codes].sort((a,b)=>NRS[b][1]-NRS[a][1]);return {r,sc:x[1],codes:top,h:x[4],c:x[5],hook:x[7],aud:x[3]}}).sort((a,b)=>b.sc-a.sc);
+const tierOf=s=>s>=60?['عاجل','t1']:s>=40?['مرتفع','t2']:s>=25?['متوسط','t3']:['منخفض','t4'];
+let nsec='all',nshow=60;
+const nsecs=[['all','الكل'],['Real estate','عقار'],['fin','استثمار وتمويل'],['Clinics & aesthetics','عيادات'],['oth','بقية القطاعات']];
+$('#nChips').innerHTML=nsecs.map(([k,t])=>`<button class="chip${k==='all'?' on':''}" data-n="${k}">${t}</button>`).join('');
+const nIn=n=>nsec==='all'||(nsec==='fin'?FINS.includes(n.r.s):nsec==='oth'?!['Real estate','Clinics & aesthetics'].includes(n.r.s)&&!FINS.includes(n.r.s):n.r.s===nsec);
+function ndraw(){const L=NR.filter(nIn);const t=[0,0,0];L.forEach(n=>{if(n.sc>=60)t[0]++;else if(n.sc>=40)t[1]++;else if(n.sc>=25)t[2]++});
+ $('#ncount').textContent=`${fmt(L.length)} معلن مقاس · عاجل ${fmt(t[0])} · مرتفع ${fmt(t[1])} · متوسط ${fmt(t[2])} · نعرض أعلى ${fmt(Math.min(nshow,L.length))}`;
+ $('#nList').innerHTML=L.slice(0,nshow).map((n,i)=>{const r=n.r;const [tw,tc]=tierOf(n.sc);const p=NRS[n.codes[0]]||[];const c0=CT[r.b]||{};const f1=v=>v?String(v).split(',')[0]:'';const ct={w:c0.w,tel:f1(c0.tel),wa:f1(c0.wa),em:f1(c0.em)};
+  return `<article class="nd"><div class="nh"><span class="nr">${i+1}</span><div class="nn"><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)} · ${fmt(n.c)} إعلان حي${n.h?` · ${esc(n.h)}`:''}</div></div><span class="ns ${tc}">${tw}<b>${n.sc}</b></span></div>
+  <div class="tg">${n.codes.map(c=>`<span${'mnsvc'.includes(c)?' class="au"':''}>${NRS[c][0]}</span>`).join('')}</div>
+  ${n.hook&&!/^\{\{/.test(n.hook)?`<p class="hk">«${esc(n.hook)}…»</p>`:''}
+  <div class="nb"><p><b>القراءة النفسية</b>${p[2]||''}</p><p><b>أول ما نريه لهم</b>${p[3]||''}</p><p><b>القيمة لهم</b>${p[4]||''}</p><p><b>القيمة لعملائهم</b>${p[5]||''}</p></div>
+  <div class="ccs">${chip(libUrl(r.pid),'كل إعلاناته','ad')}${ct.w?chip('https://'+ct.w,ct.w):''}${ct.tel?chip('tel:'+ct.tel,ct.tel,'p'):''}${ct.wa?chip('https://wa.me/'+ct.wa,'واتساب '+ct.wa,'p'):''}${ct.em?chip('mailto:'+ct.em,ct.em,'p'):''}${!(ct.tel||ct.wa||ct.em)?'<span class="note">التواصل لم نحصل</span>':''}</div></article>`}).join('');
+ $('#nMore').hidden=nshow>=L.length}
+$('#nChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;nsec=b.dataset.n;nshow=60;document.querySelectorAll('#nChips .chip').forEach(c=>c.classList.toggle('on',c===b));ndraw()});
+$('#nMore').addEventListener('click',()=>{nshow+=60;ndraw()});
+ndraw();
+(function(){const st=window.NST||{};const all=NR.length;const cnt=c=>NR.filter(n=>n.codes.includes(c)).length;
+ const reN=NR.filter(n=>n.r.s==='Real estate');const reR=reN.filter(n=>n.codes.includes('R')).length;
+ const chk=st.aud-st.k;
+ const ins=[
+  `<b>ينفقون ولا يقيسون</b> فحصنا ${fmt(chk)} موقعا يرسل إليه المعلنون عملاءهم · ${fmt(st.m)} منها لم يشغل بكسل ميتا عند الفتح رغم أن أصحابها يدفعون لإعلانات ميتا الآن · و${fmt(st.n)} بلا أي أداة قياس من ميتا أو قوقل أو تيك توك أو سناب · هؤلاء لا يعرفون أي إعلان باع`,
+  `<b>يعيدون المحاولة</b> ${fmt(cnt('R'))} معلن أطلق إعلانين جديدين أو أكثر خلال أسبوعين · في العقار ${fmt(reR)} من ${fmt(reN.length)} · كثرة الإطلاق في وقت قصير أوضح علامة على أن الرسالة السابقة لم تبع`,
+  `<b>يشترون البيع بالهامش</b> ${fmt(cnt('D'))} معلن يعلن خصما 40% أو أكثر · و${fmt(cnt('U'))} يكرر لغة الاستعجال`,
+  `<b>يدفعون ثم يضيعون العميل</b> ${fmt(cnt('F'))} يرسل العميل إلى نموذج ميتا و${fmt(cnt('W'))} إلى واتساب مباشرة و${fmt(cnt('N'))} لديه ثلاثة إعلانات أو أكثر بلا رابط`,
+  `<b>أخطاء يراها العميل</b> ${fmt(cnt('T'))} معلن يظهر في إعلانه نص قالب فارغ مثل {{product.brand}} · و${fmt(st.s)} موقعا احتاج أكثر من 8 ثوان ليكتمل على الجوال`,
+  `<b>توقفوا</b> ${fmt((window.NZ||[]).length)} معلن كان له إعلان حي في مسحنا السابق ولم نجد له اليوم أي إعلان حي · قد يكون توقف لأن النتائج لم تأت`
+ ];
+ $('#nIns').innerHTML=ins.map(t=>`<p>${t}</p>`).join('');
+ const Z=(window.NZ||[]).map(b=>R.find(r=>r.b===b)).filter(Boolean);
+ $('#nStop').innerHTML=Z.length?Z.map(r=>`<a class="cc" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a>`).join(''):'<span class="note">لا يوجد</span>';
+})();
+
+
 
 // google
 const GR=GG.map(g=>({live:g[0]===1,n:g[1],s:SECS[g[2]],ga:g[3],chk:g[4],fm:g[5],uns:true,seen:0})).sort((a,b)=>(b.live-a.live)||((PRI.indexOf(a.s)+100)%100-(PRI.indexOf(b.s)+100)%100)||b.ga-a.ga);
@@ -458,6 +570,7 @@ const M=[
  `<b>الإعلانات نفسها</b> لكل معلن قرأنا أقوى 30 إعلانا حيا · نعرض نص الخطاف وزر الإعلان ووجهة العميل والشكل والمنصات وعمر الإعلان مع رابط كل إعلان في مكتبة ميتا · صور الإعلانات محفوظة عندنا لأن روابط ميتا للصور تنتهي خلال أيام`,
  `<b>التواصل</b> الموقع هو وجهة إعلانهم نفسه · الهاتف والبريد والحسابات منقولة من موقعهم الرسمي فقط أو من رابط واتساب في إعلانهم · لا نخمن رقما ولا بريدا · إن لم نجد كتبنا لم نحصل · الموقع الذي يتبع منصة أخرى (مثل تطبيق توصيل أو تذاكر) لا ننسب تواصله للمعلن`,
  `<b>قراءة كُن</b> تصنيف الخطاف والمحفز النفسي آلي من نص الإعلان (مرساة السعر · الندرة · تجنب الخسارة · تخفيف ألم الدفع · الدليل والسلطة · التخيل الذاتي) ثم ملاحظات من بيانات الإعلان نفسه · للفريق لا للنشر`,
+ `<b>من يحتاجنا أكثر</b> مؤشر من علامات ظاهرة في إعلانات كل معلن (إعادة الإطلاق خلال 14 يوما · الخصم العميق · لغة الاستعجال · التقسيط · نموذج ميتا أو واتساب بلا موقع · إعلانات بلا رابط · نص قالب فارغ · تكرار النص · كثرة الإعلانات مقابل جمهور صغير · إعلان قديم بلا تجديد) ومن فحص موقع الوجهة على مقاس آيفون (بكسل ميتا وأدوات القياس · زمن الفتح · التهيئة للجوال · وجود هاتف أو واتساب أو نموذج) · لكل علامة وزن ثابت ويضاف وزن للعقار والاستثمار والتمويل`,
  `<b>لم نتواصل</b> مع أي معلن ولم نرسل شيئا`
 ];
 $('#method').innerHTML=M.map(f=>`<p>${f}</p>`).join('');
