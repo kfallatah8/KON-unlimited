@@ -3,7 +3,7 @@
 
 import { track } from './analytics'
 
-export type LeadKind = 'diagnosis' | 'booked' | 'talent' | 'company' | 'solution' | 'contact' | 'waitlist' | 'partner'
+export type LeadKind = 'diagnosis' | 'booked' | 'talent' | 'company' | 'solution' | 'contact' | 'waitlist' | 'partner' | 'community'
 export interface Lead {
   kind: LeadKind
   lang: 'ar' | 'en'

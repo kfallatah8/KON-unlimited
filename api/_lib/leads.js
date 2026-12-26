@@ -21,6 +21,7 @@ export const KINDS = {
   contact: { ar: 'تواصل', en: 'Contact', tag: 'speech_balloon' },
   waitlist: { ar: 'قائمة انتظار', en: 'Waitlist', tag: 'clipboard' },
   partner: { ar: 'طلب شراكة استراتيجية', en: 'Strategic partnership', tag: 'handshake' },
+  community: { ar: 'انضمام للمجتمع', en: 'Community join', tag: 'busts_in_silhouette' },
 }
 
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '')

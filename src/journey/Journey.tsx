@@ -8,7 +8,8 @@ import { startSilk } from './Silk'
 import { Seq } from './Parts'
 import { Chapter, Lines, Title } from './Kit'
 import { Home, Rail, RAIL_IDS } from './Home'
-import { LabPage, PartnerPage, TalentPage } from './Depts'
+import { HOUSES, LabPage, PartnerPage, TalentPage } from './Depts'
+import { CommunityPage, WhoPage, DoorPage, HAS_DOOR_READ, DOOR_SECTOR, FILES, LabFile, LabFiles, LabFrames, LabLedger, LabOpen, SECTORS, SectorPage } from './Deep'
 import { ar as plural, CASE_IDS, childrenOf, forest, HUE, Leaf, MARK, Network, onwardOf, X, type Node } from './Forest'
 
 const readLang = (): Lang => {
@@ -104,6 +105,7 @@ const MENU = {
     { id: 'lab', k: 'البحث والتطوير', b: 'مختبر كُن', top: true },
     { id: 'talent', k: 'حاضنة المواهب', b: 'نكتشف الموهبة من طريقة تفكيرها', top: true },
     { id: 'partner', k: 'الشراكات الاستراتيجية', b: 'للشركات والجهات الحكومية والمستثمرين', top: true },
+    { id: 'community', k: 'المجتمع', b: 'حلقات تعلم مع من يسبقك بخطوة', top: true },
     { id: 'own', k: 'أنظمتنا وعلاماتنا', b: 'ما ننصح به بنيناه أولا' },
     { id: 'cases', k: 'أعمالنا', b: 'قصص من الميدان' },
     { id: 'price', k: 'القيمة', b: 'لا نضع رقما  أنت من يحدده' },
@@ -116,6 +118,7 @@ const MENU = {
     { id: 'lab', k: 'R&D', b: 'KON Lab', top: true },
     { id: 'talent', k: 'Talent incubator', b: 'Talent found by the way it thinks', top: true },
     { id: 'partner', k: 'Partnerships', b: 'For companies, government entities and investors', top: true },
+    { id: 'community', k: 'Community', b: 'Learning circles with someone one step ahead', top: true },
     { id: 'own', k: 'Systems and brands', b: 'What we recommend, we built first' },
     { id: 'cases', k: 'Our work', b: 'Stories from the field' },
     { id: 'price', k: 'Value', b: 'We set no number, you do' },
@@ -279,8 +282,7 @@ function Cases({ c, lang }: { c: Copy; lang: Lang }) {
           </article>
         ))}
       </div>
-      <p className="tail" data-r><a href="/site.html#/work">{k.all}</a></p>
-      <aside className="yours" data-r>
+            <aside className="yours" data-r>
         <p><Lines t={k.yours} /></p>
         <a className="go" href="#start">{k.yoursGo}<i aria-hidden="true" /></a>
       </aside>
@@ -417,7 +419,7 @@ function Footer({ c, lang }: { c: Copy; lang: Lang }) {
           <nav aria-label="footer" className="rv-foot-nav">
             <ul>{items.map((x) => <li key={x.id}><a href={`#/${x.id}`}>{x.k}</a></li>)}</ul>
             <ul>
-              {c.foot.links.filter((l) => l.href.includes('tools')).map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
+              {c.foot.links.filter((l) => l.href.includes('lab')).map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
               <li><a href="#/all">{lang === 'ar' ? 'كل كُن' : 'All of KON'}</a></li>
               <li><a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a></li>
               <li><a href={`https://wa.me/${WHATSAPP}`} rel="noopener" target="_blank">WhatsApp</a></li>
@@ -430,10 +432,32 @@ function Footer({ c, lang }: { c: Copy; lang: Lang }) {
   )
 }
 
+/** Sub-pages that live in the deep rooms (sector partnerships, the lab), or null to fall back to Leaf. */
+function deep(path: string, lang: Lang, c: Copy): React.ReactNode | null {
+  const [top, id] = path.split('/')
+  if (top === 'partner' && SECTORS.some((s) => s.slug === id)) return <SectorPage slug={id} lang={lang} />
+  if (top === 'doors' && DOOR_SECTOR[id]) {
+    const d = c.doors.items.find((x) => x.id === id)
+    return <SectorPage slug={DOOR_SECTOR[id]} lang={lang} door={{ title: `${c.doors.q} · ${d?.n ?? ''}`, lede: d?.line ?? '', go: c.doors.tailGo }} />
+  }
+  if (top === 'doors' && HAS_DOOR_READ(id)) {
+    const d = c.doors.items.find((x) => x.id === id)
+    return <DoorPage id={id} lang={lang} name={d?.n ?? ''} line={d?.line ?? ''} k={c.doors.q} go={c.doors.tailGo} />
+  }
+  if (top === 'lab') {
+    if (id === 'files') return <LabFiles lang={lang} />
+    if (id === 'ledger') return <LabLedger lang={lang} />
+    if (id === 'frames') return <LabFrames lang={lang} />
+    if (id === 'open') return <LabOpen lang={lang} />
+    if (FILES.some((f) => f.slug === id)) return <LabFile slug={id} lang={lang} />
+  }
+  return null
+}
+
 function useRoute() {
   const read = () => {
     const h = location.hash
-    if (h.startsWith('#/')) return { open: h.slice(2), anchor: '' }
+    if (h.startsWith('#/')) { const [o, a = ''] = h.slice(2).split('#'); return { open: o, anchor: a } }
     const a = h.slice(1)
     return { open: '', anchor: a === 'en' || a === 'ar' ? '' : a }
   }
@@ -496,7 +520,7 @@ function All({ nodes, lang }: { nodes: Node[]; lang: Lang }) {
 
 function Onward({ path, nodes, c, lang }: { path: string; nodes: Node[]; c: Copy; lang: Lang }) {
   const x = X(lang)
-  const inside = path.includes('/') || ['doors', 'cases', 'own'].includes(path) ? [] : childrenOf(nodes, path)
+  const inside = path.includes('/') || ['doors', 'cases', 'own', 'partner', 'lab'].includes(path) ? [] : childrenOf(nodes, path)
   const next = onwardOf(nodes, path)
   return (
     <nav className="onward" aria-label={x.from}>
@@ -545,13 +569,16 @@ export default function Journey() {
   const top = here.split('/')[0]
   const at = index.findIndex((x) => x.id === top)
   useEffect(() => {
-    if (here) { scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); return }
+    if (here) {
+      if (route.anchor) { requestAnimationFrame(() => document.getElementById(route.anchor)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })); return }
+      scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); return
+    }
     if (route.anchor) document.getElementById(route.anchor)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })
   }, [here, route.anchor])
   const page: Record<string, React.ReactNode> = {
-    who: <Who c={c} />, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
+    who: <WhoPage lang={lang} pillars={c.who.pillars} houses={HOUSES[lang]} />, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
     cases: <Cases c={c} lang={lang} />, own: <Own c={c} />, team: <Team c={c} />, partner: <PartnerPage lang={lang} />,
-    lab: <LabPage lang={lang} />, talent: <TalentPage lang={lang} />,
+    lab: <LabPage lang={lang} />, talent: <TalentPage lang={lang} />, community: <CommunityPage lang={lang} />,
   }
   useRail(!here)
   const sub = here.includes('/')
@@ -568,7 +595,7 @@ export default function Journey() {
               ? <a className="go is-back" href={`#/${top}`}>{index[at]?.q}<i aria-hidden="true" /></a>
               : <a className="go is-back" href={here === 'all' ? '#top' : '#/all'}>{here === 'all' ? x.back : x.all}<i aria-hidden="true" /></a>}
           </p>
-          {here === 'all' ? <All nodes={nodes} lang={lang} /> : sub ? <Leaf path={here} c={c} lang={lang} founder={<Founder c={c} />} /> : page[here]}
+          {here === 'all' ? <All nodes={nodes} lang={lang} /> : sub ? (deep(here, lang, c) ?? <Leaf path={here} c={c} lang={lang} founder={<Founder c={c} />} />) : page[here]}
           {here !== 'all' && <Onward path={here} nodes={nodes} c={c} lang={lang} />}
         </main>
       ) : (

@@ -1,6 +1,8 @@
 import type React from 'react'
 import { breathe, type Copy, type Lang } from './content'
 import { Chapter, Lines } from './Kit'
+import PD from './data/partners.json'
+import LD from './data/lab.json'
 
 /**
  * The forest (khalid 2026-12-22 16:46Z): the home stays short and proves nothing, and the depth
@@ -12,7 +14,7 @@ import { Chapter, Lines } from './Kit'
 
 export interface Node { path: string; top: string; n: string; q: string; title: string }
 
-const TOPS = ['who', 'need', 'doors', 'own', 'lab', 'talent', 'partner', 'cases', 'begin', 'price', 'team'] as const
+const TOPS = ['who', 'need', 'doors', 'own', 'lab', 'talent', 'partner', 'community', 'cases', 'begin', 'price', 'team'] as const
 export const CASE_IDS = ['telkomsel', 'gamesclub', 'rosella']
 
 // What each sector is truly tied to: KON's own systems and platforms, a story, a senior lead.
@@ -58,7 +60,7 @@ const xs = {
     measuresQ: 'مؤشرات كُن', measuresT: ['ما نقرؤه معك', 'وما نضيفه نحن'],
     questionsQ: 'أسئلة القيمة', questionsT: ['ما قد تسأله', 'عن القيمة'],
     trustQ: 'الضمانات',
-    sectorK: 'قطاعه', teamK: 'من معك فيه', fullGo: 'الصفحة الكاملة للقطاع', openGo: 'افتحه وجرّبه', story: 'اقرأ القصة',
+    sectorK: 'قطاعه', teamK: 'من معك فيه', fullGo: 'كيف نعمل معك', openGo: 'افتحه وجرّبه', story: 'اقرأ القصة',
     netK: 'من شبكتنا',
     net: { digetpay: 'الشريك المالي', telkomsel: 'دخول السوق السعودي', gamesclub: 'التشغيل والضيافة' } as Record<string, string>,
     dpQ: 'الشريك المالي', dpName: 'دجيت باي', dpT: ['حلولنا المالية', 'تمر عبر دجيت باي'],
@@ -76,7 +78,7 @@ const xs = {
     measuresQ: 'KON measures', measuresT: ['What we read with you', 'and what we add'],
     questionsQ: 'Questions on value', questionsT: ['What you may ask', 'about value'],
     trustQ: 'Assurances',
-    sectorK: 'Its sector', teamK: 'With you on this', fullGo: 'The full sector page', openGo: 'Open and try it', story: 'Read the story',
+    sectorK: 'Its sector', teamK: 'With you on this', fullGo: 'How we work with you', openGo: 'Open and try it', story: 'Read the story',
     netK: 'From our network',
     net: { digetpay: 'Financial partner', telkomsel: 'Saudi market entry', gamesclub: 'Operations and hospitality' } as Record<string, string>,
     dpQ: 'Financial partner', dpName: 'DigetPay', dpT: ['Our financial solutions', 'run through DigetPay'],
@@ -109,7 +111,17 @@ export function forest(c: Copy, lang: Lang): Node[] {
     if (id === 'price') { kid('questions', x.questionsQ, one(x.questionsT, lang)); kid('trust', x.trustQ, one(c.trust.title, lang)) }
     if (id === 'cases') c.cases.items.forEach((k, j) => kid(CASE_IDS[j], k.name, `${k.metric} ${k.metricLabel}`))
     if (id === 'own') [...c.own.ventures, ...c.own.systems].forEach((b) => kid(b.id, b.x, b.line))
-    if (id === 'partner') kid('digetpay', x.dpName, one(x.dpT, lang))
+    if (id === 'partner') {
+      (PD.sectors as unknown as { slug: string; name: string; t1: string; t2: string }[]).forEach((s) => kid(s.slug, s.name, `${s.t1} ${s.t2}`))
+      kid('digetpay', x.dpName, one(x.dpT, lang))
+    }
+    if (id === 'lab') {
+      const r = lang === 'ar'
+        ? [['files', 'الملفات', 'ملف واحد في جلسة واحدة'], ['ledger', 'سجل التوقعات', 'نكتب التوقع قبل وقوعه ونتركه للزمن'], ['frames', 'أطر كُن', 'أدوات تفكير تعيد ترتيب السؤال'], ['open', 'التجارب المفتوحة', 'تجارب مسجلة قبل أن تبدأ']]
+        : [['files', 'Files', 'One file, one sitting'], ['ledger', 'Predictions ledger', 'Written before it happens, left to time'], ['frames', 'Frameworks', 'Thinking tools that reorder the question'], ['open', 'Open experiments', 'Registered before they start']]
+      r.forEach(([p, q, t]) => kid(p, q, t));
+      (LD.files as unknown as { slug: string; title: string; hook: string }[]).forEach((f) => kid(f.slug, f.title, f.hook))
+    }
   })
   return out
 }
@@ -118,8 +130,9 @@ export const childrenOf = (nodes: Node[], path: string) => nodes.filter((n) => n
 
 const NEXT: Record<string, string[]> = {
   who: ['doors', 'begin', 'team'], doors: ['need', 'own', 'cases'], need: ['begin', 'price', 'own'], begin: ['price', 'cases', 'who'],
-  price: ['cases', 'need', 'begin'], cases: ['own', 'price', 'doors'], own: ['doors', 'lab', 'need'], team: ['talent', 'who', 'cases'], partner: ['lab', 'talent', 'own'],
-  lab: ['need', 'partner', 'own'], talent: ['team', 'partner', 'lab'],
+  price: ['cases', 'need', 'begin'], cases: ['own', 'price', 'doors'], own: ['doors', 'lab', 'need'], team: ['talent', 'who', 'cases'], partner: ['lab', 'talent', 'community'],
+  lab: ['need', 'partner', 'community'], talent: ['team', 'community', 'lab'], community: ['talent', 'lab', 'partner'],
+  'lab/files': ['lab/ledger', 'lab/frames', 'lab'], 'lab/ledger': ['lab/files', 'lab/open', 'lab'], 'lab/frames': ['lab/open', 'lab/files', 'lab'], 'lab/open': ['lab/frames', 'lab/ledger', 'lab'],
   'who/founder': ['team', 'begin', 'partner'], 'begin/measures': ['price/trust', 'cases', 'price'],
   'price/questions': ['price/trust', 'begin/measures', 'cases'], 'price/trust': ['price/questions', 'cases', 'team'],
   'partner/digetpay': ['partner', 'own/sign', 'doors/retail'],
@@ -143,6 +156,14 @@ export function onwardOf(nodes: Node[], path: string): Node[] {
     const sectors = Object.keys(SECTOR).filter((k) => SECTOR[k].cases?.includes(id)).map((k) => `doors/${k}`)
     const sib = CASE_IDS.map((k) => `cases/${k}`)
     want = [sectors[0], sib[(sib.indexOf(path) + 1) % sib.length], 'price/trust', 'begin']
+  }
+  if (top === 'partner' && id && id !== 'digetpay') {
+    const sib = childrenOf(nodes, 'partner').map((n) => n.path).filter((p) => p !== 'partner/digetpay')
+    want = [sib[(sib.indexOf(path) + 1) % sib.length], 'partner', 'community']
+  }
+  if (top === 'lab' && id && !NEXT[path]) {
+    const files = (LD.files as unknown as { slug: string }[]).map((f) => `lab/${f.slug}`)
+    want = [files[(files.indexOf(path) + 1) % files.length], 'lab/ledger', 'lab/files']
   }
   const seen = new Set<string>([path])
   const out: Node[] = []
@@ -207,7 +228,7 @@ export function Leaf({ path, c, lang, founder }: { path: string; c: Copy; lang: 
         {lead && <Facts rows={[{ k: x.teamK, b: <><b>{lead.name}</b><span>{lead.b}</span></> }]} />}
         <p className="leaf-go" data-r>
           <a className="btn" href="#start">{c.doors.tailGo}</a>
-          <a className="go" href={`/site.html#/${d.id}`}>{x.fullGo}<i aria-hidden="true" /></a>
+          <a className="go" href="#/need">{x.fullGo}<i aria-hidden="true" /></a>
         </p>
       </Chapter>
     )

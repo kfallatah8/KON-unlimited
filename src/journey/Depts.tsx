@@ -15,9 +15,9 @@ import { Apply, type ApplyCopy } from './Apply'
 export const LAB_URL = 'https://kon-lab.vercel.app'
 export const PARTNERS_URL = 'https://kon-partners.vercel.app'
 
-const step = (lang: Lang) => (a: number, b: number) => (lang === 'ar' ? `${a} من ${b}` : `${a} of ${b}`)
+export const step = (lang: Lang) => (a: number, b: number) => (lang === 'ar' ? `${a} من ${b}` : `${a} of ${b}`)
 
-const T = {
+export const T = {
   ar: breathe({
     next: 'التالي', back: 'رجوع', send: 'أرسل الطلب', need: 'نحتاج اسمك ورقم جوالك أو بريدك',
     name: 'الاسم', role: 'المنصب', phone: 'رقم الجوال', email: 'البريد الإلكتروني', company: 'اسم الشركة أو الجهة', sector: 'القطاع', city: 'المدينة',
@@ -343,13 +343,13 @@ const T = {
   },
 }
 
-const ac = (lang: Lang, a: { k: string; asks: ApplyCopy['asks']; okT: string; okB: string }): ApplyCopy => {
+export const ac = (lang: Lang, a: { k: string; asks: ApplyCopy['asks']; okT: string; okB: string }): ApplyCopy => {
   const t = T[lang]
   return { ...a, next: t.next, back: t.back, send: t.send, need: t.need, step: step(lang) }
 }
 
 /** The opening of a house page: name, promise, the one paragraph, and two ways forward. */
-function Open({ k, title, lede, go, go2, href2, hrefGo, ext, id, mark }: { k: string; title: string[]; lede: string; go: string; go2: string; hrefGo: string; href2: string; ext?: boolean; id: string; mark: React.ReactNode }) {
+export function Open({ k, title, lede, go, go2, href2, hrefGo, ext, id, mark }: { k: string; title: string[]; lede: string; go: string; go2: string; hrefGo: string; href2: string; ext?: boolean; id: string; mark: React.ReactNode }) {
   return (
     <header className="rv-open">
       <div className="wrap">
@@ -359,7 +359,7 @@ function Open({ k, title, lede, go, go2, href2, hrefGo, ext, id, mark }: { k: st
           <p className="rv-lede" data-r><Lines t={lede} /></p>
           <p className="rv-cta" data-r>
             <a className="btn is-solid" href={hrefGo} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>{go}</a>
-            <a className="go" href={href2}>{go2}<i aria-hidden="true" /></a>
+            <a className="go" href={href2} {...(href2.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{go2}<i aria-hidden="true" /></a>
           </p>
         </div>
         <svg className="rv-open-m" viewBox="0 0 120 120" aria-hidden="true" data-r>{mark}</svg>
@@ -369,7 +369,7 @@ function Open({ k, title, lede, go, go2, href2, hrefGo, ext, id, mark }: { k: st
 }
 
 /** A chapter of a house page: a short head on one side, the content on the other (38.2 / 61.8). */
-function Part({ k, t, b, id, children, wide }: { k: string; t: string[]; b?: string; id?: string; children?: React.ReactNode; wide?: boolean }) {
+export function Part({ k, t, b, id, children, wide }: { k: string; t: string[]; b?: string; id?: string; children?: React.ReactNode; wide?: boolean }) {
   return (
     <section className={`rv-part${wide ? ' is-wide' : ''}`} id={id} aria-label={k}>
       <div className="wrap rv-split">
@@ -384,7 +384,7 @@ function Part({ k, t, b, id, children, wide }: { k: string; t: string[]; b?: str
   )
 }
 
-function Rows({ rows, n }: { rows: { k: string; b: string; n?: string }[]; n?: boolean }) {
+export function Rows({ rows, n }: { rows: { k: string; b: string; n?: string }[]; n?: boolean }) {
   return (
     <ol className="rv-rows" data-r>
       {rows.map((r, i) => (
@@ -398,7 +398,7 @@ function Rows({ rows, n }: { rows: { k: string; b: string; n?: string }[]; n?: b
   )
 }
 
-const MARKS = {
+export const MARKS = {
   // research: a lens over a grid of observations
   lab: <><circle cx="52" cy="52" r="30" /><circle cx="52" cy="52" r="18" opacity=".55" /><path d="M74 74l26 26" /><path d="M22 52h60M52 22v60" opacity=".3" /></>,
   // talent: coal facets becoming a cut stone
@@ -456,7 +456,7 @@ export function PartnerPage({ lang }: { lang: Lang }) {
 
       <Part k={p.secK} t={p.secT} b={p.secB} id="sectors">
         <ul className="rv-links" data-r>
-          {p.sectors.map(([s, n]) => <li key={s}><a href={`${PARTNERS_URL}/${s}`} target="_blank" rel="noopener">{n}<i aria-hidden="true" /></a></li>)}
+          {p.sectors.map(([s, n]) => <li key={s}><a href={`#/partner/${s}`}>{n}<i aria-hidden="true" /></a></li>)}
         </ul>
       </Part>
 
@@ -542,11 +542,11 @@ export function LabPage({ lang }: { lang: Lang }) {
   const l = T[lang].lab
   return (
     <article className="rv-house" aria-labelledby="lb-h">
-      <Open id="lb-h" k={l.k} title={l.title} lede={l.lede} go={l.go} hrefGo={LAB_URL} ext go2={l.go2} href2="#apply-lab" mark={MARKS.lab} />
+      <Open id="lb-h" k={l.k} title={l.title} lede={l.lede} go={l.go} hrefGo="#/lab/files" go2={l.go2} href2="#apply-lab" mark={MARKS.lab} />
 
       <section className="rv-count" aria-label={l.k}>
         <div className="wrap">
-          <ul data-r>{l.count.map((c) => <li key={c.k}><a href={LAB_URL} target="_blank" rel="noopener"><b dir="ltr">{c.n}</b><span>{c.k}</span></a></li>)}</ul>
+          <ul data-r>{l.count.map((c, i) => <li key={c.k}><a href={`#/lab/${['files', 'ledger', 'frames', 'open'][i]}`}><b dir="ltr">{c.n}</b><span>{c.k}</span></a></li>)}</ul>
         </div>
       </section>
 
@@ -559,16 +559,17 @@ export function LabPage({ lang }: { lang: Lang }) {
           <p className="rv-k" data-r>{l.sealK}</p>
           <h2 className="rv-h2" data-r>{l.sealT.map((x, i) => <span className="l" key={i}>{x}</span>)}</h2>
           <p className="rv-b" data-r><Lines t={l.sealB} /></p>
-          <p className="rv-more" data-r><a className="go" href={`${LAB_URL}/ledger/`} target="_blank" rel="noopener">{l.sealK}<i aria-hidden="true" /></a></p>
+          <p className="rv-more" data-r><a className="go" href="#/lab/ledger">{l.sealK}<i aria-hidden="true" /></a></p>
         </div>
       </section>
 
       <Part k={l.filesK} t={l.filesT} wide>
         <ul className="rv-files" data-r>
           {l.files.map((f) => (
-            <li key={f.s}><a href={`${LAB_URL}/files/${f.s}/`} target="_blank" rel="noopener"><h3>{f.t}</h3><p>{f.b}</p><span className="go">{l.read}<i aria-hidden="true" /></span></a></li>
+            <li key={f.s}><a href={`#/lab/${f.s}`}><h3>{f.t}</h3><p>{f.b}</p><span className="go">{l.read}<i aria-hidden="true" /></span></a></li>
           ))}
         </ul>
+        <p className="rv-more" data-r><a className="go" href="#/lab/files">{lang === 'ar' ? 'كل الملفات' : 'All files'}<i aria-hidden="true" /></a></p>
       </Part>
 
       <Part k={l.methodK} t={l.methodT}>

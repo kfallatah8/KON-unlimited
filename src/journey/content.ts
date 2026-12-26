@@ -57,6 +57,7 @@ export interface Copy {
   }
   lab: { q: string; title: string[] }
   talent: { q: string; title: string[] }
+  community: { q: string; title: string[] }
   partner: {
     q: string; title: string[]; lede: string
     whoK: string; who: { k: string; b: string }[]
@@ -262,7 +263,7 @@ const ar: Copy = {
       { id: 'diwan', x: 'ديوان', tag: 'مكاتب المحاماة', status: 'نسخة عاملة', line: 'المكتب من أول حجز إلى آخر فاتورة  وكل قضية في ملف واحد', links: [{ href: 'https://kon-brands.vercel.app/diwan', label: 'افتح' }] },
       { id: 'zeena', x: 'زينة', tag: 'الصالونات والأندية النسائية', status: 'نسخة عاملة', line: 'موقع باسم الصالون وحجز ودفع وبطاقة ولاء في الجوال', links: [{ href: 'https://kon-brands.vercel.app/zeena', label: 'افتح' }] },
       { id: 'athar', x: 'أثر', tag: 'الجمعيات الخيرية', status: 'نسخة عاملة', line: 'المتبرع والمستفيد والمانح والمتطوع في نظام واحد', links: [{ href: 'https://kon-brands.vercel.app/athar', label: 'افتح' }] },
-      { id: 'marsam', x: 'مرسم', tag: 'وكالات التسويق', status: 'نسخة عاملة', line: 'إدارة الوكالة كلها  وفي قلبها استوديو إعلانات', links: [{ href: '/site.html#/agencies', label: 'افتح' }] },
+      { id: 'marsam', x: 'مرسم', tag: 'وكالات التسويق', status: 'نسخة عاملة', line: 'إدارة الوكالة كلها  وفي قلبها استوديو إعلانات', links: [{ href: 'https://kon-marsam.vercel.app', label: 'افتح' }] },
       { id: 'mahfaza', x: 'محفظة', tag: 'المستثمرون', status: 'نسخة عاملة', line: 'استثماراتك في صورة واحدة  والمخاطرة تقاس قبل القرار', links: [{ href: 'https://kon-brands.vercel.app/mahfaza', label: 'افتح' }] },
       { id: 'miemar', x: 'معمار', tag: 'المكاتب الهندسية', status: 'نسخة عاملة', line: 'نظام المكتب وموقع لعملائه بحاسباته وبوابته', links: [{ href: 'https://kon-brands.vercel.app/miemar', label: 'افتح' }] },
       { id: 'rental', x: 'زمام', tag: 'مكاتب تأجير السيارات', status: 'نسخة عاملة', line: 'العقود والمخالفات والأسطول  وحجز العميل من موقعك', links: [{ href: 'https://kon-brands.vercel.app/zimam', label: 'افتح' }] },
@@ -359,6 +360,7 @@ const ar: Copy = {
   },
   lab: { q: 'البحث والتطوير', title: ['نجرب على أنفسنا أولا', 'ثم نسلمك ما ثبت'] },
   talent: { q: 'حاضنة المواهب', title: ['نكتشف موهبتك', 'من طريقة تفكيرك'] },
+  community: { q: 'المجتمع', title: ['تعلم مع من يسبقك', 'بخطوة'] },
   partner: {
     q: 'الشراكات الاستراتيجية',
     title: ['نكمل بعضنا', 'ولا يكتمل أحد وحده'],
@@ -418,9 +420,9 @@ const ar: Copy = {
   foot: {
     legal: 'شركة كون أنليميتيد',
     links: [
-      { href: '/site.html#/work', label: 'أعمالنا' },
-      { href: '/site.html#/talent', label: 'المواهب' },
-      { href: '/site.html#/tools', label: 'الأدوات والحاسبات' },
+      { href: '#/cases', label: 'أعمالنا' },
+      { href: '#/talent', label: 'المواهب' },
+      { href: '#/lab/files', label: 'ملفات المختبر' },
     ],
     rights: 'جميع الحقوق محفوظة',
   },
@@ -605,7 +607,7 @@ const en: Copy = {
       { id: 'diwan', x: 'Diwan', tag: 'Law firms', status: 'Working version', line: 'The office from the first booking to the last invoice, every case in one file', links: [{ href: 'https://kon-brands.vercel.app/diwan', label: 'Open' }] },
       { id: 'zeena', x: 'Zeena', tag: 'Women’s salons and clubs', status: 'Working version', line: 'A site under the salon’s name, booking, payment and a loyalty card in the phone', links: [{ href: 'https://kon-brands.vercel.app/zeena', label: 'Open' }] },
       { id: 'athar', x: 'Athar', tag: 'Charities', status: 'Working version', line: 'Donor, beneficiary, grant maker and volunteer in one system', links: [{ href: 'https://kon-brands.vercel.app/athar', label: 'Open' }] },
-      { id: 'marsam', x: 'Marsam', tag: 'Marketing agencies', status: 'Working version', line: 'The whole agency, with an ad studio at its heart', links: [{ href: '/site.html#/agencies', label: 'Open' }] },
+      { id: 'marsam', x: 'Marsam', tag: 'Marketing agencies', status: 'Working version', line: 'The whole agency, with an ad studio at its heart', links: [{ href: 'https://kon-marsam.vercel.app', label: 'Open' }] },
       { id: 'mahfaza', x: 'Mahfaza', tag: 'Investors', status: 'Working version', line: 'Your investments in one picture, risk measured before the decision', links: [{ href: 'https://kon-brands.vercel.app/mahfaza', label: 'Open' }] },
       { id: 'miemar', x: 'Miemar', tag: 'Engineering offices', status: 'Working version', line: 'The office system, and a client site with its calculators and portal', links: [{ href: 'https://kon-brands.vercel.app/miemar', label: 'Open' }] },
       { id: 'rental', x: 'Zimam', tag: 'Car rental offices', status: 'Working version', line: 'Contracts, fines and fleet, with client booking from your own site', links: [{ href: 'https://kon-brands.vercel.app/zimam', label: 'Open' }] },
@@ -702,6 +704,7 @@ const en: Copy = {
   },
   lab: { q: 'Research and development', title: ['We test on ourselves first', 'then hand you what held'] },
   talent: { q: 'Talent incubator', title: ['We discover your talent', 'from the way you think'] },
+  community: { q: 'Community', title: ['Learn with someone', 'one step ahead'] },
   partner: {
     q: 'Strategic partnerships',
     title: ['We complete each other', 'nobody is complete alone'],
@@ -761,9 +764,9 @@ const en: Copy = {
   foot: {
     legal: 'KON Unlimited Company',
     links: [
-      { href: '/site.html#/work', label: 'Our work' },
-      { href: '/site.html#/talent', label: 'Talent' },
-      { href: '/site.html#/tools', label: 'Tools and calculators' },
+      { href: '#/cases', label: 'Our work' },
+      { href: '#/talent', label: 'Talent' },
+      { href: '#/lab/files', label: 'Lab files' },
     ],
     rights: 'All rights reserved',
   },

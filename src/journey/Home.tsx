@@ -2,7 +2,7 @@ import type React from 'react'
 import { breathe, type Copy, type Lang } from './content'
 import { CASE_IDS, Network, ar as plural, type Node } from './Forest'
 import { Lines } from './Kit'
-import { HOUSES, HOUSE_MARK, PARTNERS_URL } from './Depts'
+import { HOUSES, HOUSE_MARK } from './Depts'
 
 /**
  * The home as one guided story (revamp 2026-12-26). The first screen says who KON is and what it
@@ -258,7 +258,7 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
           <Network lang={lang} bare />
           <p className="h-more rv-net-cta" data-r>
             <a className="btn" href="#/partner">{x.netGo}</a>
-            <a className="go" href={PARTNERS_URL} target="_blank" rel="noopener">{x.netGo2}<i aria-hidden="true" /></a>
+            <a className="go" href="#/partner#sectors">{x.netGo2}<i aria-hidden="true" /></a>
             <a className="go" href="#/all">{x.all}<em>{plural(nodes.length, lang)}</em><i aria-hidden="true" /></a>
           </p>
         </div>
