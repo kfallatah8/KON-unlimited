@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>خريطة اتفاقيات كُن</title>
+<meta name="theme-color" content="#04262a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#04262a;--deep:#021a1d;--ink:#eef7f3;--dim:#c6ddd8;--faint:#86aaa3;--aq:#7fe0d2;--gold:#dcc694;--cream:#efe7d6;--line:rgb(238 247 243 / .13);--line2:rgb(238 247 243 / .24);--w:1080px;--pad:clamp(20px,5vw,56px)}
+html{background:var(--deep);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.85;background:
+radial-gradient(70rem 48rem at 88% -14%,rgb(18 165 150 / .30),transparent 64%),radial-gradient(60rem 50rem at -14% 38%,rgb(11 96 92 / .32),transparent 62%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(var(--pad),calc((100vw - var(--w))/2));background:rgb(3 30 33 / .78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar b{font-size:24px;font-weight:600}@media(max-width:600px){.bar>div span{display:none}}.bar span{color:var(--dim);font-size:15px}
+.bar nav{display:flex;gap:20px;font-size:15px;overflow-x:auto;scrollbar-width:none}.bar nav a{text-decoration:none;color:var(--dim);white-space:nowrap}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+section.s{padding:clamp(72px,11vh,120px) 0 0}
+.hero{padding-top:clamp(70px,14vh,150px)}
+.hero h1{font-weight:500;font-size:clamp(36px,6.4vw,72px);line-height:1.22;letter-spacing:-.01em;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin-top:28px;color:var(--dim);font-size:clamp(18px,2vw,21px);max-width:40em}
+.hero .n{margin-top:44px;display:flex;gap:clamp(28px,6vw,72px);flex-wrap:wrap}
+.hero .n div{font-family:"Instrument Serif",serif;font-size:54px;line-height:1;color:var(--cream)}
+.hero .n small{display:block;font-family:"IBM Plex Sans Arabic";font-size:15px;color:var(--faint);margin-top:10px}
+h2{font-weight:500;font-size:clamp(28px,3.6vw,42px);line-height:1.35;max-width:22ch}
+.lead{color:var(--dim);margin-top:18px;max-width:42em}
+.truth{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid var(--line)}
+.truth div{padding:26px 0 26px 28px;border-bottom:1px solid var(--line)}
+.truth h3{font-weight:500;font-size:19px;color:var(--gold)}.truth p{color:var(--dim);margin-top:8px;font-size:16px}
+.ladder{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.ladder:before{content:"";position:absolute;top:13px;right:6%;left:6%;height:1px;background:linear-gradient(270deg,var(--line2),var(--gold))}
+.ladder div{position:relative;padding-top:42px;padding-left:16px}
+.ladder div:before{content:"";position:absolute;top:7px;right:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}
+.ladder div:last-child:before{background:var(--gold)}
+.ladder b{display:block;font-weight:500;font-size:18px}.ladder span{display:block;color:var(--faint);font-size:15px;margin-top:6px}
+@media(max-width:720px){.ladder{grid-template-columns:1fr 1fr;row-gap:28px}.ladder:before{display:none}}
+ol.start{list-style:none;margin-top:36px;counter-reset:c}
+ol.start li{counter-increment:c;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;padding:20px 0;border-bottom:1px solid var(--line)}
+ol.start li:before{content:counter(c);grid-row:span 2;font-family:"Instrument Serif",serif;font-size:38px;line-height:1;color:var(--gold)}
+ol.start b{font-weight:500;font-size:19px}ol.start span{color:var(--dim);font-size:16px}
+.filters{position:sticky;top:61px;z-index:5;margin-top:34px;padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;background:linear-gradient(var(--bg) 70%,transparent)}
+.filters button,.filters input{font:inherit;font-size:15px;color:var(--dim);background:rgb(1 13 15 / .35);border:1px solid var(--line2);border-radius:99px;padding:6px 16px;cursor:pointer}
+.filters button[aria-pressed=true]{color:var(--deep);background:var(--cream);border-color:var(--cream)}
+.filters input{cursor:text;min-width:200px;flex:1;max-width:320px}
+.filters input::placeholder{color:var(--faint)}
+.fam{margin-top:48px}.fam h3{font-weight:500;font-size:22px;padding-bottom:14px;border-bottom:1px solid var(--line2)}.fam h3 small{font-family:"Instrument Serif",serif;color:var(--faint);font-size:22px;margin-right:6px}
+details.ag{border-bottom:1px solid var(--line)}
+details.ag summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:22px 0}
+details.ag summary::-webkit-details-marker{display:none}
+.nm{font-size:20px;font-weight:500}.en{grid-column:1;color:var(--faint);font-size:14px;direction:ltr;text-align:right}
+.rk{grid-row:1;grid-column:2;font-size:14px;color:var(--faint);white-space:nowrap}.rk.r1{color:var(--aq)}
+.wh{grid-column:1/-1;color:var(--dim);font-size:16px;margin-top:6px;max-width:46em}
+details.ag summary:hover .nm{color:var(--gold)}
+details[open] summary .nm{color:var(--gold)}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;padding:4px 0 30px}
+.row{padding:12px 0}.row h4{font-size:14px;font-weight:500;color:var(--faint)}.row p,.row li{font-size:16px;color:var(--ink);margin-top:4px}
+.row ul{list-style:none}.row li{padding-right:14px;position:relative}.row li:before{content:"";position:absolute;right:0;top:.85em;width:5px;height:1px;background:var(--gold)}
+.row.k{grid-column:1/-1;padding:18px 20px;background:rgb(127 224 210 / .06);border-right:2px solid var(--aq)}.row.k p{font-size:17px}
+.row.q p{color:var(--cream)}
+.row.g p{color:var(--dim)}
+@media(max-width:720px){.bd{grid-template-columns:1fr}}
+.radar{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px}
+.rd{padding:22px 0;border-bottom:1px solid var(--line)}.rd h3{font-weight:500;font-size:18px}.rd p{color:var(--dim);font-size:16px;margin-top:6px}
+.rules{margin-top:30px;columns:2 320px;column-gap:40px}.rules p{break-inside:avoid;padding:14px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:16px}
+.src{margin-top:26px;list-style:none}.src li{padding:8px 0;font-size:15px;color:var(--faint)}.src a{text-decoration-color:var(--line2);text-underline-offset:4px}
+footer{margin-top:110px;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--faint);font-size:14px}
+.hide{display:none!important}
+:focus-visible{outline:2px solid var(--aq);outline-offset:3px}
+</style></head><body>
+<header class="bar"><div><b>كُن</b> <span>خريطة الاتفاقيات</span></div><nav><a href="#truth">الحقيقة</a><a href="#start">ابدأ بها</a><a href="#map">كل الأنواع</a><a href="#radar">أين نجدهم</a></nav></header>
+<main class="wrap">
+<section class="hero">
+<h1>كل اتفاقية توقع في السوق <em>باب</em> لكُن</h1>
+<p>الاتفاقية المجتمعية مع الجمعيات نوع واحد · هذه الخريطة تجمع كل أنواع الاتفاقيات التي تتحرك في السوق السعودي ولكل نوع كيف نستفيد منه ومن نستهدف وأول جملة نقولها</p>
+<div class="n"><div>33<small>نوع اتفاقية</small></div><div>6<small>عائلات</small></div><div>7<small>نبدأ بها الآن</small></div></div>
+</section>
+
+<section class="s" id="truth">
+<h2>الحقيقة التي لا تقال في صورة التوقيع</h2>
+<p class="lead">أغلب الاتفاقيات تنتهي عند الصورة · الطرفان وقعا علنا ولا أحد يملك خطة التنفيذ ولا طريقة قياس الأثر · وهنا مكان كُن</p>
+<div class="truth">
+<div><h3>الخبر نفسه هو العميل</h3><p>كل خبر توقيع فيه جهتان وصاحبا قرار وميزانية معتمدة وحاجة لإثبات النتيجة أمام مجلس الإدارة</p></div>
+<div><h3>كُن الطرف الثالث</h3><p>لا ننافس أحدا من الطرفين · نحول الاتفاقية إلى خطة 90 يوما بثلاثة مؤشرات ونبني الأداة التي تقيس</p></div>
+<div><h3>الكل يكسب</h3><p>الراعي يحصل على أثر يعلنه · الجمعية تضمن التجديد · المستفيد يحصل على خدمة أفضل · وكُن تدخل علاقة طويلة</p></div>
+</div>
+<div class="ladder" aria-label="سلم قوة الاتفاقية">
+<div><b>نية</b><span>مذكرة تفاهم · غير ملزمة غالبا</span></div>
+<div><b>إطار</b><span>شروط ثابتة لسنة أو أكثر</span></div>
+<div><b>تنفيذ</b><span>عقد خدمة بمؤشرات ونتيجة</span></div>
+<div><b>كيان</b><span>مشروع مشترك أو امتياز</span></div>
+</div>
+<p class="lead">خدمة «تفعيل كُن» تأخذ الطرفين من النية إلى التنفيذ · وكل خطوة على السلم ترفع قيمة العلاقة</p>
+</section>
+
+<section class="s" id="start">
+<h2>نبدأ بهذه السبع</h2>
+<p class="lead">مرتبة من الأسرع دخلا والأقل تكلفة إلى الأوسع أثرا</p>
+<ol class="start"><li><b>اتفاقية شراكة مجتمعية</b><span>كل خبر توقيع منشور = راع ميزانيته معتمدة + جمعية تحتاج تقرير أثر · ابدأ بآخر 20 خبرا في جدة ومكة</span></li><li><b>مذكرة تفاهم</b><span>«تفعيل كُن» · كل مذكرة نائمة منذ 3 إلى 12 شهرا فرصة سهلة لأن الطرفين ملتزمان علنا</span></li><li><b>اتفاقية إحالة أو عمولة</b><span>أسرع دخل دون تكلفة · المحاسبون ومكاتب التأسيس يملكون عملاءنا اليوم</span></li><li><b>اتفاقية شراكة استراتيجية</b><span>وكالات التسويق من قائمة «ظهير كُن» · صناع المحتوى الأحد</span></li><li><b>اتفاقية توظيف أو توطين مع جمعية</b><span>يربط الجمعيات والشركات وحاضنة المواهب في صفقة واحدة يكسب فيها الجميع</span></li><li><b>اتفاقية مستوى الخدمة</b><span>أرفقها بكل عرض · تحول الوعد إلى ضمان وتسرع القرار</span></li><li><b>اتفاقية شراكة إعلامية</b><span>كل اتفاقية من الست فوق تصير خبرا · الخبر يجلب الاتفاقية التالية</span></li></ol>
+</section>
+
+<section class="s" id="map">
+<h2>كل الأنواع</h2>
+<p class="lead">اضغط أي اتفاقية لترى أين تظهر وكيف نستفيد والقيمة لهم ولعملائهم ومن نستهدف وأول جملة والمحرك النفسي والضوابط</p>
+<div class="filters" role="toolbar"><button data-f="all" aria-pressed="true">الكل</button><button data-f="social">القطاع الثالث والمسؤولية الاجتماعية</button><button data-f="strategic">الشراكات الاستراتيجية والتجارية</button><button data-f="ops">التشغيل والخدمة</button><button data-f="gov">الحكومة والقطاع العام</button><button data-f="people">المواهب والمعرفة</button><button data-f="money">المال والثقة والإعلام</button><button data-r="1" aria-pressed="false">ابدأ الآن فقط</button><input type="search" placeholder="ابحث عن نوع أو قطاع" aria-label="بحث"></div>
+<section class="fam" data-f="social"><h3>القطاع الثالث والمسؤولية الاجتماعية <small>7</small></h3><details class="ag" data-f="social" data-r="1" id="a0">
+<summary><span class="nm">اتفاقية شراكة مجتمعية</span><span class="en">CSR community partnership</span><span class="rk r1">ابدأ الآن</span><span class="wh">شركة تدعم برنامج جمعية بالمال أو الخبرة أو الموظفين ضمن مسؤوليتها الاجتماعية</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>تعلن في سبق وعكاظ وواس بصيغة «توقيع اتفاقية شراكة مجتمعية» ويوقعها غالبا مدير المسؤولية الاجتماعية مع رئيس أو نائب مجلس الجمعية · مثال منشور: مجموعة اليمامة مع جمعية تعايش في الدمام أغسطس 2026</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نكون الطرف الثالث الذي يحول الاتفاقية من صورة توقيع إلى أثر يقاس · نبني للجمعية منظومة «أثر كُن» وموقعها والشركة الراعية تدفع ضمن ميزانية المسؤولية الاجتماعية</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الشركة تحصل على تقرير أثر جاهز لمجلسها ولتقرير الاستدامة · الجمعية تضمن تجديد الرعاية سنة بعد سنة · المستفيدون يحصلون على خدمة أسرع وأوضح</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>مدراء المسؤولية الاجتماعية في الشركات العائلية الكبرى في جدة</li><li>البنوك وشركات الاتصالات والتأمين التي تنشر تقارير استدامة</li><li>الجمعيات التي أعلنت توقيع اتفاقية خلال آخر 12 شهرا</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«شفنا خبر اتفاقيتكم مع الجمعية · عندنا طريقة نخلي أثرها يظهر بالأرقام قبل موعد التجديد»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الشركة اشترت سمعة ولم تستلمها بعد · الخوف من سؤال المجلس «إيش النتيجة» أقوى محرك</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>لا نأخذ نسبة من التبرعات · نظام جمع التبرعات يمنع ذلك · الدفع رسوم ثابتة أو حسب القيمة من الراعي</p></div>
+</div></details><details class="ag" data-f="social" data-r="1" id="a1">
+<summary><span class="nm">اتفاقية رعاية برنامج أو حملة</span><span class="en">Program sponsorship</span><span class="rk r1">ابدأ الآن</span><span class="wh">راع يمول برنامجا محددا باسمه لمدة محددة مقابل ظهور وتقارير</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>مواسم رمضان والعودة للمدارس والشتاء · إعلانات «برعاية» على صفحات الجمعيات</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نصمم البرنامج كمنتج رعاية جاهز بثلاث مستويات ونقدمه للرعاة نيابة عن الجمعية · نشبك الجمعية بالراعي المناسب من خرائطنا</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الراعي يحصل على قصة إنسانية موثقة وقابلة للنشر · الجمعية تبيع برنامجها بدل أن تطلب تبرعا</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>الجمعيات ذات البرامج الموسمية في جدة ومكة والطائف</li><li>العلامات الاستهلاكية التي تعلن في رمضان</li><li>المطاعم والمقاهي الكبرى التي تريد قربا من الحي</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«برنامجكم يستحق راعي يعرف قيمته · نجهزه كعرض رعاية خلال 48 ساعة»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الناس تعطي لقصة لا لرقم حساب · الراعي يريد أن يرى نفسه بطلا في القصة</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>لا أطفال في الإعلانات ولا ضغط عاطفي ولا وعود بمكافأة · رمز «تبرع بأمان» على كل إعلان</p></div>
+</div></details><details class="ag" data-f="social" data-r="2" id="a2">
+<summary><span class="nm">اتفاقية منحة</span><span class="en">Grant agreement</span><span class="rk r2">هذا الربع</span><span class="wh">جهة مانحة تمول مشروعا بمخرجات ومؤشرات وتقارير دورية</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>المؤسسات المانحة والأوقاف الكبرى والصناديق تطرح دورات منح وتعلن نتائجها</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نكتب مقترح المنحة ونبني لوحة المؤشرات والتقارير التي يطلبها المانح · الجمعية تدفع من بند الإدارة في المنحة نفسها</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المانح يحصل على تقارير منضبطة دون مطاردة · الجمعية ترفع فرص قبولها وتجديدها</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>الجمعيات الصغيرة التي لا تملك كاتب منح</li><li>المؤسسات المانحة التي تعاني ضعف تقارير المستفيدين</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«كثير من المنح ترد لأن المقترح لا يقيس شيئا · نكتب لكم مقترحا يقيس»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>المانح يخاف من المال الضائع أكثر مما يحب المشروع الجميل · أعطه يقينا</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>نلتزم بشروط المانح في بنود الصرف · لا نعد بقبول المنحة</p></div>
+</div></details><details class="ag" data-f="social" data-r="2" id="a3">
+<summary><span class="nm">اتفاقية تبرع عيني</span><span class="en">In-kind donation</span><span class="rk r2">هذا الربع</span><span class="wh">شركة تقدم منتجات أو أجهزة أو خدمات بدل المال</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>شركات التجزئة والأجهزة والأغذية · مثال منشور: شركة الغاز فرع جدة مع جمعية البر بجدة بأجهزة كهربائية</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نحول الفائض والمخزون الراكد عند الشركات إلى تبرع عيني مدروس · نربط الشركة بالجمعية المناسبة ونوثق الأثر</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الشركة تصرف مخزونا راكدا بقيمة اجتماعية بدل الخسارة · الأسر تحصل على ما تحتاجه فعلا</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>تجار الجملة والموزعون بمخزون موسمي</li><li>مصانع الأغذية القريبة من تاريخ الانتهاء الآمن</li><li>معارض الأثاث والأجهزة</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«المخزون الراكد عندكم له قيمة أكبر من تخفيض نهاية الموسم»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>تحويل الخسارة إلى فخر · الإنسان يكره الخسارة أكثر من حبه للربح</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>جودة وصلاحية موثقة · الجمعية تصدر إيصالا رسميا</p></div>
+</div></details><details class="ag" data-f="social" data-r="2" id="a4">
+<summary><span class="nm">اتفاقية تطوع مؤسسي</span><span class="en">Corporate volunteering</span><span class="rk r2">هذا الربع</span><span class="wh">موظفو الشركة يتطوعون بساعات وخبرات لدى جمعية</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>أيام التطوع السنوية · الشركات التي تعلن ساعات تطوع موظفيها</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نصمم برنامج تطوع بالمهارات لا بالتصوير · موظف التسويق يبني حملة للجمعية والمحاسب يرتب ماليتها · نديره ونقيسه</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الشركة ترفع ولاء موظفيها وتسجل ساعات حقيقية · الجمعية تحصل على خبرة كانت ستدفع فيها</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>شركات بفرق كبيرة من الشباب</li><li>البنوك وشركات الاستشارات</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«بدل يوم تطوع للصور نقترح خبرة موظفيكم تبني شيئا يبقى»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الإنسان يحب ما يصنعه بيده أكثر · أثر إيكيا في الولاء</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>تسجيل الساعات على المنصة الوطنية للعمل التطوعي</p></div>
+</div></details><details class="ag" data-f="social" data-r="1" id="a5">
+<summary><span class="nm">اتفاقية توظيف أو توطين مع جمعية</span><span class="en">Employment / localisation partnership</span><span class="rk r1">ابدأ الآن</span><span class="wh">شركة توظف مستفيدي الجمعية أو تدرّبهم ضمن برامج التوطين</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>مثال منشور: شركة المباني مع جمعية خيرات لدعم برنامج التوطين</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>«حاضنة كُن للمواهب» تكتشف المواهب عند مستفيدي الجمعيات وتؤهلهم وتسلمهم للشركات · الشركة تحقق نسب التوطين والجمعية تخرّج المستفيد من العوز إلى الدخل</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الشركة تحصل على موظف مؤهل ونسبة توطين · المستفيد ينتقل من متلقي إلى منتج</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>شركات المقاولات والتشغيل والفنادق ذات احتياج التوطين</li><li>جمعيات التنمية الأسرية</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«عندكم مقاعد توطين وعندنا مواهب جاهزة من بيوت لم يطرقها أحد»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الكرامة أقوى من المساعدة · المستفيد يريد أن يُرى قادرا</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>اشتراطات قوى في التسجيل والأجور · دعم هدف للأجور يمر عبر الشركة</p></div>
+</div></details><details class="ag" data-f="social" data-r="3" id="a6">
+<summary><span class="nm">اتفاقية نظارة أو إدارة وقف</span><span class="en">Waqf management</span><span class="rk r3">لاحقا مع شريك أو ترخيص</span><span class="wh">ناظر الوقف يسند إدارة الأصول أو تشغيلها أو تنميتها لجهة متخصصة</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الأوقاف التي تبحث عن عائد أعلى · الهيئة العامة للأوقاف وتسجيل النظار</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نصمم محفظة الوقف ونشغل أصوله بعائد ثابت · نموذج «جوار» ومحفظة متنوعة بدل أصل واحد</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الوقف يحصل على عائد أعلى بمخاطرة أقل · المستفيدون يحصلون على صرف أكثر استقرارا</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>النظار في المدينة ومكة</li><li>أوقاف العائلات التي لديها أراض غير مستغلة</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«الأصل الواحد يحمل كل المخاطرة · نقترح توزيعها دون أن ينقص العائد»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الناظر يحمل أمانة أمام الله والناس · خوفه من الخطأ أكبر من رغبته في الربح</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>لا نستشير في أوراق مالية دون ترخيص هيئة السوق المالية · رخص فال للعقار</p></div>
+</div></details></section><section class="fam" data-f="strategic"><h3>الشراكات الاستراتيجية والتجارية <small>12</small></h3><details class="ag" data-f="strategic" data-r="1" id="a7">
+<summary><span class="nm">مذكرة تفاهم</span><span class="en">MoU</span><span class="rk r1">ابدأ الآن</span><span class="wh">إعلان نية غير ملزم غالبا يفتح باب التعاون قبل الاتفاقية النهائية</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>تكثر في المعارض والمنتديات · مثال منشور: جمعية ثقة بالدوادمي وقعت 5 اتفاقيات ومذكرات في معرض إينا 2026</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>أغلب المذكرات تموت بعد الصورة · خدمة «تفعيل كُن» تأخذ أي مذكرة موقعة وتحولها إلى خطة 90 يوما بثلاثة مؤشرات وأول نتيجة</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الطرفان لا يخسران الوقت والسمعة في مذكرة ميتة · كل طرف يرى قيمة مبكرة تبرر الخطوة التالية</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>كل جهة أعلنت مذكرة تفاهم خلال 6 أشهر</li><li>العارضون في إينا وليب وسيتي سكيب</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«وقعتم المذكرة قبل أشهر · نقدر نطلع منها أول نتيجة خلال 30 يوما»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الالتزام والاتساق · من وقّع علنا يريد أن يثبت أنه كان محقا</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>نوضح البنود الملزمة وغير الملزمة · السرية وعدم التجاوز ملزمة دائما</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="1" id="a8">
+<summary><span class="nm">اتفاقية شراكة استراتيجية</span><span class="en">Strategic partnership</span><span class="rk r1">ابدأ الآن</span><span class="wh">تعاون طويل بين جهتين تكمل كل منهما الأخرى بأهداف ومسؤوليات وتقاسم منافع</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الشركات المتوسطة التي تريد دخول سوق أو قطاع دون بناء فريق</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>هذه لغة كُن الأم · نكون قسم التطوير الخارجي للشريك ونشبكه بعملاء وأدوات وتمويل · مثال جار: صناع المحتوى</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الشريك يقدم لعملائه نتيجة أكبر بنفس فريقه · عملاؤه يحصلون على حل كامل لا خدمة واحدة</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>وكالات التسويق</li><li>مكاتب الهندسة والمحاماة والمحاسبة</li><li>المطورون العقاريون</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«عملاؤكم يطلبون منكم أكثر مما تقدمونه اليوم · نقدر نكون الجزء الناقص باسمكم»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>لا أحد يريد أن يبدو محتاجا · نعرض إضافة لقوتهم لا سدا لضعفهم</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>عدم تجاوز وعدم استقطاب · تحديد ملكية العميل والبيانات</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="2" id="a9">
+<summary><span class="nm">اتفاقية إطارية</span><span class="en">Framework agreement</span><span class="rk r2">هذا الربع</span><span class="wh">شروط عامة ثابتة لمدة سنة أو أكثر وتحتها أوامر عمل متكررة</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الجهات الكبيرة التي تشتري خدمات متكررة ولا تريد تفاوضا كل مرة</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>بعد أول نتيجة نحول العميل إلى إطار سنوي · كل طلب جديد أمر عمل قصير دون دورة مشتريات</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>العميل يختصر المشتريات ويضمن الجودة · كُن تضمن دخلا متكررا</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>الشركات العائلية الكبرى</li><li>الجامعات والمستشفيات الخاصة</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«بدل أن تفاوضونا كل مرة نثبت الشروط مرة ونسرع كل شيء بعدها»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>التعب من القرار · الناس تحب ما يريحها من تكرار الاختيار</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>سقف مسؤولية واضح · مدة وتجديد وإنهاء</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="1" id="a10">
+<summary><span class="nm">اتفاقية إحالة أو عمولة</span><span class="en">Referral / commission</span><span class="rk r1">ابدأ الآن</span><span class="wh">طرف يحيل عملاء لطرف آخر مقابل عمولة عند الإغلاق</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>المستشارون والمحامون والمحاسبون ومديرو الأملاك يملكون ثقة عملاء لا يخدمونهم في كل شيء</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>شبكة مُحيلين لكُن في كل قطاع · كل مُحيل يرسل عميلا ويحصل على حصة · وكُن تحيل لهم بالمقابل</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المُحيل يكسب من علاقة يملكها أصلا · عميله يحصل على حل موثوق بتزكية</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>المحاسبون القانونيون</li><li>مكاتب تأسيس الشركات</li><li>مديرو الأملاك</li><li>المسوقون المستقلون على «توقيع كُن»</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«عملاؤكم يسألونكم عن أشياء خارج تخصصكم · خلّوا جوابكم يكسبكم»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>المعاملة بالمثل · من أعطيته أولا يرد</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>في العقار لا عمولة وساطة دون رخصة فال · في التمويل والاستثمار عبر جهات مرخصة فقط</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="2" id="a11">
+<summary><span class="nm">اتفاقية تسويق مشترك</span><span class="en">Co-marketing</span><span class="rk r2">هذا الربع</span><span class="wh">علامتان تتشاركان حملة أو عرضا أو جمهورا</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>علامات بجمهور متشابه ومنتج مختلف · مطعم وصالة رياضة · عطر ومجوهرات</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نصمم العرض المشترك ونديره من «مرسم كُن» · كل علامة تصل لجمهور الأخرى دون تكلفة إعلان</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>كل طرف يكسب عملاء جدد بنصف التكلفة · العميل يحصل على قيمة مضاعفة</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>العلامات المحلية الفاخرة في جدة</li><li>المقاهي والصالونات والعيادات في نفس الحي</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«جمهوركم وجمهور جاركم نفس الناس · نخلي كل واحد يكسب من الثاني»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الدليل الاجتماعي · توصية علامة يثق بها العميل أقوى من إعلان</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>ملكية البيانات المشتركة وفق نظام حماية البيانات الشخصية</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="2" id="a12">
+<summary><span class="nm">اتفاقية إعادة بيع أو علامة بيضاء</span><span class="en">Reseller / white label</span><span class="rk r2">هذا الربع</span><span class="wh">طرف يبيع منتج طرف آخر باسمه أو باسم المنتج</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الوكالات وشركات التقنية الصغيرة التي تريد منتجات جاهزة تبيعها</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>منظومات كُن القطاعية تباع بعلامة الشريك · ديوان للمحاماة وزينة للصالونات وزمام لتأجير السيارات · الشريك يبيع ونحن نشغل</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الشريك يملك منتجا دون تطوير · عملاؤه يحصلون على نظام جاهز</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>وكالات التسويق</li><li>شركات الاستضافة وتصميم المواقع</li><li>مستشارو القطاعات</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«بدل أن تبنوا من الصفر عندكم منتج جاهز باسمكم من الغد»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الملكية · الناس تقدر ما يحمل اسمها</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>ترخيص استخدام لا نقل ملكية · مستوى خدمة واضح</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="3" id="a13">
+<summary><span class="nm">اتفاقية مشروع مشترك</span><span class="en">Joint venture</span><span class="rk r3">لاحقا مع شريك أو ترخيص</span><span class="wh">كيان أو مشروع مشترك بحصص ومخاطرة وأرباح</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>فرصة كبيرة تحتاج مالا من طرف وخبرة من طرف</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نجلب الفرصة والنموذج والتشغيل ويجلب الشريك الأصل أو المال · حصة كُن مقابل القيمة لا مقابل المال</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الشريك يدخل فرصة مدروسة دون فريق · كُن تبني أصلا لا خدمة</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>ملاك الأراضي والمباني الخالية</li><li>المستثمرون الأفراد والمكاتب العائلية</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«عندكم الأصل وعندنا ما يجعله يعمل»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الخوف من الندم · عرض المخاطرة المقسومة يخفف قرار الدخول</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>محام قبل التوقيع دائما · لا جمع أموال من الجمهور</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="3" id="a14">
+<summary><span class="nm">تحالف لمناقصة</span><span class="en">Consortium / teaming</span><span class="rk r3">لاحقا مع شريك أو ترخيص</span><span class="wh">جهات تتحد لتقديم عرض واحد في مناقصة أكبر من قدرة كل واحدة</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>منافسات منصة اعتماد ومشاريع الجهات الكبرى</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نكون عقل التحالف وصاحب الحل الرقمي ونشبك المقاول والمورد والمشغل</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>كل طرف يدخل منافسات لم يكن يقدر عليها وحده</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>المقاولون المتوسطون</li><li>شركات التشغيل والصيانة</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«المنافسة القادمة أكبر منكم وحدكم وأصغر منكم مجتمعين»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الانتماء والقوة بالجماعة</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>شروط التأهيل والسجل والزكاة والمحتوى المحلي</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="3" id="a15">
+<summary><span class="nm">اتفاقية امتياز تجاري</span><span class="en">Franchise</span><span class="rk r3">لاحقا مع شريك أو ترخيص</span><span class="wh">صاحب نموذج ناجح يرخص علامته وطريقته لآخرين مقابل رسوم</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>المطاعم والصالونات والمراكز الناجحة في مدينة واحدة · نظام الامتياز التجاري نافذ منذ 2020</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نحول النشاط الناجح إلى نموذج امتياز موثق بدليل تشغيل ونظام · ونحول أفكار كُن مثل «مقر كُن» إلى امتيازات</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>صاحب العلامة يتوسع دون رأس مال · صاحب الامتياز يشتري نجاحا مجربا</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>العلامات المحلية بفرع إلى ثلاثة فروع ناجحة</li><li>المستثمرون الباحثون عن مشروع جاهز</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«نجاحكم في فرع واحد يكفي لتبيعوه عشر مرات»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الإرث · المؤسس يريد أن يبقى اسمه بعده</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>إفصاح إلزامي وتسجيل لدى وزارة التجارة</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="3" id="a16">
+<summary><span class="nm">اتفاقية وكالة أو توزيع</span><span class="en">Agency / distribution</span><span class="rk r3">لاحقا مع شريك أو ترخيص</span><span class="wh">حق حصري أو غير حصري لتسويق منتج في منطقة</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>المصنعون الأجانب الداخلون للسعودية · نظام المعاملات التجارية الجديد ينظم الوكالة التجارية والوساطة (أقر أكتوبر 2026)</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>«هولو كُن» مثال · نصبح موزعا حصريا لمنتج نادر ونفتح له السوق عبر شبكتنا</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المصنع يدخل سوقا كبيرا دون مكتب · العملاء المحليون يحصلون على منتج بخدمة محلية</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>المصانع الأجنبية في قائمة «الداخلين للسعودية»</li><li>العلامات العالمية بلا موزع خليجي</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«السوق السعودي يريد منتجكم ولا يعرفه بعد»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الندرة والحصرية</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>مراجعة النظام الجديد عند نفاذه · تسجيل الوكالة</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="2" id="a17">
+<summary><span class="nm">اتفاقية ترخيص ملكية فكرية</span><span class="en">IP licensing</span><span class="rk r2">هذا الربع</span><span class="wh">ترخيص استخدام علامة أو تصميم أو محتوى أو منهجية مقابل رسوم</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>أصحاب المحتوى والتصاميم والمناهج والأدوات</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نرخص مناهج كُن مثل «ميزان كُن» وكتاب «شيفرة كُن» وأدواتنا للجامعات ومراكز التدريب · ونرخص تصاميم «وصل»</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المرخص له يحصل على منهج مجرب جاهز · كُن تكسب من المعرفة دون جهد إضافي</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>مراكز التدريب</li><li>الجامعات الخاصة</li><li>صناع المجوهرات</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«منهجنا جاهز ليحمل اسمكم في قاعاتكم»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>السلطة والخبرة · الناس تثق بمنهج له اسم وقصة</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>تسجيل لدى الهيئة السعودية للملكية الفكرية</p></div>
+</div></details><details class="ag" data-f="strategic" data-r="2" id="a18">
+<summary><span class="nm">اتفاقية عدم إفصاح وعدم تجاوز</span><span class="en">NDA + non-circumvention</span><span class="rk r2">هذا الربع</span><span class="wh">حماية المعلومات والعلاقات قبل أي حديث جاد</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>أول خطوة في كل صفقة فيها طرف ثالث</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>درع كُن في كل تشبيك · لا نكشف الفرصة أو المستثمر قبل التوقيع · وتعطي انطباعا أننا نملك شيئا ثمينا</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>كل طرف يطمئن أن علاقته لن تسرق</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>كل صفقة تشبيك عقارية أو استثمارية</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«قبل التفاصيل نوقع حماية للطرفين»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>ما يحمى يقدر · طلب السرية يرفع قيمة ما خلفه</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>مدة وتعريف دقيق للمعلومة والطرف المحمي</p></div>
+</div></details></section><section class="fam" data-f="ops"><h3>التشغيل والخدمة <small>4</small></h3><details class="ag" data-f="ops" data-r="1" id="a19">
+<summary><span class="nm">اتفاقية مستوى الخدمة</span><span class="en">SLA</span><span class="rk r1">ابدأ الآن</span><span class="wh">مؤشرات أداء ملزمة ووقت استجابة وتعويض عند الإخفاق</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>كل شركة تشغل نظاما لعميل</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>سلاح «الدفع حسب القيمة» · نضع 6 مؤشرات واثنان لا يتحركان في 90 يوما يعني الشهر القادم مجانا · يحول العقد إلى ضمان</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>العميل يشتري نتيجة لا وعدا</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>كل عميل لمنظومة قطاعية</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«نكتب في العقد ما نلتزم به بالأرقام»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>تجنب الخسارة · الضمان يزيل الخوف من القرار</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>لا غرامات تأخير على الديون النقدية · تعليق وتعجيل وسند لأمر عبر نافذ</p></div>
+</div></details><details class="ag" data-f="ops" data-r="2" id="a20">
+<summary><span class="nm">اتفاقية إسناد أو تشغيل</span><span class="en">Outsourcing / O&amp;M</span><span class="rk r2">هذا الربع</span><span class="wh">جهة تسند تشغيل قسم أو أصل لجهة أخرى</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الفنادق المتعثرة والمباني الخالية والمراكز التي تخسر</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نشغل الأصل بنموذجنا مثل «عمارة الضيوف» و«سكن العمال» · ونشغل أقسام التسويق والتطوير كفريق خارجي</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المالك يحصل على دخل دون إدارة يومية</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>ملاك الفنادق والمباني الخالية</li><li>الشركات بلا قسم تسويق</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«الأصل الخالي يكلفكم كل يوم · نشغله بعقد يحمي الطرفين»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>ألم الخسارة اليومية المرئي</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>ترخيص النشاط التشغيلي مثل السياحة وإدارة الأملاك</p></div>
+</div></details><details class="ag" data-f="ops" data-r="2" id="a21">
+<summary><span class="nm">اتفاقية تأجير رئيسي وتأجير من الباطن</span><span class="en">Master lease + sublease</span><span class="rk r2">هذا الربع</span><span class="wh">استئجار أصل كاملا وإعادة تأجيره بوحدات أصغر</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>مبان مكتبية وفندقية بنسب إشغال ضعيفة</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>«مقر كُن» يؤجر المساحة مرتين · مكتب فعلي ومكتب افتراضي من نفس المتر</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المالك يحصل على مستأجر واحد مضمون · المستأجرون الصغار يحصلون على مقر بتكلفة أقل</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>مديرو الأملاك في قائمة «مقر كُن»</li><li>المباني المكتبية الجديدة</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«مبناكم يحتاج مستأجرا واحدا يتحمل الإشغال عنكم»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>اليقين أحب من الاحتمال</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>موافقة المالك على التأجير من الباطن في إيجار</p></div>
+</div></details><details class="ag" data-f="ops" data-r="3" id="a22">
+<summary><span class="nm">اتفاقية توريد</span><span class="en">Supply agreement</span><span class="rk r3">لاحقا مع شريك أو ترخيص</span><span class="wh">توريد منتجات بكميات وأسعار ومواعيد ثابتة</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>المطاعم والفنادق والمصانع</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نجمع طلب عملاء صغار في عقد توريد واحد بقوة تفاوض كبيرة · ونأخذ هامش التنسيق</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الصغار يشترون بسعر الكبار</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>المطاعم المستقلة</li><li>الصالونات</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«عشرة مطاعم صغيرة تشتري معا أرخص من سلسلة كبيرة»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الانتماء والعدالة</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>نظام المنافسة يمنع الاتفاق على الأسعار بين المتنافسين · الشراء الجماعي مسموح</p></div>
+</div></details></section><section class="fam" data-f="gov"><h3>الحكومة والقطاع العام <small>4</small></h3><details class="ag" data-f="gov" data-r="3" id="a23">
+<summary><span class="nm">شراكة بين القطاعين العام والخاص</span><span class="en">PPP</span><span class="rk r3">لاحقا مع شريك أو ترخيص</span><span class="wh">الحكومة تسند تمويل أو تشغيل أصل عام لشركة خاصة لمدة طويلة</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الاستراتيجية الوطنية للتخصيص يناير 2026 تستهدف أكثر من 220 عقدا وجذب 240 مليار ريال بحلول 2030</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>لا ندخل وحدنا · نكون شريك الحل الرقمي وتجربة المستفيد داخل تحالف يتقدم لمشروع</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>التحالف يتميز في التقييم الفني بتجربة مستفيد مقاسة</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>التحالفات المتقدمة لمشاريع المركز الوطني للتخصيص</li><li>المشغلون الصحيون والتعليميون</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«التقييم الفني يرجح من يقيس تجربة المستفيد · نحن هذا الجزء»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>التميز في منافسة متقاربة</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>تأهيل طويل · لا يبدأ قبل سجل أعمال قوي</p></div>
+</div></details><details class="ag" data-f="gov" data-r="2" id="a24">
+<summary><span class="nm">اتفاقية مع جهة حكومية أو أمانة</span><span class="en">Government MoU / program</span><span class="rk r2">هذا الربع</span><span class="wh">تعاون في برنامج أو فعالية أو مبادرة وطنية</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الأمانات وهيئات التطوير والمواسم</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نعرض أداة أو منصة مجانية للجهة مقابل حق الاستخدام والتوسع للقطاع الخاص · مثل «وسم» و«أطلس كُن»</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الجهة تحقق مستهدفا دون ميزانية · كُن تحصل على شرعية وواجهة</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>أمانة جدة</li><li>هيئات تطوير المناطق</li><li>المركز الوطني لتنمية القطاع غير الربحي</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«عندنا أداة جاهزة تخدم مستهدفكم من أول يوم»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>السلطة تبحث عن إنجاز قابل للإعلان</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>مكافحة تعارض المصالح · لا هدايا · عبر القنوات الرسمية</p></div>
+</div></details><details class="ag" data-f="gov" data-r="2" id="a25">
+<summary><span class="nm">اتفاقية دعم وتوطين مع صندوق الموارد البشرية</span><span class="en">HRDF programs</span><span class="rk r2">هذا الربع</span><span class="wh">برامج دعم الأجور والتدريب والتدريب على رأس العمل</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الشركات التي توظف سعوديين جددا</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>ندمج دعم «هدف» في عروضنا · أكاديمية كُن تدرب وفريق العميل يتوظف بدعم</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>العميل يخفض تكلفة التوظيف</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>عملاء المنظومات القطاعية الذين يحتاجون موظفين</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«جزء من تكلفة الفريق الجديد يغطيه الدعم»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الشعور بالمكسب المجاني</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>شروط البرنامج تتغير · تحقق من «هدف» قبل كل عرض</p></div>
+</div></details><details class="ag" data-f="gov" data-r="3" id="a26">
+<summary><span class="nm">اتفاقية مع منشآت أو مسرعات</span><span class="en">Monsha&#x27;at / accelerators</span><span class="rk r3">لاحقا مع شريك أو ترخيص</span><span class="wh">الانضمام لبرامج تسريع أو كأحد مقدمي الخدمات للمنشآت</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>برامج منشآت ومراكز ريادة الأعمال</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>نسجل كُن مقدم خدمة معتمد للمنشآت الصغيرة · ونستفيد من برامج الاسترداد قبل انتهائها</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المنشآت تحصل على خدمة مدعومة</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>منشآت</li><li>مراكز ريادة الأعمال في الجامعات</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«نقدم خدمتنا لمنشآتكم المسجلة ضمن برامج الدعم»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الثقة المؤسسية</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>برنامج «استرداد» ينتهي 31 ديسمبر 2026 حسب ملاحظاتنا · تحقق</p></div>
+</div></details></section><section class="fam" data-f="people"><h3>المواهب والمعرفة <small>3</small></h3><details class="ag" data-f="people" data-r="2" id="a27">
+<summary><span class="nm">اتفاقية تعاون مع جامعة</span><span class="en">University partnership</span><span class="rk r2">هذا الربع</span><span class="wh">بحث مشترك وتدريب تعاوني ومشاريع تخرج وحاضنات</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الجامعات تبحث عن شراكات مع القطاع الخاص لتصنيفها</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>«مختبر كُن» ينشر أبحاثه مع جامعة · وطلاب التدريب التعاوني يصبحون خط مواهب لحاضنة كُن</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الجامعة ترفع ارتباطها بسوق العمل · الطالب يحصل على تجربة حقيقية</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>جامعة الملك عبدالعزيز</li><li>جامعة عفت</li><li>جامعة دار الحكمة</li><li>كليات إدارة الأعمال</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«طلابكم يحتاجون مشاريع حقيقية ونحن عندنا عشرات»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>المكانة · ارتباط الاسم بجامعة يرفع الثقة</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>ملكية الأبحاث والبيانات</p></div>
+</div></details><details class="ag" data-f="people" data-r="2" id="a28">
+<summary><span class="nm">اتفاقية إدارة فنان أو موهبة</span><span class="en">Talent management</span><span class="rk r2">هذا الربع</span><span class="wh">تمثيل الفنان وإدارة أعماله وعقوده</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>جونيور وشادو مثال قائم</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>«كُن للمواهب» · الفنان يحدد النسبة والمدة والشروط وكُن تبني له المنظومة</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>الفنان يركز على الفن · المنظمون يجدون جهة محترفة</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>فنانو الأفرو والراب في جدة والمدينة</li><li>صناع المحتوى الصاعدون</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«موهبتك تستحق فريقا يشتغل عليها»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الحلم والاعتراف</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>الفنان يحدد شروطه حسب قاعدة كُن</p></div>
+</div></details><details class="ag" data-f="people" data-r="3" id="a29">
+<summary><span class="nm">اتفاقية إعارة كفاءات</span><span class="en">Secondment</span><span class="rk r3">لاحقا مع شريك أو ترخيص</span><span class="wh">موظف من جهة يعمل لدى جهة أخرى لفترة</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>خبرات نادرة مثل الكيميائي المقيم</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>«الكيميائي المقيم» عبر أجير · نكفل كفاءة نادرة ونعيرها للمصانع</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المصنع يحصل على خبرة دون توظيف دائم</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>مصانع مستحضرات التجميل والمنظفات</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«خبرة نادرة بالساعة بدل الراتب»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الندرة</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>منصة أجير وشروط قوى</p></div>
+</div></details></section><section class="fam" data-f="money"><h3>المال والثقة والإعلام <small>3</small></h3><details class="ag" data-f="money" data-r="2" id="a30">
+<summary><span class="nm">اتفاقية ضمان مالي</span><span class="en">Escrow</span><span class="rk r2">هذا الربع</span><span class="wh">طرف ثالث يحفظ المال حتى تحقق الشروط</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>صفقات بين أطراف لا يعرف بعضهم بعضا</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>شراكة «متعهد» تجعل كل صفقة تشبكها كُن محمية · يرفع الثقة ويختصر التفاوض</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المشتري والبائع يتعاملان دون خوف</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>صفقات الذهب والعقار والاستيراد</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«المال محفوظ حتى تتحقق الشروط»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الأمان يسبق الرغبة</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>عبر جهة مرخصة فقط</p></div>
+</div></details><details class="ag" data-f="money" data-r="2" id="a31">
+<summary><span class="nm">اتفاقية تقاسم إيرادات أو نتائج</span><span class="en">Revenue share / result partnership</span><span class="rk r2">هذا الربع</span><span class="wh">الدفع نسبة من الدخل الإضافي الذي تحقق</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>عملاء يريدون النتيجة قبل الدفع</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>«شراكة النتيجة» · خط أساس ثم نسبة من الزيادة · مع العميل يحدد النسبة حسب قاعدة الدفع بالقيمة</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>العميل لا يدفع إلا على ما كسبه</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>المطاعم والعيادات والمطورون</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«ندخل معكم على النتيجة لا على الوعد»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الإنصاف وتقليل المخاطرة</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>ممنوع مع الجمعيات على التبرعات · ممنوع في الوساطة العقارية دون رخصة</p></div>
+</div></details><details class="ag" data-f="money" data-r="1" id="a32">
+<summary><span class="nm">اتفاقية شراكة إعلامية</span><span class="en">Media partnership</span><span class="rk r1">ابدأ الآن</span><span class="wh">جهة إعلامية تغطي أو تنشر مقابل محتوى أو حصرية أو رعاية</span></summary>
+<div class="bd">
+<div class="row"><h4>أين تظهر ومن يوقعها</h4><p>الصحف والبودكاست والمنصات تبحث عن قصص ومحتوى حصري</p></div>
+<div class="row k"><h4>كيف تستفيد كُن</h4><p>خطة علاقات كُن العامة · نقدم أبحاث «مختبر كُن» وتنبؤاته حصريا لمنصة مقابل الظهور · وكل اتفاقية نوقعها خبر</p></div>
+<div class="row"><h4>القيمة لهم ولعملائهم</h4><p>المنصة تحصل على محتوى أصيل · كُن تحصل على سمعة دون إعلان</p></div>
+<div class="row"><h4>من نستهدف</h4><ul><li>الاقتصادية</li><li>سبق</li><li>بودكاستات الأعمال السعودية</li><li>ثمانية</li></ul></div>
+<div class="row q"><h4>أول جملة</h4><p>«عندنا بيانات لم تنشر عن السوق السعودي وتستحق قصة»</p></div>
+<div class="row"><h4>المحرك النفسي</h4><p>الحصرية والسبق الصحفي</p></div>
+<div class="row g"><h4>حدود وضوابط</h4><p>لا ادعاءات غير موثقة · الأرقام بمصادرها</p></div>
+</div></details></section>
+</section>
+
+<section class="s" id="radar">
+<h2>أين نجد من وقع ومن سيوقع</h2>
+<div class="radar"><div class="rd"><h3>الأخبار</h3><p>ابحث يوميا في سبق وعكاظ والاقتصادية وواس عن «توقيع اتفاقية» و«مذكرة تفاهم» و«شراكة مجتمعية» · كل خبر فيه اسمان وصاحبا قرار</p></div><div class="rd"><h3>المعارض</h3><p>معرض إينا للقطاع غير الربحي وليب وسيتي سكيب والمنتديات · المذكرات توقع بالجملة وتنسى بالجملة</p></div><div class="rd"><h3>المنصة الوطنية للمسؤولية الاجتماعية</h3><p>أطلقتها وزارة الموارد البشرية لربط القطاعات الثلاثة وتوجيه مساهمات الشركات للأولويات الوطنية · نعرف منها من يدعم ماذا</p></div><div class="rd"><h3>لينكدإن</h3><p>مدراء المسؤولية الاجتماعية والاستدامة والشراكات · ينشرون كل اتفاقية ويحتاجون ما ينشرونه بعدها</p></div><div class="rd"><h3>اعتماد والمركز الوطني للتخصيص</h3><p>منافسات وتحالفات · للمدى الأبعد</p></div><div class="rd"><h3>خرائط كُن</h3><p>الجمعيات 44 والوكالات 1,098 والمعلنون 296 والمطورون 416 · كل قائمة عندنا تتحول إلى نوع اتفاقية</p></div></div>
+</section>
+
+<section class="s">
+<h2>ضوابط ثابتة</h2>
+<div class="rules">
+<p>لا نسبة من التبرعات مع الجمعيات · الدفع من الراعي أو رسوم ثابتة أو حسب القيمة</p>
+<p>لا وساطة عقارية بعمولة دون رخصة فال · ولا مشورة في أوراق مالية دون ترخيص هيئة السوق المالية</p>
+<p>لا جمع أموال من الجمهور · المشاريع المشتركة والأوقاف عبر جهات مرخصة</p>
+<p>لا غرامات تأخير على الديون النقدية · التعليق والتعجيل والسند لأمر بدلا منها</p>
+<p>محام مرخص يراجع أي اتفاقية ملزمة قبل التوقيع</p>
+<p>نظام المعاملات التجارية الجديد ينظم الوكالة والوساطة · نراجع قوالبنا عند نفاذه</p>
+</div>
+</section>
+
+<section class="s">
+<h2>المصادر</h2>
+<ul class="src"><li><a href="https://sabq.org/article/0L_s60V" target="_blank" rel="noopener">سبق: مجموعة اليمامة وجمعية تعايش توقعان اتفاقية شراكة مجتمعية</a></li><li><a href="https://sabq.org/article/rAq254T" target="_blank" rel="noopener">سبق: خيرات والمباني توقعان اتفاقية لدعم التوطين</a></li><li><a href="https://sabq.org/article/1ehZR8x" target="_blank" rel="noopener">سبق: جمعية ثقة توقع 5 شراكات في إينا 2026</a></li><li><a href="https://www.okaz.com.sa/ampArticle/2105702" target="_blank" rel="noopener">عكاظ: الغاز والتصنيع وجمعية البر بجدة</a></li><li><a href="https://www.hrsd.gov.sa/media-center/news/%D8%A7%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9" target="_blank" rel="noopener">وزارة الموارد البشرية: المسؤولية الاجتماعية في المملكة</a></li><li><a href="https://www.aleqt.com/الأخبار/السعودية-تقر-نظاما-لتطوير-بيئة-الأعمال-يسمح-لمن-بلغ-15-عاما-بالتجارة-15786" target="_blank" rel="noopener">الاقتصادية: إقرار نظام المعاملات التجارية أكتوبر 2026</a></li><li><a href="https://www.zawya.com/projects/construction/saudi-arabia-targets-64bln-in-private-capital-under-national-privatisation-strategy-sa5qw19n" target="_blank" rel="noopener">الاستراتيجية الوطنية للتخصيص يناير 2026</a></li><li><a href="https://www.loc.gov/item/global-legal-monitor/2020-03-05/saudi-arabia-cabinet-issues-new-law-on-commercial-franchise/" target="_blank" rel="noopener">نظام الامتياز التجاري (مكتبة الكونغرس)</a></li><li><a href="https://www.zawya.com/en/economy/policy/saudi-vat-will-be-refunded-to-donors-of-public-benefit-projects-gxssi3z4" target="_blank" rel="noopener">هيئة الزكاة: استرداد ضريبة القيمة المضافة لتبرعات مشاريع النفع العام</a></li></ul>
+<p class="lead" style="font-size:15px">الأمثلة المنشورة للتوضيح فقط · لم نتواصل مع أي جهة · الأنظمة تتغير فتحقق من النص الرسمي قبل أي عرض</p>
+</section>
+<footer>كُن · خريطة الاتفاقيات · ديسمبر 2026 · للفريق</footer>
+</main>
+<script>
+(()=>{const bs=[...document.querySelectorAll('.filters button')],q=document.querySelector('.filters input');let f='all',r=0;
+function run(){const t=q.value.trim();document.querySelectorAll('.fam').forEach(s=>{let n=0;s.querySelectorAll('.ag').forEach(a=>{const ok=(f==='all'||a.dataset.f===f)&&(!r||a.dataset.r==='1')&&(!t||a.textContent.includes(t));a.classList.toggle('hide',!ok);if(ok)n++});s.classList.toggle('hide',!n)})}
+bs.forEach(b=>b.onclick=()=>{if(b.dataset.r){r=r?0:1;b.setAttribute('aria-pressed',!!r)}else{f=b.dataset.f;bs.filter(x=>!x.dataset.r).forEach(x=>x.setAttribute('aria-pressed',x===b))}run()});
+q.oninput=run})();
+</script>
+</body></html>
