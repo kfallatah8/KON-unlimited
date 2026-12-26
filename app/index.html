@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#123d44">
+<title>سبر · نظام تشغيل شركة كشف التسربات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#123d44;--acc:#b9773a;--paper:#f4f2ee;--card:#fff;--ink:#141c1d;--mute:#58666a;--faint:#8a9497;--line:#e4e1db;--line2:#d3cfc7;--red:#b42318;--redbg:#fcefed;--amb:#9a5b0b;--ambbg:#fbf4e6;--ok:#1d6b49;--okbg:#eaf5ef;--blue:#1f5f8b;--bluebg:#ecf3f9;--r:12px;--pad:clamp(14px,2.4vw,28px)}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--paper)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.ic{flex:none;display:block}
+.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--brand);color:#fff;padding:18px 12px 24px;display:flex;flex-direction:column;gap:3px}
+.brandrow{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.lg{width:38px;height:38px;border-radius:10px;background:rgb(255 255 255 / .12);display:grid;place-items:center;font-weight:700;font-size:17px}
+.brandrow b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.brandrow small{display:block;font-size:12px;opacity:.65}
+.side .grp{font-size:11.5px;opacity:.5;padding:14px 10px 4px}
+.side a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:9px;text-decoration:none;color:rgb(255 255 255 / .8);font-size:14.5px}
+.side a:hover{background:rgb(255 255 255 / .07);color:#fff}
+.side a[aria-current]{background:rgb(255 255 255 / .14);color:#fff}
+.bd{margin-inline-start:auto;font-size:11.5px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.side .foot{margin-top:auto;padding:14px 10px 0;font-size:11.5px;opacity:.55;line-height:1.7}
+.mainw{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px var(--pad);background:rgb(244 242 238 / .92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;font-weight:600;white-space:nowrap}
+.top .sp{flex:1}
+.ask{display:flex;align-items:center;gap:8px;min-width:0;width:min(360px,40vw);height:38px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--mute);font-size:14px}
+.sel{height:38px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 10px;font-size:14px}
+main{padding:var(--pad);padding-bottom:110px;max-width:1360px;width:100%}
+.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hello h2{font-size:22px;font-weight:600}
+.hello p{color:var(--mute);font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-align:start;display:block;width:100%}
+button.kpi:hover{border-color:var(--line2)}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{display:block;font-size:26px;font-weight:600;line-height:1.3;margin-top:2px}
+.kpi small{display:block;font-size:12.5px;color:var(--faint)}
+.kpi.warn b{color:var(--amb)}.kpi.bad b{color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;min-width:0}
+.card h3{font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.card h3 .sp{flex:1}
+.card h3 a,.card h3 button{font-size:13px;font-weight:500;color:var(--blue);text-decoration:none}
+.card .sub{color:var(--mute);font-size:13.5px;margin:-6px 0 12px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);width:100%;text-align:start}
+.row:first-of-type{border-top:0}
+button.row:hover{background:linear-gradient(90deg,transparent,rgb(0 0 0 / .015),transparent)}
+.row .main{flex:1;min-width:0}
+.row .main b{display:block;font-weight:500;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .main small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .end{text-align:end;font-size:13px;color:var(--mute);white-space:nowrap}
+.av{width:36px;height:36px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--brand);flex:none;font-weight:600;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:7px;font-size:12.5px;font-weight:500;background:var(--paper);color:var(--mute);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--ambbg);color:var(--amb)}.chip.bad{background:var(--redbg);color:var(--red)}.chip.blue{background:var(--bluebg);color:var(--blue)}
+.serious{display:inline-flex;gap:2px;vertical-align:middle}
+.serious i{width:6px;height:12px;border-radius:2px;background:var(--line2)}
+.serious i.on{background:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 15px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--faint)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.s{min-height:34px;padding:0 11px;font-size:13px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.col{background:rgb(255 255 255 / .55);border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:200px;scroll-snap-align:start}
+.col h4{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;padding:2px 4px 10px;color:var(--mute)}
+.jc{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.jc:hover{border-color:var(--line2)}
+.jc b{display:block;font-size:14px;font-weight:500}
+.jc small{display:block;font-size:12.5px;color:var(--mute)}
+.jc .ft{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:6px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{height:34px;padding:0 13px;border-radius:9px;border:1px solid var(--line2);background:var(--card);font-size:13.5px}
+.filters button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tl{position:relative;padding-inline-start:18px}
+.tl:before{content:"";position:absolute;inset-inline-start:5px;top:6px;bottom:6px;width:1px;background:var(--line2)}
+.tl .it{position:relative;padding:6px 0 12px}
+.tl .it:before{content:"";position:absolute;inset-inline-start:-17px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--brand)}
+.tl .it.done:before{background:var(--brand)}
+.tl .it b{font-weight:500}.tl .it small{display:block;color:var(--mute);font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{font-weight:500;min-width:0}
+.bar2{height:8px;border-radius:5px;background:var(--paper);overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--brand);border-radius:5px}
+.hbars .hb{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13.5px;padding:5px 0}
+.note{font-size:12.5px;color:var(--faint);margin-top:8px}
+.say{background:var(--paper);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.say.q{font-style:normal;border-inline-start:3px solid var(--acc)}
+.field{display:grid;gap:5px;margin-bottom:12px}
+.field label{font-size:13px;color:var(--mute)}
+.field input,.field select,.field textarea{width:100%;min-height:42px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:8px 12px;font-size:15px}
+.field textarea{min-height:80px;resize:vertical}
+.tog{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.tog:first-child{border-top:0}
+.tog .main{flex:1}
+.tog .main b{display:block;font-weight:500}
+.tog .main small{color:var(--mute);font-size:13px}
+.sw{width:44px;height:26px;border-radius:13px;background:var(--line2);position:relative;flex:none;transition:background .2s}
+.sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true]{background:var(--ok)}
+.sw[aria-checked=true]:after{transform:translateX(-18px)}
+.scrim{position:fixed;inset:0;background:rgb(10 20 22 / .38);z-index:60}
+.sheet{position:fixed;inset-block:0;inset-inline-end:0;width:min(560px,100%);background:var(--paper);z-index:61;overflow:auto;box-shadow:0 0 60px rgb(0 0 0 / .2)}
+.sheet-in{padding:18px var(--pad) 60px}
+.sh-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sh-h h2{font-size:18px;font-weight:600;flex:1}
+.x{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.toast{position:fixed;bottom:84px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.tabs{display:none}
+.stepper{display:flex;gap:4px;margin:6px 0 14px}
+.stepper i{flex:1;height:4px;border-radius:2px;background:var(--line2)}
+.stepper i.on{background:var(--brand)}
+.phone{max-width:430px;margin-inline:auto}
+.big{font-size:34px;font-weight:600;line-height:1.2}
+.timer{font-size:44px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;padding:10px 0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{aspect-ratio:1;border:1.5px dashed var(--line2);border-radius:10px;display:grid;place-items:center;color:var(--faint);font-size:12px;text-align:center;padding:4px}
+.slot.on{border-style:solid;border-color:var(--brand);background:linear-gradient(135deg,#dfe8e6,#c9d7d4);color:var(--brand)}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:10px;touch-action:none;width:100%;height:auto;display:block}
+.sig{background:var(--card);border:1px solid var(--line2);border-radius:10px;width:100%;height:140px;touch-action:none;display:block}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);width:100%;text-align:start}
+.chk .bx{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;color:#fff}
+.chk[aria-checked=true] .bx{background:var(--brand);border-color:var(--brand)}
+.empty{padding:26px 10px;text-align:center;color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--mute);font-size:13px;text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.ans{margin-top:10px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .top .ask{display:none}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpi b{font-size:22px}
+ .tabs{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:40;background:rgb(255 255 255 / .96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;padding:4px 0}
+ .tabs a[aria-current]{color:var(--brand);font-weight:600}
+ .board{grid-auto-columns:82%}
+ .hbars .hb{grid-template-columns:96px minmax(0,1fr) 40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="mainw">
+    <header class="top" id="top"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="التنقل"></nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="sheet-in" id="sheetIn"></div></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>/* سبر كُن · sector config + tenants. Tenant data is demo data. Facts carry their source. */
+window.SECTOR = {
+  name: 'سبر', full: 'سبر كُن', en: 'Sabr KON',
+  // NWC residential tariff from 1 Jan 2027 (NWC announcement, 25 Oct 2026, via Sabq / Al Eqtisadiah). Per m3, per band, before VAT.
+  tariff: { bands: [[15, 1, 0.5], [30, 2, 1], [45, 4, 2], [1e9, 6, 3]], fixedFrom: 30, nonres: [8, 4], gov: [10, 5], from: '1 يناير 2027' },
+  methods: {
+    meter: ['اختبار العداد', 'gauge', 'كل الحنفيات مقفلة ونقرأ العداد على فترة محددة ليظهر الفاقد بالأرقام'],
+    pressure: ['اختبار الضغط', 'gauge', 'نعزل كل خط ونراقب هبوط الضغط لنعرف أي خط يسرّب'],
+    acoustic: ['السماع الإلكتروني', 'wave', 'ميكروفون أرضي يلتقط صوت خروج الماء من الأنبوب تحت البلاط'],
+    thermal: ['التصوير الحراري', 'thermo', 'كاميرا تظهر فرق الحرارة الذي يتركه الماء داخل الجدار أو الأرض'],
+    gas: ['الغاز الكاشف', 'drop', 'غاز آمن يدفع في الخط ويلتقطه جهاز عند نقطة الخروج بالضبط'],
+    moisture: ['قياس الرطوبة', 'drop', 'قراءات رقمية للرطوبة في الجدار والأرض قبل وبعد'],
+    camera: ['كاميرا المواسير', 'camera', 'كاميرا تدخل خطوط الصرف وتصور الكسر أو الانسداد'],
+    dye: ['الصبغة', 'drop', 'صبغة آمنة تكشف تسرب السيفون والخزان والمسابح'],
+    flood: ['اختبار الغمر', 'wave', 'غمر السطح أو الحمام بالماء ومراقبة ما تحته لمعرفة حال العزل']
+  },
+  zones: {
+    tankg: 'الخزان الأرضي والعوامة', tankr: 'الخزان العلوي', wc: 'السيفون وكرسي الحمام', bath: 'الحمام', kitchen: 'المطبخ',
+    wallp: 'مواسير داخل الجدار', floorp: 'مواسير تحت البلاط', roof: 'السطح والعزل', sewer: 'خطوط الصرف', ac: 'تصريف المكيفات', pool: 'المسبح', main: 'الخط الرئيسي بعد العداد'
+  },
+  symptoms: [
+    ['bill', 'فاتورة الماء ارتفعت فجأة'], ['meter', 'العداد يدور والحنفيات مقفلة'], ['damp', 'رطوبة أو بقع على الجدار'], ['paint', 'الدهان يتقشر أو ينتفخ'],
+    ['ceiling', 'ماء ينزل من السقف أو عند الجيران'], ['sound', 'صوت ماء يجري والبيت هادئ'], ['smell', 'رائحة رطوبة أو صرف'], ['tank', 'الخزان يفرغ بسرعة أو يفيض'],
+    ['pressure', 'ضغط الماء ضعيف'], ['tiles', 'بلاط مرتفع أو مكسور'], ['buy', 'أبي أفحص بيت قبل الشراء أو الاستلام']
+  ],
+  // which zones each symptom points to first (ordering for the intake hint, not a diagnosis)
+  hint: { bill: ['tankg', 'wc', 'main'], meter: ['tankg', 'wc', 'floorp'], damp: ['wallp', 'bath', 'roof'], paint: ['wallp', 'bath'], ceiling: ['bath', 'roof', 'ac'], sound: ['floorp', 'wallp'], smell: ['sewer', 'bath'], tank: ['tankg', 'tankr'], pressure: ['main', 'floorp'], tiles: ['floorp'], buy: ['tankg', 'roof', 'bath'] },
+  places: { villa: 'فيلا', apt: 'شقة', duplex: 'دبلكس', building: 'عمارة', mosque: 'مسجد', shop: 'محل أو مطعم', compound: 'مجمع سكني', office: 'مكتب', hotel: 'فندق' },
+  stages: [
+    ['new', 'طلب جديد'], ['booked', 'موعد مؤكد'], ['way', 'الفني في الطريق'], ['detect', 'جاري الكشف'], ['report', 'التقرير جاهز'],
+    ['approve', 'بانتظار موافقة الإصلاح'], ['repair', 'جاري الإصلاح'], ['retest', 'إعادة القياس'], ['closed', 'مغلق بضمان'], ['lost', 'لم يكمل']
+  ],
+  // ضمان كُن · the standard every member company signs. Proposals: each company sets its own values in settings.
+  promise: [
+    ['price', 'السعر قبل الزيارة', 'سعر الكشف مكتوب في الحجز ولا يتغير عند الباب'],
+    ['consent', 'لا تكسير بدون توقيعك', 'أي فتح يتم بعد صورة وتحديد مكان ومساحة وتوقيع منك على الجوال'],
+    ['spot', 'فتح موضعي فقط', 'أقصى مساحة فتح يحددها التقرير مسبقا ويشمل السعر إعادة البلاط كما كان'],
+    ['report', 'تقرير مصور في نفس اليوم', 'صور وقراءات وطريقة الكشف ومكان التسرب برابط ورمز تحقق'],
+    ['found', 'لا نجد التسرب لا تدفع الكشف', 'إذا لم تحدد الطريقة المعلنة مكان التسرب يعاد مبلغ الكشف'],
+    ['retest', 'إعادة قياس بعد الإصلاح', 'نقرأ العداد مرة ثانية بعد 48 ساعة لنثبت أن الفاقد توقف'],
+    ['warranty', 'ضمان مكتوب على الإصلاح', 'مدة الضمان في التقرير ورابطه يبقى مع العقار']
+  ]
+};
+
+window.TENANTS = {
+  aman: {
+    name: 'أمان لكشف التسربات', short: 'أمان', city: 'جدة', brand: '#123d44', acc: '#b9773a', paper: '#f4f2ee',
+    phone: '920000000', wa: '966500000000', cr: 'تجريبي',
+    price: { detect: 350, villaFrom: 450, building: 900, retest: 0 }, // demo prices, the company sets its own
+    spotMax: '40 × 40 سم', warrantyMonths: 12, areas: ['الشاطئ', 'الروضة', 'السلامة', 'النعيم', 'أبحر الشمالية', 'الحمدانية', 'الصفا', 'المروة', 'الزهراء', 'البساتين'],
+    hours: 'من 8 صباحا إلى 10 مساء', demo: true
+  }
+};
+</script>
+<script>/* سبر كُن · data layer (browser only, localStorage). Seed is demo data. */
+(function () {
+  'use strict';
+  var VER = 3, KEY = 'kon-sabr-db:';
+  var seedN = 20261226;
+  function rng() { seedN = (seedN * 1103515245 + 12345) % 2147483648; return seedN / 2147483648; }
+  function pick(a) { return a[Math.floor(rng() * a.length)]; }
+  function int(a, b) { return a + Math.floor(rng() * (b - a + 1)); }
+  function uid(p) { return p + Math.random().toString(36).slice(2, 8); }
+  var DAY = 864e5;
+  function dayStart(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+
+  // ---- bill maths (NWC 2027 residential bands, before VAT, fixed fee excluded) ----
+  function bill(m3) {
+    var B = SECTOR.tariff.bands, prev = 0, w = 0, s = 0;
+    for (var i = 0; i < B.length; i++) { var top = B[i][0], q = Math.max(0, Math.min(m3, top) - prev); w += q * B[i][1]; s += q * B[i][2]; prev = top; if (m3 <= top) break; }
+    return { water: w, sewer: s, total: w + s };
+  }
+  function leakCost(baseM3, leakM3, sector) {
+    if (sector === 'nonres' || sector === 'gov') { var r = SECTOR.tariff[sector]; return leakM3 * (r[0] + r[1]); }
+    return bill(baseM3 + leakM3).total - bill(baseM3).total;
+  }
+  // meter test: litres lost over minutes -> m3 per month
+  function perMonth(litres, minutes) { return minutes > 0 ? litres / minutes * 60 * 24 * 30 / 1000 : 0; }
+
+  var FIRST = ['أبو فيصل', 'أم خالد', 'عبدالرحمن', 'نورة', 'سلطان', 'أم ريان', 'ماجد', 'هيفاء', 'تركي', 'أبو سعد', 'رهف', 'فهد', 'منيرة', 'بندر', 'أم عبدالله', 'وليد', 'سارة', 'ياسر'];
+  var TECHS = [
+    { id: 't1', n: 'عبدالله الحربي', skills: ['acoustic', 'thermal', 'gas', 'pressure'], rate: 4.9, phone: '0550000001' },
+    { id: 't2', n: 'محمد عارف', skills: ['acoustic', 'pressure', 'meter', 'dye'], rate: 4.8, phone: '0550000002' },
+    { id: 't3', n: 'سامي الزهراني', skills: ['thermal', 'moisture', 'flood'], rate: 4.7, phone: '0550000003' },
+    { id: 't4', n: 'رضا حسين', skills: ['camera', 'pressure', 'dye'], rate: 4.6, phone: '0550000004' },
+    { id: 't5', n: 'خالد العتيبي', skills: ['gas', 'acoustic', 'thermal', 'moisture'], rate: 4.9, phone: '0550000005' }
+  ];
+  var PARTNERS = [
+    { id: 'p1', n: 'ورشة البلاط الدقيق', kind: 'tiles', note: 'يعيد البلاط من نفس المصدر أو أقرب لون', jobs: 14 },
+    { id: 'p2', n: 'عزل الخليج', kind: 'roof', note: 'عزل أسطح وحمامات مع ضمان مكتوب', jobs: 9 },
+    { id: 'p3', n: 'سباكة المحترف', kind: 'plumb', note: 'تغيير خطوط وصيانة خزانات', jobs: 21 },
+    { id: 'p4', n: 'مكتب إدارة أملاك الواحة', kind: 'pm', note: 'يحيل بلاغات المستأجرين في 48 عمارة', jobs: 17 }
+  ];
+  var ACCOUNTS = [
+    { id: 'a1', n: 'إدارة أملاك الواحة', type: 'pm', units: 312, plan: 'فحص سنوي لكل عمارة + بلاغات', since: '2026-06' },
+    { id: 'a2', n: 'مجمع الياسمين السكني', type: 'compound', units: 84, plan: 'فحص الخزانات كل 6 أشهر', since: '2026-09' },
+    { id: 'a3', n: 'جمعية عمارة المساجد', type: 'mosque', units: 23, plan: 'كشف مجاني شهريا لمسجدين', since: '2026-11' },
+    { id: 'a4', n: 'مطعم بيت الشواء', type: 'shop', units: 3, plan: 'كشف ربع سنوي (تعرفة غير سكني 12 ريال للمتر)', since: '2026-10' }
+  ];
+
+  function mkReport(j) {
+    var z = j.zone, m = j.method;
+    return {
+      code: (Math.random().toString(36).slice(2, 6) + '-' + Math.random().toString(36).slice(2, 6)).toUpperCase(),
+      before: { litres: j.lossL, minutes: 30 }, after: j.stage === 'closed' ? { litres: 0, minutes: 30 } : null,
+      found: [{ zone: z, method: m, note: NOTES[z] || 'تم تحديد نقطة التسرب', depth: z === 'floorp' ? '12 سم تحت البلاط' : '' }],
+      open: j.zone === 'floorp' || j.zone === 'wallp' ? SECTOR && '30 × 30 سم' : 'بدون فتح',
+      photos: 6 + int(0, 6), signedAt: j.at + 3 * 36e5
+    };
+  }
+  var NOTES = {
+    tankg: 'العوامة لا تغلق بالكامل والماء يعود للتصريف', wc: 'جلدة السيفون لا تثبت والماء يجري للكرسي باستمرار',
+    floorp: 'كسر في وصلة الماء الحار تحت بلاط الممر', wallp: 'تسرب عند كوع خلف خلاط الحمام', roof: 'العزل متشقق عند فتحة التصريف',
+    bath: 'السيليكون حول البانيو متآكل والماء ينزل للسقف', sewer: 'انكسار في خط الصرف قرب غرفة التفتيش', main: 'تسرب في الخط بعد العداد مباشرة', tankr: 'وصلة الخزان العلوي تنقط', ac: 'خط تصريف المكيف مفصول داخل السقف'
+  };
+
+  function seed(TID) {
+    seedN = 20261226;
+    var T = TENANTS[TID], now = Date.now(), d0 = dayStart(now);
+    var jobs = [], areas = T.areas, places = Object.keys(SECTOR.places), zones = Object.keys(NOTES), methods = Object.keys(SECTOR.methods);
+    var plan = [['new', 4], ['booked', 5], ['way', 1], ['detect', 2], ['report', 2], ['approve', 3], ['repair', 2], ['retest', 2], ['closed', 22], ['lost', 3]];
+    var n = 0;
+    plan.forEach(function (p) {
+      for (var i = 0; i < p[1]; i++) {
+        n++;
+        var stage = p[0], z = pick(zones), syms = SECTOR.hint ? Object.keys(SECTOR.hint).filter(function (k) { return SECTOR.hint[k].indexOf(z) >= 0; }) : ['bill'];
+        var at = stage === 'closed' || stage === 'lost' ? d0 - int(2, 60) * DAY + int(8, 20) * 36e5 : stage === 'new' ? now - int(5, 300) * 6e4 : d0 + (stage === 'booked' ? int(0, 3) * DAY : 0) + int(9, 21) * 36e5;
+        var place = pick(places.slice(0, 7)), bills = int(180, 900), lossL = z === 'tankg' ? int(20, 120) : z === 'wc' ? int(5, 40) : z === 'main' ? int(15, 80) : int(2, 25);
+        var tech = stage === 'new' ? null : pick(TECHS).id;
+        var j = {
+          id: 'J' + (2600 + n), stage: stage, at: at, created: at - int(1, 48) * 36e5, name: pick(FIRST), phone: '05' + int(10000000, 99999999),
+          area: pick(areas), place: place, sym: syms.slice(0, 2).length ? syms.slice(0, 2) : ['bill'], bill: bills, lossL: lossL,
+          zone: z, method: pick(methods.slice(1, 6)), tech: tech, src: pick(['خرائط قوقل', 'واتساب', 'الموقع', 'إحالة إدارة أملاك', 'عميل سابق', 'سناب']),
+          price: place === 'villa' || place === 'duplex' ? T.price.villaFrom : place === 'building' || place === 'compound' ? T.price.building : T.price.detect,
+          repair: stage === 'approve' || stage === 'repair' || stage === 'retest' || stage === 'closed' ? int(4, 28) * 50 : 0,
+          partner: (z === 'floorp' || z === 'roof') && stage !== 'new' ? (z === 'roof' ? 'p2' : 'p1') : null,
+          desc: stage === 'new' ? pick(['الفاتورة طلعت 640 والشهر اللي قبله 210 وما تغير شي في البيت', 'فيه رطوبة في جدار الصالة اللي جنب الحمام والدهان بدأ ينتفخ', 'الجيران تحتنا يقولون فيه ماء ينزل من سقف حمامهم', 'قفلت كل الحنفيات والعداد لسا يدور', 'الخزان الأرضي يخلص بسرعة غريبة']) : '',
+          meterTest: rng() > .4 ? { litres: lossL, minutes: 30 } : null, rating: stage === 'closed' ? (rng() > .12 ? 5 : 4) : 0, photosIn: int(0, 3)
+        };
+        if (['report', 'approve', 'repair', 'retest', 'closed'].indexOf(stage) >= 0) j.report = mkReport(j);
+        if (stage === 'closed' && n % 9 === 0 && j.report) { j.report.found = []; j.report.after = null; j.report.open = 'بدون فتح'; j.repair = 0; j.price = 0; j.report.note = 'الطريقة المعلنة لم تحدد مكانا. أعيد مبلغ الكشف وأحيل الطلب لكشف بالغاز'; }
+        if (stage === 'closed') j.closedAt = at + int(2, 5) * DAY;
+        jobs.push(j);
+      }
+    });
+    jobs.sort(function (a, b) { return b.at - a.at; });
+    var reviews = [
+      ['أم ريان', 5, 'أرسلوا السعر قبل يجون وما تغير. لقوا التسرب تحت المطبخ وفتحوا بلاطة وحدة بس'],
+      ['سلطان', 5, 'التقرير فيه صور وقراءة العداد قبل وبعد. رفعته للمياه الوطنية مع الشكوى'],
+      ['هيفاء', 4, 'الكشف ممتاز. تأخر الفني ربع ساعة لكن بلغني قبلها'],
+      ['أبو سعد', 5, 'بعد الإصلاح رجعوا قرأوا العداد بعد يومين. أول مرة أشوف شركة تسوي كذا']
+    ];
+    return { v: VER, tid: TID, jobs: jobs, techs: TECHS, partners: PARTNERS, accounts: ACCOUNTS, reviews: reviews, outbox: [], settings: { promise: SECTOR.promise.map(function (p) { return p[0]; }) } };
+  }
+
+  function load(TID) {
+    try { var d = JSON.parse(localStorage.getItem(KEY + TID)); if (d && d.v === VER) return d; } catch (e) {}
+    var s = seed(TID); save(s); return s;
+  }
+  function save(db) { try { localStorage.setItem(KEY + db.tid, JSON.stringify(db)); } catch (e) {} }
+  function reset(TID) { localStorage.removeItem(KEY + TID); return load(TID); }
+
+  function stats(db) {
+    var c = db.jobs.filter(function (j) { return j.stage === 'closed'; });
+    var withRep = db.jobs.filter(function (j) { return j.report; });
+    var mo = c.filter(function (j) { return !j.report || j.report.found.length; }).reduce(function (s, j) { return s + perMonth(j.lossL, 30); }, 0);
+    return {
+      open: db.jobs.filter(function (j) { return ['closed', 'lost'].indexOf(j.stage) < 0; }).length,
+      closed: c.length, rating: c.length ? c.reduce(function (s, j) { return s + j.rating; }, 0) / c.length : 0,
+      foundRate: withRep.length ? withRep.filter(function (j) { return j.report.found.length; }).length / withRep.length : 0,
+      waterSavedM3: mo, revenue: c.reduce(function (s, j) { return s + j.price + j.repair; }, 0)
+    };
+  }
+  window.S$ = { load: load, save: save, reset: reset, bill: bill, leakCost: leakCost, perMonth: perMonth, stats: stats, uid: uid, DAY: DAY, dayStart: dayStart, NOTES: NOTES };
+})();
+</script>
+<script>/* One-colour line icons (Lucide style, ISC). ic(name, size) -> svg string */
+window.ICONS = {
+  now: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  lift: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M12 2.5v19M8 9l-1.5 2h3zM16 15l-1.5-2h3z"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/>',
+  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  map: '<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  route: '<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v.01"/>',
+  arrow: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  drop: '<path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/>',
+  camera: '<path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="3.5"/>',
+  gauge: '<path d="M12 14 16 9"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/>',
+  wave: '<path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>',
+  thermo: '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  hammer: '<path d="m15 12-8.4 8.4a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 15 22 10.6l-6.6-6.6-4.4 4.4z"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>'
+};
+window.ic = function (n, s) { return '<svg class="ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (window.ICONS[n] || '') + '</svg>'; };
+
+/* سبر · office app (owner, desk, technician, accounts). Demo data in the browser. */
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var TID = TENANTS[Q.get('t')] ? Q.get('t') : 'aman', T = TENANTS[TID];
+  var db = S$.load(TID), SEC = SECTOR;
+  var rs = document.documentElement.style; rs.setProperty('--brand', T.brand); rs.setProperty('--acc', T.acc); rs.setProperty('--paper', T.paper);
+
+  var NAV = [
+    ['now', 'اليوم', 'now', 'تشغيل'], ['jobs', 'الطلبات', 'layers', 'تشغيل'], ['tech', 'تطبيق الفني', 'wrench', 'تشغيل'], ['reports', 'التقارير', 'file', 'تشغيل'],
+    ['promise', 'ضمان كُن', 'shield', 'الثقة'], ['reviews', 'السمعة', 'star', 'الثقة'],
+    ['accounts', 'الجهات والشركاء', 'building', 'نمو'], ['money', 'المال', 'coins', 'نمو'], ['impact', 'الأثر', 'drop', 'نمو'],
+    ['outbox', 'الرسائل', 'msg', 'النظام'], ['settings', 'الإعدادات', 'gear', 'النظام']
+  ];
+  var ROLES = {
+    owner: { n: 'المالك', v: null },
+    desk: { n: 'خدمة العملاء', v: ['now', 'jobs', 'reports', 'reviews', 'outbox'] },
+    tech: { n: 'الفني', v: ['tech', 'reports'] },
+    accounts: { n: 'الحسابات', v: ['money', 'accounts', 'impact', 'outbox'] }
+  };
+  var role = ROLES[Q.get('role')] ? Q.get('role') : (localStorage.getItem('kon-sabr-role') || 'owner');
+  function allowed(v) { var r = ROLES[role].v; return !r || r.indexOf(v) >= 0; }
+  function first() { var r = ROLES[role].v; return r ? r[0] : 'now'; }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
+  function save() { S$.save(db); }
+  function sar(v) { return Math.round(v).toLocaleString('en') + ' ريال'; }
+  function num(v, d) { return (+v).toLocaleString('en', { maximumFractionDigits: d || 0 }); }
+  function stageN(k) { for (var i = 0; i < SEC.stages.length; i++) if (SEC.stages[i][0] === k) return SEC.stages[i][1]; return k; }
+  function tech(id) { return db.techs.filter(function (t) { return t.id === id; })[0]; }
+  function job(id) { return db.jobs.filter(function (j) { return j.id === id; })[0]; }
+  var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  function when(t) {
+    var d = new Date(t), d0 = S$.dayStart(Date.now()), dd = Math.round((S$.dayStart(t) - d0) / S$.DAY);
+    var h = d.getHours(), m = d.getMinutes(), hm = (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' ص' : ' م');
+    if (dd === 0) return 'اليوم ' + hm; if (dd === 1) return 'بكرة ' + hm; if (dd === -1) return 'أمس ' + hm;
+    if (dd > 1 && dd < 7) return DAYS[d.getDay()] + ' ' + hm;
+    return d.getDate() + '/' + (d.getMonth() + 1);
+  }
+  function ago(t) { var m = Math.round((Date.now() - t) / 6e4); return m < 60 ? 'قبل ' + m + ' دقيقة' : m < 1440 ? 'قبل ' + Math.round(m / 60) + ' ساعة' : 'قبل ' + Math.round(m / 1440) + ' يوم'; }
+  // how complete the customer's request is: description, symptoms, meter test, photos, bill amount
+  function serious(j) { return (j.desc ? 1 : 0) + (j.sym && j.sym.length ? 1 : 0) + (j.meterTest ? 1 : 0) + (j.photosIn ? 1 : 0) + (j.bill ? 1 : 0); }
+  function seriousHTML(j) { var s = serious(j), h = '<span class="serious" title="اكتمال الطلب ' + s + ' من 5" aria-label="اكتمال الطلب ' + s + ' من 5">'; for (var i = 0; i < 5; i++) h += '<i' + (i < s ? ' class="on"' : '') + '></i>'; return h + '</span>'; }
+  function monthM3(j) { return j.meterTest ? S$.perMonth(j.meterTest.litres, j.meterTest.minutes) : S$.perMonth(j.lossL, 30); }
+  function chipStage(j) { var c = { new: 'warn', approve: 'warn', closed: 'ok', lost: '', report: 'blue', retest: 'blue' }[j.stage] || ''; return '<span class="chip ' + c + '">' + stageN(j.stage) + '</span>'; }
+  function siteURL(hash) { return '../site/?t=' + TID + (hash ? '#' + hash : ''); }
+
+  /* ---------- shell ---------- */
+  function badges() {
+    return {
+      jobs: db.jobs.filter(function (j) { return j.stage === 'new'; }).length,
+      promise: db.jobs.filter(function (j) { return j.stage === 'retest'; }).length,
+      outbox: db.outbox.filter(function (o) { return !o.sent; }).length
+    };
+  }
+  function renderNav(cur) {
+    var b = badges(), h = '<div class="brandrow"><span class="lg">' + esc(T.short.slice(0, 1)) + '</span><span><b>' + esc(T.name) + '</b><small>سبر · نظام التشغيل</small></span></div>', g = '';
+    NAV.forEach(function (n) {
+      if (!allowed(n[0])) return;
+      if (n[3] !== g) { g = n[3]; h += '<div class="grp">' + g + '</div>'; }
+      h += '<a href="#' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + '<span>' + n[1] + '</span>' + (b[n[0]] ? '<span class="bd">' + b[n[0]] + '</span>' : '') + '</a>';
+    });
+    h += '<div class="foot">بيانات تجريبية للعرض<br>من كُن · سبر</div>';
+    $('#side').innerHTML = h;
+    var tabs = (ROLES[role].v || ['now', 'jobs', 'tech', 'promise', 'money']).slice(0, 5);
+    $('#tabs').innerHTML = tabs.map(function (k) { var n = NAV.filter(function (x) { return x[0] === k; })[0]; return '<a href="#' + k + '"' + (cur === k ? ' aria-current="page"' : '') + '>' + ic(n[2], 20) + n[1] + '</a>'; }).join('');
+    var title = (NAV.filter(function (x) { return x[0] === cur; })[0] || [0, ''])[1];
+    $('#top').innerHTML = '<h1>' + title + '</h1><span class="sp"></span><button class="ask" id="askB">' + ic('search', 16) + '<span>اسأل النظام عن أي طلب أو رقم</span></button>' +
+      '<select class="sel" id="roleS" aria-label="الدور">' + Object.keys(ROLES).map(function (k) { return '<option value="' + k + '"' + (k === role ? ' selected' : '') + '>' + ROLES[k].n + '</option>'; }).join('') + '</select>';
+    $('#roleS').onchange = function () { role = this.value; localStorage.setItem('kon-sabr-role', role); location.hash = first(); route(); };
+    $('#askB').onclick = openAsk;
+  }
+
+  /* ---------- sheet ---------- */
+  var lastFocus = null;
+  function sheet(html, after) {
+    lastFocus = document.activeElement;
+    $('#sheetIn').innerHTML = html; $('#sheet').hidden = false; $('#scrim').hidden = false;
+    var x = $('#sheet .x'); if (x) { x.onclick = closeSheet; x.focus(); }
+    if (after) after($('#sheetIn'));
+  }
+  function closeSheet() { $('#sheet').hidden = true; $('#scrim').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('#scrim').onclick = closeSheet;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
+  function head(t) { return '<div class="sh-h"><h2 id="shT">' + t + '</h2><button class="x" aria-label="إغلاق">' + ic('x') + '</button></div>'; }
+
+  /* ---------- views ---------- */
+  var V = {};
+
+  V.now = function () {
+    var d0 = S$.dayStart(Date.now()), today = db.jobs.filter(function (j) { return j.at >= d0 && j.at < d0 + S$.DAY && ['booked', 'way', 'detect', 'repair', 'retest'].indexOf(j.stage) >= 0; }).sort(function (a, b) { return a.at - b.at; });
+    var nw = db.jobs.filter(function (j) { return j.stage === 'new'; }).sort(function (a, b) { return serious(b) - serious(a); });
+    var ap = db.jobs.filter(function (j) { return j.stage === 'approve'; }), rt = db.jobs.filter(function (j) { return j.stage === 'retest'; });
+    var st = S$.stats(db);
+    var h = '<div class="hello"><div><h2>صباح الخير</h2><p>' + nw.length + ' طلبات جديدة تنتظر رد و ' + today.length + ' زيارات اليوم</p></div><div class="btns"><a class="btn p" href="' + siteURL() + '" target="_blank" rel="noopener">' + ic('link', 16) + 'موقع العملاء</a></div></div>';
+    h += '<div class="kpis">' +
+      kpi('طلبات تنتظر رد', nw.length, 'الأكمل أولا', nw.length > 3 ? 'warn' : '', 'jobs') +
+      kpi('زيارات اليوم', today.length, today.filter(function (j) { return j.stage === 'way' || j.stage === 'detect'; }).length + ' جارية الآن', '', 'tech') +
+      kpi('بانتظار موافقة الإصلاح', ap.length, 'تقرير مرسل للعميل', ap.length ? 'warn' : '', 'jobs') +
+      kpi('إعادة قياس مستحقة', rt.length, 'شرط الضمان', '', 'promise') +
+      kpi('نسبة تحديد التسرب', Math.round(st.foundRate * 100) + '%', 'من كل كشف تم', '', 'reports') + '</div>';
+    h += '<div class="grid"><div>';
+    h += '<div class="card"><h3>' + ic('layers', 17) + 'طلبات جديدة <span class="sp"></span><a href="#jobs">كل الطلبات</a></h3><p class="sub">مرتبة حسب اكتمال الطلب: وصف المشكلة والأعراض واختبار العداد والصور</p>' +
+      (nw.length ? nw.map(rowJob).join('') : '<div class="empty">لا يوجد طلب جديد</div>') + '</div>';
+    h += '<div class="card"><h3>' + ic('route', 17) + 'جدول اليوم</h3>' + (today.length ? '<div class="tl">' + today.map(function (j) { var t = tech(j.tech); return '<div class="it' + (j.stage === 'detect' ? ' done' : '') + '"><b>' + when(j.at).replace('اليوم ', '') + ' · ' + esc(j.area) + '</b><small>' + esc(t ? t.n : 'بدون فني') + ' · ' + SEC.places[j.place] + ' · ' + stageN(j.stage) + '</small></div>'; }).join('') + '</div>' : '<div class="empty">لا توجد زيارات اليوم</div>') + '</div>';
+    h += '</div><div>';
+    h += '<div class="card"><h3>' + ic('spark', 17) + 'المساعد يقترح</h3>' + suggestions().map(function (s) { return '<div class="row"><div class="main"><b>' + s[0] + '</b><small>' + s[1] + '</small></div>' + (s[2] ? '<button class="btn s" data-go="' + s[2] + '">' + s[3] + '</button>' : '') + '</div>'; }).join('') + '</div>';
+    h += '<div class="card"><h3>' + ic('drop', 17) + 'ما وفرتموه لعملائكم</h3><div class="big n">' + num(st.waterSavedM3) + ' م³</div><p class="sub" style="margin:4px 0 0">ماء كان يضيع كل شهر عند ' + st.closed + ' عميل أغلقت طلباتهم، محسوب من قراءة العداد قبل وبعد</p></div>';
+    h += '</div></div>';
+    return h;
+  };
+  function kpi(l, v, s, c, go) { return '<button class="kpi ' + (c || '') + '" data-go="' + go + '"><span>' + l + '</span><b class="n">' + v + '</b><small>' + s + '</small></button>'; }
+  function rowJob(j) {
+    var t = tech(j.tech);
+    return '<button class="row" data-job="' + j.id + '"><span class="av">' + ic(SEC.methods[j.method] ? 'drop' : 'drop', 16) + '</span><span class="main"><b>' + esc(j.name) + ' · ' + esc(j.area) + ' · ' + SEC.places[j.place] + '</b><small>' +
+      (j.desc ? esc(j.desc) : j.sym.map(function (s) { return symN(s); }).join('، ')) + '</small></span><span class="end">' + (j.stage === 'new' ? seriousHTML(j) + '<br>' + ago(j.created) : chipStage(j) + '<br>' + (t ? esc(t.n.split(' ')[0]) : '')) + '</span></button>';
+  }
+  function symN(k) { for (var i = 0; i < SEC.symptoms.length; i++) if (SEC.symptoms[i][0] === k) return SEC.symptoms[i][1]; return k; }
+  function suggestions() {
+    var out = [], nw = db.jobs.filter(function (j) { return j.stage === 'new' && !j.meterTest; });
+    if (nw.length) out.push([nw.length + ' طلبات بدون اختبار عداد', 'أرسل لهم رابط الاختبار الذاتي قبل الزيارة: الفني يصل وهو يعرف حجم الفاقد', 'outbox-meter', 'جهز الرسائل']);
+    var ap = db.jobs.filter(function (j) { return j.stage === 'approve' && Date.now() - j.at > 2 * S$.DAY; });
+    if (ap.length) out.push([ap.length + ' تقارير لم يرد أصحابها منذ يومين', 'ذكرهم بكم يكلفهم التسرب شهريا بالتعرفة الجديدة من 1 يناير', 'outbox-approve', 'جهز التذكير']);
+    var c = db.jobs.filter(function (j) { return j.stage === 'closed' && j.rating >= 5; }).length;
+    out.push(['اطلب تقييم من ' + Math.min(c, 9) + ' عملاء راضين', 'السوق مليء بتقييمات خمس نجوم قليلة العدد. تقييم مفصل بصورة يفرقك عنهم', 'reviews', 'افتح السمعة']);
+    out.push(['التعرفة الجديدة تبدأ 1 يناير 2027', 'المتر فوق 45 م³ يصير 9 ريال مع الصرف. رسالة توعية لعملائك السابقين تفتح طلبات فحص', 'outbox-tariff', 'جهز الرسالة']);
+    return out;
+  }
+
+  V.jobs = function () {
+    var f = V.jobs.f || 'open', list = db.jobs.filter(function (j) { return f === 'all' ? true : f === 'open' ? ['closed', 'lost'].indexOf(j.stage) < 0 : j.stage === f; });
+    var h = '<div class="filters" role="group" aria-label="تصفية">' + [['open', 'المفتوحة'], ['new', 'الجديدة'], ['approve', 'بانتظار الموافقة'], ['closed', 'المغلقة'], ['all', 'الكل']].map(function (x) { return '<button data-f="' + x[0] + '" aria-pressed="' + (f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '<span style="flex:1"></span><button class="btn s a" id="newJob">' + ic('plus', 15) + 'طلب جديد</button></div>';
+    if (f === 'open') {
+      var cols = SEC.stages.filter(function (s) { return ['closed', 'lost'].indexOf(s[0]) < 0; });
+      h += '<div class="board">' + cols.map(function (c) {
+        var js = list.filter(function (j) { return j.stage === c[0]; });
+        return '<div class="col"><h4><span>' + c[1] + '</span><span class="n">' + js.length + '</span></h4>' + js.map(function (j) {
+          var t = tech(j.tech);
+          return '<button class="jc" data-job="' + j.id + '"><b>' + esc(j.name) + ' · ' + esc(j.area) + '</b><small>' + SEC.places[j.place] + ' · ' + (j.stage === 'new' ? ago(j.created) : when(j.at)) + '</small><span class="ft"><small>' + (t ? esc(t.n) : 'بدون فني') + '</small>' + (j.stage === 'new' ? seriousHTML(j) : '<small class="n">' + j.id + '</small>') + '</span></button>';
+        }).join('') + '</div>';
+      }).join('') + '</div>';
+    } else {
+      h += '<div class="card">' + (list.length ? list.map(rowJob).join('') : '<div class="empty">لا يوجد</div>') + '</div>';
+    }
+    return h;
+  };
+
+  function openJob(id) {
+    var j = job(id), t = tech(j.tech), mo = monthM3(j), cost = S$.leakCost(28, mo, ['shop', 'office', 'hotel'].indexOf(j.place) >= 0 ? 'nonres' : 'res');
+    var idx = SEC.stages.map(function (s) { return s[0]; }).indexOf(j.stage);
+    var h = head(esc(j.name) + ' · ' + j.id) + '<div class="stepper">' + SEC.stages.slice(0, 9).map(function (s, i) { return '<i' + (i <= idx && j.stage !== 'lost' ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
+    h += '<p style="margin-bottom:12px">' + chipStage(j) + ' <span class="chip">' + esc(j.src) + '</span></p>';
+    if (j.desc) h += '<div class="say q" style="margin-bottom:12px">«' + esc(j.desc) + '»</div>';
+    h += '<div class="card"><dl class="kv"><dt>العقار</dt><dd>' + SEC.places[j.place] + ' · ' + esc(j.area) + '</dd><dt>الأعراض</dt><dd>' + j.sym.map(symN).join('، ') + '</dd><dt>آخر فاتورة</dt><dd class="n">' + sar(j.bill) + '</dd>' +
+      '<dt>اختبار العداد</dt><dd>' + (j.meterTest ? num(j.meterTest.litres) + ' لتر في ' + j.meterTest.minutes + ' دقيقة ≈ ' + num(mo, 1) + ' م³ بالشهر' : 'لم يتم بعد') + '</dd>' +
+      '<dt>كلفة التسرب</dt><dd class="n">' + (j.meterTest || j.report ? 'نحو ' + sar(cost) + ' إضافية كل شهر بتعرفة 2027' : 'تظهر بعد اختبار العداد') + '</dd>' +
+      '<dt>الموعد</dt><dd>' + (j.stage === 'new' ? 'لم يحدد' : when(j.at)) + '</dd><dt>الفني</dt><dd>' + (t ? esc(t.n) : 'لم يحدد') + '</dd><dt>سعر الكشف</dt><dd class="n">' + sar(j.price) + ' <small style="color:var(--mute)">ثابت كما في الحجز</small></dd>' +
+      (j.repair ? '<dt>الإصلاح</dt><dd class="n">' + sar(j.repair) + '</dd>' : '') + (j.partner ? '<dt>شريك الإصلاح</dt><dd>' + esc(db.partners.filter(function (p) { return p.id === j.partner; })[0].n) + '</dd>' : '') + '</dl></div>';
+    if (j.report) h += '<div class="card"><h3>' + ic('file', 17) + 'التقرير<span class="sp"></span><a href="' + siteURL('r=' + j.id) + '" target="_blank" rel="noopener">فتح كما يراه العميل</a></h3><p>' + esc(j.report.found[0].note) + '</p><p class="note">' + SEC.zones[j.report.found[0].zone] + ' · ' + SEC.methods[j.report.found[0].method][0] + ' · الفتح: ' + esc(j.report.open) + ' · رمز التحقق ' + j.report.code + '</p></div>';
+    h += '<div class="btns">' + nextActions(j) + '<a class="btn" href="https://wa.me/966' + j.phone.slice(1) + '" target="_blank" rel="noopener">' + ic('msg', 16) + 'واتساب</a></div>';
+    sheet(h, function (el) {
+      $$('[data-act]', el).forEach(function (b) { b.onclick = function () { act(j, b.dataset.act); }; });
+    });
+  }
+  function nextActions(j) {
+    var a = {
+      new: [['book', 'حدد موعد وفني'], ['meter', 'أرسل اختبار العداد'], ['lost', 'لم يكمل']],
+      booked: [['way', 'الفني انطلق']], way: [['detect', 'بدأ الكشف']], detect: [['report', 'أصدر التقرير']],
+      report: [['approve', 'أرسل التقرير وعرض الإصلاح']], approve: [['repair', 'العميل وافق'], ['closedNoRepair', 'أغلق بدون إصلاح']],
+      repair: [['retest', 'انتهى الإصلاح، جدول إعادة القياس']], retest: [['closed', 'القراءة صفر، أغلق بضمان']], closed: [], lost: []
+    }[j.stage] || [];
+    return a.map(function (x, i) { return '<button class="btn ' + (i ? '' : 'p') + '" data-act="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+  }
+  function act(j, a) {
+    if (a === 'book') return bookSheet(j);
+    if (a === 'meter') { queue(j, 'meter'); toast('أضيفت رسالة اختبار العداد للرسائل'); return closeSheet(); }
+    if (a === 'closedNoRepair') { j.stage = 'closed'; j.closedAt = Date.now(); }
+    else if (a === 'report' && !j.report) { j.report = { code: Math.random().toString(36).slice(2, 10).toUpperCase(), before: { litres: j.lossL, minutes: 30 }, after: null, found: [{ zone: j.zone, method: j.method, note: S$.NOTES[j.zone] || 'تم تحديد نقطة التسرب' }], open: 'بدون فتح', photos: 6, signedAt: Date.now() }; j.stage = 'report'; }
+    else if (a === 'closed') { j.stage = 'closed'; j.closedAt = Date.now(); if (j.report) j.report.after = { litres: 0, minutes: 30 }; queue(j, 'warranty'); }
+    else { j.stage = a; if (a === 'approve') queue(j, 'report'); if (a === 'retest') queue(j, 'retest'); }
+    save(); closeSheet(); route(); toast('تم: ' + stageN(j.stage));
+  }
+  function bookSheet(j) {
+    var h = head('موعد ' + esc(j.name)) + '<div class="field"><label for="bd">اليوم والوقت</label><select id="bd">' + [0, 1, 2].map(function (d) { return [10, 13, 17, 20].map(function (hh) { var t = S$.dayStart(Date.now()) + d * S$.DAY + hh * 36e5; return '<option value="' + t + '">' + when(t) + '</option>'; }).join(''); }).join('') + '</select></div>';
+    var need = j.sym.indexOf('buy') >= 0 ? 'thermal' : j.sym.indexOf('meter') >= 0 || j.sym.indexOf('sound') >= 0 ? 'acoustic' : 'pressure';
+    var tt = db.techs.slice().sort(function (a, b) { return (b.skills.indexOf(need) >= 0) - (a.skills.indexOf(need) >= 0) || b.rate - a.rate; });
+    h += '<div class="field"><label for="bt">الفني (الأنسب أولا حسب الطريقة المتوقعة: ' + SEC.methods[need][0] + ')</label><select id="bt">' + tt.map(function (t) { return '<option value="' + t.id + '">' + esc(t.n) + ' · ' + t.skills.map(function (s) { return SEC.methods[s][0]; }).join('، ') + '</option>'; }).join('') + '</select></div>';
+    h += '<p class="note" style="margin-bottom:14px">يصل العميل تأكيد فيه السعر الثابت ' + sar(j.price) + ' واسم الفني وصورته ورابط متابعة الوصول</p><button class="btn p" id="bok">أكد الموعد وأرسل للعميل</button>';
+    sheet(h, function (el) { $('#bok', el).onclick = function () { j.at = +$('#bd', el).value; j.tech = $('#bt', el).value; j.stage = 'booked'; queue(j, 'booked'); save(); closeSheet(); route(); toast('تم تأكيد الموعد'); }; });
+  }
+  function queue(j, kind) {
+    var link = location.origin + location.pathname.replace(/app\/?.*$/, 'site/') + '?t=' + TID;
+    var txt = {
+      meter: 'أهلا ' + j.name + '، معك ' + T.name + '. قبل الزيارة جرّب اختبار العداد في دقيقتين، يعطينا حجم الفاقد بالأرقام ويختصر وقت الكشف: ' + link + '#meter',
+      booked: 'تم تأكيد موعد الكشف ' + when(j.at) + '. سعر الكشف ' + j.price + ' ريال ثابت ولا يتغير عند الباب. لا يتم أي فتح إلا بعد موافقتك وتوقيعك.',
+      report: 'تقرير الكشف جاهز بالصور ومكان التسرب ورمز التحقق: ' + link + '#r=' + j.id,
+      retest: 'انتهى الإصلاح. بعد 48 ساعة نرجع نقرأ العداد لنثبت أن الفاقد توقف، وهذا شرط الضمان.',
+      warranty: 'القراءة الثانية صفر. ضمانك ' + T.warrantyMonths + ' شهر يبدأ اليوم، ورابطه يبقى مع البيت: ' + link + '#r=' + j.id
+    }[kind];
+    db.outbox.unshift({ id: S$.uid('o'), job: j.id, to: j.name, phone: j.phone, kind: kind, text: txt, at: Date.now(), sent: false });
+  }
+
+  V.tech = function () {
+    var mine = db.jobs.filter(function (j) { return ['booked', 'way', 'detect'].indexOf(j.stage) >= 0; }).sort(function (a, b) { return a.at - b.at; });
+    var cur = V.tech.j && job(V.tech.j) || mine[0];
+    if (!cur) return '<div class="empty">لا توجد زيارات</div>';
+    V.tech.j = cur.id;
+    var step = V.tech.step || 0, steps = ['الوصول', 'اختبار العداد', 'الطريقة', 'مكان التسرب', 'الصور', 'موافقة الفتح', 'الإرسال'];
+    var h = '<div class="phone"><div class="filters">' + mine.slice(0, 4).map(function (j) { return '<button data-tj="' + j.id + '" aria-pressed="' + (j.id === cur.id) + '">' + when(j.at).replace('اليوم ', '') + ' · ' + esc(j.area) + '</button>'; }).join('') + '</div>';
+    h += '<div class="card"><h3>' + esc(cur.name) + ' · ' + SEC.places[cur.place] + '<span class="sp"></span><span class="chip">' + (step + 1) + ' من ' + steps.length + '</span></h3><div class="stepper">' + steps.map(function (s, i) { return '<i' + (i <= step ? ' class="on"' : '') + '></i>'; }).join('') + '</div><b>' + steps[step] + '</b></div>';
+    h += '<div class="card" id="tstep">' + techStep(cur, step) + '</div>';
+    h += '<div class="btns" style="justify-content:space-between">' + (step ? '<button class="btn" id="tPrev">السابق</button>' : '<span></span>') + (step < steps.length - 1 ? '<button class="btn p" id="tNext">التالي</button>' : '<button class="btn a" id="tSend">أصدر التقرير وأرسله</button>') + '</div></div>';
+    return h;
+  };
+  var TS = {}; // technician scratch per job
+  function techStep(j, s) {
+    var x = TS[j.id] = TS[j.id] || { m: [], photos: 0, spot: null, signed: false, l: '', min: 30 };
+    if (s === 0) return '<dl class="kv"><dt>العنوان</dt><dd>' + esc(j.area) + '</dd><dt>الأعراض</dt><dd>' + j.sym.map(symN).join('، ') + '</dd><dt>العميل قال</dt><dd>' + esc(j.desc || 'لم يكتب وصف') + '</dd><dt>سعر الكشف</dt><dd>' + sar(j.price) + ' ثابت</dd></dl><p class="note">اضغط التالي عند الوصول. يصل العميل إشعار أن الفني عند الباب</p>';
+    if (s === 1) return '<p class="sub" style="margin:0 0 10px">اقفل كل الحنفيات والسيفونات وعوامة الخزان، ثم سجل قراءتين</p><div class="field"><label for="tl">الفاقد باللتر</label><input id="tl" inputmode="decimal" value="' + esc(x.l || (j.meterTest ? j.meterTest.litres : '')) + '"></div><div class="field"><label for="tm">خلال كم دقيقة</label><input id="tm" inputmode="numeric" value="' + x.min + '"></div><div class="say" id="tcalc"></div>';
+    if (s === 2) return Object.keys(SEC.methods).map(function (k) { var on = x.m.indexOf(k) >= 0; return '<button class="chk" data-m="' + k + '" role="checkbox" aria-checked="' + on + '"><span class="bx">' + ic('check', 14) + '</span><span class="main"><b>' + SEC.methods[k][0] + '</b><br><small style="color:var(--mute)">' + SEC.methods[k][2] + '</small></span></button>'; }).join('');
+    if (s === 3) return '<p class="sub" style="margin:0 0 8px">اضغط على المخطط مكان التسرب</p>' + planSVG(x.spot) + '<div class="field" style="margin-top:12px"><label for="tz">المنطقة</label><select id="tz">' + Object.keys(SEC.zones).map(function (k) { return '<option value="' + k + '"' + (k === j.zone ? ' selected' : '') + '>' + SEC.zones[k] + '</option>'; }).join('') + '</select></div>';
+    if (s === 4) { var lb = ['العداد قبل', 'مكان التسرب', 'قراءة الجهاز', 'المنطقة كاملة', 'قبل الفتح', 'بعد الفتح']; return '<div class="slots">' + lb.map(function (l, i) { return '<button class="slot' + (i < x.photos ? ' on' : '') + '" data-ph="' + i + '">' + ic('camera', 20) + l + '</button>'; }).join('') + '</div><p class="note">في التشغيل الحقيقي تفتح الكاميرا وتحفظ الصورة بالوقت والموقع</p>'; }
+    if (s === 5) return '<p style="margin-bottom:10px">الفتح المقترح: <b>' + (j.zone === 'floorp' || j.zone === 'wallp' ? '30 × 30 سم' : 'بدون فتح') + '</b> · الحد الأعلى في ضمان الشركة ' + esc(T.spotMax) + '</p><p class="sub" style="margin:0 0 8px">يوقع العميل هنا بعد أن يرى الصورة والمكان</p><canvas class="sig" id="sig" aria-label="توقيع العميل"></canvas><div class="btns" style="margin-top:8px"><button class="btn s" id="sigClr">مسح</button><span class="chip' + (x.signed ? ' ok' : '') + '" id="sigSt">' + (x.signed ? 'تم التوقيع' : 'لم يوقع بعد') + '</span></div>';
+    var mo = S$.perMonth(+x.l || j.lossL, +x.min || 30);
+    return '<dl class="kv"><dt>الفاقد</dt><dd>' + num(mo, 1) + ' م³ بالشهر</dd><dt>الطرق</dt><dd>' + (x.m.map(function (k) { return SEC.methods[k][0]; }).join('، ') || 'لم تحدد') + '</dd><dt>المكان</dt><dd>' + SEC.zones[x.zone || j.zone] + '</dd><dt>الصور</dt><dd>' + x.photos + ' من 6</dd><dt>الموافقة</dt><dd>' + (x.signed ? 'موقعة' : 'بدون فتح أو لم توقع') + '</dd></dl><p class="note">يصدر التقرير برمز تحقق ويصل العميل على واتساب فورا</p>';
+  }
+  function planSVG(spot) {
+    var r = '<svg class="plan" id="plan" viewBox="0 0 320 220" role="img" aria-label="مخطط مبسط للبيت"><g fill="none" stroke="#9aa5a7" stroke-width="2"><rect x="10" y="10" width="300" height="200" rx="4"/><path d="M130 10v120M10 130h300M220 130v80M220 70h90M130 70h90"/></g><g font-size="11" fill="#6b7679" font-family="IBM Plex Sans Arabic"><text x="70" y="70" text-anchor="middle">الصالة</text><text x="175" y="45" text-anchor="middle">المطبخ</text><text x="265" y="45" text-anchor="middle">حمام</text><text x="265" y="105" text-anchor="middle">غرفة</text><text x="110" y="175" text-anchor="middle">الممر والغرف</text><text x="265" y="175" text-anchor="middle">حمام</text></g>';
+    if (spot) r += '<circle cx="' + spot[0] + '" cy="' + spot[1] + '" r="14" fill="rgb(180 35 24 / .18)"/><circle cx="' + spot[0] + '" cy="' + spot[1] + '" r="5" fill="#b42318"/>';
+    return r + '</svg>';
+  }
+  function wireTech() {
+    var j = job(V.tech.j); if (!j) return; var x = TS[j.id], s = V.tech.step || 0;
+    $$('[data-tj]').forEach(function (b) { b.onclick = function () { V.tech.j = b.dataset.tj; V.tech.step = 0; route(); }; });
+    var nx = $('#tNext'), pv = $('#tPrev'), sd = $('#tSend');
+    if (nx) nx.onclick = function () { V.tech.step = s + 1; if (s === 0 && j.stage === 'booked') { j.stage = 'way'; save(); } if (s === 1 && j.stage !== 'detect') { j.stage = 'detect'; save(); } route(); };
+    if (pv) pv.onclick = function () { V.tech.step = s - 1; route(); };
+    if (sd) sd.onclick = function () {
+      var mo = S$.perMonth(+x.l || j.lossL, +x.min || 30);
+      j.lossL = +x.l || j.lossL; j.zone = x.zone || j.zone; j.method = x.m[0] || j.method;
+      j.report = { code: Math.random().toString(36).slice(2, 10).toUpperCase(), before: { litres: j.lossL, minutes: +x.min || 30 }, after: null, found: [{ zone: j.zone, method: j.method, note: S$.NOTES[j.zone] || 'تم تحديد نقطة التسرب' }], methods: x.m, open: x.signed ? '30 × 30 سم' : 'بدون فتح', photos: x.photos, spot: x.spot, signedAt: Date.now() };
+      j.stage = 'approve'; queue(j, 'report'); save(); V.tech.step = 0; toast('أرسل التقرير للعميل · ' + num(mo, 1) + ' م³ بالشهر'); route();
+    };
+    if (s === 1) { var calc = function () { x.l = $('#tl').value; x.min = $('#tm').value; var mo = S$.perMonth(+x.l, +x.min); $('#tcalc').innerHTML = +x.l ? '≈ <b>' + num(mo, 1) + ' م³ بالشهر</b> · نحو ' + sar(S$.leakCost(28, mo, 'res')) + ' شهريا بتعرفة 2027 (قبل الضريبة)' : 'أدخل القراءة لتظهر الكلفة'; }; $('#tl').oninput = calc; $('#tm').oninput = calc; calc(); }
+    if (s === 2) $$('[data-m]').forEach(function (b) { b.onclick = function () { var k = b.dataset.m, i = x.m.indexOf(k); if (i >= 0) x.m.splice(i, 1); else x.m.push(k); b.setAttribute('aria-checked', i < 0); }; });
+    if (s === 3) { var p = $('#plan'); p.onclick = function (e) { var r = p.getBoundingClientRect(); x.spot = [Math.round((e.clientX - r.left) / r.width * 320), Math.round((e.clientY - r.top) / r.height * 220)]; p.outerHTML = planSVG(x.spot); wireTech(); }; $('#tz').onchange = function () { x.zone = this.value; }; }
+    if (s === 4) $$('[data-ph]').forEach(function (b) { b.onclick = function () { x.photos = Math.max(x.photos, +b.dataset.ph + 1); route(); }; });
+    if (s === 5) sigPad($('#sig'), function () { x.signed = true; $('#sigSt').textContent = 'تم التوقيع'; $('#sigSt').className = 'chip ok'; }, $('#sigClr'), function () { x.signed = false; $('#sigSt').textContent = 'لم يوقع بعد'; $('#sigSt').className = 'chip'; });
+  }
+  function sigPad(c, onSign, clr, onClr) {
+    var r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; c.width = r.width * dpr; c.height = r.height * dpr;
+    var g = c.getContext('2d'); g.scale(dpr, dpr); g.lineWidth = 2.2; g.lineCap = 'round'; g.strokeStyle = '#123d44'; var on = false, n = 0;
+    function p(e) { var b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+    c.onpointerdown = function (e) { on = true; var q = p(e); g.beginPath(); g.moveTo(q[0], q[1]); c.setPointerCapture(e.pointerId); };
+    c.onpointermove = function (e) { if (!on) return; var q = p(e); g.lineTo(q[0], q[1]); g.stroke(); if (++n > 12) onSign(); };
+    c.onpointerup = function () { on = false; };
+    clr.onclick = function () { g.clearRect(0, 0, c.width, c.height); n = 0; onClr(); };
+  }
+
+  V.reports = function () {
+    var list = db.jobs.filter(function (j) { return j.report; });
+    return '<div class="card"><h3>' + ic('file', 17) + 'التقارير الصادرة<span class="sp"></span><span class="chip">' + list.length + '</span></h3><p class="sub">كل تقرير له رابط ورمز تحقق. العميل يرفعه للمياه الوطنية عند الاعتراض على الفاتورة، أو يعطيه المؤجر أو المشتري</p>' +
+      '<div style="overflow-x:auto"><table><thead><tr><th>الطلب</th><th>المكان</th><th>الفاقد قبل</th><th>بعد</th><th>الحالة</th><th></th></tr></thead><tbody>' + list.map(function (j) {
+        return '<tr><td>' + esc(j.name) + '<br><small class="n" style="color:var(--mute)">' + j.report.code + '</small></td><td>' + (j.report.found.length ? SEC.zones[j.report.found[0].zone] : 'لم يحدد · أعيد المبلغ') + '</td><td class="n">' + num(S$.perMonth(j.report.before.litres, j.report.before.minutes), 1) + ' م³/شهر</td><td class="n">' + (j.report.after ? '0' : '…') + '</td><td>' + chipStage(j) + '</td><td><a class="btn s" href="' + siteURL('r=' + j.id) + '" target="_blank" rel="noopener">فتح</a></td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  };
+
+  V.promise = function () {
+    var on = db.settings.promise, rt = db.jobs.filter(function (j) { return j.stage === 'retest'; }), war = db.jobs.filter(function (j) { return j.stage === 'closed' && j.repair; });
+    var h = '<div class="grid"><div><div class="card"><h3>' + ic('shield', 17) + 'وعود ضمان كُن التي تلتزم بها الشركة</h3><p class="sub">كل وعد مفعل يظهر للعميل في الحجز والتقرير. الوعود الكاملة شرط لشارة «بضمان كُن»</p>' +
+      SEC.promise.map(function (p) { var o = on.indexOf(p[0]) >= 0; return '<div class="tog"><div class="main"><b>' + p[1] + '</b><small>' + p[2] + '</small></div><button class="sw" role="switch" aria-checked="' + o + '" aria-label="' + p[1] + '" data-pr="' + p[0] + '"></button></div>'; }).join('') +
+      '<p class="note">' + (on.length === SEC.promise.length ? 'كل الوعود مفعلة · الشارة تظهر على موقعك وتقاريرك' : 'الشارة متوقفة حتى تفعيل كل الوعود') + '</p></div></div><div>';
+    h += '<div class="card"><h3>' + ic('gauge', 17) + 'إعادة القياس المستحقة</h3>' + (rt.length ? rt.map(rowJob).join('') : '<div class="empty">لا يوجد</div>') + '</div>';
+    h += '<div class="card"><h3>' + ic('lock', 17) + 'ضمانات سارية</h3><div class="big n">' + war.length + '</div><p class="sub" style="margin:4px 0 0">ضمان ' + T.warrantyMonths + ' شهر لكل إصلاح · الرابط يبقى مع العقار حتى لو تغير الساكن</p></div></div></div>';
+    return h;
+  };
+
+  V.reviews = function () {
+    var c = db.jobs.filter(function (j) { return j.stage === 'closed'; }), five = c.filter(function (j) { return j.rating >= 5; });
+    var h = '<div class="grid"><div><div class="card"><h3>' + ic('star', 17) + 'ما يكتبه عملاؤك</h3>' + db.reviews.map(function (r) { return '<div class="row"><span class="av">' + esc(r[0].slice(0, 1)) + '</span><div class="main"><b>' + esc(r[0]) + ' · ' + '★'.repeat(r[1]) + '</b><small style="white-space:normal">' + esc(r[2]) + '</small></div></div>'; }).join('') + '</div></div><div>';
+    h += '<div class="card"><h3>' + ic('target', 17) + 'موقعك بين المنافسين على الخرائط</h3><p class="sub">قراءة كُن لـ 176 نشاط كشف تسربات في جدة والرياض والدمام ومكة والمدينة · 26 ديسمبر 2026</p><div class="hbars">' +
+      hb('نصف التقييم أو أقل', 'متوسط عدد التقييمات 2.5 فقط', 50) + hb('خمس نجوم بأقل من 15 تقييم', '85 نشاط من 176', 48) + hb('الاسم كلمة بحث لا علامة', '154 من 176 اسمها «شركة كشف تسربات…»', 88) + hb('موقع خاص', '51 من 176', 29) + hb('حجز إلكتروني', '14 من 176', 8) +
+      '</div><p class="note">من يملك 50 تقييما حقيقيا مفصلا يدخل أعلى 2% من السوق في مدينته</p></div>';
+    h += '<div class="card"><h3>' + ic('send', 17) + 'اطلب التقييم في لحظته</h3><p class="sub">يصل الطلب بعد قراءة العداد الثانية: أعلى لحظة رضا لأن العميل رأى الرقم صفر بعينه</p><button class="btn p" id="askRev">جهز ' + Math.min(five.length, 9) + ' طلبات تقييم</button></div></div></div>';
+    return h;
+  };
+  function hb(l, s, p) { return '<div class="hb"><span>' + l + '</span><span class="bar2"><i style="width:' + p + '%"></i></span><span class="n">' + p + '%</span></div><div class="note" style="margin:-4px 0 6px">' + s + '</div>'; }
+
+  V.accounts = function () {
+    var TY = { pm: 'إدارة أملاك', compound: 'مجمع سكني', mosque: 'مساجد', shop: 'تجاري' }, KD = { tiles: 'بلاط', roof: 'عزل', plumb: 'سباكة', pm: 'إحالات' };
+    return '<div class="grid"><div><div class="card"><h3>' + ic('building', 17) + 'عقود الجهات</h3><p class="sub">دخل متكرر بدل انتظار البلاغ: فحص دوري للخزانات والخطوط قبل أن يصير التسرب فاتورة أو ضرر</p>' +
+      db.accounts.map(function (a) { return '<div class="row"><span class="av">' + ic('building', 16) + '</span><div class="main"><b>' + esc(a.n) + '</b><small>' + TY[a.type] + ' · ' + a.units + ' وحدة · ' + esc(a.plan) + '</small></div><span class="end">منذ ' + a.since + '</span></div>'; }).join('') + '</div></div><div>' +
+      '<div class="card"><h3>' + ic('users', 17) + 'شركاء الإصلاح</h3><p class="sub">الكشف والإصلاح في تقرير واحد وضمان واحد، والعميل لا يبحث عن بلاط أو عازل بعدك</p>' +
+      db.partners.map(function (p) { return '<div class="row"><span class="av">' + ic(p.kind === 'pm' ? 'building' : 'hammer', 16) + '</span><div class="main"><b>' + esc(p.n) + '</b><small>' + esc(p.note) + '</small></div><span class="end"><span class="chip">' + KD[p.kind] + '</span><br>' + p.jobs + ' عمل</span></div>'; }).join('') + '</div></div></div>';
+  };
+
+  V.money = function () {
+    var c = db.jobs.filter(function (j) { return j.stage === 'closed'; }), det = c.reduce(function (s, j) { return s + j.price; }, 0), rep = c.reduce(function (s, j) { return s + j.repair; }, 0);
+    var pend = db.jobs.filter(function (j) { return j.stage === 'approve'; }).reduce(function (s, j) { return s + (j.repair || 600); }, 0);
+    var src = {}; db.jobs.forEach(function (j) { src[j.src] = (src[j.src] || 0) + 1; }); var mx = Math.max.apply(null, Object.keys(src).map(function (k) { return src[k]; }));
+    var h = '<div class="kpis">' + kpi('دخل الطلبات المغلقة', sar(det + rep), c.length + ' طلب', '', 'money') + kpi('من الكشف', sar(det), Math.round(det / (det + rep) * 100) + '%', '', 'money') + kpi('من الإصلاح', sar(rep), 'مع الشركاء', '', 'accounts') + kpi('متوسط الطلب', sar((det + rep) / (c.length || 1)), 'كشف + إصلاح', '', 'money') + kpi('عروض إصلاح معلقة', sar(pend), 'تقارير بانتظار الرد', 'warn', 'jobs') + '</div>';
+    h += '<div class="grid"><div class="card"><h3>' + ic('chart', 17) + 'من أين تأتي الطلبات</h3><div class="hbars">' + Object.keys(src).sort(function (a, b) { return src[b] - src[a]; }).map(function (k) { return '<div class="hb"><span>' + esc(k) + '</span><span class="bar2"><i style="width:' + (src[k] / mx * 100) + '%"></i></span><span class="n">' + src[k] + '</span></div>'; }).join('') + '</div><p class="note">بيانات تجريبية</p></div>';
+    h += '<div class="card"><h3>' + ic('coins', 17) + 'التحصيل</h3><p class="sub">الكشف يحصل في نفس الزيارة. الإصلاح يحفظ في الحساب حتى القراءة الثانية، فيطمئن العميل ويدفع بسرعة</p><dl class="kv"><dt>محصل</dt><dd class="n">' + sar(det + rep) + '</dd><dt>محفوظ حتى إعادة القياس</dt><dd class="n">' + sar(db.jobs.filter(function (j) { return j.stage === 'retest' || j.stage === 'repair'; }).reduce(function (s, j) { return s + j.repair; }, 0)) + '</dd></dl></div></div>';
+    return h;
+  };
+
+  V.impact = function () {
+    var st = S$.stats(db), c = db.jobs.filter(function (j) { return j.stage === 'closed'; });
+    var money = c.reduce(function (s, j) { return s + S$.leakCost(28, S$.perMonth(j.lossL, 30), ['shop', 'office', 'hotel'].indexOf(j.place) >= 0 ? 'nonres' : 'res'); }, 0);
+    var z = {}; c.filter(function (j) { return j.report && j.report.found.length; }).forEach(function (j) { z[j.zone] = (z[j.zone] || 0) + 1; }); var mx = Math.max.apply(null, Object.keys(z).map(function (k) { return z[k]; }));
+    return '<div class="kpis">' + kpi('ماء أوقفنا ضياعه', num(st.waterSavedM3) + ' م³', 'كل شهر', '', 'impact') + kpi('وفر شهري لعملائكم', sar(money), 'بتعرفة 2027 قبل الضريبة', '', 'impact') + kpi('بيوت بدون تكسير', c.filter(function (j) { return !j.report || j.report.open === 'بدون فتح'; }).length, 'من ' + c.length, '', 'reports') + kpi('رضا العملاء', num(st.rating, 1) + ' / 5', c.length + ' تقييم', '', 'reviews') + kpi('تحديد التسرب', Math.round(st.foundRate * 100) + '%', 'من أول زيارة', '', 'reports') + '</div>' +
+      '<div class="grid"><div class="card"><h3>' + ic('drop', 17) + 'أين وجدنا التسربات</h3><div class="hbars">' + Object.keys(z).sort(function (a, b) { return z[b] - z[a]; }).map(function (k) { return '<div class="hb"><span>' + SEC.zones[k] + '</span><span class="bar2"><i style="width:' + (z[k] / mx * 100) + '%"></i></span><span class="n">' + z[k] + '</span></div>'; }).join('') + '</div><p class="note">بيانات تجريبية. في مبادرة «رشّد» للمياه الوطنية على 1,000 عقار كانت عوامة الخزان الأرضي أكثر سبب</p></div>' +
+      '<div class="card"><h3>' + ic('file', 17) + 'تقرير الأثر الشهري</h3><p class="sub">صفحة واحدة لإدارة الأملاك والجمعيات والمجمعات: كم ماء أوقفنا وكم وفرنا وأين. هذه الصفحة هي ما يجدد العقد</p><button class="btn p" id="impRep">جهز تقرير ديسمبر</button></div></div>';
+  };
+
+  V.outbox = function () {
+    var h = '<div class="card"><h3>' + ic('msg', 17) + 'رسائل جاهزة للإرسال<span class="sp"></span><span class="chip">' + db.outbox.filter(function (o) { return !o.sent; }).length + '</span></h3><p class="sub">في التشغيل الحقيقي تخرج عبر واتساب للأعمال. هنا تفتح واتساب برسالة جاهزة</p>';
+    h += db.outbox.length ? db.outbox.map(function (o) { return '<div class="row"><div class="main"><b>' + esc(o.to) + ' · ' + { meter: 'اختبار العداد', booked: 'تأكيد الموعد', report: 'التقرير', retest: 'إعادة القياس', warranty: 'الضمان', approve: 'تذكير', tariff: 'توعية التعرفة', review: 'طلب تقييم' }[o.kind] + '</b><small style="white-space:normal">' + esc(o.text) + '</small></div><span class="end">' + (o.sent ? '<span class="chip ok">أرسلت</span>' : '<a class="btn s" data-send="' + o.id + '" target="_blank" rel="noopener" href="https://wa.me/966' + String(o.phone).slice(1) + '?text=' + encodeURIComponent(o.text) + '">إرسال</a>') + '</span></div>'; }).join('') : '<div class="empty">لا توجد رسائل. الأزرار في الطلبات تجهزها هنا</div>';
+    return h + '</div>';
+  };
+
+  V.settings = function () {
+    return '<div class="grid"><div class="card"><h3>' + ic('gear', 17) + 'أسعار الشركة</h3><p class="sub">الشركة تحدد أسعارها. تظهر للعميل قبل الحجز ولا تتغير عند الباب</p>' +
+      '<div class="field"><label for="p1">كشف شقة</label><input id="p1" inputmode="numeric" value="' + T.price.detect + '"></div><div class="field"><label for="p2">كشف فيلا يبدأ من</label><input id="p2" inputmode="numeric" value="' + T.price.villaFrom + '"></div><div class="field"><label for="p3">كشف عمارة</label><input id="p3" inputmode="numeric" value="' + T.price.building + '"></div>' +
+      '<div class="field"><label for="p4">أقصى مساحة فتح</label><input id="p4" value="' + esc(T.spotMax) + '"></div><div class="field"><label for="p5">مدة ضمان الإصلاح بالشهور</label><input id="p5" inputmode="numeric" value="' + T.warrantyMonths + '"></div><p class="note">العرض لا يحفظ الأسعار</p></div>' +
+      '<div class="card"><h3>' + ic('x', 17) + 'البيانات التجريبية</h3><p class="sub">كل ما تغيره محفوظ في هذا المتصفح فقط</p><button class="btn" id="reset">أعد البيانات الأصلية</button></div></div>';
+  };
+
+  /* ---------- assistant (rule based over the data, labelled) ---------- */
+  function openAsk() {
+    var qs = ['كم طلب ينتظر رد؟', 'وش أكثر مكان نلقى فيه التسرب؟', 'مين أفضل فني للتصوير الحراري؟', 'كم يكلف تسرب 40 لتر في نص ساعة؟', 'وش التقارير اللي ما رد عليها أحد؟'];
+    sheet(head('اسأل النظام') + '<div class="field"><label for="aq">سؤالك</label><input id="aq" placeholder="مثال: كم يكلف تسرب 40 لتر في نص ساعة؟"></div><div class="btns">' + qs.map(function (q) { return '<button class="btn s" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div><div class="ans" id="aa"></div><p class="note">يجيب من بيانات النظام بقواعد ثابتة. في النسخة الحقيقية يضاف نموذج لغة بنفس البيانات</p>', function (el) {
+      var go = function (q) { $('#aa', el).innerHTML = '<div class="say">' + answer(q) + '</div>'; };
+      $('#aq', el).onkeydown = function (e) { if (e.key === 'Enter') go(this.value); };
+      $$('[data-q]', el).forEach(function (b) { b.onclick = function () { $('#aq', el).value = b.dataset.q; go(b.dataset.q); }; });
+    });
+  }
+  function answer(q) {
+    q = q || '';
+    var n = q.match(/(\d+(?:\.\d+)?)/);
+    if (/يكلف|كلفة|تكلفة/.test(q) && n) { var L = +n[1], mins = /ساعة/.test(q) && !/نص|نصف/.test(q) ? 60 : 30, mo = S$.perMonth(L, mins); return num(L) + ' لتر في ' + mins + ' دقيقة تعني نحو <b>' + num(mo, 1) + ' م³ بالشهر</b>. لبيت يستهلك 28 م³ عادة يضيف هذا نحو <b>' + sar(S$.leakCost(28, mo, 'res')) + '</b> شهريا بتعرفة 2027 قبل الضريبة والرسم الثابت.'; }
+    if (/ينتظر|جديد/.test(q)) { var nw = db.jobs.filter(function (j) { return j.stage === 'new'; }); return nw.length + ' طلبات جديدة. الأكمل: ' + nw.sort(function (a, b) { return serious(b) - serious(a); }).slice(0, 3).map(function (j) { return esc(j.name) + ' (' + serious(j) + ' من 5)'; }).join('، ') + '.'; }
+    if (/مكان|أين|وين/.test(q)) { var z = {}; db.jobs.filter(function (j) { return j.report; }).forEach(function (j) { z[j.zone] = (z[j.zone] || 0) + 1; }); var k = Object.keys(z).sort(function (a, b) { return z[b] - z[a]; }); return 'أكثر الأماكن في تقاريرنا: ' + k.slice(0, 3).map(function (x) { return SEC.zones[x] + ' (' + z[x] + ')'; }).join('، ') + '.'; }
+    if (/فني|أفضل/.test(q)) { var m = Object.keys(SEC.methods).filter(function (k) { return q.indexOf(SEC.methods[k][0].replace('ال', '')) >= 0 || q.indexOf(SEC.methods[k][0]) >= 0; })[0] || 'thermal'; var t = db.techs.filter(function (t) { return t.skills.indexOf(m) >= 0; }).sort(function (a, b) { return b.rate - a.rate; })[0]; return t ? 'لـ ' + SEC.methods[m][0] + ': ' + esc(t.n) + ' بتقييم ' + t.rate + '.' : 'لا يوجد فني لهذه الطريقة'; }
+    if (/تقارير|رد/.test(q)) { var ap = db.jobs.filter(function (j) { return j.stage === 'approve'; }); return ap.length + ' تقارير بانتظار موافقة: ' + ap.map(function (j) { return esc(j.name); }).join('، ') + '. اقتراح: ذكرهم بكلفة التسرب الشهرية.'; }
+    return 'جرب سؤالا عن الطلبات أو الفنيين أو كلفة التسرب أو أماكن التسرب.';
+  }
+
+  /* ---------- router ---------- */
+  function route() {
+    var v = (location.hash || '').slice(1) || first(); if (!V[v] || !allowed(v)) v = first();
+    renderNav(v); $('#view').innerHTML = V[v](); wire(v); window.scrollTo(0, 0);
+  }
+  function wire(v) {
+    $$('[data-go]').forEach(function (b) {
+      b.onclick = function () {
+        var g = b.dataset.go;
+        if (g.indexOf('outbox-') === 0) {
+          var k = g.slice(7), list = k === 'meter' ? db.jobs.filter(function (j) { return j.stage === 'new' && !j.meterTest; }) : k === 'approve' ? db.jobs.filter(function (j) { return j.stage === 'approve'; }) : db.jobs.filter(function (j) { return j.stage === 'closed'; }).slice(0, 8);
+          list.forEach(function (j) {
+            if (k === 'meter') queue(j, 'meter');
+            else db.outbox.unshift({ id: S$.uid('o'), job: j.id, to: j.name, phone: j.phone, kind: k === 'approve' ? 'approve' : 'tariff', at: Date.now(), sent: false,
+              text: k === 'approve' ? 'أهلا ' + j.name + '، تقرير الكشف عندك. التسرب الذي وجدناه يضيع نحو ' + num(monthM3(j), 1) + ' م³ كل شهر، وبالتعرفة الجديدة من 1 يناير تزيد كلفته. إذا تبي نبدأ الإصلاح رد بكلمة نعم.' : 'أهلا ' + j.name + '، من 1 يناير 2027 تتغير تعرفة المياه وتصل للمتر فوق 45 م³ إلى 9 ريال مع الصرف. اختبار العداد يأخذ دقيقتين ويطمنك أن بيتك بدون تسرب: ' + location.origin + location.pathname.replace(/app\/?.*$/, 'site/') + '?t=' + TID + '#meter' });
+          });
+          save(); toast('جهزت ' + list.length + ' رسائل'); location.hash = 'outbox'; return;
+        }
+        location.hash = g;
+      };
+    });
+    $$('[data-job]').forEach(function (b) { b.onclick = function () { openJob(b.dataset.job); }; });
+    $$('[data-f]').forEach(function (b) { b.onclick = function () { V.jobs.f = b.dataset.f; route(); }; });
+    $$('[data-pr]').forEach(function (b) { b.onclick = function () { var k = b.dataset.pr, a = db.settings.promise, i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else a.push(k); save(); route(); }; });
+    $$('[data-send]').forEach(function (b) { b.addEventListener('click', function () { var o = db.outbox.filter(function (x) { return x.id === b.dataset.send; })[0]; if (o) { o.sent = true; save(); setTimeout(route, 300); } }); });
+    var nj = $('#newJob'); if (nj) nj.onclick = function () { location.href = siteURL('book'); };
+    var rs = $('#reset'); if (rs) rs.onclick = function () { db = S$.reset(TID); toast('رجعت البيانات الأصلية'); route(); };
+    var ar = $('#askRev'); if (ar) ar.onclick = function () { db.jobs.filter(function (j) { return j.stage === 'closed' && j.rating >= 5; }).slice(0, 9).forEach(function (j) { db.outbox.unshift({ id: S$.uid('o'), job: j.id, to: j.name, phone: j.phone, kind: 'review', at: Date.now(), sent: false, text: 'أهلا ' + j.name + '، العداد قرأ صفر والضمان ساري. لو تكتب لنا تقييم على قوقل بما حصل بالضبط (المكان، الفتح، القراءة) يساعد غيرك يختار صح: https://g.page/r/' }); }); save(); location.hash = 'outbox'; };
+    var ir = $('#impRep'); if (ir) ir.onclick = function () { toast('تقرير الأثر جاهز للطباعة في النسخة الحقيقية'); };
+    if (v === 'tech') wireTech();
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
