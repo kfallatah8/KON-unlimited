@@ -1,114 +1,123 @@
 import type React from 'react'
 import { breathe, type Copy, type Lang } from './content'
-import { CASE_IDS, Network, ar as plural, type Node } from './Forest'
+import { CASE_IDS, Network } from './Forest'
 import { Lines } from './Kit'
-import { HOUSES, HOUSE_MARK } from './Depts'
+import { HOUSES } from './Depts'
+import './home2.css'
 
 /**
- * The home as one guided story (revamp 2026-12-26). The first screen says who KON is and what it
- * does in one breath; every screen after it answers the next question a careful reader asks, in the
- * order they ask it: is it real (proof), do they understand me (the truth we share), what exactly do
- * they do (four houses that plug into each other), how does it work and what does it cost (the reader
- * sets the value), is it for me (sectors), what have they built, who is behind it, who is with them,
- * and how do I start. A rail on wide screens shows where the reader is in the story.
+ * The home, third cut (2026-12-26). One idea per screen, set like a monograph: a poster-scale claim
+ * that says who KON is in one breath, a ledger of what is already done, then the reading in the order
+ * a careful owner asks: how do you see (method), have you done it (80 case studies), what do you do
+ * (four houses), what is the idea under all of it (the plug), what does it cost (you set the value),
+ * is it for me (sectors), who is behind it (the founder), who is with you (network), how do I start.
+ * Type carries the page. Hairlines instead of boxes. One gold accent. The silk stays underneath.
  */
 const hs = {
   ar: breathe({
     kicker: 'كُن  شركة سعودية لتطوير الأعمال',
-    title: ['نكتشف القيمة المخفية في عملك', 'ونحولها إلى نتيجة'],
-    sub: 'نقرأ عملك ونبني معك ما ينقصه\nونبقى معك حتى تظهر النتيجة',
-    go: 'ابدأ من وضعك', how: 'كيف نعمل',
-    stone: 'مو كل قيمة تبان من أول نظرة',
-    proofK: 'من الميدان',
-    proof: ['ريال إيرادات', 'نمو في 30 يوما', 'ريال إيراد يومي'],
-    truthK: 'ما نتفق عليه',
-    truthT: ['في كل عمل قيمة', 'لا تظهر من أول نظرة'],
-    truth: [
-      { k: 'من في الداخل لا يرى كل شيء', b: 'أنت أعرف الناس بعملك  ولهذا بالذات يصعب أن ترى ما اعتدت عليه' },
-      { k: 'وراء كل رقم قرار', b: 'ووراء كل قرار إنسان  فنقرأ الناس قبل أن نقرأ الأرقام' },
-      { k: 'أغلب الخسارة صامتة', b: 'عميل لم يجد رقمك  وموهبة في غير مكانها  وفرصة مر وقتها' },
+    title: ['كل عمل يخفي', 'قيمة أكبر مما يظهر'],
+    sub: 'نجدها  ونبنيها معك  ونبقى حتى تصير نتيجة',
+    go: 'ابدأ محادثة', see: 'شاهد أعمالنا',
+    ledger: [
+      { n: '80+', l: 'دراسة حالة منجزة' },
+      { n: '4,200+', l: 'ساعة استشارية' },
+      { n: '18', l: 'قطاعا لكل منها بابه' },
     ],
-    truthEnd: 'ولهذا بنينا كُن',
+    methodK: 'كيف نرى',
+    methodT: ['نقرأ الإنسان', 'قبل أن نقرأ الأرقام'],
+    method: [
+      { k: 'نقرأ', b: 'عملك كما هو  أرقامك وفريقك وعميلك\nوما يقال عنك حين لا تكون في الغرفة' },
+      { k: 'نجد', b: 'الفجوة التي تأخذ منك بصمت\nوالفرصة التي أمامك ولم يقف عندها أحد' },
+      { k: 'نبني', b: 'الخطة والنظام والشراكة\nوننفذها معك  لا نسلمك ملفا ونمضي' },
+    ],
+    casesK: 'دراسات الحالة',
+    casesN: '80+',
+    casesT: 'دراسة حالة منجزة',
+    casesB: 'كل واحدة بدأت بسؤال صادق  وانتهت بنتيجة تقاس',
+    casesGo: 'كل الأعمال', casesMine: 'اطلب دراسة حالتك',
     housesK: 'ماذا نفعل',
     housesT: ['أربعة بيوت', 'تحت سقف واحد'],
     housesB: 'كل بيت يقف وحده  والقيمة الحقيقية حين تتصل',
-    enter: 'ادخل',
-    plugT: 'فرصة  مال  ناس  توقيت  تموضع',
+    plugK: 'الفكرة تحت كل ما نفعل',
+    plug: ['فرصة', 'مال', 'ناس', 'توقيت', 'تموضع'],
     plugEq: 'قيمة',
     plugB: 'كُن تشبك ما لم يتصل بعد',
-    howK: 'كيف نعمل',
-    howGo: ['أسئلة القيمة', 'الضمانات'],
+    valueK: 'القيمة',
+    valueGo: ['أسئلة القيمة', 'ما يطمئنك'],
     forK: 'لمن',
     forT: ['لكل قطاع', 'بابه'],
-    forL: 'اختر قطاعك وادخل',
     forGo: 'كل القطاعات',
-    ownK: 'ما بنيناه',
-    ownT: ['ما ننصح به', 'بنيناه أولا'],
-    ownGo: 'كل الأنظمة والعلامات',
-    teamK: 'من معك',
-    teamT: ['أناس عاشوا القطاعات', 'لا قرأوا عنها'],
-    teamGo: 'الفريق والمؤسس',
-    netK: 'شبكة كُن',
+    founderK: 'كلمة المؤسس',
+    punch: 'كلنا لدينا مشاكل\nلكن المشكلة بداية الحل',
+    founderRole: 'أخصائي نفسي  ورائد أعمال  ومطور أعمال',
+    founderGo: 'الفريق والمؤسس',
+    netK: 'من معنا',
     netT: ['نكمل بعضنا', 'ولا يكتمل أحد وحده'],
-    netB: 'شركات وجهات حكومية ومستثمرون وأصحاب معرفة\nيضيف كل طرف ما لا يملكه الآخر',
     netGo: 'قدم طلب الشراكة', netGo2: 'شراكات القطاعات',
-    all: 'كل كُن',
-    rail: ['البداية', 'ما نتفق عليه', 'ماذا نفعل', 'كيف نعمل', 'لمن', 'ما بنيناه', 'من معك', 'الشبكة', 'ابدأ'],
+    rail: ['البداية', 'كيف نرى', 'دراسات الحالة', 'ماذا نفعل', 'الفكرة', 'القيمة', 'لمن', 'المؤسس', 'من معنا', 'ابدأ'],
   }),
   en: {
     kicker: 'KON · A Saudi business development firm',
-    title: ['We find the hidden value in your business', 'and turn it into results'],
-    sub: 'We read your business and build with you what it lacks\nand we stay until the result shows',
-    go: 'Start from where you are', how: 'How we work',
-    stone: 'Not every value shows at first sight',
-    proofK: 'From the field',
-    proof: ['SAR revenue', 'growth in 30 days', 'SAR daily revenue'],
-    truthK: 'What we agree on',
-    truthT: ['Every business holds value', 'that does not show at first sight'],
-    truth: [
-      { k: 'Nobody inside sees all of it', b: 'You know your business best, and that is exactly why the familiar is hard to see' },
-      { k: 'Behind every number is a decision', b: 'and behind every decision a human, so we read people before numbers' },
-      { k: 'Most losses are silent', b: 'A client who could not find your number, a talent in the wrong seat, an opportunity whose time passed' },
+    title: ['Every business hides', 'more value than it shows'],
+    sub: 'We find it, build it with you, and stay until it becomes a result',
+    go: 'Start a conversation', see: 'See our work',
+    ledger: [
+      { n: '80+', l: 'case studies delivered' },
+      { n: '4,200+', l: 'consulting hours' },
+      { n: '18', l: 'sectors, each with its door' },
     ],
-    truthEnd: 'That is why we built KON',
+    methodK: 'How we see',
+    methodT: ['We read people', 'before we read numbers'],
+    method: [
+      { k: 'Read', b: 'Your business as it is: numbers, team and clients, and what is said about you when you are not in the room' },
+      { k: 'Find', b: 'The gap that quietly costs you, and the opportunity nobody has stopped at yet' },
+      { k: 'Build', b: 'The plan, the system and the partnership, run with you, not handed over as a file' },
+    ],
+    casesK: 'Case studies',
+    casesN: '80+',
+    casesT: 'case studies delivered',
+    casesB: 'Each began with an honest question and ended with a result you can measure',
+    casesGo: 'All our work', casesMine: 'Request your case study',
     housesK: 'What we do',
     housesT: ['Four houses', 'under one roof'],
     housesB: 'Each house stands alone, and the real value appears when they connect',
-    enter: 'Enter',
-    plugT: 'Opportunity · Money · People · Timing · Positioning',
+    plugK: 'The idea under everything we do',
+    plug: ['Opportunity', 'Money', 'People', 'Timing', 'Positioning'],
     plugEq: 'Value',
     plugB: 'KON plugs together what has not been connected yet',
-    howK: 'How we work',
-    howGo: ['Questions on value', 'Assurances'],
+    valueK: 'Value',
+    valueGo: ['Questions on value', 'What reassures you'],
     forK: 'For whom',
     forT: ['Every sector', 'has its door'],
-    forL: 'Choose your sector and enter',
     forGo: 'All sectors',
-    ownK: 'What we built',
-    ownT: ['What we recommend', 'we built first'],
-    ownGo: 'All systems and brands',
-    teamK: 'Who is with you',
-    teamT: ['People who lived the sectors', 'not read about them'],
-    teamGo: 'The team and the founder',
-    netK: 'The KON network',
+    founderK: 'From the founder',
+    punch: 'We all have problems\nbut the problem is the beginning of the solution',
+    founderRole: 'Psychologist, entrepreneur and business developer',
+    founderGo: 'The team and the founder',
+    netK: 'Who is with us',
     netT: ['We complete each other', 'nobody is complete alone'],
-    netB: 'Companies, government entities, investors and people of knowledge\neach adding what the other lacks',
     netGo: 'Apply for partnership', netGo2: 'Sector partnerships',
-    all: 'All of KON',
-    rail: ['Opening', 'What we agree on', 'What we do', 'How we work', 'For whom', 'What we built', 'Who is with you', 'Network', 'Begin'],
+    rail: ['Opening', 'How we see', 'Case studies', 'What we do', 'The idea', 'Value', 'For whom', 'Founder', 'With us', 'Begin'],
   },
 }
 
-export const RAIL_IDS = ['top', 'truth', 'houses', 'how', 'for', 'built', 'with', 'net', 'start']
+export const RAIL_IDS = ['top', 'method', 'cases', 'houses', 'plug', 'value', 'for', 'founder', 'net', 'start']
+
+const NUM = (i: number) => String(i + 1).padStart(2, '0')
 
 function Head({ k, t, id, b }: { k: string; t: string[]; id: string; b?: string }) {
   return (
-    <header className="h-head" data-r>
-      <p className="h-k">{k}</p>
+    <header className="hx-head" data-r>
+      <p className="hx-k">{k}</p>
       <h2 id={id}>{t.map((l, i) => <span className="l" key={i}>{l}</span>)}</h2>
-      {b && <p className="h-hb"><Lines t={b} /></p>}
+      {b && <p className="hx-b"><Lines t={b} /></p>}
     </header>
   )
+}
+
+function Go({ href, children }: { href: string; children: React.ReactNode }) {
+  return <a className="hx-go" href={href}>{children}<i aria-hidden="true" /></a>
 }
 
 export function Rail({ lang }: { lang: Lang }) {
@@ -122,147 +131,122 @@ export function Rail({ lang }: { lang: Lang }) {
   )
 }
 
-export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: Node[]; stone: React.ReactNode }) {
+export function Home({ c, lang, stone }: { c: Copy; lang: Lang; nodes?: unknown; stone: React.ReactNode }) {
   const x = hs[lang]
   const houses = HOUSES[lang]
+  const cases = c.cases.items.slice(0, 2)
   return (
-    <>
-      <section className="h-hero rv-hero" id="top" aria-labelledby="hero-t">
-        <div className="wrap">
-          <div className="h-copy">
-            <p className="rv-kicker" data-r>{x.kicker}</p>
-            <h1 id="hero-t" data-r>{x.title.map((l, i) => <span className="l" key={i}>{l}</span>)}</h1>
-            <p className="h-sub" data-r><Lines t={x.sub} /></p>
-            <p className="h-cta" data-r>
-              <a className="btn is-solid" href="#start">{x.go}</a>
-              <a className="go" href="#how">{x.how}<i aria-hidden="true" /></a>
-            </p>
-          </div>
-          <figure className="h-stone" data-r>
-            {stone}
-            <figcaption>{x.stone}</figcaption>
-          </figure>
-        </div>
-        <ul className="rv-strip" aria-label={x.housesK}>
-          {houses.map((h) => <li key={h.id}><a href={h.href}><b>{h.k}</b><span>{h.b}</span></a></li>)}
+    <div className="hx">
+      <section className="hx-hero" id="top" aria-labelledby="hero-t">
+        <div className="hx-stone" data-r aria-hidden="true">{stone}</div>
+        <p className="hx-kicker" data-r><span>{x.kicker}</span></p>
+        <h1 id="hero-t" data-r>{x.title.map((l, i) => <span className="l" key={i}>{l}</span>)}</h1>
+        <p className="hx-sub" data-r>{x.sub}</p>
+        <p className="hx-cta" data-r>
+          <a className="hx-btn" href="#start">{x.go}</a>
+          <Go href="#cases">{x.see}</Go>
+        </p>
+        <ul className="hx-ledger" data-r>
+          {x.ledger.map((l) => <li key={l.l}><b dir="ltr">{l.n}</b><span>{l.l}</span></li>)}
         </ul>
       </section>
 
-      <section className="h-proof" aria-label={x.proofK}>
-        <div className="wrap">
-          <ul data-r>
-            {c.cases.items.map((k, i) => (
-              <li key={i}>
-                <a href={`#/cases/${CASE_IDS[i]}`}>
-                  <b dir="ltr">{k.metric}</b>
-                  <span>{x.proof[i]}</span>
-                  <em>{k.name}</em>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="hx-sec" id="method" aria-labelledby="method-t">
+        <Head k={x.methodK} t={x.methodT} id="method-t" />
+        <ol className="hx-method" data-r>
+          {x.method.map((m, i) => (
+            <li key={m.k} style={{ ['--i' as string]: i }}>
+              <span className="hx-n" dir="ltr">{NUM(i)}</span>
+              <h3>{m.k}</h3>
+              <p><Lines t={m.b} /></p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="h-sec rv-truth" id="truth" aria-labelledby="truth-t">
-        <div className="wrap">
-          <Head k={x.truthK} t={x.truthT} id="truth-t" />
-          <ol className="rv-three" data-r>
-            {x.truth.map((t, i) => <li key={i} style={{ ['--i' as string]: i }}><h3>{t.k}</h3><p>{t.b}</p></li>)}
-          </ol>
-          <p className="rv-turn" data-r>{x.truthEnd}</p>
-        </div>
+      <section className="hx-sec hx-cases" id="cases" aria-labelledby="cases-t">
+        <p className="hx-k" data-r>{x.casesK}</p>
+        <h2 id="cases-t" className="hx-big" data-r><b dir="ltr">{x.casesN}</b><span>{x.casesT}</span></h2>
+        <p className="hx-b" data-r>{x.casesB}</p>
+        <ul className="hx-case-list" data-r>
+          {cases.map((k, i) => (
+            <li key={k.name}>
+              <a href={`#/cases/${CASE_IDS[i]}`}>
+                <span className="hx-case-tag">{k.tag}</span>
+                <b className="hx-case-n" dir="ltr">{k.metric}</b>
+                <span className="hx-case-l">{k.metricLabel}</span>
+                <span className="hx-case-name">{k.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="hx-more" data-r>
+          <a className="hx-btn is-line" href="#start">{x.casesMine}</a>
+          <Go href="#/cases">{x.casesGo}</Go>
+        </p>
       </section>
 
-      <section className="h-sec rv-houses" id="houses" aria-labelledby="houses-t">
-        <div className="wrap">
-          <Head k={x.housesK} t={x.housesT} id="houses-t" b={x.housesB} />
-          <ul className="rv-house-list" data-r>
-            {houses.map((h, i) => (
-              <li key={h.id} style={{ ['--i' as string]: i }}>
-                <a href={h.href}>
-                  <svg viewBox="0 0 120 120" aria-hidden="true">{HOUSE_MARK[h.id]}</svg>
-                  <h3>{h.k}</h3>
-                  <p>{h.b}</p>
-                  <span className="go">{x.enter}<i aria-hidden="true" /></span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="rv-plugline" data-r>
-            <p><span>{x.plugT}</span><em aria-hidden="true">=</em><strong>{x.plugEq}</strong></p>
-            <p className="rv-plugline-b">{x.plugB}</p>
-          </div>
-        </div>
+      <section className="hx-sec" id="houses" aria-labelledby="houses-t">
+        <Head k={x.housesK} t={x.housesT} id="houses-t" b={x.housesB} />
+        <ol className="hx-index" data-r>
+          {houses.map((h, i) => (
+            <li key={h.id}>
+              <a href={h.href}>
+                <span className="hx-n" dir="ltr">{NUM(i)}</span>
+                <h3>{h.k}</h3>
+                <p>{h.b}</p>
+                <i className="hx-arrow" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="h-sec" id="how" aria-labelledby="how-t">
-        <div className="wrap h-split">
-          <Head k={x.howK} t={c.price.title} id="how-t" b={c.price.lede} />
-          <div>
-            <ol className="h-rows is-gold" data-r>
-              {c.price.steps.map((p, i) => (
-                <li key={i}><i aria-hidden="true">{i + 1}</i><h3>{p.k}</h3><p>{p.b}</p></li>
-              ))}
-            </ol>
-            <p className="h-more" data-r>
-              <a className="go" href="#/price/questions">{x.howGo[0]}<i aria-hidden="true" /></a>
-              <a className="go" href="#/price/trust">{x.howGo[1]}<i aria-hidden="true" /></a>
-            </p>
-          </div>
-        </div>
+      <section className="hx-sec hx-plug" id="plug" aria-labelledby="plug-t">
+        <p className="hx-k" data-r>{x.plugK}</p>
+        <h2 id="plug-t" className="hx-eq" data-r>
+          <span className="hx-eq-terms">{x.plug.map((p, i) => <span key={p}>{i > 0 && <em aria-hidden="true">+</em>}{p}</span>)}</span>
+          <span className="hx-eq-sum"><em className="is-eq" aria-hidden="true">=</em><strong>{x.plugEq}</strong></span>
+        </h2>
+        <p className="hx-b" data-r>{x.plugB}</p>
       </section>
 
-      <section className="h-sec" id="for" aria-labelledby="for-t">
-        <div className="wrap h-split">
-          <Head k={x.forK} t={x.forT} id="for-t" />
-          <div>
-            <ul className="h-doors" data-r aria-label={x.forL}>
-              {c.doors.items.map((d) => <li key={d.id}><a href={`#/doors/${d.id}`}>{d.n}</a></li>)}
-            </ul>
-            <p className="h-more" data-r><a className="go" href="#/doors">{x.forGo}<i aria-hidden="true" /></a></p>
-          </div>
-        </div>
+      <section className="hx-sec" id="value" aria-labelledby="value-t">
+        <Head k={x.valueK} t={c.price.title} id="value-t" b={c.price.lede} />
+        <ol className="hx-steps" data-r>
+          {c.price.steps.map((p, i) => (
+            <li key={p.k}><span className="hx-n" dir="ltr">{NUM(i)}</span><h3>{p.k}</h3><p>{p.b}</p></li>
+          ))}
+        </ol>
+        <p className="hx-more" data-r>
+          <Go href="#/price/questions">{x.valueGo[0]}</Go>
+          <Go href="#/price/trust">{x.valueGo[1]}</Go>
+        </p>
       </section>
 
-      <section className="h-sec rv-built" id="built" aria-labelledby="built-t">
-        <div className="wrap h-split">
-          <Head k={x.ownK} t={x.ownT} id="built-t" b={c.own.lede} />
-          <div>
-            <ul className="rv-brands" data-r>
-              {[...c.own.ventures, ...c.own.systems].slice(0, 10).map((b) => (
-                <li key={b.id}><a href={`#/own/${b.id}`}><span className="rv-brand-n"><em>{c.own.with}</em><i aria-hidden="true">×</i><b>{b.x}</b></span><span className="rv-brand-l">{b.tag}</span></a></li>
-              ))}
-            </ul>
-            <p className="h-more" data-r><a className="go" href="#/own">{x.ownGo}<i aria-hidden="true" /></a></p>
-          </div>
-        </div>
+      <section className="hx-sec" id="for" aria-labelledby="for-t">
+        <Head k={x.forK} t={x.forT} id="for-t" />
+        <ul className="hx-doors" data-r>
+          {c.doors.items.map((d) => <li key={d.id}><a href={`#/doors/${d.id}`}>{d.n}</a></li>)}
+        </ul>
+        <p className="hx-more" data-r><Go href="#/doors">{x.forGo}</Go></p>
       </section>
 
-      <section className="h-sec rv-with" id="with" aria-labelledby="with-t">
-        <div className="wrap h-split">
-          <Head k={x.teamK} t={x.teamT} id="with-t" b={c.team.lede} />
-          <div>
-            <ul className="rv-team" data-r>
-              {c.team.members.map((m, i) => <li key={i}><b>{m.name}</b><span>{m.role}</span></li>)}
-            </ul>
-            <blockquote className="rv-punch" data-r><p>{c.founder.punch}</p><cite>{c.founder.name}{'\u2002·\u2002'}{c.founder.k}</cite></blockquote>
-            <p className="h-more" data-r><a className="go" href="#/team">{x.teamGo}<i aria-hidden="true" /></a></p>
-          </div>
-        </div>
+      <section className="hx-sec hx-founder" id="founder" aria-labelledby="founder-t">
+        <p className="hx-k" data-r>{x.founderK}</p>
+        <blockquote data-r><p id="founder-t"><Lines t={x.punch} /></p></blockquote>
+        <p className="hx-sign" data-r><b>{c.founder.name}</b><span>{x.founderRole}</span></p>
+        <p className="hx-more" data-r><Go href="#/team">{x.founderGo}</Go></p>
       </section>
 
-      <section className="h-sec h-net rv-net" id="net" aria-labelledby="net-t">
-        <div className="wrap">
-          <Head k={x.netK} t={x.netT} id="net-t" b={x.netB} />
-          <Network lang={lang} bare />
-          <p className="h-more rv-net-cta" data-r>
-            <a className="btn" href="#/partner">{x.netGo}</a>
-            <a className="go" href="#/partner#sectors">{x.netGo2}<i aria-hidden="true" /></a>
-            <a className="go" href="#/all">{x.all}<em>{plural(nodes.length, lang)}</em><i aria-hidden="true" /></a>
-          </p>
-        </div>
+      <section className="hx-sec hx-net" id="net" aria-labelledby="net-t">
+        <Head k={x.netK} t={x.netT} id="net-t" />
+        <Network lang={lang} bare />
+        <p className="hx-more" data-r>
+          <a className="hx-btn is-line" href="#/partner">{x.netGo}</a>
+          <Go href="#/partner#sectors">{x.netGo2}</Go>
+        </p>
       </section>
-    </>
+    </div>
   )
 }
