@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04262a">
+<title>أسئلة كُن · للفريق</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304262a'/%3E%3Cpath d='M16 5 26 13 16 27 6 13Z' fill='%23a8925f'/%3E%3Cpath d='M6 13h20L16 5Z' fill='%23e4d3a3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--bg:#04262a;--deep:#021a1d;--ink:#eef7f3;--dim:#c6ddd8;--faint:#8fb1aa;--aq:#7fe0d2;--gold:#dcc694;--line:rgb(238 247 243 / .12);--line2:rgb(238 247 243 / .24);--pad:clamp(16px,5vw,40px)}
+html{-webkit-text-size-adjust:100%;background:var(--deep)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.8;background:radial-gradient(70rem 40rem at 90% -10%,rgb(18 165 150 / .22),transparent 64%),radial-gradient(50rem 40rem at -10% 50%,rgb(11 96 92 / .26),transparent 62%),var(--bg);background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding-inline:max(var(--pad),env(safe-area-inset-left,0px))}
+header{position:sticky;top:0;z-index:10;background:rgb(3 30 33 / .82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:baseline;gap:10px;padding-top:14px}
+.top b{font-size:24px;font-weight:600;line-height:1}
+.top span{color:var(--dim);font-size:15px}
+.top .n{margin-inline-start:auto;color:var(--faint);font-size:14px}
+.search{position:relative;margin-top:12px}
+.search input{width:100%;background:rgb(2 26 29 / .7);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:17px}
+.search input:focus{outline:2px solid var(--aq);outline-offset:0;border-color:transparent}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
+nav::-webkit-scrollbar{display:none}
+nav button{all:unset;cursor:pointer;padding:10px 12px;color:var(--faint);font-size:16px;border-bottom:2px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--gold);font-weight:500}
+nav button:focus-visible{outline:2px solid var(--aq)}
+main{padding-block:22px 90px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:600;line-height:1.3}
+h2{font-size:22px;font-weight:600;line-height:1.35;margin:34px 0 4px}
+.lede{color:var(--dim);margin-top:8px;max-width:40em}
+.pitch{margin-top:18px;padding:18px 20px;border-inline-start:2px solid var(--gold);background:rgb(2 26 29 / .45);border-radius:0 12px 12px 0}
+.pitch p{font-size:19px;font-weight:500}
+.pitch small{display:block;color:var(--dim);font-size:15px;margin-top:4px}
+.doors{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.door{display:grid;grid-template-columns:9.5em 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.door b{font-weight:500}
+.door em{display:block;font-style:normal;color:var(--gold);font-size:14px}
+.door p{color:var(--dim)}
+@media (max-width:560px){.door{grid-template-columns:1fr;gap:4px}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.filters select{background:rgb(2 26 29 / .7);border:1px solid var(--line2);border-radius:12px;padding:9px 12px;font-size:15px;flex:1 1 180px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{all:unset;cursor:pointer;white-space:nowrap;font-size:15px;padding:6px 13px;border:1px solid var(--line2);border-radius:99px;color:var(--dim)}
+.chip.on{color:var(--deep);background:var(--aq);border-color:var(--aq)}
+.chip:focus-visible{outline:2px solid var(--gold)}
+.count{color:var(--faint);font-size:14px;margin:10px 0 2px}
+.area{margin-top:26px}
+.area h3{font-size:19px;font-weight:600}
+.area h3 small{color:var(--faint);font-weight:400;font-size:15px;margin-inline-start:8px}
+.q{border-bottom:1px solid var(--line)}
+.q>button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;width:100%;padding:15px 0;box-sizing:border-box}
+.q>button:focus-visible{outline:2px solid var(--aq);outline-offset:2px}
+.q .t{flex:1;font-size:18px;line-height:1.7}
+.q .st{color:var(--gold);font-size:14px;padding-top:4px;white-space:nowrap}
+.q .more{display:none;padding:0 0 16px}
+.q.open .more{display:block}
+.q dl{display:grid;grid-template-columns:7.5em 1fr;gap:6px 14px;font-size:16px}
+.q dt{color:var(--faint)}
+.q dd{color:var(--dim)}
+@media (max-width:560px){.q dl{grid-template-columns:1fr;gap:0}.q dd{margin-bottom:8px}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);font-size:15px;color:var(--ink)}
+.btn.main{background:var(--gold);color:#1d1606;border-color:var(--gold);font-weight:600}
+.btn.on{border-color:var(--gold);color:var(--gold)}
+.btn:focus-visible{outline:2px solid var(--aq);outline-offset:2px}
+.roles{color:var(--faint);font-size:14px;margin-top:8px}
+.sec-q{display:flex;gap:14px;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.sec-q p{flex:1;font-size:17px}
+.sec-q small{color:var(--gold);font-size:14px;white-space:nowrap;padding-top:3px}
+.sec-q .cp{all:unset;cursor:pointer;color:var(--faint);font-size:14px;padding:3px 6px}
+.rule{padding:16px 0;border-bottom:1px solid var(--line)}
+.rule b{font-weight:500;font-size:18px}
+.rule p{color:var(--dim);margin-top:2px}
+.rule small{color:var(--gold);font-size:14px}
+.refs li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px}
+.refs b{color:var(--ink);font-weight:500}
+.sess-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.sess-row p{font-size:18px}
+.sess-row .area-n{color:var(--faint);font-size:14px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pick button{all:unset;cursor:pointer;font-size:15px;padding:7px 12px;border:1px solid var(--line2);border-radius:10px;color:var(--dim)}
+.pick button[aria-pressed=true][data-v="0"]{background:#e9b8a0;color:#2a1208;border-color:#e9b8a0}
+.pick button[aria-pressed=true][data-v="1"]{background:var(--gold);color:#1d1606;border-color:var(--gold)}
+.pick button[aria-pressed=true][data-v="2"]{background:var(--aq);color:var(--deep);border-color:var(--aq)}
+.pick button:focus-visible{outline:2px solid var(--aq)}
+.result{margin-top:24px;padding:20px;border:1px solid var(--line2);border-radius:16px;background:rgb(2 26 29 / .5)}
+.result .big{font-size:40px;font-weight:600;line-height:1.1}
+.result .big small{font-size:17px;color:var(--dim);font-weight:400;margin-inline-start:8px}
+.bar3{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:14px 0;background:var(--line)}
+.bar3 i{display:block}
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:15;background:rgb(3 30 33 / .92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line2);padding:10px max(var(--pad),env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;align-items:center;gap:12px;padding:0}
+.dock p{flex:1;font-size:15px;color:var(--dim)}
+.dock b{color:var(--ink);font-weight:600}
+.empty{color:var(--faint);padding:30px 0;text-align:center}
+.toast{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--deep);padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.show{opacity:1}
+mark{background:rgb(220 198 148 / .3);color:inherit;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><b>كُن</b><span>أسئلة كُن</span><span class="n" id="n"></span></div>
+  <div class="search"><input id="s" type="search" placeholder="ابحث عن سؤال أو رقم مثل التحصيل أو الإشغال" aria-label="بحث في الأسئلة" autocomplete="off"></div>
+  <nav role="tablist" id="tabs"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="q.data.js"></script>
+<script>
+(function(){
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const ROLES={o:"المالك",c:"الرئيس التنفيذي أو المدير العام",op:"مدير التشغيل",s:"مدير المبيعات",m:"مدير التسويق",h:"الموارد البشرية",f:"المالية"};
+const AREAS=[],Q=[];
+window.KONQ_RAW.trim().split("\n").forEach(l=>{l=l.trim();if(!l)return;
+  if(l[0]==="#"){const[k,n,d]=l.slice(1).trim().split("|");AREAS.push({k,n,d});return}
+  const[r,q,why,no,yes,st]=l.split("|");const a=AREAS[AREAS.length-1];
+  const roles=r.trim()==="*"?Object.keys(ROLES):r.trim().split(/\s+/);
+  Q.push({id:a.k+"-"+Q.filter(x=>x.a===a.k).length,a:a.k,roles,q,why,no,yes,star:(st||"").trim()==="*"})});
+const SECTORS=[];let cur;
+window.KONS_RAW.trim().split("\n").forEach(l=>{l=l.trim();if(!l)return;
+  if(l[0]==="@"){const[k,n]=l.slice(1).trim().split("|");cur={k,n,qs:[]};SECTORS.push(cur);return}
+  const[q,m]=l.split("|");cur.qs.push({id:cur.k+"-"+cur.qs.length,q,m})});
+const G=window.KONQ_GUIDE;
+const total=Q.length+SECTORS.reduce((a,s)=>a+s.qs.length,0);
+document.getElementById("n").textContent=total+" سؤالا";
+const VIEWS=[["start","ابدأ هنا"],["all","كل الأسئلة"],["top","الأقوى"],["sectors","القطاعات"],["session","جلسة"],["how","كيف تسأل"],["saved","المحفوظة"]];
+const S=Object.assign({v:"start",area:"all",role:"all",sector:"",sRole:"o",sSector:"",ans:{},q:""},ls("konq-state",{}));
+S.q="";let saved=new Set(ls("konq-saved",[]));
+const save=()=>{lss("konq-state",{v:S.v,area:S.area,role:S.role,sector:S.sector,sRole:S.sRole,sSector:S.sSector,ans:S.ans});lss("konq-saved",[...saved])};
+const toast=t=>{const e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1600)};
+const copy=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("نسخ"),()=>{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove();toast("نسخ")})};
+const norm=s=>String(s).replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
+const hl=(t,q)=>{if(!q)return esc(t);const words=q.trim().split(/\s+/).filter(w=>w.length>1);let h=esc(t);words.forEach(w=>{const re=new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","g");h=h.replace(re,"<mark>$1</mark>")});return h};
+const match=(txt,q)=>{if(!q)return true;const n=norm(txt);return norm(q).trim().split(/\s+/).every(w=>n.includes(w))};
+
+function tabs(){document.getElementById("tabs").innerHTML=VIEWS.map(([k,n])=>`<button role="tab" data-v="${k}" aria-selected="${S.v===k}">${n}${k==="saved"&&saved.size?" "+saved.size:""}</button>`).join("")}
+
+function qRow(x,open){const a=AREAS.find(a=>a.k===x.a);return `<div class="q${open?" open":""}" data-id="${x.id}">
+<button aria-expanded="${!!open}"><span class="t">${hl(x.q,S.q)}</span>${x.star?'<span class="st">من الأقوى</span>':""}</button>
+<div class="more"><dl><dt>يكشف</dt><dd>${esc(x.why)}</dd><dt>إذا لم يعرف</dt><dd>${esc(x.no)}</dd><dt>إذا عرف</dt><dd>${esc(x.yes)}</dd><dt>المحور</dt><dd>${esc(a.n)}</dd></dl>
+<p class="roles">يناسب ${x.roles.map(r=>ROLES[r]).join(" · ")}</p>
+<div class="acts"><button class="btn" data-copy="${x.id}">نسخ السؤال</button><button class="btn${saved.has(x.id)?" on":""}" data-save="${x.id}">${saved.has(x.id)?"محفوظ":"احفظ"}</button></div></div></div>`}
+
+function secRow(x,sName){return `<div class="sec-q"><p>${hl(x.q,S.q)}</p><small>${esc(x.m)}</small><button class="cp" data-scopy="${x.id}" aria-label="نسخ">نسخ</button><button class="cp" data-save="${x.id}" aria-label="حفظ">${saved.has(x.id)?"محفوظ":"احفظ"}</button></div>`}
+
+function vStart(){return `<h1>سؤال واحد يشرح ما نفعله</h1>
+<p class="lede">حين نقول إننا شركة تطوير لا يفهم الناس ما نعني فنسأل عن رقم من أرقام شركتهم ونترك الجواب يشرح عنا</p>
+<div class="pitch"><p>${esc(G.pitch)}</p><small>${esc(G.pitch2)}</small></div>
+<h2>كل جواب يفتح بابا</h2>
+<div class="doors">${G.doors.map(([a,b,c])=>`<div class="door"><div><b>${a}</b><em>${b}</em></div><p>${c}</p></div>`).join("")}</div>
+<h2>ابدأ بهذه الثلاثة</h2>
+${["money-0","customers-1","owner-0"].map(id=>qRow(Q.find(x=>x.id===id))).join("")}
+<div class="acts" style="margin-top:20px"><button class="btn main" data-go="session">ابن جلسة لاجتماع اليوم</button><button class="btn" data-go="all">كل الأسئلة</button><button class="btn" data-go="how">كيف تسأل</button></div>`}
+
+function vAll(){const list=Q.filter(x=>(S.area==="all"||x.a===S.area)&&(S.role==="all"||x.roles.includes(S.role))&&match(x.q+" "+x.why,S.q));
+const sMatch=S.q?SECTORS.flatMap(s=>s.qs.filter(x=>match(x.q+" "+x.m+" "+s.n,S.q)).map(x=>[s,x])):[];
+let h=`<div class="chips">${[["all","الكل"],...AREAS.map(a=>[a.k,a.n])].map(([k,n])=>`<button class="chip${S.area===k?" on":""}" data-area="${k}">${n}</button>`).join("")}</div>
+<div class="filters"><select id="role" aria-label="الدور"><option value="all">لكل الأدوار</option>${Object.entries(ROLES).map(([k,n])=>`<option value="${k}"${S.role===k?" selected":""}>${n}</option>`).join("")}</select></div>
+<p class="count">${list.length+sMatch.length} سؤالا</p>`;
+AREAS.forEach(a=>{const l=list.filter(x=>x.a===a.k);if(!l.length)return;h+=`<section class="area"><h3>${a.n}<small>${a.d}</small></h3>${l.map(x=>qRow(x,!!S.q&&l.length<4)).join("")}</section>`});
+if(sMatch.length)h+=`<section class="area"><h3>من القطاعات</h3>${sMatch.map(([s,x])=>`<div class="count">${esc(s.n)}</div>`+secRow(x)).join("")}</section>`;
+if(!list.length&&!sMatch.length)h+=`<p class="empty">لا يوجد سؤال بهذه الكلمات جرب كلمة أقصر</p>`;return h}
+
+function vTop(){const l=Q.filter(x=>x.star&&match(x.q,S.q));return `<h1>الأسئلة الأقوى</h1><p class="lede">${l.length} سؤالا يكفي أحدها ليرى صاحب القرار الفجوة بنفسه اختر واحدا أو اثنين لكل لقاء</p>${l.map(x=>qRow(x)).join("")}`}
+
+function vSectors(){const s=SECTORS.find(x=>x.k===S.sector);
+let h=`<h1>أسئلة القطاعات</h1><p class="lede">الأسئلة العامة تفتح الباب وسؤال القطاع يثبت أننا نفهم عمله من الداخل كل سؤال معه الرقم الذي يقيسه</p>
+<div class="chips" style="flex-wrap:wrap;margin-top:14px">${SECTORS.map(x=>`<button class="chip${S.sector===x.k?" on":""}" data-sector="${x.k}">${x.n}</button>`).join("")}</div>`;
+const show=s?[s]:SECTORS;show.forEach(x=>{const l=x.qs.filter(q=>match(q.q+" "+q.m,S.q));if(!l.length)return;h+=`<section class="area"><h3>${x.n}<small>${l.length} أسئلة</small></h3>${l.map(q=>secRow(q,x.n)).join("")}</section>`});return h}
+
+function sessionQs(){const r=S.sRole;const out=[];
+AREAS.forEach(a=>{const l=Q.filter(x=>x.a===a.k&&x.roles.includes(r));const st=l.find(x=>x.star)||l[0];if(st)out.push({id:st.id,q:st.q,n:a.n,why:st.why})});
+let pick=out.slice(0,7);
+const s=SECTORS.find(x=>x.k===S.sSector);if(s)pick=pick.slice(0,6).concat(s.qs.slice(0,3).map(x=>({id:x.id,q:x.q,n:s.n,why:x.m})));
+return pick}
+function vSession(){const qs=sessionQs();const key=S.sRole+"|"+S.sSector;const ans=S.ans[key]||{};
+const vals=qs.map(x=>ans[x.id]).filter(v=>v!==undefined);const c=[0,0,0];vals.forEach(v=>c[v]++);
+const clarity=vals.length?Math.round((c[1]+c[2])/vals.length*100):0;
+let h=`<h1>جلسة اليوم</h1><p class="lede">اختر من ستقابل وقطاعه فتجهز لك تسعة أسئلة متوازنة سجل جوابه بلمسة واحدة وفي النهاية تخرج بقراءة جاهزة ترسلها له</p>
+<div class="filters"><select id="sRole" aria-label="من ستقابل">${Object.entries(ROLES).map(([k,n])=>`<option value="${k}"${S.sRole===k?" selected":""}>${n}</option>`).join("")}</select>
+<select id="sSector" aria-label="القطاع"><option value="">بدون قطاع محدد</option>${SECTORS.map(x=>`<option value="${x.k}"${S.sSector===x.k?" selected":""}>${x.n}</option>`).join("")}</select></div>`;
+h+=qs.map((x,i)=>`<div class="sess-row"><span class="area-n">${i+1} · ${esc(x.n)}</span><p>${esc(x.q)}</p><div class="pick" data-qid="${x.id}">${["لا يعرف","يعرف والرقم ضعيف","يعرف والرقم جيد"].map((t,v)=>`<button data-v="${v}" aria-pressed="${ans[x.id]===v}">${t}</button>`).join("")}</div></div>`).join("");
+if(vals.length){h+=`<div class="result" id="res"><div class="big">${clarity}%<small>وضوح الأرقام</small></div>
+<div class="bar3" aria-hidden="true"><i style="width:${c[0]/vals.length*100}%;background:#e9b8a0"></i><i style="width:${c[1]/vals.length*100}%;background:var(--gold)"></i><i style="width:${c[2]/vals.length*100}%;background:var(--aq)"></i></div>
+<p>${c[0]} فجوة وضوح · ${c[1]} تسرب · ${c[2]} فرصة رفع</p>
+<p class="lede">${c[0]>=c[1]+c[2]?G.doors[0][2]:c[1]>=c[2]?G.doors[1][2]:G.doors[2][2]}</p>
+<div class="acts"><button class="btn main" id="sumCopy">انسخ القراءة</button><button class="btn" id="sumWa">أرسلها في واتساب</button><button class="btn" id="sumReset">جلسة جديدة</button></div></div>`}
+if(vals.length)h+=`<div class="dock"><div class="wrap"><p><b>${vals.length} من ${qs.length}</b> · وضوح ${clarity}%</p><button class="btn main" id="toRes">القراءة</button></div></div>`;
+return h}
+function summary(){const qs=sessionQs();const ans=S.ans[S.sRole+"|"+S.sSector]||{};const L=["فجوة وضوح","تسرب","فرصة رفع"];
+const rows=qs.filter(x=>ans[x.id]!==undefined);const by=v=>rows.filter(x=>ans[x.id]===v).map(x=>"• "+x.q).join("\n");
+let t="قراءة سريعة من كُن\n\n";[0,1,2].forEach(v=>{const b=by(v);if(b)t+=L[v]+"\n"+b+"\n\n"});
+return t+"نقيس الأرقام التي تدير الشركة ثم نرفعها\nكُن"}
+
+function vHow(){return `<h1>كيف تسأل</h1><p class="lede">السؤال نفسه قد يفتح الباب أو يغلقه هذه قواعد الفريق المبنية على علم النفس والسلوك</p>
+${G.rules.map(([a,b,c])=>`<div class="rule"><b>${a}</b><p>${b}</p><small>${c}</small></div>`).join("")}
+<h2>المراجع</h2><ul class="refs">${G.refs.map(([a,b])=>`<li><b>${a}</b> · ${b}</li>`).join("")}</ul>`}
+
+function vSaved(){const qa=Q.filter(x=>saved.has(x.id));const sa=SECTORS.flatMap(s=>s.qs.filter(x=>saved.has(x.id)).map(x=>[s,x]));
+if(!qa.length&&!sa.length)return `<h1>المحفوظة</h1><p class="empty">احفظ الأسئلة التي تحبها لتجدها هنا قبل أي لقاء</p>`;
+const all=qa.map(x=>x.q).concat(sa.map(([s,x])=>x.q));
+return `<h1>المحفوظة</h1><div class="acts"><button class="btn main" id="copyAll">انسخ الكل</button></div>${qa.map(x=>qRow(x)).join("")}${sa.map(([s,x])=>`<div class="count">${esc(s.n)}</div>`+secRow(x)).join("")}`}
+
+function render(){tabs();const V={start:vStart,all:vAll,top:vTop,sectors:vSectors,session:vSession,how:vHow,saved:vSaved}[S.v];document.getElementById("app").innerHTML=V();save()}
+const findQ=id=>Q.find(x=>x.id===id)||SECTORS.flatMap(s=>s.qs).find(x=>x.id===id);
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.v&&t.closest("#tabs")){S.v=d.v;render();scrollTo(0,0);return}
+  if(d.go){S.v=d.go;render();scrollTo(0,0);return}
+  if(d.area){S.area=d.area;render();return}
+  if(d.sector){S.sector=S.sector===d.sector?"":d.sector;render();return}
+  if(d.copy){copy(findQ(d.copy).q);return}
+  if(d.scopy){copy(findQ(d.scopy).q);return}
+  if(d.save){saved.has(d.save)?saved.delete(d.save):saved.add(d.save);const y=scrollY;render();scrollTo(0,y);return}
+  if(t.parentElement.classList.contains("pick")){const id=t.parentElement.dataset.qid,key=S.sRole+"|"+S.sSector;S.ans[key]=S.ans[key]||{};const v=+d.v;S.ans[key][id]===v?delete S.ans[key][id]:S.ans[key][id]=v;const y=scrollY;render();scrollTo(0,y);return}
+  if(t.id==="toRes"){document.getElementById("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
+  if(t.id==="sumCopy"){copy(summary());return}
+  if(t.id==="sumWa"){open("https://wa.me/?text="+encodeURIComponent(summary()),"_blank","noopener");return}
+  if(t.id==="sumReset"){delete S.ans[S.sRole+"|"+S.sSector];render();return}
+  if(t.id==="copyAll"){copy(Q.filter(x=>saved.has(x.id)).map(x=>x.q).concat(SECTORS.flatMap(s=>s.qs).filter(x=>saved.has(x.id)).map(x=>x.q)).map((q,i)=>(i+1)+". "+q).join("\n"));return}
+  const q=t.closest(".q");if(q&&t.parentElement===q){q.classList.toggle("open");t.setAttribute("aria-expanded",q.classList.contains("open"))}
+});
+document.addEventListener("change",e=>{const id=e.target.id;if(!["role","sRole","sSector"].includes(id))return;if(id==="role")S.role=e.target.value;if(id==="sRole")S.sRole=e.target.value;if(id==="sSector")S.sSector=e.target.value;render()});
+const si=document.getElementById("s");let tm;si.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{S.q=si.value.trim();if(S.q&&!["all","top","sectors"].includes(S.v))S.v="all";render()},120)});
+render();
+})();
+</script>
+</body>
+</html>
