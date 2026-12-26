@@ -4,153 +4,191 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>مفاتيح كُن · كل ما يفتح طاقة كُن الكاملة</title>
+<title>مفاتيح كُن · الإصدار الثاني</title>
+<meta name="theme-color" content="#04262a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alyamama:wght@500;700;900&family=Fustat:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b2826;--bg2:#0f3230;--line:rgba(236,228,210,.12);--ink:#ece4d2;--mute:rgba(236,228,210,.62);--brass:#b89a62;--now:#cfb27a;--next:#8fb8ad;--later:#7e8f8c;--have:#a9c48f;--no:#c98a7a}
+:root{--bg:#04262a;--deep:#021a1d;--ink:#ece3cf;--mute:#9fb3ad;--line:rgba(236,227,207,.13);--cu:#c9794b;--cu2:#a8512b}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-a{color:var(--brass)}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
-.kicker{font-size:13px;letter-spacing:.04em;color:var(--brass)}
-h1{font:600 clamp(32px,7vw,52px)/1.25 "Noto Naskh Arabic",serif;margin:14px 0 18px}
-.lead{color:var(--mute);max-width:60ch}
-.meta{margin-top:22px;font-size:13px;color:var(--mute)}
-section{padding:48px 0;border-bottom:1px solid var(--line)}
-h2{font:600 26px/1.4 "Noto Naskh Arabic",serif;margin-bottom:6px}
-.sub{color:var(--mute);font-size:15px;margin-bottom:24px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.cell{background:var(--bg);padding:20px}
-.cell b{display:block;font-weight:600;margin-bottom:6px}
-.cell span{color:var(--mute);font-size:14px}
-.num{font:600 30px/1 "IBM Plex Sans Arabic";color:var(--brass);display:block;margin-bottom:8px}
+html{background:var(--deep);-webkit-text-size-adjust:100%}
+body{font-family:Fustat,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Alyamama,Fustat,sans-serif;font-weight:700;line-height:1.25}
+a{color:var(--ink)}
+header{padding:64px 0 44px;border-bottom:1px solid var(--line)}
+.mark{font-family:Alyamama;font-weight:900;font-size:22px;letter-spacing:.5px;color:var(--cu)}
+h1{font-size:clamp(40px,9vw,72px);margin:28px 0 18px;font-weight:900}
+.lead{font-size:19px;color:var(--ink);max-width:36em}
+.nums{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+.nums div{font-size:14px;color:var(--mute)}
+.nums b{display:block;font-family:Alyamama;font-size:34px;color:var(--ink);font-weight:700;line-height:1.2}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,5.5vw,36px);margin-bottom:14px}
+.sub{color:var(--mute);max-width:38em;margin-bottom:28px}
+.ceil{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.ceil>div{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.ceil>div:nth-child(odd){padding-left:22px}
+.ceil h3{font-size:19px;margin-bottom:6px}
+.ceil p{color:var(--mute);font-size:15.5px}
+.ceil .k{color:var(--cu);font-size:15px;margin-top:8px}
 ol.steps{list-style:none;counter-reset:s}
-ol.steps li{counter-increment:s;position:relative;padding:16px 44px 16px 0;border-top:1px solid var(--line)}
-ol.steps li:first-child{border-top:0}
-ol.steps li::before{content:counter(s);position:absolute;right:0;top:16px;width:28px;height:28px;border:1px solid var(--brass);border-radius:50%;text-align:center;font-size:13px;line-height:27px;color:var(--brass)}
-ol.steps b{font-weight:600}
-ol.steps p{color:var(--mute);font-size:14.5px}
-.urgent{border:1px solid var(--now);padding:18px 20px;margin-bottom:28px}
-.urgent b{color:var(--now)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
-.chip{font:inherit;font-size:13.5px;background:none;border:1px solid var(--line);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer}
-.chip[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
-input.search{width:100%;font:inherit;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:12px 14px;margin-bottom:10px}
-details.layer{border-top:1px solid var(--line)}
-details.layer summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+ol.steps li{counter-increment:s;position:relative;padding:18px 46px 18px 0;border-top:1px solid var(--line)}
+ol.steps li::before{content:counter(s,arabic-indic);position:absolute;right:0;top:14px;font-family:Alyamama;font-size:26px;color:var(--cu)}
+ol.steps b{display:block;font-family:Alyamama;font-size:18px;margin-bottom:2px}
+ol.steps span{color:var(--mute);font-size:15.5px}
+.buy{border-top:1px solid var(--line)}
+.buy .r{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.buy .r span:last-child{color:var(--mute);white-space:nowrap;direction:ltr}
+.buy .t{font-family:Alyamama;font-size:20px;border-bottom:none;padding-top:18px}
+.buy .t span:last-child{color:var(--ink)}
+.note{color:var(--mute);font-size:14.5px;margin-top:16px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(4,38,42,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+#q{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:11px 14px;outline:none}
+#q:focus{border-color:var(--cu)}
+#q::placeholder{color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{font:inherit;font-size:14.5px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{color:var(--deep);background:var(--ink);border-color:var(--ink)}
+details.layer{border-bottom:1px solid var(--line)}
+details.layer summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:22px 0 14px}
 details.layer summary::-webkit-details-marker{display:none}
-.lt{font:600 20px/1.4 "Noto Naskh Arabic",serif}
-.lc{font-size:13px;color:var(--mute);white-space:nowrap}
-.why{color:var(--mute);font-size:14.5px;margin:-6px 0 14px}
-.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-top:1px dashed var(--line)}
-.item .n{font-weight:600;direction:ltr;text-align:right;unicode-bidi:plaintext}
-.item .p{font-size:13px;color:var(--mute);text-align:left;direction:ltr;unicode-bidi:plaintext}
-.item .u{grid-column:1/-1;color:var(--mute);font-size:14.5px}
-.tag{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:999px;border:1px solid;margin-inline-start:8px;vertical-align:2px;font-weight:500}
-.t-now{color:var(--now)} .t-next{color:var(--next)} .t-later{color:var(--later)} .t-have{color:var(--have)} .t-no{color:var(--no)}
-.kind{font-size:11.5px;color:var(--mute);margin-inline-start:6px}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-td,th{padding:12px 8px;border-top:1px solid var(--line);text-align:right;vertical-align:top}
-th{font-weight:500;color:var(--mute);font-size:13px}
-td.r{text-align:left;direction:ltr;white-space:nowrap}
-tfoot td{font-weight:600;color:var(--brass)}
-.avoid li{padding:12px 0;border-top:1px solid var(--line);list-style:none}
-.avoid b{color:var(--no);font-weight:600}
-footer{padding:40px 0 70px;color:var(--mute);font-size:13px}
+.lt{font-family:Alyamama;font-size:22px;font-weight:700}
+.lc{color:var(--mute);font-size:14px;white-space:nowrap}
+.why{color:var(--mute);font-size:15px;margin:-4px 0 10px;max-width:40em}
+.item{padding:14px 0 16px;border-top:1px solid var(--line)}
+.item .h{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.n{font-weight:700;font-size:17px;direction:auto}
+.meta{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.meta .new{color:var(--cu)}
+.p{font-size:14px;color:var(--mute);margin-top:2px}
+.u{font-size:15.5px;margin-top:6px}
+.c{font-size:15px;margin-top:4px;color:var(--mute)}
+.c::before{content:"لعملائك: ";color:var(--cu)}
 .hidden{display:none!important}
+footer{padding:40px 0 70px;color:var(--mute);font-size:14px}
+@media (max-width:640px){body{font-size:16px}.ceil{grid-template-columns:1fr}.ceil>div:nth-child(odd){padding-left:0}header{padding-top:44px}.nums{gap:26px}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <div class="kicker">داخلي · لفريق كُن فقط</div>
-  <h1>مفاتيح كُن</h1>
-  <p class="lead">كل أداة ومشروع مفتوح واشتراك وذكاء اصطناعي يفتح طاقة كُن الكاملة. مرتبة حسب أثرها على الربح والسرعة وجودة الشكل. القاعدة: لا نشتري أداة إلا إذا فتحت نتيجة نبيعها أو وفرت وقتا نحسه هذا الشهر.</p>
-  <p class="meta">الأسعار راجعناها في ٢٤ ديسمبر ٢٠٢٦ بالدولار وقد تتغير. ما كُتب عنده «تأكد» لم يثبت من صفحة الشركة نفسها. لم نشترك في أي شيء.</p>
-</header>
+<header><div class="wrap">
+<div class="mark">كُن</div>
+<h1>مفاتيح كُن</h1>
+<p class="lead">كل أداة ترفع جودة عملي وعمل فريقك ونتائج عملائك في رابط واحد. القائمة الأولى كاملة كما هي ومعها طبقات جديدة تكسر السقف الذي ظهر في أطلس</p>
+<div class="nums"><div><b id="nAll">—</b>أداة في القائمة</div><div><b id="nNew">—</b>جديدة اليوم</div><div><b id="nFree">—</b>مجانية أو مفتوحة</div></div>
+</div></header>
 
-<section class="wrap" id="first">
-  <h2>ابدأ من هنا</h2>
-  <p class="sub">أكبر قيمة موجودة عندك أصلا وغير مستخدمة. افتحها قبل أن تدفع ريالا جديدا.</p>
-  <div class="urgent"><b>عاجل قبل ٣١ ديسمبر ٢٠٢٦:</b> تسجيل «استرداد» من منشآت لاسترداد الرسوم الحكومية وحتى ٨٠٪ من المقابل المالي للعمالة يغلق بنهاية الشهر على estrdad.monshaat.gov.sa. سجل كُن التجاري صادر ٠١/٠٤/٢٠٢٦ فيدخل في نافذة ٢٠٢٤ إلى ٢٠٢٦. يحتاج فحص الأهلية الآن.</div>
-  <ol class="steps">
-    <li><b>Vercel Token Pass</b><p>اشتراكك الحالي ٥ دولارات شهريا ويعطي رصيدا شهريا يصل إلى ما يعادل ١٠٠ دولار من GLM 5.3 أو ٢٥ دولارا من Kimi K3 للنصوص فقط. لا يغطي Claude ولا الصور ولا الفيديو ولا يُرحَّل للشهر التالي. استُخدم منه أقل من ٢٪. أفضل استخدام: كل الأعمال النصية الكبيرة في الخلفية مثل تصنيف قوائم العملاء ومسودات الرسائل وقراءة الفجوات الأولى.</p></li>
-    <li><b>أكمل ربط Apollo و Clay و Notion بـ Claude</b><p>الثلاثة موجودة في حسابك لكن الربط لم يكتمل. بعد الربط أستطيع البحث عن صناع القرار وإثراء القوائم وكتابة الصفحات مباشرة بدون نسخ ولصق.</p></li>
-    <li><b>اربط Gmail و Google Calendar و Google Drive و Figma</b><p>غير مربوطة. بعدها أجهز الردود والمسودات والمواعيد وأقرأ ملفات العملاء وأحول التصاميم إلى كود.</p></li>
-    <li><b>اعتمادات مجانية لم تُطلب بعد</b><p>PostHog حتى ٥٠ ألف دولار (تستخدمه أصلا) · Oracle Startup حتى ٦٠ ألف (قبل فتح أي حساب مدفوع) · Cloudflare ١٠ آلاف · Microsoft حتى ٥ آلاف · Google ألفان · AWS حتى ٥ آلاف. التفاصيل في <a href="https://kon-credits.vercel.app">kon-credits</a>.</p></li>
-    <li><b>تأكد من خطة Supabase</b><p>آخر فحص في ٢٠ ديسمبر أظهر الخطة مجانية رغم الترقية. افحص الفوترة قبل أن تعتمد عليه للعملاء.</p></li>
-  </ol>
-</section>
+<section><div class="wrap">
+<h2>لماذا خرج أطلس بهذا الشكل</h2>
+<p class="sub">الفكرة سليمة. العيب كان في ستة سقوف عندي أنا لا عندك. كل سقف له مفتاح في هذه القائمة</p>
+<div class="ceil">
+<div><h3>بلا بطاقة رسوميات</h3><p>أعمل على حاسب سحابي بلا GPU فالإضاءة الواقعية والرندر كانا شبه مستحيلين</p><div class="k">RunPod بالساعة · fal.ai</div></div>
+<div><h3>بلا مادة حقيقية</h3><p>المباني صناديق والخامات ألوان رسمتها بالكود والمحيط أرض فارغة</p><div class="k">Megascans · Poly Haven · مدينة Google ثلاثية الأبعاد</div></div>
+<div><h3>بلا برامج احترافية</h3><p>كتبت كل شيء من الصفر بدل أن أعمل داخل Blender كما يعمل أي استوديو</p><div class="k">Blender MCP · Figma MCP</div></div>
+<div><h3>بلا فحص على جهازك</h3><p>فحصت في متصفح آلي بمقاس الجوال وأنت تقرأ على iPhone حقيقي</p><div class="k">Playwright MCP · BrowserStack</div></div>
+<div><h3>بلا مراجع ذوق</h3><p>التصميم بلا مرجع حقيقي يخرج بشكل الذكاء الاصطناعي الذي ترفضه</p><div class="k">Mobbin · Godly · Cosmos</div></div>
+<div><h3>وقتك في الكتابة</h3><p>أوامرك طويلة وصوتية وكل دقيقة تكتبها تتأخر بها النتيجة</p><div class="k">Wispr Flow</div></div>
+</div>
+</div></section>
 
-<section class="wrap" id="stack">
-  <h2>الحزمة الأساسية هذا الأسبوع</h2>
-  <p class="sub">أقل مجموعة تعطي كُن عقلا ومبيعات وصورة فاخرة. الباقي يُضاف عندما يدفع عميل.</p>
-  <table>
-    <thead><tr><th>الأداة</th><th>ما تفتحه</th><th>شهريا</th></tr></thead>
-    <tbody>
-      <tr><td>Claude Max 20x</td><td>العقل الرئيسي لكل الأعمال والأنظمة (غالبا عندك)</td><td class="r">$200</td></tr>
-      <tr><td>Google AI Ultra</td><td>Veo و Flow للأفلام السينمائية الحقيقية</td><td class="r">$100–250 تأكد</td></tr>
-      <tr><td>LinkedIn Sales Navigator Core</td><td>صناع القرار بالاسم والمنصب</td><td class="r">$119.99</td></tr>
-      <tr><td>Apollo Basic</td><td>أرقام وإيميلات للتحقق المتعدد</td><td class="r">$49</td></tr>
-      <tr><td>Google Places API</td><td>أرقام الشركات من الخرائط مباشرة</td><td class="r">مجاني حتى حد</td></tr>
-      <tr><td>ElevenLabs Creator</td><td>صوت كُن العربي ووكيل الاستقبال التجريبي</td><td class="r">$22</td></tr>
-      <tr><td>Figma Professional</td><td>نظام تصميم واحد لكل علامات كُن</td><td class="r">$16–20</td></tr>
-      <tr><td>WhatsApp Cloud API عبر Chatwoot</td><td>مكتب واتساب رسمي للفريق والعملاء</td><td class="r">بالرسالة</td></tr>
-    </tbody>
-    <tfoot><tr><td colspan="2">المجموع بدون Claude إن كان عندك</td><td class="r">≈ $310–460</td></tr></tfoot>
-  </table>
-  <p class="sub" style="margin-top:14px">أي ما بين ١٬٢٠٠ و١٬٨٠٠ ريال تقريبا. رسالة التسويق في واتساب السعودية حوالي ٠٫١٩ إلى ٠٫٢٢ ريال حسب مصادر غير رسمية وتأكد من جدول Meta.</p>
-</section>
+<section><div class="wrap">
+<h2>أطلس بالمفاتيح الجديدة</h2>
+<p class="sub">نفس الفكرة ونفس البيانات بمادة حقيقية وأدوات استوديو</p>
+<ol class="steps">
+<li><b>Blender يعمل بيدي على جهازك</b><span>تثبيت Blender MCP وتشغيله من Claude على جهازك. مجاني ويحتاج موافقتك مرة واحدة</span></li>
+<li><b>الحي الحقيقي حول المخطط</b><span>مدينة جدة من Google Photorealistic 3D Tiles تحيط بالمخطط داخل أطلس الحالي عبر 3DTilesRenderer</span></li>
+<li><b>فلل حقيقية بدل الصناديق</b><span>أصول Megascans وخامات وسماء Poly Haven ثم خبز الإضاءة على RunPod في ساعة أو ساعتين</span></li>
+<li><b>جولة داخل الوحدة</b><span>splat من World Labs أو من تصوير جوال لموقع حقيقي يعرضه Spark 2 بسرعة على الجوال</span></li>
+<li><b>فحص على iPhone ثم فيلم تسويق</b><span>لا يصلك رابط قبل فحصه على جهاز حقيقي. وفيلم إطلاق من Twinmotion مجانا</span></li>
+</ol>
+<p class="note">أول مشهد حقيقي يمكن عرضه عليك بعد يومين من تثبيت Blender MCP تقريبا. المدة الكاملة تتحدد بعد هذا المشهد</p>
+</div></section>
 
-<section class="wrap" id="all">
-  <h2>القائمة الكاملة</h2>
-  <p class="sub">١١ طبقة. اضغط على الطبقة لتفتحها. الوسم يقول متى: <span class="tag t-now">الآن</span><span class="tag t-next">خلال ٣٠ يوما</span><span class="tag t-later">عند أول عميل يحتاجها</span><span class="tag t-have">عندك</span></p>
-  <input class="search" id="q" placeholder="ابحث عن أداة أو حاجة مثل واتساب أو فيديو أو فواتير">
-  <div class="chips" id="chips">
-    <button class="chip" data-f="all" aria-pressed="true">الكل</button>
-    <button class="chip" data-f="now" aria-pressed="false">الآن</button>
-    <button class="chip" data-f="next" aria-pressed="false">٣٠ يوما</button>
-    <button class="chip" data-f="later" aria-pressed="false">لاحقا</button>
-    <button class="chip" data-f="have" aria-pressed="false">عندك</button>
-    <button class="chip" data-k="oss" aria-pressed="false">مفتوح المصدر فقط</button>
-  </div>
-  <div id="layers"></div>
-</section>
+<section><div class="wrap">
+<h2>ابدأ بهذا الأسبوع</h2>
+<p class="sub">الإضافات الجديدة فقط. أساس الأسبوع الأول من القائمة الأولى يبقى كما هو</p>
+<div class="buy">
+<div class="r"><span>Blender MCP · Twinmotion · Megascans · Poly Haven · Playwright · Spark 2</span><span>$0</span></div>
+<div class="r"><span>RunPod رصيد أول للرندر</span><span><bdi>$25</bdi> · بالاستخدام</span></div>
+<div class="r"><span>Mobbin</span><span>≈$10–20</span></div>
+<div class="r"><span>Wispr Flow بعد تجربة العربية في المجاني</span><span>≈$12–15</span></div>
+<div class="r"><span>Firecrawl Hobby</span><span>$16–19</span></div>
+<div class="r"><span>Google 3D Tiles</span><span>بالجلسة · تأكد</span></div>
+<div class="r t"><span>الإضافة الشهرية</span><span><bdi>≈$38–54</bdi> والرندر بالاستخدام</span></div>
+</div>
+<p class="note">الأسعار من مصادر منشورة بين مارس وديسمبر ٢٠٢٦ وأغلبها من مواقع مقارنة لا من صفحات الشركات. تُراجع صفحة السعر قبل الدفع. لم يُشترَ شيء</p>
+</div></section>
 
-<section class="wrap" id="avoid">
-  <h2>لا تدفع فيها</h2>
-  <p class="sub">مال يضيع أو خطر على الحسابات أو تكرار لما عندك.</p>
-  <ul class="avoid">
-    <li><b>ثلاث اشتراكات ذكاء بـ٢٠٠ دولار معا.</b> Claude Max للعقل و Google AI Ultra للفيديو يكفيان. ChatGPT Pro و Perplexity Max تكرار في هذه المرحلة.</li>
-    <li><b>بوابات واتساب غير رسمية.</b> رخيصة لكن الرقم يُحظر وتضيع المحادثات. الطريق الوحيد هو WhatsApp Cloud API الرسمي.</li>
-    <li><b>Profound للظهور في ChatGPT.</b> متوسط عقوده حوالي ٣٥ ألف دولار سنويا. Peec AI أو Otterly يعطيان نفس القياس بجزء من السعر.</li>
-    <li><b>صور مولدة لطباعة العملاء.</b> رُفضت من قبل لأنها غير واقعية. للطباعة والبروفايلات: تصوير حقيقي أو مرخص.</li>
-    <li><b>إرسال جماعي لأرقام الجوال الشخصية.</b> نظام حماية البيانات الشخصية يقيده. التواصل البارد يكون فرديا وموثقا.</li>
-    <li><b>CRM مدفوع ثالث.</b> عندك CRM كُن على Supabase. لا HubSpot مدفوع حتى يكبر الفريق فوق ١٠ مستخدمين.</li>
-    <li><b>Clay قبل اختبار Apollo.</b> Clay قوي لكنه يبدأ من ١٨٥ دولارا. اختبر دقة Apollo على ٥٠ صانع قرار سعودي أولا.</li>
-  </ul>
-</section>
+<div class="bar"><div class="wrap">
+<input id="q" type="search" placeholder="ابحث باسم أداة أو حاجة مثل رندر أو واتساب" aria-label="بحث">
+<div class="chips" id="chips">
+<button class="chip" data-f="all" aria-pressed="true">الكل</button>
+<button class="chip" data-f="new" aria-pressed="false">الجديد</button>
+<button class="chip" data-f="have" aria-pressed="false">عندك</button>
+<button class="chip" data-f="now" aria-pressed="false">الآن</button>
+<button class="chip" data-f="next" aria-pressed="false">خلال ٣٠ يوما</button>
+<button class="chip" data-f="later" aria-pressed="false">لاحقا</button>
+<button class="chip" data-k="1" aria-pressed="false">مجاني ومفتوح</button>
+</div></div></div>
+<main class="wrap" id="layers"></main>
 
-<section class="wrap" id="sell">
-  <h2>كيف تتحول الأدوات إلى دخل</h2>
-  <p class="sub">كل أداة هنا يجب أن تظهر في نتيجة يدفع عليها عميل.</p>
-  <div class="grid3">
-    <div class="cell"><span class="num">١</span><b>موظف استقبال صوتي عربي</b><span>ElevenLabs أو Retell مع رقم سعودي. للعيادات والمحامين وتأجير السيارات. يرد في كل ساعة ويحجز.</span></div>
-    <div class="cell"><span class="num">٢</span><b>ظهور في إجابات الذكاء</b><span>Peec AI يقيس هل يذكر ChatGPT وGemini العميل. نبيع التحسين ونثبته بالأرقام.</span></div>
-    <div class="cell"><span class="num">٣</span><b>مكتب واتساب للعميل</b><span>Chatwoot مع Cloud API ووكيل ذكي. يقيس سرعة الرد وهي أول فجوة نجدها عند معظم العملاء.</span></div>
-    <div class="cell"><span class="num">٤</span><b>فيلم إطلاق سينمائي</b><span>Veo و Higgsfield مع تصوير حقيقي للمنتج. فيلم وليس حركة جرافيك.</span></div>
-    <div class="cell"><span class="num">٥</span><b>جولة ثلاثية الأبعاد حقيقية</b><span>تصوير Gaussian Splat بالجوال يتحول لجولة داخل موقع المطور. يكمل «مُجسِّم كُن» و«أطلس».</span></div>
-    <div class="cell"><span class="num">٦</span><b>تشغيل الفواتير والزكاة</b><span>Qoyod أو ERPNext مع ksa_compliance. نظام القطاع يربط بفاتورة إلكترونية متوافقة.</span></div>
-  </div>
-</section>
-
-<footer class="wrap">
-  مفاتيح كُن · نسخة ١ · ٢٤ ديسمبر ٢٠٢٦ · أُعدت من بحث مباشر ومن ملاحظات المشروع. لم يُشترَ أي اشتراك ولم يُرسَل شيء لأي جهة.
-</footer>
-
+<footer><div class="wrap">
+الإصدار الثاني ٢٦ ديسمبر ٢٠٢٦ · القائمة الأولى من ٢٤ ديسمبر محفوظة كاملة داخلها · صفحة داخلية لا تظهر في محركات البحث
+</div></footer>
 <script>
+// new layers and items, v2 2026-12-26: [layer,name,status,price,kind,unlock,forClients]
+const NL=[
+{id:"gpu",t:"القوة الحاسوبية",w:"أعمل على حاسب سحابي بلا بطاقة رسوميات. لذلك كان الرندر الواقعي بطيئا أو مستحيلا. هذه الطبقة تفتح بطاقة رسوميات بالساعة وتطفئها بعد العمل"},
+{id:"real",t:"الواقعية ثلاثية الأبعاد",w:"أطلس كان صناديق وألوانا مرسومة بالكود. الواقعية تأتي من مادة حقيقية: مدينة حقيقية وخامات ممسوحة وسماء حقيقية"},
+{id:"hands",t:"يدي داخل البرامج الاحترافية",w:"بدل أن أكتب كل شيء من الصفر أعمل داخل Blender و Figma على جهازك وأرى النتيجة بعيني"},
+{id:"eyes",t:"عيني على الجوال الحقيقي",w:"كل شيء فحصته كان في متصفح آلي. أنت تقرأ على iPhone. هذه الطبقة تجعلني أرى ما تراه قبل أن أرسل لك"},
+{id:"taste",t:"الذوق والمراجع",w:"التصميم بلا مرجع حقيقي يخرج بشكل الذكاء الاصطناعي. كل واجهة تبدأ من مرجع ناجح ثم نتجاوزه"},
+{id:"media",t:"أحدث نماذج الصورة والفيديو",w:"الترتيب يتغير كل شهر. نختبر على نفس المشهد ونختار ولا نعتمد على اسم واحد"},
+{id:"reach",t:"البحث والبيانات",w:"قراءة مواقع كاملة وبحث بالمعنى لا بالكلمة. يرفع دقة القوائم والدراسات"},
+{id:"you",t:"وقتك أنت",w:"أغلب أوامرك صوتية وطويلة. كل دقيقة توفرها عليك تتحول لعمل أكثر"}
+];
+const N=[
+["gpu","RunPod","now","للساعة · RTX 4090 ≈$0.74–0.89 · H100 ≈$2.9–4","paid","رندر Blender Cycles وخبز الإضاءة وتدريب splats في دقائق. تدفع بالثانية وتطفئه","صور وأفلام عقار بجودة استوديو خلال يوم لا أسبوع"],
+["gpu","Modal","next","$30 رصيد شهري مجاني ثم بالثانية","paid","يشغل نماذج مفتوحة مثل TRELLIS و Whisper كخدمة داخل أنظمة كُن بلا خادم دائم","أدوات ذكاء داخل نظام العميل تكلفتها بقدر استخدامه"],
+["gpu","fal.ai","now","بالصورة أو بالثانية","ai","باب واحد لأحدث نماذج الصورة والفيديو والـ 3D عبر API فأولدها داخل العمل نفسه","مواد إعلانية تُصنع وتُعدل في نفس الجلسة"],
+["gpu","جهاز رندر Windows بكرت RTX","later","يُسعّر عند الحاجة","paid","إذا صار الرندر يوميا يصبح الشراء أرخص من الاستئجار. شرط لـ D5 Render","استوديو رندر داخلي يُباع بالساعة للمطورين"],
+
+["real","Google Photorealistic 3D Tiles","now","بالجلسة · تأكد من صفحة Google","paid","جدة الحقيقية بمبانيها وشوارعها ثلاثية الأبعاد حول مخطط أطلس بدل أرض فارغة","المشتري يرى قطعته داخل حيها الحقيقي وما حولها"],
+["real","3DTilesRendererJS / CesiumJS","now","مجاني","oss","المحرك الذي يعرض هذه المدينة داخل three.js الحالي لأطلس بلا إعادة بناء","نفس الميزة داخل موقع المطور نفسه"],
+["real","Fab · Quixel Megascans","now","مجاني منذ نوفمبر ٢٠٢٦","free","أكثر من ٢٣ ألف أصل ممسوح من الواقع: حجر وخشب ونخيل وأثاث. ينهي شكل الصناديق","فلل ومجالس وواجهات تشبه الصور الحقيقية"],
+["real","Poly Haven","now","مجاني CC0","oss","سماء HDRI وخامات حقيقية. الإضاءة الواقعية تبدأ من السماء","نهار ومساء حقيقي لكل مشروع"],
+["real","World Labs Marble","next","$20–95 شهريا · التجاري من $35","ai","عالم ثلاثي الأبعاد كامل من صورة أو وصف ويُصدَّر splat و mesh. للداخل والمجالس","جولة داخل الوحدة قبل بنائها من صورة واحدة"],
+["real","Spark 2","now","مجاني","oss","يعرض splats داخل three.js بسرعة على الجوال","تصوير مشروع حقيقي بالجوال وعرضه كما هو"],
+["real","Twinmotion","now","مجاني تحت مليون دولار إيراد","free","أفلام ومعاينات عقارية واقعية على Mac و Windows بلا تكلفة الآن","فيلم إطلاق المشروع بدل صور ثابتة"],
+["real","D5 Render Pro","later","$38 شهريا · Windows فقط","paid","أعلى واقعية معمارية بسرعة. يحتاج جهاز Windows بكرت RTX","صور تسويق بمستوى مكاتب الرندر العالمية"],
+["real","Unreal Engine 5 + Pixel Streaming","later","مجاني تحت مليون دولار","free","جولة سينمائية تفاعلية تُبث للجوال من خادم GPU. للمشاريع الكبرى فقط","صالة عرض افتراضية لمشروع ضخم"],
+["real","TRELLIS / Hunyuan3D","next","مجاني · يعمل على RunPod","oss","صورة أثاث أو منتج تصبح نموذجا ثلاثي الأبعاد","كتالوج منتجات ثلاثي الأبعاد للتاجر من صوره"],
+
+["hands","Blender MCP","now","مجاني","oss","أعمل داخل Blender على جهازك: أبني المشهد وأضع الخامات والإضاءة وأرندر وأرى لقطة الشاشة. يسحب من Poly Haven و Sketchfab مباشرة. أكبر مفتاح للواقعية","كل صورة وفيلم 3D يمر على برنامج احترافي لا على كود مرتجل"],
+["hands","Figma MCP الرسمي","now","ضمن مقعد Figma الكامل","paid","أقرأ التصميم وأكتب عليه. نصمم أولا ونراجع ثم أبني كودا مطابقا بدل التخمين","العميل يوافق على الشكل قبل البناء فتقل جولات التعديل"],
+["hands","21st.dev Magic","next","تأكد","ai","مكونات واجهات احترافية جاهزة أستدعيها بدل اختراعها","واجهات أنظمة القطاعات بمستوى منتجات عالمية"],
+["hands","Claude على جهازك (Remote Control)","have","عندك","paid","أشغل برامجك المحلية مثل Blender و Twinmotion والأوامر التي لا تعمل في السحابة","—"],
+
+["eyes","Playwright MCP / Chrome DevTools MCP","now","مجاني","oss","أفتح الصفحة وأضغط وأقيس السرعة وأصور كل مقاس قبل أن أرسل لك","لا يصل للعميل رابط فيه زر لا يعمل"],
+["eyes","BrowserStack (iPhone حقيقي)","next","تأكد","paid","فحص على iPhone حقيقي في Safari. أطلس لم يُفحص هكذا","كل نظام يُسلَّم مفحوصا على أجهزة العملاء الفعلية"],
+["eyes","PageSpeed Insights + Lighthouse","now","مجاني","free","رقم سرعة لكل صفحة قبل التسليم","تقرير سرعة قبل وبعد يُثبت القيمة"],
+
+["taste","Mobbin","now","≈$10–20 شهريا · تأكد","paid","مئات الآلاف من شاشات تطبيقات حقيقية ناجحة. كل واجهة تبدأ من مرجع لا من خيال","تجربة استخدام مألوفة للعميل من أول ضغطة"],
+["taste","Godly + Awwwards + Land-book","now","مجاني","free","مراجع مواقع فاخرة حية للحركة والتكوين","مواقع تُقارن بالأفضل عالميا لا محليا"],
+["taste","Cosmos / Are.na","now","مجاني","free","لوحة مزاج مشتركة بينك وبيني قبل أي تصميم. توفر جولات الرفض","العميل يختار الإحساس قبل أن ندفع وقتا في التصميم"],
+["taste","Magnific / Topaz","next","تأكد","ai","تكبير وتحسين الصور والفيديو إلى 4K للطباعة والإعلان","صور العميل القديمة تصبح صالحة للطباعة"],
+
+["media","GPT Image 2.5 / Nano Banana Pro","now","بالصورة عبر Higgsfield أو fal","ai","في أعلى ترتيبات الواقعية لشهر ديسمبر ٢٠٢٦. للمزاج والإعلان لا لصور العميل الحقيقية","حملات بصرية بلا يوم تصوير"],
+["media","Veo 3.1 / Kling / Seedance","now","عبر Google Ultra أو Higgsfield","ai","أفلام إعلانية بصوت مدمج وثبات الشخصيات. نختبر الثلاثة على نفس المشهد","إعلان سينمائي حقيقي لا رسوم متحركة"],
+
+["reach","Firecrawl","now","$16–19 ثم $83–99 شهريا","paid","يقرأ مواقع كاملة ويحولها لبيانات نظيفة. يسرع قوائم العملاء ودراسات الفجوات","قراءة فجوات العميل مبنية على موقعه كاملا"],
+["reach","Exa","next","≈$7 لكل ألف بحث","ai","بحث بالمعنى: كل مطوري جدة الذين أطلقوا مشروعا هذا الشهر","فرص في وقتها قبل المنافس"],
+["reach","Bright Data","have","مثبت · بالاستخدام","paid","جمع من الخرائط ولينكدإن والمواقع المحمية للقوائم الكبيرة","قوائم أكبر بأرقام مؤكدة من أكثر من مصدر"],
+["reach","Apify","later","بالاستخدام","paid","جامعات بيانات جاهزة للخرائط وإنستغرام وتيك توك","رصد منافسي العميل أسبوعيا"],
+
+["you","Wispr Flow","now","≈$12–15 شهريا · تأكد دعم العربية","ai","تتكلم فيصير كلامك نصا مرتبا في أي تطبيق. أوامرك الطويلة تصلني أوضح وأسرع","—"],
+];
 const L=[
 {id:"ai",t:"العقل: نماذج الذكاء",w:"التفكير والكتابة والبحث والكود. نموذج واحد رئيسي وواحد للفيديو وبوابة تجمع الباقي."},
 {id:"lead",t:"العملاء وصناع القرار",w:"أرقام صحيحة من أكثر من مصدر. هذه الطبقة تحل مشكلة الأرقام الخاطئة."},
@@ -164,7 +202,6 @@ const L=[
 {id:"infra",t:"البنية والأمان",w:"استضافة داخل المملكة وكلمات مرور وحماية."},
 {id:"ksa",t:"مصادر سعودية رسمية",w:"بيانات مجانية لا يملكها المنافس لأنه لا يبحث فيها."}
 ];
-// v: now next later have | k: paid oss ai free
 const I=[
 ["ai","Claude Max 20x","have","$200/mo","paid","العقل الرئيسي لكُن: أبحاث ومواقع وأنظمة وعقود. الخطة ٥x بـ١٠٠ دولار تكفي إن قل الاستخدام"],
 ["ai","Vercel AI Gateway + Token Pass","have","$5/mo → $20 Plus","paid","مفتاح واحد لكل النماذج. Token Pass يغطي النصوص المفتوحة GLM و Kimi و DeepSeek فقط. الصور والفيديو و Claude تحتاج رصيدا عاديا"],
@@ -253,23 +290,22 @@ const I=[
 ["ksa","المركز السعودي للأعمال","now","مجاني","free","التحقق من السجلات قبل أي شراكة. جزء من «حصانة كُن»"],
 ["ksa","البوابة الوطنية للبيانات المفتوحة","next","مجاني","free","أرقام القطاعات والمدن لدراسات الجدوى"]
 ];
-const V={now:"الآن",next:"٣٠ يوما",later:"لاحقا",have:"عندك"};
-const K={oss:"مفتوح المصدر",ai:"ذكاء",paid:"مدفوع",free:"مجاني"};
+const V={now:"الآن",next:"خلال ٣٠ يوما",later:"لاحقا",have:"عندك"};
+const LAY=NL.concat(L);
+const ALL=N.map(x=>({l:x[0],n:x[1],v:x[2],p:x[3],k:x[4],u:x[5],c:x[6]&&x[6]!=="—"?x[6]:"",nw:1})).concat(I.map(x=>({l:x[0],n:x[1],v:x[2],p:x[3],k:x[4],u:x[5],c:"",nw:0})));
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+document.getElementById('nAll').textContent=ALL.length.toLocaleString('ar-SA');
+document.getElementById('nNew').textContent=N.length.toLocaleString('ar-SA');
+document.getElementById('nFree').textContent=ALL.filter(x=>x.k==='oss'||x.k==='free').length.toLocaleString('ar-SA');
 const box=document.getElementById('layers');
-L.forEach((l,i)=>{const d=document.createElement('details');d.className='layer';d.dataset.l=l.id;if(i<2)d.open=true;
- const s=document.createElement('summary');const a=document.createElement('span');a.className='lt';a.textContent=l.t;const c=document.createElement('span');c.className='lc';s.append(a,c);d.append(s);
- const w=document.createElement('p');w.className='why';w.textContent=l.w;d.append(w);
- I.filter(x=>x[0]===l.id).forEach(x=>{const r=document.createElement('div');r.className='item';r.dataset.v=x[2];r.dataset.k=x[4];r.dataset.s=(x[1]+' '+x[5]).toLowerCase();
-  const n=document.createElement('div');n.className='n';n.textContent=x[1];
-  const t=document.createElement('span');t.className='tag t-'+x[2];t.textContent=V[x[2]];
-  const kd=document.createElement('span');kd.className='kind';kd.textContent=K[x[4]];
-  const h=document.createElement('div');h.append(n);const meta=document.createElement('div');meta.append(t,kd);h.append(meta);
-  const p=document.createElement('div');p.className='p';p.textContent=x[3];
-  const u=document.createElement('div');u.className='u';u.textContent=x[5];
-  r.append(h,p,u);d.append(r);});
+LAY.forEach((l,i)=>{const d=el('details','layer');d.dataset.l=l.id;if(i<3)d.open=true;
+ const s=el('summary');s.append(el('span','lt',l.t),el('span','lc'));d.append(s,el('p','why',l.w));
+ ALL.filter(x=>x.l===l.id).forEach(x=>{const r=el('div','item');r.dataset.v=x.v;r.dataset.k=x.k;r.dataset.nw=x.nw;r.dataset.s=(x.n+' '+x.u+' '+x.c+' '+l.t).toLowerCase();
+  const h=el('div','h');h.append(el('div','n',x.n));const m=el('div','meta');if(x.nw)m.append(el('span','new','جديد · '));m.append(document.createTextNode(V[x.v]));h.append(m);
+  const pp=el('div','p');x.p.split(' · ').forEach((t,j)=>{if(j)pp.append(document.createTextNode(' · '));pp.append(el('bdi',null,t))});r.append(h,pp,el('div','u',x.u));if(x.c)r.append(el('div','c',x.c));d.append(r);});
  box.append(d);});
 let fv='all',fk=false,q='';
-function apply(){document.querySelectorAll('details.layer').forEach(d=>{let n=0;d.querySelectorAll('.item').forEach(r=>{const ok=(fv==='all'||r.dataset.v===fv)&&(!fk||r.dataset.k==='oss')&&(!q||r.dataset.s.includes(q));r.classList.toggle('hidden',!ok);if(ok)n++});d.querySelector('.lc').textContent=n+' أداة';d.classList.toggle('hidden',n===0);if((q||fv!=='all'||fk)&&n)d.open=true;});}
+function apply(){document.querySelectorAll('details.layer').forEach(d=>{let n=0;d.querySelectorAll('.item').forEach(r=>{const ok=(fv==='all'||(fv==='new'?r.dataset.nw==='1':r.dataset.v===fv))&&(!fk||r.dataset.k==='oss'||r.dataset.k==='free')&&(!q||r.dataset.s.includes(q));r.classList.toggle('hidden',!ok);if(ok)n++});d.querySelector('.lc').textContent=n.toLocaleString('ar-SA')+' أداة';d.classList.toggle('hidden',n===0);if((q||fv!=='all'||fk)&&n)d.open=true;});}
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
  if(b.dataset.k){fk=!fk;b.setAttribute('aria-pressed',fk)}else{fv=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===b))}apply();});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();apply();});
