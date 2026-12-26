@@ -3,7 +3,7 @@
 // in the book. The browser also keeps a local fallback, so a slow or failed call never leaves the reader empty.
 import { generateText } from 'ai';
 
-const MODELS = (process.env.BOOK_MODELS || 'anthropic/claude-haiku-5.5,google/gemini-3.5-flash').split(',');
+const MODELS = (process.env.BOOK_MODELS || 'anthropic/claude-haiku-5.5,anthropic/claude-sonnet-5.6,anthropic/claude-opus-5.5,google/gemini-3.5-flash,openai/gpt-5.4-mini').split(',');
 const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 const hits = new Map(); // light per-instance rate limit
 function limited(ip) {
@@ -14,14 +14,14 @@ function limited(ip) {
 }
 
 async function run(system, prompt, maxOutputTokens) {
-  let last = null;
+  const errs = [];
   for (const model of MODELS) {
     try {
       const { text } = await generateText({ model: model.trim(), system, prompt, temperature: 0.3, maxOutputTokens, abortSignal: AbortSignal.timeout(28000) });
       if (text && text.trim()) return { text: text.trim(), model };
-    } catch (e) { last = String(e && e.message || e).slice(0, 200); }
+    } catch (e) { errs.push(model.trim() + ': ' + String(e && e.message || e).slice(0, 90)); }
   }
-  throw new Error(last || 'no model');
+  throw new Error(errs.join(' | ') || 'no model');
 }
 
 export default async function handler(req, res) {
@@ -67,6 +67,6 @@ After the answer, on the last line, write CITES: followed by the ids of the pass
     const answer = text.replace(/\n?CITES:.*$/m, '').trim();
     return res.status(200).json({ ok: true, model, ms: Date.now() - t0, answer, cites });
   } catch (e) {
-    return res.status(200).json({ ok: false, error: String(e && e.message || e).slice(0, 200), ms: Date.now() - t0 });
+    return res.status(200).json({ ok: false, error: String(e && e.message || e).slice(0, 700), ms: Date.now() - t0 });
   }
 }
