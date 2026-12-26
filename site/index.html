@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3d3a">
+<title>مكتب الاستقدام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#0f3d3a;--acc:#a8512b;--paper:#f4f2ee;--ink:#141a19;--mute:#57625f;--faint:#8b9492;--line:#e2ded6;--card:#fff;--red:#b42318;--ok:#1f6f4a;--w:1160px;--pad:clamp(18px,5vw,56px);--e:cubic-bezier(.2,.7,.15,1)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--paper)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+a{color:inherit}.ic{flex:none;display:block}
+.num{font-variant-numeric:tabular-nums}
+.disp{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--brand) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.lock{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
+.lock .m{width:34px;height:34px;border-radius:9px;border:1px solid rgb(255 255 255 / .3);display:grid;place-items:center;font-size:16px}
+.bar nav{display:flex;gap:24px;font-size:15px;margin-inline-start:auto;opacity:.85}
+.bar nav a{text-decoration:none}.bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:12px;border:1px solid rgb(0 0 0 / .14);background:var(--card);font-weight:500;font-size:16px;text-decoration:none;transition:transform .1s,filter .2s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.p:hover{filter:brightness(1.15)}
+.btn.l{background:#fff;color:var(--brand);border-color:#fff}
+.btn.o{background:transparent;color:#fff;border-color:rgb(255 255 255 / .35)}.btn.o:hover{background:rgb(255 255 255 / .08)}
+.btn.s{min-height:40px;padding:0 15px;font-size:14.5px;border-radius:10px}
+.bar .btn{min-height:40px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* opening: the active record faces the collection */
+.open{background:var(--brand);color:#fff;padding:clamp(48px,9vh,96px) 0 clamp(56px,9vh,100px);overflow:hidden}
+.open .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,6vw,80px);align-items:center}
+.open h1{font-family:"Readex Pro",sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.open p.l{font-size:clamp(17px,1.5vw,19px);opacity:.82;margin-top:18px;max-width:38ch}
+.open .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.open .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px;font-size:14px;opacity:.78}
+.open .facts b{display:block;font-size:22px;font-weight:500;opacity:1;font-variant-numeric:tabular-nums}
+.field{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center}
+.rec{background:#fff;color:var(--ink);border-radius:18px;padding:20px;box-shadow:0 40px 80px -40px rgb(0 0 0 / .6)}
+.rec .ph{aspect-ratio:4/3;border-radius:12px;background:linear-gradient(160deg,#1c2725,#0c1211);display:grid;place-items:center;color:#d9d4ca;position:relative;overflow:hidden}
+.rec .ph .ini{font-family:"Readex Pro",sans-serif;font-size:56px;font-weight:300;opacity:.85}
+.rec .ph .pl{position:absolute;bottom:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;font-size:12.5px;background:rgb(0 0 0 / .45);padding:4px 10px;border-radius:20px}
+.rec h3{font-size:19px;font-weight:600;margin-top:14px}
+.rec .sub{font-size:14px;color:var(--mute)}
+.rec .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12.5px;padding:3px 10px;border-radius:20px;background:#efede8;color:var(--mute)}
+.tag.b{background:color-mix(in srgb,var(--brand) 9%,#fff);color:var(--brand)}
+.near{display:grid;gap:8px}
+.near .nh{font-size:13px;opacity:.65;margin-bottom:2px}
+.nr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:start;color:#fff;padding:12px 14px;border-radius:14px;border:1px solid rgb(255 255 255 / .16);background:rgb(255 255 255 / .05);transition:background .25s,border-color .25s}
+.nr:hover{background:rgb(255 255 255 / .1);border-color:rgb(255 255 255 / .3)}
+.nr .av{grid-row:span 2;width:38px;height:38px;border-radius:11px;background:rgb(255 255 255 / .1);display:grid;place-items:center;font-family:"Readex Pro",sans-serif}
+.nr b{font-weight:500;font-size:15px;display:block}
+.nr small{display:block;font-size:12.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr em{grid-column:2;font-style:normal;font-size:12.5px;color:#e8c9a8}
+/* sections */
+section.s{padding:clamp(70px,11vh,120px) 0 0}
+.s h2{font-family:"Readex Pro",sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.3;max-width:24ch;text-wrap:balance}
+.s .lede{color:var(--mute);font-size:18px;max-width:56ch;margin-top:12px}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.steps5 div{padding:22px 18px 0 0;border-inline-start:1px solid var(--line);padding-inline-start:18px}
+.steps5 div:first-child{border-inline-start:0;padding-inline-start:0}
+.steps5 b{display:block;font-size:17px;font-weight:600}
+.steps5 em{font-style:normal;color:var(--acc);font-size:14px;font-variant-numeric:tabular-nums}
+.steps5 p{font-size:14.5px;color:var(--mute);margin-top:4px}
+.cvgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.cv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:start;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .3s var(--e)}
+.cv:hover{border-color:color-mix(in srgb,var(--brand) 40%,#fff);transform:translateY(-2px)}
+.cv .hd{display:flex;gap:12px;align-items:center}
+.cv .av{width:52px;height:52px;border-radius:14px;background:linear-gradient(160deg,#1c2725,#0c1211);color:#e5e0d6;display:grid;place-items:center;font-family:"Readex Pro",sans-serif;font-size:22px;flex:none}
+.cv b{font-size:16.5px;font-weight:600;display:block}
+.cv .sub{font-size:13.5px;color:var(--mute)}
+.cv .why{font-size:13.5px;color:var(--ink)}
+.cv .fit{margin-inline-start:auto;font-size:13px;color:var(--brand);font-weight:600;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{min-height:40px;padding:0 15px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14.5px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.price{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;margin-top:34px;align-items:start}
+.ptbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.ptbl th{font-weight:500;color:var(--mute);font-size:13.5px;text-align:start;padding:10px 8px;border-bottom:1px solid #d4cfc5}
+.ptbl td{padding:12px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ptbl tr[aria-selected="true"] td{background:color-mix(in srgb,var(--brand) 6%,#fff)}
+.ptbl tr{cursor:pointer}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.calc .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.calc .row:last-child{border:0}
+.calc .tot{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.inc{margin-top:16px;font-size:14.5px;color:var(--mute)}
+.inc li{margin-inline-start:18px}
+.track{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:34px;align-items:start}
+.tl{list-style:none;position:relative}
+.tl li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;padding:10px 0}
+.tl li i{width:12px;height:12px;border-radius:50%;margin-top:8px;border:1.5px solid #c9c3b8;background:var(--paper);position:relative;z-index:1}
+.tl li.on i{background:var(--brand);border-color:var(--brand)}
+.tl li.cur i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 18%,transparent)}
+.tl li b{font-weight:500}
+.tl li small{display:block;color:var(--mute);font-size:13.5px}
+.tl li span.d{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.tl li.off{opacity:.5}
+.clock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.clock .bar90{height:10px;border-radius:5px;background:#ebe7e0;overflow:hidden;margin:14px 0 8px}
+.clock .bar90 i{display:block;height:100%;background:var(--brand);border-radius:5px}
+.after{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:34px}
+.after div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.after em{font-style:normal;color:var(--acc);font-size:13px;font-weight:600}
+.after b{display:block;font-weight:600;margin-top:2px}
+.after p{font-size:14px;color:var(--mute);margin-top:4px}
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 50px;margin-top:30px}
+.guide div{padding:20px 0;border-top:1px solid var(--line)}
+.guide b{font-weight:600;display:block}
+.guide p{color:var(--mute);font-size:15.5px;margin-top:4px}
+.promise{background:var(--brand);color:#fff;border-radius:22px;padding:clamp(28px,5vw,56px);margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.promise h2{color:#fff}
+.promise ol{list-style:none;display:grid;gap:14px}
+.promise li{padding-bottom:14px;border-bottom:1px solid rgb(255 255 255 / .15);font-size:16px}
+.promise li b{display:block;font-weight:600}
+.promise li span{opacity:.75;font-size:15px}
+.faq{margin-top:30px;max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq summary{font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--mute);margin-top:8px;font-size:16px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:30px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.inp{height:48px;border:1px solid #d4cfc5;border-radius:12px;background:#fff;padding:0 14px;font-size:16px;color:var(--ink);width:100%}
+textarea.inp{height:auto;min-height:100px;padding:12px 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+footer{margin-top:clamp(80px,12vh,130px);background:#0c1514;color:#c7cfcc;padding:44px 0 50px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer b{color:#fff;font-weight:500}
+/* pages */
+.page{padding:40px 0 0}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;color:var(--mute);text-decoration:none;margin-bottom:20px}
+.cvpage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.vid{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(160deg,#1c2725,#0c1211);display:grid;place-items:center;color:#d9d4ca;text-align:center;padding:20px}
+.vid .ini{font-family:"Readex Pro",sans-serif;font-size:96px;font-weight:300;line-height:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15.5px;margin-top:18px}
+.kv dt{color:var(--mute)}
+.quiz{max-width:720px}
+.quiz .q{padding:22px 0;border-top:1px solid var(--line)}
+.quiz .q b{display:block;font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.ok{color:var(--ok)}
+.pill{display:inline-flex;font-size:12.5px;padding:2px 10px;border-radius:20px;background:#efede8;color:var(--mute)}
+.pill.r{background:#fdf0ee;color:var(--red)}.pill.o{background:#ecf6f0;color:var(--ok)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:90}
+.toast.on{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--e),transform .8s var(--e)}
+.rv.in{opacity:1;transform:none}
+.demo{position:fixed;bottom:12px;inset-inline-start:12px;z-index:40;font-size:12px;background:rgb(20 26 25 / .8);color:#fff;padding:5px 10px;border-radius:20px}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media (max-width:900px){
+  .bar nav{display:none}
+  .open .wrap,.price,.track,.promise,.contact,.cvpage{grid-template-columns:1fr}
+  .field{grid-template-columns:1fr}
+  .steps5{grid-template-columns:1fr}.steps5 div{border-inline-start:0;padding:16px 0;border-bottom:1px solid var(--line)}
+  .cvgrid{grid-template-columns:1fr}
+  .after{grid-template-columns:1fr 1fr}
+  .guide{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+}
+@media (min-width:600px) and (max-width:900px){.cvgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>/* وِفاق كُن · sector config + tenants. All tenant data is demo data. */
+window.SECTOR = {
+  name: 'وِفاق', full: 'وِفاق كُن', en: 'Wifaq KON',
+  // Rules the office works under. Figures from HRSD/Musaned press; the office confirms current values in Musaned.
+  rules: {
+    maxDays: 90,        // longest recruitment period from payment (Musaned contract)
+    extDays: 30,        // one extension when the office is late
+    probation: 90,      // trial period
+    hotline: '920002866'
+  },
+  // [code, name, flag colour, cap SAR excl VAT (published cap, verify), typical days, languages]
+  countries: {
+    PH: { n: 'الفلبين', cap: 14700, days: 55, lang: ['الإنجليزية', 'التاغالوغية'], wl: 'tl' },
+    LK: { n: 'سريلانكا', cap: 13800, days: 60, lang: ['السنهالية', 'الإنجليزية'], wl: 'en' },
+    BD: { n: 'بنغلاديش', cap: 11750, days: 50, lang: ['البنغالية'], wl: 'bn' },
+    KE: { n: 'كينيا', cap: 9000, days: 45, lang: ['السواحيلية', 'الإنجليزية'], wl: 'sw' },
+    UG: { n: 'أوغندا', cap: 8300, days: 45, lang: ['الإنجليزية', 'اللوغندية'], wl: 'en' },
+    ET: { n: 'إثيوبيا', cap: 5900, days: 40, lang: ['الأمهرية'], wl: 'am' }
+  },
+  profs: { maid: 'عاملة منزلية', nanny: 'مربية أطفال', cook: 'طباخة', elder: 'رعاية كبار السن', driver: 'سائق خاص', nurse: 'تمريض منزلي' },
+  skills: { cook: 'طبخ', kids: 'أطفال', baby: 'رضع', elder: 'كبار سن', clean: 'تنظيف', iron: 'كي وغسيل', arabic: 'تتحدث العربية', english: 'تتحدث الإنجليزية', drive: 'قيادة', gulf: 'خبرة خليجية' },
+  // order stages, in order. days = typical share of the 90-day clock
+  stages: [
+    ['contract', 'العقد في مساند', 'وُقّع العقد ودُفع المبلغ · يبدأ عداد 90 يوما'],
+    ['cv', 'اختيار السيرة', 'العائلة اختارت السيرة ووافق الوكيل'],
+    ['medical', 'الفحص الطبي', 'فحص طبي معتمد في بلد العاملة'],
+    ['visa', 'التأشيرة', 'تفويض التأشيرة وختمها في السفارة'],
+    ['train', 'التهيئة', 'تهيئة قبل السفر: اللغة وعادات البيت والحقوق'],
+    ['ticket', 'التذكرة', 'حجز الرحلة وإبلاغ العائلة بموعد الوصول'],
+    ['arrive', 'الوصول', 'استقبال في المطار وتسليم للعائلة'],
+    ['trial', 'فترة التجربة', '90 يوما بمتابعة منتظمة'],
+    ['done', 'اكتمل', 'انتهت التجربة بنجاح']
+  ],
+  // probation check-in plan (day after arrival) — the care team calls family AND worker separately
+  checks: [[2, 'اليوم الثاني', 'هل وصلت بخير · هل فهمت غرفتها ومواعيد الراحة'], [7, 'نهاية الأسبوع الأول', 'التواصل بين العائلة والعاملة · الأكل · النوم'], [21, 'الأسبوع الثالث', 'أول راتب قريب · هل وصلها عبر مساند'], [45, 'منتصف التجربة', 'رضا العائلة · رضا العاملة · ما يحتاج تعديل'], [80, 'قبل نهاية التجربة', 'قرار الاستمرار وتذكير بتأمين العقد']],
+  tickets: { delay: 'تأخر الوصول', refuse: 'رفض العمل', absent: 'تغيب عن العمل', health: 'حالة صحية', fit: 'عدم توافق', refund: 'طلب استرداد', salary: 'سؤال عن الراتب', other: 'أخرى' },
+  sources: { musaned: 'مساند', site: 'موقع المكتب', whatsapp: 'واتساب', referral: 'توصية عميل', walkin: 'زيارة للمكتب' }
+};
+
+window.TENANTS = {
+  rehab: {
+    name: 'رحاب للاستقدام', short: 'رحاب', city: 'جدة', brand: '#0f3d3a', acc: '#a8512b', paper: '#f4f2ee',
+    licence: 'ترخيص وزارة الموارد البشرية · رقم تجريبي', phone: '0126000000', wa: '966500000000',
+    hours: 'السبت إلى الخميس · 9 صباحا إلى 10 مساء',
+    promise: 'نختار معكم بهدوء ونتابع حتى تستقر العاملة في بيتكم',
+    branches: ['الروضة', 'السلامة', 'أبحر'],
+    guarantee: { days: 90, replace: true, refundMode: 'remaining' },
+    fees: { PH: 14200, LK: 13400, BD: 11500, KE: 8700, UG: 8100, ET: 5800 }
+  },
+  amana: {
+    name: 'أمانة الأسرة للاستقدام', short: 'أمانة', city: 'الرياض', brand: '#1d2c4c', acc: '#b8893b', paper: '#f3f2ef',
+    licence: 'ترخيص وزارة الموارد البشرية · رقم تجريبي', phone: '0115000000', wa: '966500000001',
+    hours: 'يوميا · 4 عصرا إلى 11 مساء',
+    promise: 'سيرة صادقة وسعر واضح ومتابعة لا تنقطع',
+    branches: ['الملقا', 'النرجس'],
+    guarantee: { days: 90, replace: true, refundMode: 'remaining' },
+    fees: { PH: 14700, LK: 13800, BD: 11700, KE: 9000, UG: 8300, ET: 5900 }
+  }
+};
+</script>
+<script>/* وِفاق · data engine (browser only, demo seed). window.M */
+(function () {
+  'use strict';
+  var S = window.SECTOR, VER = 3, MIN = 6e4, H = 36e5, DAY = 864e5;
+  function rng(seed) { var x = seed >>> 0 || 1; return function () { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  var NAMES = {
+    PH: ['Maria Santos', 'Joy Reyes', 'Analyn Cruz', 'Rowena Dela Cruz', 'Jennylyn Bautista', 'Marites Garcia', 'Cristina Ramos', 'Lovely Mendoza'],
+    LK: ['Nadeesha Perera', 'Kumari Silva', 'Dilani Fernando', 'Chamari Jayasinghe'],
+    BD: ['Rina Akter', 'Shapla Begum', 'Nasima Khatun', 'Rahima Akter'],
+    KE: ['Mercy Wanjiru', 'Faith Achieng', 'Grace Muthoni', 'Esther Chebet', 'Lucy Atieno', 'Ann Njeri'],
+    UG: ['Sarah Nakato', 'Prossy Namubiru', 'Juliet Nabirye', 'Brenda Achan', 'Ruth Nansubuga'],
+    ET: ['Hiwot Tesfaye', 'Meron Alemu', 'Selam Bekele', 'Tigist Haile', 'Bethlehem Girma', 'Almaz Kebede']
+  };
+  var DRIVERS = { BD: ['Rahim Uddin', 'Kamal Hossain'], PH: ['Jun Mendoza', 'Arnel Santos'], KE: ['John Otieno', 'Peter Kamau'], LK: ['Nimal Perera'], UG: ['Moses Okello'], ET: ['Dawit Tadesse'] };
+  var AGENTS = {
+    PH: ['Manila Bright Manpower', 'Cebu Harbor Placement'], LK: ['Colombo Lotus Agency'], BD: ['Dhaka Crescent Overseas'],
+    KE: ['Nairobi Pathway Agency', 'Mombasa Coast Recruiters'], UG: ['Kampala Trust Placement'], ET: ['Addis Selam Employment', 'Bahir Dar Bridge Agency']
+  };
+  var CLIENTS = ['أم فيصل الغامدي', 'عبدالله الحربي', 'نورة الزهراني', 'خالد العتيبي', 'أم ريان القرشي', 'سارة باعشن', 'فهد الشهري', 'منى الجهني', 'أبو عمر المالكي', 'هند السلمي', 'تركي الدوسري', 'ريم بخش', 'أم يزن الشريف', 'ماجد الحارثي', 'لمى العمودي', 'سلطان الزهراني', 'أم لين باخشب', 'بندر المطيري', 'عبير فلمبان', 'نايف القحطاني', 'أم عبدالرحمن بادحدح', 'وليد كعكي', 'دانة الأحمدي', 'يوسف الرفاعي'];
+  var DIST = ['الروضة', 'السلامة', 'أبحر الشمالية', 'الزهراء', 'النعيم', 'المحمدية', 'الشاطئ', 'الحمدانية', 'النهضة', 'البساتين'];
+  var STAFF = [['u1', 'ريم القرني', 'sales'], ['u2', 'أحمد بخاري', 'ops'], ['u3', 'مها الثبيتي', 'care'], ['u4', 'سامي عبدالغني', 'accounts'], ['u5', 'جواهر سندي', 'sales'], ['u6', 'Grace Mwangi', 'care']];
+
+  function seed(tid) {
+    var T = window.TENANTS[tid], r = rng(hash(tid + '7')), now = Date.now();
+    function pick(a) { return a[Math.floor(r() * a.length)]; }
+    function int(a, b) { return a + Math.floor(r() * (b - a + 1)); }
+    var codes = Object.keys(S.countries), agents = [], workers = [], clients = [], orders = [], tickets = [], beds = [], outbox = [], log = [];
+    codes.forEach(function (c) { AGENTS[c].forEach(function (n, i) {
+      agents.push({ id: 'AG' + (agents.length + 1), name: n, c: c, onTime: int(58, 96), medFail: int(2, 14), early: int(1, 12), docs: int(70, 100), cvs: int(14, 60), payable: int(0, 6) * 1900, contact: 'WhatsApp · ' + n.split(' ')[0] });
+    }); });
+    // a weak agent on purpose
+    agents[4].onTime = 54; agents[4].early = 17; agents[4].medFail = 15;
+    function agentFor(c) { var a = agents.filter(function (x) { return x.c === c; }); return pick(a).id; }
+    // CVs
+    var wid = 100;
+    codes.forEach(function (c) {
+      NAMES[c].forEach(function (n, i) {
+        var prof = i % 4 === 1 ? 'nanny' : i % 5 === 2 ? 'cook' : i % 6 === 3 ? 'elder' : 'maid';
+        var sk = ['clean', 'iron']; if (prof === 'nanny') sk.push('kids', 'baby'); if (prof === 'cook') sk.push('cook'); if (prof === 'elder') sk.push('elder');
+        if (r() > .5) sk.push('cook'); if (r() > .6) sk.push('kids'); if (r() > .55) sk.push('gulf'); if (c === 'PH' || c === 'KE' || c === 'UG') sk.push('english'); if (r() > .7) sk.push('arabic');
+        sk = sk.filter(function (x, k) { return sk.indexOf(x) === k; });
+        workers.push({ id: 'W' + (wid++), name: n, c: c, prof: prof, age: int(24, 41), exp: int(0, 9), rel: c === 'BD' || (c === 'ET' && r() > .5) ? 'مسلمة' : (c === 'KE' || c === 'UG') && r() > .7 ? 'مسلمة' : 'غير مسلمة', skills: sk, video: r() > .35, kids: int(0, 3), height: int(150, 170), edu: pick(['ثانوي', 'متوسط', 'دبلوم']), agent: agentFor(c), status: 'avail', story: '', verified: r() > .25 });
+      });
+      (DRIVERS[c] || []).forEach(function (n) { workers.push({ id: 'W' + (wid++), name: n, c: c, prof: 'driver', age: int(27, 44), exp: int(2, 12), rel: c === 'BD' ? 'مسلم' : 'غير مسلم', skills: ['drive', c === 'BD' ? 'arabic' : 'english', 'gulf'], video: r() > .4, kids: int(0, 3), height: int(160, 180), edu: 'ثانوي', agent: agentFor(c), status: 'avail', male: true, verified: true }); });
+    });
+    var STO = ['ربّت إخوتها الصغار وتحب الطبخ البيتي', 'عملت أربع سنوات مع عائلة في الكويت', 'هادئة ومنظمة وتتعلم بسرعة', 'تحب الأطفال وتعرف ألعابا تعليمية بسيطة', 'خبرة في رعاية جدة مقعدة لثلاث سنوات', 'تجيد الطبخ الآسيوي وتتعلم الأكل السعودي', 'أم لطفلين وتعمل لتعليمهما', 'تعمل لأول مرة خارج بلدها وتلقت تهيئة كاملة'];
+    var STM = ['قاد في الرياض والكويت ويعرف طرق المدن الكبيرة', 'سائق عائلة سابق ويهتم بمواعيد المدارس', 'رخصة سارية وسجل قيادة نظيف حسب الوكيل'];
+    workers.forEach(function (w, i) { w.story = w.male ? STM[i % STM.length] : STO[i % STO.length]; });
+    // clients
+    CLIENTS.forEach(function (n, i) { clients.push({ id: 'C' + (i + 1), name: n, phone: '05' + int(10000000, 99999999), dist: pick(DIST), family: int(2, 8), kids: int(0, 4), elder: r() > .75, src: pick(Object.keys(S.sources)), nps: null, orders: [], since: now - int(20, 900) * DAY, note: '' }); });
+    // orders across all stages
+    var plan = [0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 3];
+    plan.forEach(function (st, i) {
+      var cl = clients[i % clients.length], free = workers.filter(function (w) { return w.status === 'avail' && (i % 7 === 5 ? w.prof === 'driver' : !w.male); }), w = free[int(0, free.length - 1)];
+      var c = w.c, fee = T.fees[c], el;
+      var arrD = int(41, 74); if (i === 21) arrD = 96;
+      if (st <= 5) el = [3, 9, 20, 38, 52, 62][st] + int(-2, 6); else if (st === 6) el = arrD; else if (st === 7) el = arrD + int(4, 80); else el = arrD + int(95, 300);
+      if (i === 23) el = 83; // late order near the limit
+      if (i === 7) el = 76;
+      var paid = now - el * DAY, times = {}, d0 = paid;
+      var share = [0, 4, 14, 30, 44, 52, 58];
+      var sc = st >= 6 ? arrD / 58 : 1;
+      S.stages.forEach(function (s, k) { if (k <= Math.min(st, 6)) times[s[0]] = paid + Math.round(share[k] * sc) * DAY + (k ? int(0, 20) * H : 0); });
+      if (st >= 7) times.trial = times.arrive;
+      if (st === 8) times.done = times.arrive + 90 * DAY;
+      var o = { id: 'R-' + (1040 + i), client: cl.id, worker: w.id, c: c, prof: w.prof, fee: fee, vat: Math.round(fee * .15), paid: paid, stage: S.stages[st][0], times: times, agent: w.agent, owner: pick(['u1', 'u5']),
+        cost: { agent: Math.round(fee * (.42 + r() * .12)), ticket: int(1300, 2300), medical: int(250, 450), visa: int(300, 900), other: int(150, 400) }, checks: {}, mood: [], famRate: [], salary: [], dayOff: null, phone: null, src: cl.src, rating: null };
+      if (st >= 7) {
+        var since = (now - times.arrive) / DAY;
+        S.checks.forEach(function (ck) { if (since >= ck[0] && (st === 8 || r() > .25)) o.checks[ck[0]] = { at: times.arrive + ck[0] * DAY, by: 'u3', fam: int(3, 5), wk: int(3, 5), note: '' }; });
+        var mo = Math.min(Math.floor(since / 7), 12); for (var m = 0; m < mo; m++) o.mood.push(int(3, 5));
+        o.salary = since > 30 ? [{ m: 1, ok: true, via: 'مساند' }] : []; if (since > 60) o.salary.push({ m: 2, ok: true, via: 'مساند' });
+        o.dayOff = true; o.phone = true;
+        if (st === 8) { o.rating = int(4, 5); cl.nps = int(8, 10); }
+      }
+      w.status = st === 8 ? 'placed' : st >= 7 ? 'trial' : 'reserved';
+      cl.orders.push(o.id); orders.push(o);
+    });
+    // early warning cases inside probation (psychology signals)
+    var tri = orders.filter(function (o) { return o.stage === 'trial'; });
+    if (tri[0]) { tri[0].mood = tri[0].mood.slice(0, 2).concat([3, 2, 2]); tri[0].dayOff = false; tri[0].phone = false; tri[0].note = 'العاملة قالت في آخر مكالمة إنها لا تنام قبل الواحدة'; }
+    if (tri[1]) { tri[1].salary = []; tri[1].times.arrive = now - 38 * DAY; tri[1].times.trial = tri[1].times.arrive; tri[1].checks = { 2: { at: now - 36 * DAY, by: 'u3', fam: 4, wk: 4 }, 7: { at: now - 31 * DAY, by: 'u3', fam: 4, wk: 3 } }; tri[1].mood = [4, 4, 3, 3, 3]; }
+    if (tri[2]) { tri[2].famRate = [3, 2]; tri[2].note = 'العائلة تقول إن الطبخ لا يناسبها · العاملة متعاونة'; }
+    // tickets
+    var tk = [[orders[7].id, 'delay', 'العائلة سألت ثلاث مرات عن موعد الوصول', 30 * H, 'whatsapp'], [tri[2] ? tri[2].id : orders[15].id, 'fit', 'طلب تبديل محتمل · العائلة غير راضية عن الطبخ', 5 * H, 'phone'], [orders[23].id, 'delay', 'تجاوز 80 يوما والتأشيرة لم تختم', 50 * H, 'musaned'], [tri[1] ? tri[1].id : orders[16].id, 'salary', 'العاملة تسأل لماذا لم يصل راتبها الأول', 2 * H, 'worker'], [orders[20].id, 'other', 'العائلة تريد عاملة ثانية لوالدتها', 26 * H, 'whatsapp']];
+    tk.forEach(function (x, i) { tickets.push({ id: 'T' + (300 + i), order: x[0], type: x[1], note: x[2], at: now - x[3], src: x[4], status: i === 4 ? 'replied' : 'open', owner: i % 2 ? 'u3' : 'u1' }); });
+    // housing (إيواء)
+    for (var b = 0; b < 8; b++) beds.push({ id: 'B' + (b + 1), room: b < 4 ? 'غرفة 1' : 'غرفة 2', worker: null, since: null, why: null });
+    var sp = workers.filter(function (w) { return w.status === 'avail' && !w.male; });
+    beds[0].worker = sp[0].id; beds[0].since = now - 3 * DAY; beds[0].why = 'بانتظار نقل خدمات لعائلة جديدة';
+    beds[1].worker = sp[1].id; beds[1].since = now - 11 * DAY; beds[1].why = 'عادت من عائلة خلال التجربة';
+    beds[2].worker = sp[2].id; beds[2].since = now - 1 * DAY; beds[2].why = 'وصلت ليلا والعائلة تستلم صباحا';
+    sp[0].status = sp[1].status = sp[2].status = 'housing';
+    // outbox
+    outbox.push({ id: 'X1', to: 'client', ref: orders[5].id, ch: 'whatsapp', text: 'تحديث طلبكم ' + orders[5].id + ': اكتمل الفحص الطبي بنجاح · الخطوة التالية التأشيرة · نقدر الوصول بإذن الله خلال 25 يوما', status: 'wait', at: now - 40 * MIN });
+    outbox.push({ id: 'X2', to: 'client', ref: orders[13].id, ch: 'whatsapp', text: 'موعد وصول العاملة غدا الساعة 6:40 صباحا · مندوبنا يستقبلها في المطار ونسلمها لكم في البيت بعد الظهر مع ملف الاستقرار', status: 'wait', at: now - 15 * MIN });
+    log.push({ at: now - 20 * MIN, text: 'الوكيل ' + agents[0].name + ' رفع نتيجة الفحص الطبي لطلب ' + orders[4].id });
+    log.push({ at: now - 2 * H, text: 'عائلة ' + clients[19].name + ' قيّمت التجربة 5 من 5 ووافقت على أن نذكرها' });
+    log.push({ at: now - 5 * H, text: 'عقد جديد في مساند ' + orders[0].id });
+    return { ver: VER, tid: tid, agents: agents, workers: workers, clients: clients, orders: orders, tickets: tickets, beds: beds, outbox: outbox, log: log, staff: STAFF.map(function (s) { return { id: s[0], name: s[1], role: s[2] }; }), settings: { firstReply: 2, ticketSla: 24, warnDay: 70 }, leads: [], hist: { placed: 146, returned: 11, complaints: 23, months: 12 } };
+  }
+
+  var KEY = 'kon-wifaq-db:';
+  function load(tid) { try { var d = JSON.parse(localStorage.getItem(KEY + tid)); if (d && d.ver === VER) return d; } catch (e) {} var s = seed(tid); localStorage.setItem(KEY + tid, JSON.stringify(s)); return s; }
+  function save(d) { try { localStorage.setItem(KEY + d.tid, JSON.stringify(d)); } catch (e) {} }
+  function reset(tid) { localStorage.removeItem(KEY + tid); return load(tid); }
+
+  function idx(d) { var o = { W: {}, C: {}, O: {}, A: {}, U: {} }; d.workers.forEach(function (x) { o.W[x.id] = x; }); d.clients.forEach(function (x) { o.C[x.id] = x; }); d.orders.forEach(function (x) { o.O[x.id] = x; }); d.agents.forEach(function (x) { o.A[x.id] = x; }); d.staff.forEach(function (x) { o.U[x.id] = x; }); return o; }
+  function si(stage) { for (var i = 0; i < S.stages.length; i++) if (S.stages[i][0] === stage) return i; return 0; }
+  function elapsed(o) { return Math.floor(((o.times.arrive || Date.now()) - o.paid) / DAY); }
+  function left(o) { return S.rules.maxDays - elapsed(o); }
+  function trialDay(o) { return o.times.arrive ? Math.floor((Date.now() - o.times.arrive) / DAY) : null; }
+  function pre(o) { return si(o.stage) < 6; }
+
+  // expected day for each stage (from payment) used to flag slow orders
+  var EXP = { contract: 0, cv: 5, medical: 16, visa: 32, train: 46, ticket: 54, arrive: 60 };
+  function risk(d, o) {
+    if (!pre(o)) return 0;
+    var I = idx(d), a = I.A[o.agent], k = si(o.stage), next = S.stages[k + 1][0], e = elapsed(o), late = e - (EXP[next] || 60);
+    var v = Math.max(0, late) * 3 + (100 - a.onTime) * .5 + (e > 70 ? 25 : 0) + (e > 85 ? 25 : 0);
+    return Math.max(0, Math.min(100, Math.round(v)));
+  }
+  // probation early-warning score (0 calm … 100 act now). Signals the care team can explain.
+  function signals(o) {
+    var s = [], day = trialDay(o); if (day == null || o.stage !== 'trial') return s;
+    var m = o.mood.slice(-3); if (m.length >= 2 && m[m.length - 1] <= 2) s.push(['mood', 'مزاج العاملة منخفض في آخر تسجيلين', 30]);
+    else if (m.length >= 2 && m[m.length - 1] < m[0]) s.push(['mood', 'مزاج العاملة ينخفض تدريجيا', 15]);
+    if (o.dayOff === false) s.push(['rest', 'لا يوجد يوم راحة متفق عليه', 25]);
+    if (o.phone === false) s.push(['phone', 'لا تتواصل مع أهلها بانتظام', 20]);
+    if (day > 32 && !o.salary.length) s.push(['salary', 'الراتب الأول لم يتأكد وصوله عبر مساند', 30]);
+    if (o.famRate.length && o.famRate[o.famRate.length - 1] <= 2) s.push(['fit', 'العائلة غير راضية في آخر تقييم', 25]);
+    var due = S.checks.filter(function (c) { return day >= c[0] && !o.checks[c[0]]; }); if (due.length) s.push(['check', 'مكالمة المتابعة "' + due[0][1] + '" لم تتم', 10]);
+    return s;
+  }
+  function warn(o) { return Math.min(100, signals(o).reduce(function (t, x) { return t + x[2]; }, 0)); }
+  function dueChecks(o) { var day = trialDay(o); if (day == null || o.stage !== 'trial') return []; return S.checks.filter(function (c) { return day >= c[0] && !o.checks[c[0]]; }); }
+  function margin(o) { var c = o.cost; return o.fee - (c.agent + c.ticket + c.medical + c.visa + c.other); }
+  function ticketAge(t) { return (Date.now() - t.at) / H; }
+
+  function gaps(d) {
+    var g = [], I = idx(d);
+    var late = d.orders.filter(function (o) { return pre(o) && elapsed(o) >= d.settings.warnDay; }).sort(function (a, b) { return elapsed(b) - elapsed(a); });
+    if (late.length) g.push({ sev: 3, view: 'orders', title: late.length + ' طلب يقترب من حد 90 يوما', why: 'بعد 90 يوما يحق للعائلة التمديد أو الاسترداد وتظهر الشكوى في مساند وتؤثر على تقييم المكتب', act: 'افتح الطلبات', fix: 'عالج الطلب الأقرب للحد', items: late.map(function (o) { return { id: o.id, name: I.C[o.client].name + ' · اليوم ' + elapsed(o) }; }) });
+    var w = d.orders.filter(function (o) { return warn(o) >= 40; });
+    if (w.length) g.push({ sev: 3, view: 'trial', title: w.length + ' عاملة تظهر عليها علامات مبكرة', why: 'أغلب حالات الرفض والتغيب تبدأ بإشارات صغيرة: لا راحة · لا تواصل مع الأهل · راتب متأخر · مزاج ينخفض', act: 'افتح التجربة', fix: 'اتصل بها بلغتها اليوم', items: w.map(function (o) { return { id: o.id, name: I.W[o.worker].name }; }) });
+    var ck = d.orders.filter(function (o) { return dueChecks(o).length; });
+    if (ck.length) g.push({ sev: 2, view: 'trial', title: ck.length + ' مكالمة متابعة مستحقة', why: 'المتابعة المنتظمة هي ما يحول فترة التجربة من انتظار إلى استقرار', act: 'ابدأ المكالمات', fix: 'سجل المكالمات', items: ck.map(function (o) { return { id: o.id, name: I.C[o.client].name }; }) });
+    var tk = d.tickets.filter(function (t) { return t.status === 'open' && ticketAge(t) > d.settings.firstReply; });
+    if (tk.length) g.push({ sev: tk.some(function (t) { return ticketAge(t) > d.settings.ticketSla; }) ? 3 : 2, view: 'tickets', title: tk.length + ' بلاغ بلا رد منذ أكثر من ' + d.settings.firstReply + ' ساعة', why: 'العائلة التي لا تسمع منا تكتب في مساند · الرد السريع يغلق أغلب الشكاوى قبل أن تفتح', act: 'رد الآن', fix: 'رد على الأقدم', items: tk.map(function (t) { return { id: t.id, name: S.tickets[t.type] }; }) });
+    var bad = d.agents.filter(function (a) { return a.onTime < 65 || a.early > 14; });
+    if (bad.length) g.push({ sev: 2, view: 'agents', title: bad.length + ' وكيل خارجي أداؤه يضر سمعة المكتب', why: 'تأخر الوكيل يظهر للعائلة كتأخر من المكتب · نقل الطلبات الجديدة لوكيل أفضل يحمي التقييم', act: 'راجع الوكلاء', fix: 'خفف الطلبات عنه', items: bad.map(function (a) { return { id: a.id, name: a.name + ' · في الوقت ' + a.onTime + '٪' }; }) });
+    var nv = d.workers.filter(function (x) { return x.status === 'avail' && !x.video; });
+    if (nv.length) g.push({ sev: 1, view: 'cvs', title: nv.length + ' سيرة بلا فيديو تعريفي', why: 'العائلة تقرر بثقة حين ترى وتسمع · السيرة بلا فيديو تبقى أطول وتسأل عنها أكثر', act: 'اطلب الفيديو', fix: 'اطلب من الوكلاء', items: nv.map(function (x) { return { id: x.id, name: x.name }; }) });
+    var hb = d.beds.filter(function (b) { return b.worker && (Date.now() - b.since) / DAY > 7; });
+    if (hb.length) g.push({ sev: 2, view: 'housing', title: hb.length + ' عاملة في الإيواء أكثر من أسبوع', why: 'كل يوم في الإيواء تكلفة على المكتب وقلق على العاملة · ابحث لها عن عائلة أو نقل خدمات', act: 'افتح الإيواء', fix: 'اعرضها على العائلات', items: hb.map(function (b) { return { id: b.id, name: I.W[b.worker].name }; }) });
+    var nr = d.orders.filter(function (o) { return o.stage === 'done' && !o.asked; });
+    if (nr.length) g.push({ sev: 1, view: 'clients', title: nr.length + ' عائلة أكملت التجربة ولم نطلب رأيها', why: 'العائلة الراضية هي أرخص عميل قادم · تقييمها في مساند يرفع ترتيب المكتب', act: 'اطلب التقييم', fix: 'أرسل طلب التقييم', items: nr.map(function (o) { return { id: o.id, name: I.C[o.client].name }; }) });
+    return g;
+  }
+  function score(d) { var p = gaps(d).reduce(function (t, g) { return t + g.sev * Math.min(3, g.items.length) * 1.4; }, 0); return Math.max(30, Math.round(100 - p)); }
+  function metrics(d) {
+    var arr = d.orders.filter(function (o) { return o.times.arrive; }), days = arr.map(elapsed), avg = days.length ? days.reduce(function (a, b) { return a + b; }, 0) / days.length : 0;
+    var ontime = arr.filter(function (o) { return elapsed(o) <= 90; }).length / (arr.length || 1) * 100;
+    var hs = d.hist || { placed: 0, returned: 0 };
+    var nps = d.clients.filter(function (c) { return c.nps != null; }), pro = nps.filter(function (c) { return c.nps >= 9; }).length, det = nps.filter(function (c) { return c.nps <= 6; }).length;
+    var rev = d.orders.reduce(function (t, o) { return t + o.fee; }, 0), mar = d.orders.reduce(function (t, o) { return t + margin(o); }, 0);
+    var ref = d.clients.filter(function (c) { return c.src === 'referral'; }).length / d.clients.length * 100;
+    return { avg: avg, ontime: ontime, stay: hs.placed ? (1 - hs.returned / hs.placed) * 100 : 0, nps: nps.length ? Math.round((pro - det) / nps.length * 100) : 0, rev: rev, mar: mar, mpct: rev ? mar / rev * 100 : 0, ref: ref, tk100: d.tickets.length / (d.orders.length || 1) * 100 };
+  }
+  function money(d) {
+    var I = idx(d), exp = d.orders.filter(function (o) { return pre(o) && elapsed(o) >= 75; }).reduce(function (t, o) { return t + o.fee + o.vat; }, 0);
+    var pay = d.agents.reduce(function (t, a) { return t + a.payable; }, 0);
+    var byC = {}; d.orders.forEach(function (o) { var b = byC[o.c] = byC[o.c] || { n: 0, rev: 0, mar: 0 }; b.n++; b.rev += o.fee; b.mar += margin(o); });
+    var housing = d.beds.filter(function (b) { return b.worker; }).reduce(function (t, b) { return t + Math.ceil((Date.now() - b.since) / DAY) * 85; }, 0);
+    return { exposure: exp, payable: pay, byC: byC, housing: housing };
+  }
+  // quick match: score CVs for a family brief
+  function match(d, q) {
+    return d.workers.filter(function (w) { return (w.status === 'avail' || w.status === 'housing') && (!q.prof || w.prof === q.prof) && (!q.c || w.c === q.c); }).map(function (w) {
+      var s = 40, why = [];
+      (q.need || []).forEach(function (n) { if (w.skills.indexOf(n) >= 0) { s += 12; why.push(S.skills[n]); } });
+      if (q.rel && w.rel.indexOf(q.rel) === 0) { s += 8; } if (w.exp >= 2) { s += Math.min(12, w.exp * 2); why.push('خبرة ' + w.exp + ' سنوات'); }
+      if (w.video) { s += 6; why.push('فيديو تعريفي'); } if (w.verified) s += 6; if (w.status === 'housing') { s += 8; why.push('موجودة في المملكة الآن'); }
+      if (q.budget && window.__T && window.__T.fees[w.c] > q.budget) s -= 30;
+      return { w: w, s: Math.max(0, Math.min(99, s)), why: why };
+    }).sort(function (a, b) { return b.s - a.s; });
+  }
+  function advance(d, o) { var k = si(o.stage); if (k >= S.stages.length - 1) return; var nx = S.stages[k + 1][0]; o.stage = nx; o.times[nx] = Date.now(); if (nx === 'trial') o.times.trial = o.times.arrive; var I = idx(d); var c = I.C[o.client];
+    var msg = { cv: 'تم اعتماد السيرة مع الوكيل · الخطوة التالية الفحص الطبي', medical: 'اكتمل الفحص الطبي بنجاح · الخطوة التالية التأشيرة', visa: 'تم ختم التأشيرة · بدأت التهيئة قبل السفر', train: 'اكتملت التهيئة · نحجز الرحلة الآن', ticket: 'تم حجز الرحلة · نرسل لكم موعد الوصول', arrive: 'وصلت العاملة بالسلامة · نسلمها لكم مع ملف الاستقرار', trial: 'بدأت فترة التجربة · سنتصل بكم في اليوم الثاني', done: 'انتهت فترة التجربة بنجاح · شكرا لثقتكم' }[nx];
+    if (msg) d.outbox.unshift({ id: 'X' + Date.now(), to: 'client', ref: o.id, ch: 'whatsapp', text: 'تحديث طلبكم ' + o.id + ': ' + msg, status: 'wait', at: Date.now() });
+    d.log.unshift({ at: Date.now(), text: o.id + ' انتقل إلى ' + S.stages[k + 1][1] + ' · ' + c.name }); }
+
+  function ask(d, q) {
+    q = (q || '').trim(); var I = idx(d), g = gaps(d), mt = metrics(d), mn = money(d);
+    if (/تأخر|حد|90|متأخر/.test(q)) { var l = d.orders.filter(pre).sort(function (a, b) { return elapsed(b) - elapsed(a); })[0]; return { text: 'أقدم طلب لم يصل ' + l.id + ' لعائلة ' + I.C[l.client].name + ' · اليوم ' + elapsed(l) + ' من 90 · المرحلة ' + S.stages[si(l.stage)][1], go: ['orders'] }; }
+    if (/تجربة|علامات|هروب|تغيب|رفض/.test(q)) { var w = d.orders.filter(function (o) { return warn(o) >= 40; }); return { text: w.length ? w.length + ' حالات تحتاج اتصالا اليوم · أعلاها ' + I.W[w[0].worker].name + ' (' + signals(w[0]).map(function (s) { return s[1]; }).join(' · ') + ')' : 'لا توجد علامات مبكرة الآن', go: ['trial'] }; }
+    if (/وكيل|وكلاء/.test(q)) { var b = d.agents.slice().sort(function (a, c) { return a.onTime - c.onTime; })[0]; return { text: 'أضعف وكيل ' + b.name + ' · في الوقت ' + b.onTime + '٪ · عودة مبكرة ' + b.early + '٪', go: ['agents'] }; }
+    if (/مال|ربح|هامش|استرداد/.test(q)) return { text: 'الهامش ' + Math.round(mt.mpct) + '٪ من الإيرادات · مبالغ معرضة للاسترداد ' + F.n(mn.exposure) + ' ريال · مستحق للوكلاء ' + F.n(mn.payable), go: ['money'] };
+    if (/وصول|مطار|اليوم/.test(q)) { var a = d.orders.filter(function (o) { return o.stage === 'ticket'; }); return { text: a.length + ' عاملة على وشك الوصول · ' + a.map(function (o) { return I.W[o.worker].name; }).join(' · '), go: ['arrivals'] }; }
+    if (/شكو|بلاغ/.test(q)) { var t = d.tickets.filter(function (x) { return x.status === 'open'; }); return { text: t.length + ' بلاغ مفتوح · الأقدم منذ ' + F.dur(Math.max.apply(null, t.map(ticketAge)) * 60), go: ['tickets'] }; }
+    if (/سيرة|سير|متاح/.test(q)) return { text: d.workers.filter(function (w) { return w.status === 'avail'; }).length + ' سيرة متاحة الآن · ' + d.workers.filter(function (w) { return w.status === 'avail' && !w.video; }).length + ' منها بلا فيديو', go: ['cvs'] };
+    return { text: g[0] ? 'أهم شيء الآن: ' + g[0].title + ' · ' + g[0].why : 'لا توجد فجوات مفتوحة', go: g[0] ? [g[0].view] : null };
+  }
+
+  var F = {
+    n: function (x) { return Math.round(x).toLocaleString('en-US'); },
+    d: function (t) { return new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', timeZone: 'Asia/Riyadh' }); },
+    t: function (t) { return new Date(t).toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Riyadh' }); },
+    dur: function (m) { m = Math.max(0, Math.round(m)); if (m < 60) return m + ' دقيقة'; var h = Math.floor(m / 60); if (h < 48) return h + ' ساعة'; return Math.floor(h / 24) + ' يوما'; },
+    ago: function (t) { return 'قبل ' + F.dur((Date.now() - t) / MIN); }
+  };
+  window.M = { load: load, save: save, reset: reset, idx: idx, si: si, elapsed: elapsed, left: left, trialDay: trialDay, pre: pre, risk: risk, signals: signals, warn: warn, dueChecks: dueChecks, margin: margin, ticketAge: ticketAge, gaps: gaps, score: score, metrics: metrics, money: money, match: match, advance: advance, ask: ask, F: F, S: S, MIN: MIN, H: H, DAY: DAY };
+})();
+</script>
+<script>/* One-colour line icons (Lucide style, ISC). ic(name, size) -> svg string */
+window.ICONS = {
+  now: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  lift: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M12 2.5v19M8 9l-1.5 2h3zM16 15l-1.5-2h3z"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/>',
+  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  map: '<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  route: '<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v.01"/>',
+  arrow: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  id: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9h3M15 13h3"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  bed: '<path d="M2 20V8M2 16h20v4M22 16v-4a3 3 0 0 0-3-3h-8v7"/><circle cx="7" cy="12" r="2"/>',
+  star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+  refund: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.2-5 3.6 0 1 1 1.8 2.5 1.8s2.5-.6 2.5-1.5"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>'
+};
+window.ic = function (n, s) { return '<svg class="ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (window.ICONS[n] || '') + '</svg>'; };
+
+/* وِفاق · office website for families (white label per tenant) */
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search), TID = window.TENANTS[Q.get('t')] ? Q.get('t') : 'rehab', T = window.TENANTS[TID], S = window.SECTOR, F = M.F;
+  window.__T = T;
+  var db = M.load(TID), ix = M.idx(db);
+  var r = document.documentElement.style; r.setProperty('--brand', T.brand); r.setProperty('--acc', T.acc); r.setProperty('--paper', T.paper);
+  document.querySelector('meta[name=theme-color]').content = T.brand; document.title = T.name + ' · ' + T.city;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s, x) { return (x || document).querySelector(s); }
+  function $$(s, x) { return Array.prototype.slice.call((x || document).querySelectorAll(s)); }
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 2800); }
+  function C(c) { return S.countries[c].n; }
+  function save() { M.save(db); ix = M.idx(db); }
+  var avail = function () { return db.workers.filter(function (w) { return (w.status === 'avail' || w.status === 'housing') && w.verified; }); };
+  var wa = 'https://wa.me/' + T.wa + '?text=';
+
+  function bar() { return '<header class="bar"><div class="wrap"><a class="lock" href="#"><span class="m">' + esc(T.short.slice(0, 1)) + '</span>' + esc(T.name) + '</a><nav aria-label="الأقسام"><a href="#choose">اختيار العاملة</a><a href="#s-price">الأسعار</a><a href="#s-track">تتبع الطلب</a><a href="#s-after">بعد الوصول</a><a href="#s-help">تواصل</a></nav><a class="btn l s" href="#portal">' + ic('route', 16) + 'طلبي</a></div></header>'; }
+  function foot() { return '<footer><div class="wrap"><div><b>' + esc(T.name) + '</b><br>' + esc(T.licence) + '<br>' + esc(T.hours) + '</div><div>الفروع · ' + T.branches.join(' · ') + '<br>هاتف ' + T.phone + '</div><div>بلاغات مساند الرسمية ' + S.rules.hotline + '<br><span style="opacity:.6">نظام وِفاق من كُن · نسخة تجريبية ببيانات للعرض</span></div></div></footer>'; }
+
+  function cvCard(x) {
+    var w = x.w || x;
+    return '<button class="cv" data-cv="' + w.id + '"><span class="hd"><span class="av">' + esc(w.name.slice(0, 1)) + '</span><span><b>' + esc(w.name.split(' ')[0]) + '</b><span class="sub">' + C(w.c) + ' · ' + S.profs[w.prof] + ' · ' + w.age + ' سنة</span></span>' + (x.s ? '<span class="fit">' + x.s + '٪ ملاءمة</span>' : '') + '</span><span class="why">' + esc(w.story) + '</span><span class="tags">' + w.skills.slice(0, 4).map(function (k) { return '<span class="tag">' + S.skills[k] + '</span>'; }).join('') + (w.video ? '<span class="tag b">فيديو تعريفي</span>' : '') + (w.status === 'housing' ? '<span class="tag b">داخل المملكة الآن</span>' : '') + '</span></button>';
+  }
+
+  /* ---------- home ---------- */
+  var cvFilter = '';
+  function home() {
+    var list = avail(), fem = list.filter(function (w) { return !w.male; }), lead = fem.filter(function (w) { return w.video && w.exp >= 3 && w.prof !== 'maid'; })[0] || fem[0], near = M.match(db, { prof: '', need: lead.skills.filter(function (k) { return k !== 'clean' && k !== 'iron'; }) }).filter(function (x) { return x.w !== lead && !x.w.male && x.w.verified; }).slice(0, 4), mt = M.metrics(db);
+    var h = bar();
+    h += '<section class="open"><div class="wrap"><div><h1 class="disp">اعرفوها قبل أن تصل<br>ونبقى معكم بعد وصولها</h1><p class="l">' + esc(T.promise) + ' · سير صادقة بفيديو تعريفي · سعر واضح داخل السقف المعلن · وطلبكم تتابعونه يوما بيوم</p><div class="acts"><a class="btn l" href="#choose">' + ic('id', 18) + 'اختاروا عاملتكم</a><a class="btn o" href="#portal">' + ic('route', 18) + 'تابعوا طلبكم</a></div><div class="facts"><span><b>' + Math.round(mt.avg) + ' يوما</b>متوسط الوصول عندنا</span><span><b>' + Math.round(mt.stay) + '٪</b>استقرت بعد التجربة</span><span><b>' + list.length + '</b>سيرة متاحة الآن</span></div></div>';
+    h += '<div class="field" aria-label="سيرة مختارة وسير قريبة منها"><div class="rec"><div class="ph"><span class="ini">' + esc(lead.name.slice(0, 1)) + '</span><span class="pl">' + ic('play', 14) + 'تعرف بنفسها في دقيقة</span></div><h3>' + esc(lead.name.split(' ')[0]) + '</h3><p class="sub">' + C(lead.c) + ' · ' + S.profs[lead.prof] + ' · خبرة ' + lead.exp + ' سنوات</p><p style="font-size:14.5px;margin-top:6px">' + esc(lead.story) + '</p><div class="tags">' + lead.skills.slice(0, 4).map(function (k) { return '<span class="tag">' + S.skills[k] + '</span>'; }).join('') + '</div><button class="btn p s" style="margin-top:14px;width:100%" data-cv="' + lead.id + '">افتحوا سيرتها</button></div><div class="near"><p class="nh">سير قريبة منها</p>';
+    near.forEach(function (x) { var w = x.w, same = x.why.filter(function (y) { return lead.skills.some(function (k) { return S.skills[k] === y; }); })[0] || S.profs[w.prof]; h += '<button class="nr" data-cv="' + w.id + '"><span class="av">' + esc(w.name.slice(0, 1)) + '</span><span><b>' + esc(w.name.split(' ')[0]) + '</b><small>' + C(w.c) + ' · ' + S.profs[w.prof] + '</small></span><em>مثلها في ' + esc(same) + '</em></button>'; });
+    h += '</div></div></div></section>';
+    // how
+    h += '<section class="s rv"><div class="wrap"><h2 class="disp">من الاختيار إلى الاستقرار في خمس خطوات تعرفون موعد كل واحدة منها</h2><div class="steps5">' + [['تختارون', 'اليوم الأول', 'سيرة بفيديو وسؤال نطرحه نيابة عنكم'], ['نوقع في مساند', 'نفس اليوم', 'عقد موحد ورسوم داخل السقف المعلن'], ['نجهزها', 'حتى 6 أسابيع', 'فحص طبي وتأشيرة وتهيئة على عادات البيت'], ['تصل', 'نحو ' + Math.round(mt.avg) + ' يوما', 'نستقبلها في المطار ونسلمها مع ملف الاستقرار'], ['نتابع', '90 يوما', 'خمس مكالمات لكم ولها كل على حدة']].map(function (x) { return '<div><em>' + x[1] + '</em><b>' + x[0] + '</b><p>' + x[2] + '</p></div>'; }).join('') + '</div></div></section>';
+    // cvs
+    h += '<section class="s rv" id="s-cvs"><div class="wrap"><h2 class="disp">سير متاحة الآن</h2><p class="lede">كل سيرة تحققنا من جوازها وشهاداتها · وما لم نتحقق منه لا نعرضه</p><div class="filters" id="cvF">' + [['', 'الكل']].concat(Object.keys(S.profs).filter(function (k) { return list.some(function (w) { return w.prof === k; }); }).map(function (k) { return [k, S.profs[k]]; })).map(function (x) { return '<button class="chip" data-p="' + x[0] + '" aria-pressed="' + (cvFilter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><div class="cvgrid" id="cvG">' + list.filter(function (w) { return !cvFilter || w.prof === cvFilter; }).slice(0, 6).map(cvCard).join('') + '</div><div style="margin-top:22px"><a class="btn p" href="#choose">' + ic('spark', 18) + 'رتبوا لي السير حسب بيتي</a></div></div></section>';
+    // price
+    var codes = Object.keys(S.countries);
+    h += '<section class="s rv" id="s-price"><div class="wrap"><h2 class="disp">السعر كاملا قبل أن تقرروا</h2><p class="lede">رسومنا لكل جنسية مع السقف الذي أعلنته الوزارة · ما ترونه هنا هو ما تدفعونه</p><div class="price"><table class="ptbl"><thead><tr><th>الجنسية</th><th>رسومنا</th><th>السقف المعلن</th><th>الوصول المتوقع</th></tr></thead><tbody>' + codes.map(function (k, i) { return '<tr data-c="' + k + '"' + (i === 0 ? ' aria-selected="true"' : '') + '><td>' + C(k) + '</td><td>' + F.n(T.fees[k]) + '</td><td style="color:var(--mute)">' + F.n(S.countries[k].cap) + '</td><td style="color:var(--mute)">نحو ' + S.countries[k].days + ' يوما</td></tr>'; }).join('') + '</tbody></table><div class="calc" id="calc"></div></div></div></section>';
+    // track
+    var demo = db.orders.filter(function (o) { return o.stage === 'visa' || o.stage === 'train'; })[0];
+    h += '<section class="s rv" id="s-track"><div class="wrap"><h2 class="disp">طلبكم أمامكم مثل شحنة تتابعونها</h2><p class="lede">لا تحتاجون أن تسألوا · كل خطوة تصلكم رسالة بها ويظهر الموعد التالي هنا</p>' + trackBlock(demo) + '</div></section>';
+    // after
+    h += '<section class="s rv" id="s-after"><div class="wrap"><h2 class="disp">التسعون يوما بعد الوصول هي ما يصنع الفرق</h2><p class="lede">أغلب المشاكل تبدأ صغيرة · لهذا نتصل بكم وبها كل على حدة في خمس مواعيد ونلتقط الإشارة قبل أن تكبر</p><div class="after">' + S.checks.map(function (c) { return '<div><em>اليوم ' + c[0] + '</em><b>' + c[1] + '</b><p>' + c[2] + '</p></div>'; }).join('') + '</div>';
+    h += '<div class="guide">' + [['الأسبوع الأول للتعارف لا للعمل الكامل', 'اشرحوا المهام يوما بيوم · بيت جديد ولغة جديدة وطقس جديد تحتاج أياما'], ['غرفة خاصة ويوم راحة مكتوب', 'الراحة المنتظمة من أقوى ما يحفظ الاستقرار ويمنع الرفض'], ['جوال وتواصل مع أهلها', 'الحنين في الشهر الأول طبيعي · مكالمة مع أهلها تخففه كثيرا'], ['الراتب في موعده عبر مساند', 'التحويل الإلكتروني إلزامي منذ يناير 2026 · ونذكركم قبل الموعد'], ['الجواز معها', 'هذا حقها ويطمئنها أنها في بيت آمن'], ['إن لم يناسبكم شيء قولوه لنا أولا', 'كثير من الخلافات سوء فهم تحله مكالمة بلغتها']].map(function (x) { return '<div><b>' + x[0] + '</b><p>' + x[1] + '</p></div>'; }).join('') + '</div></div></section>';
+    // promise
+    h += '<section class="s rv"><div class="wrap"><div class="promise"><div><h2 class="disp">وإن لم تنجح التجربة</h2><p style="opacity:.8;margin-top:12px">لا نترككم تنتظرون ولا تحسبون وحدكم</p></div><ol><li><b>بديل من داخل المملكة</b><span>من عاملات الإيواء لدينا خلال أيام لا أسابيع</span></li><li><b>أو استرداد عن المدة المتبقية</b><span>بحساب مكتوب ترونه قبل التحويل</span></li><li><b>وإن تأخر الوصول عن 90 يوما</b><span>لكم الخيار بين التمديد أو الاسترداد كما في عقد مساند</span></li></ol></div></div></section>';
+    // faq
+    h += '<section class="s rv"><div class="wrap"><h2 class="disp">أسئلة تصلنا كثيرا</h2><div class="faq">' + [['هل أرى العاملة قبل التعاقد', 'نعم · أغلب السير معها فيديو تعريفي ويمكن أن نرتب لكم مكالمة فيديو قصيرة معها عبر الوكيل قبل التوقيع'], ['ما الذي يشمله السعر', 'التأشيرة والفحص الطبي وتذكرة الوصول والتهيئة قبل السفر والاستقبال في المطار والمتابعة 90 يوما · ورسوم الحكومة تظهر لكم مستقلة'], ['كم تستغرق', 'من 40 إلى 60 يوما في الغالب حسب الجنسية · والحد الأعلى في العقد 90 يوما من يوم الدفع'], ['هل يمكن أن أستلم أسرع', 'نعم إن اخترتم من العاملات الموجودات داخل المملكة عبر نقل الخدمات'], ['ماذا عن الراتب', 'يحول شهريا عبر مساند إلى محفظتها · وهذا يحمي حقكم وحقها بإثبات واضح'], ['كيف أشتكي إن لم أرض', 'اكتبوا لنا هنا ويصلكم رد خلال ساعتين · ولكم دائما حق الشكوى عبر مساند ' + S.rules.hotline]].map(function (x) { return '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</div></div></section>';
+    // help
+    h += '<section class="s rv" id="s-help"><div class="wrap"><h2 class="disp">نسمعكم قبل أي قرار</h2><div class="contact"><form class="card" id="lead"><div class="grid2"><label class="f">الاسم<input class="inp" name="n" required autocomplete="name"></label><label class="f">الجوال<input class="inp" name="p" required inputmode="tel" autocomplete="tel"></label></div><label class="f" style="margin-top:14px">ماذا تحتاجون<select class="inp" name="k"><option>عاملة جديدة</option><option>سؤال عن طلب قائم</option><option>ملاحظة على العاملة بعد الوصول</option><option>طلب استرداد</option></select></label><label class="f" style="margin-top:14px">التفاصيل<textarea class="inp" name="m"></textarea></label><button class="btn p" style="margin-top:16px">أرسلوا</button></form><div><p style="font-size:18px">نرد خلال ساعتين في أوقات العمل</p><p style="color:var(--mute);margin-top:6px">' + esc(T.hours) + '</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="tel:' + T.phone + '">' + ic('phone', 18) + T.phone + '</a><a class="btn" target="_blank" rel="noopener" href="' + wa + encodeURIComponent('السلام عليكم · أحتاج مساعدة في اختيار عاملة') + '">' + ic('msg', 18) + 'واتساب</a></div></div></div></div></section>';
+    return h + foot();
+  }
+  function calc(c) {
+    var fee = T.fees[c], vat = Math.round(fee * .15);
+    return '<b>' + C(c) + '</b><div style="margin-top:10px"><div class="row"><span>رسوم المكتب</span><span class="num">' + F.n(fee) + '</span></div><div class="row"><span>ضريبة القيمة المضافة 15٪</span><span class="num">' + F.n(vat) + '</span></div><div class="row"><span>الإجمالي للمكتب</span><span class="tot">' + F.n(fee + vat) + '</span></div></div><ul class="inc"><li>يشمل التأشيرة والفحص والتذكرة والتهيئة والاستقبال</li><li>رسوم الحكومة والتأمين تظهر لكم مستقلة في مساند</li><li>أقل من السقف المعلن بـ ' + F.n(Math.max(0, S.countries[c].cap - fee)) + ' ريال</li></ul>';
+  }
+  function trackBlock(o) {
+    if (!o) return '';
+    var k = M.si(o.stage), w = ix.W[o.worker], e = M.elapsed(o), h = '<div class="track"><ol class="tl">';
+    S.stages.forEach(function (s, i) { var t = o.times[s[0]]; h += '<li class="' + (i < k ? 'on' : i === k ? 'on cur' : 'off') + '"><i></i><span><b>' + s[1] + '</b><small>' + s[2] + '</small></span><span class="d">' + (t ? F.d(t) : '') + '</span></li>'; });
+    h += '</ol><div class="clock"><b>' + o.id + ' · ' + esc(w.name.split(' ')[0]) + ' من ' + C(o.c) + '</b>';
+    if (M.pre(o)) h += '<div class="bar90"><i style="width:' + Math.min(100, e / 90 * 100) + '%"></i></div><p class="num" style="font-size:15px">اليوم ' + e + ' من 90 · الخطوة القادمة ' + S.stages[k + 1][1] + '</p><p style="color:var(--mute);font-size:14.5px;margin-top:6px">نقدر الوصول بإذن الله خلال ' + Math.max(3, 60 - e) + ' يوما</p>';
+    else if (o.stage === 'trial') h += '<p style="margin-top:10px">يوم ' + M.trialDay(o) + ' من 90 في فترة التجربة · مكالمتنا القادمة ' + ((M.dueChecks(o)[0] || S.checks.filter(function (c) { return c[0] > M.trialDay(o); })[0] || ['', 'عند الحاجة'])[1]) + '</p>';
+    else h += '<p style="margin-top:10px">' + S.stages[k][2] + '</p>';
+    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn s" target="_blank" rel="noopener" href="' + wa + encodeURIComponent('سؤال عن طلبي ' + o.id) + '">' + ic('msg', 16) + 'اسألوا عن الطلب</a></div></div></div>';
+    return h;
+  }
+
+  /* ---------- cv page ---------- */
+  function cvPage(id) {
+    var w = ix.W[id]; if (!w) return home();
+    var h = bar() + '<main class="page"><div class="wrap"><a class="back" href="#s-cvs">' + ic('arrow', 16) + 'كل السير</a><div class="cvpage"><div><div class="vid"><div><div class="ini">' + esc(w.name.slice(0, 1)) + '</div><p style="margin-top:14px;opacity:.75">' + (w.video ? ic('play', 20) + ' فيديو تعريفي 60 ثانية · مكانه في النسخة الفعلية' : 'الفيديو قيد الطلب من الوكيل') + '</p></div></div></div><div><h1 class="disp" style="font-size:clamp(30px,4vw,44px);font-weight:400">' + esc(w.name) + '</h1><p style="color:var(--mute)">' + C(w.c) + ' · ' + S.profs[w.prof] + ' · ' + w.age + ' سنة</p><p style="margin-top:16px;font-size:18px">' + esc(w.story) + '</p><dl class="kv"><dt>الخبرة</dt><dd>' + w.exp + ' سنوات</dd><dt>الديانة</dt><dd>' + w.rel + '</dd><dt>اللغات</dt><dd>' + S.countries[w.c].lang.join(' · ') + (w.skills.indexOf('arabic') >= 0 ? ' · العربية' : '') + '</dd><dt>تجيد</dt><dd>' + w.skills.map(function (k) { return S.skills[k]; }).join(' · ') + '</dd><dt>التعليم</dt><dd>' + w.edu + '</dd><dt>الرسوم</dt><dd>' + F.n(T.fees[w.c]) + ' ريال + الضريبة</dd><dt>الوصول المتوقع</dt><dd>' + (w.status === 'housing' ? 'خلال أيام · موجودة داخل المملكة' : 'نحو ' + S.countries[w.c].days + ' يوما') + '</dd></dl><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><button class="btn p" id="reserve">' + ic('check', 18) + 'احجزوها لي</button><button class="btn" id="askq">اسألوها سؤالا</button></div><p style="font-size:13.5px;color:var(--faint);margin-top:12px">الحجز يحفظها لكم 48 ساعة دون أي دفع · العقد والدفع في مساند فقط</p></div></div></div></main>' + foot();
+    return h;
+  }
+  function reserveSheet(w) {
+    var el = document.createElement('div');
+    el.innerHTML = '<div style="position:fixed;inset:0;background:rgb(0 0 0 / .45);z-index:80;display:grid;place-items:center;padding:16px" id="ov"><form class="card" style="width:min(440px,100%)" id="rf"><b style="font-size:18px">نحجز ' + esc(w.name.split(' ')[0]) + ' لكم 48 ساعة</b><p style="color:var(--mute);font-size:14.5px;margin-top:4px">نتصل بكم خلال ساعتين لنكمل العقد في مساند</p><label class="f" style="margin-top:14px">الاسم<input class="inp" name="n" required></label><label class="f" style="margin-top:10px">الجوال<input class="inp" name="p" required inputmode="tel"></label><div style="display:flex;gap:10px;margin-top:16px"><button class="btn p">احجزوها</button><button type="button" class="btn" id="cx">إلغاء</button></div></form></div>';
+    document.body.appendChild(el);
+    $('#cx', el).onclick = function () { el.remove(); };
+    $('#rf', el).onsubmit = function (e) { e.preventDefault(); var f = e.target; db.leads.unshift({ at: Date.now(), name: f.n.value, phone: f.p.value, kind: 'reserve', worker: w.id }); db.tickets.unshift({ id: 'T' + Date.now().toString().slice(-5), order: null, type: 'other', note: 'حجز من الموقع: ' + f.n.value + ' ' + f.p.value + ' يريد ' + w.name, at: Date.now(), src: 'site', status: 'open', owner: 'u1' }); db.log.unshift({ at: Date.now(), text: 'حجز من الموقع للسيرة ' + w.id + ' · ' + f.n.value }); save(); el.remove(); toast('تم الحجز · نتصل بكم خلال ساعتين'); };
+  }
+
+  /* ---------- choose (match) ---------- */
+  var qz = { prof: '', need: [], rel: '', c: '' };
+  function choose() {
+    var h = bar() + '<main class="page"><div class="wrap"><a class="back" href="#">' + ic('arrow', 16) + 'الرئيسية</a><h1 class="disp" style="font-size:clamp(30px,4vw,44px);font-weight:400">أخبرونا عن بيتكم ونرتب لكم السير</h1><p style="color:var(--mute);margin-top:8px">أربعة أسئلة · والنتيجة تتغير مع كل اختيار</p><div class="quiz" style="margin-top:20px">';
+    function opts(k, arr, multi) { return '<div class="opts">' + arr.map(function (x) { var on = multi ? qz[k].indexOf(x[0]) >= 0 : qz[k] === x[0]; return '<button class="chip" data-q="' + k + '" data-v="' + x[0] + '" data-m="' + (multi ? 1 : 0) + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+    h += '<div class="q"><b>من تحتاجون</b>' + opts('prof', [['', 'لا يهم']].concat(Object.keys(S.profs).map(function (k) { return [k, S.profs[k]]; }))) + '</div>';
+    h += '<div class="q"><b>ما الأهم في بيتكم</b>' + opts('need', [['kids', 'أطفال'], ['baby', 'رضيع'], ['elder', 'كبير سن'], ['cook', 'طبخ'], ['arabic', 'تتحدث العربية'], ['english', 'تتحدث الإنجليزية'], ['gulf', 'عملت في الخليج']], true) + '</div>';
+    h += '<div class="q"><b>الديانة</b>' + opts('rel', [['', 'لا يهم'], ['مسلم', 'مسلمة']]) + '</div>';
+    h += '<div class="q"><b>الجنسية</b>' + opts('c', [['', 'لا يهم']].concat(Object.keys(S.countries).map(function (k) { return [k, S.countries[k].n + ' · ' + F.n(T.fees[k])]; }))) + '</div></div>';
+    var m = M.match(db, qz).filter(function (x) { return x.w.verified; }).slice(0, 6);
+    h += '<h2 class="disp" style="font-size:26px;font-weight:400;margin-top:34px">الأقرب لبيتكم</h2><div class="cvgrid">' + (m.length ? m.map(cvCard).join('') : '<p style="color:var(--mute)">لا توجد سيرة بكل هذه الشروط الآن · خففوا شرطا أو اكتبوا لنا ونطلبها من الوكيل</p>') + '</div></div></main>' + foot();
+    return h;
+  }
+
+  /* ---------- portal / track ---------- */
+  function portal(id) {
+    var o = id && ix.O[id], h = bar() + '<main class="page"><div class="wrap"><a class="back" href="#">' + ic('arrow', 16) + 'الرئيسية</a>';
+    if (!o) {
+      var sample = db.orders.filter(function (x) { return x.stage === 'visa'; })[0];
+      h += '<h1 class="disp" style="font-size:clamp(30px,4vw,44px);font-weight:400">تابعوا طلبكم</h1><form class="card" id="pf" style="max-width:460px;margin-top:20px"><label class="f">رقم الطلب<input class="inp" name="o" placeholder="مثل ' + sample.id + '" required></label><label class="f" style="margin-top:12px">آخر أربعة أرقام من جوالكم<input class="inp" name="p" inputmode="numeric" maxlength="4" placeholder="أي أربعة أرقام في التجربة"></label><button class="btn p" style="margin-top:16px">اعرضوا الطلب</button><p style="font-size:13.5px;color:var(--faint);margin-top:10px">للتجربة جربوا ' + sample.id + '</p></form>';
+    } else {
+      var c = ix.C[o.client], w = ix.W[o.worker];
+      h += '<h1 class="disp" style="font-size:clamp(28px,3.6vw,40px);font-weight:400">أهلا ' + esc(c.name.split(' ').slice(0, 2).join(' ')) + '</h1>' + trackBlock(o);
+      if (o.stage === 'trial') h += '<form class="card" id="wk" style="margin-top:26px;max-width:620px"><b>كيف كان هذا الأسبوع</b><p style="color:var(--mute);font-size:14.5px">إجابتكم تصل لفريق الرعاية فقط · ولا تصل للعاملة</p><div class="opts" style="margin-top:12px">' + [5, 4, 3, 2, 1].map(function (n) { return '<button type="button" class="chip" data-r="' + n + '">' + ['', 'صعب', 'غير مريح', 'مقبول', 'جيد', 'ممتاز'][n] + '</button>'; }).join('') + '</div><label class="f" style="margin-top:12px">شيء تحبون أن نعرفه<textarea class="inp" name="m"></textarea></label><button class="btn p" style="margin-top:12px">أرسلوا</button></form>';
+      if (o.stage === 'arrive' || o.stage === 'trial') h += '<div class="card" style="margin-top:20px;max-width:620px"><b>ملف الاستقرار</b><ul class="inc"><li>غرفة مستقلة ويوم راحة مكتوب</li><li>جوال وشريحة للتواصل مع أهلها</li><li>محفظة الراتب في مساند</li><li>الجواز معها</li></ul><a class="btn s" style="margin-top:12px" target="_blank" rel="noopener" href="../worker/?t=' + TID + '&w=' + w.id + '&l=' + S.countries[w.c].wl + '">ما تراه العاملة في تطبيقها</a></div>';
+    }
+    return h + '</div></main>' + foot();
+  }
+
+  /* ---------- router ---------- */
+  function route() {
+    var hs = location.hash.slice(1), app = $('#app'), m;
+    if ((m = hs.match(/^cv=(W\d+)/))) app.innerHTML = cvPage(m[1]);
+    else if (hs === 'choose') app.innerHTML = choose();
+    else if ((m = hs.match(/^track=(R-\d+)/))) app.innerHTML = portal(m[1]);
+    else if (hs === 'portal') app.innerHTML = portal(null);
+    else { app.innerHTML = home(); if (hs && hs.indexOf('s-') === 0) { var t = document.getElementById(hs); if (t) setTimeout(function () { t.scrollIntoView(); }, 30); } else window.scrollTo(0, 0); bindHome(); }
+    if (!/^s-/.test(hs) && hs) window.scrollTo(0, 0);
+    bindAll();
+  }
+  function bindAll() {
+    $$('[data-cv]').forEach(function (b) { b.onclick = function () { location.hash = 'cv=' + b.dataset.cv; }; });
+    var rs = $('#reserve'); if (rs) { var id = location.hash.match(/W\d+/)[0]; rs.onclick = function () { reserveSheet(ix.W[id]); }; $('#askq').onclick = function () { window.open(wa + encodeURIComponent('أريد أن أسأل ' + ix.W[id].name + ' (' + id + ') سؤالا قبل الحجز'), '_blank', 'noopener'); }; }
+    $$('[data-q]').forEach(function (b) { b.onclick = function () { var k = b.dataset.q, v = b.dataset.v; if (b.dataset.m === '1') { var i = qz[k].indexOf(v); if (i >= 0) qz[k].splice(i, 1); else qz[k].push(v); } else qz[k] = v; var y = window.scrollY; route(); window.scrollTo(0, y); }; });
+    var pf = $('#pf'); if (pf) pf.onsubmit = function (e) { e.preventDefault(); var v = pf.o.value.trim().toUpperCase().replace(/^R?-?/, 'R-'); if (ix.O[v]) location.hash = 'track=' + v; else toast('لم نجد هذا الرقم · تأكدوا منه أو راسلونا'); };
+    var wk = $('#wk'); if (wk) { var rate = 0; $$('[data-r]', wk).forEach(function (b) { b.onclick = function () { rate = +b.dataset.r; $$('[data-r]', wk).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; }); wk.onsubmit = function (e) { e.preventDefault(); var o = ix.O[location.hash.match(/R-\d+/)[0]]; if (rate) o.famRate.push(rate); if (wk.m.value) db.tickets.unshift({ id: 'T' + Date.now().toString().slice(-5), order: o.id, type: rate <= 2 ? 'fit' : 'other', note: 'من العائلة: ' + wk.m.value, at: Date.now(), src: 'site', status: 'open', owner: 'u3' }); save(); toast('وصلنا رأيكم · شكرا لكم'); wk.reset(); }; }
+    var ld = $('#lead'); if (ld) ld.onsubmit = function (e) { e.preventDefault(); db.leads.unshift({ at: Date.now(), name: ld.n.value, phone: ld.p.value, kind: ld.k.value, note: ld.m.value }); db.tickets.unshift({ id: 'T' + Date.now().toString().slice(-5), order: null, type: /استرداد/.test(ld.k.value) ? 'refund' : 'other', note: ld.k.value + ' · ' + ld.n.value + ' ' + ld.p.value + (ld.m.value ? ' · ' + ld.m.value : ''), at: Date.now(), src: 'site', status: 'open', owner: 'u1' }); save(); ld.reset(); toast('وصلتنا رسالتكم · نرد خلال ساعتين'); };
+  }
+  function bindHome() {
+    $('#calc').innerHTML = calc(Object.keys(S.countries)[0]);
+    $$('.ptbl tr[data-c]').forEach(function (tr) { tr.onclick = function () { $$('.ptbl tr[data-c]').forEach(function (x) { x.removeAttribute('aria-selected'); }); tr.setAttribute('aria-selected', 'true'); $('#calc').innerHTML = calc(tr.dataset.c); }; });
+    $$('#cvF .chip').forEach(function (b) { b.onclick = function () { cvFilter = b.dataset.p; $$('#cvF .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('#cvG').innerHTML = avail().filter(function (w) { return !cvFilter || w.prof === cvFilter; }).slice(0, 6).map(cvCard).join(''); bindAll(); }; });
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }) : null;
+    $$('.rv').forEach(function (x) { if (io) io.observe(x); else x.classList.add('in'); });
+  }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('DOMContentLoaded', route);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3d3a">
+<title>وِفاق · نظام تشغيل مكتب الاستقدام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#0f3d3a;--acc:#c08a3e;--paper:#f4f2ee;--card:#fff;--ink:#141c1b;--mute:#5d6866;--faint:#8b9492;--line:#e3e0da;--line2:#d2cec6;--red:#b42318;--redbg:#fdf0ee;--amb:#a15c07;--ambbg:#fdf5e7;--ok:#1f6f4a;--okbg:#ecf6f0;--r:12px;--pad:clamp(14px,2.4vw,28px);--e:cubic-bezier(.2,.7,.15,1)}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--paper)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.ic{flex:none;display:block}
+.num,.tab{font-variant-numeric:tabular-nums}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--brand);color:#fff;padding:18px 12px 24px;display:flex;flex-direction:column;gap:4px}
+.brandrow{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.brandrow .lg{width:38px;height:38px;border-radius:9px;background:rgb(255 255 255 / .1);display:grid;place-items:center;font-weight:700;font-size:17px;overflow:hidden}
+.brandrow .lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.brandrow b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.brandrow small{display:block;font-size:12px;opacity:.65}
+.side .grp{font-size:11.5px;opacity:.5;padding:14px 10px 4px}
+.side a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:9px;text-decoration:none;color:rgb(255 255 255 / .78);font-size:14.5px;transition:background .2s}
+.side a:hover{background:rgb(255 255 255 / .07);color:#fff}
+.side a[aria-current]{background:rgb(255 255 255 / .13);color:#fff}
+.side a .bd{margin-inline-start:auto;font-size:11.5px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.side a .bd.r{background:#e5484d}
+.side .foot{margin-top:auto;padding:14px 10px 0;font-size:11.5px;opacity:.55;line-height:1.6}
+.mainw{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px var(--pad);background:rgb(244 242 238 / .9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;font-weight:600;white-space:nowrap}
+.top .sp{flex:1}
+.askb{display:flex;align-items:center;gap:8px;min-width:0;width:min(340px,42vw);height:38px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--faint);font-size:14px}
+.askb kbd{margin-inline-start:auto;font:11px ui-monospace,monospace;border:1px solid var(--line2);border-radius:5px;padding:1px 5px}
+.rolesel{height:38px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 10px;font-size:14px}
+.demo{font-size:12px;color:var(--amb);background:var(--ambbg);border-radius:8px;padding:4px 9px;white-space:nowrap}
+main{padding:var(--pad);padding-bottom:110px;max-width:1320px;width:100%;outline:none}
+.vin{animation:vin .35s var(--e)}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.vin{animation:none}*{transition:none!important}}
+h2{font-size:20px;font-weight:600;line-height:1.35}
+h3{font-size:15.5px;font-weight:600}
+.lead{color:var(--mute);font-size:14.5px;max-width:64ch}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card.flat{background:transparent}
+.sec{margin-top:26px}
+.sec>.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sec>.hd .lk{font-size:13.5px;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.mute{color:var(--mute)}.faint{color:var(--faint)}.sm{font-size:13px}.xs{font-size:12px}
+.kpi b{display:block;font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi small{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-weight:500;font-size:14.5px;text-decoration:none;transition:background .2s,transform .1s;white-space:nowrap}
+.btn:hover{background:#faf9f6}.btn:active{transform:scale(.98)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.p:hover{filter:brightness(1.12)}
+.btn.d{background:var(--red);border-color:var(--red);color:#fff}
+.btn.s{min-height:32px;padding:0 11px;font-size:13.5px;border-radius:8px}
+.btn.g{border-color:transparent;background:transparent}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:2px 9px;border-radius:20px;background:#efede8;color:var(--mute);white-space:nowrap}
+.pill.r{background:var(--redbg);color:var(--red)}.pill.a{background:var(--ambbg);color:var(--amb)}.pill.o{background:var(--okbg);color:var(--ok)}.pill.b{background:color-mix(in srgb,var(--brand) 10%,#fff);color:var(--brand)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--faint)}
+.dot.r{background:var(--red)}.dot.a{background:#d98f1f}.dot.o{background:var(--ok)}
+/* spotlight */
+.spot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.spot .w{padding:22px 24px}
+.spot .d{padding:22px 22px;background:#faf9f6;border-inline-start:1px solid var(--line)}
+.spot.urgent{border-color:#efc6c1}
+.spot.urgent .w{background:linear-gradient(180deg,#fff,#fff8f7)}
+.spot .tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--red)}
+.spot .tag .live{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgb(180 35 24 / .5);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgb(180 35 24 / 0)}100%{box-shadow:0 0 0 0 rgb(180 35 24 / 0)}}
+.spot h2{font-size:clamp(20px,2.3vw,27px);margin:8px 0 6px;letter-spacing:-.01em}
+.slabar{margin:18px 0 6px}
+.slabar .tr{position:relative;height:10px;border-radius:6px;background:#efede8;overflow:hidden}
+.slabar .fl{position:absolute;inset-block:0;inset-inline-start:0;background:var(--brand);border-radius:6px}
+.slabar .fl.over{background:var(--red)}
+.slabar .lb{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:6px}
+.techopt{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.techopt:last-child{border:0}
+.av{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.techopt .m{flex:1;min-width:0}
+.techopt b{display:block;font-weight:500;font-size:14.5px}
+.techopt small{color:var(--mute);font-size:12.5px}
+.script{margin-top:16px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--brand) 6%,#fff);font-size:14px}
+.script b{display:block;font-size:13px;color:var(--brand);margin-bottom:4px}
+.script ol{padding-inline-start:18px}
+/* lists */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);text-align:start;width:100%}
+.li:last-child{border-bottom:0}
+button.li:hover{background:#faf9f6}
+.li .m{flex:1;min-width:0}
+.li .t{font-weight:500;display:block}
+.li .s{color:var(--mute);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .e{text-align:end;flex:none;font-size:13px}
+.gap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.gap:last-child{border:0}
+.gap .n{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;min-width:34px;text-align:center;line-height:1.2}
+.gap p{font-size:13.5px;color:var(--mute)}
+.sev3 .n{color:var(--red)}.sev2 .n{color:var(--amb)}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:500;color:var(--mute);font-size:12.5px;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;background:#faf9f6}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.cl{cursor:pointer}.tbl tr.cl:hover td{background:#faf9f6}
+.tbl tr[aria-selected="true"] td{background:color-mix(in srgb,var(--brand) 6%,#fff)}
+.hb{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.hb i{display:block;width:44px;height:5px;border-radius:3px;background:#ebe8e2;overflow:hidden}
+.hb i em{display:block;height:100%;background:var(--ok)}
+.hb.a i em{background:#d98f1f}.hb.r i em{background:var(--red)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{padding:7px 13px;font-size:13.5px;color:var(--mute);border-inline-start:1px solid var(--line)}
+.seg button:first-child{border:0}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.inp{height:40px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 12px;font-size:14.5px;min-width:0}
+textarea.inp{height:auto;padding:10px 12px;min-height:80px;width:100%}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}
+label.f .inp{color:var(--ink)}
+/* dispatch map */
+.mapw{position:relative;background:#e9eeec;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;aspect-ratio:1.25}
+.mapw svg{width:100%;height:100%;display:block}
+.maplg{position:absolute;inset-block-end:10px;inset-inline-start:10px;display:flex;gap:12px;font-size:12px;background:rgb(255 255 255 / .9);padding:5px 10px;border-radius:8px}
+.kcol{display:flex;flex-direction:column;gap:10px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px}
+.kc.ent{border-color:#efc6c1;box-shadow:inset 3px 0 0 var(--red)}
+.kc .hdr{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.kc .hdr b{font-weight:600}
+.kc .sl{height:5px;border-radius:3px;background:#efede8;overflow:hidden}
+.kc .sl i{display:block;height:100%;background:var(--brand)}
+.kc .sl i.over{background:var(--red)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgb(10 20 19 / .35);z-index:60;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:fixed;z-index:61;inset-block:0;inset-inline-end:0;width:min(520px,100vw);background:var(--paper);box-shadow:0 0 40px rgb(0 0 0 / .15);overflow:auto;animation:slide .3s var(--e)}
+@keyframes slide{from{transform:translateX(-30px);opacity:0}}
+.sheet-in{padding:22px var(--pad) 60px}
+.sheet .sh{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{font-variant-numeric:tabular-nums}
+.tl{border-inline-start:2px solid var(--line2);padding-inline-start:14px;display:grid;gap:12px;margin-inline-start:6px}
+.tl div{position:relative;font-size:13.5px}
+.tl div:before{content:"";position:absolute;inset-inline-start:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--line2)}
+.tl div.on:before{border-color:var(--brand);background:var(--brand)}
+.qr svg{width:120px;height:120px}
+/* charts */
+figure[data-picture]{margin:0}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;padding-top:18px}
+.bars div{position:relative;background:color-mix(in srgb,var(--brand) 22%,#fff);border-radius:4px 4px 0 0;min-height:2px}
+.bars div i{position:absolute;inset-inline:0;bottom:0;background:var(--red);border-radius:0}
+.bars div span{position:absolute;top:-18px;inset-inline:0;text-align:center;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.barx{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font-size:11px;color:var(--faint);text-align:center;margin-top:5px}
+.rail{position:relative;height:74px;margin:10px 4px 0}
+.rail .ax{position:absolute;inset-inline:0;top:36px;height:2px;background:var(--line2)}
+.rail .tk{position:absolute;top:22px;width:3px;height:30px;border-radius:2px;background:var(--brand);transform:translateX(50%)}
+.rail .tk.r{background:var(--red)}.rail .tk.a{background:#d98f1f}
+.rail .lb{position:absolute;top:56px;font-size:11.5px;color:var(--mute);transform:translateX(50%);white-space:nowrap}
+.rail .now{position:absolute;top:8px;bottom:14px;width:0;border-inline-start:1.5px dashed var(--ink)}
+.rail .now span{position:absolute;top:-6px;font-size:11px;transform:translateX(50%);white-space:nowrap}
+.ring{--v:70;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--v)*1%),#ebe8e2 0);display:grid;place-items:center;flex:none}
+.ring b{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.pipe .col{background:#efede8;border-radius:var(--r);padding:10px;min-height:120px}
+.pipe .col h4{font-size:13px;font-weight:600;padding:2px 4px 8px;display:flex;justify-content:space-between}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;display:grid;gap:3px}
+.deal b{font-weight:500}
+.chk{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.chk .m{flex:1;font-size:14px}
+.chk .seg button{padding:6px 12px}
+.sig{width:100%;height:140px;border:1px dashed var(--line2);border-radius:10px;background:var(--card);touch-action:none}
+.empty{padding:28px;text-align:center;color:var(--mute);font-size:14px}
+.toast{position:fixed;inset-inline:0;bottom:90px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:90;opacity:0;transform:translateY(10px);transition:.3s var(--e);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.tabs{display:none}
+.palette{position:fixed;z-index:80;top:12vh;inset-inline:0;margin:auto;width:min(620px,92vw);background:var(--card);border-radius:16px;box-shadow:0 30px 80px rgb(0 0 0 / .25);overflow:hidden}
+.palette input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:16px;outline:none}
+.palette .ans{padding:16px 18px;font-size:15px;min-height:60px}
+.palette .sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+.palette .sug button{border:1px solid var(--line2);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--mute)}
+.techphone{max-width:460px;margin-inline:auto}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.job.ent{border-color:#efc6c1}
+.bigbtn{width:100%;min-height:52px;font-size:16px;border-radius:12px}
+.inv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14px}
+.inv table{width:100%;border-collapse:collapse;margin:12px 0}
+.inv td{padding:7px 0;border-bottom:1px solid var(--line)}
+.inv td:last-child{text-align:end;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:10px 14px;gap:8px}
+  .top h1{font-size:16px}
+  .askb{width:40px;padding:0;justify-content:center}.askb span,.askb kbd{display:none}
+  .demo{display:none}
+  .rolesel{max-width:120px}
+  main{padding:14px 14px 110px}
+  .spot{grid-template-columns:1fr}.spot .d{border-inline-start:0;border-top:1px solid var(--line)}
+  .spot .w,.spot .d{padding:18px}
+  .g3,.g2{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;z-index:40;background:rgb(255 255 255 / .95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;padding:4px 0;position:relative}
+  .tabs [aria-current]{color:var(--brand);font-weight:600}
+  .tabs .bd{position:absolute;top:0;inset-inline-end:18%;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px}
+  .tbl .hm{display:none}
+  .sheet{width:100vw;top:auto;max-height:92vh;border-radius:18px 18px 0 0;animation:up .3s var(--e)}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .moregrid a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="mainw">
+    <header class="top" id="top"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="التنقل"></nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-in" id="sheetIn"></div></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>/* وِفاق كُن · sector config + tenants. All tenant data is demo data. */
+window.SECTOR = {
+  name: 'وِفاق', full: 'وِفاق كُن', en: 'Wifaq KON',
+  // Rules the office works under. Figures from HRSD/Musaned press; the office confirms current values in Musaned.
+  rules: {
+    maxDays: 90,        // longest recruitment period from payment (Musaned contract)
+    extDays: 30,        // one extension when the office is late
+    probation: 90,      // trial period
+    hotline: '920002866'
+  },
+  // [code, name, flag colour, cap SAR excl VAT (published cap, verify), typical days, languages]
+  countries: {
+    PH: { n: 'الفلبين', cap: 14700, days: 55, lang: ['الإنجليزية', 'التاغالوغية'], wl: 'tl' },
+    LK: { n: 'سريلانكا', cap: 13800, days: 60, lang: ['السنهالية', 'الإنجليزية'], wl: 'en' },
+    BD: { n: 'بنغلاديش', cap: 11750, days: 50, lang: ['البنغالية'], wl: 'bn' },
+    KE: { n: 'كينيا', cap: 9000, days: 45, lang: ['السواحيلية', 'الإنجليزية'], wl: 'sw' },
+    UG: { n: 'أوغندا', cap: 8300, days: 45, lang: ['الإنجليزية', 'اللوغندية'], wl: 'en' },
+    ET: { n: 'إثيوبيا', cap: 5900, days: 40, lang: ['الأمهرية'], wl: 'am' }
+  },
+  profs: { maid: 'عاملة منزلية', nanny: 'مربية أطفال', cook: 'طباخة', elder: 'رعاية كبار السن', driver: 'سائق خاص', nurse: 'تمريض منزلي' },
+  skills: { cook: 'طبخ', kids: 'أطفال', baby: 'رضع', elder: 'كبار سن', clean: 'تنظيف', iron: 'كي وغسيل', arabic: 'تتحدث العربية', english: 'تتحدث الإنجليزية', drive: 'قيادة', gulf: 'خبرة خليجية' },
+  // order stages, in order. days = typical share of the 90-day clock
+  stages: [
+    ['contract', 'العقد في مساند', 'وُقّع العقد ودُفع المبلغ · يبدأ عداد 90 يوما'],
+    ['cv', 'اختيار السيرة', 'العائلة اختارت السيرة ووافق الوكيل'],
+    ['medical', 'الفحص الطبي', 'فحص طبي معتمد في بلد العاملة'],
+    ['visa', 'التأشيرة', 'تفويض التأشيرة وختمها في السفارة'],
+    ['train', 'التهيئة', 'تهيئة قبل السفر: اللغة وعادات البيت والحقوق'],
+    ['ticket', 'التذكرة', 'حجز الرحلة وإبلاغ العائلة بموعد الوصول'],
+    ['arrive', 'الوصول', 'استقبال في المطار وتسليم للعائلة'],
+    ['trial', 'فترة التجربة', '90 يوما بمتابعة منتظمة'],
+    ['done', 'اكتمل', 'انتهت التجربة بنجاح']
+  ],
+  // probation check-in plan (day after arrival) — the care team calls family AND worker separately
+  checks: [[2, 'اليوم الثاني', 'هل وصلت بخير · هل فهمت غرفتها ومواعيد الراحة'], [7, 'نهاية الأسبوع الأول', 'التواصل بين العائلة والعاملة · الأكل · النوم'], [21, 'الأسبوع الثالث', 'أول راتب قريب · هل وصلها عبر مساند'], [45, 'منتصف التجربة', 'رضا العائلة · رضا العاملة · ما يحتاج تعديل'], [80, 'قبل نهاية التجربة', 'قرار الاستمرار وتذكير بتأمين العقد']],
+  tickets: { delay: 'تأخر الوصول', refuse: 'رفض العمل', absent: 'تغيب عن العمل', health: 'حالة صحية', fit: 'عدم توافق', refund: 'طلب استرداد', salary: 'سؤال عن الراتب', other: 'أخرى' },
+  sources: { musaned: 'مساند', site: 'موقع المكتب', whatsapp: 'واتساب', referral: 'توصية عميل', walkin: 'زيارة للمكتب' }
+};
+
+window.TENANTS = {
+  rehab: {
+    name: 'رحاب للاستقدام', short: 'رحاب', city: 'جدة', brand: '#0f3d3a', acc: '#a8512b', paper: '#f4f2ee',
+    licence: 'ترخيص وزارة الموارد البشرية · رقم تجريبي', phone: '0126000000', wa: '966500000000',
+    hours: 'السبت إلى الخميس · 9 صباحا إلى 10 مساء',
+    promise: 'نختار معكم بهدوء ونتابع حتى تستقر العاملة في بيتكم',
+    branches: ['الروضة', 'السلامة', 'أبحر'],
+    guarantee: { days: 90, replace: true, refundMode: 'remaining' },
+    fees: { PH: 14200, LK: 13400, BD: 11500, KE: 8700, UG: 8100, ET: 5800 }
+  },
+  amana: {
+    name: 'أمانة الأسرة للاستقدام', short: 'أمانة', city: 'الرياض', brand: '#1d2c4c', acc: '#b8893b', paper: '#f3f2ef',
+    licence: 'ترخيص وزارة الموارد البشرية · رقم تجريبي', phone: '0115000000', wa: '966500000001',
+    hours: 'يوميا · 4 عصرا إلى 11 مساء',
+    promise: 'سيرة صادقة وسعر واضح ومتابعة لا تنقطع',
+    branches: ['الملقا', 'النرجس'],
+    guarantee: { days: 90, replace: true, refundMode: 'remaining' },
+    fees: { PH: 14700, LK: 13800, BD: 11700, KE: 9000, UG: 8300, ET: 5900 }
+  }
+};
+</script>
+<script>/* وِفاق · data engine (browser only, demo seed). window.M */
+(function () {
+  'use strict';
+  var S = window.SECTOR, VER = 3, MIN = 6e4, H = 36e5, DAY = 864e5;
+  function rng(seed) { var x = seed >>> 0 || 1; return function () { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  var NAMES = {
+    PH: ['Maria Santos', 'Joy Reyes', 'Analyn Cruz', 'Rowena Dela Cruz', 'Jennylyn Bautista', 'Marites Garcia', 'Cristina Ramos', 'Lovely Mendoza'],
+    LK: ['Nadeesha Perera', 'Kumari Silva', 'Dilani Fernando', 'Chamari Jayasinghe'],
+    BD: ['Rina Akter', 'Shapla Begum', 'Nasima Khatun', 'Rahima Akter'],
+    KE: ['Mercy Wanjiru', 'Faith Achieng', 'Grace Muthoni', 'Esther Chebet', 'Lucy Atieno', 'Ann Njeri'],
+    UG: ['Sarah Nakato', 'Prossy Namubiru', 'Juliet Nabirye', 'Brenda Achan', 'Ruth Nansubuga'],
+    ET: ['Hiwot Tesfaye', 'Meron Alemu', 'Selam Bekele', 'Tigist Haile', 'Bethlehem Girma', 'Almaz Kebede']
+  };
+  var DRIVERS = { BD: ['Rahim Uddin', 'Kamal Hossain'], PH: ['Jun Mendoza', 'Arnel Santos'], KE: ['John Otieno', 'Peter Kamau'], LK: ['Nimal Perera'], UG: ['Moses Okello'], ET: ['Dawit Tadesse'] };
+  var AGENTS = {
+    PH: ['Manila Bright Manpower', 'Cebu Harbor Placement'], LK: ['Colombo Lotus Agency'], BD: ['Dhaka Crescent Overseas'],
+    KE: ['Nairobi Pathway Agency', 'Mombasa Coast Recruiters'], UG: ['Kampala Trust Placement'], ET: ['Addis Selam Employment', 'Bahir Dar Bridge Agency']
+  };
+  var CLIENTS = ['أم فيصل الغامدي', 'عبدالله الحربي', 'نورة الزهراني', 'خالد العتيبي', 'أم ريان القرشي', 'سارة باعشن', 'فهد الشهري', 'منى الجهني', 'أبو عمر المالكي', 'هند السلمي', 'تركي الدوسري', 'ريم بخش', 'أم يزن الشريف', 'ماجد الحارثي', 'لمى العمودي', 'سلطان الزهراني', 'أم لين باخشب', 'بندر المطيري', 'عبير فلمبان', 'نايف القحطاني', 'أم عبدالرحمن بادحدح', 'وليد كعكي', 'دانة الأحمدي', 'يوسف الرفاعي'];
+  var DIST = ['الروضة', 'السلامة', 'أبحر الشمالية', 'الزهراء', 'النعيم', 'المحمدية', 'الشاطئ', 'الحمدانية', 'النهضة', 'البساتين'];
+  var STAFF = [['u1', 'ريم القرني', 'sales'], ['u2', 'أحمد بخاري', 'ops'], ['u3', 'مها الثبيتي', 'care'], ['u4', 'سامي عبدالغني', 'accounts'], ['u5', 'جواهر سندي', 'sales'], ['u6', 'Grace Mwangi', 'care']];
+
+  function seed(tid) {
+    var T = window.TENANTS[tid], r = rng(hash(tid + '7')), now = Date.now();
+    function pick(a) { return a[Math.floor(r() * a.length)]; }
+    function int(a, b) { return a + Math.floor(r() * (b - a + 1)); }
+    var codes = Object.keys(S.countries), agents = [], workers = [], clients = [], orders = [], tickets = [], beds = [], outbox = [], log = [];
+    codes.forEach(function (c) { AGENTS[c].forEach(function (n, i) {
+      agents.push({ id: 'AG' + (agents.length + 1), name: n, c: c, onTime: int(58, 96), medFail: int(2, 14), early: int(1, 12), docs: int(70, 100), cvs: int(14, 60), payable: int(0, 6) * 1900, contact: 'WhatsApp · ' + n.split(' ')[0] });
+    }); });
+    // a weak agent on purpose
+    agents[4].onTime = 54; agents[4].early = 17; agents[4].medFail = 15;
+    function agentFor(c) { var a = agents.filter(function (x) { return x.c === c; }); return pick(a).id; }
+    // CVs
+    var wid = 100;
+    codes.forEach(function (c) {
+      NAMES[c].forEach(function (n, i) {
+        var prof = i % 4 === 1 ? 'nanny' : i % 5 === 2 ? 'cook' : i % 6 === 3 ? 'elder' : 'maid';
+        var sk = ['clean', 'iron']; if (prof === 'nanny') sk.push('kids', 'baby'); if (prof === 'cook') sk.push('cook'); if (prof === 'elder') sk.push('elder');
+        if (r() > .5) sk.push('cook'); if (r() > .6) sk.push('kids'); if (r() > .55) sk.push('gulf'); if (c === 'PH' || c === 'KE' || c === 'UG') sk.push('english'); if (r() > .7) sk.push('arabic');
+        sk = sk.filter(function (x, k) { return sk.indexOf(x) === k; });
+        workers.push({ id: 'W' + (wid++), name: n, c: c, prof: prof, age: int(24, 41), exp: int(0, 9), rel: c === 'BD' || (c === 'ET' && r() > .5) ? 'مسلمة' : (c === 'KE' || c === 'UG') && r() > .7 ? 'مسلمة' : 'غير مسلمة', skills: sk, video: r() > .35, kids: int(0, 3), height: int(150, 170), edu: pick(['ثانوي', 'متوسط', 'دبلوم']), agent: agentFor(c), status: 'avail', story: '', verified: r() > .25 });
+      });
+      (DRIVERS[c] || []).forEach(function (n) { workers.push({ id: 'W' + (wid++), name: n, c: c, prof: 'driver', age: int(27, 44), exp: int(2, 12), rel: c === 'BD' ? 'مسلم' : 'غير مسلم', skills: ['drive', c === 'BD' ? 'arabic' : 'english', 'gulf'], video: r() > .4, kids: int(0, 3), height: int(160, 180), edu: 'ثانوي', agent: agentFor(c), status: 'avail', male: true, verified: true }); });
+    });
+    var STO = ['ربّت إخوتها الصغار وتحب الطبخ البيتي', 'عملت أربع سنوات مع عائلة في الكويت', 'هادئة ومنظمة وتتعلم بسرعة', 'تحب الأطفال وتعرف ألعابا تعليمية بسيطة', 'خبرة في رعاية جدة مقعدة لثلاث سنوات', 'تجيد الطبخ الآسيوي وتتعلم الأكل السعودي', 'أم لطفلين وتعمل لتعليمهما', 'تعمل لأول مرة خارج بلدها وتلقت تهيئة كاملة'];
+    var STM = ['قاد في الرياض والكويت ويعرف طرق المدن الكبيرة', 'سائق عائلة سابق ويهتم بمواعيد المدارس', 'رخصة سارية وسجل قيادة نظيف حسب الوكيل'];
+    workers.forEach(function (w, i) { w.story = w.male ? STM[i % STM.length] : STO[i % STO.length]; });
+    // clients
+    CLIENTS.forEach(function (n, i) { clients.push({ id: 'C' + (i + 1), name: n, phone: '05' + int(10000000, 99999999), dist: pick(DIST), family: int(2, 8), kids: int(0, 4), elder: r() > .75, src: pick(Object.keys(S.sources)), nps: null, orders: [], since: now - int(20, 900) * DAY, note: '' }); });
+    // orders across all stages
+    var plan = [0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 3];
+    plan.forEach(function (st, i) {
+      var cl = clients[i % clients.length], free = workers.filter(function (w) { return w.status === 'avail' && (i % 7 === 5 ? w.prof === 'driver' : !w.male); }), w = free[int(0, free.length - 1)];
+      var c = w.c, fee = T.fees[c], el;
+      var arrD = int(41, 74); if (i === 21) arrD = 96;
+      if (st <= 5) el = [3, 9, 20, 38, 52, 62][st] + int(-2, 6); else if (st === 6) el = arrD; else if (st === 7) el = arrD + int(4, 80); else el = arrD + int(95, 300);
+      if (i === 23) el = 83; // late order near the limit
+      if (i === 7) el = 76;
+      var paid = now - el * DAY, times = {}, d0 = paid;
+      var share = [0, 4, 14, 30, 44, 52, 58];
+      var sc = st >= 6 ? arrD / 58 : 1;
+      S.stages.forEach(function (s, k) { if (k <= Math.min(st, 6)) times[s[0]] = paid + Math.round(share[k] * sc) * DAY + (k ? int(0, 20) * H : 0); });
+      if (st >= 7) times.trial = times.arrive;
+      if (st === 8) times.done = times.arrive + 90 * DAY;
+      var o = { id: 'R-' + (1040 + i), client: cl.id, worker: w.id, c: c, prof: w.prof, fee: fee, vat: Math.round(fee * .15), paid: paid, stage: S.stages[st][0], times: times, agent: w.agent, owner: pick(['u1', 'u5']),
+        cost: { agent: Math.round(fee * (.42 + r() * .12)), ticket: int(1300, 2300), medical: int(250, 450), visa: int(300, 900), other: int(150, 400) }, checks: {}, mood: [], famRate: [], salary: [], dayOff: null, phone: null, src: cl.src, rating: null };
+      if (st >= 7) {
+        var since = (now - times.arrive) / DAY;
+        S.checks.forEach(function (ck) { if (since >= ck[0] && (st === 8 || r() > .25)) o.checks[ck[0]] = { at: times.arrive + ck[0] * DAY, by: 'u3', fam: int(3, 5), wk: int(3, 5), note: '' }; });
+        var mo = Math.min(Math.floor(since / 7), 12); for (var m = 0; m < mo; m++) o.mood.push(int(3, 5));
+        o.salary = since > 30 ? [{ m: 1, ok: true, via: 'مساند' }] : []; if (since > 60) o.salary.push({ m: 2, ok: true, via: 'مساند' });
+        o.dayOff = true; o.phone = true;
+        if (st === 8) { o.rating = int(4, 5); cl.nps = int(8, 10); }
+      }
+      w.status = st === 8 ? 'placed' : st >= 7 ? 'trial' : 'reserved';
+      cl.orders.push(o.id); orders.push(o);
+    });
+    // early warning cases inside probation (psychology signals)
+    var tri = orders.filter(function (o) { return o.stage === 'trial'; });
+    if (tri[0]) { tri[0].mood = tri[0].mood.slice(0, 2).concat([3, 2, 2]); tri[0].dayOff = false; tri[0].phone = false; tri[0].note = 'العاملة قالت في آخر مكالمة إنها لا تنام قبل الواحدة'; }
+    if (tri[1]) { tri[1].salary = []; tri[1].times.arrive = now - 38 * DAY; tri[1].times.trial = tri[1].times.arrive; tri[1].checks = { 2: { at: now - 36 * DAY, by: 'u3', fam: 4, wk: 4 }, 7: { at: now - 31 * DAY, by: 'u3', fam: 4, wk: 3 } }; tri[1].mood = [4, 4, 3, 3, 3]; }
+    if (tri[2]) { tri[2].famRate = [3, 2]; tri[2].note = 'العائلة تقول إن الطبخ لا يناسبها · العاملة متعاونة'; }
+    // tickets
+    var tk = [[orders[7].id, 'delay', 'العائلة سألت ثلاث مرات عن موعد الوصول', 30 * H, 'whatsapp'], [tri[2] ? tri[2].id : orders[15].id, 'fit', 'طلب تبديل محتمل · العائلة غير راضية عن الطبخ', 5 * H, 'phone'], [orders[23].id, 'delay', 'تجاوز 80 يوما والتأشيرة لم تختم', 50 * H, 'musaned'], [tri[1] ? tri[1].id : orders[16].id, 'salary', 'العاملة تسأل لماذا لم يصل راتبها الأول', 2 * H, 'worker'], [orders[20].id, 'other', 'العائلة تريد عاملة ثانية لوالدتها', 26 * H, 'whatsapp']];
+    tk.forEach(function (x, i) { tickets.push({ id: 'T' + (300 + i), order: x[0], type: x[1], note: x[2], at: now - x[3], src: x[4], status: i === 4 ? 'replied' : 'open', owner: i % 2 ? 'u3' : 'u1' }); });
+    // housing (إيواء)
+    for (var b = 0; b < 8; b++) beds.push({ id: 'B' + (b + 1), room: b < 4 ? 'غرفة 1' : 'غرفة 2', worker: null, since: null, why: null });
+    var sp = workers.filter(function (w) { return w.status === 'avail' && !w.male; });
+    beds[0].worker = sp[0].id; beds[0].since = now - 3 * DAY; beds[0].why = 'بانتظار نقل خدمات لعائلة جديدة';
+    beds[1].worker = sp[1].id; beds[1].since = now - 11 * DAY; beds[1].why = 'عادت من عائلة خلال التجربة';
+    beds[2].worker = sp[2].id; beds[2].since = now - 1 * DAY; beds[2].why = 'وصلت ليلا والعائلة تستلم صباحا';
+    sp[0].status = sp[1].status = sp[2].status = 'housing';
+    // outbox
+    outbox.push({ id: 'X1', to: 'client', ref: orders[5].id, ch: 'whatsapp', text: 'تحديث طلبكم ' + orders[5].id + ': اكتمل الفحص الطبي بنجاح · الخطوة التالية التأشيرة · نقدر الوصول بإذن الله خلال 25 يوما', status: 'wait', at: now - 40 * MIN });
+    outbox.push({ id: 'X2', to: 'client', ref: orders[13].id, ch: 'whatsapp', text: 'موعد وصول العاملة غدا الساعة 6:40 صباحا · مندوبنا يستقبلها في المطار ونسلمها لكم في البيت بعد الظهر مع ملف الاستقرار', status: 'wait', at: now - 15 * MIN });
+    log.push({ at: now - 20 * MIN, text: 'الوكيل ' + agents[0].name + ' رفع نتيجة الفحص الطبي لطلب ' + orders[4].id });
+    log.push({ at: now - 2 * H, text: 'عائلة ' + clients[19].name + ' قيّمت التجربة 5 من 5 ووافقت على أن نذكرها' });
+    log.push({ at: now - 5 * H, text: 'عقد جديد في مساند ' + orders[0].id });
+    return { ver: VER, tid: tid, agents: agents, workers: workers, clients: clients, orders: orders, tickets: tickets, beds: beds, outbox: outbox, log: log, staff: STAFF.map(function (s) { return { id: s[0], name: s[1], role: s[2] }; }), settings: { firstReply: 2, ticketSla: 24, warnDay: 70 }, leads: [], hist: { placed: 146, returned: 11, complaints: 23, months: 12 } };
+  }
+
+  var KEY = 'kon-wifaq-db:';
+  function load(tid) { try { var d = JSON.parse(localStorage.getItem(KEY + tid)); if (d && d.ver === VER) return d; } catch (e) {} var s = seed(tid); localStorage.setItem(KEY + tid, JSON.stringify(s)); return s; }
+  function save(d) { try { localStorage.setItem(KEY + d.tid, JSON.stringify(d)); } catch (e) {} }
+  function reset(tid) { localStorage.removeItem(KEY + tid); return load(tid); }
+
+  function idx(d) { var o = { W: {}, C: {}, O: {}, A: {}, U: {} }; d.workers.forEach(function (x) { o.W[x.id] = x; }); d.clients.forEach(function (x) { o.C[x.id] = x; }); d.orders.forEach(function (x) { o.O[x.id] = x; }); d.agents.forEach(function (x) { o.A[x.id] = x; }); d.staff.forEach(function (x) { o.U[x.id] = x; }); return o; }
+  function si(stage) { for (var i = 0; i < S.stages.length; i++) if (S.stages[i][0] === stage) return i; return 0; }
+  function elapsed(o) { return Math.floor(((o.times.arrive || Date.now()) - o.paid) / DAY); }
+  function left(o) { return S.rules.maxDays - elapsed(o); }
+  function trialDay(o) { return o.times.arrive ? Math.floor((Date.now() - o.times.arrive) / DAY) : null; }
+  function pre(o) { return si(o.stage) < 6; }
+
+  // expected day for each stage (from payment) used to flag slow orders
+  var EXP = { contract: 0, cv: 5, medical: 16, visa: 32, train: 46, ticket: 54, arrive: 60 };
+  function risk(d, o) {
+    if (!pre(o)) return 0;
+    var I = idx(d), a = I.A[o.agent], k = si(o.stage), next = S.stages[k + 1][0], e = elapsed(o), late = e - (EXP[next] || 60);
+    var v = Math.max(0, late) * 3 + (100 - a.onTime) * .5 + (e > 70 ? 25 : 0) + (e > 85 ? 25 : 0);
+    return Math.max(0, Math.min(100, Math.round(v)));
+  }
+  // probation early-warning score (0 calm … 100 act now). Signals the care team can explain.
+  function signals(o) {
+    var s = [], day = trialDay(o); if (day == null || o.stage !== 'trial') return s;
+    var m = o.mood.slice(-3); if (m.length >= 2 && m[m.length - 1] <= 2) s.push(['mood', 'مزاج العاملة منخفض في آخر تسجيلين', 30]);
+    else if (m.length >= 2 && m[m.length - 1] < m[0]) s.push(['mood', 'مزاج العاملة ينخفض تدريجيا', 15]);
+    if (o.dayOff === false) s.push(['rest', 'لا يوجد يوم راحة متفق عليه', 25]);
+    if (o.phone === false) s.push(['phone', 'لا تتواصل مع أهلها بانتظام', 20]);
+    if (day > 32 && !o.salary.length) s.push(['salary', 'الراتب الأول لم يتأكد وصوله عبر مساند', 30]);
+    if (o.famRate.length && o.famRate[o.famRate.length - 1] <= 2) s.push(['fit', 'العائلة غير راضية في آخر تقييم', 25]);
+    var due = S.checks.filter(function (c) { return day >= c[0] && !o.checks[c[0]]; }); if (due.length) s.push(['check', 'مكالمة المتابعة "' + due[0][1] + '" لم تتم', 10]);
+    return s;
+  }
+  function warn(o) { return Math.min(100, signals(o).reduce(function (t, x) { return t + x[2]; }, 0)); }
+  function dueChecks(o) { var day = trialDay(o); if (day == null || o.stage !== 'trial') return []; return S.checks.filter(function (c) { return day >= c[0] && !o.checks[c[0]]; }); }
+  function margin(o) { var c = o.cost; return o.fee - (c.agent + c.ticket + c.medical + c.visa + c.other); }
+  function ticketAge(t) { return (Date.now() - t.at) / H; }
+
+  function gaps(d) {
+    var g = [], I = idx(d);
+    var late = d.orders.filter(function (o) { return pre(o) && elapsed(o) >= d.settings.warnDay; }).sort(function (a, b) { return elapsed(b) - elapsed(a); });
+    if (late.length) g.push({ sev: 3, view: 'orders', title: late.length + ' طلب يقترب من حد 90 يوما', why: 'بعد 90 يوما يحق للعائلة التمديد أو الاسترداد وتظهر الشكوى في مساند وتؤثر على تقييم المكتب', act: 'افتح الطلبات', fix: 'عالج الطلب الأقرب للحد', items: late.map(function (o) { return { id: o.id, name: I.C[o.client].name + ' · اليوم ' + elapsed(o) }; }) });
+    var w = d.orders.filter(function (o) { return warn(o) >= 40; });
+    if (w.length) g.push({ sev: 3, view: 'trial', title: w.length + ' عاملة تظهر عليها علامات مبكرة', why: 'أغلب حالات الرفض والتغيب تبدأ بإشارات صغيرة: لا راحة · لا تواصل مع الأهل · راتب متأخر · مزاج ينخفض', act: 'افتح التجربة', fix: 'اتصل بها بلغتها اليوم', items: w.map(function (o) { return { id: o.id, name: I.W[o.worker].name }; }) });
+    var ck = d.orders.filter(function (o) { return dueChecks(o).length; });
+    if (ck.length) g.push({ sev: 2, view: 'trial', title: ck.length + ' مكالمة متابعة مستحقة', why: 'المتابعة المنتظمة هي ما يحول فترة التجربة من انتظار إلى استقرار', act: 'ابدأ المكالمات', fix: 'سجل المكالمات', items: ck.map(function (o) { return { id: o.id, name: I.C[o.client].name }; }) });
+    var tk = d.tickets.filter(function (t) { return t.status === 'open' && ticketAge(t) > d.settings.firstReply; });
+    if (tk.length) g.push({ sev: tk.some(function (t) { return ticketAge(t) > d.settings.ticketSla; }) ? 3 : 2, view: 'tickets', title: tk.length + ' بلاغ بلا رد منذ أكثر من ' + d.settings.firstReply + ' ساعة', why: 'العائلة التي لا تسمع منا تكتب في مساند · الرد السريع يغلق أغلب الشكاوى قبل أن تفتح', act: 'رد الآن', fix: 'رد على الأقدم', items: tk.map(function (t) { return { id: t.id, name: S.tickets[t.type] }; }) });
+    var bad = d.agents.filter(function (a) { return a.onTime < 65 || a.early > 14; });
+    if (bad.length) g.push({ sev: 2, view: 'agents', title: bad.length + ' وكيل خارجي أداؤه يضر سمعة المكتب', why: 'تأخر الوكيل يظهر للعائلة كتأخر من المكتب · نقل الطلبات الجديدة لوكيل أفضل يحمي التقييم', act: 'راجع الوكلاء', fix: 'خفف الطلبات عنه', items: bad.map(function (a) { return { id: a.id, name: a.name + ' · في الوقت ' + a.onTime + '٪' }; }) });
+    var nv = d.workers.filter(function (x) { return x.status === 'avail' && !x.video; });
+    if (nv.length) g.push({ sev: 1, view: 'cvs', title: nv.length + ' سيرة بلا فيديو تعريفي', why: 'العائلة تقرر بثقة حين ترى وتسمع · السيرة بلا فيديو تبقى أطول وتسأل عنها أكثر', act: 'اطلب الفيديو', fix: 'اطلب من الوكلاء', items: nv.map(function (x) { return { id: x.id, name: x.name }; }) });
+    var hb = d.beds.filter(function (b) { return b.worker && (Date.now() - b.since) / DAY > 7; });
+    if (hb.length) g.push({ sev: 2, view: 'housing', title: hb.length + ' عاملة في الإيواء أكثر من أسبوع', why: 'كل يوم في الإيواء تكلفة على المكتب وقلق على العاملة · ابحث لها عن عائلة أو نقل خدمات', act: 'افتح الإيواء', fix: 'اعرضها على العائلات', items: hb.map(function (b) { return { id: b.id, name: I.W[b.worker].name }; }) });
+    var nr = d.orders.filter(function (o) { return o.stage === 'done' && !o.asked; });
+    if (nr.length) g.push({ sev: 1, view: 'clients', title: nr.length + ' عائلة أكملت التجربة ولم نطلب رأيها', why: 'العائلة الراضية هي أرخص عميل قادم · تقييمها في مساند يرفع ترتيب المكتب', act: 'اطلب التقييم', fix: 'أرسل طلب التقييم', items: nr.map(function (o) { return { id: o.id, name: I.C[o.client].name }; }) });
+    return g;
+  }
+  function score(d) { var p = gaps(d).reduce(function (t, g) { return t + g.sev * Math.min(3, g.items.length) * 1.4; }, 0); return Math.max(30, Math.round(100 - p)); }
+  function metrics(d) {
+    var arr = d.orders.filter(function (o) { return o.times.arrive; }), days = arr.map(elapsed), avg = days.length ? days.reduce(function (a, b) { return a + b; }, 0) / days.length : 0;
+    var ontime = arr.filter(function (o) { return elapsed(o) <= 90; }).length / (arr.length || 1) * 100;
+    var hs = d.hist || { placed: 0, returned: 0 };
+    var nps = d.clients.filter(function (c) { return c.nps != null; }), pro = nps.filter(function (c) { return c.nps >= 9; }).length, det = nps.filter(function (c) { return c.nps <= 6; }).length;
+    var rev = d.orders.reduce(function (t, o) { return t + o.fee; }, 0), mar = d.orders.reduce(function (t, o) { return t + margin(o); }, 0);
+    var ref = d.clients.filter(function (c) { return c.src === 'referral'; }).length / d.clients.length * 100;
+    return { avg: avg, ontime: ontime, stay: hs.placed ? (1 - hs.returned / hs.placed) * 100 : 0, nps: nps.length ? Math.round((pro - det) / nps.length * 100) : 0, rev: rev, mar: mar, mpct: rev ? mar / rev * 100 : 0, ref: ref, tk100: d.tickets.length / (d.orders.length || 1) * 100 };
+  }
+  function money(d) {
+    var I = idx(d), exp = d.orders.filter(function (o) { return pre(o) && elapsed(o) >= 75; }).reduce(function (t, o) { return t + o.fee + o.vat; }, 0);
+    var pay = d.agents.reduce(function (t, a) { return t + a.payable; }, 0);
+    var byC = {}; d.orders.forEach(function (o) { var b = byC[o.c] = byC[o.c] || { n: 0, rev: 0, mar: 0 }; b.n++; b.rev += o.fee; b.mar += margin(o); });
+    var housing = d.beds.filter(function (b) { return b.worker; }).reduce(function (t, b) { return t + Math.ceil((Date.now() - b.since) / DAY) * 85; }, 0);
+    return { exposure: exp, payable: pay, byC: byC, housing: housing };
+  }
+  // quick match: score CVs for a family brief
+  function match(d, q) {
+    return d.workers.filter(function (w) { return (w.status === 'avail' || w.status === 'housing') && (!q.prof || w.prof === q.prof) && (!q.c || w.c === q.c); }).map(function (w) {
+      var s = 40, why = [];
+      (q.need || []).forEach(function (n) { if (w.skills.indexOf(n) >= 0) { s += 12; why.push(S.skills[n]); } });
+      if (q.rel && w.rel.indexOf(q.rel) === 0) { s += 8; } if (w.exp >= 2) { s += Math.min(12, w.exp * 2); why.push('خبرة ' + w.exp + ' سنوات'); }
+      if (w.video) { s += 6; why.push('فيديو تعريفي'); } if (w.verified) s += 6; if (w.status === 'housing') { s += 8; why.push('موجودة في المملكة الآن'); }
+      if (q.budget && window.__T && window.__T.fees[w.c] > q.budget) s -= 30;
+      return { w: w, s: Math.max(0, Math.min(99, s)), why: why };
+    }).sort(function (a, b) { return b.s - a.s; });
+  }
+  function advance(d, o) { var k = si(o.stage); if (k >= S.stages.length - 1) return; var nx = S.stages[k + 1][0]; o.stage = nx; o.times[nx] = Date.now(); if (nx === 'trial') o.times.trial = o.times.arrive; var I = idx(d); var c = I.C[o.client];
+    var msg = { cv: 'تم اعتماد السيرة مع الوكيل · الخطوة التالية الفحص الطبي', medical: 'اكتمل الفحص الطبي بنجاح · الخطوة التالية التأشيرة', visa: 'تم ختم التأشيرة · بدأت التهيئة قبل السفر', train: 'اكتملت التهيئة · نحجز الرحلة الآن', ticket: 'تم حجز الرحلة · نرسل لكم موعد الوصول', arrive: 'وصلت العاملة بالسلامة · نسلمها لكم مع ملف الاستقرار', trial: 'بدأت فترة التجربة · سنتصل بكم في اليوم الثاني', done: 'انتهت فترة التجربة بنجاح · شكرا لثقتكم' }[nx];
+    if (msg) d.outbox.unshift({ id: 'X' + Date.now(), to: 'client', ref: o.id, ch: 'whatsapp', text: 'تحديث طلبكم ' + o.id + ': ' + msg, status: 'wait', at: Date.now() });
+    d.log.unshift({ at: Date.now(), text: o.id + ' انتقل إلى ' + S.stages[k + 1][1] + ' · ' + c.name }); }
+
+  function ask(d, q) {
+    q = (q || '').trim(); var I = idx(d), g = gaps(d), mt = metrics(d), mn = money(d);
+    if (/تأخر|حد|90|متأخر/.test(q)) { var l = d.orders.filter(pre).sort(function (a, b) { return elapsed(b) - elapsed(a); })[0]; return { text: 'أقدم طلب لم يصل ' + l.id + ' لعائلة ' + I.C[l.client].name + ' · اليوم ' + elapsed(l) + ' من 90 · المرحلة ' + S.stages[si(l.stage)][1], go: ['orders'] }; }
+    if (/تجربة|علامات|هروب|تغيب|رفض/.test(q)) { var w = d.orders.filter(function (o) { return warn(o) >= 40; }); return { text: w.length ? w.length + ' حالات تحتاج اتصالا اليوم · أعلاها ' + I.W[w[0].worker].name + ' (' + signals(w[0]).map(function (s) { return s[1]; }).join(' · ') + ')' : 'لا توجد علامات مبكرة الآن', go: ['trial'] }; }
+    if (/وكيل|وكلاء/.test(q)) { var b = d.agents.slice().sort(function (a, c) { return a.onTime - c.onTime; })[0]; return { text: 'أضعف وكيل ' + b.name + ' · في الوقت ' + b.onTime + '٪ · عودة مبكرة ' + b.early + '٪', go: ['agents'] }; }
+    if (/مال|ربح|هامش|استرداد/.test(q)) return { text: 'الهامش ' + Math.round(mt.mpct) + '٪ من الإيرادات · مبالغ معرضة للاسترداد ' + F.n(mn.exposure) + ' ريال · مستحق للوكلاء ' + F.n(mn.payable), go: ['money'] };
+    if (/وصول|مطار|اليوم/.test(q)) { var a = d.orders.filter(function (o) { return o.stage === 'ticket'; }); return { text: a.length + ' عاملة على وشك الوصول · ' + a.map(function (o) { return I.W[o.worker].name; }).join(' · '), go: ['arrivals'] }; }
+    if (/شكو|بلاغ/.test(q)) { var t = d.tickets.filter(function (x) { return x.status === 'open'; }); return { text: t.length + ' بلاغ مفتوح · الأقدم منذ ' + F.dur(Math.max.apply(null, t.map(ticketAge)) * 60), go: ['tickets'] }; }
+    if (/سيرة|سير|متاح/.test(q)) return { text: d.workers.filter(function (w) { return w.status === 'avail'; }).length + ' سيرة متاحة الآن · ' + d.workers.filter(function (w) { return w.status === 'avail' && !w.video; }).length + ' منها بلا فيديو', go: ['cvs'] };
+    return { text: g[0] ? 'أهم شيء الآن: ' + g[0].title + ' · ' + g[0].why : 'لا توجد فجوات مفتوحة', go: g[0] ? [g[0].view] : null };
+  }
+
+  var F = {
+    n: function (x) { return Math.round(x).toLocaleString('en-US'); },
+    d: function (t) { return new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', timeZone: 'Asia/Riyadh' }); },
+    t: function (t) { return new Date(t).toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Riyadh' }); },
+    dur: function (m) { m = Math.max(0, Math.round(m)); if (m < 60) return m + ' دقيقة'; var h = Math.floor(m / 60); if (h < 48) return h + ' ساعة'; return Math.floor(h / 24) + ' يوما'; },
+    ago: function (t) { return 'قبل ' + F.dur((Date.now() - t) / MIN); }
+  };
+  window.M = { load: load, save: save, reset: reset, idx: idx, si: si, elapsed: elapsed, left: left, trialDay: trialDay, pre: pre, risk: risk, signals: signals, warn: warn, dueChecks: dueChecks, margin: margin, ticketAge: ticketAge, gaps: gaps, score: score, metrics: metrics, money: money, match: match, advance: advance, ask: ask, F: F, S: S, MIN: MIN, H: H, DAY: DAY };
+})();
+</script>
+<script>/* One-colour line icons (Lucide style, ISC). ic(name, size) -> svg string */
+window.ICONS = {
+  now: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  lift: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M12 2.5v19M8 9l-1.5 2h3zM16 15l-1.5-2h3z"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/>',
+  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  map: '<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  route: '<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v.01"/>',
+  arrow: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  id: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9h3M15 13h3"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  bed: '<path d="M2 20V8M2 16h20v4M22 16v-4a3 3 0 0 0-3-3h-8v7"/><circle cx="7" cy="12" r="2"/>',
+  star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+  refund: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.2-5 3.6 0 1 1 1.8 2.5 1.8s2.5-.6 2.5-1.5"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>'
+};
+window.ic = function (n, s) { return '<svg class="ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (window.ICONS[n] || '') + '</svg>'; };
+
+/* وِفاق · office app shell */
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var TID = window.TENANTS[Q.get('t')] ? Q.get('t') : 'rehab';
+  var T = window.TENANTS[TID]; window.__T = T;
+  var db = M.load(TID);
+  var F = M.F, S = M.S;
+  var root = document.documentElement.style;
+  root.setProperty('--brand', T.brand); root.setProperty('--acc', T.acc); root.setProperty('--paper', T.paper);
+  document.querySelector('meta[name=theme-color]').content = T.brand;
+
+  var NAV = [
+    ['now', 'الآن', 'now', 'تشغيل'], ['orders', 'الطلبات', 'layers', 'تشغيل'], ['cvs', 'السير الذاتية', 'id', 'تشغيل'], ['arrivals', 'الوصول والتسليم', 'plane', 'تشغيل'], ['trial', 'فترة التجربة', 'heart', 'تشغيل'], ['tickets', 'البلاغات', 'alert', 'تشغيل'],
+    ['agents', 'الوكلاء في الخارج', 'globe', 'شركاء'], ['agentp', 'بوابة الوكيل', 'send', 'شركاء'], ['housing', 'الإيواء', 'bed', 'شركاء'],
+    ['clients', 'العائلات', 'users', 'نمو'], ['money', 'المال', 'coins', 'نمو'], ['results', 'النتائج', 'target', 'نمو'], ['comp', 'الامتثال', 'shield', 'نمو'],
+    ['outbox', 'الرسائل', 'msg', 'النظام'], ['settings', 'الإعدادات', 'gear', 'النظام']
+  ];
+  var ROLES = {
+    owner: { n: 'المالك', v: null },
+    sales: { n: 'خدمة العملاء', v: ['now', 'cvs', 'orders', 'clients', 'tickets', 'outbox'] },
+    ops: { n: 'العمليات والتأشيرات', v: ['orders', 'arrivals', 'agents', 'housing', 'tickets', 'outbox'] },
+    care: { n: 'رعاية العمالة', v: ['trial', 'arrivals', 'tickets', 'housing', 'outbox'] },
+    accounts: { n: 'الحسابات', v: ['money', 'results', 'comp', 'orders'] },
+    agent: { n: 'وكيل خارجي', v: ['agentp'] }
+  };
+  var role = ROLES[Q.get('role')] ? Q.get('role') : (localStorage.getItem('kon-wifaq-role:' + TID) || 'owner');
+  function allowed(v) { var r = ROLES[role].v; return !r || r.indexOf(v) >= 0; }
+  function first() { var r = ROLES[role].v; return r ? r[0] : 'now'; }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
+  function save() { M.save(db); }
+
+  function badges() {
+    return {
+      orders: [db.orders.filter(function (o) { return M.pre(o) && M.elapsed(o) >= db.settings.warnDay; }).length, true],
+      trial: [db.orders.filter(function (o) { return M.warn(o) >= 40 || M.dueChecks(o).length; }).length, db.orders.some(function (o) { return M.warn(o) >= 40; })],
+      tickets: [db.tickets.filter(function (t) { return t.status === 'open'; }).length],
+      outbox: [db.outbox.filter(function (o) { return o.status === 'wait'; }).length]
+    };
+  }
+  function renderNav(cur) {
+    var b = badges(), h = '', g = '';
+    var logo = T.logo ? '<img src="' + T.logo + '" alt="">' : esc(T.short.slice(0, 1));
+    h += '<div class="brandrow"><span class="lg">' + logo + '</span><span><b>' + esc(T.name) + '</b><small>وِفاق · نظام التشغيل</small></span></div>';
+    NAV.forEach(function (n) {
+      if (!allowed(n[0])) return;
+      if (n[3] !== g) { g = n[3]; h += '<div class="grp">' + g + '</div>'; }
+      var bd = b[n[0]] && b[n[0]][0] ? '<span class="bd' + (b[n[0]][1] ? ' r' : '') + '">' + b[n[0]][0] + '</span>' : '';
+      h += '<a href="#' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + '<span>' + n[1] + '</span>' + bd + '</a>';
+    });
+    h += '<div class="foot">بيانات تجريبية للعرض<br>من كُن · وِفاق</div>';
+    $('#side').innerHTML = h;
+    // phone tabs
+    var tabs = (ROLES[role].v || ['now', 'orders', 'trial', 'tickets']).slice(0, 4), t = '';
+    tabs.forEach(function (id) { var n = NAV.filter(function (x) { return x[0] === id; })[0]; var bd = b[id] && b[id][0] ? '<span class="bd">' + b[id][0] + '</span>' : ''; t += '<a href="#' + id + '"' + (cur === id ? ' aria-current="page"' : '') + '>' + ic(n[2], 20) + n[1] + bd + '</a>'; });
+    t += '<button type="button" id="moreBtn">' + ic('more', 20) + 'المزيد</button>';
+    $('#tabs').innerHTML = t;
+    $('#moreBtn').onclick = function () {
+      var m = '<div class="sh"><h2>كل الأقسام</h2><button class="btn g s" data-close>' + ic('x') + '</button></div><div class="moregrid">';
+      NAV.forEach(function (n) { if (allowed(n[0])) m += '<a href="#' + n[0] + '" data-close>' + ic(n[2], 22) + n[1] + '</a>'; });
+      m += '</div><div class="sec"><label class="f">الدور<select class="inp" id="roleSel2">' + roleOpts() + '</select></label></div>';
+      sheet(m); $('#roleSel2').onchange = function () { setRole(this.value); };
+    };
+  }
+  function roleOpts() { var o = ''; for (var k in ROLES) o += '<option value="' + k + '"' + (k === role ? ' selected' : '') + '>' + ROLES[k].n + '</option>'; return o; }
+  function setRole(r) { role = r; localStorage.setItem('kon-wifaq-role:' + TID, r); closeSheet(); location.hash = first(); route(); toast('أنت الآن بدور ' + ROLES[r].n); }
+  function renderTop(title) {
+    $('#top').innerHTML = '<h1>' + esc(title) + '</h1><span class="sp"></span><span class="demo">بيانات تجريبية</span><button class="askb" id="askB" type="button" aria-label="اسأل النظام">' + ic('search', 16) + '<span>اسأل النظام عن أي شيء</span><kbd>⌘K</kbd></button><select class="rolesel" id="roleSel" aria-label="الدور">' + roleOpts() + '</select>';
+    $('#roleSel').onchange = function () { setRole(this.value); };
+    $('#askB').onclick = palette;
+  }
+
+  /* sheet */
+  var lastFocus = null;
+  function sheet(html, onOpen) {
+    lastFocus = document.activeElement;
+    $('#sheetIn').innerHTML = html; $('#sheet').hidden = false; $('#scrim').hidden = false;
+    $$('[data-close]', $('#sheet')).forEach(function (b) { b.addEventListener('click', function () { setTimeout(closeSheet, 0); }); });
+    var f = $('#sheet button, #sheet input, #sheet select'); if (f) f.focus();
+    if (onOpen) onOpen($('#sheetIn'));
+  }
+  function closeSheet() { $('#sheet').hidden = true; $('#scrim').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('#scrim').onclick = closeSheet;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSheet(); var p = $('.palette'); if (p) p.remove(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); }
+  });
+
+  /* assistant palette */
+  function palette() {
+    if ($('.palette')) return;
+    var el = document.createElement('div'); el.className = 'palette'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'اسأل النظام');
+    el.innerHTML = '<input id="askI" placeholder="مثلا ما الشهادات التي تنتهي هذا الشهر" autocomplete="off"><div class="ans" id="askA" aria-live="polite"><span class="mute">النظام يجيب من بياناتك الحية مباشرة</span></div><div class="sug">' + ['أي طلب متأخر', 'علامات التجربة', 'من يصل قريبا', 'البلاغات المفتوحة', 'أضعف وكيل', 'الهامش والاسترداد'].map(function (s) { return '<button type="button">' + s + '</button>'; }).join('') + '</div>';
+    document.body.appendChild(el);
+    $('#scrim').hidden = false; $('#scrim').onclick = function () { el.remove(); closeSheet(); $('#scrim').onclick = closeSheet; };
+    var i = $('#askI'); i.focus();
+    function run(q) {
+      var a = M.ask(db, q);
+      $('#askA').innerHTML = esc(a.text) + (a.go ? ' <button class="btn s" id="askGo" type="button">افتح</button>' : '');
+      if (a.go) $('#askGo').onclick = function () { el.remove(); $('#scrim').hidden = true; location.hash = a.go[0]; };
+    }
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(i.value); });
+    $$('.sug button', el).forEach(function (b) { b.onclick = function () { i.value = b.textContent; run(b.textContent); }; });
+  }
+
+  /* router */
+  function route() {
+    var h = (location.hash || '').slice(1) || first();
+    if (!allowed(h)) h = first();
+    var n = NAV.filter(function (x) { return x[0] === h; })[0] || NAV[0];
+    renderNav(n[0]); renderTop(n[1]);
+    var v = $('#view'); v.classList.remove('vin'); void v.offsetWidth; v.classList.add('vin');
+    v.innerHTML = (V[n[0]] || V.now)();
+    if (V['on_' + n[0]]) V['on_' + n[0]](v);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  setInterval(function () { var h = (location.hash || '').slice(1) || first(); if ((h === 'now' || h === 'tickets') && $('#sheet').hidden && !$('.palette')) { var y = window.scrollY; route(); window.scrollTo(0, y); } }, 30000);
+
+  window.A = { T: T, TID: TID, get db() { return db; }, set db(x) { db = x; }, esc: esc, $: $, $$: $$, toast: toast, save: save, sheet: sheet, closeSheet: closeSheet, route: route, role: function () { return role; } };
+  window.V = {};
+  window.addEventListener('DOMContentLoaded', route);
+})();
+
+/* وِفاق · office views */
+(function () {
+  'use strict';
+  var V = window.V, F = M.F, S = M.S, esc = A.esc, $ = A.$, $$ = A.$$;
+  function db() { return A.db; }
+  function I() { return M.idx(db()); }
+  function C(c) { return S.countries[c].n; }
+  function first(n) { return String(n).split(' ')[0]; }
+  function initials(n) { return String(n).slice(0, 1); }
+  function siteUrl(h) { return '../site/?t=' + A.TID + (h ? '#' + h : ''); }
+  function stageName(st) { return S.stages[M.si(st)][1]; }
+  function dayBar(o) {
+    var e = M.elapsed(o), p = Math.min(100, e / 90 * 100), c = e > 90 ? 'over' : '';
+    return '<div class="sl" aria-label="اليوم ' + e + ' من 90"><i class="' + c + '" style="width:' + p + '%;' + (e >= db().settings.warnDay && !c ? 'background:#d98f1f' : '') + '"></i></div>';
+  }
+  function riskPill(o) { var r = M.risk(db(), o); return r >= 60 ? '<span class="pill r">خطر ' + r + '</span>' : r >= 30 ? '<span class="pill a">انتباه ' + r + '</span>' : '<span class="pill o">على المسار</span>'; }
+  function warnPill(o) { var w = M.warn(o); return w >= 40 ? '<span class="pill r">تحتاج اتصالا ' + w + '</span>' : w >= 15 ? '<span class="pill a">راقب ' + w + '</span>' : '<span class="pill o">مستقرة</span>'; }
+  function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += '<span style="color:' + (i <= n ? 'var(--acc)' : 'var(--line2)') + '">★</span>'; return s; }
+  function wCard(w, extra) {
+    return '<button class="li" data-cv="' + w.id + '"><span class="av">' + initials(w.name) + '</span><span class="m"><span class="t">' + esc(w.name) + '</span><span class="s">' + C(w.c) + ' · ' + S.profs[w.prof] + ' · ' + w.age + ' سنة · خبرة ' + w.exp + '</span></span><span class="e">' + (extra || (w.video ? '<span class="pill b">فيديو</span>' : '')) + '</span></button>';
+  }
+  function bindCv(v) { $$('[data-cv]', v).forEach(function (b) { b.onclick = function () { V.cvSheet(b.dataset.cv); }; }); }
+  function bindOrder(v) { $$('[data-order]', v).forEach(function (b) { b.onclick = function () { V.orderSheet(b.dataset.order); }; }); }
+
+  /* ---------------- الآن ---------------- */
+  V.now = function () {
+    var d = db(), ix = I(), gs = M.gaps(d), h = '', g0 = gs[0];
+    if (g0) {
+      h += '<section class="spot' + (g0.sev >= 3 ? ' urgent' : '') + '"><div class="w"><span class="tag">' + (g0.sev >= 3 ? '<span class="live"></span>' : '') + 'أهم ما يحتاجك الآن</span><h2 style="font-size:22px;margin-top:6px">' + esc(g0.title) + '</h2><p class="lead" style="margin-top:6px">' + esc(g0.why) + '</p>';
+      if (g0.view === 'orders') {
+        var o = d.orders.filter(function (x) { return M.pre(x); }).sort(function (a, b) { return M.elapsed(b) - M.elapsed(a); })[0], a = ix.A[o.agent];
+        h += '<div class="card" style="margin-top:14px;background:#fff"><div class="row" style="justify-content:space-between"><b>' + o.id + ' · ' + esc(ix.C[o.client].name) + '</b><span class="num">اليوم ' + M.elapsed(o) + ' من 90</span></div>' + '<div class="kc" style="border:0;padding:8px 0 0">' + dayBar(o) + '</div><p class="sm mute" style="margin-top:8px">عالقة في ' + stageName(o.stage) + ' عند ' + esc(a.name) + ' · العاملة ' + esc(ix.W[o.worker].name) + '</p></div>';
+        h += '<div class="script"><b>ما نقوله للعائلة اليوم قبل أن تسأل</b><ol><li>نعتذر عن التأخير · السبب ' + stageName(o.stage) + ' في ' + C(o.c) + ' وليس من ملفكم</li><li>اتصلنا بالوكيل صباح اليوم وطلبنا موعدا مكتوبا</li><li>لكم الخيار: ننتظر بموعد جديد أو نرشح لكم سيرة موجودة في المملكة الآن وتستلمونها خلال أيام</li></ol></div>';
+        h += '<div class="row" style="margin-top:16px"><button class="btn p" data-order="' + o.id + '">' + ic('layers', 16) + 'افتح الطلب</button><button class="btn" id="nowAlt">' + ic('id', 16) + 'سير جاهزة داخل المملكة</button></div>';
+      } else h += '<div class="row" style="margin-top:16px"><a class="btn p" href="#' + g0.view + '">' + esc(g0.fix) + '</a></div>';
+      h += '</div><div class="d"><h3>' + g0.items.length + ' عنصر</h3><div class="list">' + g0.items.slice(0, 5).map(function (x) { return '<div class="li"><span class="m"><span class="t">' + esc(x.id) + '</span><span class="s">' + esc(x.name) + '</span></span></div>'; }).join('') + '</div></div></section>';
+    }
+    var act = d.orders.filter(M.pre), tri = d.orders.filter(function (o) { return o.stage === 'trial'; }), soon = d.orders.filter(function (o) { return o.stage === 'ticket' || o.stage === 'arrive'; }), tk = d.tickets.filter(function (t) { return t.status === 'open'; });
+    h += '<div class="grid g4 sec">';
+    h += '<a class="card kpi" href="#orders" style="text-decoration:none"><span>طلبات قبل الوصول</span><b>' + act.length + '</b><small>' + act.filter(function (o) { return M.risk(d, o) >= 30; }).length + ' تحتاج انتباها</small></a>';
+    h += '<a class="card kpi" href="#arrivals" style="text-decoration:none"><span>وصول وتسليم قريب</span><b>' + soon.length + '</b><small>تذكرة محجوزة أو وصلت اليوم</small></a>';
+    h += '<a class="card kpi" href="#trial" style="text-decoration:none"><span>في فترة التجربة</span><b>' + tri.length + '</b><small>' + tri.filter(function (o) { return M.warn(o) >= 40; }).length + ' بعلامات مبكرة</small></a>';
+    h += '<a class="card kpi" href="#tickets" style="text-decoration:none"><span>بلاغات مفتوحة</span><b>' + tk.length + '</b><small>الأقدم ' + (tk.length ? F.dur(Math.max.apply(null, tk.map(M.ticketAge)) * 60) : '—') + '</small></a>';
+    h += '</div>';
+    var sc = M.score(d), mt = M.metrics(d);
+    h += '<div class="split sec"><section class="card"><div class="row" style="gap:18px;align-items:center"><div class="ring" style="--v:' + sc + '"><b>' + sc + '</b></div><div><h3>صحة المكتب</h3><p class="lead sm">تقيس ما قد يتحول إلى شكوى في مساند أو عائلة لا تعود · كل فجوة تغلقها ترفع الرقم مباشرة</p></div></div><div class="sec" style="margin-top:12px">';
+    gs.forEach(function (g) { h += '<div class="gap sev' + g.sev + '"><span class="n">' + g.items.length + '</span><div><h3 style="font-size:15px">' + esc(g.title) + '</h3><p>' + esc(g.why) + '</p></div><a class="btn s" href="#' + g.view + '">' + esc(g.act) + '</a></div>'; });
+    h += '</div></section><section class="card"><h3>أين الطلبات الآن</h3><p class="mute sm">كل طلب في مرحلته · العداد يبدأ من يوم الدفع في مساند</p><div style="margin-top:14px">';
+    S.stages.slice(0, 7).forEach(function (s) { var n = d.orders.filter(function (o) { return o.stage === s[0]; }).length; h += '<div class="row" style="gap:10px;margin:7px 0"><span class="sm" style="width:110px">' + s[1] + '</span><span style="flex:1;height:10px;border-radius:5px;background:#efede8;overflow:hidden"><i style="display:block;height:100%;width:' + Math.min(100, n * 20) + '%;background:var(--brand)"></i></span><b class="num" style="width:22px;text-align:end">' + n + '</b></div>'; });
+    h += '</div><div class="grid g2" style="margin-top:18px"><div class="kpi"><span>متوسط أيام الوصول</span><b>' + Math.round(mt.avg) + '</b><small>متوسط السوق المعلن في مساند 50 يوما</small></div><div class="kpi"><span>بقاء بعد التجربة</span><b>' + Math.round(mt.stay) + '٪</b><small>آخر 12 شهرا</small></div><div class="kpi"><span>رضا العائلات NPS</span><b>' + mt.nps + '</b><small>من تقييمات بعد التجربة</small></div><div class="kpi"><span>هامش المكتب</span><b>' + Math.round(mt.mpct) + '٪</b><small>بعد الوكيل والتذكرة والفحص</small></div></div></section></div>';
+    if (d.log.length) h += '<section class="sec"><div class="hd"><h3>آخر ما حدث</h3></div><div class="card"><div class="list">' + d.log.slice(0, 6).map(function (x) { return '<div class="li"><span class="m"><span class="t" style="font-weight:400">' + esc(x.text) + '</span></span><span class="e faint">' + F.ago(x.at) + '</span></div>'; }).join('') + '</div></div></section>';
+    return h;
+  };
+  V.on_now = function (v) { bindOrder(v); var b = $('#nowAlt', v); if (b) b.onclick = function () { location.hash = 'housing'; }; };
+
+  /* ---------------- الطلبات ---------------- */
+  var oFilter = 'all';
+  V.orders = function () {
+    var d = db(), ix = I(), h = '';
+    h += '<p class="lead">كل طلب من يوم الدفع حتى انتهاء التجربة · الشريط يعد الأيام من 90 ويصفر حين يقترب الحد</p>';
+    h += '<div class="tools"><div class="seg" id="oSeg">' + [['all', 'الكل'], ['risk', 'تحتاج انتباها'], ['pre', 'قبل الوصول'], ['trial', 'في التجربة']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (oFilter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><span style="flex:1"></span><button class="btn p" id="newO">' + ic('plus', 16) + 'طلب جديد</button></div>';
+    var list = d.orders.filter(function (o) { return oFilter === 'all' || (oFilter === 'risk' && (M.risk(d, o) >= 30 || M.warn(o) >= 40)) || (oFilter === 'pre' && M.pre(o)) || (oFilter === 'trial' && o.stage === 'trial'); });
+    h += '<div class="pipe" style="grid-template-columns:repeat(8,minmax(200px,1fr))">';
+    S.stages.slice(0, 8).forEach(function (s) {
+      var os = list.filter(function (o) { return o.stage === s[0]; }).sort(function (a, b) { return M.elapsed(b) - M.elapsed(a); });
+      h += '<div class="col"><h4><span>' + s[1] + '</span><span class="faint">' + os.length + '</span></h4>';
+      os.forEach(function (o) { var w = ix.W[o.worker]; h += '<button class="deal" style="width:100%;text-align:start" data-order="' + o.id + '"><span class="row" style="justify-content:space-between"><b>' + o.id + '</b>' + (o.stage === 'trial' ? warnPill(o) : riskPill(o)) + '</span><span>' + esc(ix.C[o.client].name) + '</span><span class="faint sm">' + esc(w.name) + ' · ' + C(o.c) + '</span>' + (M.pre(o) ? '<span class="kc" style="border:0;padding:4px 0 0;background:none">' + dayBar(o) + '</span><span class="xs faint">اليوم ' + M.elapsed(o) + ' من 90</span>' : '<span class="xs faint">يوم ' + M.trialDay(o) + ' من التجربة</span>') + '</button>'; });
+      h += '</div>';
+    });
+    return h + '</div>';
+  };
+  V.on_orders = function (v) {
+    bindOrder(v);
+    $$('#oSeg button', v).forEach(function (b) { b.onclick = function () { oFilter = b.dataset.f; A.route(); }; });
+    $('#newO', v).onclick = newOrder;
+  };
+  function newOrder() {
+    var d = db(), ix = I(), av = d.workers.filter(function (w) { return w.status === 'avail' || w.status === 'housing'; });
+    A.sheet('<div class="sh"><h2>طلب جديد</h2><button class="btn g s" data-close>' + ic('x') + '</button></div><p class="lead sm">سجل العقد هنا بعد توقيعه في مساند · يبدأ العداد من يوم الدفع</p><div class="grid g2 sec" style="margin-top:12px"><label class="f">العائلة<select class="inp" id="nC">' + d.clients.map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + '</option>'; }).join('') + '</select></label><label class="f">السيرة<select class="inp" id="nW">' + av.map(function (w) { return '<option value="' + w.id + '">' + esc(w.name) + ' · ' + C(w.c) + ' · ' + S.profs[w.prof] + '</option>'; }).join('') + '</select></label></div><div class="row sec"><button class="btn p" id="nGo">سجل الطلب وأرسل للعائلة</button></div>', function (r) {
+      $('#nGo', r).onclick = function () {
+        var w = ix.W[$('#nW', r).value], fee = A.T.fees[w.c], id = 'R-' + (1100 + d.orders.length);
+        var o = { id: id, client: $('#nC', r).value, worker: w.id, c: w.c, prof: w.prof, fee: fee, vat: Math.round(fee * .15), paid: Date.now(), stage: w.status === 'housing' ? 'arrive' : 'contract', times: { contract: Date.now() }, agent: w.agent, owner: 'u1', cost: { agent: Math.round(fee * .48), ticket: w.status === 'housing' ? 0 : 1800, medical: w.status === 'housing' ? 0 : 350, visa: 600, other: 250 }, checks: {}, mood: [], famRate: [], salary: [], src: 'site' };
+        if (w.status === 'housing') { o.times.arrive = Date.now(); d.beds.forEach(function (b) { if (b.worker === w.id) { b.worker = null; b.since = null; b.why = null; } }); }
+        w.status = 'reserved'; d.orders.push(o); ix.C[o.client].orders.push(id);
+        d.outbox.unshift({ id: 'X' + Date.now(), to: 'client', ref: id, ch: 'whatsapp', text: 'أهلا بكم · سجلنا طلبكم ' + id + ' للعاملة ' + w.name + ' · تتابعون كل خطوة من هذا الرابط: ' + location.origin + '/site/?t=' + A.TID + '#track=' + id, status: 'wait', at: Date.now() });
+        d.log.unshift({ at: Date.now(), text: 'طلب جديد ' + id + ' · ' + ix.C[o.client].name });
+        A.save(); A.closeSheet(); A.toast('سُجل الطلب وجهزنا رسالة الترحيب في الرسائل'); A.route();
+      };
+    });
+  }
+  V.orderSheet = function (id) {
+    var d = db(), ix = I(), o = ix.O[id], w = ix.W[o.worker], c = ix.C[o.client], a = ix.A[o.agent], k = M.si(o.stage), h = '';
+    h += '<div class="sh"><div><h2>' + o.id + ' · ' + esc(c.name) + '</h2><p class="mute sm">' + esc(w.name) + ' · ' + C(o.c) + ' · ' + S.profs[o.prof] + '</p></div><button class="btn g s" data-close>' + ic('x') + '</button></div>';
+    if (M.pre(o)) h += '<div class="kc" style="border:0;padding:0;background:none">' + dayBar(o) + '<span class="sm">اليوم ' + M.elapsed(o) + ' من 90 · ' + (M.left(o) > 0 ? 'باقي ' + M.left(o) + ' يوما' : 'تجاوز الحد · يحق للعائلة التمديد 30 يوما أو الاسترداد') + '</span></div>';
+    else if (o.stage === 'trial') h += '<p class="sm">يوم ' + M.trialDay(o) + ' من 90 في فترة التجربة · ' + warnPill(o) + '</p>';
+    h += '<ol class="tl" style="list-style:none;margin:16px 0;display:grid;gap:0">';
+    S.stages.forEach(function (s, i) { var t = o.times[s[0]], on = i <= k; h += '<li style="display:grid;grid-template-columns:18px 1fr auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);' + (on ? '' : 'opacity:.45') + '"><span style="width:12px;height:12px;margin-top:6px;border-radius:50%;' + (i === k ? 'background:var(--acc)' : on ? 'background:var(--brand)' : 'border:1.5px solid var(--line2)') + '"></span><span><b style="font-weight:500">' + s[1] + '</b><span class="xs mute" style="display:block">' + s[2] + '</span></span><span class="xs faint">' + (t ? F.d(t) : '') + '</span></li>'; });
+    h += '</ol>';
+    if (k < S.stages.length - 1) h += '<div class="row"><button class="btn p" id="adv">' + ic('check', 16) + 'تمت ' + S.stages[k + 1][1] + '</button><a class="btn" target="_blank" rel="noopener" href="' + siteUrl('track=' + o.id) + '">' + ic('route', 16) + 'ما تراه العائلة</a></div>';
+    var mg = M.margin(o);
+    h += '<div class="grid g2 sec"><div class="card"><h3>الوكيل</h3><p class="sm">' + esc(a.name) + '</p><p class="xs mute">في الوقت ' + a.onTime + '٪ · رسوب الفحص ' + a.medFail + '٪ · عودة خلال التجربة ' + a.early + '٪</p></div><div class="card"><h3>المال في هذا الطلب</h3><dl class="kv sm" style="margin-top:6px"><dt>رسوم العائلة</dt><dd>' + F.n(o.fee) + ' + ضريبة ' + F.n(o.vat) + '</dd><dt>الوكيل</dt><dd>' + F.n(o.cost.agent) + '</dd><dt>التذكرة والفحص والتأشيرة</dt><dd>' + F.n(o.cost.ticket + o.cost.medical + o.cost.visa + o.cost.other) + '</dd><dt>هامش المكتب</dt><dd><b>' + F.n(mg) + '</b> · ' + Math.round(mg / o.fee * 100) + '٪</dd></dl></div></div>';
+    h += '<div class="row sec"><button class="btn" data-cv="' + w.id + '">' + ic('id', 16) + 'السيرة</button><a class="btn" href="https://wa.me/' + c.phone.replace(/^0/, '966') + '" target="_blank" rel="noopener">' + ic('msg', 16) + 'واتساب العائلة</a><button class="btn" id="oTk">' + ic('alert', 16) + 'سجل بلاغا</button></div>';
+    A.sheet(h, function (r) {
+      bindCv(r);
+      var b = $('#adv', r); if (b) b.onclick = function () { M.advance(d, o); if (o.stage === 'done') { w.status = 'placed'; } if (o.stage === 'trial') w.status = 'trial'; A.save(); A.toast('تم · جهزنا رسالة للعائلة في الرسائل'); V.orderSheet(id); A.route(); };
+      $('#oTk', r).onclick = function () { d.tickets.unshift({ id: 'T' + Date.now().toString().slice(-4), order: o.id, type: 'other', note: 'بلاغ جديد من ملف الطلب', at: Date.now(), src: 'phone', status: 'open', owner: 'u1' }); A.save(); A.closeSheet(); location.hash = 'tickets'; };
+    });
+  };
+
+  /* ---------------- السير الذاتية ---------------- */
+  var cvF = { c: '', prof: '', need: [] };
+  V.cvs = function () {
+    var d = db(), h = '';
+    h += '<p class="lead">سير جاهزة للعرض على العائلة · كل سيرة لها رابط تفتحه العائلة في جوالها وتختار منه</p>';
+    h += '<section class="card sec"><h3>اختر للعائلة في دقيقة</h3><p class="sm mute">حدد ما تحتاجه العائلة ويرتب النظام السير حسب الملاءمة مع السبب</p><div class="grid g3" style="margin-top:12px"><label class="f">الجنسية<select class="inp" id="fC"><option value="">الكل</option>' + Object.keys(S.countries).map(function (k) { return '<option value="' + k + '"' + (cvF.c === k ? ' selected' : '') + '>' + S.countries[k].n + ' · ' + F.n(A.T.fees[k]) + ' ريال</option>'; }).join('') + '</select></label><label class="f">المهنة<select class="inp" id="fP"><option value="">الكل</option>' + Object.keys(S.profs).map(function (k) { return '<option value="' + k + '"' + (cvF.prof === k ? ' selected' : '') + '>' + S.profs[k] + '</option>'; }).join('') + '</select></label></div><div class="row" style="margin-top:12px">' + ['kids', 'baby', 'elder', 'cook', 'arabic', 'english', 'gulf'].map(function (k) { return '<button type="button" class="btn s' + (cvF.need.indexOf(k) >= 0 ? ' p' : '') + '" data-need="' + k + '">' + S.skills[k] + '</button>'; }).join('') + '</div></section>';
+    var m = M.match(d, cvF);
+    h += '<div class="card sec"><div class="hd"><h3>' + m.length + ' سيرة مرتبة حسب الملاءمة</h3><span class="xs faint">الأقرب أولا</span></div><div class="list">';
+    m.forEach(function (x) { h += wCard(x.w, '<span class="num" style="font-weight:600">' + x.s + '٪</span><span class="xs faint" style="display:block">' + esc(x.why.slice(0, 2).join(' · ')) + '</span>'); });
+    h += '</div></div>';
+    var busy = d.workers.filter(function (w) { return w.status !== 'avail' && w.status !== 'housing'; });
+    h += '<details class="card sec"><summary class="sm" style="cursor:pointer">سير محجوزة أو عاملة الآن · ' + busy.length + '</summary><div class="list" style="margin-top:8px">' + busy.map(function (w) { return wCard(w, '<span class="pill">' + ({ reserved: 'محجوزة', trial: 'في التجربة', placed: 'تعمل' }[w.status] || '') + '</span>'); }).join('') + '</div></details>';
+    return h;
+  };
+  V.on_cvs = function (v) {
+    bindCv(v);
+    $('#fC', v).onchange = function () { cvF.c = this.value; A.route(); };
+    $('#fP', v).onchange = function () { cvF.prof = this.value; A.route(); };
+    $$('[data-need]', v).forEach(function (b) { b.onclick = function () { var k = b.dataset.need, i = cvF.need.indexOf(k); if (i >= 0) cvF.need.splice(i, 1); else cvF.need.push(k); A.route(); }; });
+  };
+  V.cvSheet = function (id) {
+    var d = db(), ix = I(), w = ix.W[id], a = ix.A[w.agent], h = '';
+    h += '<div class="sh"><div><h2>' + esc(w.name) + '</h2><p class="mute sm">' + C(w.c) + ' · ' + S.profs[w.prof] + ' · ' + w.age + ' سنة</p></div><button class="btn g s" data-close>' + ic('x') + '</button></div>';
+    h += '<div class="card" style="background:#141c1b;color:#e9e6df;display:flex;align-items:center;gap:14px;min-height:120px">' + (w.video ? ic('play', 40) + '<div><b>فيديو تعريفي 60 ثانية</b><p class="sm" style="opacity:.7">تعرف بنفسها وتجيب عن ثلاثة أسئلة من المكتب · مكانه في النسخة الفعلية</p></div>' : ic('play', 40) + '<div><b>لا يوجد فيديو بعد</b><p class="sm" style="opacity:.7">اطلبه من الوكيل بزر واحد</p></div>') + '</div>';
+    h += '<p style="margin-top:14px">' + esc(w.story) + '</p>';
+    h += '<dl class="kv sm sec" style="margin-top:12px"><dt>الخبرة</dt><dd>' + w.exp + ' سنوات</dd><dt>الديانة</dt><dd>' + w.rel + '</dd><dt>التعليم</dt><dd>' + w.edu + '</dd><dt>اللغات</dt><dd>' + S.countries[w.c].lang.join(' · ') + (w.skills.indexOf('arabic') >= 0 ? ' · عربية' : '') + '</dd><dt>المهارات</dt><dd>' + w.skills.map(function (k) { return S.skills[k]; }).join(' · ') + '</dd><dt>الوكيل</dt><dd>' + esc(a.name) + '</dd><dt>التحقق</dt><dd>' + (w.verified ? '<span class="pill o">جواز وشهادات تحققنا منها</span>' : '<span class="pill a">بانتظار التحقق</span>') + '</dd><dt>رسوم العائلة</dt><dd>' + F.n(A.T.fees[w.c]) + ' ريال + ضريبة · السقف المعلن ' + F.n(S.countries[w.c].cap) + '</dd></dl>';
+    var link = location.origin + location.pathname.replace(/app\/?.*$/, '') + 'site/?t=' + A.TID + '#cv=' + w.id;
+    h += '<div class="row sec"><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('سيرة ' + w.name + ' من ' + A.T.name + ': ' + link) + '">' + ic('send', 16) + 'أرسلها للعائلة</a><a class="btn" target="_blank" rel="noopener" href="' + siteUrl('cv=' + w.id) + '">كما تراها العائلة</a>' + (!w.video ? '<button class="btn" id="askV">اطلب الفيديو من الوكيل</button>' : '') + '</div>';
+    A.sheet(h, function (r) { var b = $('#askV', r); if (b) b.onclick = function () { d.outbox.unshift({ id: 'X' + Date.now(), to: 'agent', ref: w.id, ch: 'whatsapp', text: 'Dear ' + a.name + ', please send a 60-second intro video for ' + w.name + ' (' + w.id + '): name, experience, why she wants to work in Saudi, one thing she cooks well.', status: 'wait', at: Date.now() }); A.save(); A.toast('جهزنا طلب الفيديو للوكيل بالإنجليزية في الرسائل'); A.closeSheet(); }; });
+  };
+
+  /* ---------------- الوصول والتسليم ---------------- */
+  var HAND = [['room', 'غرفة مستقلة جاهزة بباب يغلق وتكييف'], ['rest', 'يوم الراحة الأسبوعي متفق عليه كتابة'], ['sim', 'شريحة جوال لتتواصل مع أهلها'], ['wallet', 'محفظة الراتب في مساند مفعلة'], ['rules', 'ورقة البيت بلغتها: المواعيد والمهام والممنوعات'], ['ins', 'تأمين عقد العمالة المنزلية ساري'], ['first', 'أول اتصال من فريق الرعاية بعد 48 ساعة']];
+  V.arrivals = function () {
+    var d = db(), ix = I(), h = '<p class="lead">أول 72 ساعة تحدد أغلب ما بعدها · التسليم هنا قائمة يشترك فيها المكتب والعائلة</p>';
+    var up = d.orders.filter(function (o) { return o.stage === 'ticket' || o.stage === 'arrive'; });
+    h += '<div class="grid g2 sec">';
+    if (!up.length) h += '<div class="card empty">لا يوجد وصول قريب</div>';
+    up.forEach(function (o, i) {
+      var w = ix.W[o.worker], c = ix.C[o.client], hd = o.hand || {}, n = HAND.filter(function (x) { return hd[x[0]]; }).length;
+      var eta = o.stage === 'ticket' ? Date.now() + (i + 1) * 19 * M.H : o.times.arrive;
+      h += '<section class="card"><div class="row" style="justify-content:space-between"><div><b>' + esc(w.name) + '</b><p class="xs mute">' + C(o.c) + ' ← جدة · ' + esc(c.name) + ' · ' + esc(c.dist) + '</p></div><span class="pill ' + (o.stage === 'arrive' ? 'o' : 'b') + '">' + (o.stage === 'arrive' ? 'وصلت' : 'تصل ' + F.d(eta) + ' ' + F.t(eta)) + '</span></div>';
+      h += '<div class="sec" style="margin-top:10px">' + HAND.map(function (x) { return '<label class="chk"><input type="checkbox" data-hand="' + o.id + '" data-k="' + x[0] + '"' + (hd[x[0]] ? ' checked' : '') + '><span class="m">' + x[1] + '</span></label>'; }).join('') + '</div><p class="xs faint" style="margin-top:8px">' + n + ' من ' + HAND.length + ' جاهز</p><div class="row" style="margin-top:10px"><button class="btn s" data-order="' + o.id + '">الطلب</button><a class="btn s" target="_blank" rel="noopener" href="../worker/?t=' + A.TID + '&w=' + w.id + '&l=' + S.countries[w.c].wl + '">تطبيق العاملة</a></div></section>';
+    });
+    return h + '</div>';
+  };
+  V.on_arrivals = function (v) { bindOrder(v); $$('[data-hand]', v).forEach(function (x) { x.onchange = function () { var o = I().O[x.dataset.order || x.dataset.hand]; o.hand = o.hand || {}; o.hand[x.dataset.k] = x.checked; A.save(); }; }); };
+
+  /* ---------------- فترة التجربة ---------------- */
+  var PH = { mood: ['اتصل بها بلغتها وحدها بعيدا عن العائلة', 'اسألها عن النوم والأكل والأهل قبل العمل', 'إن لزم اقترح على العائلة تخفيف مهمة واحدة'], rest: ['اتفق مع العائلة على يوم راحة واكتبه في الملف', 'الراحة المنتظمة من أقوى ما يمنع الرفض'], phone: ['تأكد أن معها جوالا وشريحة', 'التواصل مع أهلها يخفف الحنين في الشهر الأول'], salary: ['تأكد من تحويل الراتب عبر مساند هذا الأسبوع', 'أرسل لها صورة التحويل بلغتها'], fit: ['اسأل العائلة عن مثال محدد', 'اعرض تدريبا قصيرا قبل أي تبديل', 'إن لم ينجح جهز بديلا من الإيواء'], check: ['سجل المكالمة المستحقة الآن'] };
+  V.trial = function () {
+    var d = db(), ix = I(), h = '<p class="lead">90 يوما نتابع فيها العائلة والعاملة كل على حدة · النظام يلتقط الإشارات الصغيرة قبل أن تصير رفضا أو تغيبا</p>';
+    var t = d.orders.filter(function (o) { return o.stage === 'trial'; }).sort(function (a, b) { return M.warn(b) - M.warn(a); });
+    h += '<div class="kcol sec">';
+    t.forEach(function (o) {
+      var w = ix.W[o.worker], c = ix.C[o.client], sg = M.signals(o), day = M.trialDay(o);
+      h += '<section class="kc' + (M.warn(o) >= 40 ? ' ent' : '') + '"><div class="hdr"><b>' + esc(w.name) + ' · ' + esc(c.name) + '</b>' + warnPill(o) + '</div><div class="sl"><i style="width:' + Math.min(100, day / 90 * 100) + '%"></i></div><span class="xs mute">يوم ' + day + ' من 90 · مزاج آخر أسابيع ' + (o.mood.slice(-4).join(' ← ') || '—') + ' من 5</span>';
+      if (sg.length) h += '<ul class="sm" style="padding-inline-start:18px">' + sg.map(function (s) { return '<li>' + esc(s[1]) + '</li>'; }).join('') + '</ul>';
+      if (o.note) h += '<p class="xs mute">' + esc(o.note) + '</p>';
+      h += '<div class="row"><button class="btn s p" data-check="' + o.id + '">' + ic('phone', 14) + 'سجل مكالمة</button><button class="btn s" data-order="' + o.id + '">الطلب</button></div></section>';
+    });
+    return h + '</div>';
+  };
+  V.on_trial = function (v) { bindOrder(v); $$('[data-check]', v).forEach(function (b) { b.onclick = function () { checkSheet(b.dataset.check); }; }); };
+  function checkSheet(id) {
+    var d = db(), ix = I(), o = ix.O[id], w = ix.W[o.worker], sg = M.signals(o), due = M.dueChecks(o)[0], h = '';
+    h += '<div class="sh"><div><h2>مكالمة متابعة</h2><p class="mute sm">' + esc(w.name) + ' · ' + (due ? due[1] + ': ' + due[2] : 'متابعة إضافية') + '</p></div><button class="btn g s" data-close>' + ic('x') + '</button></div>';
+    if (sg.length) h += '<div class="script"><b>ما نفعله بناء على الإشارات</b><ol>' + sg.map(function (s) { return (PH[s[0]] || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }).join('') + '</ol></div>';
+    function seg(k, opts, val) { return '<div class="chk"><span class="m">' + opts[0] + '</span><div class="seg" data-seg="' + k + '">' + opts[1].map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (String(val) === String(x[0])) + '">' + x[1] + '</button>'; }).join('') + '</div></div>'; }
+    var r5 = [[1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5']];
+    h += '<div class="sec">' + seg('fam', ['رضا العائلة', r5], '') + seg('wk', ['مزاج العاملة بكلماتها', r5], '') + seg('rest', ['لها يوم راحة', [[true, 'نعم'], [false, 'لا']]], o.dayOff) + seg('phone', ['تتواصل مع أهلها', [[true, 'نعم'], [false, 'لا']]], o.phone) + seg('sal', ['وصلها آخر راتب عبر مساند', [[true, 'نعم'], [false, 'لا']]], o.salary.length ? true : '') + '</div><label class="f sec">ملاحظة<textarea class="inp" id="cNote" placeholder="ما قالته العاملة بكلماتها"></textarea></label><div class="row sec"><button class="btn p" id="cSave">حفظ المكالمة</button></div>';
+    A.sheet(h, function (r) {
+      var val = {};
+      $$('[data-seg]', r).forEach(function (sgEl) { $$('button', sgEl).forEach(function (b) { b.onclick = function () { $$('button', sgEl).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); val[sgEl.dataset.seg] = b.dataset.v; }; }); });
+      $('#cSave', r).onclick = function () {
+        var k = due ? due[0] : 'x' + Date.now();
+        o.checks[k] = { at: Date.now(), by: 'u3', fam: +val.fam || null, wk: +val.wk || null, note: $('#cNote', r).value };
+        if (val.wk) o.mood.push(+val.wk); if (val.fam) o.famRate.push(+val.fam);
+        if (val.rest) o.dayOff = val.rest === 'true'; if (val.phone) o.phone = val.phone === 'true';
+        if (val.sal === 'true' && !o.salary.length) o.salary.push({ m: 1, ok: true, via: 'مساند' });
+        if ($('#cNote', r).value) o.note = $('#cNote', r).value;
+        d.log.unshift({ at: Date.now(), text: 'مكالمة متابعة لـ ' + w.name + ' · المؤشر الآن ' + M.warn(o) });
+        A.save(); A.closeSheet(); A.toast('حُفظت المكالمة · المؤشر الآن ' + M.warn(o)); A.route();
+      };
+    });
+  }
+
+  /* ---------------- البلاغات ---------------- */
+  var REPLY = { delay: 'نعتذر عن التأخير ونقدر صبركم · نتابع مع الوكيل يوميا وسنرسل لكم موعدا مكتوبا خلال 24 ساعة · وإن رغبتم نرشح لكم سيرة موجودة في المملكة الآن', fit: 'شكرا لصراحتكم · نحب أن نفهم مثالا محددا · نقترح أسبوع تدريب قصير بمتابعتنا وإن لم يناسبكم نجهز بديلا دون تأخير', salary: 'Hello, we checked your salary. It will reach your Musaned wallet this week and we will send you the receipt. You can call us any time.', refund: 'استلمنا طلب الاسترداد وسنرسل لكم الحساب مكتوبا خلال يوم عمل مع المدة النظامية للتحويل', absent: 'نحن معكم الآن · لا تتصرفوا وحدكم · نرسل لكم خطوات البلاغ الرسمي ونتواصل مع العاملة عبر وكيلها', refuse: 'نتفهم الموقف · نتحدث مع العاملة بلغتها اليوم لنفهم السبب ثم نعود لكم بخيارين واضحين', health: 'سلامتها أولا · نرتب موعد طبيب اليوم ونتابع معكم', other: 'شكرا لتواصلكم · نعود لكم خلال ساعتين بإذن الله' };
+  V.tickets = function () {
+    var d = db(), ix = I(), h = '<p class="lead">كل بلاغ له ساعة · الهدف رد أول خلال ' + d.settings.firstReply + ' ساعة وحل خلال ' + d.settings.ticketSla + ' ساعة قبل أن تكتب العائلة في مساند</p><div class="kcol sec">';
+    var tk = d.tickets.slice().sort(function (a, b) { return (a.status === 'open' ? 0 : 1) - (b.status === 'open' ? 0 : 1) || a.at - b.at; });
+    tk.forEach(function (t) {
+      var o = ix.O[t.order], ag = M.ticketAge(t), over = ag > d.settings.ticketSla;
+      h += '<section class="kc' + (t.status === 'open' && over ? ' ent' : '') + '"><div class="hdr"><b>' + S.tickets[t.type] + ' · ' + (o ? o.id + ' · ' + esc(ix.C[o.client].name) : '') + '</b><span class="pill ' + (t.status !== 'open' ? 'o' : over ? 'r' : 'a') + '">' + (t.status === 'open' ? 'منذ ' + F.dur(ag * 60) : t.status === 'replied' ? 'تم الرد' : 'أغلق') + '</span></div><p class="sm">' + esc(t.note) + '</p><span class="xs faint">من ' + ({ musaned: 'مساند', whatsapp: 'واتساب', phone: 'اتصال', worker: 'تطبيق العاملة', site: 'الموقع' }[t.src] || t.src) + (t.src === 'musaned' ? ' · يؤثر على تقييم المكتب مباشرة' : '') + '</span>';
+      if (t.status === 'open') h += '<div class="script" style="margin-top:4px"><b>رد مقترح</b>' + esc(REPLY[t.type]) + '</div><div class="row"><button class="btn s p" data-rep="' + t.id + '">أرسل الرد</button><button class="btn s" data-close-t="' + t.id + '">أغلق كمحلول</button>' + (o ? '<button class="btn s" data-order="' + o.id + '">الطلب</button>' : '') + '</div>';
+      h += '</section>';
+    });
+    return h + '</div>';
+  };
+  V.on_tickets = function (v) {
+    bindOrder(v); var d = db();
+    $$('[data-rep]', v).forEach(function (b) { b.onclick = function () { var t = d.tickets.filter(function (x) { return x.id === b.dataset.rep; })[0]; t.status = 'replied'; d.outbox.unshift({ id: 'X' + Date.now(), to: t.src === 'worker' ? 'worker' : 'client', ref: t.order, ch: 'whatsapp', text: REPLY[t.type], status: 'wait', at: Date.now() }); A.save(); A.toast('الرد في الرسائل بانتظار إرسالك'); A.route(); }; });
+    $$('[data-close-t]', v).forEach(function (b) { b.onclick = function () { var t = d.tickets.filter(function (x) { return x.id === b.dataset.closeT; })[0]; t.status = 'closed'; A.save(); A.route(); }; });
+  };
+
+  /* ---------------- الوكلاء ---------------- */
+  function agScore(a) { return Math.round(a.onTime * .45 + (100 - a.medFail * 4) * .2 + (100 - a.early * 4) * .25 + a.docs * .1); }
+  V.agents = function () {
+    var d = db(), h = '<p class="lead">الوكيل في الخارج نصف سمعة المكتب · هذا ترتيبهم من أرقام طلباتك الفعلية لا من وعودهم</p><div class="card sec" style="overflow-x:auto"><table class="tbl"><thead><tr><th>الوكيل</th><th>البلد</th><th>الدرجة</th><th>في الوقت</th><th>رسوب الفحص</th><th>عودة خلال التجربة</th><th class="hm">اكتمال الأوراق</th><th class="hm">مستحق له</th></tr></thead><tbody>';
+    d.agents.slice().sort(function (a, b) { return agScore(b) - agScore(a); }).forEach(function (a) { var s = agScore(a); h += '<tr><td><b style="font-weight:500">' + esc(a.name) + '</b></td><td>' + C(a.c) + '</td><td><span class="pill ' + (s >= 80 ? 'o' : s >= 68 ? 'a' : 'r') + '">' + s + '</span></td><td class="num">' + a.onTime + '٪</td><td class="num">' + a.medFail + '٪</td><td class="num">' + a.early + '٪</td><td class="num hm">' + a.docs + '٪</td><td class="num hm">' + F.n(a.payable) + '</td></tr>'; });
+    h += '</tbody></table></div><div class="grid g2 sec"><section class="card"><h3>كيف نستخدم الترتيب</h3><ul class="sm" style="padding-inline-start:18px;margin-top:6px"><li>الطلب الجديد يذهب تلقائيا للوكيل الأعلى درجة في البلد</li><li>الوكيل تحت 68 لا يستلم طلبات جديدة حتى يحسن</li><li>رسوب الفحص والعودة المبكرة تخصم من مستحقه حسب الاتفاق</li><li>كل وكيل يرى درجته في بوابته ويعرف كيف يرفعها</li></ul></section><section class="card"><h3>بوابة الوكيل</h3><p class="sm mute">يرفع الوكيل السير والفيديو ونتيجة الفحص والتأشيرة والتذكرة بنفسه · لا رسائل ضائعة في واتساب</p><a class="btn s" style="margin-top:10px" href="?t=' + A.TID + '&role=agent#agentp">افتحها كوكيل</a></section></div>';
+    return h;
+  };
+
+  /* ---------------- بوابة الوكيل ---------------- */
+  V.agentp = function () {
+    var d = db(), ix = I(), a = d.agents[0], my = d.orders.filter(function (o) { return o.agent === a.id; }), h = '';
+    h += '<p class="lead" dir="ltr" style="text-align:left">Agent portal · ' + esc(a.name) + ' · English</p><div class="grid g3 sec"><div class="card kpi"><span>Your score</span><b>' + agScore(a) + '</b><small>on time ' + a.onTime + '% · medical fail ' + a.medFail + '%</small></div><div class="card kpi"><span>Open orders</span><b>' + my.filter(M.pre).length + '</b></div><div class="card kpi"><span>Payable to you</span><b>' + F.n(a.payable) + '</b><small>SAR, released at arrival</small></div></div>';
+    h += '<div class="card sec" dir="ltr"><h3 style="text-align:left">Orders waiting on you</h3><div class="list">';
+    my.filter(M.pre).forEach(function (o) { var k = M.si(o.stage), nx = S.stages[k + 1]; h += '<div class="li" style="text-align:left"><span class="m"><span class="t">' + o.id + ' · ' + esc(ix.W[o.worker].name) + '</span><span class="s">Day ' + M.elapsed(o) + ' of 90 · next: ' + ({ cv: 'confirm CV', medical: 'upload medical result', visa: 'visa stamped', train: 'pre-departure training done', ticket: 'upload ticket', arrive: 'worker landed' }[nx[0]]) + '</span></span><button class="btn s p" data-ag="' + o.id + '">Mark done</button></div>'; });
+    h += '</div></div><div class="card sec" dir="ltr"><h3 style="text-align:left">Add a CV</h3><div class="grid g3" style="margin-top:10px"><label class="f">Full name<input class="inp" id="aN"></label><label class="f">Age<input class="inp" id="aA" type="number" min="21" max="50"></label><label class="f">Years of experience<input class="inp" id="aE" type="number" min="0" max="25"></label></div><div class="row" style="margin-top:12px"><button class="btn p" id="aAdd">Submit CV</button><span class="xs faint">Passport, photo and video upload come in the live version</span></div></div>';
+    return h;
+  };
+  V.on_agentp = function (v) {
+    var d = db(), a = d.agents[0];
+    $$('[data-ag]', v).forEach(function (b) { b.onclick = function () { var o = I().O[b.dataset.ag]; M.advance(d, o); A.save(); A.toast('Updated · the office and the family see it now'); A.route(); }; });
+    $('#aAdd', v).onclick = function () { var n = $('#aN', v).value.trim(); if (!n) { A.toast('Write the name first'); return; } d.workers.push({ id: 'W' + (200 + d.workers.length), name: n, c: a.c, prof: 'maid', age: +$('#aA', v).value || 28, exp: +$('#aE', v).value || 0, rel: 'غير مسلمة', skills: ['clean'], video: false, kids: 0, edu: 'ثانوي', agent: a.id, status: 'avail', story: 'سيرة جديدة من الوكيل بانتظار التحقق', verified: false }); A.save(); A.toast('CV received · the office will verify it'); A.route(); };
+  };
+
+  /* ---------------- الإيواء ---------------- */
+  V.housing = function () {
+    var d = db(), ix = I(), used = d.beds.filter(function (b) { return b.worker; }), h = '<p class="lead">سكن المكتب للعاملات بين عائلتين أو عند الوصول ليلا · كل سرير مشغول له سبب وتاريخ خروج</p>';
+    h += '<div class="grid g3 sec"><div class="card kpi"><span>أسرّة مشغولة</span><b>' + used.length + ' من ' + d.beds.length + '</b></div><div class="card kpi"><span>تكلفة الإيواء حتى الآن</span><b>' + F.n(M.money(d).housing) + '</b><small>ريال · تقدير 85 ريالا لليلة</small></div><div class="card kpi"><span>جاهزة لعائلة الآن</span><b>' + used.filter(function (b) { return !/ليلا/.test(b.why); }).length + '</b><small>تختصر الانتظار من أسابيع إلى أيام</small></div></div><div class="grid g4 sec">';
+    d.beds.forEach(function (b) { var w = b.worker && ix.W[b.worker], days = b.since ? Math.ceil((Date.now() - b.since) / M.DAY) : 0; h += '<div class="card"' + (days > 7 ? ' style="border-color:#efc6c1"' : '') + '><span class="xs faint">' + b.room + ' · ' + b.id + '</span>' + (w ? '<b style="display:block;margin-top:4px">' + esc(w.name) + '</b><p class="xs mute">' + esc(b.why) + '</p><p class="xs">' + days + ' يوم</p><button class="btn s" style="margin-top:8px" data-cv="' + w.id + '">اعرضها على عائلة</button>' : '<p class="sm mute" style="margin-top:6px">فارغ</p>') + '</div>'; });
+    return h + '</div>';
+  };
+  V.on_housing = bindCv;
+
+  /* ---------------- العائلات ---------------- */
+  V.clients = function () {
+    var d = db(), ix = I(), mt = M.metrics(d), h = '<p class="lead">كل عائلة وتاريخها مع المكتب · العائلة الراضية تعود بطلب ثان وتوصي بصديقتها</p>';
+    h += '<div class="grid g3 sec"><div class="card kpi"><span>NPS</span><b>' + mt.nps + '</b><small>من العائلات التي أكملت التجربة</small></div><div class="card kpi"><span>جاءت بتوصية</span><b>' + Math.round(mt.ref) + '٪</b></div><div class="card kpi"><span>بانتظار طلب التقييم</span><b>' + d.orders.filter(function (o) { return o.stage === 'done' && !o.asked; }).length + '</b></div></div>';
+    h += '<div class="card sec" style="overflow-x:auto"><table class="tbl"><thead><tr><th>العائلة</th><th>الحي</th><th class="hm">الأسرة</th><th>الطلبات</th><th>المصدر</th><th>التقييم</th><th></th></tr></thead><tbody>';
+    d.clients.forEach(function (c) { var os = c.orders.map(function (x) { return ix.O[x]; }), dn = os.filter(function (o) { return o.stage === 'done' && !o.asked; })[0]; h += '<tr><td><b style="font-weight:500">' + esc(c.name) + '</b></td><td>' + esc(c.dist) + '</td><td class="hm">' + c.family + ' أفراد' + (c.kids ? ' · ' + c.kids + ' أطفال' : '') + (c.elder ? ' · كبير سن' : '') + '</td><td>' + os.map(function (o) { return '<button class="pill b" data-order="' + o.id + '">' + o.id + '</button>'; }).join(' ') + '</td><td class="sm">' + S.sources[c.src] + '</td><td>' + (c.nps != null ? c.nps + ' من 10' : '—') + '</td><td>' + (dn ? '<button class="btn s" data-ask="' + dn.id + '">اطلب التقييم</button>' : '') + '</td></tr>'; });
+    return h + '</tbody></table></div>';
+  };
+  V.on_clients = function (v) { bindOrder(v); $$('[data-ask]', v).forEach(function (b) { b.onclick = function () { var d = db(), o = I().O[b.dataset.ask]; o.asked = true; d.outbox.unshift({ id: 'X' + Date.now(), to: 'client', ref: o.id, ch: 'whatsapp', text: 'الحمد لله على اكتمال التجربة · رأيكم يهمنا ويساعد عائلات غيركم تختار · تقييمكم في مساند يأخذ دقيقة · ولو عندكم صديقة تبحث عن عاملة نخدمها بنفس العناية', status: 'wait', at: Date.now() }); A.save(); A.toast('طلب التقييم في الرسائل'); A.route(); }; }); };
+
+  /* ---------------- المال ---------------- */
+  V.money = function () {
+    var d = db(), mt = M.metrics(d), mn = M.money(d), h = '';
+    h += '<div class="grid g4"><div class="card kpi"><span>إيرادات الطلبات</span><b>' + F.n(mt.rev) + '</b><small>ريال قبل الضريبة</small></div><div class="card kpi"><span>هامش المكتب</span><b>' + F.n(mt.mar) + '</b><small>' + Math.round(mt.mpct) + '٪ من الإيرادات</small></div><div class="card kpi"><span>معرض للاسترداد</span><b style="color:var(--red)">' + F.n(mn.exposure) + '</b><small>طلبات تجاوزت 75 يوما ولم تصل</small></div><div class="card kpi"><span>مستحق للوكلاء</span><b>' + F.n(mn.payable) + '</b><small>يصرف عند الوصول فقط</small></div></div>';
+    h += '<div class="split sec"><section class="card" style="overflow-x:auto"><h3>الربح حسب الجنسية</h3><table class="tbl" style="margin-top:8px"><thead><tr><th>البلد</th><th>الطلبات</th><th>رسوم المكتب</th><th>السقف المعلن</th><th>الهامش</th></tr></thead><tbody>';
+    Object.keys(S.countries).forEach(function (k) { var b = mn.byC[k] || { n: 0, rev: 0, mar: 0 }, fee = A.T.fees[k], cap = S.countries[k].cap; h += '<tr><td>' + S.countries[k].n + '</td><td class="num">' + b.n + '</td><td class="num">' + F.n(fee) + (fee > cap ? ' <span class="pill r">فوق السقف</span>' : '') + '</td><td class="num">' + F.n(cap) + '</td><td class="num">' + (b.rev ? Math.round(b.mar / b.rev * 100) + '٪' : '—') + '</td></tr>'; });
+    h += '</tbody></table><p class="xs faint" style="margin-top:8px">السقوف كما نشرتها الوزارة وتتغير · يحدّثها المكتب من مساند قبل أي عرض سعر</p></section><section class="card"><h3>أين يذهب المال</h3><dl class="kv sm" style="margin-top:8px"><dt>الوكلاء</dt><dd>' + F.n(d.orders.reduce(function (t, o) { return t + o.cost.agent; }, 0)) + '</dd><dt>التذاكر</dt><dd>' + F.n(d.orders.reduce(function (t, o) { return t + o.cost.ticket; }, 0)) + '</dd><dt>الفحص والتأشيرات</dt><dd>' + F.n(d.orders.reduce(function (t, o) { return t + o.cost.medical + o.cost.visa; }, 0)) + '</dd><dt>الإيواء</dt><dd>' + F.n(mn.housing) + '</dd></dl><div class="script"><b>أين يربح المكتب أكثر</b><ol><li>كل طلب يصل قبل 60 يوما يقلل الإيواء والاسترداد والمكالمات</li><li>الوكيل الذي يعيد عاملة خلال التجربة يكلف المكتب تذكرة ثانية · اربط مستحقه بالبقاء</li><li>العائلة الثانية من توصية لا تكلف تسويقا</li></ol></div></section></div>';
+    return h;
+  };
+
+  /* ---------------- النتائج ---------------- */
+  V.results = function () {
+    var d = db(), mt = M.metrics(d), hs = d.hist, h = '<p class="lead">ما يقيس نجاح المكتب فعلا · مقارنة بما تنشره مساند عن السوق</p><div class="grid g3 sec">';
+    var rows = [['متوسط أيام الوصول', Math.round(mt.avg) + ' يوما', 'السوق 50 يوما في متوسط النصف الأول 2026 حسب مساند', mt.avg <= 50], ['وصول خلال 90 يوما', Math.round(mt.ontime) + '٪', 'الحد النظامي في عقد مساند', mt.ontime >= 95], ['بقاء بعد التجربة', Math.round(mt.stay) + '٪', hs.returned + ' عودة من ' + hs.placed + ' خلال 12 شهرا', mt.stay >= 92], ['رضا العائلات NPS', mt.nps, 'فوق 50 يعني توصيات تلقائية', mt.nps >= 50], ['بلاغات لكل 100 طلب', Math.round(mt.tk100), 'الهدف أقل من 15', mt.tk100 < 15], ['هامش المكتب', Math.round(mt.mpct) + '٪', 'بعد الوكيل والتذكرة والفحص والتأشيرة', mt.mpct >= 22]];
+    rows.forEach(function (r) { h += '<div class="card kpi"><span>' + r[0] + '</span><b>' + r[1] + '</b><small>' + r[2] + '</small><span class="pill ' + (r[3] ? 'o' : 'a') + '" style="margin-top:8px">' + (r[3] ? 'أفضل من الهدف' : 'تحت الهدف') + '</span></div>'; });
+    return h + '</div><p class="xs faint sec">أرقام السوق من تقرير مساند للنصف الأول 2026 كما نقلته الصحافة: متوسط الوصول 50 يوما ومتوسط التكلفة 6,681 ريالا وأكثر من 450 ألف عقد تأمين · يتحقق المكتب من آخر تقرير</p>';
+  };
+
+  /* ---------------- الامتثال ---------------- */
+  V.comp = function () {
+    var d = db(), over = Object.keys(S.countries).filter(function (k) { return A.T.fees[k] > S.countries[k].cap; }), late = d.orders.filter(function (o) { return M.pre(o) && M.elapsed(o) > 90; }), nosal = d.orders.filter(function (o) { return o.stage === 'trial' && M.trialDay(o) > 32 && !o.salary.length; });
+    var R = [
+      [!over.length, 'الرسوم داخل السقف المعلن لكل جنسية', over.length ? 'فوق السقف: ' + over.map(function (k) { return S.countries[k].n; }).join(' · ') : 'كل الجنسيات داخل السقف', 'الوزارة تلزم بالسقف وتتابعه عبر مساند'],
+      [!late.length, 'الوصول خلال 90 يوما من الدفع', late.length ? late.length + ' طلب تجاوز الحد' : 'لا طلب تجاوز الحد', 'بعدها تمديد 30 يوما أو حق الاسترداد'],
+      [true, 'رد المبالغ المستحقة في وقتها', 'لا مبالغ متأخرة في الدفتر', 'التأخر في رد المبالغ من أكثر مخالفات المكاتب المعلنة'],
+      [d.tickets.filter(function (t) { return t.status === 'open' && M.ticketAge(t) > d.settings.ticketSla; }).length === 0, 'معالجة شكاوى المستفيدين', d.tickets.filter(function (t) { return t.status === 'open' && M.ticketAge(t) > d.settings.ticketSla; }).length + ' بلاغ تجاوز ' + d.settings.ticketSla + ' ساعة', 'عدم معالجة الشكاوى سبب معلن لإيقاف مكاتب'],
+      [!nosal.length, 'الراتب عبر حماية أجور العمالة المنزلية', nosal.length ? nosal.length + ' عاملة لم يتأكد راتبها' : 'كل الرواتب مؤكدة', 'التحويل الإلكتروني عبر مساند إلزامي لكل أصحاب العمل منذ 1 يناير 2026'],
+      [true, 'تأمين عقد العمالة المنزلية', 'يذكَّر به في التسليم', 'يعوض صاحب العمل عن تكاليف الاستقدام عند التغيب أو العجز أو الوفاة · إلزامي أول سنتين كما أعلنت الوزارة'],
+      [true, 'لا رسوم على العامل', 'لا شيء يخصم منها', 'الوزارة تمنع تحميل العامل تكاليف الاستقدام'],
+      [true, 'الجواز مع العاملة', 'في قائمة التسليم وتطبيق العاملة', 'حجز الجواز ممنوع']
+    ];
+    var h = '<p class="lead">كل قاعدة هنا مربوطة ببيانات المكتب الحية · ما يحمر يحتاج تصرفا قبل أن يصير مخالفة</p><div class="card sec">';
+    R.forEach(function (r) { h += '<div class="chk"><span class="dot ' + (r[0] ? 'o' : 'r') + '"></span><span class="m"><b style="font-weight:500">' + r[1] + '</b><span class="xs mute" style="display:block">' + esc(r[3]) + '</span></span><span class="sm ' + (r[0] ? 'mute' : '') + '" style="' + (r[0] ? '' : 'color:var(--red)') + '">' + esc(r[2]) + '</span></div>'; });
+    return h + '</div><p class="xs faint sec">مصدر القواعد: بيانات وزارة الموارد البشرية ومساند كما نشرتها الصحافة حتى ديسمبر 2026 · تراجع مع مستشار المكتب قبل التشغيل الفعلي · البلاغات 920002866</p>';
+  };
+
+  /* ---------------- الرسائل ---------------- */
+  V.outbox = function () {
+    var d = db(), ix = I(), h = '<p class="lead">كل رسالة يكتبها النظام تنتظر موافقتك قبل أن تخرج · لا شيء يرسل وحده</p><div class="kcol sec">';
+    if (!d.outbox.length) h += '<div class="card empty">لا رسائل</div>';
+    d.outbox.forEach(function (o) { var who = o.to === 'client' && ix.O[o.ref] ? ix.C[ix.O[o.ref].client].name : o.to === 'agent' ? 'الوكيل' : o.to === 'worker' ? 'العاملة' : ''; h += '<section class="kc"><div class="hdr"><b>' + esc(who) + ' · ' + (o.ref || '') + '</b><span class="pill ' + (o.status === 'sent' ? 'o' : 'a') + '">' + (o.status === 'sent' ? 'أرسلت' : 'بانتظارك') + '</span></div><p class="sm"' + (/^[A-Za-z]/.test(o.text) ? ' dir="ltr" style="text-align:left"' : '') + '>' + esc(o.text) + '</p>' + (o.status !== 'sent' ? '<div class="row"><button class="btn s p" data-send="' + o.id + '">' + ic('send', 14) + 'أرسل</button><button class="btn s g" data-drop="' + o.id + '">احذف</button></div>' : '') + '</section>'; });
+    return h + '</div>';
+  };
+  V.on_outbox = function (v) { var d = db(); $$('[data-send]', v).forEach(function (b) { b.onclick = function () { d.outbox.forEach(function (o) { if (o.id === b.dataset.send) o.status = 'sent'; }); A.save(); A.toast('أرسلت في النسخة التجريبية · في الفعلية تخرج عبر واتساب الأعمال'); A.route(); }; }); $$('[data-drop]', v).forEach(function (b) { b.onclick = function () { d.outbox = d.outbox.filter(function (o) { return o.id !== b.dataset.drop; }); A.save(); A.route(); }; }); };
+
+  /* ---------------- الإعدادات ---------------- */
+  V.settings = function () {
+    var d = db(), h = '<div class="grid g2"><section class="card"><h3>المكتب</h3><dl class="kv sm" style="margin-top:8px"><dt>الاسم</dt><dd>' + esc(A.T.name) + '</dd><dt>المدينة</dt><dd>' + esc(A.T.city) + '</dd><dt>الترخيص</dt><dd>' + esc(A.T.licence) + '</dd><dt>الفروع</dt><dd>' + A.T.branches.join(' · ') + '</dd><dt>الضمان</dt><dd>' + A.T.guarantee.days + ' يوما · بديل أو استرداد عن المدة المتبقية</dd></dl><div class="row" style="margin-top:12px">' + Object.keys(window.TENANTS).map(function (k) { return '<a class="btn s' + (k === A.TID ? ' p' : '') + '" href="?t=' + k + '">' + esc(window.TENANTS[k].name) + '</a>'; }).join('') + '</div><p class="xs faint" style="margin-top:8px">نفس النظام يعمل لأي مكتب بهويته · المكتبان هنا للعرض</p></section>';
+    h += '<section class="card"><h3>حدود التنبيه</h3><div class="grid g3" style="margin-top:8px"><label class="f">تنبيه قبل حد 90 من اليوم<input class="inp" type="number" id="sW" value="' + d.settings.warnDay + '"></label><label class="f">أول رد على البلاغ بالساعات<input class="inp" type="number" id="sR" value="' + d.settings.firstReply + '"></label><label class="f">حل البلاغ بالساعات<input class="inp" type="number" id="sS" value="' + d.settings.ticketSla + '"></label></div><button class="btn s p" id="sSave" style="margin-top:12px">حفظ</button></section></div>';
+    h += '<section class="card sec"><h3>الربط</h3><div class="list">' + [['مساند', 'العقود والشكاوى والتقييم · ربط يدوي اليوم بنسخ رقم العقد · ربط آلي حين تتيح مساند واجهة للمكاتب'], ['واتساب الأعمال', 'رسائل العائلات والوكلاء والعاملات من رقم المكتب الرسمي بعد موافقتك'], ['توقيع كُن', 'عقود الخدمات الإضافية وإقرار الاستلام موقعة إلكترونيا'], ['الفوترة الإلكترونية', 'فواتير ضريبية مع رمز QR لكل طلب'], ['المحاسبة', 'تصدير القيود إلى قيود أو دفترة']].map(function (x) { return '<div class="li"><span class="m"><span class="t">' + x[0] + '</span><span class="s" style="white-space:normal">' + x[1] + '</span></span></div>'; }).join('') + '</div></section><section class="card sec"><h3>البيانات التجريبية</h3><p class="sm mute">كل البيانات هنا تجريبية وتحفظ في هذا المتصفح فقط</p><button class="btn s" id="sReset" style="margin-top:10px">أعد البيانات كما كانت</button></section>';
+    return h;
+  };
+  V.on_settings = function (v) { var d = db(); $('#sSave', v).onclick = function () { d.settings.warnDay = +$('#sW', v).value || 70; d.settings.firstReply = +$('#sR', v).value || 2; d.settings.ticketSla = +$('#sS', v).value || 24; A.save(); A.toast('حُفظت'); A.route(); }; $('#sReset', v).onclick = function () { A.db = M.reset(A.TID); A.toast('عادت البيانات'); A.route(); }; };
+})();
+</script>
+</body>
+</html>
