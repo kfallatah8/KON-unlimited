@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04262a">
+<title>حِمى كُن · منظومة تشغيل شركات مكافحة الآفات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#04262a;--deep:#021a1d;--ink:#eef7f3;--dim:#c6ddd8;--faint:#86aaa3;--aq:#7fe0d2;--gold:#dcc694;--line:rgb(238 247 243 / .13);--line2:rgb(238 247 243 / .24);--w:1180px;--pad:clamp(20px,5vw,56px);--e:cubic-bezier(.2,.7,.15,1)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--deep)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;background:var(--bg)}
+a{color:inherit}
+.room{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(80rem 54rem at 86% -16%,rgb(18 165 150 / .28),transparent 64%),radial-gradient(64rem 52rem at -14% 40%,rgb(11 96 92 / .32),transparent 62%),linear-gradient(180deg,transparent 40%,rgb(1 13 15 / .6)),var(--bg)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(var(--pad),calc((100vw - var(--w))/2));background:rgb(3 30 33 / .76);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.lock{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
+.lock b{font-size:24px;font-weight:600;line-height:1}
+.lock span{font-size:14px;color:var(--dim)}
+.menu{display:flex;align-items:center;gap:22px;font-size:14.5px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{text-decoration:none;color:var(--dim);white-space:nowrap}
+.menu a:hover{color:var(--ink)}
+.menu .pill{color:var(--ink);border:1px solid var(--line2);padding:5px 16px;border-radius:99px}
+main{overflow:clip}
+.sec{max-width:var(--w);margin:0 auto;padding:clamp(90px,13vh,140px) var(--pad) 0}
+.hero{max-width:var(--w);margin:0 auto;padding:clamp(80px,14vh,150px) var(--pad) 0}
+h1{font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(38px,6vw,78px);line-height:1.17;letter-spacing:-.015em;max-width:16ch;text-wrap:balance}
+h2{font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(29px,3.8vw,48px);line-height:1.27;max-width:22ch;text-wrap:balance}
+h3{font-size:18.5px;font-weight:500}
+.lede{color:var(--dim);font-size:clamp(17px,1.5vw,20px);max-width:56ch;margin-top:20px}
+.k{color:var(--gold)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 24px;border-radius:12px;border:1px solid var(--line2);text-decoration:none;font-size:16px;font-weight:500;transition:background .25s}
+.btn:hover{background:rgb(238 247 243 / .06)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover{background:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--aq);outline-offset:3px}
+.demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:70px;border-top:1px solid var(--line)}
+.demos a{padding:22px 0 22px 22px;text-decoration:none;border-bottom:1px solid var(--line)}
+.demos a b{display:block;font-weight:500;font-size:17px}
+.demos a span{color:var(--faint);font-size:14.5px}
+.demos a:hover b{color:var(--aq)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 50px;margin-top:46px}
+.facts div{padding:26px 0;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(34px,3.6vw,46px);line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.facts p{color:var(--dim);font-size:15.5px;margin-top:8px}
+.facts small{display:block;color:var(--faint);font-size:12.5px;margin-top:4px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:44px}
+.three h3{padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.three ul{list-style:none}
+.three li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15.5px}
+.three li b{color:var(--ink);font-weight:500;display:block}
+.gaps{margin-top:44px;border-top:1px solid var(--line)}
+.gap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:30px;padding:22px 0;border-bottom:1px solid var(--line)}
+.gap b{font-weight:500;font-size:17px}
+.gap p{color:var(--dim);font-size:15px}
+.gap .c{color:#f0b7a4}
+.gap .f{color:var(--aq)}
+.gaphd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:30px;padding:0 0 10px;color:var(--faint);font-size:13px;margin-top:40px}
+.eco{margin-top:50px}
+.eco svg{width:100%;height:auto;display:block}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;margin-top:30px}
+.faces div{padding:20px 0;border-top:1px solid var(--line)}
+.faces p{color:var(--dim);font-size:14.5px;margin-top:6px}
+.faces a{display:inline-block;margin-top:10px;font-size:14px;color:var(--aq);text-decoration:none}
+.radar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:46px;align-items:start}
+.sig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.sig b{font-weight:500}
+.sig p{color:var(--dim);font-size:14.5px}
+.sig em{font-style:normal;color:var(--gold);font-variant-numeric:tabular-nums;font-size:15px}
+.calm{border:1px solid var(--line2);border-radius:18px;padding:26px}
+.calm ol{padding-inline-start:20px;color:var(--dim);display:grid;gap:10px;margin-top:12px;font-size:15.5px}
+.parties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:40px}
+.parties div{padding:22px 0;border-top:1px solid var(--line)}
+.parties p{color:var(--dim);font-size:15px;margin-top:6px}
+.rules{margin-top:40px;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rule p{color:var(--dim);font-size:15px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:44px;align-items:start}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--dim)}
+.calc label output{color:var(--ink);font-variant-numeric:tabular-nums}
+.calc input[type=range]{grid-column:1/-1;width:100%;accent-color:#7fe0d2}
+.res div{padding:16px 0;border-bottom:1px solid var(--line)}
+.res b{display:block;font-family:"Readex Pro",sans-serif;font-weight:300;font-size:40px;color:var(--gold);line-height:1.2;font-variant-numeric:tabular-nums}
+.res span{color:var(--dim);font-size:15px}
+.res small{display:block;color:var(--faint);font-size:12.5px;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;margin-top:40px}
+.steps div{padding:22px 0;border-top:1px solid var(--line2)}
+.steps em{font-style:normal;color:var(--gold);font-size:14px}
+.steps p{color:var(--dim);font-size:15px;margin-top:6px}
+.src{margin-top:30px;color:var(--faint);font-size:13.5px;display:grid;gap:6px}
+.src a{color:var(--dim)}
+.end{max-width:var(--w);margin:0 auto;padding:clamp(100px,15vh,160px) var(--pad) 90px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+  .menu a:not(.pill){display:none}
+  .demos{grid-template-columns:1fr 1fr}.facts,.three,.parties{grid-template-columns:1fr}
+  .gap,.gaphd{grid-template-columns:1fr;gap:6px}.gaphd{display:none}
+  .faces{grid-template-columns:1fr}.radar,.calc,.rule{grid-template-columns:1fr;gap:30px}.rule{gap:4px}
+  .steps{grid-template-columns:1fr 1fr}
+}
+.eco svg text{paint-order:stroke;stroke:#04262a;stroke-width:4px}
+@media (max-width:900px){.eco{overflow-x:auto}.eco svg{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+<header class="bar"><a class="lock" href="#"><b>حِمى</b><span>من كُن</span></a><nav class="menu" aria-label="الأقسام"><a href="#market">السوق</a><a href="#mind">العميل</a><a href="#gaps">الفجوات</a><a href="#eco">المنظومة</a><a href="#value">القيمة</a><a href="#start">البدء</a><a class="pill" href="app/?t=sakina">جرب النظام</a></nav></header>
+<main>
+<section class="hero rv">
+  <h1>شركة مكافحة يثق بها البيت <span class="k">وتطمئن لها المنشأة</span></h1>
+  <p class="lede">حِمى منظومة تشغيل كاملة لشركات مكافحة الحشرات والآفات · من أول رسالة واتساب إلى تقرير يفتحه المفتش من رمز في المطبخ · تعمل لأي شركة من اليوم الأول بشعارها وأسعارها وفريقها</p>
+  <div class="acts"><a class="btn p" href="app/?t=sakina">افتح نظام الشركة</a><a class="btn" href="site/?t=sakina">موقع العملاء</a></div>
+  <div class="demos">
+    <a href="app/?t=sakina"><b>نظام الشركة</b><span>الطلبات والزيارات والعقود والمخزون والمال</span></a>
+    <a href="app/?t=sakina&role=tech"><b>هاتف الفني</b><span>فحص بالمنطقة ومواد تختار حسب من في البيت</span></a>
+    <a href="site/?t=sakina"><b>موقع البيوت</b><span>تعرف الآفة واحجز بأمان وتابع الفني</span></a>
+    <a href="site/?t=sakina#portal=CT200"><b>بوابة المنشأة</b><span>التقارير والمحطات وبطاقة المفتش</span></a>
+  </div>
+  <p class="src" style="margin-top:18px;line-height:2">نسختان للعرض بشركتين وهميتين<br><a href="site/?t=sakina">سكينة في جدة</a> &nbsp;·&nbsp; <a href="site/?t=dir3">درع الشرقية في الدمام والخبر</a><br>كل البيانات تجريبية في المتصفح</p>
+</section>
+
+<section class="sec rv" id="market">
+  <h2>سوق كبير بلا علامة يثق بها الناس</h2>
+  <p class="lede">قرأنا 284 شركة مكافحة في خرائط قوقل في جدة والرياض ومكة والمدينة والدمام يوم 26 ديسمبر 2026 · وقرأنا ما يكتبه الناس في بحث قوقل حين تظهر حشرة في بيتهم</p>
+  <div class="facts">
+    <div><b>4 من 284</b><p>شركة فقط بتقييم 4.6 أو أعلى وأكثر من 200 رأي</p><small>قراءة كُن لخرائط قوقل · 5 مدن</small></div>
+    <div><b>43٪</b><p>من الشركات بخمس نجوم من آراء قليلة · الوسيط 4 آراء فقط · العميل لا يعرف من يصدق</p><small>نفس القراءة</small></div>
+    <div><b>8٪</b><p>فقط تتيح حجزا إلكترونيا · و40٪ لها موقع خاص · الباقي رقم واتساب</p><small>نفس القراءة</small></div>
+    <div><b>249 مليون دولار</b><p>حجم سوق المكافحة في المملكة 2025 ونمو نحو 3.8٪ سنويا حتى 2034</p><small>IMARC Group · يناير 2026</small></div>
+    <div><b>إلزامي</b><p>عقد مكافحة موثق في بلدي للمطاعم والمخابز والفنادق والمدارس والمستودعات · وتقرير بعد كل زيارة</p><small>ملخصات مزودين · يراجع مع البلدية</small></div>
+    <div><b>مسجل فقط</b><p>مبيدات الصحة العامة يجب أن تكون مسجلة لدى هيئة الغذاء والدواء قبل البيع والاستخدام</p><small>هيئة الغذاء والدواء</small></div>
+  </div>
+</section>
+
+<section class="sec rv" id="mind">
+  <h2>ما يكتبه الناس يكشف ما يشعرون به</h2>
+  <p class="lede">العاطفة خلف البحث اشمئزاز وخوف على الأطفال وحرج · ومن جمل البحث الحقيقية يتضح ما يجب أن تقوله الشركة وما يجب أن تفعله</p>
+  <div class="three">
+    <div><h3>الخوف على من في البيت</h3><ul><li><b>«ريحة المبيدات الحشرات يضر الحامل»</b>جواب الأمان قبل السعر · لذلك يسأل حِمى عن الرضيع والحامل والقطط قبل الحجز</li><li><b>«رش الحشرات والقطط»</b>محطات مغلقة بدل الطعوم المكشوفة</li><li><b>«بعد رش مبيد الحشرات»</b>الناس لا تعرف متى ترجع لغرفها · التقرير يقولها بالدقيقة</li></ul></div>
+    <div><h3>الحرج والشك</h3><ul><li><b>«بق الفراش سبب وجوده»</b>الناس تظنه دليلا على قلة النظافة · نقول الحقيقة: يأتي من السفر</li><li><b>«أفضل شركة مكافحة حشرات بجدة»</b>بحث عن ثقة لا عن سعر · وآراء قليلة لا تكفي</li><li><b>«هل يجوز ذبح النمل»</b>سؤال ديني صادق · الجواب طرد ومنع بلطف ودفع للضرر</li></ul></div>
+    <div><h3>المرساة المجانية والطلب الصامت</h3><ul><li><b>«رش مبيد البلدية» «رش حشرات مجاني»</b>كثيرون يقارنون برش البلدية الخارجي · نشرح الفرق بهدوء</li><li><b>«عقد مكافحة حشرات بلدي»</b>طلب منشآت جاهز يبحث عن عقد مقبول عند التفتيش</li><li><b>«رش مبيد حشري قبل البناء»</b>مطورون ومقاولون يحتاجون معالجة أرضة قبل الصب</li></ul></div>
+  </div>
+</section>
+
+<section class="sec rv" id="gaps">
+  <h2>أين تخسر الشركات اليوم</h2>
+  <div class="gaphd"><span>الفجوة</span><span>ما يحدث بسببها</span><span>ما يفعله حِمى</span></div>
+  <div class="gaps">
+    <div class="gap"><b>الرد متأخر على رسالة واتساب</b><p class="c">العميل يكتب لثلاث شركات ويحجز مع أول من يرد بسعر واضح</p><p class="f">رد مقترح خلال دقيقة من نوع الآفة وحجم البيت وأقرب موعد · وتنبيه بعد 15 دقيقة</p></div>
+    <div class="gap"><b>رش بلا فحص</b><p class="c">يقتل ما يراه ويترك البيض فترجع الآفة بعد أسبوعين وتكتب نجمة واحدة</p><p class="f">فحص بالمنطقة على هاتف الفني قبل أي مادة · وتقرير يري العميل أين وجدناها</p></div>
+    <div class="gap"><b>مادة واحدة لكل البيوت</b><p class="c">رش في غرفة رضيع أو قرب حوض سمك · خوف وشكوى وخطر حقيقي</p><p class="f">محرك أمان يرتب المواد حسب من في البيت ويضيف ساعتين احتياط للحالات الحساسة</p></div>
+    <div class="gap"><b>العميل لا يعرف متى يرجع لغرفه</b><p class="c">قلق واتصالات وأحيانا رجوع مبكر</p><p class="f">موعد الرجوع بالدقيقة في التقرير مع تنبيه واتساب عند الموعد</p></div>
+    <div class="gap"><b>زيارة المتابعة كلام</b><p class="c">الضمان يفقد معناه ودورة البيض لا تنكسر</p><p class="f">كل علاج يولد متابعة بموعدها · لوحة لما فات · ونسبة الرجوع لكل فني</p></div>
+    <div class="gap"><b>عقود المنشآت على الورق</b><p class="c">مخالفة عند التفتيش وعقد ينتهي بلا تجديد ويذهب لمنافس</p><p class="f">حالة توثيق بلدي لكل عقد · تقرير موقع لكل زيارة · ملخص سنة قبل التجديد بـ45 يوما</p></div>
+    <div class="gap"><b>المفتش يتصل بالمدير</b><p class="c">وقت ضائع وتوتر وأوراق مفقودة</p><p class="f">بطاقة امتثال من رمز في المطبخ: العقد والزيارة الأخيرة والمواد المسجلة</p></div>
+    <div class="gap"><b>مواد بلا تتبع</b><p class="c">تشغيلة منتهية في تقرير أو نقص يؤجل زيارة مؤكدة</p><p class="f">تشغيلة لكل مادة تخصم من هاتف الفني · تنبيه انتهاء وحد طلب</p></div>
+    <div class="gap"><b>آراء قليلة أو مشكوك فيها</b><p class="c">43٪ خمس نجوم من آراء قليلة · الثقة لا تبنى</p><p class="f">طلب الرأي بعد زيارة المتابعة حين يرى العميل النتيجة · والرأي السلبي يصل للمالك أولا</p></div>
+  </div>
+</section>
+
+<section class="sec rv" id="eco">
+  <h2>كل طرف يربح حين تعمل الشركة بهذه الطريقة</h2>
+  <div class="eco"><svg viewBox="0 0 1000 520" role="img" aria-label="رسم يوضح ربط شركة المكافحة بالبيوت والمنشآت والفنيين والمفتش والمؤجرين والمطورين والموردين">
+    <defs><radialGradient id="cg"><stop offset="0" stop-color="#7fe0d2" stop-opacity=".22"/><stop offset="1" stop-color="#7fe0d2" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="500" cy="260" r="170" fill="url(#cg)"/>
+    <g stroke="rgb(238 247 243 / .22)" stroke-width="1.2" fill="none">
+      <path d="M500 260 L170 90"/><path d="M500 260 L830 90"/><path d="M500 260 L110 260"/><path d="M500 260 L890 260"/><path d="M500 260 L170 430"/><path d="M500 260 L830 430"/><path d="M500 260 L500 60"/><path d="M500 260 L500 470"/>
+    </g>
+    <g font-family="IBM Plex Sans Arabic" text-anchor="middle">
+      <circle cx="500" cy="260" r="74" fill="#063238" stroke="#dcc694" stroke-width="1.2"/><text x="500" y="254" fill="#eef7f3" font-size="22">الشركة</text><text x="500" y="280" fill="#86aaa3" font-size="13">نظام حِمى</text>
+      <g fill="#eef7f3" font-size="17">
+        <text x="170" y="78">البيت</text><text x="830" y="78">المنشأة</text><text x="96" y="252">الفني</text><text x="904" y="252">المفتش والبلدية</text><text x="170" y="452">المؤجر ومدير الأملاك</text><text x="830" y="452">المطور والمقاول</text><text x="500" y="46">الموردون</text><text x="500" y="500">كُن</text>
+      </g>
+      <g fill="#86aaa3" font-size="12.5">
+        <text x="170" y="100">أمان وموعد رجوع وضمان</text><text x="830" y="100">عقد موثق وتقرير لكل زيارة</text><text x="96" y="274">مسار واضح وتقدير لمن لا يرجع عملاؤه</text><text x="904" y="274">بطاقة امتثال من رمز</text><text x="170" y="474">شهادة خلو قبل التسليم</text><text x="830" y="474">معالجة أرضة قبل الصب</text><text x="500" y="24">طلب متوقع لكل تشغيلة</text><text x="500" y="514">ربط الشركاء وبيانات الموسم</text>
+      </g>
+      <g fill="#dcc694"><circle cx="170" cy="90" r="5"/><circle cx="830" cy="90" r="5"/><circle cx="110" cy="260" r="5"/><circle cx="890" cy="260" r="5"/><circle cx="170" cy="430" r="5"/><circle cx="830" cy="430" r="5"/><circle cx="500" cy="60" r="5"/><circle cx="500" cy="470" r="5"/></g>
+    </g>
+  </svg></div>
+  <div class="faces">
+    <div><h3>نظام الشركة</h3><p>الآن · الطلبات · الزيارات · التوزيع · المتابعة والضمان · العقود · الامتثال · المخزون · الفريق · النتائج · المال</p><a href="app/?t=sakina">افتح</a></div>
+    <div><h3>هاتف الفني</h3><p>مسار اليوم · ما يقوله عند الباب · فحص بالمنطقة · مواد حسب البيت · موعد الرجوع · توقيع</p><a href="app/?t=sakina&role=tech">افتح</a></div>
+    <div><h3>موقع البيوت</h3><p>تعرف على الآفة · ما تفعلونه الليلة · حجز آمن · زيارة بلا شعار · تتبع · تقرير</p><a href="site/?t=sakina">افتح</a></div>
+    <div><h3>بوابة المنشأة</h3><p>التقارير الموقعة · نشاط المحطات المرقمة · حالة بلدي · ملخص السنة</p><a href="site/?t=sakina#portal=CT200">افتح</a></div>
+    <div><h3>بطاقة المفتش</h3><p>رمز في المطبخ يفتح العقد والزيارة الأخيرة والمواد المسجلة بلا اتصال</p><a href="site/?t=sakina#qr=CT200">افتح</a></div>
+  </div>
+</section>
+
+<section class="sec rv" id="value">
+  <h2>القيمة لكل طرف</h2>
+  <div class="parties">
+    <div><h3>مالك الشركة</h3><p>طلبات لا تضيع · رجوع أقل يعني زيارات مجانية أقل · دخل عقود ثابت يغطي أشهر الشتاء · وكل شيء في شاشة واحدة</p></div>
+    <div><h3>الفريق والفنيون</h3><p>مسار واضح وكلمات جاهزة عند الباب · المواد تختار نفسها حسب البيت · ومن لا يرجع عملاؤه يتقدم ويعلم غيره</p></div>
+    <div><h3>البيت</h3><p>شرح بلا لوم · أمان للرضيع والحامل والقطط · موعد رجوع بالدقيقة · متابعة وضمان مكتوب · وزيارة بلا شعار لمن يريد</p></div>
+    <div><h3>المنشأة</h3><p>عقد مقبول عند التفتيش · تقرير موقع لكل زيارة · محطات مرقمة يفهمها المدقق · بلا أوراق مفقودة</p></div>
+    <div><h3>المفتش والبلدية</h3><p>امتثال يرى في ثوان · مواد مسجلة برقمها · سجل تشغيلات يمكن تتبعه إلى كل موقع</p></div>
+    <div><h3>المؤجر والمطور</h3><p>شهادة خلو قبل تسليم الوحدة تمنع الخلاف · ومعالجة أرضة قبل الصب تحمي المبنى سنوات</p></div>
+  </div>
+  <div class="calc">
+    <div>
+      <label>زيارات البيوت شهريا <output id="o1"></output><input type="range" id="r1" min="40" max="600" value="160"></label>
+      <label>متوسط سعر الزيارة <output id="o2"></output><input type="range" id="r2" min="150" max="1500" step="10" value="380"></label>
+      <label>نسبة الرجوع تحت الضمان اليوم <output id="o3"></output><input type="range" id="r3" min="2" max="25" value="12"></label>
+      <label>طلبات تضيع شهريا بسبب تأخر الرد <output id="o4"></output><input type="range" id="r4" min="0" max="120" value="30"></label>
+      <label>عقود منشآت جديدة في السنة <output id="o5"></output><input type="range" id="r5" min="0" max="60" value="12"></label>
+    </div>
+    <div class="res">
+      <div><b id="x1"></b><span>ريال شهريا توفيرا من زيارات ضمان لا تحدث حين ينخفض الرجوع إلى 4٪</span></div>
+      <div><b id="x2"></b><span>ريال شهريا من نصف الطلبات التي كانت تضيع بسبب الرد المتأخر</span></div>
+      <div><b id="x3"></b><span>ريال دخل متكرر شهريا بنهاية السنة من عقود المنشآت</span></div>
+      <small>حساب تقديري للشركة نفسها · تكلفة زيارة الضمان محسوبة 120 ريالا · العقد الشهري المتوسط 700 ريال · غير الأرقام لتناسب شركتك</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv">
+  <h2>تقويم 2027 لمن يستعد قبل غيره</h2>
+  <div class="rules">
+    <div class="rule"><b>كأس آسيا 7 يناير إلى 5 فبراير</b><p>الفنادق والشقق المخدومة في الرياض وجدة والخبر · بق الفراش يأتي مع الضيوف · عقود استجابة خلال 6 ساعات</p></div>
+    <div class="rule"><b>إجازة المدارس نحو 8 إلى 16 يناير</b><p>الوقت الوحيد لمعالجة المدارس والحضانات بلا طلاب</p></div>
+    <div class="rule"><b>رمضان نحو 8 فبراير</b><p>المطاعم والمخابز تجهز للموسم · عقد قبل رمضان وتقرير جاهز للتفتيش</p></div>
+    <div class="rule"><b>الربيع بعد المطر</b><p>أسراب النمل الأبيض الطائر · رسالة وقائية لعملاء الفلل</p></div>
+    <div class="rule"><b>الصيف من مايو</b><p>ذروة الصراصير والعقارب · زيارة وقائية لعملاء العام الماضي قبل أن يبحثوا عند غيركم</p></div>
+    <div class="rule"><b>مواسم العمرة والحج</b><p>سكن الحجاج والمعتمرين في مكة والمدينة · عقود موسمية كبيرة لمن هو جاهز بالتقارير</p></div>
+  </div>
+  <p class="src">التواريخ تقديرية من الاتحاد الآسيوي وتقويم أم القرى ومواقع تعليمية غير رسمية · تراجع قبل الحملة</p>
+</section>
+
+<section class="sec rv">
+  <h2>قواعد يعمل بها النظام</h2>
+  <div class="rules">
+    <div class="rule"><b>مبيدات مسجلة فقط</b><p>كل مادة كيميائية في النظام برقم تسجيلها لدى هيئة الغذاء والدواء ويظهر الرقم في تقرير العميل</p></div>
+    <div class="rule"><b>عقد منشأة موثق</b><p>المطاعم والمنشآت الغذائية والفنادق والمدارس والمستودعات · العقد يرفع لمنصة بلدي ويطلب عند الترخيص والتجديد</p></div>
+    <div class="rule"><b>تقرير بعد كل زيارة</b><p>التاريخ والفني ونوع الآفة والمواد والكميات وتوقيع المسؤول</p></div>
+    <div class="rule"><b>فني بشهادة سارية</b><p>تنبيه قبل 30 يوما من انتهاء أي شهادة · ولا يوقع تقرير منشأة بشهادة منتهية</p></div>
+    <div class="rule"><b>الأمان قبل الفعالية</b><p>مع رضيع أو حامل أو ربو لا رش داخل الغرف · وساعتان احتياط إضافيتان لموعد الرجوع</p></div>
+  </div>
+  <p class="src">من مصادر عامة وملخصات مزودين · لم نصل للنص الرسمي لاشتراطات النشاط من بلدي · يراجع النص الحالي مع البلدية وهيئة الغذاء والدواء قبل التشغيل الفعلي</p>
+</section>
+
+<section class="sec rv" id="start">
+  <h2>يعمل لأي شركة خلال أسبوع</h2>
+  <div class="steps">
+    <div><em>اليوم 1</em><h3>الهوية</h3><p>الشعار والألوان والأسعار ومناطق الخدمة · الموقع جاهز باسم الشركة</p></div>
+    <div><em>اليوم 2</em><h3>الفريق والمواد</h3><p>الفنيون وشهاداتهم · المواد بتسجيلها وتشغيلاتها في المستودع</p></div>
+    <div><em>اليوم 3 إلى 5</em><h3>العملاء والعقود</h3><p>استيراد العملاء · رفع العقود وحالة بلدي · طباعة بطاقات المفتش</p></div>
+    <div><em>اليوم 6 إلى 7</em><h3>واتساب والتدريب</h3><p>ربط رقم الشركة · ساعة تدريب للفنيين على الهاتف · وأول زيارة حقيقية</p></div>
+  </div>
+  <div class="calm" style="margin-top:44px"><b>قرارات مفتوحة</b><ol><li>الاسم المقترح «حِمى» أو اسم آخر</li><li>أول شركة حقيقية نشغل معها النظام</li><li>مزود واتساب الرسمي والاستضافة داخل المملكة</li><li>مراجعة الأسعار التجريبية والمواد مع مشرف فني مختص</li><li>التحقق من النص الرسمي لاشتراطات بلدي وهيئة الغذاء والدواء</li></ol></div>
+  <div class="src"><span>المصادر</span>
+    <a href="https://www.imarcgroup.com/saudi-arabia-pest-control-market">IMARC · Saudi Arabia Pest Control Market</a>
+    <a href="https://sfda.gov.sa/en/node/7454">هيئة الغذاء والدواء · تسجيل مبيدات الصحة العامة</a>
+    <span>قراءة كُن لخرائط قوقل وبحث قوقل · 26 ديسمبر 2026 · 284 شركة في 5 مدن</span>
+    <span>ملخصات مزودين عن عقود بلدي للمنشآت · تحتاج تحقق</span>
+  </div>
+</section>
+<section class="end rv"><h2>بيت هادئ ومنشأة مطمئنة <span class="k">وشركة يعرف الناس اسمها</span></h2><div class="acts"><a class="btn p" href="app/?t=sakina">جرب النظام</a><a class="btn" href="site/?t=dir3">نسخة الشرقية</a></div><p class="src" style="margin-top:30px">حِمى من كُن · نسخة عرض ببيانات تجريبية</p></section>
+</main>
+<script>
+(function(){
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(x){if(io)io.observe(x);else x.classList.add('in');});
+  function n(x){return Math.round(x).toLocaleString('en-US');}
+  function g(i){return +document.getElementById(i).value;}
+  function t(i,v){document.getElementById(i).textContent=v;}
+  function calc(){var v=g('r1'),p=g('r2'),cb=g('r3'),lost=g('r4'),ct=g('r5');
+    t('o1',v);t('o2',n(p));t('o3',cb+'٪');t('o4',lost);t('o5',ct);
+    t('x1',n(Math.max(0,cb-4)/100*v*120));t('x2',n(lost*.5*p));t('x3',n(ct*700));}
+  ['r1','r2','r3','r4','r5'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);});calc();
+})();
+</script>
+</body>
+</html>

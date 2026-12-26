@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#163f36">
+<title>حِمى · نظام تشغيل شركة مكافحة الآفات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#0f3d3a;--acc:#c08a3e;--paper:#f4f2ee;--card:#fff;--ink:#141c1b;--mute:#5d6866;--faint:#8b9492;--line:#e3e0da;--line2:#d2cec6;--red:#b42318;--redbg:#fdf0ee;--amb:#a15c07;--ambbg:#fdf5e7;--ok:#1f6f4a;--okbg:#ecf6f0;--r:12px;--pad:clamp(14px,2.4vw,28px);--e:cubic-bezier(.2,.7,.15,1)}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--paper)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.ic{flex:none;display:block}
+.num,.tab{font-variant-numeric:tabular-nums}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--brand);color:#fff;padding:18px 12px 24px;display:flex;flex-direction:column;gap:4px}
+.brandrow{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.brandrow .lg{width:38px;height:38px;border-radius:9px;background:rgb(255 255 255 / .1);display:grid;place-items:center;font-weight:700;font-size:17px;overflow:hidden}
+.brandrow .lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.brandrow b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.brandrow small{display:block;font-size:12px;opacity:.65}
+.side .grp{font-size:11.5px;opacity:.5;padding:14px 10px 4px}
+.side a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:9px;text-decoration:none;color:rgb(255 255 255 / .78);font-size:14.5px;transition:background .2s}
+.side a:hover{background:rgb(255 255 255 / .07);color:#fff}
+.side a[aria-current]{background:rgb(255 255 255 / .13);color:#fff}
+.side a .bd{margin-inline-start:auto;font-size:11.5px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.side a .bd.r{background:#e5484d}
+.side .foot{margin-top:auto;padding:14px 10px 0;font-size:11.5px;opacity:.55;line-height:1.6}
+.mainw{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px var(--pad);background:rgb(244 242 238 / .9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;font-weight:600;white-space:nowrap}
+.top .sp{flex:1}
+.askb{display:flex;align-items:center;gap:8px;min-width:0;width:min(340px,42vw);height:38px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--faint);font-size:14px}
+.askb kbd{margin-inline-start:auto;font:11px ui-monospace,monospace;border:1px solid var(--line2);border-radius:5px;padding:1px 5px}
+.rolesel{height:38px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 10px;font-size:14px}
+.demo{font-size:12px;color:var(--amb);background:var(--ambbg);border-radius:8px;padding:4px 9px;white-space:nowrap}
+main{padding:var(--pad);padding-bottom:110px;max-width:1320px;width:100%;outline:none}
+.vin{animation:vin .35s var(--e)}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.vin{animation:none}*{transition:none!important}}
+h2{font-size:20px;font-weight:600;line-height:1.35}
+h3{font-size:15.5px;font-weight:600}
+.lead{color:var(--mute);font-size:14.5px;max-width:64ch}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card.flat{background:transparent}
+.sec{margin-top:26px}
+.sec>.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sec>.hd .lk{font-size:13.5px;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.mute{color:var(--mute)}.faint{color:var(--faint)}.sm{font-size:13px}.xs{font-size:12px}
+.kpi b{display:block;font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi small{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-weight:500;font-size:14.5px;text-decoration:none;transition:background .2s,transform .1s;white-space:nowrap}
+.btn:hover{background:#faf9f6}.btn:active{transform:scale(.98)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.p:hover{filter:brightness(1.12)}
+.btn.d{background:var(--red);border-color:var(--red);color:#fff}
+.btn.s{min-height:32px;padding:0 11px;font-size:13.5px;border-radius:8px}
+.btn.g{border-color:transparent;background:transparent}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:2px 9px;border-radius:20px;background:#efede8;color:var(--mute);white-space:nowrap}
+.pill.r{background:var(--redbg);color:var(--red)}.pill.a{background:var(--ambbg);color:var(--amb)}.pill.o{background:var(--okbg);color:var(--ok)}.pill.b{background:color-mix(in srgb,var(--brand) 10%,#fff);color:var(--brand)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--faint)}
+.dot.r{background:var(--red)}.dot.a{background:#d98f1f}.dot.o{background:var(--ok)}
+/* spotlight */
+.spot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.spot .w{padding:22px 24px}
+.spot .d{padding:22px 22px;background:#faf9f6;border-inline-start:1px solid var(--line)}
+.spot.urgent{border-color:#efc6c1}
+.spot.urgent .w{background:linear-gradient(180deg,#fff,#fff8f7)}
+.spot .tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--red)}
+.spot .tag .live{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgb(180 35 24 / .5);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgb(180 35 24 / 0)}100%{box-shadow:0 0 0 0 rgb(180 35 24 / 0)}}
+.spot h2{font-size:clamp(20px,2.3vw,27px);margin:8px 0 6px;letter-spacing:-.01em}
+.slabar{margin:18px 0 6px}
+.slabar .tr{position:relative;height:10px;border-radius:6px;background:#efede8;overflow:hidden}
+.slabar .fl{position:absolute;inset-block:0;inset-inline-start:0;background:var(--brand);border-radius:6px}
+.slabar .fl.over{background:var(--red)}
+.slabar .lb{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:6px}
+.techopt{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.techopt:last-child{border:0}
+.av{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.techopt .m{flex:1;min-width:0}
+.techopt b{display:block;font-weight:500;font-size:14.5px}
+.techopt small{color:var(--mute);font-size:12.5px}
+.script{margin-top:16px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--brand) 6%,#fff);font-size:14px}
+.script b{display:block;font-size:13px;color:var(--brand);margin-bottom:4px}
+.script ol{padding-inline-start:18px}
+/* lists */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);text-align:start;width:100%}
+.li:last-child{border-bottom:0}
+button.li:hover{background:#faf9f6}
+.li .m{flex:1;min-width:0}
+.li .t{font-weight:500;display:block}
+.li .s{color:var(--mute);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .e{text-align:end;flex:none;font-size:13px}
+.gap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.gap:last-child{border:0}
+.gap .n{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;min-width:34px;text-align:center;line-height:1.2}
+.gap p{font-size:13.5px;color:var(--mute)}
+.sev3 .n{color:var(--red)}.sev2 .n{color:var(--amb)}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:500;color:var(--mute);font-size:12.5px;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;background:#faf9f6}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.cl{cursor:pointer}.tbl tr.cl:hover td{background:#faf9f6}
+.tbl tr[aria-selected="true"] td{background:color-mix(in srgb,var(--brand) 6%,#fff)}
+.hb{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.hb i{display:block;width:44px;height:5px;border-radius:3px;background:#ebe8e2;overflow:hidden}
+.hb i em{display:block;height:100%;background:var(--ok)}
+.hb.a i em{background:#d98f1f}.hb.r i em{background:var(--red)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{padding:7px 13px;font-size:13.5px;color:var(--mute);border-inline-start:1px solid var(--line)}
+.seg button:first-child{border:0}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.inp{height:40px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 12px;font-size:14.5px;min-width:0}
+textarea.inp{height:auto;padding:10px 12px;min-height:80px;width:100%}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}
+label.f .inp{color:var(--ink)}
+/* dispatch map */
+.mapw{position:relative;background:#e9eeec;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;aspect-ratio:1.25}
+.mapw svg{width:100%;height:100%;display:block}
+.maplg{position:absolute;inset-block-end:10px;inset-inline-start:10px;display:flex;gap:12px;font-size:12px;background:rgb(255 255 255 / .9);padding:5px 10px;border-radius:8px}
+.kcol{display:flex;flex-direction:column;gap:10px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px}
+.kc.ent{border-color:#efc6c1;box-shadow:inset 3px 0 0 var(--red)}
+.kc .hdr{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.kc .hdr b{font-weight:600}
+.kc .sl{height:5px;border-radius:3px;background:#efede8;overflow:hidden}
+.kc .sl i{display:block;height:100%;background:var(--brand)}
+.kc .sl i.over{background:var(--red)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgb(10 20 19 / .35);z-index:60;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:fixed;z-index:61;inset-block:0;inset-inline-end:0;width:min(520px,100vw);background:var(--paper);box-shadow:0 0 40px rgb(0 0 0 / .15);overflow:auto;animation:slide .3s var(--e)}
+@keyframes slide{from{transform:translateX(-30px);opacity:0}}
+.sheet-in{padding:22px var(--pad) 60px}
+.sheet .sh{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{font-variant-numeric:tabular-nums}
+.tl{border-inline-start:2px solid var(--line2);padding-inline-start:14px;display:grid;gap:12px;margin-inline-start:6px}
+.tl div{position:relative;font-size:13.5px}
+.tl div:before{content:"";position:absolute;inset-inline-start:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--line2)}
+.tl div.on:before{border-color:var(--brand);background:var(--brand)}
+.qr svg{width:120px;height:120px}
+/* charts */
+figure[data-picture]{margin:0}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;padding-top:18px}
+.bars div{position:relative;background:color-mix(in srgb,var(--brand) 22%,#fff);border-radius:4px 4px 0 0;min-height:2px}
+.bars div i{position:absolute;inset-inline:0;bottom:0;background:var(--red);border-radius:0}
+.bars div span{position:absolute;top:-18px;inset-inline:0;text-align:center;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.barx{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font-size:11px;color:var(--faint);text-align:center;margin-top:5px}
+.rail{position:relative;height:74px;margin:10px 4px 0}
+.rail .ax{position:absolute;inset-inline:0;top:36px;height:2px;background:var(--line2)}
+.rail .tk{position:absolute;top:22px;width:3px;height:30px;border-radius:2px;background:var(--brand);transform:translateX(50%)}
+.rail .tk.r{background:var(--red)}.rail .tk.a{background:#d98f1f}
+.rail .lb{position:absolute;top:56px;font-size:11.5px;color:var(--mute);transform:translateX(50%);white-space:nowrap}
+.rail .now{position:absolute;top:8px;bottom:14px;width:0;border-inline-start:1.5px dashed var(--ink)}
+.rail .now span{position:absolute;top:-6px;font-size:11px;transform:translateX(50%);white-space:nowrap}
+.ring{--v:70;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--v)*1%),#ebe8e2 0);display:grid;place-items:center;flex:none}
+.ring b{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.pipe .col{background:#efede8;border-radius:var(--r);padding:10px;min-height:120px}
+.pipe .col h4{font-size:13px;font-weight:600;padding:2px 4px 8px;display:flex;justify-content:space-between}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;display:grid;gap:3px}
+.deal b{font-weight:500}
+.chk{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.chk .m{flex:1;font-size:14px}
+.chk .seg button{padding:6px 12px}
+.sig{width:100%;height:140px;border:1px dashed var(--line2);border-radius:10px;background:var(--card);touch-action:none}
+.empty{padding:28px;text-align:center;color:var(--mute);font-size:14px}
+.toast{position:fixed;inset-inline:0;bottom:90px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:90;opacity:0;transform:translateY(10px);transition:.3s var(--e);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.tabs{display:none}
+.palette{position:fixed;z-index:80;top:12vh;inset-inline:0;margin:auto;width:min(620px,92vw);background:var(--card);border-radius:16px;box-shadow:0 30px 80px rgb(0 0 0 / .25);overflow:hidden}
+.palette input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:16px;outline:none}
+.palette .ans{padding:16px 18px;font-size:15px;min-height:60px}
+.palette .sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+.palette .sug button{border:1px solid var(--line2);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--mute)}
+.techphone{max-width:460px;margin-inline:auto}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.job.ent{border-color:#efc6c1}
+.bigbtn{width:100%;min-height:52px;font-size:16px;border-radius:12px}
+.inv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14px}
+.inv table{width:100%;border-collapse:collapse;margin:12px 0}
+.inv td{padding:7px 0;border-bottom:1px solid var(--line)}
+.inv td:last-child{text-align:end;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:10px 14px;gap:8px}
+  .top h1{font-size:16px}
+  .askb{width:40px;padding:0;justify-content:center}.askb span,.askb kbd{display:none}
+  .demo{display:none}
+  .rolesel{max-width:120px}
+  main{padding:14px 14px 110px}
+  .spot{grid-template-columns:1fr}.spot .d{border-inline-start:0;border-top:1px solid var(--line)}
+  .spot .w,.spot .d{padding:18px}
+  .g3,.g2{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;z-index:40;background:rgb(255 255 255 / .95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;padding:4px 0;position:relative}
+  .tabs [aria-current]{color:var(--brand);font-weight:600}
+  .tabs .bd{position:absolute;top:0;inset-inline-end:18%;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px}
+  .tbl .hm{display:none}
+  .sheet{width:100vw;top:auto;max-height:92vh;border-radius:18px 18px 0 0;animation:up .3s var(--e)}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .moregrid a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="mainw">
+    <header class="top" id="top"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="التنقل"></nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-in" id="sheetIn"></div></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>/* حِمى كُن · sector config + tenants. All tenant data, prices and registration numbers are demo data. */
+window.SECTOR = {
+  name: 'حِمى', full: 'حِمى كُن', en: 'Hima KON',
+  // Pest catalogue. price = office demo price ranges in SAR by home size [apt, floor, villa]; visits = planned visits; fu = free follow-up day; g = guarantee days
+  pests: {
+    roach: { n: 'الصراصير', sub: 'الألمانية الصغيرة في المطبخ والحمام', em: 'اشمئزاز', urg: 2, visits: 2, fu: 14, g: 90, price: [220, 320, 480], peak: [5, 6, 7, 8, 9],
+      signs: ['صراصير صغيرة بنية عند الحوض أو خلف الثلاجة', 'نقاط سوداء صغيرة في زوايا الدواليب', 'رائحة زيتية خفيفة في المطبخ ليلا'],
+      why: 'تدخل مع كراتين البقالة وتعيش قرب الحرارة والرطوبة · الرش العادي يقتل ما تراه ويترك البيض لذلك ترجع بعد أسبوعين',
+      tonight: ['اغسلوا الأطباق قبل النوم ولا تتركوا ماء في الحوض', 'أغلقوا فتحة تصريف الحمام بالغطاء', 'لا ترشوا بخاخ البقالة قبل الزيارة لأنه يشتت الصراصير ويصعب العلاج'],
+      method: 'جل وطعوم داخل الشقوق مع منظم نمو يوقف البيض · بدون رش في غرف النوم', reentry: 0 },
+    bedbug: { n: 'بق الفراش', sub: 'قرص في الليل وبقع صغيرة على المرتبة', em: 'قلق وحرج', urg: 3, visits: 2, fu: 14, g: 60, price: [650, 900, 1400], peak: [6, 7, 8, 12, 1], discreet: true,
+      signs: ['قرص في خط مستقيم على الذراع أو الرقبة صباحا', 'بقع بنية صغيرة على خياطة المرتبة', 'بق بحجم حبة العدس خلف رأس السرير'],
+      why: 'ينتقل في الشنط من السفر والفنادق والأثاث المستعمل · لا علاقة له بنظافة البيت وهذا أهم ما يجب أن يعرفه صاحب البيت',
+      tonight: ['اغسلوا المفارش والملابس القريبة بماء ساخن وجففوها على أعلى حرارة', 'لا تنقلوا المرتبة أو تناموا في غرفة أخرى لأن البق يلحقكم وينتشر', 'ضعوا الملابس المغسولة في أكياس مغلقة'],
+      method: 'فحص كل سرير وكنب · بخار حار للمراتب ومادة متبقية للشقوق · زيارة ثانية بعد 14 يوما لكسر دورة البيض', reentry: 4 },
+    termite: { n: 'النمل الأبيض', sub: 'الأرضة في الأبواب والخشب والجدران', em: 'خوف على البيت', urg: 3, visits: 3, fu: 30, g: 365, price: [1400, 2400, 4200], peak: [3, 4, 10, 11],
+      signs: ['أنفاق طينية رفيعة على الجدار أو حول الأبواب', 'خشب يصدر صوتا فارغا عند الطرق', 'أجنحة صغيرة متساقطة قرب النوافذ بعد المطر'],
+      why: 'يأتي من التربة تحت البيت ويأكل الخشب من الداخل بصمت · كل شهر تأخير يعني إصلاحا أغلى من العلاج',
+      tonight: ['لا تكسروا الأنفاق الطينية ولا ترشوها حتى يراها الفني', 'صوروا الأماكن التي ترونها وأرسلوها لنا', 'أبعدوا الكراتين والخشب عن الجدار'],
+      method: 'فحص بجهاز الرطوبة · حقن التربة حول المبنى أو محطات طعوم تقضي على المستعمرة · متابعة شهرية للمحطات', reentry: 2 },
+    ant: { n: 'النمل', sub: 'خطوط نمل في المطبخ أو الحديقة', em: 'إزعاج', urg: 1, visits: 1, fu: 21, g: 60, price: [180, 260, 380], peak: [4, 5, 6, 7],
+      signs: ['خط نمل من شق في البلاط إلى السكر أو الأكل', 'تلال تراب صغيرة في الحديقة', 'نمل حول مكيف أو نافذة'],
+      why: 'النمل يرسل كشافة تبحث عن الماء والسكر ثم يعلم المستعمرة الطريق · قتل الخط لا ينهي العش',
+      tonight: ['امسحوا خط النمل بالماء والخل ليمسح الأثر', 'أغلقوا علب السكر والعسل', 'لا ترشوا مبيدا على الخط حتى لا يتفرق العش'],
+      method: 'طعوم بطيئة يحملها النمل إلى العش فتنتهي المستعمرة كلها بهدوء', reentry: 0 },
+    rodent: { n: 'الفئران والجرذان', sub: 'أصوات في السقف أو آثار في المطبخ', em: 'خوف', urg: 3, visits: 3, fu: 7, g: 90, price: [380, 520, 780], peak: [10, 11, 12, 1, 2],
+      signs: ['فضلات سوداء صغيرة بحجم حبة الرز', 'أصوات خدش في السقف أو خلف الجدار ليلا', 'أكياس أو أسلاك مقروضة'],
+      why: 'تدخل من فتحات بحجم عملة معدنية ومن مواسير الصرف وتتكاثر كل ثلاثة أسابيع تقريبا',
+      tonight: ['ضعوا الأكل في علب مغلقة', 'أغلقوا باب المطبخ ليلا', 'لا تضعوا سما بأنفسكم إذا عندكم أطفال أو قطط'],
+      method: 'سد الفتحات أولا · مصائد ومحطات مغلقة لا يصل لها طفل أو قطة · متابعة حتى آخر أثر', reentry: 0 },
+    mosq: { n: 'البعوض', sub: 'قرص في المساء وتكاثر حول الماء', em: 'قلق صحي', urg: 2, visits: 1, fu: 21, g: 30, price: [200, 320, 520], peak: [11, 12, 1, 2, 3],
+      signs: ['قرص في المساء والفجر', 'ماء راكد في الأحواض أو تحت المكيف', 'يرقات صغيرة تتحرك في الماء'],
+      why: 'البعوضة تبيض في غطاء قارورة ماء · بعوضة حمى الضنك تنشط في جدة ومكة وتلدغ نهارا',
+      tonight: ['اقلبوا أي وعاء فيه ماء في الحوش والسطح', 'غيروا ماء الزرع والطيور', 'استخدموا شبك النوافذ'],
+      method: 'إزالة أماكن التكاثر · معالجة اليرقات في الماء · رذاذ خارجي محدود في المساء', reentry: 1 },
+    fly: { n: 'الذباب', sub: 'حول المطبخ والنفايات', em: 'اشمئزاز', urg: 1, visits: 1, fu: 21, g: 30, price: [180, 260, 380], peak: [3, 4, 5, 9, 10],
+      signs: ['ذباب كثير حول النفايات', 'ذباب صغير فوق الفواكه', 'يرقات حول الصرف'],
+      why: 'الذباب يتبع الرائحة · يبدأ الحل من مكان التكاثر وليس من الهواء',
+      tonight: ['أغلقوا النفايات وأخرجوها يوميا', 'نظفوا فتحة الصرف بماء حار', 'غطوا الفواكه'],
+      method: 'تنظيف مصادر التكاثر · طعوم ومصائد ضوئية في المطابخ', reentry: 0 },
+    pigeon: { n: 'الحمام', sub: 'على المكيفات والبلكونات', em: 'إزعاج دائم', urg: 1, visits: 1, fu: 30, g: 365, price: [300, 450, 900], peak: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      signs: ['فضلات على المكيف والشبابيك', 'أعشاش خلف وحدات المكيف', 'صوت مستمر صباحا'],
+      why: 'الحمام يرجع لنفس المكان كل يوم · الطرد المؤقت لا يكفي والحل منع الوقوف بلطف دون أذى',
+      tonight: ['لا تطعموا الحمام قرب البيت', 'نظفوا الفضلات بكمام وقفاز'],
+      method: 'شبك وأشواك ومنع وقوف بلا أذى للطيور · تنظيف وتعقيم الفضلات', reentry: 0 },
+    scorp: { n: 'العقارب والثعابين', sub: 'في الحوش والاستراحات والأطراف', em: 'خوف شديد', urg: 3, visits: 2, fu: 14, g: 90, price: [350, 500, 850], peak: [4, 5, 6, 7, 8, 9],
+      signs: ['عقرب في الحمام أو تحت الحجارة', 'جلد ثعبان قرب السور', 'شقوق عند الباب الخارجي'],
+      why: 'تقترب من البيوت القريبة من الأراضي الفضاء والمزارع وتبحث عن الرطوبة والحشرات التي تأكلها',
+      tonight: ['انفضوا الأحذية قبل لبسها', 'أبعدوا الحجارة والخشب عن الباب', 'في حال اللدغ اتصلوا بالإسعاف 997 فورا'],
+      method: 'حاجز خارجي حول البيت · سد الشقوق · معالجة مصادر الحشرات التي تجذبها', reentry: 2 }
+  },
+  sizes: [['apt', 'شقة'], ['floor', 'دور أو دوبلكس'], ['villa', 'فيلا']],
+  // who is at home: drives product rules
+  people: { infant: 'رضيع أقل من سنتين', preg: 'حامل', asthma: 'ربو أو حساسية', elder: 'كبير سن', cat: 'قطط', fish: 'أحواض سمك أو طيور' },
+  // Products · type, safety class, re-entry hours, restrictions (demo SFDA registration numbers)
+  products: [
+    { id: 'P1', n: 'جل صراصير إندوكساكارب 0.6٪', t: 'gel', for: ['roach'], re: 0, safe: ['infant', 'preg', 'asthma', 'cat', 'fish'], unit: 'غ', per: 30, cost: 1.1, reg: 'SFDA-PH-24-0118' },
+    { id: 'P2', n: 'منظم نمو بيريبروكسيفين', t: 'igr', for: ['roach', 'flea', 'mosq'], re: 1, safe: ['infant', 'preg', 'cat'], unit: 'مل', per: 20, cost: 0.9, reg: 'SFDA-PH-23-0772' },
+    { id: 'P3', n: 'رذاذ لامبدا سيهالوثرين معلق', t: 'spray', for: ['bedbug', 'scorp', 'mosq', 'fly'], re: 4, safe: [], unit: 'مل', per: 60, cost: 0.6, reg: 'SFDA-PH-22-0341' },
+    { id: 'P4', n: 'طعم نمل سكري بطيء', t: 'bait', for: ['ant'], re: 0, safe: ['infant', 'preg', 'asthma', 'cat', 'fish'], unit: 'غ', per: 25, cost: 0.8, reg: 'SFDA-PH-24-0203' },
+    { id: 'P5', n: 'محطة قوارض مغلقة بطعم برومادولون', t: 'station', for: ['rodent'], re: 0, safe: ['infant', 'preg', 'asthma', 'elder'], unit: 'محطة', per: 4, cost: 14, reg: 'SFDA-PH-23-0455' },
+    { id: 'P6', n: 'مبيد تربة للنمل الأبيض فيبرونيل', t: 'soil', for: ['termite'], re: 2, safe: [], unit: 'لتر', per: 6, cost: 38, reg: 'SFDA-PH-22-0909' },
+    { id: 'P7', n: 'محطة طعوم نمل أبيض نوفالورون', t: 'station', for: ['termite'], re: 0, safe: ['infant', 'preg', 'asthma', 'cat', 'fish', 'elder'], unit: 'محطة', per: 8, cost: 26, reg: 'SFDA-PH-24-0017' },
+    { id: 'P8', n: 'بخار حار للمراتب', t: 'heat', for: ['bedbug'], re: 0, safe: ['infant', 'preg', 'asthma', 'cat', 'fish', 'elder'], unit: 'جلسة', per: 1, cost: 0, reg: 'بدون مادة كيميائية' },
+    { id: 'P9', n: 'مصائد لاصقة ومصائد ميكانيكية', t: 'trap', for: ['rodent', 'fly'], re: 0, safe: ['infant', 'preg', 'asthma', 'cat', 'fish', 'elder'], unit: 'مصيدة', per: 6, cost: 3.5, reg: 'أداة ميكانيكية' },
+    { id: 'P10', n: 'معالج يرقات البعوض بي تي آي', t: 'larv', for: ['mosq'], re: 0, safe: ['infant', 'preg', 'asthma', 'cat', 'elder'], unit: 'غ', per: 15, cost: 1.6, reg: 'SFDA-PH-23-0610' },
+    { id: 'P11', n: 'شبك وأشواك منع الحمام', t: 'proof', for: ['pigeon'], re: 0, safe: ['infant', 'preg', 'asthma', 'cat', 'fish', 'elder'], unit: 'متر', per: 8, cost: 12, reg: 'حاجز مادي' }
+  ],
+  ptype: { gel: 'جل', igr: 'منظم نمو', spray: 'رذاذ', bait: 'طعم', station: 'محطة مغلقة', soil: 'معالجة تربة', heat: 'حرارة', trap: 'مصائد', larv: 'معالج يرقات', proof: 'حاجز' },
+  zones: { kitchen: 'المطبخ', bath: 'الحمامات', bed: 'غرف النوم', majlis: 'المجلس والصالة', drain: 'الصرف والبالوعات', ac: 'المكيفات', roof: 'السطح والحوش', store: 'المستودع والمخزن', garden: 'الحديقة والأسوار' },
+  sev: ['لا أثر', 'خفيف', 'متوسط', 'شديد'],
+  // Visit stages
+  stages: [
+    ['booked', 'تم الحجز', 'وصلكم دليل التجهيز للزيارة'],
+    ['ready', 'جاهزون', 'أكدتم التجهيز وموعد الفني'],
+    ['onway', 'الفني في الطريق', 'تصلكم رسالة باسم الفني ورقم شهادته'],
+    ['inside', 'الفحص والعلاج', 'فحص كل منطقة قبل أي مادة'],
+    ['done', 'انتهت الزيارة', 'التقرير وموعد الرجوع للغرف'],
+    ['follow', 'زيارة المتابعة', 'مجانية في موعدها'],
+    ['closed', 'مغلق تحت الضمان', 'الضمان ساري حتى تاريخه']
+  ],
+  // Facility contract types
+  ctypes: {
+    rest: { n: 'مطعم أو مقهى', per: 12, focus: ['roach', 'fly', 'rodent'], st: 6, note: 'عقد موثق في بلدي وتقرير بعد كل زيارة' },
+    hotel: { n: 'فندق أو شقق مخدومة', per: 12, focus: ['bedbug', 'roach', 'rodent'], st: 8, note: 'استجابة لبق الفراش خلال 6 ساعات وغرفة بديلة' },
+    school: { n: 'مدرسة أو حضانة', per: 4, focus: ['roach', 'ant', 'scorp'], st: 4, note: 'المعالجة في الإجازات وعطل نهاية الأسبوع فقط' },
+    build: { n: 'عمارة أو مجمع سكني', per: 4, focus: ['roach', 'rodent', 'pigeon', 'termite'], st: 10, note: 'المناطق المشتركة والسطح وغرف الصرف' },
+    ware: { n: 'مستودع أو مصنع غذائي', per: 12, focus: ['rodent', 'fly', 'roach'], st: 24, note: 'خريطة محطات مرقمة وسجل نشاط شهري للمدقق' },
+    clinic: { n: 'عيادة أو مستشفى', per: 12, focus: ['roach', 'ant', 'fly'], st: 6, note: 'مواد بلا رائحة ومعالجة خارج ساعات المرضى' }
+  },
+  leadsrc: { wa: 'واتساب', call: 'اتصال', site: 'الموقع', maps: 'خرائط قوقل', ref: 'توصية عميل', pm: 'شريك إدارة أملاك' },
+  // Rules the office works under (from public sources and vendor summaries · confirm current text with the municipality and SFDA)
+  rules: {
+    sfda: 'مبيدات الصحة العامة يجب أن تكون مسجلة لدى هيئة الغذاء والدواء قبل البيع والاستخدام',
+    balady: 'عقد المكافحة للمطاعم والمنشآت الغذائية والفنادق والمدارس يوثق في منصة بلدي ويطلب عند الترخيص والتجديد',
+    report: 'تقرير بعد كل زيارة فيه التاريخ والفني ونوع الآفة والمواد والكميات وتوقيع مسؤول المنشأة',
+    ambulance: '997'
+  }
+};
+
+window.TENANTS = {
+  sakina: {
+    name: 'سكينة لمكافحة الآفات', short: 'سكينة', city: 'جدة', brand: '#163f36', acc: '#b0793a', paper: '#f3f1ec',
+    promise: 'علاج يبدأ بالفحص · مواد مسجلة · وتعرفون متى ترجعون لغرفكم بالدقيقة',
+    phone: '0126 000 400', wa: '966500000400', licence: 'سجل تجاري 4030000000 · ترخيص بلدي للنشاط (تجريبي)', hours: 'كل يوم 8 صباحا إلى 11 مساء · طوارئ بق الفراش والقوارض 24 ساعة',
+    areas: ['شمال جدة', 'وسط جدة', 'جنوب جدة', 'أبحر'], dist: ['الروضة', 'السلامة', 'أبحر الشمالية', 'الزهراء', 'النعيم', 'المحمدية', 'الشاطئ', 'الحمدانية', 'الصفا', 'السامر', 'النسيم', 'البساتين']
+  },
+  dir3: {
+    name: 'درع الشرقية للصحة العامة', short: 'درع', city: 'الدمام والخبر', brand: '#1b2b45', acc: '#c4572b', paper: '#f2f2ef',
+    promise: 'عقود منشآت جاهزة للتفتيش · تقارير لحظية · وحماية للبيوت بدون رائحة',
+    phone: '0138 000 700', wa: '966500000700', licence: 'سجل تجاري 2050000000 · ترخيص بلدي للنشاط (تجريبي)', hours: 'السبت إلى الخميس 7 صباحا إلى 10 مساء · طوارئ المنشآت 24 ساعة',
+    areas: ['الدمام', 'الخبر', 'الظهران', 'القطيف'], dist: ['الفيصلية', 'الشاطئ', 'الراكة', 'العقربية', 'الحزام الذهبي', 'الثقبة', 'الجلوية', 'النور', 'المزروعية', 'الدانة', 'الفيحاء', 'العليا']
+  }
+};
+</script>
+<script>/* حِمى · data engine (browser only, demo seed). window.M */
+(function () {
+  'use strict';
+  var S = window.SECTOR, VER = 3, MIN = 6e4, H = 36e5, DAY = 864e5, KEY = 'kon-hima:';
+  function rng(seed) { var x = seed >>> 0 || 1; return function () { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  var HOMES = ['أم فيصل الغامدي', 'عبدالله الحربي', 'نورة الزهراني', 'خالد العتيبي', 'أم ريان القرشي', 'سارة باعشن', 'فهد الشهري', 'منى الجهني', 'أبو عمر المالكي', 'هند السلمي', 'تركي الدوسري', 'ريم بخش', 'أم يزن الشريف', 'ماجد الحارثي', 'لمى العمودي', 'سلطان الزهراني', 'أم لين باخشب', 'بندر المطيري', 'عبير فلمبان', 'نايف القحطاني', 'أم عبدالرحمن بادحدح', 'وليد كعكي', 'دانة الأحمدي', 'يوسف الرفاعي', 'أم جود الشمراني', 'سامي باحارث', 'أمل الصبحي', 'مشعل العنزي', 'أم سلمان الثقفي', 'رنا السقاف', 'حسن الغامدي', 'أم تالا الحازمي', 'زياد العمري', 'شهد القرني', 'أبو نواف الرويلي', 'جواهر المحمادي'];
+  var FAC = [['مطعم بيت الكبسة', 'rest'], ['مقهى نهار', 'rest'], ['مخبز السنبلة', 'rest'], ['مطعم سمك البحر الأحمر', 'rest'], ['فندق ليالي الكورنيش', 'hotel'], ['شقق ريحان المخدومة', 'hotel'], ['مدارس رواد المعرفة', 'school'], ['حضانة براعم الغد', 'school'], ['عمارة الواحة السكنية', 'build'], ['مجمع النخيل السكني', 'build'], ['مستودعات التوريد الغذائي', 'ware'], ['مصنع حلويات الذهبي', 'ware'], ['عيادات ابتسامة', 'clinic'], ['مطعم برغر الحي', 'rest']];
+  var TECHS = [['T1', 'محمد سليم', ['roach', 'ant', 'fly', 'mosq'], '#2f7d6b'], ['T2', 'عمران خان', ['termite', 'rodent', 'scorp'], '#a8512b'], ['T3', 'أحمد يوسف', ['bedbug', 'roach', 'ant'], '#5b4bb0'], ['T4', 'رضا الحسن', ['roach', 'rodent', 'pigeon', 'fly'], '#b0793a'], ['T5', 'جمال عثمان', ['termite', 'scorp', 'mosq'], '#2b6aa8'], ['T6', 'سعيد كريم', ['bedbug', 'rodent', 'roach'], '#7a3b5c']];
+  var STAFF = [['u1', 'المالك', 'owner'], ['u2', 'هشام · منسق العمليات', 'dispatch'], ['u3', 'روان · المبيعات والعقود', 'sales'], ['u4', 'مراد · المستودع', 'stores'], ['u5', 'إيمان · الحسابات', 'accounts']];
+  var MSGS = { roach: ['السلام عليكم عندي صراصير صغيرة في المطبخ كل ما أفتح الدولاب', 'صراصير بالحمام والمطبخ كم سعر الرش للشقة'], bedbug: ['عندي قرص كل يوم الصبح وشكله بق فراش أبغى أحد يجي اليوم الله يعافيكم', 'بق في غرفة الأطفال ممكن زيارة بدون سيارة عليها شعار'], termite: ['شفت تراب على باب الغرفة والخشب صار فاضي', 'نبغى معالجة أرضة قبل صب القواعد لفيلا تحت الإنشاء'], rodent: ['فار في المطبخ وعندي أطفال ما أبغى سم', 'أصوات بالسقف كل ليلة'], ant: ['نمل كثير في المطبخ'], mosq: ['بعوض كثير بالحوش وعندي أطفال'], pigeon: ['الحمام معشش ورا المكيفات'], scorp: ['لقينا عقرب في الحوش مرتين هالأسبوع'], fly: ['ذباب كثير بالمطبخ'] };
+
+  function seed(tid) {
+    var T = window.TENANTS[tid], r = rng(hash(tid) + 7), now = Date.now();
+    function pick(a) { return a[Math.floor(r() * a.length)]; }
+    function int(a, b) { return a + Math.floor(r() * (b - a + 1)); }
+    var d0 = new Date(); d0.setHours(0, 0, 0, 0); var today = d0.getTime();
+    var techs = TECHS.map(function (t, i) { return { id: t[0], name: t[1], skills: t[2], color: t[3], cert: 'PH-' + (5100 + i * 37), certExp: now + (i === 2 ? 19 : int(70, 500)) * DAY, plate: 'أ ب ' + int(1000, 9999), area: T.areas[i % T.areas.length], rating: (4.5 + r() * .5).toFixed(1), x: int(14, 86), y: int(14, 86), status: 'idle' }; });
+    var clients = [];
+    HOMES.forEach(function (n, i) {
+      var pp = {}; if (r() < .32) pp.infant = 1; if (r() < .14) pp.preg = 1; if (r() < .18) pp.asthma = 1; if (r() < .2) pp.cat = 1; if (r() < .1) pp.elder = 1; if (r() < .06) pp.fish = 1;
+      clients.push({ id: 'H' + (i + 1), kind: 'home', name: n, phone: '05' + int(10000000, 99999999), dist: pick(T.dist), size: pick(['apt', 'apt', 'apt', 'floor', 'villa']), people: pp, src: pick(Object.keys(S.leadsrc)), since: now - int(10, 700) * DAY, nps: null, x: int(8, 92), y: int(8, 92) });
+    });
+    FAC.forEach(function (f, i) { clients.push({ id: 'F' + (i + 1), kind: 'fac', name: f[0], ctype: f[1], phone: '05' + int(10000000, 99999999), contact: pick(['مدير التشغيل', 'مدير الفرع', 'مسؤول الجودة', 'مدير المرافق']), dist: pick(T.dist), people: f[1] === 'school' ? { infant: 1 } : {}, src: pick(['ref', 'site', 'pm', 'call']), since: now - int(60, 900) * DAY, nps: null, x: int(8, 92), y: int(8, 92) }); });
+
+    // facility contracts
+    var contracts = [];
+    clients.filter(function (c) { return c.kind === 'fac'; }).forEach(function (c, i) {
+      var ct = S.ctypes[c.ctype], start = now - int(40, 330) * DAY, end = start + 365 * DAY;
+      if (i === 1) end = now + 9 * DAY; if (i === 5) end = now + 23 * DAY; if (i === 10) end = now + 41 * DAY;
+      var stations = []; for (var k = 0; k < ct.st; k++) { var act = []; for (var m = 0; m < 6; m++) act.push(r() < (c.ctype === 'ware' && k < 3 ? .5 : .12) ? int(1, 3) : 0); stations.push({ id: 'S' + (k + 1), zone: pick(['المطبخ', 'المستودع', 'الممر الخلفي', 'غرفة النفايات', 'المدخل', 'السطح', 'غرفة الصرف']), act: act }); }
+      contracts.push({ id: 'CT' + (200 + i), client: c.id, ctype: c.ctype, start: start, end: end, per: ct.per, monthly: { rest: 420, hotel: 1650, school: 900, build: 750, ware: 1900, clinic: 680 }[c.ctype] + int(-3, 6) * 20, balady: i === 3 || i === 12 ? 'none' : i === 8 ? 'pending' : 'ok', missed: i === 6 ? 1 : 0, stations: stations, lastAudit: i === 10 ? now - 3 * DAY : null });
+    });
+
+    // stock batches
+    var stock = [];
+    S.products.forEach(function (p, i) { var n = i === 0 ? 2 : 1; for (var b = 0; b < n; b++) stock.push({ id: 'B' + (100 + stock.length), p: p.id, batch: 'L' + int(24000, 26999) + String.fromCharCode(65 + b), qty: i === 4 ? int(6, 9) : i === 5 ? int(10, 18) : int(40, 260) * (p.per > 10 ? 10 : 1), exp: now + (i === 1 && b === 0 ? 16 : i === 9 ? 34 : int(120, 700)) * DAY, min: p.per * 6 }); });
+
+    // jobs: history (closed/follow), today, upcoming
+    var jobs = [], jid = 1001, homes = clients.filter(function (c) { return c.kind === 'home'; });
+    var pestW = ['roach', 'roach', 'roach', 'roach', 'bedbug', 'bedbug', 'termite', 'ant', 'ant', 'rodent', 'rodent', 'mosq', 'pigeon', 'scorp', 'fly'];
+    function mkJob(c, pest, at, stage) {
+      var P = S.pests[pest], size = c.size || 'villa', price = c.kind === 'fac' ? 0 : P.price[size === 'apt' ? 0 : size === 'floor' ? 1 : 2];
+      var tech = techs.filter(function (t) { return t.skills.indexOf(pest) >= 0; }); tech = (tech.length ? pick(tech) : pick(techs)).id;
+      var j = { id: 'J' + (jid++), client: c.id, pest: pest, at: at, tech: tech, stage: stage, price: price, src: c.src, discreet: !!(P.discreet && r() < .6), findings: {}, used: [], sig: false, onTime: r() > .12, late: 0, nps: null, callback: null, fu: null, report: false, asked: false, created: at - int(1, 72) * H, firstReply: int(2, 55) };
+      return j;
+    }
+    function finish(j, doneAt) {
+      var P = S.pests[j.pest], c = byId(clients, j.client);
+      var zs = Object.keys(S.zones); for (var k = 0; k < 4; k++) j.findings[pick(zs)] = int(1, 3);
+      var opts = suggest(j.pest, c.people); opts.slice(0, 2).forEach(function (o) { var p = o.p, b = stock.filter(function (x) { return x.p === p.id; })[0]; j.used.push({ p: p.id, qty: Math.round(p.per * (0.6 + r() * .8)), batch: b ? b.batch : '—' }); });
+      j.doneAt = doneAt; j.reentry = doneAt + reHours(j, c) * H; j.sig = true; j.report = true;
+      j.fu = { due: doneAt + P.fu * DAY, done: null };
+    }
+    // history over 120 days
+    for (var dday = 120; dday >= 1; dday--) {
+      var n = int(2, 5);
+      for (var q = 0; q < n; q++) {
+        var c = pick(homes), pest = pick(pestW), at = today - dday * DAY + int(9, 20) * H;
+        var j = mkJob(c, pest, at, 'closed'); finish(j, at + int(40, 110) * MIN);
+        if (j.fu.due < now - DAY) { j.fu.done = r() < (j.fu.due < now - 12 * DAY ? .93 : .7) ? j.fu.due + int(-1, 1) * DAY : null; }
+        j.stage = j.fu.due > now ? 'follow' : 'closed';
+        if (r() < .06) j.callback = { at: j.doneAt + int(5, 25) * DAY, status: dday < 9 ? 'open' : 'fixed', note: pick(['رجعت الصراصير في المطبخ', 'ما زال في قرص بالليل', 'شفنا فار ثاني', 'النمل رجع من نفس الشق']) };
+        if (j.callback && j.callback.at > now) j.callback.at = now - int(2, 30) * H;
+        if (dday > 4) { j.nps = r() < .7 ? (r() < .78 ? int(9, 10) : r() < .6 ? int(7, 8) : int(3, 6)) : null; j.asked = j.nps != null || r() < .25; }
+        jobs.push(j);
+      }
+    }
+    // facility visits (history)
+    contracts.forEach(function (ct) {
+      var c = byId(clients, ct.client), step = 365 / ct.per;
+      for (var t = ct.start; t < now - 2 * DAY; t += step * DAY) { var j = mkJob(c, pick(S.ctypes[ct.ctype].focus), t + int(8, 11) * H, 'closed'); j.contract = ct.id; finish(j, j.at + int(50, 120) * MIN); j.fu = null; j.nps = null; j.asked = true; if (ct.missed && t > now - 40 * DAY) { j.report = false; j.sig = false; } jobs.push(j); }
+      ct.next = (function () { var last = jobs.filter(function (x) { return x.contract === ct.id; }).pop(); return (last ? last.at : ct.start) + step * DAY; })();
+    });
+    // today
+    var plan = [['closed', 9], ['done', 10], ['done', 11], ['inside', 12.2], ['onway', 13], ['ready', 14], ['ready', 15], ['booked', 16], ['booked', 17], ['booked', 18], ['booked', 19], ['ready', 20]];
+    var tPests = ['roach', 'bedbug', 'termite', 'roach', 'rodent', 'bedbug', 'ant', 'roach', 'scorp', 'mosq', 'roach', 'pigeon'];
+    plan.forEach(function (p, i) {
+      var c = homes[(i * 5 + 3) % homes.length], at = today + p[1] * H, st = p[0];
+      if (i === 2) c = clients.filter(function (x) { return x.kind === 'fac'; })[0];
+      var j = mkJob(c, tPests[i], at, st); if (i === 2) { j.contract = contracts[0].id; j.price = 0; }
+      if (st === 'closed' || st === 'done') { finish(j, at + int(45, 80) * MIN); j.stage = st === 'closed' ? 'follow' : 'done'; }
+      if (st === 'inside') { j.findings = { kitchen: 2, majlis: 1 }; }
+      if (i === 4) { j.onTime = false; j.late = 25; }
+      jobs.push(j);
+    });
+    // upcoming 6 days
+    for (var u = 1; u <= 6; u++) for (var k2 = 0; k2 < int(3, 6); k2++) { var cu = pick(homes); jobs.push(mkJob(cu, pick(pestW), today + u * DAY + int(9, 20) * H, r() < .5 ? 'ready' : 'booked')); }
+    // overdue follow-ups for demo
+    jobs.filter(function (x) { return x.fu && !x.fu.done && x.fu.due < now; }).slice(-4).forEach(function () {});
+
+    techs.forEach(function (t) { var cur = jobs.filter(function (j) { return j.tech === t.id && (j.stage === 'inside' || j.stage === 'onway'); })[0]; t.status = cur ? cur.stage : 'idle'; });
+
+    // leads (incoming)
+    var leads = [], lp = ['bedbug', 'roach', 'termite', 'rodent', 'roach', 'pigeon', 'scorp', 'termite'];
+    var lmins = [4, 11, 26, 48, 95, 180, 320, 600];
+    lp.forEach(function (pest, i) {
+      var nm = pick(['أم مازن', 'عبدالعزيز', 'نوف', 'أبو خالد', 'شركة دار الإعمار', 'أم سارة', 'مازن', 'إدارة عمارة الريم']);
+      leads.push({ id: 'L' + (500 + i), name: nm, phone: '05' + int(10000000, 99999999), pest: pest, src: pick(['wa', 'wa', 'site', 'maps', 'call', 'pm']), at: now - lmins[i] * MIN, status: i < 3 ? 'new' : i < 5 ? 'quoted' : i < 7 ? 'booked' : 'lost', msg: pick(MSGS[pest]), size: pick(['apt', 'floor', 'villa']), dist: pick(T.dist), b2b: i === 7 || nm.indexOf('شركة') === 0 || nm.indexOf('إدارة') === 0 });
+    });
+
+    var outbox = [
+      { id: 'O1', to: 'H3', kind: 'prep', text: 'دليل التجهيز لزيارة الغد · أخرجوا الأكل المكشوف وأغلقوا أحواض السمك', at: now - 40 * MIN, status: 'sent' },
+      { id: 'O2', to: 'H8', kind: 'reentry', text: 'يمكنكم الرجوع لغرفة النوم الساعة 3:40 · افتحوا النوافذ عشر دقائق', at: now - 25 * MIN, status: 'sent' },
+      { id: 'O3', to: 'F1', kind: 'report', text: 'تقرير زيارة اليوم جاهز ومرفوع في بوابتكم', at: now - 2 * H, status: 'sent' }
+    ];
+    return { ver: VER, tid: tid, techs: techs, clients: clients, contracts: contracts, jobs: jobs, leads: leads, stock: stock, outbox: outbox, staff: STAFF.map(function (s) { return { id: s[0], name: s[1], role: s[2] }; }), settings: { leadSla: 15, cbSla: 24, fuGrace: 2 }, log: [] };
+  }
+  function byId(a, id) { for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+
+  function load(tid) { try { var d = JSON.parse(localStorage.getItem(KEY + tid)); if (d && d.ver === VER && Date.now() - (d.seededAt || 0) < 18 * H) return d; } catch (e) {} var s = seed(tid); s.seededAt = Date.now(); try { localStorage.setItem(KEY + tid, JSON.stringify(s)); } catch (e) {} return s; }
+  function save(d) { try { localStorage.setItem(KEY + d.tid, JSON.stringify(d)); } catch (e) {} }
+  function reset(tid) { localStorage.removeItem(KEY + tid); return load(tid); }
+  function idx(d) { var o = { C: {}, J: {}, T: {}, P: {}, K: {}, U: {} }; d.clients.forEach(function (x) { o.C[x.id] = x; }); d.jobs.forEach(function (x) { o.J[x.id] = x; }); d.techs.forEach(function (x) { o.T[x.id] = x; }); S.products.forEach(function (x) { o.P[x.id] = x; }); d.contracts.forEach(function (x) { o.K[x.id] = x; }); d.staff.forEach(function (x) { o.U[x.id] = x; }); return o; }
+
+  /* safety engine: which products fit this pest AND these people */
+  function suggest(pest, people) {
+    people = people || {};
+    var risky = Object.keys(people).filter(function (k) { return people[k] && ['infant', 'preg', 'asthma', 'cat', 'fish'].indexOf(k) >= 0; });
+    return S.products.filter(function (p) { return p.for.indexOf(pest) >= 0; }).map(function (p) {
+      var bad = risky.filter(function (k) { return p.safe.indexOf(k) < 0; });
+      return { p: p, ok: !bad.length, bad: bad, why: bad.length ? 'يستخدم خارج الغرف فقط بسبب ' + bad.map(function (k) { return S.people[k]; }).join(' و') : (p.re ? 'رجوع بعد ' + p.re + ' ساعة' : 'بدون إخلاء') };
+    }).sort(function (a, b) { return (b.ok - a.ok) || (a.p.re - b.p.re); });
+  }
+  function reHours(j, c) {
+    var h = 0; (j.used || []).forEach(function (u) { var p = byId(S.products, u.p); if (p && p.re > h) h = p.re; });
+    var pp = (c && c.people) || {}; if (h && (pp.infant || pp.preg || pp.asthma)) h += 2; // conservative buffer for sensitive people
+    return h;
+  }
+  function stageIdx(st) { for (var i = 0; i < S.stages.length; i++) if (S.stages[i][0] === st) return i; return 0; }
+  function leadAge(l) { return Math.round((Date.now() - l.at) / MIN); }
+  function price(pest, size) { var P = S.pests[pest]; return P.price[size === 'apt' ? 0 : size === 'floor' ? 1 : 2]; }
+  function today(d) { var t = new Date(); t.setHours(0, 0, 0, 0); var a = t.getTime(), b = a + DAY; return d.jobs.filter(function (j) { return j.at >= a && j.at < b; }).sort(function (x, y) { return x.at - y.at; }); }
+  function fuDue(d) { var now = Date.now(); return d.jobs.filter(function (j) { return j.fu && !j.fu.done && j.fu.due < now + DAY && j.fu.due > now - 14 * DAY && j.stage !== 'booked'; }).sort(function (a, b) { return a.fu.due - b.fu.due; }); }
+  function callbacks(d) { return d.jobs.filter(function (j) { return j.callback && j.callback.status === 'open'; }); }
+  function ctDays(ct) { return Math.ceil((ct.end - Date.now()) / DAY); }
+  function stockOf(d, pid) { return d.stock.filter(function (b) { return b.p === pid; }).reduce(function (t, b) { return t + b.qty; }, 0); }
+  function jobCost(j) { var c = 0; (j.used || []).forEach(function (u) { var p = byId(S.products, u.p); if (p) c += u.qty * p.cost; }); return Math.round(c + 55); } // + time, fuel (demo)
+
+  function gaps(d) {
+    var I = idx(d), now = Date.now(), g = [];
+    var nl = d.leads.filter(function (l) { return l.status === 'new'; }).sort(function (a, b) { return a.at - b.at; });
+    var lateL = nl.filter(function (l) { return leadAge(l) > d.settings.leadSla; });
+    if (lateL.length) g.push({ sev: 3, view: 'leads', title: lateL.length + ' طلب بلا رد منذ أكثر من ' + d.settings.leadSla + ' دقيقة', why: 'من يكتب عن صراصير أو بق في بيته يرسل لثلاث شركات في نفس الدقيقة · أول من يرد بثقة يأخذ الزيارة', act: 'رد الآن', fix: 'رد على الأقدم', items: lateL.map(function (l) { return { id: l.id, name: l.name + ' · ' + S.pests[l.pest].n + ' · قبل ' + leadAge(l) + ' دقيقة' }; }) });
+    var cb = callbacks(d);
+    if (cb.length) g.push({ sev: 3, view: 'follow', title: cb.length + ' عميل يقول إن الآفة رجعت', why: 'العميل تحت الضمان · الرد خلال يوم مع زيارة مجانية يحول الشكوى إلى ثقة · التأخير يحولها إلى تقييم نجمة واحدة', act: 'جدول زيارة', fix: 'أرسل فنيا', items: cb.map(function (j) { return { id: j.id, name: I.C[j.client].name + ' · ' + j.callback.note }; }) });
+    var ctr = d.contracts.filter(function (ct) { return ctDays(ct) <= 30 || ct.balady !== 'ok' || ct.missed; });
+    if (ctr.length) g.push({ sev: ctr.some(function (ct) { return ctDays(ct) <= 14 || ct.balady === 'none'; }) ? 3 : 2, view: 'contracts', title: ctr.length + ' عقد منشأة يحتاج إجراء', why: 'المنشأة بلا عقد موثق في بلدي أو بعقد منته تتعرض للمخالفة عند التفتيش · وعقد ينتهي بلا تجديد يذهب لمنافس', act: 'افتح العقود', fix: 'جدد ووثق', items: ctr.map(function (ct) { return { id: ct.id, name: I.C[ct.client].name + ' · ' + (ct.balady === 'none' ? 'غير موثق في بلدي' : ct.balady === 'pending' ? 'التوثيق بانتظار الاعتماد' : ct.missed ? 'زيارة بلا تقرير موقع' : 'ينتهي بعد ' + ctDays(ct) + ' يوما') }; }) });
+    var fu = d.jobs.filter(function (j) { return j.fu && !j.fu.done && j.fu.due < now - d.settings.fuGrace * DAY && j.fu.due > now - 14 * DAY && !j.callback; });
+    if (fu.length) g.push({ sev: 2, view: 'follow', title: fu.length + ' زيارة متابعة مجانية فات موعدها', why: 'وعدنا العميل بزيارة متابعة · إذا لم نأت يفهم أن الضمان كلام · وزيارة المتابعة هي ما يكسر دورة البيض فعلا', act: 'جدولها', fix: 'جدول المتابعات', items: fu.map(function (j) { return { id: j.id, name: I.C[j.client].name + ' · ' + S.pests[j.pest].n }; }) });
+    var exp = d.stock.filter(function (b) { return b.exp - now < 45 * DAY; }), low = S.products.filter(function (p) { var b = d.stock.filter(function (x) { return x.p === p.id; }); return b.length && stockOf(d, p.id) < b[0].min; });
+    if (exp.length || low.length) g.push({ sev: 2, view: 'stock', title: (exp.length + low.length) + ' تنبيه في المخزون', why: 'مادة منتهية في تقرير زيارة تسقط ثقة المنشأة أمام المفتش · ومادة ناقصة تؤجل زيارة مؤكدة', act: 'افتح المخزون', fix: 'اطلب أو استبدل', items: exp.map(function (b) { return { id: b.batch, name: I.P[b.p].n + ' · تنتهي بعد ' + Math.ceil((b.exp - now) / DAY) + ' يوما' }; }).concat(low.map(function (p) { return { id: p.id, name: p.n + ' · أقل من حد الطلب' }; })) });
+    var cert = d.techs.filter(function (t) { return t.certExp - now < 30 * DAY; });
+    if (cert.length) g.push({ sev: 2, view: 'team', title: cert.length + ' شهادة فني تنتهي قريبا', why: 'الفني بلا شهادة سارية لا يصح أن يوقع تقرير منشأة · والمفتش يطلبها', act: 'افتح الفريق', fix: 'جدد الشهادة', items: cert.map(function (t) { return { id: t.cert, name: t.name + ' · بعد ' + Math.ceil((t.certExp - now) / DAY) + ' يوما' }; }) });
+    var na = d.jobs.filter(function (j) { return j.stage === 'closed' && !j.asked && !j.contract && j.doneAt > now - 30 * DAY && !j.callback; });
+    if (na.length) g.push({ sev: 1, view: 'results', title: na.length + ' عميل راض لم نطلب رأيه', why: '43٪ من شركات المكافحة في خرائط قوقل بخمس نجوم من آراء قليلة · الرأي الحقيقي بعد زيارة المتابعة هو ما يفرقكم', act: 'اطلب الرأي', fix: 'أرسل طلب الرأي', items: na.map(function (j) { return { id: j.id, name: I.C[j.client].name }; }) });
+    return g;
+  }
+  function score(d) { var p = gaps(d).reduce(function (t, g) { return t + g.sev * Math.min(3, g.items.length) * 1.5; }, 0); return Math.max(30, Math.round(100 - p)); }
+
+  function metrics(d) {
+    var now = Date.now(), m30 = d.jobs.filter(function (j) { return j.doneAt && j.doneAt > now - 30 * DAY; }), m90 = d.jobs.filter(function (j) { return j.doneAt && j.doneAt > now - 90 * DAY && !j.contract; });
+    var cb = m90.filter(function (j) { return j.callback; }).length, fuAll = d.jobs.filter(function (j) { return j.fu && j.fu.due < now - d.settings.fuGrace * DAY; }), fuDone = fuAll.filter(function (j) { return j.fu.done; }).length;
+    var nps = d.jobs.filter(function (j) { return j.nps != null; }), pro = nps.filter(function (j) { return j.nps >= 9; }).length, det = nps.filter(function (j) { return j.nps <= 6; }).length;
+    var rev = m30.reduce(function (t, j) { return t + (j.price || 0); }, 0) + d.contracts.reduce(function (t, c) { return t + c.monthly; }, 0);
+    var cost = m30.reduce(function (t, j) { return t + jobCost(j); }, 0);
+    var ot = m30.filter(function (j) { return j.onTime; }).length / (m30.length || 1) * 100;
+    var fr = d.jobs.filter(function (j) { return j.firstReply; }).slice(-80), frAvg = fr.reduce(function (t, j) { return t + j.firstReply; }, 0) / (fr.length || 1);
+    var asked = m30.filter(function (j) { return !j.contract && j.stage === 'closed'; }), askedP = asked.filter(function (j) { return j.asked; }).length / (asked.length || 1) * 100;
+    return { jobs30: m30.length, cbRate: cb / (m90.length || 1) * 100, firstFix: 100 - cb / (m90.length || 1) * 100, fuRate: fuDone / (fuAll.length || 1) * 100, nps: nps.length ? Math.round((pro - det) / nps.length * 100) : 0, npsN: nps.length, rev30: rev, cost30: cost, margin: rev ? (rev - cost) / rev * 100 : 0, onTime: ot, reply: frAvg, askedP: askedP, perVisit: m30.length ? cost / m30.length : 0, contracts: d.contracts.length, mrr: d.contracts.reduce(function (t, c) { return t + c.monthly; }, 0) };
+  }
+  function months(d) { var out = [], now = new Date(); for (var i = 11; i >= 0; i--) { var a = new Date(now.getFullYear(), now.getMonth() - i, 1).getTime(), b = new Date(now.getFullYear(), now.getMonth() - i + 1, 1).getTime(), js = d.jobs.filter(function (j) { return j.doneAt >= a && j.doneAt < b; }); out.push({ m: new Date(a).getMonth() + 1, n: js.length, cb: js.filter(function (j) { return j.callback; }).length }); } return out; }
+  function pestMix(d) { var o = {}; d.jobs.filter(function (j) { return j.doneAt; }).forEach(function (j) { o[j.pest] = o[j.pest] || { n: 0, cb: 0, rev: 0, cost: 0 }; o[j.pest].n++; if (j.callback) o[j.pest].cb++; o[j.pest].rev += j.price || 0; o[j.pest].cost += jobCost(j); }); return o; }
+
+  function ask(d, q) {
+    q = String(q || ''); var I = idx(d), m = metrics(d), now = Date.now();
+    function has() { for (var i = 0; i < arguments.length; i++) if (q.indexOf(arguments[i]) >= 0) return true; return false; }
+    if (has('طلب', 'رد', 'واتس', 'عميل جديد')) { var nl = d.leads.filter(function (l) { return l.status === 'new'; }); return { text: nl.length ? nl.length + ' طلب جديد · الأقدم ' + nl.sort(function (a, b) { return a.at - b.at; })[0].name + ' منذ ' + leadAge(nl[0]) + ' دقيقة · متوسط ردكم الأول ' + Math.round(m.reply) + ' دقيقة' : 'لا طلبات جديدة بلا رد', go: ['leads'] }; }
+    if (has('رجع', 'شكو', 'ضمان')) { var cb = callbacks(d); return { text: cb.length + ' شكوى رجوع مفتوحة · نسبة الرجوع في 90 يوما ' + m.cbRate.toFixed(1) + '٪ · ' + cb.map(function (j) { return I.C[j.client].name; }).join(' · '), go: ['follow'] }; }
+    if (has('متابع')) { var f = fuDue(d); return { text: f.length + ' زيارة متابعة مستحقة حتى الغد · نسبة تنفيذ المتابعات ' + Math.round(m.fuRate) + '٪', go: ['follow'] }; }
+    if (has('عقد', 'بلدي', 'منشأ')) { var c = d.contracts.filter(function (ct) { return ctDays(ct) <= 30; }); return { text: d.contracts.length + ' عقد منشأة بدخل شهري ' + Math.round(m.mrr).toLocaleString('en') + ' ريال · ' + c.length + ' ينتهي خلال 30 يوما · ' + d.contracts.filter(function (x) { return x.balady !== 'ok'; }).length + ' غير موثق بالكامل في بلدي', go: ['contracts'] }; }
+    if (has('مخزون', 'مبيد', 'مادة', 'تشغيلة', 'تنتهي')) { var e = d.stock.filter(function (b) { return b.exp - now < 45 * DAY; }); return { text: e.length + ' تشغيلة تنتهي خلال 45 يوما · ' + e.map(function (b) { return I.P[b.p].n; }).join(' · '), go: ['stock'] }; }
+    if (has('فني', 'شهاد', 'فريق')) { return { text: d.techs.map(function (t) { return t.name + ' ' + t.rating; }).join(' · ') + ' · شهادات تنتهي قريبا ' + d.techs.filter(function (t) { return t.certExp - now < 30 * DAY; }).length, go: ['team'] }; }
+    if (has('اليوم', 'جدول', 'زيارات')) { var t = today(d); return { text: t.length + ' زيارة اليوم · ' + t.filter(function (j) { return j.stage === 'done' || j.stage === 'follow' || j.stage === 'closed'; }).length + ' انتهت · ' + t.filter(function (j) { return j.stage === 'inside' || j.stage === 'onway'; }).length + ' جارية الآن', go: ['jobs'] }; }
+    if (has('هامش', 'ربح', 'دخل', 'تكلفة', 'مال')) { return { text: 'دخل 30 يوما ' + Math.round(m.rev30).toLocaleString('en') + ' ريال · تكلفة المواد والوقت ' + Math.round(m.cost30).toLocaleString('en') + ' · الهامش ' + Math.round(m.margin) + '٪ · تكلفة الزيارة ' + Math.round(m.perVisit) + ' ريال', go: ['money'] }; }
+    if (has('رأي', 'تقييم', 'نجوم', 'رضا')) { return { text: 'صافي رضا العملاء ' + m.nps + ' من ' + m.npsN + ' رأي · طلبنا الرأي من ' + Math.round(m.askedP) + '٪ فقط ممن أنهوا', go: ['results'] }; }
+    if (has('آمن', 'حامل', 'رضيع', 'قط')) { return { text: 'النظام يختار المواد حسب من في البيت · مع رضيع أو حامل أو ربو لا رش داخل الغرف ويضاف ساعتان احتياط لموعد الرجوع', go: ['tech'] }; }
+    return { text: 'جرب أن تسأل عن الطلبات أو الشكاوى أو المتابعات أو العقود أو المخزون أو الهامش' };
+  }
+
+  window.M = { load: load, save: save, reset: reset, idx: idx, suggest: suggest, reHours: reHours, si: stageIdx, leadAge: leadAge, price: price, today: today, fuDue: fuDue, callbacks: callbacks, ctDays: ctDays, stockOf: stockOf, jobCost: jobCost, gaps: gaps, score: score, metrics: metrics, months: months, pestMix: pestMix, ask: ask, byId: byId, DAY: DAY, H: H, MIN: MIN,
+    F: { t: function (ts) { var d = new Date(ts), h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' ص' : ' م'); }, d: function (ts) { var d = new Date(ts); return d.getDate() + '/' + (d.getMonth() + 1); }, n: function (x) { return Math.round(x).toLocaleString('en'); }, dur: function (min) { min = Math.round(min); return min < 60 ? min + ' دقيقة' : min < 1440 ? Math.round(min / 60) + ' ساعة' : Math.round(min / 1440) + ' يوم'; }, ago: function (ts) { var m = (Date.now() - ts) / 6e4; return m < 60 ? 'قبل ' + Math.round(m) + ' دقيقة' : m < 1440 ? 'قبل ' + Math.round(m / 60) + ' ساعة' : 'قبل ' + Math.round(m / 1440) + ' يوم'; } },
+    S: S };
+})();
+</script>
+<script>/* One-colour line icons (Lucide style, ISC). ic(name, size) -> svg string */
+window.ICONS = {
+  drop: '<path d="M12 2.7 6.3 9a7.5 7.5 0 1 0 11.4 0z"/>',
+  bug: '<rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 20v-9M8 13H4M16 13h4M8 9 5 6M16 9l3-3M8 17l-3 3M16 17l3 3M10 6V4.5M14 6V4.5"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/>',
+  flask: '<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  baby: '<circle cx="12" cy="8" r="5"/><path d="M10 8h.01M14 8h.01M10.5 10.5a2 2 0 0 0 3 0M7 21v-2a5 5 0 0 1 10 0v2"/>',
+  paw: '<circle cx="11" cy="4.5" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8.5" r="2"/><path d="M8.5 13.5C9.6 11 14.4 11 15.5 13.5c1 2.4 3.5 3.7 2 6-1.3 2-4 .5-5.5.5s-4.2 1.5-5.5-.5c-1.5-2.3 1-3.6 2-6z"/>',
+  station: '<rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V6h10v2M9 18v-4h6v4"/>',
+  now: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  lift: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M12 2.5v19M8 9l-1.5 2h3zM16 15l-1.5-2h3z"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/>',
+  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  map: '<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  route: '<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v.01"/>',
+  arrow: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  id: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9h3M15 13h3"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  bed: '<path d="M2 20V8M2 16h20v4M22 16v-4a3 3 0 0 0-3-3h-8v7"/><circle cx="7" cy="12" r="2"/>',
+  star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+  refund: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.2-5 3.6 0 1 1 1.8 2.5 1.8s2.5-.6 2.5-1.5"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>'
+};
+window.ic = function (n, s) { return '<svg class="ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (window.ICONS[n] || '') + '</svg>'; };
+
+/* حِمى · office app shell */
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var TID = window.TENANTS[Q.get('t')] ? Q.get('t') : 'sakina';
+  var T = window.TENANTS[TID]; window.__T = T;
+  var db = M.load(TID);
+  var F = M.F, S = M.S;
+  var root = document.documentElement.style;
+  root.setProperty('--brand', T.brand); root.setProperty('--acc', T.acc); root.setProperty('--paper', T.paper);
+  document.querySelector('meta[name=theme-color]').content = T.brand;
+
+  var NAV = [
+    ['now', 'الآن', 'now', 'تشغيل'], ['leads', 'الطلبات الواردة', 'msg', 'تشغيل'], ['jobs', 'زيارات اليوم', 'cal', 'تشغيل'], ['dispatch', 'التوزيع والخريطة', 'map', 'تشغيل'], ['tech', 'هاتف الفني', 'phone', 'تشغيل'], ['follow', 'المتابعة والضمان', 'shield', 'تشغيل'],
+    ['contracts', 'عقود المنشآت', 'building', 'منشآت'], ['comp', 'الامتثال والتفتيش', 'file', 'منشآت'],
+    ['stock', 'المواد والمخزون', 'flask', 'موارد'], ['team', 'الفريق والشهادات', 'users', 'موارد'],
+    ['clients', 'العملاء', 'home', 'نمو'], ['results', 'النتائج', 'target', 'نمو'], ['money', 'المال', 'coins', 'نمو'],
+    ['outbox', 'الرسائل', 'send', 'النظام'], ['settings', 'الإعدادات', 'gear', 'النظام']
+  ];
+  var ROLES = {
+    owner: { n: 'المالك', v: null },
+    dispatch: { n: 'منسق العمليات', v: ['now', 'leads', 'jobs', 'dispatch', 'follow', 'outbox'] },
+    tech: { n: 'فني المكافحة', v: ['tech'] },
+    sales: { n: 'المبيعات والعقود', v: ['leads', 'contracts', 'comp', 'clients', 'outbox'] },
+    stores: { n: 'أمين المستودع', v: ['stock', 'team', 'comp'] },
+    accounts: { n: 'الحسابات', v: ['money', 'results', 'contracts'] }
+  };
+  var role = ROLES[Q.get('role')] ? Q.get('role') : (localStorage.getItem('kon-hima-role:' + TID) || 'owner');
+  function allowed(v) { var r = ROLES[role].v; return !r || r.indexOf(v) >= 0; }
+  function first() { var r = ROLES[role].v; return r ? r[0] : 'now'; }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
+  function save() { M.save(db); }
+
+  function badges() {
+    return {
+      leads: [db.leads.filter(function (l) { return l.status === 'new'; }).length, db.leads.some(function (l) { return l.status === 'new' && M.leadAge(l) > db.settings.leadSla; })],
+      follow: [M.callbacks(db).length + M.fuDue(db).length, M.callbacks(db).length > 0],
+      contracts: [db.contracts.filter(function (c) { return M.ctDays(c) <= 30 || c.balady !== 'ok'; }).length, true],
+      stock: [db.stock.filter(function (b) { return b.exp - Date.now() < 45 * M.DAY; }).length],
+      outbox: [db.outbox.filter(function (o) { return o.status === 'wait'; }).length]
+    };
+  }
+  function renderNav(cur) {
+    var b = badges(), h = '', g = '';
+    var logo = T.logo ? '<img src="' + T.logo + '" alt="">' : esc(T.short.slice(0, 1));
+    h += '<div class="brandrow"><span class="lg">' + logo + '</span><span><b>' + esc(T.name) + '</b><small>حِمى · نظام التشغيل</small></span></div>';
+    NAV.forEach(function (n) {
+      if (!allowed(n[0])) return;
+      if (n[3] !== g) { g = n[3]; h += '<div class="grp">' + g + '</div>'; }
+      var bd = b[n[0]] && b[n[0]][0] ? '<span class="bd' + (b[n[0]][1] ? ' r' : '') + '">' + b[n[0]][0] + '</span>' : '';
+      h += '<a href="#' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + '<span>' + n[1] + '</span>' + bd + '</a>';
+    });
+    h += '<div class="foot">بيانات تجريبية للعرض<br>من كُن · حِمى</div>';
+    $('#side').innerHTML = h;
+    // phone tabs
+    var tabs = (ROLES[role].v || ['now', 'leads', 'jobs', 'follow']).slice(0, 4), t = '';
+    tabs.forEach(function (id) { var n = NAV.filter(function (x) { return x[0] === id; })[0]; var bd = b[id] && b[id][0] ? '<span class="bd">' + b[id][0] + '</span>' : ''; t += '<a href="#' + id + '"' + (cur === id ? ' aria-current="page"' : '') + '>' + ic(n[2], 20) + n[1] + bd + '</a>'; });
+    t += '<button type="button" id="moreBtn">' + ic('more', 20) + 'المزيد</button>';
+    $('#tabs').innerHTML = t;
+    $('#moreBtn').onclick = function () {
+      var m = '<div class="sh"><h2>كل الأقسام</h2><button class="btn g s" data-close>' + ic('x') + '</button></div><div class="moregrid">';
+      NAV.forEach(function (n) { if (allowed(n[0])) m += '<a href="#' + n[0] + '" data-close>' + ic(n[2], 22) + n[1] + '</a>'; });
+      m += '</div><div class="sec"><label class="f">الدور<select class="inp" id="roleSel2">' + roleOpts() + '</select></label></div>';
+      sheet(m); $('#roleSel2').onchange = function () { setRole(this.value); };
+    };
+  }
+  function roleOpts() { var o = ''; for (var k in ROLES) o += '<option value="' + k + '"' + (k === role ? ' selected' : '') + '>' + ROLES[k].n + '</option>'; return o; }
+  function setRole(r) { role = r; localStorage.setItem('kon-hima-role:' + TID, r); closeSheet(); location.hash = first(); route(); toast('أنت الآن بدور ' + ROLES[r].n); }
+  function renderTop(title) {
+    $('#top').innerHTML = '<h1>' + esc(title) + '</h1><span class="sp"></span><span class="demo">بيانات تجريبية</span><button class="askb" id="askB" type="button" aria-label="اسأل النظام">' + ic('search', 16) + '<span>اسأل النظام عن أي شيء</span><kbd>⌘K</kbd></button><select class="rolesel" id="roleSel" aria-label="الدور">' + roleOpts() + '</select>';
+    $('#roleSel').onchange = function () { setRole(this.value); };
+    $('#askB').onclick = palette;
+  }
+
+  /* sheet */
+  var lastFocus = null;
+  function sheet(html, onOpen) {
+    lastFocus = document.activeElement;
+    $('#sheetIn').innerHTML = html; $('#sheet').hidden = false; $('#scrim').hidden = false;
+    $$('[data-close]', $('#sheet')).forEach(function (b) { b.addEventListener('click', function () { setTimeout(closeSheet, 0); }); });
+    var f = $('#sheet button, #sheet input, #sheet select'); if (f) f.focus();
+    if (onOpen) onOpen($('#sheetIn'));
+  }
+  function closeSheet() { $('#sheet').hidden = true; $('#scrim').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('#scrim').onclick = closeSheet;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSheet(); var p = $('.palette'); if (p) p.remove(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); }
+  });
+
+  /* assistant palette */
+  function palette() {
+    if ($('.palette')) return;
+    var el = document.createElement('div'); el.className = 'palette'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'اسأل النظام');
+    el.innerHTML = '<input id="askI" placeholder="مثلا ما الشهادات التي تنتهي هذا الشهر" autocomplete="off"><div class="ans" id="askA" aria-live="polite"><span class="mute">النظام يجيب من بياناتك الحية مباشرة</span></div><div class="sug">' + ['الطلبات بلا رد', 'شكاوى الرجوع', 'زيارات اليوم', 'عقود بلدي', 'مواد تنتهي', 'الهامش'].map(function (s) { return '<button type="button">' + s + '</button>'; }).join('') + '</div>';
+    document.body.appendChild(el);
+    $('#scrim').hidden = false; $('#scrim').onclick = function () { el.remove(); closeSheet(); $('#scrim').onclick = closeSheet; };
+    var i = $('#askI'); i.focus();
+    function run(q) {
+      var a = M.ask(db, q);
+      $('#askA').innerHTML = esc(a.text) + (a.go ? ' <button class="btn s" id="askGo" type="button">افتح</button>' : '');
+      if (a.go) $('#askGo').onclick = function () { el.remove(); $('#scrim').hidden = true; location.hash = a.go[0]; };
+    }
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(i.value); });
+    $$('.sug button', el).forEach(function (b) { b.onclick = function () { i.value = b.textContent; run(b.textContent); }; });
+  }
+
+  /* router */
+  function route() {
+    var h = (location.hash || '').slice(1) || first();
+    if (!allowed(h)) h = first();
+    var n = NAV.filter(function (x) { return x[0] === h; })[0] || NAV[0];
+    renderNav(n[0]); renderTop(n[1]);
+    var v = $('#view'); v.classList.remove('vin'); void v.offsetWidth; v.classList.add('vin');
+    v.innerHTML = (V[n[0]] || V.now)();
+    if (V['on_' + n[0]]) V['on_' + n[0]](v);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  setInterval(function () { var h = (location.hash || '').slice(1) || first(); if ((h === 'now' || h === 'leads') && $('#sheet').hidden && !$('.palette')) { var y = window.scrollY; route(); window.scrollTo(0, y); } }, 30000);
+
+  window.A = { T: T, TID: TID, get db() { return db; }, set db(x) { db = x; }, esc: esc, $: $, $$: $$, toast: toast, save: save, sheet: sheet, closeSheet: closeSheet, route: route, role: function () { return role; } };
+  window.V = {};
+  window.addEventListener('DOMContentLoaded', route);
+})();
+
+/* حِمى · office views */
+(function () {
+  'use strict';
+  var V = window.V, F = M.F, S = M.S, esc = A.esc, $ = A.$, $$ = A.$$, DAY = M.DAY, H = M.H;
+  function db() { return A.db; }
+  function I() { return M.idx(db()); }
+  function P(p) { return S.pests[p]; }
+  function site(h) { return '../site/?t=' + A.TID + (h ? '#' + h : ''); }
+  function stg(st) { return S.stages[M.si(st)][1]; }
+  function stPill(j) { var i = M.si(j.stage); return i >= 4 ? '<span class="pill o">' + stg(j.stage) + '</span>' : i >= 2 ? '<span class="pill a">' + stg(j.stage) + '</span>' : '<span class="pill">' + stg(j.stage) + '</span>'; }
+  function peopleTags(pp) { var k = Object.keys(pp || {}).filter(function (x) { return pp[x]; }); return k.length ? k.map(function (x) { return '<span class="pill ' + (x === 'infant' || x === 'preg' || x === 'asthma' ? 'r' : 'b') + '">' + S.people[x] + '</span>'; }).join(' ') : '<span class="pill">لا حالات خاصة</span>'; }
+  function money(n) { return F.n(n) + ' ريال'; }
+  function cName(id) { var c = I().C[id]; return c ? c.name : id; }
+  function bindJobs(v) { $$('[data-job]', v).forEach(function (b) { b.onclick = function () { V.jobSheet(b.dataset.job); }; }); }
+  function jobLi(j, extra) { var c = I().C[j.client]; return '<button class="li" data-job="' + j.id + '"><span class="av">' + ic('bug', 16) + '</span><span class="m"><span class="t">' + esc(c.name) + ' · ' + P(j.pest).n + '</span><span class="s">' + F.t(j.at) + ' · ' + esc(c.dist) + ' · ' + esc(I().T[j.tech].name) + (j.discreet ? ' · زيارة بلا شعار' : '') + '</span></span><span class="e">' + (extra || stPill(j)) + '</span></button>'; }
+  function seg(name, opts, cur) { return '<div class="seg" data-seg="' + name + '">' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (String(o[0]) === String(cur)) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
+  function bars(ms, key, red) { var mx = Math.max.apply(null, ms.map(function (m) { return m[key]; })) || 1; return '<figure data-picture><div class="bars">' + ms.map(function (m) { return '<div style="height:' + Math.max(2, m[key] / mx * 100) + '%"><span>' + m[key] + '</span>' + (red ? '<i style="height:' + (m[key] ? m[red] / m[key] * 100 : 0) + '%"></i>' : '') + '</div>'; }).join('') + '</div><div class="barx">' + ms.map(function (m) { return '<span>' + m.m + '</span>'; }).join('') + '</div></figure>'; }
+
+  /* ---------------- الآن ---------------- */
+  V.now = function () {
+    var d = db(), ix = I(), gs = M.gaps(d), g0 = gs[0], h = '';
+    if (g0) {
+      h += '<section class="spot' + (g0.sev >= 3 ? ' urgent' : '') + '"><div class="w"><span class="tag">' + (g0.sev >= 3 ? '<span class="live"></span>' : '') + 'أهم ما يحتاجك الآن</span><h2>' + esc(g0.title) + '</h2><p class="lead">' + esc(g0.why) + '</p>';
+      if (g0.view === 'leads') {
+        var l = d.leads.filter(function (x) { return x.status === 'new'; }).sort(function (a, b) { return a.at - b.at; })[0];
+        h += '<div class="card" style="margin-top:14px;background:#fff"><div class="row" style="justify-content:space-between"><b>' + esc(l.name) + ' · ' + S.leadsrc[l.src] + '</b><span class="pill r">قبل ' + M.leadAge(l) + ' دقيقة</span></div><p style="margin-top:8px">«' + esc(l.msg) + '»</p></div>';
+        h += '<div class="script"><b>الرد المقترح خلال دقيقة</b>' + esc(reply(l)) + '</div><div class="row" style="margin-top:16px"><button class="btn p" data-lead="' + l.id + '">' + ic('send', 16) + 'رد واحجز</button><a class="btn" href="#leads">كل الطلبات</a></div>';
+      } else h += '<div class="row" style="margin-top:16px"><a class="btn p" href="#' + g0.view + '">' + esc(g0.fix) + '</a></div>';
+      h += '</div><div class="d"><h3>' + g0.items.length + ' عنصر</h3><div class="list">' + g0.items.slice(0, 5).map(function (x) { return '<div class="li"><span class="m"><span class="t">' + esc(x.id) + '</span><span class="s">' + esc(x.name) + '</span></span></div>'; }).join('') + '</div></div></section>';
+    }
+    var t = M.today(d), live = t.filter(function (j) { return j.stage === 'inside' || j.stage === 'onway'; }), left = t.filter(function (j) { return M.si(j.stage) < 2; }), m = M.metrics(d);
+    h += '<div class="grid g4 sec">';
+    h += '<a class="card kpi" href="#jobs" style="text-decoration:none"><span>زيارات اليوم</span><b>' + t.length + '</b><small>' + live.length + ' جارية الآن · ' + left.length + ' قادمة</small></a>';
+    h += '<a class="card kpi" href="#leads" style="text-decoration:none"><span>طلبات جديدة</span><b>' + d.leads.filter(function (l) { return l.status === 'new'; }).length + '</b><small>متوسط أول رد ' + Math.round(m.reply) + ' دقيقة</small></a>';
+    h += '<a class="card kpi" href="#follow" style="text-decoration:none"><span>نسبة الرجوع تحت الضمان</span><b>' + m.cbRate.toFixed(1) + '٪</b><small>آخر 90 يوما · الهدف أقل من 4٪</small></a>';
+    h += '<a class="card kpi" href="#contracts" style="text-decoration:none"><span>دخل العقود الشهري</span><b>' + F.n(m.mrr) + '</b><small>' + m.contracts + ' منشأة بعقد ساري</small></a>';
+    h += '</div>';
+    var sc = M.score(d);
+    h += '<div class="split sec"><section class="card"><div class="row" style="gap:18px"><div class="ring" style="--v:' + sc + '"><b>' + sc + '</b></div><div><h3>صحة الشركة اليوم</h3><p class="lead sm">تقيس ما قد يتحول إلى عميل يذهب لغيركم أو مخالفة عند التفتيش · كل فجوة تغلقها ترفع الرقم مباشرة</p></div></div><div style="margin-top:12px">';
+    gs.forEach(function (g) { h += '<div class="gap sev' + g.sev + '"><span class="n">' + g.items.length + '</span><div><h3 style="font-size:15px">' + esc(g.title) + '</h3><p>' + esc(g.why) + '</p></div><a class="btn s" href="#' + g.view + '">' + esc(g.act) + '</a></div>'; });
+    if (!gs.length) h += '<p class="empty">لا فجوات مفتوحة الآن</p>';
+    h += '</div></section><section class="card"><div class="row" style="justify-content:space-between"><h3>الآن في الميدان</h3><a class="sm" href="#dispatch">الخريطة</a></div><div class="list" style="margin-top:6px">';
+    d.techs.forEach(function (tc) { var cur = t.filter(function (j) { return j.tech === tc.id && (j.stage === 'inside' || j.stage === 'onway'); })[0], nx = t.filter(function (j) { return j.tech === tc.id && M.si(j.stage) < 2; })[0]; h += '<div class="techopt"><span class="av" style="background:' + tc.color + '22;color:' + tc.color + '">' + esc(tc.name.slice(0, 1)) + '</span><span class="m"><b>' + esc(tc.name) + '</b><small>' + (cur ? stg(cur.stage) + ' · ' + esc(ix.C[cur.client].name) + ' · ' + P(cur.pest).n : nx ? 'القادمة ' + F.t(nx.at) + ' · ' + esc(ix.C[nx.client].dist) : 'متاح') + '</small></span>' + (cur && cur.late ? '<span class="pill a">متأخر ' + cur.late + ' د</span>' : cur ? '<span class="pill b">' + stg(cur.stage) + '</span>' : '<span class="pill o">متاح</span>') + '</div>'; });
+    h += '</div></section></div>';
+    // season card
+    var mo = new Date().getMonth() + 1, hot = Object.keys(S.pests).filter(function (k) { return P(k).peak.indexOf(mo) >= 0 && k !== 'pigeon'; });
+    h += '<section class="card sec"><h3>موسم هذا الشهر</h3><p class="lead sm">الطلب يرتفع على ' + hot.map(function (k) { return P(k).n; }).join(' و') + ' · جهز رسالة وقائية لعملاء العام الماضي قبل أن يبدأ الطلب عند غيركم</p><div class="row" style="margin-top:12px"><button class="btn s" id="seasonGo">' + ic('send', 14) + 'جهز رسالة الموسم</button><span class="sm mute">إجازة المدارس 8 إلى 16 يناير وقت معالجة المدارس · رمضان يبدأ نحو 8 فبراير وقت تجهيز المطاعم</span></div></section>';
+    return h;
+  };
+  V.on_now = function (v) {
+    $$('[data-lead]', v).forEach(function (b) { b.onclick = function () { V.leadSheet(b.dataset.lead); }; });
+    var s = $('#seasonGo', v); if (s) s.onclick = function () { var d = db(), n = d.clients.filter(function (c) { return c.kind === 'home'; }).length; d.outbox.unshift({ id: 'O' + Date.now(), to: 'all', kind: 'season', text: 'موسم الحشرات يبدأ هذا الشهر · زيارة وقائية لبيتكم بموعد تختارونه ومواد آمنة للأطفال', at: Date.now(), status: 'wait', n: n }); A.save(); A.toast('رسالة الموسم جاهزة لـ ' + n + ' عميل في الرسائل'); };
+  };
+
+  function reply(l) {
+    var p = P(l.pest), pr = M.price(l.pest, l.size);
+    if (l.b2b) return 'أهلا ' + l.name + ' · نرتب لكم زيارة فحص مجانية للموقع خلال 48 ساعة ونرسل عرض عقد جاهز للتوثيق في بلدي مع خطة الزيارات والتقارير';
+    return 'أهلا ' + l.name + ' · ' + p.n + ' مشكلة لها حل واضح · نفحص أولا ثم نعالج بمواد مسجلة' + (p.discreet ? ' والزيارة بسيارة بلا شعار إذا رغبتم' : '') + ' · السعر للـ' + S.sizes.filter(function (s) { return s[0] === l.size; })[0][1] + ' من ' + pr + ' ريال ويشمل ' + (p.visits > 1 ? p.visits + ' زيارات' : 'الزيارة') + ' وضمان ' + p.g + ' يوما · أقرب موعد اليوم ' + F.t(Date.now() + 3 * H) + ' هل يناسبكم';
+  }
+
+  /* ---------------- الطلبات ---------------- */
+  var lf = 'new';
+  V.leads = function () {
+    var d = db(), ls = d.leads.filter(function (l) { return lf === 'all' || l.status === lf; }).sort(function (a, b) { return a.at - b.at; });
+    var h = '<p class="lead">كل طلب من واتساب والموقع والاتصال وخرائط قوقل في مكان واحد · الرد الأول يكتبه النظام من نوع الآفة وحجم البيت وأقرب موعد · أنت تراجع وترسل</p>';
+    h += '<div class="tools">' + seg('lf', [['new', 'جديدة'], ['quoted', 'أرسلنا السعر'], ['booked', 'حجزت'], ['lost', 'ذهبت'], ['all', 'الكل']], lf) + '<button class="btn s" id="newLead">' + ic('plus', 14) + 'طلب يدوي</button></div><div class="card"><div class="list">';
+    ls.forEach(function (l) { var a = M.leadAge(l), late = l.status === 'new' && a > d.settings.leadSla; h += '<button class="li" data-lead="' + l.id + '"><span class="av">' + ic(l.b2b ? 'building' : 'msg', 16) + '</span><span class="m"><span class="t">' + esc(l.name) + ' · ' + P(l.pest).n + (l.b2b ? ' · منشأة' : '') + '</span><span class="s">«' + esc(l.msg) + '»</span></span><span class="e">' + (late ? '<span class="pill r">' + a + ' دقيقة</span>' : l.status === 'new' ? '<span class="pill a">' + a + ' دقيقة</span>' : '<span class="pill">' + { quoted: 'أرسلنا السعر', booked: 'حجزت', lost: 'ذهبت' }[l.status] + '</span>') + '<br><small class="faint">' + S.leadsrc[l.src] + '</small></span></button>'; });
+    if (!ls.length) h += '<p class="empty">لا طلبات هنا</p>';
+    h += '</div></div><div class="grid g3 sec"><div class="card"><h3>لماذا 15 دقيقة</h3><p class="sm mute">في قراءة كُن لـ 284 شركة مكافحة في خمس مدن 8٪ فقط تتيح حجزا إلكترونيا · العميل يكتب لعدة شركات ويحجز مع أول من يرد بسعر واضح وموعد</p></div><div class="card"><h3>ما الذي يطمئن العميل</h3><p class="sm mute">اسم الآفة بلغة بسيطة · أنها ليست ذنبه · أن المادة آمنة لمن في بيته · متى يرجع لغرفته · وكم زيارة يشمل السعر</p></div><div class="card"><h3>طلبات المنشآت</h3><p class="sm mute">لا تسعرها في الرسالة · اعرض فحصا مجانيا للموقع وعقدا جاهزا للتوثيق في بلدي مع التقارير</p></div></div>';
+    return h;
+  };
+  V.on_leads = function (v) {
+    $$('[data-seg=lf] button', v).forEach(function (b) { b.onclick = function () { lf = b.dataset.v; A.route(); }; });
+    $$('[data-lead]', v).forEach(function (b) { b.onclick = function () { V.leadSheet(b.dataset.lead); }; });
+    $('#newLead', v).onclick = function () { var d = db(); d.leads.push({ id: 'L' + Date.now().toString().slice(-4), name: 'عميل جديد', phone: '05', pest: 'roach', src: 'call', at: Date.now(), status: 'new', msg: 'اتصال هاتفي', size: 'apt', dist: A.T.dist[0] }); A.save(); A.route(); };
+  };
+  V.leadSheet = function (id) {
+    var d = db(), l = d.leads.filter(function (x) { return x.id === id; })[0]; if (!l) return;
+    var h = '<div class="sh"><div><h2>' + esc(l.name) + '</h2><p class="mute sm">' + S.leadsrc[l.src] + ' · ' + F.ago(l.at) + ' · ' + esc(l.dist) + '</p></div><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div>';
+    h += '<div class="card">«' + esc(l.msg) + '»</div><div class="grid g2" style="margin-top:12px"><label class="f">الآفة<select class="inp" id="lp">' + Object.keys(S.pests).map(function (k) { return '<option value="' + k + '"' + (k === l.pest ? ' selected' : '') + '>' + P(k).n + '</option>'; }).join('') + '</select></label><label class="f">المكان<select class="inp" id="ls">' + S.sizes.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === l.size ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label></div>';
+    h += '<label class="f" style="margin-top:12px">الرد المقترح<textarea class="inp" id="lr" rows="5">' + esc(reply(l)) + '</textarea></label>';
+    h += '<div class="script"><b>إذا سأل عن الأمان</b>المواد مسجلة لدى هيئة الغذاء والدواء · نسأل قبل الزيارة عن الرضع والحوامل والقطط ونختار المادة على هذا الأساس · ونرسل لكم وقت الرجوع للغرف بالدقيقة</div>';
+    h += '<div class="row" style="margin-top:16px"><button class="btn p" id="lBook">' + ic('cal', 16) + 'أرسل واحجز ' + F.t(Date.now() + 3 * H) + '</button><button class="btn" id="lSend">' + ic('send', 16) + 'أرسل الرد فقط</button><button class="btn g" id="lLost">ذهب لغيرنا</button></div>';
+    A.sheet(h, function (el) {
+      $('#lp', el).onchange = function () { l.pest = this.value; $('#lr', el).value = reply(l); };
+      $('#ls', el).onchange = function () { l.size = this.value; $('#lr', el).value = reply(l); };
+      $('#lSend', el).onclick = function () { l.status = 'quoted'; d.outbox.unshift({ id: 'O' + Date.now(), to: l.name, kind: 'quote', text: $('#lr', el).value, at: Date.now(), status: 'sent' }); A.save(); A.closeSheet(); A.toast('أرسل الرد عبر واتساب'); A.route(); };
+      $('#lLost', el).onclick = function () { l.status = 'lost'; A.save(); A.closeSheet(); A.route(); };
+      $('#lBook', el).onclick = function () {
+        var c = { id: 'H' + (d.clients.length + 1), kind: 'home', name: l.name, phone: l.phone, dist: l.dist, size: l.size, people: {}, src: l.src, since: Date.now(), nps: null, x: 20 + Math.random() * 60, y: 20 + Math.random() * 60 };
+        d.clients.push(c); var best = bestTech(l.pest);
+        var j = { id: 'J' + (2000 + d.jobs.length), client: c.id, pest: l.pest, at: Date.now() + 3 * H, tech: best.id, stage: 'booked', price: M.price(l.pest, l.size), src: l.src, discreet: !!P(l.pest).discreet, findings: {}, used: [], onTime: true, late: 0, nps: null, callback: null, fu: null, report: false, asked: false, created: l.at, firstReply: M.leadAge(l) };
+        d.jobs.push(j); l.status = 'booked'; d.outbox.unshift({ id: 'O' + Date.now(), to: c.id, kind: 'prep', text: 'تم حجز زيارتكم ' + F.t(j.at) + ' مع ' + best.name + ' · دليل التجهيز: ' + P(l.pest).tonight[0], at: Date.now(), status: 'sent' });
+        A.save(); A.closeSheet(); A.toast('حجزت الزيارة مع ' + best.name + ' ووصل العميل دليل التجهيز'); location.hash = 'jobs';
+      };
+    });
+  };
+  function bestTech(pest) { var d = db(), t = M.today(d); return d.techs.slice().sort(function (a, b) { function sc(x) { return (x.skills.indexOf(pest) >= 0 ? 0 : 10) + t.filter(function (j) { return j.tech === x.id && M.si(j.stage) < 4; }).length; } return sc(a) - sc(b); })[0]; }
+
+  /* ---------------- زيارات اليوم ---------------- */
+  V.jobs = function () {
+    var d = db(), t = M.today(d), up = d.jobs.filter(function (j) { return j.at > Date.now() + 6 * H && M.si(j.stage) < 2 && !M.today(d).some(function (x) { return x === j; }); }).sort(function (a, b) { return a.at - b.at; }).slice(0, 12);
+    var h = '<p class="lead">كل زيارة تمر بسبع مراحل يراها العميل لحظة بلحظة على هاتفه · لا يتصل ليسأل أين الفني</p><div class="pipe sec" style="margin-top:14px">';
+    S.stages.slice(0, 5).forEach(function (s) { var js = t.filter(function (j) { return j.stage === s[0] || (s[0] === 'done' && (j.stage === 'follow' || j.stage === 'closed')); }); h += '<div class="col"><h4>' + s[1] + '<span>' + js.length + '</span></h4>' + js.map(function (j) { var c = I().C[j.client]; return '<button class="deal" style="width:100%;text-align:start" data-job="' + j.id + '"><b>' + esc(c.name) + '</b><span class="mute">' + F.t(j.at) + ' · ' + P(j.pest).n + '</span><span class="faint xs">' + esc(I().T[j.tech].name) + (Object.keys(c.people).length ? ' · ' + Object.keys(c.people).map(function (k) { return S.people[k]; })[0] : '') + '</span></button>'; }).join('') + '</div>'; });
+    h += '</div><div class="sec hd"><h3>الأيام القادمة</h3></div><div class="card"><div class="list">' + up.map(function (j) { return jobLi(j, '<span class="num sm">' + F.d(j.at) + '</span>'); }).join('') + '</div></div>';
+    return h;
+  };
+  V.on_jobs = bindJobs;
+  V.jobSheet = function (id) {
+    var d = db(), ix = I(), j = ix.J[id]; if (!j) return; var c = ix.C[j.client], p = P(j.pest), i = M.si(j.stage);
+    var h = '<div class="sh"><div><h2>' + esc(c.name) + '</h2><p class="mute sm">' + j.id + ' · ' + p.n + ' · ' + F.d(j.at) + ' ' + F.t(j.at) + ' · ' + esc(c.dist) + '</p></div><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div>';
+    h += '<div class="row">' + stPill(j) + (j.discreet ? '<span class="pill b">بلا شعار</span>' : '') + (j.contract ? '<span class="pill b">عقد ' + j.contract + '</span>' : '') + '</div><div style="margin-top:12px">' + peopleTags(c.people) + '</div>';
+    h += '<div class="tl" style="margin-top:16px">' + S.stages.map(function (s, k) { return '<div class="' + (k <= i ? 'on' : '') + '"><b>' + s[1] + '</b><br><span class="mute xs">' + s[2] + '</span></div>'; }).join('') + '</div>';
+    if (j.doneAt) {
+      h += '<div class="card" style="margin-top:16px"><h3>التقرير</h3><dl class="kv" style="margin-top:8px"><dt>الفني</dt><dd>' + esc(ix.T[j.tech].name) + ' · ' + ix.T[j.tech].cert + '</dd><dt>الرجوع للغرف</dt><dd>' + (j.reentry > j.doneAt ? F.t(j.reentry) : 'مباشرة') + '</dd><dt>المتابعة</dt><dd>' + (j.fu ? F.d(j.fu.due) + (j.fu.done ? ' · تمت' : '') : 'ضمن العقد') + '</dd><dt>الضمان حتى</dt><dd>' + F.d(j.doneAt + p.g * DAY) + '</dd></dl>';
+      h += '<table class="tbl" style="margin-top:10px"><tr><th>المنطقة</th><th>الشدة</th></tr>' + Object.keys(j.findings).map(function (z) { return '<tr><td>' + S.zones[z] + '</td><td>' + S.sev[j.findings[z]] + '</td></tr>'; }).join('') + '</table>';
+      h += '<table class="tbl" style="margin-top:10px"><tr><th>المادة</th><th>الكمية</th><th class="hm">التشغيلة</th></tr>' + j.used.map(function (u) { var pr = ix.P[u.p]; return '<tr><td>' + esc(pr.n) + '<br><span class="xs faint">' + pr.reg + '</span></td><td class="num">' + u.qty + ' ' + pr.unit + '</td><td class="hm num">' + u.batch + '</td></tr>'; }).join('') + '</table><a class="btn s" style="margin-top:12px" target="_blank" href="' + site('report=' + j.id) + '">' + ic('file', 14) + 'تقرير العميل</a></div>';
+    } else {
+      h += '<div class="card" style="margin-top:16px"><h3>المواد المناسبة لهذا البيت</h3>' + M.suggest(j.pest, c.people).map(function (s) { return '<div class="chk"><span class="m"><b>' + esc(s.p.n) + '</b><br><span class="xs mute">' + esc(s.why) + '</span></span>' + (s.ok ? '<span class="pill o">مناسب</span>' : '<span class="pill a">بشروط</span>') + '</div>'; }).join('') + '</div>';
+      h += '<label class="f" style="margin-top:12px">الفني<select class="inp" id="jT">' + d.techs.map(function (t) { return '<option value="' + t.id + '"' + (t.id === j.tech ? ' selected' : '') + '>' + esc(t.name) + (t.skills.indexOf(j.pest) >= 0 ? ' · متخصص' : '') + '</option>'; }).join('') + '</select></label>';
+      h += '<div class="row" style="margin-top:14px"><a class="btn p" href="' + site('track=' + j.id) + '" target="_blank">' + ic('route', 16) + 'صفحة التتبع للعميل</a><button class="btn" id="jAdv">' + ic('arrow', 16) + 'المرحلة التالية</button></div>';
+    }
+    A.sheet(h, function (el) {
+      var t = $('#jT', el); if (t) t.onchange = function () { j.tech = this.value; A.save(); A.toast('نقلت الزيارة إلى ' + ix.T[j.tech].name); };
+      var a = $('#jAdv', el); if (a) a.onclick = function () { if (j.stage === 'inside') { A.closeSheet(); localStorage.setItem('kon-hima-tech', j.tech); location.hash = 'tech'; return; } j.stage = S.stages[Math.min(M.si(j.stage) + 1, 3)][0]; A.save(); A.closeSheet(); V.jobSheet(j.id); A.toast('أبلغنا العميل: ' + stg(j.stage)); };
+    });
+  };
+
+  /* ---------------- التوزيع ---------------- */
+  V.dispatch = function () {
+    var d = db(), ix = I(), t = M.today(d), h = '<p class="lead">كل فني بمساره اليوم · الزيارة الجديدة تذهب للأقرب صاحب الخبرة في الآفة نفسها والأقل حملا</p><div class="split sec" style="margin-top:14px"><div class="mapw"><svg viewBox="0 0 100 80" role="img" aria-label="خريطة الزيارات">';
+    h += '<rect width="100" height="80" fill="#e6ece9"/><path d="M0 60 Q30 52 50 58 T100 50" stroke="#cfd9d5" stroke-width="5" fill="none"/><path d="M28 0 L34 80" stroke="#d6dfdb" stroke-width="2.4"/><path d="M0 30 L100 24" stroke="#d6dfdb" stroke-width="2"/><path d="M92 0 V80" stroke="#bcd3e0" stroke-width="8" opacity=".6"/>';
+    d.techs.forEach(function (tc) { var js = t.filter(function (j) { return j.tech === tc.id; }), pts = js.map(function (j) { var c = ix.C[j.client]; return (c.x) + ',' + (c.y * .8); }); if (pts.length > 1) h += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + tc.color + '" stroke-width=".6" stroke-dasharray="1.4 1"/>'; js.forEach(function (j) { var c = ix.C[j.client], dn = M.si(j.stage) >= 4; h += '<circle cx="' + c.x + '" cy="' + (c.y * .8) + '" r="' + (dn ? 1.3 : 1.9) + '" fill="' + (dn ? '#fff' : tc.color) + '" stroke="' + tc.color + '" stroke-width=".6"><title>' + esc(c.name) + ' ' + F.t(j.at) + '</title></circle>'; }); var cur = js.filter(function (j) { return j.stage === 'inside' || j.stage === 'onway'; })[0]; if (cur) { var cc = ix.C[cur.client]; h += '<g transform="translate(' + (cc.x + 2.4) + ',' + (cc.y * .8 - 2.4) + ')"><rect x="-1" y="-2.6" width="' + (tc.name.split(' ')[0].length * 1.9 + 2) + '" height="3.6" rx="1" fill="' + tc.color + '"/><text x="0" y="0" font-size="2.4" fill="#fff" font-family="IBM Plex Sans Arabic">' + esc(tc.name.split(' ')[0]) + '</text></g>'; } });
+    h += '</svg><div class="maplg"><span>● زيارة قادمة</span><span>○ انتهت</span></div></div><div class="kcol">';
+    var wait = t.filter(function (j) { return M.si(j.stage) < 2; });
+    wait.forEach(function (j) { var c = ix.C[j.client], tc = ix.T[j.tech], ok = tc.skills.indexOf(j.pest) >= 0; h += '<div class="kc' + (ok ? '' : ' ent') + '"><div class="hdr"><b>' + F.t(j.at) + ' · ' + esc(c.name) + '</b>' + stPill(j) + '</div><span class="sm mute">' + P(j.pest).n + ' · ' + esc(c.dist) + ' · ' + esc(tc.name) + (ok ? '' : ' · ليس متخصصا في هذه الآفة') + '</span><button class="btn s" data-job="' + j.id + '">افتح</button></div>'; });
+    h += '</div></div>';
+    return h;
+  };
+  V.on_dispatch = bindJobs;
+
+  /* ---------------- هاتف الفني ---------------- */
+  var tj = null, tz = {}, tu = {};
+  V.tech = function () {
+    var d = db(), ix = I(), tdy = M.today(d), tid = localStorage.getItem('kon-hima-tech'); if (!ix.T[tid]) { var tw = tdy.filter(function (j) { return j.stage === 'inside'; })[0] || tdy.filter(function (j) { return M.si(j.stage) < 3; })[0]; tid = tw ? tw.tech : 'T1'; }
+    var me = ix.T[tid], mine = M.today(d).filter(function (j) { return j.tech === tid; }), h = '<div class="techphone">';
+    h += '<div class="row" style="justify-content:space-between"><div><b>' + esc(me.name) + '</b><div class="xs mute">شهادة ' + me.cert + ' · ' + esc(me.plate) + '</div></div><select class="inp" id="techSel" aria-label="الفني">' + d.techs.map(function (t) { return '<option value="' + t.id + '"' + (t.id === tid ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select></div>';
+    var cur = tj && ix.J[tj] && ix.J[tj].tech === tid ? ix.J[tj] : mine.filter(function (j) { return j.stage === 'inside'; })[0] || mine.filter(function (j) { return j.stage === 'onway'; })[0];
+    if (cur && M.si(cur.stage) < 4) {
+      var c = ix.C[cur.client], p = P(cur.pest); tj = cur.id; if (!Object.keys(tz).length) tz = JSON.parse(JSON.stringify(cur.findings || {}));
+      h += '<div class="job ent" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>' + esc(c.name) + '</b><span class="pill b">' + p.n + '</span></div><div class="sm mute">' + esc(c.dist) + ' · ' + S.sizes.filter(function (s) { return s[0] === (c.size || 'villa'); })[0][1] + (cur.discreet ? ' · بلا شعار · لا تذكر الآفة عند الباب' : '') + '</div>';
+      h += '<div style="margin-top:10px">' + peopleTags(c.people) + '</div><div class="script"><b>قبل الدخول قل</b>السلام عليكم أنا ' + esc(me.name.split(' ')[0]) + ' من ' + esc(A.T.short) + ' · سأفحص أولا وأوريكم ما أجد قبل أي مادة' + (c.people.infant || c.people.preg ? ' · وبما أن في البيت ' + (c.people.infant ? 'رضيعا' : 'حاملا') + ' لن أرش داخل الغرف' : '') + ' · ' + p.method + '</div></div>';
+      h += '<div class="job"><h3>1 · الفحص بالمنطقة</h3><p class="xs mute">اضغط على المنطقة لتغيير الشدة</p><div class="moregrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">' + Object.keys(S.zones).map(function (z) { var v = tz[z] || 0; return '<button type="button" class="btn s" data-z="' + z + '" style="flex-direction:column;height:auto;padding:8px 4px;' + (v ? 'border-color:' + ['', '#d98f1f', '#c4572b', '#b42318'][v] + ';background:' + ['', '#fdf5e7', '#fbeee6', '#fdf0ee'][v] : '') + '">' + S.zones[z] + '<span class="xs">' + S.sev[v] + '</span></button>'; }).join('') + '</div></div>';
+      var sug = M.suggest(cur.pest, c.people);
+      h += '<div class="job"><h3>2 · المواد</h3><p class="xs mute">مرتبة حسب أمانها لمن في هذا البيت · التشغيلة تختار تلقائيا الأقرب انتهاء</p>' + sug.map(function (s) { var on = tu[s.p.id] != null; return '<div class="chk"><span class="m"><b>' + esc(s.p.n) + '</b><br><span class="xs ' + (s.ok ? 'mute' : '') + '" style="' + (s.ok ? '' : 'color:var(--amb)') + '">' + esc(s.why) + '</span></span><button type="button" class="btn s' + (on ? ' p' : '') + '" data-u="' + s.p.id + '">' + (on ? tu[s.p.id] + ' ' + s.p.unit : 'استخدم') + '</button></div>'; }).join('') + '</div>';
+      var re = M.reHours({ used: Object.keys(tu).map(function (k) { return { p: k }; }) }, c);
+      h += '<div class="job"><h3>3 · الرجوع للغرف</h3><p style="font-size:22px;font-weight:600;margin-top:6px">' + (re ? 'بعد ' + re + ' ساعة · ' + F.t(Date.now() + re * H) : 'مباشرة بدون إخلاء') + '</p><p class="xs mute">' + (re && (c.people.infant || c.people.preg || c.people.asthma) ? 'أضيفت ساعتان احتياطا لوجود حالة حساسة · ' : '') + 'يصل للعميل تنبيه عند الموعد</p></div>';
+      h += '<div class="job"><h3>4 · توقيع العميل</h3><canvas class="sig" id="sig" aria-label="مكان التوقيع"></canvas><button class="btn p bigbtn" id="tDone" style="margin-top:12px">' + ic('check', 18) + 'أنهِ الزيارة وأرسل التقرير</button></div>';
+    } else {
+      h += '<p class="lead" style="margin-top:14px">مسارك اليوم</p>';
+      mine.forEach(function (j) { var c = ix.C[j.client], dn = M.si(j.stage) >= 4; h += '<div class="job' + (dn ? '' : '') + '" style="opacity:' + (dn ? .6 : 1) + '"><div class="row" style="justify-content:space-between"><b>' + F.t(j.at) + ' · ' + esc(c.name) + '</b>' + stPill(j) + '</div><div class="sm mute">' + P(j.pest).n + ' · ' + esc(c.dist) + '</div><div style="margin-top:8px">' + peopleTags(c.people) + '</div>' + (dn ? '' : '<button class="btn ' + (j.stage === 'onway' ? 'p' : '') + ' bigbtn" style="margin-top:10px" data-start="' + j.id + '">' + (j.stage === 'onway' ? 'وصلت · ابدأ الفحص' : 'أنا في الطريق') + '</button>') + '</div>'; });
+      if (!mine.length) h += '<p class="empty">لا زيارات لك اليوم</p>';
+    }
+    return h + '</div>';
+  };
+  V.on_tech = function (v) {
+    var d = db(), ix = I();
+    $('#techSel', v).onchange = function () { localStorage.setItem('kon-hima-tech', this.value); tj = null; tz = {}; tu = {}; A.route(); };
+    $$('[data-start]', v).forEach(function (b) { b.onclick = function () { var j = ix.J[b.dataset.start]; j.stage = j.stage === 'onway' ? 'inside' : 'onway'; if (j.stage === 'inside') { tj = j.id; tz = {}; tu = {}; } A.save(); A.route(); A.toast(j.stage === 'onway' ? 'وصل العميل اسمك ورقم شهادتك ووقت الوصول' : 'بدأ الفحص'); }; });
+    $$('[data-z]', v).forEach(function (b) { b.onclick = function () { var z = b.dataset.z; tz[z] = ((tz[z] || 0) + 1) % 4; A.route(); }; });
+    $$('[data-u]', v).forEach(function (b) { b.onclick = function () { var id = b.dataset.u, p = ix.P[id]; if (tu[id] != null) delete tu[id]; else tu[id] = p.per; A.route(); }; });
+    var cv = $('#sig', v); if (cv) { var ctx = cv.getContext('2d'), dr = false; cv.width = cv.offsetWidth * 2; cv.height = 280; ctx.scale(2, 2); ctx.lineWidth = 2; ctx.lineCap = 'round'; function pt(e) { var r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return [t.clientX - r.left, t.clientY - r.top]; } cv.onpointerdown = function (e) { dr = true; var p = pt(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); cv.dataset.s = 1; }; cv.onpointermove = function (e) { if (!dr) return; var p = pt(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); }; cv.onpointerup = function () { dr = false; }; }
+    var dn = $('#tDone', v); if (dn) dn.onclick = function () {
+      var j = ix.J[tj], c = ix.C[j.client], p = P(j.pest);
+      if (!Object.keys(tz).some(function (z) { return tz[z]; })) { A.toast('سجل نتيجة الفحص لمنطقة واحدة على الأقل'); return; }
+      if (!Object.keys(tu).length) { A.toast('اختر المادة المستخدمة'); return; }
+      j.findings = tz; j.used = Object.keys(tu).map(function (k) { var b = d.stock.filter(function (x) { return x.p === k && x.qty > 0 && x.exp > Date.now(); }).sort(function (a, b2) { return a.exp - b2.exp; })[0]; if (b) b.qty = Math.max(0, b.qty - tu[k]); return { p: k, qty: tu[k], batch: b ? b.batch : '—' }; });
+      j.doneAt = Date.now(); j.reentry = j.doneAt + M.reHours(j, c) * H; j.stage = 'done'; j.sig = true; j.report = true; j.fu = j.contract ? null : { due: j.doneAt + p.fu * DAY, done: null };
+      d.outbox.unshift({ id: 'O' + Date.now(), to: c.id, kind: 'report', text: 'تقرير زيارتكم جاهز · الرجوع للغرف ' + (j.reentry > j.doneAt ? F.t(j.reentry) : 'مباشرة') + ' · زيارة المتابعة المجانية ' + (j.fu ? F.d(j.fu.due) : 'حسب العقد'), at: Date.now(), status: 'sent' });
+      tj = null; tz = {}; tu = {}; A.save(); A.toast('أرسل التقرير للعميل وخصمت المواد من المخزون'); A.route();
+    };
+  };
+
+  /* ---------------- المتابعة والضمان ---------------- */
+  V.follow = function () {
+    var d = db(), ix = I(), cb = M.callbacks(d), fu = M.fuDue(d), m = M.metrics(d);
+    var h = '<div class="grid g3"><div class="card kpi"><span>نجاح من الزيارة الأولى</span><b>' + m.firstFix.toFixed(1) + '٪</b><small>بلا رجوع خلال الضمان</small></div><div class="card kpi"><span>زيارات المتابعة المنفذة</span><b>' + Math.round(m.fuRate) + '٪</b><small>من الموعودة بعد العلاج</small></div><div class="card kpi"><span>شكاوى رجوع مفتوحة</span><b>' + cb.length + '</b><small>الرد خلال ' + d.settings.cbSla + ' ساعة</small></div></div>';
+    h += '<div class="sec hd"><h3>الآفة رجعت</h3></div><div class="card"><div class="list">' + (cb.length ? cb.map(function (j) { var c = ix.C[j.client]; return '<div class="li"><span class="av" style="background:var(--redbg);color:var(--red)">' + ic('alert', 16) + '</span><span class="m"><span class="t">' + esc(c.name) + ' · ' + P(j.pest).n + '</span><span class="s">«' + esc(j.callback.note) + '» · ' + F.ago(j.callback.at) + ' · عالجها ' + esc(ix.T[j.tech].name) + '</span></span><span class="e"><button class="btn s p" data-cb="' + j.id + '">زيارة مجانية</button></span></div>'; }).join('') : '<p class="empty">لا شكاوى مفتوحة</p>') + '</div></div>';
+    h += '<div class="script"><b>ما نقوله لمن يشتكي</b><ol><li>نشكركم أنكم أخبرتمونا أولا · هذا بالضبط سبب الضمان</li><li>بيض الصراصير والبق يفقس بعد العلاج أحيانا وهذا متوقع وليس فشلا</li><li>الفني يأتي خلال 24 ساعة بلا أي تكلفة ويوريكم مصدر الرجوع</li></ol></div>';
+    h += '<div class="sec hd"><h3>متابعات مستحقة</h3><span class="sm mute">' + fu.length + ' حتى الغد</span></div><div class="card"><div class="list">' + fu.slice(0, 14).map(function (j) { var c = ix.C[j.client], late = j.fu.due < Date.now() - d.settings.fuGrace * DAY; return '<div class="li"><span class="m"><span class="t">' + esc(c.name) + ' · ' + P(j.pest).n + '</span><span class="s">العلاج ' + F.d(j.doneAt) + ' · المتابعة ' + F.d(j.fu.due) + '</span></span><span class="e">' + (late ? '<span class="pill r">فات موعدها</span> ' : '') + '<button class="btn s" data-fu="' + j.id + '">تمت</button></span></div>'; }).join('') + '</div></div>';
+    return h;
+  };
+  V.on_follow = function (v) {
+    var d = db(), ix = I();
+    $$('[data-cb]', v).forEach(function (b) { b.onclick = function () { var j = ix.J[b.dataset.cb], c = ix.C[j.client]; j.callback.status = 'fixed'; d.jobs.push({ id: 'J' + (3000 + d.jobs.length), client: c.id, pest: j.pest, at: Date.now() + 20 * H, tech: j.tech, stage: 'booked', price: 0, src: 'ref', discreet: j.discreet, findings: {}, used: [], onTime: true, late: 0, nps: null, callback: null, fu: null, report: false, asked: false, created: Date.now(), firstReply: 3, warranty: j.id }); d.outbox.unshift({ id: 'O' + Date.now(), to: c.id, kind: 'warranty', text: 'نعتذر ونشكركم · زيارة مجانية غدا مع ' + ix.T[j.tech].name + ' وسيوضح لكم مصدر الرجوع', at: Date.now(), status: 'sent' }); A.save(); A.toast('جدولت زيارة الضمان وأبلغنا العميل'); A.route(); }; });
+    $$('[data-fu]', v).forEach(function (b) { b.onclick = function () { ix.J[b.dataset.fu].fu.done = Date.now(); A.save(); A.route(); }; });
+  };
+
+  /* ---------------- عقود المنشآت ---------------- */
+  V.contracts = function () {
+    var d = db(), ix = I(), h = '<p class="lead">عقود المطاعم والفنادق والمدارس والمستودعات · كل عقد موثق في بلدي وكل زيارة لها تقرير موقع يراه صاحب المنشأة والمفتش من رمز واحد</p><div class="card sec" style="margin-top:14px;overflow:auto"><table class="tbl"><tr><th>المنشأة</th><th class="hm">النوع</th><th>بلدي</th><th>ينتهي</th><th class="hm">الزيارة القادمة</th><th class="hm">شهريا</th></tr>';
+    d.contracts.slice().sort(function (a, b) { return M.ctDays(a) - M.ctDays(b); }).forEach(function (ct) { var c = ix.C[ct.client], dd = M.ctDays(ct); h += '<tr class="cl" data-ct="' + ct.id + '"><td><b>' + esc(c.name) + '</b><br><span class="xs faint">' + ct.id + '</span></td><td class="hm">' + S.ctypes[ct.ctype].n + '</td><td>' + (ct.balady === 'ok' ? '<span class="pill o">موثق</span>' : ct.balady === 'pending' ? '<span class="pill a">بانتظار</span>' : '<span class="pill r">غير موثق</span>') + '</td><td>' + (dd <= 30 ? '<span class="pill ' + (dd <= 14 ? 'r' : 'a') + '">' + dd + ' يوما</span>' : '<span class="num sm">' + F.d(ct.end) + '</span>') + '</td><td class="hm num">' + F.d(ct.next) + '</td><td class="hm num">' + F.n(ct.monthly) + '</td></tr>'; });
+    h += '</table></div><div class="grid g3 sec"><div class="card"><h3>التجديد قبل 45 يوما</h3><p class="sm mute">يرسل النظام لصاحب المنشأة ملخص سنته: الزيارات والمحطات النشطة وما تغير · التجديد يصبح قرارا سهلا</p></div><div class="card"><h3>رمز المفتش</h3><p class="sm mute">ملصق في المطبخ أو الاستقبال يفتح بطاقة الامتثال: العقد ساري · آخر زيارة · المواد المسجلة · بدون اتصال بالمدير</p></div><div class="card"><h3>محطات مرقمة</h3><p class="sm mute">كل محطة قوارض لها رقم ونشاطها الشهري · يعرف المدقق أين المشكلة ومتى بدأت</p></div></div>';
+    return h;
+  };
+  V.on_contracts = function (v) { $$('[data-ct]', v).forEach(function (b) { b.onclick = function () { V.ctSheet(b.dataset.ct); }; }); };
+  V.ctSheet = function (id) {
+    var d = db(), ix = I(), ct = ix.K[id], c = ix.C[ct.client], vis = d.jobs.filter(function (j) { return j.contract === ct.id; }).sort(function (a, b) { return b.at - a.at; });
+    var h = '<div class="sh"><div><h2>' + esc(c.name) + '</h2><p class="mute sm">' + ct.id + ' · ' + S.ctypes[ct.ctype].n + ' · ' + esc(c.dist) + ' · ' + esc(c.contact) + '</p></div><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div>';
+    h += '<dl class="kv"><dt>المدة</dt><dd>' + F.d(ct.start) + ' إلى ' + F.d(ct.end) + ' · باقي ' + M.ctDays(ct) + ' يوما</dd><dt>الزيارات</dt><dd>' + ct.per + ' في السنة · نفذ ' + vis.length + '</dd><dt>بلدي</dt><dd>' + { ok: 'موثق', pending: 'رفع وبانتظار الاعتماد', none: 'غير موثق' }[ct.balady] + '</dd><dt>شهريا</dt><dd>' + money(ct.monthly) + '</dd><dt>المحطات</dt><dd>' + ct.stations.length + ' محطة مرقمة</dd></dl>';
+    h += '<h3 style="margin-top:18px">نشاط المحطات آخر 6 أشهر</h3><div style="display:grid;grid-template-columns:80px repeat(6,1fr);gap:3px;margin-top:8px;font-size:11.5px">' + ct.stations.slice(0, 12).map(function (s) { return '<span class="mute">' + s.id + ' ' + esc(s.zone) + '</span>' + s.act.map(function (a) { return '<span style="height:18px;border-radius:3px;background:' + ['#ecebe6', '#f3d9a8', '#e8a46a', '#c4572b'][a] + '"></span>'; }).join(''); }).join('') + '</div>';
+    h += '<h3 style="margin-top:18px">آخر الزيارات</h3><div class="list">' + vis.slice(0, 5).map(function (j) { return '<div class="li"><span class="m"><span class="t">' + F.d(j.at) + ' · ' + P(j.pest).n + '</span><span class="s">' + esc(ix.T[j.tech].name) + '</span></span><span class="e">' + (j.report ? '<span class="pill o">تقرير موقع</span>' : '<span class="pill r">بلا تقرير</span>') + '</span></div>'; }).join('') + '</div>';
+    h += '<div class="row" style="margin-top:16px">' + (ct.balady !== 'ok' ? '<button class="btn p" id="ctB">' + ic('shield', 16) + 'ارفع للتوثيق في بلدي</button>' : '') + (M.ctDays(ct) <= 45 ? '<button class="btn p" id="ctR">' + ic('refund', 16) + 'أرسل ملخص السنة وعرض التجديد</button>' : '') + '<a class="btn" target="_blank" href="' + site('qr=' + ct.id) + '">' + ic('qr', 16) + 'بطاقة المفتش</a><a class="btn" target="_blank" href="' + site('portal=' + ct.id) + '">' + ic('building', 16) + 'بوابة المنشأة</a></div>';
+    A.sheet(h, function (el) {
+      var b = $('#ctB', el); if (b) b.onclick = function () { ct.balady = 'pending'; A.save(); A.closeSheet(); A.toast('جهز ملف العقد PDF ورفع للاعتماد · يستغرق عادة 1 إلى 3 أيام عمل'); A.route(); };
+      var r = $('#ctR', el); if (r) r.onclick = function () { d.outbox.unshift({ id: 'O' + Date.now(), to: c.id, kind: 'renew', text: 'سنتكم معنا: ' + vis.length + ' زيارة بتقارير موقعة · ' + ct.stations.filter(function (s) { return s.act.some(Boolean); }).length + ' محطة سجلت نشاطا وعولجت · عرض التجديد مرفق', at: Date.now(), status: 'sent' }); A.save(); A.closeSheet(); A.toast('أرسل ملخص السنة وعرض التجديد'); };
+    });
+  };
+
+  /* ---------------- الامتثال ---------------- */
+  V.comp = function () {
+    var d = db(), now = Date.now(), noRep = d.jobs.filter(function (j) { return j.contract && j.doneAt && !j.report; });
+    var items = [
+      ['المبيدات المستخدمة مسجلة لدى هيئة الغذاء والدواء', S.products.filter(function (p) { return /SFDA/.test(p.reg); }).length + ' مادة كيميائية كل واحدة برقم تسجيلها في التقرير', true],
+      ['عقود المنشآت موثقة في بلدي', d.contracts.filter(function (c) { return c.balady === 'ok'; }).length + ' من ' + d.contracts.length, d.contracts.every(function (c) { return c.balady === 'ok'; })],
+      ['تقرير موقع بعد كل زيارة منشأة', noRep.length ? noRep.length + ' زيارة بلا تقرير موقع' : 'كل الزيارات موقعة', !noRep.length],
+      ['شهادات الفنيين سارية', d.techs.filter(function (t) { return t.certExp > now + 30 * DAY; }).length + ' من ' + d.techs.length, d.techs.every(function (t) { return t.certExp > now + 30 * DAY; })],
+      ['لا مادة منتهية في المستودع', d.stock.filter(function (b) { return b.exp < now; }).length + ' منتهية · ' + d.stock.filter(function (b) { return b.exp - now < 45 * DAY; }).length + ' تنتهي قريبا', !d.stock.some(function (b) { return b.exp - now < 45 * DAY; })],
+      ['سجل كل تشغيلة في كل زيارة', 'كل مادة في التقرير مربوطة بتشغيلتها · يمكن تتبع أي تشغيلة إلى كل بيت استخدمت فيه', true]
+    ];
+    var h = '<p class="lead">ما يطلبه المفتش وما يطمئن المنشأة · جاهز في أي لحظة بدون بحث في الأوراق</p><div class="card sec" style="margin-top:14px">' + items.map(function (x) { return '<div class="chk"><span class="m"><b>' + x[0] + '</b><br><span class="xs mute">' + esc(x[1]) + '</span></span>' + (x[2] ? '<span class="pill o">جاهز</span>' : '<span class="pill r">يحتاج إجراء</span>') + '</div>'; }).join('') + '</div>';
+    h += '<div class="card sec"><h3>مراجع للتأكد من النص الحالي</h3><ul class="sm mute" style="margin-top:8px;padding-inline-start:18px"><li>' + S.rules.sfda + '</li><li>' + S.rules.balady + '</li><li>' + S.rules.report + '</li></ul><p class="xs faint" style="margin-top:8px">من مصادر عامة وملخصات مزودين · راجع النص الرسمي مع البلدية وهيئة الغذاء والدواء قبل الاعتماد</p></div>';
+    return h;
+  };
+
+  /* ---------------- المخزون ---------------- */
+  V.stock = function () {
+    var d = db(), ix = I(), now = Date.now(), h = '<p class="lead">كل مادة بتشغيلتها وتاريخ انتهائها · تخصم تلقائيا من هاتف الفني عند كل زيارة · وتعرف تكلفة المواد لكل آفة</p><div class="card sec" style="margin-top:14px;overflow:auto"><table class="tbl"><tr><th>المادة</th><th class="hm">النوع</th><th>التشغيلة</th><th>الكمية</th><th>تنتهي</th><th class="hm">التسجيل</th></tr>';
+    d.stock.slice().sort(function (a, b) { return a.exp - b.exp; }).forEach(function (b) { var p = ix.P[b.p], dd = Math.ceil((b.exp - now) / DAY), low = M.stockOf(d, b.p) < b.min; h += '<tr><td>' + esc(p.n) + '</td><td class="hm">' + S.ptype[p.t] + '</td><td class="num">' + b.batch + '</td><td class="num">' + F.n(b.qty) + ' ' + p.unit + (low ? ' <span class="pill a">اطلب</span>' : '') + '</td><td>' + (dd < 45 ? '<span class="pill ' + (dd < 20 ? 'r' : 'a') + '">' + dd + ' يوما</span>' : '<span class="num sm">' + F.d(b.exp) + '</span>') + '</td><td class="hm xs">' + p.reg + '</td></tr>'; });
+    h += '</table></div><div class="sec hd"><h3>تكلفة المواد لكل آفة</h3></div><div class="card"><table class="tbl"><tr><th>الآفة</th><th>زيارات</th><th>متوسط تكلفة الزيارة</th><th class="hm">نسبة الرجوع</th></tr>';
+    var mx = M.pestMix(d); Object.keys(mx).sort(function (a, b) { return mx[b].n - mx[a].n; }).forEach(function (k) { var x = mx[k]; h += '<tr><td>' + P(k).n + '</td><td class="num">' + x.n + '</td><td class="num">' + Math.round(x.cost / x.n) + ' ريال</td><td class="hm num">' + (x.cb / x.n * 100).toFixed(1) + '٪</td></tr>'; });
+    return h + '</table></div>';
+  };
+
+  /* ---------------- الفريق ---------------- */
+  V.team = function () {
+    var d = db(), now = Date.now(), h = '<div class="grid g3">';
+    d.techs.forEach(function (t) { var js = d.jobs.filter(function (j) { return j.tech === t.id && j.doneAt && j.doneAt > now - 90 * DAY && !j.contract; }), cb = js.filter(function (j) { return j.callback; }).length, ot = d.jobs.filter(function (j) { return j.tech === t.id && j.doneAt; }), on = ot.filter(function (j) { return j.onTime; }).length / (ot.length || 1) * 100, dd = Math.ceil((t.certExp - now) / DAY); h += '<div class="card"><div class="row"><span class="av" style="background:' + t.color + '22;color:' + t.color + '">' + esc(t.name.slice(0, 1)) + '</span><div><b>' + esc(t.name) + '</b><div class="xs mute">' + t.cert + ' · ' + esc(t.area) + '</div></div></div><dl class="kv" style="margin-top:12px"><dt>التخصص</dt><dd>' + t.skills.map(function (s) { return P(s).n; }).join(' · ') + '</dd><dt>زيارات 90 يوما</dt><dd>' + js.length + '</dd><dt>نسبة الرجوع</dt><dd>' + (cb / (js.length || 1) * 100).toFixed(1) + '٪</dd><dt>في الموعد</dt><dd>' + Math.round(on) + '٪</dd><dt>التقييم</dt><dd>' + t.rating + '</dd><dt>الشهادة</dt><dd>' + (dd < 30 ? '<span class="pill r">تنتهي بعد ' + dd + ' يوما</span>' : 'سارية حتى ' + F.d(t.certExp)) + '</dd></dl></div>'; });
+    h += '</div><div class="script sec"><b>لماذا نقيس الرجوع لكل فني</b>الفني الذي يرجع عملاؤه أقل يعرف أين يختبئ البيض · نجعل طريقته درسا للفريق كل أسبوع بدل أن نلوم من يرجع عملاؤه</div>';
+    return h;
+  };
+
+  /* ---------------- العملاء ---------------- */
+  V.clients = function () {
+    var d = db(), ix = I(), now = Date.now(), homes = d.clients.filter(function (c) { return c.kind === 'home'; });
+    var due = homes.filter(function (c) { var last = d.jobs.filter(function (j) { return j.client === c.id && j.doneAt; }).pop(); return last && now - last.doneAt > 75 * DAY; });
+    var h = '<div class="grid g3"><div class="card kpi"><span>بيوت</span><b>' + homes.length + '</b><small>' + homes.filter(function (c) { return c.people.infant || c.people.preg; }).length + ' فيها رضيع أو حامل</small></div><div class="card kpi"><span>منشآت</span><b>' + d.clients.filter(function (c) { return c.kind === 'fac'; }).length + '</b><small>بعقود سنوية</small></div><div class="card kpi"><span>حان وقت الزيارة الوقائية</span><b>' + due.length + '</b><small>آخر علاج قبل أكثر من 75 يوما</small></div></div>';
+    h += '<div class="sec hd"><h3>جاهزون لزيارة وقائية</h3><button class="btn s p" id="prev">' + ic('send', 14) + 'أرسل لهم عرضا لطيفا</button></div><div class="card"><div class="list">' + due.slice(0, 12).map(function (c) { var last = d.jobs.filter(function (j) { return j.client === c.id && j.doneAt; }).pop(); return '<div class="li"><span class="m"><span class="t">' + esc(c.name) + '</span><span class="s">' + esc(c.dist) + ' · آخر علاج ' + P(last.pest).n + ' ' + F.ago(last.doneAt) + '</span></span><span class="e">' + peopleTags(c.people) + '</span></div>'; }).join('') + '</div></div>';
+    h += '<div class="script"><b>لماذا الوقاية وليس الإعلان</b>العميل الذي جربكم لا يحتاج إقناعا · يحتاج تذكيرا قبل الموسم بلغة اهتمام لا لغة بيع: «قبل الصيف نمر ونطمئن على بيتكم»</div>';
+    return h;
+  };
+  V.on_clients = function (v) { $('#prev', v).onclick = function () { A.toast('جهزت الرسائل في الرسائل للمراجعة قبل الإرسال'); db().outbox.unshift({ id: 'O' + Date.now(), to: 'prev', kind: 'season', text: 'قبل الصيف نمر ونطمئن على بيتكم · زيارة فحص ووقاية بموعد يناسبكم', at: Date.now(), status: 'wait' }); A.save(); }; };
+
+  /* ---------------- النتائج ---------------- */
+  V.results = function () {
+    var d = db(), m = M.metrics(d), ms = M.months(d);
+    var h = '<div class="grid g4"><div class="card kpi"><span>صافي رضا العملاء</span><b>' + m.nps + '</b><small>من ' + m.npsN + ' رأي حقيقي بعد الزيارة</small></div><div class="card kpi"><span>في الموعد</span><b>' + Math.round(m.onTime) + '٪</b><small>وصول خلال نافذة الموعد</small></div><div class="card kpi"><span>أول رد</span><b>' + Math.round(m.reply) + ' د</b><small>من وصول الطلب</small></div><div class="card kpi"><span>طلبنا الرأي</span><b>' + Math.round(m.askedP) + '٪</b><small>من الزيارات المكتملة</small></div></div>';
+    h += '<section class="card sec"><h3>الزيارات شهريا والرجوع بالأحمر</h3>' + bars(ms, 'n', 'cb') + '</section>';
+    h += '<div class="grid g2 sec"><div class="card"><h3>متى نطلب الرأي</h3><p class="sm mute">بعد زيارة المتابعة وليس بعد العلاج · حين يرى العميل أن البيت بقي نظيفا يكتب رأيا صادقا ومفصلا وهذا ما يتصدر خرائط قوقل</p><button class="btn s p" style="margin-top:12px" id="askAll">' + ic('star', 14) + 'اطلب الرأي ممن أنهوا المتابعة</button></div><div class="card"><h3>الرأي السلبي</h3><p class="sm mute">يصل للمالك أولا داخل النظام قبل أن يكتب في أي مكان · نتصل خلال ساعة ونعرض زيارة الضمان</p></div></div>';
+    return h;
+  };
+  V.on_results = function (v) { $('#askAll', v).onclick = function () { var n = 0; db().jobs.forEach(function (j) { if (j.stage === 'closed' && !j.asked && !j.contract && !j.callback) { j.asked = true; n++; } }); A.save(); A.toast('أرسل طلب الرأي إلى ' + n + ' عميل'); A.route(); }; };
+
+  /* ---------------- المال ---------------- */
+  V.money = function () {
+    var d = db(), m = M.metrics(d), mx = M.pestMix(d);
+    var h = '<div class="grid g4"><div class="card kpi"><span>دخل 30 يوما</span><b>' + F.n(m.rev30) + '</b><small>بيوت وعقود</small></div><div class="card kpi"><span>دخل العقود الشهري المتكرر</span><b>' + F.n(m.mrr) + '</b><small>' + Math.round(m.mrr / (m.rev30 || 1) * 100) + '٪ من الدخل</small></div><div class="card kpi"><span>تكلفة الزيارة</span><b>' + Math.round(m.perVisit) + '</b><small>مواد ووقت ووقود</small></div><div class="card kpi"><span>هامش المواد والتشغيل</span><b>' + Math.round(m.margin) + '٪</b><small>قبل الرواتب والإيجار</small></div></div>';
+    h += '<div class="card sec"><h3>أين يأتي الربح</h3><table class="tbl" style="margin-top:8px"><tr><th>الآفة</th><th>دخل</th><th class="hm">تكلفة</th><th>هامش</th></tr>' + Object.keys(mx).sort(function (a, b) { return mx[b].rev - mx[a].rev; }).map(function (k) { var x = mx[k]; return '<tr><td>' + P(k).n + '</td><td class="num">' + F.n(x.rev) + '</td><td class="hm num">' + F.n(x.cost) + '</td><td class="num">' + (x.rev ? Math.round((x.rev - x.cost) / x.rev * 100) : 0) + '٪</td></tr>'; }).join('') + '</table></div>';
+    h += '<div class="script"><b>قراءة النظام</b>كل نقطة تخفضها في نسبة الرجوع توفر زيارة مجانية · وكل عقد منشأة دخل ثابت يغطي أشهر الشتاء الهادئة · العقد أهم من الإعلان</div>';
+    return h;
+  };
+
+  /* ---------------- الرسائل ---------------- */
+  V.outbox = function () {
+    var d = db(), K = { prep: 'دليل التجهيز', reentry: 'موعد الرجوع', report: 'التقرير', quote: 'رد على طلب', warranty: 'الضمان', season: 'رسالة الموسم', renew: 'التجديد' };
+    return '<p class="lead">كل رسالة تخرج باسم الشركة عبر واتساب · المجدولة تنتظر موافقتك</p><div class="card sec" style="margin-top:14px"><div class="list">' + d.outbox.slice(0, 30).map(function (o) { return '<div class="li"><span class="av">' + ic('send', 15) + '</span><span class="m"><span class="t">' + (K[o.kind] || o.kind) + ' · ' + esc(o.to === 'all' || o.to === 'prev' ? 'قائمة عملاء' : cName(o.to)) + '</span><span class="s">' + esc(o.text) + '</span></span><span class="e">' + (o.status === 'wait' ? '<button class="btn s p" data-ok="' + o.id + '">أرسل</button>' : '<span class="pill o">أرسلت</span>') + '<br><small class="faint">' + F.ago(o.at) + '</small></span></div>'; }).join('') + '</div></div>';
+  };
+  V.on_outbox = function (v) { $$('[data-ok]', v).forEach(function (b) { b.onclick = function () { db().outbox.forEach(function (o) { if (o.id === b.dataset.ok) o.status = 'sent'; }); A.save(); A.route(); }; }); };
+
+  /* ---------------- الإعدادات ---------------- */
+  V.settings = function () {
+    var d = db();
+    return '<div class="card"><h3>حدود الخدمة</h3><div class="grid g3" style="margin-top:12px"><label class="f">أقصى وقت للرد على طلب جديد بالدقائق<input class="inp" type="number" id="sLs" value="' + d.settings.leadSla + '"></label><label class="f">الرد على شكوى الرجوع بالساعات<input class="inp" type="number" id="sCb" value="' + d.settings.cbSla + '"></label><label class="f">سماح زيارة المتابعة بالأيام<input class="inp" type="number" id="sFu" value="' + d.settings.fuGrace + '"></label></div><button class="btn p" id="sSave" style="margin-top:14px">احفظ</button></div><div class="card sec"><h3>البيانات التجريبية</h3><p class="sm mute">كل ما تراه بيانات للعرض محفوظة في متصفحك فقط</p><button class="btn d" id="sReset" style="margin-top:12px">ابدأ من جديد</button></div>';
+  };
+  V.on_settings = function (v) { var d = db(); $('#sSave', v).onclick = function () { d.settings.leadSla = +$('#sLs', v).value || 15; d.settings.cbSla = +$('#sCb', v).value || 24; d.settings.fuGrace = +$('#sFu', v).value || 2; A.save(); A.toast('حفظت'); }; $('#sReset', v).onclick = function () { A.db = M.reset(A.TID); A.toast('بدأت من جديد'); location.hash = 'now'; A.route(); }; };
+})();
+</script>
+</body>
+</html>
