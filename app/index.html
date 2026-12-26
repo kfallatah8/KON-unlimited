@@ -1,0 +1,3603 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3d3a">
+<title>مهد · نظام تشغيل الحضانة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#0f3d3a;--acc:#c08a3e;--paper:#f4f2ee;--card:#fff;--ink:#141c1b;--mute:#5d6866;--faint:#8b9492;--line:#e3e0da;--line2:#d2cec6;--red:#b42318;--redbg:#fdf0ee;--amb:#a15c07;--ambbg:#fdf5e7;--ok:#1f6f4a;--okbg:#ecf6f0;--r:12px;--pad:clamp(14px,2.4vw,28px);--e:cubic-bezier(.2,.7,.15,1)}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--paper)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.ic{flex:none;display:block}
+.num,.tab{font-variant-numeric:tabular-nums}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--brand);color:#fff;padding:18px 12px 24px;display:flex;flex-direction:column;gap:4px}
+.brandrow{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.brandrow .lg{width:38px;height:38px;border-radius:9px;background:rgb(255 255 255 / .1);display:grid;place-items:center;font-weight:700;font-size:17px;overflow:hidden}
+.brandrow .lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.brandrow b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.brandrow small{display:block;font-size:12px;opacity:.65}
+.side .grp{font-size:11.5px;opacity:.5;padding:14px 10px 4px}
+.side a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:9px;text-decoration:none;color:rgb(255 255 255 / .78);font-size:14.5px;transition:background .2s}
+.side a:hover{background:rgb(255 255 255 / .07);color:#fff}
+.side a[aria-current]{background:rgb(255 255 255 / .13);color:#fff}
+.side a .bd{margin-inline-start:auto;font-size:11.5px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.side a .bd.r{background:#e5484d}
+.side .foot{margin-top:auto;padding:14px 10px 0;font-size:11.5px;opacity:.55;line-height:1.6}
+.mainw{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px var(--pad);background:rgb(244 242 238 / .9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;font-weight:600;white-space:nowrap}
+.top .sp{flex:1}
+.askb{display:flex;align-items:center;gap:8px;min-width:0;width:min(340px,42vw);height:38px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--faint);font-size:14px}
+.askb kbd{margin-inline-start:auto;font:11px ui-monospace,monospace;border:1px solid var(--line2);border-radius:5px;padding:1px 5px}
+.rolesel{height:38px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 10px;font-size:14px}
+.demo{font-size:12px;color:var(--amb);background:var(--ambbg);border-radius:8px;padding:4px 9px;white-space:nowrap}
+main{padding:var(--pad);padding-bottom:110px;max-width:1320px;width:100%;outline:none}
+.vin{animation:vin .35s var(--e)}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.vin{animation:none}*{transition:none!important}}
+h2{font-size:20px;font-weight:600;line-height:1.35}
+h3{font-size:15.5px;font-weight:600}
+.lead{color:var(--mute);font-size:14.5px;max-width:64ch}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card.flat{background:transparent}
+.sec{margin-top:26px}
+.sec>.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sec>.hd .lk{font-size:13.5px;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.mute{color:var(--mute)}.faint{color:var(--faint)}.sm{font-size:13px}.xs{font-size:12px}
+.kpi b{display:block;font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi small{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-weight:500;font-size:14.5px;text-decoration:none;transition:background .2s,transform .1s;white-space:nowrap}
+.btn:hover{background:#faf9f6}.btn:active{transform:scale(.98)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.p:hover{filter:brightness(1.12)}
+.btn.d{background:var(--red);border-color:var(--red);color:#fff}
+.btn.s{min-height:32px;padding:0 11px;font-size:13.5px;border-radius:8px}
+.btn.g{border-color:transparent;background:transparent}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:2px 9px;border-radius:20px;background:#efede8;color:var(--mute);white-space:nowrap}
+.pill.r{background:var(--redbg);color:var(--red)}.pill.a{background:var(--ambbg);color:var(--amb)}.pill.o{background:var(--okbg);color:var(--ok)}.pill.b{background:color-mix(in srgb,var(--brand) 10%,#fff);color:var(--brand)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--faint)}
+.dot.r{background:var(--red)}.dot.a{background:#d98f1f}.dot.o{background:var(--ok)}
+/* spotlight */
+.spot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.spot .w{padding:22px 24px}
+.spot .d{padding:22px 22px;background:#faf9f6;border-inline-start:1px solid var(--line)}
+.spot.urgent{border-color:#efc6c1}
+.spot.urgent .w{background:linear-gradient(180deg,#fff,#fff8f7)}
+.spot .tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--red)}
+.spot .tag .live{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgb(180 35 24 / .5);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgb(180 35 24 / 0)}100%{box-shadow:0 0 0 0 rgb(180 35 24 / 0)}}
+.spot h2{font-size:clamp(20px,2.3vw,27px);margin:8px 0 6px;letter-spacing:-.01em}
+.slabar{margin:18px 0 6px}
+.slabar .tr{position:relative;height:10px;border-radius:6px;background:#efede8;overflow:hidden}
+.slabar .fl{position:absolute;inset-block:0;inset-inline-start:0;background:var(--brand);border-radius:6px}
+.slabar .fl.over{background:var(--red)}
+.slabar .lb{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:6px}
+.techopt{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.techopt:last-child{border:0}
+.av{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.techopt .m{flex:1;min-width:0}
+.techopt b{display:block;font-weight:500;font-size:14.5px}
+.techopt small{color:var(--mute);font-size:12.5px}
+.script{margin-top:16px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--brand) 6%,#fff);font-size:14px}
+.script b{display:block;font-size:13px;color:var(--brand);margin-bottom:4px}
+.script ol{padding-inline-start:18px}
+/* lists */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);text-align:start;width:100%}
+.li:last-child{border-bottom:0}
+button.li:hover{background:#faf9f6}
+.li .m{flex:1;min-width:0}
+.li .t{font-weight:500;display:block}
+.li .s{color:var(--mute);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .e{text-align:end;flex:none;font-size:13px}
+.gap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.gap:last-child{border:0}
+.gap .n{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;min-width:34px;text-align:center;line-height:1.2}
+.gap p{font-size:13.5px;color:var(--mute)}
+.sev3 .n{color:var(--red)}.sev2 .n{color:var(--amb)}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:500;color:var(--mute);font-size:12.5px;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;background:#faf9f6}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.cl{cursor:pointer}.tbl tr.cl:hover td{background:#faf9f6}
+.tbl tr[aria-selected="true"] td{background:color-mix(in srgb,var(--brand) 6%,#fff)}
+.hb{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.hb i{display:block;width:44px;height:5px;border-radius:3px;background:#ebe8e2;overflow:hidden}
+.hb i em{display:block;height:100%;background:var(--ok)}
+.hb.a i em{background:#d98f1f}.hb.r i em{background:var(--red)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{padding:7px 13px;font-size:13.5px;color:var(--mute);border-inline-start:1px solid var(--line)}
+.seg button:first-child{border:0}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.inp{height:40px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 12px;font-size:14.5px;min-width:0}
+textarea.inp{height:auto;padding:10px 12px;min-height:80px;width:100%}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}
+label.f .inp{color:var(--ink)}
+/* dispatch map */
+.mapw{position:relative;background:#e9eeec;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;aspect-ratio:1.25}
+.mapw svg{width:100%;height:100%;display:block}
+.maplg{position:absolute;inset-block-end:10px;inset-inline-start:10px;display:flex;gap:12px;font-size:12px;background:rgb(255 255 255 / .9);padding:5px 10px;border-radius:8px}
+.kcol{display:flex;flex-direction:column;gap:10px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px}
+.kc.ent{border-color:#efc6c1;box-shadow:inset 3px 0 0 var(--red)}
+.kc .hdr{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.kc .hdr b{font-weight:600}
+.kc .sl{height:5px;border-radius:3px;background:#efede8;overflow:hidden}
+.kc .sl i{display:block;height:100%;background:var(--brand)}
+.kc .sl i.over{background:var(--red)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgb(10 20 19 / .35);z-index:60;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:fixed;z-index:61;inset-block:0;inset-inline-end:0;width:min(520px,100vw);background:var(--paper);box-shadow:0 0 40px rgb(0 0 0 / .15);overflow:auto;animation:slide .3s var(--e)}
+@keyframes slide{from{transform:translateX(-30px);opacity:0}}
+.sheet-in{padding:22px var(--pad) 60px}
+.sheet .sh{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{font-variant-numeric:tabular-nums}
+.tl{border-inline-start:2px solid var(--line2);padding-inline-start:14px;display:grid;gap:12px;margin-inline-start:6px}
+.tl div{position:relative;font-size:13.5px}
+.tl div:before{content:"";position:absolute;inset-inline-start:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--line2)}
+.tl div.on:before{border-color:var(--brand);background:var(--brand)}
+.qr svg{width:120px;height:120px}
+/* charts */
+figure[data-picture]{margin:0}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;padding-top:18px}
+.bars div{position:relative;background:color-mix(in srgb,var(--brand) 22%,#fff);border-radius:4px 4px 0 0;min-height:2px}
+.bars div i{position:absolute;inset-inline:0;bottom:0;background:var(--red);border-radius:0}
+.bars div span{position:absolute;top:-18px;inset-inline:0;text-align:center;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.barx{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font-size:11px;color:var(--faint);text-align:center;margin-top:5px}
+.rail{position:relative;height:74px;margin:10px 4px 0}
+.rail .ax{position:absolute;inset-inline:0;top:36px;height:2px;background:var(--line2)}
+.rail .tk{position:absolute;top:22px;width:3px;height:30px;border-radius:2px;background:var(--brand);transform:translateX(50%)}
+.rail .tk.r{background:var(--red)}.rail .tk.a{background:#d98f1f}
+.rail .lb{position:absolute;top:56px;font-size:11.5px;color:var(--mute);transform:translateX(50%);white-space:nowrap}
+.rail .now{position:absolute;top:8px;bottom:14px;width:0;border-inline-start:1.5px dashed var(--ink)}
+.rail .now span{position:absolute;top:-6px;font-size:11px;transform:translateX(50%);white-space:nowrap}
+.ring{--v:70;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--v)*1%),#ebe8e2 0);display:grid;place-items:center;flex:none}
+.ring b{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.pipe .col{background:#efede8;border-radius:var(--r);padding:10px;min-height:120px}
+.pipe .col h4{font-size:13px;font-weight:600;padding:2px 4px 8px;display:flex;justify-content:space-between}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;display:grid;gap:3px}
+.deal b{font-weight:500}
+.chk{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.chk .m{flex:1;font-size:14px}
+.chk .seg button{padding:6px 12px}
+.sig{width:100%;height:140px;border:1px dashed var(--line2);border-radius:10px;background:var(--card);touch-action:none}
+.empty{padding:28px;text-align:center;color:var(--mute);font-size:14px}
+.toast{position:fixed;inset-inline:0;bottom:90px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:90;opacity:0;transform:translateY(10px);transition:.3s var(--e);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.tabs{display:none}
+.palette{position:fixed;z-index:80;top:12vh;inset-inline:0;margin:auto;width:min(620px,92vw);background:var(--card);border-radius:16px;box-shadow:0 30px 80px rgb(0 0 0 / .25);overflow:hidden}
+.palette input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:16px;outline:none}
+.palette .ans{padding:16px 18px;font-size:15px;min-height:60px}
+.palette .sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+.palette .sug button{border:1px solid var(--line2);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--mute)}
+.techphone{max-width:460px;margin-inline:auto}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.job.ent{border-color:#efc6c1}
+.bigbtn{width:100%;min-height:52px;font-size:16px;border-radius:12px}
+.inv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14px}
+.inv table{width:100%;border-collapse:collapse;margin:12px 0}
+.inv td{padding:7px 0;border-bottom:1px solid var(--line)}
+.inv td:last-child{text-align:end;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:10px 14px;gap:8px}
+  .top h1{font-size:16px}
+  .askb{width:40px;padding:0;justify-content:center}.askb span,.askb kbd{display:none}
+  .demo{display:none}
+  .rolesel{max-width:120px}
+  main{padding:14px 14px 110px}
+  .spot{grid-template-columns:1fr}.spot .d{border-inline-start:0;border-top:1px solid var(--line)}
+  .spot .w,.spot .d{padding:18px}
+  .g3,.g2{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;z-index:40;background:rgb(255 255 255 / .95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;padding:4px 0;position:relative}
+  .tabs [aria-current]{color:var(--brand);font-weight:600}
+  .tabs .bd{position:absolute;top:0;inset-inline-end:18%;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px}
+  .tbl .hm{display:none}
+  .sheet{width:100vw;top:auto;max-height:92vh;border-radius:18px 18px 0 0;animation:up .3s var(--e)}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .moregrid a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;font-size:13px}
+}
+/* مهد additions */
+a.card{text-decoration:none;transition:border-color .2s,transform .2s}a.card:hover{border-color:var(--line2)}
+.hello{margin-bottom:16px}.hello h2{font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.01em}
+.kav{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:14px;background:#e6efed;color:#1d5a54}
+.kav.g{background:#f3e9df;color:#8a5a2b}
+.kav.big{width:52px;height:52px;font-size:20px}
+.rooms{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
+.room{display:flex;flex-direction:column;gap:4px}
+.room b{font-weight:600}
+.room .big{font-size:30px;font-weight:600;line-height:1.1;margin:6px 0 4px}
+.room .big small{font-size:15px;color:var(--faint);font-weight:400}
+.room.bad,.rcard.bad{border-color:#efc6c1;box-shadow:inset 0 3px 0 var(--red)}
+.rm{display:grid;gap:5px;font-size:12.5px;color:var(--mute)}
+.rmb{height:6px;border-radius:3px;background:#ebe8e2;overflow:hidden}
+.rmb i{display:block;height:100%;background:var(--ok);border-radius:3px;transition:width .5s var(--e)}
+.rm.bad .rmb i{background:var(--red)}.rm.bad span{color:var(--red);font-weight:500}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--ambbg);color:#6b3d04;font-size:14px;margin:10px 0}
+.note.r{background:var(--redbg);color:var(--red)}
+.note .ic{margin-top:3px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,46%),1fr));gap:10px}
+.tiles .tg{grid-column:1/-1;margin-top:14px;font-size:15px}
+.tile{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:start;transition:border-color .2s,transform .1s}
+.tile:active{transform:scale(.98)}
+.tile .m{min-width:0}.tile b{display:block;font-weight:600;font-size:14.5px}
+.tile small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small em{font-style:normal;color:var(--red)}
+.tile.in{border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:linear-gradient(180deg,#fff,#f6fbf8)}
+.tile.out{opacity:.62}.tile.abs{opacity:.5;background:#f3f1ec}
+.pin{display:flex;gap:12px;justify-content:center;margin:16px 0 12px}
+.pin span{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);transition:background .15s}
+.pin span.on{background:var(--brand);border-color:var(--brand)}
+.pin.err span{border-color:var(--red);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pad{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto}
+.pad button{height:54px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:20px;font-weight:500}
+.pad button:active{background:#efede8}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.pk,.allb{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px 12px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);text-align:center;transition:border-color .15s,background .15s}
+.allb{justify-content:center;font-weight:600;color:var(--brand);border-style:dashed}
+.pk b{font-weight:600;font-size:14.5px}.pk small{font-size:11.5px;color:var(--mute);line-height:1.4}
+.pk.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,#fff)}
+.pk.on:after{content:"";position:absolute;top:8px;inset-inline-start:8px;width:18px;height:18px;border-radius:50%;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.pk i{position:absolute;top:8px;inset-inline-end:8px;font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:8px}
+.pk i.al{background:var(--redbg);color:var(--red)}.pk i.st{background:var(--ambbg);color:var(--amb);top:28px}
+.acts{position:sticky;bottom:12px;z-index:5;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:16px;padding:10px;border-radius:16px;background:rgb(255 255 255 / .92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 8px 30px rgb(15 61 58 / .08)}
+.acts button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;font-size:12.5px;color:var(--brand)}
+.acts button:hover{background:color-mix(in srgb,var(--brand) 6%,#fff)}
+.shot{display:grid;place-items:center;gap:8px;padding:26px;border:1px dashed var(--line2);border-radius:14px;text-align:center;color:var(--mute)}
+.faces{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+.faces .kav{width:28px;height:28px;font-size:12px}.faces .off{opacity:.3}
+.cam{display:grid;gap:4px}.cam.bad{border-color:#efc6c1}
+.mbars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:end;height:200px;margin:14px 0 6px;max-width:520px}
+.mbars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.mbars i{position:relative;width:64%;background:color-mix(in srgb,var(--brand) 22%,#fff);border-radius:6px 6px 0 0;display:flex;align-items:flex-end;overflow:hidden}
+.mbars em{display:block;width:100%;background:var(--brand)}
+.steps{padding-inline-start:20px;display:grid;gap:8px;margin-top:10px;font-size:14px}
+.li.unread .t{color:var(--brand)}
+button.deal{text-align:start;width:100%}
+button.li{background:none}
+@media (max-width:820px){.acts{grid-template-columns:repeat(4,1fr);bottom:76px}.pick{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.mbars{height:160px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="mainw">
+    <header class="top" id="top"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="التنقل"></nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-in" id="sheetIn"></div></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script>/* مهد كُن · sector config + tenants. Tenant data is demo data. */
+window.SECTOR = {
+  name: 'مهد', full: 'مهد كُن', en: 'Mahd KON',
+  // Age groups. Ratio = children per caregiver. 0-18m (1:5) and 6-10y (1:15) come from the 1447 draft rules;
+  // the middle groups are defaults the centre edits in settings until the final text is published.
+  groups: {
+    inf: { n: 'الرضع', age: 'من الولادة إلى 18 شهرا', from: 0, to: 18, ratio: 5, src: 'rule' },
+    tod: { n: 'الدارجون', age: 'من 18 شهرا إلى 3 سنوات', from: 18, to: 36, ratio: 8, src: 'default' },
+    pre: { n: 'التمهيدي', age: 'من 3 إلى 4 سنوات', from: 36, to: 48, ratio: 10, src: 'default' },
+    kg: { n: 'الروضة', age: 'من 4 إلى 6 سنوات', from: 48, to: 72, ratio: 12, src: 'default' },
+    sch: { n: 'بعد المدرسة', age: 'من 6 إلى 10 سنوات', from: 72, to: 120, ratio: 15, src: 'rule' }
+  },
+  m2: 2, // minimum m2 per child in the care area (1447 draft)
+  camDays: 30,
+  plans: { full: 'دوام كامل', half: 'نصف دوام', after: 'بعد المدرسة', hourly: 'بالساعة' },
+  moods: { happy: 'مبسوط', calm: 'هادئ', tired: 'متعب', upset: 'منزعج', sick: 'متوعك' },
+  logTypes: { in: 'وصل', meal: 'وجبة', nap: 'قيلولة', diaper: 'تغيير', potty: 'دورة المياه', act: 'نشاط', mood: 'المزاج', med: 'دواء', photo: 'لحظة', note: 'ملاحظة', out: 'غادر' },
+  meals: { all: 'أكل كل وجبته', most: 'أكل أغلبها', little: 'أكل قليلا', none: 'لم يأكل' },
+  acts: ['قصة مصورة', 'رسم بالأصابع', 'لعب بالصلصال', 'ألعاب تركيب', 'غناء وأناشيد', 'لعب في الساحة', 'زراعة بذرة', 'حروف وأرقام', 'لعب بالماء', 'حركة وتوازن', 'تمثيل أدوار', 'حلقة قرآن قصيرة'],
+  incTypes: { fall: 'سقطة بسيطة', bite: 'عضة من طفل', fever: 'ارتفاع حرارة', allergy: 'رد فعل تحسسي', scratch: 'خدش', vomit: 'استفراغ' },
+  leadSrc: { site: 'الموقع', wa: 'واتساب', ref: 'توصية أم', maps: 'خرائط قوقل', qurrah: 'منصة قرة', emp: 'شركة شريكة', insta: 'انستقرام' },
+  stages: { ask: 'استفسار', tour: 'زيارة محجوزة', toured: 'زارت المركز', trial: 'أسبوع تجربة', won: 'سجلت', lost: 'لم تكمل' },
+  lostWhy: ['السعر', 'البعد', 'الساعات لا تناسب', 'لم يرد أحد', 'اختارت مركزا آخر', 'الطفل لم يتأقلم'],
+  // 1447 draft rules (HRSD, reported by Okaz and Alyaum, 29 Mar 2026). Draft: verify against the final published text.
+  rules: [
+    { id: 'cams', ref: 'الكاميرات', text: 'كاميرات داخلية وخارجية تعمل باستمرار وتحفظ التسجيلات 30 يوما على الأقل ويطلع عليها الوزارة وولي الأمر عند الشكوى' },
+    { id: 'space', ref: 'المساحة', text: 'لا تقل منطقة الرعاية عن مترين مربعين لكل طفل' },
+    { id: 'ratio', ref: 'النسب', text: 'مسؤولة لكل 5 أطفال من حديثي الولادة وصولا إلى مسؤولة لكل 15 طفلا من 6 إلى 10 سنوات' },
+    { id: 'saudi', ref: 'الكوادر', text: 'مديرة المركز ومسؤولات الأطفال سعوديات' },
+    { id: 'report', ref: 'حماية الطفل', text: 'الإبلاغ الفوري عبر القنوات المعتمدة عند الاشتباه بإيذاء أو إهمال أيا كان الفاعل' },
+    { id: 'register', ref: 'السجل', text: 'سجل خاص بالأطفال الملتحقين وتزويد الوزارة بما تطلبه من بيانات' },
+    { id: 'access', ref: 'الدخول', text: 'لا يدخل إلا الموظفات المصرح لهن والمستفيدون' },
+    { id: 'notice', ref: 'الإيقاف', text: 'إشعار الأهالي قبل 10 أيام من إيقاف النشاط' },
+    { id: 'incl', ref: 'الدمج', text: 'قبول الإعاقة البسيطة بتقرير طبي مع بيئة مهيأة وكوادر مدربة وخطة فردية' },
+    { id: 'hours', ref: 'الساعات', text: 'المستقل من 6 صباحا إلى 9 مساء والمنزلي إلى 10 مساء و24 ساعة بترخيص خاص' },
+    { id: 'licence', ref: 'الترخيص', text: 'ترخيص لخمس سنوات قابل للتجديد ومهلة 180 يوما للمراكز القائمة لتصحيح أوضاعها' },
+    { id: 'fines', ref: 'المخالفات', text: 'إنذار أولي مع 30 يوما للتصحيح ثم إنذار نهائي 15 يوما ثم إيقاف حتى سنة أو إلغاء الترخيص' }
+  ],
+  rulesSource: 'مسودة ضوابط مراكز ضيافة الأطفال 1447 · وزارة الموارد البشرية والتنمية الاجتماعية · كما نشرتها عكاظ واليوم 29 مارس 2026',
+  // Qurrah (HADAF) as reported by Ajel: monthly support by year of benefit, max 2 children under 6, Saudi mother in private sector, wage up to 8,000.
+  qurrah: { tiers: [800, 600, 500, 400], maxKids: 2, maxAge: 72, wage: 8000, acceptHours: 72, src: 'برنامج قرة من صندوق هدف · الأرقام كما نشرتها صحيفة عاجل · تحقق من qurrah.sa قبل الاعتماد' }
+};
+
+window.TENANTS = {
+  lulu: {
+    id: 'lulu', type: 'independent', name: 'حضانة لؤلؤة', en: 'Lulua Nursery', short: 'لؤلؤة', city: 'جدة', district: 'حي الروضة',
+    tag: 'يومه عندنا كأنه بين يديك',
+    phone: '920000000', wa: '966500000000', email: 'hello@lulua.example',
+    brand: '#0f3d3a', acc: '#b9824a', paper: '#f5f2ec',
+    hours: [6.5, 17], seed: 7, kids: 58,
+    rooms: [['inf', 'غرفة القمر', 24], ['tod', 'غرفة الغيمة', 36], ['tod', 'غرفة النجمة', 30], ['pre', 'غرفة الشجرة', 44], ['kg', 'غرفة البحر', 52]],
+    fees: { inf: 2400, tod: 2100, pre: 1900, kg: 1800, sch: 1200, reg: 500, hour: 45, late: 50 },
+    demo: true
+  },
+  ofuq: {
+    id: 'ofuq', type: 'workplace', name: 'حضانة الأفق', en: 'Ofuq Workplace Nursery', short: 'الأفق', city: 'الرياض', district: 'داخل مقر شركة الأفق القابضة',
+    tag: 'أمي قريبة مني طول اليوم',
+    employer: 'شركة الأفق القابضة', empShare: 0.5,
+    phone: '920000001', wa: '966500000001', email: 'nursery@ofuq.example',
+    brand: '#1d3557', acc: '#c49a52', paper: '#f4f4f1',
+    hours: [7, 16.5], seed: 19, kids: 40,
+    rooms: [['inf', 'غرفة الفجر', 22], ['tod', 'غرفة الضحى', 34], ['pre', 'غرفة الظهيرة', 40]],
+    fees: { inf: 1800, tod: 1600, pre: 1400, kg: 1400, sch: 900, reg: 0, hour: 35, late: 40 },
+    demo: true
+  }
+};
+</script>
+<script>/* مهد كُن · shared engine for the nursery app, parent app and nursery website. Browser only, demo data in localStorage. */
+(function () {
+  'use strict';
+  var S = window.SECTOR, DAY = 864e5, MIN = 6e4, H = 36e5;
+  var VER = 3;
+
+  function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function pick(r, a) { return a[Math.floor(r() * a.length)]; }
+  function int(r, a, b) { return a + Math.floor(r() * (b - a + 1)); }
+  function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
+  function uid(p) { return p + Math.random().toString(36).slice(2, 8); }
+
+  var tz = 'Asia/Riyadh';
+  var F = {
+    d: function (t) { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { timeZone: tz, day: 'numeric', month: 'short' }).format(t); },
+    dy: function (t) { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { timeZone: tz, day: 'numeric', month: 'short', year: 'numeric' }).format(t); },
+    mo: function (t) { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { timeZone: tz, month: 'long' }).format(t); },
+    t: function (t) { return new Intl.DateTimeFormat('ar-SA-u-nu-latn', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(t); },
+    wd: function (t) { return new Intl.DateTimeFormat('ar-SA-u-nu-latn', { timeZone: tz, weekday: 'long' }).format(t); },
+    n: function (x) { return Math.round(x).toLocaleString('en-US'); },
+    sar: function (x) { return Math.round(x).toLocaleString('en-US') + ' ر.س'; },
+    ago: function (t) {
+      var m = Math.round((Date.now() - t) / MIN);
+      if (m < 1) return 'الآن'; if (m < 60) return 'قبل ' + m + ' د';
+      var h = Math.round(m / 60); if (h < 24) return 'قبل ' + h + ' س';
+      return 'قبل ' + Math.round(h / 24) + ' يوم';
+    },
+    dur: function (m) { m = Math.round(m); if (m < 60) return m + ' د'; var h = Math.floor(m / 60), r = m % 60; return h + ' س' + (r ? ' ' + r + ' د' : ''); },
+    age: function (mo) { mo = Math.floor(mo); if (mo < 1) return 'أقل من شهر'; if (mo < 24) return mo + ' شهرا'; var y = Math.floor(mo / 12), r = mo % 12; return y + ' سنة' + (y > 2 && y < 11 ? 'ات' : '') + (r ? ' و' + r + ' أشهر' : ''); }
+  };
+  F.age = function (mo) { mo = Math.floor(mo); if (mo < 1) return 'أقل من شهر'; if (mo < 3) return mo === 1 ? 'شهر' : 'شهران'; if (mo < 11) return mo + ' أشهر'; if (mo < 24) return mo + ' شهرا'; var y = Math.floor(mo / 12), r = mo % 12; return (y === 2 ? 'سنتان' : y + ' سنوات') + (r ? ' و' + r + (r < 3 ? ' شهر' : ' أشهر') : ''); };
+  function dayStart(t) { var d = new Date(t + 3 * H); d.setUTCHours(0, 0, 0, 0); return d.getTime() - 3 * H; }
+  function at(today, hours) { return today + hours * H; }
+
+  /* ---------- seed ---------- */
+  var GIRLS = ['جود', 'لين', 'ريم', 'سارة', 'ليان', 'جنى', 'تالين', 'ميار', 'رهف', 'دانة', 'غلا', 'لمار', 'سلمى', 'حور', 'أسيل', 'ركاز', 'لارا', 'وتين', 'مريم', 'جوري'];
+  var BOYS = ['سلمان', 'فيصل', 'عبدالعزيز', 'نواف', 'تميم', 'ريان', 'يزن', 'آدم', 'مالك', 'حمزة', 'عمر', 'إلياس', 'زياد', 'سعود', 'راكان', 'يوسف', 'خالد', 'معاذ', 'أنس', 'بدر'];
+  var MOMS = ['نورة', 'هيفاء', 'أمل', 'منيرة', 'عبير', 'ريما', 'شهد', 'أروى', 'لمى', 'نجلاء', 'وعد', 'بشاير', 'رنا', 'مها', 'العنود', 'ديما'];
+  var DADS = ['عبدالله', 'محمد', 'فهد', 'سعد', 'ماجد', 'تركي', 'نايف', 'بندر', 'سلطان', 'عادل'];
+  var FAM = ['الحربي', 'الغامدي', 'الزهراني', 'العتيبي', 'القحطاني', 'الشهري', 'المالكي', 'الجهني', 'السلمي', 'الثقفي', 'البلوي', 'الشمراني', 'العمري', 'الدوسري', 'المطيري'];
+  var STAFF = ['أ. هند', 'أ. أفنان', 'أ. خلود', 'أ. منار', 'أ. غدير', 'أ. سمر', 'أ. ابتهال', 'أ. نوف', 'أ. حنان', 'أ. رحاب', 'أ. لطيفة', 'أ. ندى', 'أ. فاطمة', 'أ. أريج'];
+  var ALLERG = ['الفول السوداني', 'البيض', 'حليب البقر', 'السمسم', 'المكسرات'];
+  var JOBS = ['معلمة', 'ممرضة', 'محاسبة', 'مهندسة', 'موظفة بنك', 'مصممة', 'طبيبة', 'موظفة مبيعات', 'أخصائية موارد بشرية', 'صيدلانية'];
+
+  function seed(T) {
+    var r = rng(T.seed), now = Date.now(), today = dayStart(now);
+    var hourNow = (now - today) / H;
+    var db = { v: VER, tid: T.id, created: now, rooms: [], kids: [], staff: [], att: {}, logs: [], inc: [], leads: [], inv: [], outbox: [], cams: [], fb: [], qreq: [], log: [], msgs: [], settings: { ratios: {}, fees: JSON.parse(JSON.stringify(T.fees)), qurrah: S.qurrah.tiers.slice(), m2: S.m2 } };
+    for (var g in S.groups) db.settings.ratios[g] = S.groups[g].ratio;
+
+    // rooms
+    T.rooms.forEach(function (x, i) { db.rooms.push({ id: 'R' + (i + 1), g: x[0], name: x[1], area: x[2] }); });
+
+    // staff: director + carers per room + support
+    var si = 0;
+    function addStaff(role, room, saudi) {
+      var exp = today + int(r, -20, 420) * DAY;
+      var s = { id: 'S' + pad(si + 1, 2), name: STAFF[si % STAFF.length], role: role, room: room || null, saudi: saudi !== false, phone: '05' + int(r, 10000000, 99999999), since: today - int(r, 60, 1500) * DAY, certs: [{ n: 'الإسعافات الأولية للأطفال', exp: si % 6 === 2 ? today + int(r, 4, 26) * DAY : exp }, { n: 'حماية الطفل والإبلاغ', exp: today + int(r, 30, 600) * DAY }], on: true, score: int(r, 78, 98) };
+      si++; db.staff.push(s); return s;
+    }
+    addStaff('director', null, true);
+    db.rooms.forEach(function (rm) {
+      var need = Math.ceil(Math.floor(rm.area / S.m2) * 0.85 / db.settings.ratios[rm.g]);
+      for (var k = 0; k < need; k++) addStaff('carer', rm.id, true);
+    });
+    addStaff('nurse', null, true); addStaff('front', null, true); addStaff('cook', null, false); addStaff('helper', null, false);
+    // one carer absent today to create a live ratio issue
+    var carers = db.staff.filter(function (s) { return s.role === 'carer'; });
+    var off = carers[2]; if (off) { off.on = false; off.offWhy = 'إجازة مرضية'; }
+
+    // kids
+    var fill = { inf: .8, tod: .92, pre: .9, kg: .86, sch: .7 };
+    var ki = 0;
+    db.rooms.forEach(function (rm) {
+      var cap = Math.floor(rm.area / S.m2), n = Math.min(cap, Math.round(cap * fill[rm.g]));
+      if (ki + n > T.kids) n = Math.max(0, T.kids - ki);
+      var G = S.groups[rm.g];
+      for (var k = 0; k < n; k++, ki++) {
+        var girl = r() < .5, first = girl ? pick(r, GIRLS) : pick(r, BOYS), fam = pick(r, FAM), tries = 0;
+        while (db.kids.some(function (o) { return o.room === rm.id && o.first === first; }) && tries++ < 20) first = girl ? pick(r, GIRLS) : pick(r, BOYS);
+        var ageMo = int(r, Math.max(G.from, 3), G.to - 1);
+        var mom = pick(r, MOMS), dad = pick(r, DADS);
+        var priv = r() < .62, wage = priv ? int(r, 4, 14) * 1000 : 0;
+        var q = priv && wage <= S.qurrah.wage && ageMo < S.qurrah.maxAge && r() < .7;
+        var plan = rm.g === 'sch' ? 'after' : r() < .82 ? 'full' : 'half';
+        var c = {
+          id: 'K' + pad(ki + 1, 3), first: first, name: first + ' ' + dad + ' ' + fam, girl: girl, dob: now - ageMo * 30.44 * DAY, room: rm.id, g: rm.g,
+          mom: mom + ' ' + fam, momJob: priv ? pick(r, JOBS) : pick(r, ['موظفة حكومية', 'ربة منزل', 'طالبة جامعية', 'معلمة']), momPhone: '05' + int(r, 10000000, 99999999), dad: dad + ' ' + fam, dadPhone: '05' + int(r, 10000000, 99999999),
+          priv: priv, wage: wage, qurrah: q ? { year: int(r, 1, 4), since: today - int(r, 20, 700) * DAY } : null,
+          allergy: r() < .12 ? pick(r, ALLERG) : '', allergyPlan: r() < .6, med: r() < .06 ? 'بخاخ ربو عند الحاجة' : '',
+          plan: plan, joined: today - int(r, 10, 820) * DAY, status: 'active',
+          pickup: [{ n: mom + ' (الأم)', rel: 'mom' }, { n: dad + ' (الأب)', rel: 'dad' }].concat(r() < .45 ? [{ n: pick(r, ['الجدة', 'الخالة', 'العمة', 'السائق']) + ' ' + pick(r, MOMS), rel: 'other', noId: r() < .4 }] : []),
+          code: pad(int(r, 1000, 9999), 4), photos: r() < .9, sleep: rm.g === 'inf' ? 'قيلولتان' : 'قيلولة واحدة',
+          settle: ki % 11 === 4 ? int(r, 3, 12) : 0, // days since joined in settling period
+          note: ''
+        };
+        if (c.settle) c.joined = today - c.settle * DAY;
+        db.kids.push(c);
+      }
+    });
+
+    // attendance today
+    db.kids.forEach(function (c, i) {
+      var absent = r() < .08;
+      if (absent) { db.att[c.id] = { abs: true, why: pick(r, ['مريض', 'سفر', 'لم يبلغ الأهل']), by: 'parent' }; return; }
+      var arr = c.plan === 'after' ? 13.5 + r() * .6 : 6.6 + r() * 2.2;
+      if (arr > hourNow) { db.att[c.id] = { exp: at(today, arr) }; return; }
+      var a = { in: at(today, arr), inBy: c.pickup[r() < .6 ? 0 : 1].n };
+      var leave = c.plan === 'half' ? 12.5 + r() * .5 : c.plan === 'after' ? 16 + r() * .6 : 14.2 + r() * 2.6;
+      if (leave < hourNow) { a.out = at(today, leave); a.outBy = c.pickup[r() < .7 ? 0 : 1].n; a.verified = true; }
+      db.att[c.id] = a;
+    });
+
+    // logs today
+    db.kids.forEach(function (c) {
+      var a = db.att[c.id]; if (!a || !a.in) return;
+      var t = a.in, end = a.out || now;
+      db.logs.push({ id: uid('L'), k: c.id, at: t, type: 'in', text: 'وصل مع ' + a.inBy.split(' (')[0], by: 'front' });
+      db.logs.push({ id: uid('L'), k: c.id, at: t + 10 * MIN, type: 'mood', mood: pick(r, ['happy', 'happy', 'calm', 'calm', 'tired', c.settle ? 'upset' : 'calm']), by: 'carer' });
+      var bt = dayStart(t) + 9.25 * H; if (bt > t && bt < end) db.logs.push({ id: uid('L'), k: c.id, at: bt, type: 'meal', meal: 'breakfast', amt: pick(r, ['all', 'all', 'most', 'little']), text: 'فطور: لبنة وخبز بر وتفاح', by: 'carer' });
+      var act = dayStart(t) + 10.2 * H; if (act > t && act < end) db.logs.push({ id: uid('L'), k: c.id, at: act, type: 'act', text: pick(r, S.acts), skill: pick(r, ['لغة', 'حركة دقيقة', 'حركة كبيرة', 'اجتماعي', 'إبداع', 'تركيز']), by: 'carer' });
+      if (c.g === 'inf' || c.g === 'tod') { for (var dt = t + 100 * MIN; dt < end; dt += int(r, 120, 170) * MIN) db.logs.push({ id: uid('L'), k: c.id, at: dt, type: 'diaper', text: pick(r, ['جاف', 'مبلل', 'متسخ']), by: 'carer' }); }
+      var nap = dayStart(t) + (c.g === 'inf' ? 10.6 : 12.8) * H; if (nap > t && nap + 40 * MIN < end) db.logs.push({ id: uid('L'), k: c.id, at: nap, type: 'nap', mins: int(r, 35, 95), by: 'carer' });
+      var lu = dayStart(t) + 12 * H; if (lu > t && lu < end) db.logs.push({ id: uid('L'), k: c.id, at: lu, type: 'meal', meal: 'lunch', amt: pick(r, ['all', 'most', 'most', 'little', 'none']), text: 'غداء: أرز بالدجاج وخضار', by: 'carer' });
+      if (c.photos && r() < .55) { var pt = t + int(r, 40, 200) * MIN; if (pt < end) db.logs.push({ id: uid('L'), k: c.id, at: pt, type: 'photo', text: 'لحظة من ' + pick(r, S.acts), by: 'carer', hue: int(r, 0, 5) }); }
+      if (c.med && r() < .3) db.logs.push({ id: uid('L'), k: c.id, at: t + 60 * MIN, type: 'med', text: c.med + ' · بإذن ولي الأمر', by: 'nurse' });
+      if (a.out) db.logs.push({ id: uid('L'), k: c.id, at: a.out, type: 'out', text: 'استلمه ' + a.outBy.split(' (')[0] + ' · تم التحقق بالرمز', by: 'front' });
+    });
+    db.logs.sort(function (a, b) { return b.at - a.at; });
+
+    // incidents last 90 days
+    for (var i = 0; i < 14; i++) {
+      var c = pick(r, db.kids), ty = pick(r, ['fall', 'fall', 'scratch', 'bite', 'fever', 'vomit', 'allergy']), t0 = now - int(r, 0, 89) * DAY - int(r, 0, 6) * H;
+      var notified = i === 1 ? null : t0 + int(r, 3, i % 4 === 0 ? 95 : 25) * MIN;
+      db.inc.push({ id: 'I' + pad(i + 1, 3), k: c.id, type: ty, at: i === 1 ? now - 50 * MIN : t0, room: c.room, action: { fall: 'كمادة باردة ومراقبة لمدة ساعة', scratch: 'تنظيف وتعقيم', bite: 'تنظيف وتهدئة الطفلين وإبلاغ الأسرتين', fever: 'قياس الحرارة كل 30 دقيقة والتواصل مع الأم للاستلام', vomit: 'عزل مؤقت وتغيير الملابس', allergy: 'تطبيق خطة الحساسية واستدعاء الممرضة' }[ty], notified: notified, signed: i === 1 ? false : r() < .85, by: pick(r, carers).id });
+    }
+    db.inc.sort(function (a, b) { return b.at - a.at; });
+
+    // leads / waitlist
+    var srcs = Object.keys(S.leadSrc);
+    for (var j = 0; j < 34; j++) {
+      var g2 = pick(r, Object.keys(S.groups).filter(function (x) { return T.rooms.some(function (q) { return q[0] === x; }); }));
+      var st = j < 4 ? 'ask' : j < 9 ? 'tour' : j < 13 ? 'toured' : j < 16 ? 'trial' : j < 26 ? 'won' : 'lost';
+      var t1 = now - (st === 'ask' ? int(r, 1, 70) * H : int(r, 2, 85) * DAY);
+      var L = { id: 'W' + pad(j + 1, 3), mom: pick(r, MOMS) + ' ' + pick(r, FAM), phone: '05' + int(r, 10000000, 99999999), kid: pick(r, r() < .5 ? GIRLS : BOYS), ageMo: int(r, Math.max(S.groups[g2].from, 3), S.groups[g2].to - 1), g: g2, src: T.type === 'workplace' && r() < .5 ? 'emp' : pick(r, srcs), stage: st, at: t1, touch: st === 'ask' && j % 2 ? null : t1 + int(r, 1, 30) * H, start: today + int(r, 3, 60) * DAY, q: r() < .45 };
+      if (st === 'tour') L.tourAt = today + int(r, 0, 6) * DAY + int(r, 9, 12) * H;
+      if (st === 'toured') { L.tourAt = now - int(r, 2, 9) * DAY; L.follow = j % 2 ? null : L.tourAt + DAY; }
+      if (st === 'lost') L.why = pick(r, S.lostWhy);
+      db.leads.push(L);
+    }
+    // Qurrah booking requests waiting for the centre (auto-cancel after 72h)
+    for (var qq = 0; qq < 3; qq++) db.qreq.push({ id: 'Q' + pad(qq + 1, 3), mom: pick(r, MOMS) + ' ' + pick(r, FAM), kid: pick(r, GIRLS), ageMo: int(r, 8, 40), at: now - [61, 30, 6][qq] * H, status: 'wait' });
+
+    // invoices: last 3 months for every active kid
+    for (var m = 2; m >= 0; m--) {
+      var d0 = new Date(now + 3 * H); d0.setUTCDate(1); d0.setUTCMonth(d0.getUTCMonth() - m); var ms = d0.getTime() - 3 * H;
+      db.kids.forEach(function (c, i) {
+        if (c.joined > ms + 20 * DAY) return;
+        var fee = db.settings.fees[c.g] * (c.plan === 'half' ? .65 : 1), qp = c.qurrah ? Math.min(fee, db.settings.qurrah[c.qurrah.year - 1]) : 0, ep = T.type === 'workplace' ? Math.round((fee - qp) * T.empShare) : 0;
+        var paid = m > 0 ? (r() < .93) : (r() < .62), late = !paid && m > 0;
+        db.inv.push({ id: 'F' + pad(db.inv.length + 1, 4), k: c.id, month: ms, total: fee, qurrah: qp, emp: ep, parent: fee - qp - ep, status: paid ? 'paid' : late ? 'late' : 'due', paidAt: paid ? ms + int(r, 1, 9) * DAY : null });
+      });
+    }
+
+    // cameras
+    var camNames = ['المدخل', 'الاستقبال', 'الساحة الخارجية', 'الممر', 'المطبخ'].concat(db.rooms.map(function (x) { return x.name; }));
+    camNames.forEach(function (n, i) { db.cams.push({ id: 'C' + (i + 1), n: n, ok: i !== 5, days: i === 3 ? 21 : 34, last: now - (i === 5 ? int(r, 5, 9) * H : int(r, 1, 4) * MIN) }); });
+
+    // parent feedback (NPS 0-10) last 6 months
+    for (var f = 0; f < 70; f++) db.fb.push({ at: now - int(r, 0, 180) * DAY, k: pick(r, db.kids).id, s: Math.min(10, Math.max(3, Math.round(8.4 + (r() - .5) * 4))), on: pick(r, ['التواصل', 'النظافة', 'الأنشطة', 'الوجبات', 'الاستلام', 'الحاضنات']) });
+
+    // messages from parents
+    var mk = db.kids.slice(3, 7);
+    db.msgs.push({ id: uid('M'), k: mk[0].id, from: 'parent', at: now - 40 * MIN, text: 'السلام عليكم هل نام ' + mk[0].first + ' اليوم؟ كان سهران أمس', read: false });
+    db.msgs.push({ id: uid('M'), k: mk[1].id, from: 'parent', at: now - 95 * MIN, text: 'خالته بتستلمها اليوم الساعة 3 إن شاء الله', read: false, pickup: true });
+    db.msgs.push({ id: uid('M'), k: mk[2].id, from: 'parent', at: now - 5 * H, text: 'جزاكم الله خير على الصور اليوم فرحتني', read: true });
+
+    db.log.push({ at: now - 12 * MIN, text: 'وصلت ' + db.kids.filter(function (c) { return db.att[c.id] && db.att[c.id].in; }).length + ' طفلا اليوم' });
+    return db;
+  }
+
+  function key(tid) { return 'kon-mahd-db:' + tid; }
+  function load(tid) {
+    var T = window.TENANTS[tid];
+    try { var x = JSON.parse(localStorage.getItem(key(tid))); if (x && x.v === VER && dayStart(x.created) === dayStart(Date.now())) return x; } catch (e) {}
+    var d = seed(T); save(d); return d;
+  }
+  function save(d) { try { localStorage.setItem(key(d.tid), JSON.stringify(d)); } catch (e) {} }
+  function reset(tid) { localStorage.removeItem(key(tid)); return load(tid); }
+
+  /* ---------- queries ---------- */
+  function idx(d) { var K = {}, R = {}, St = {}; d.kids.forEach(function (c) { K[c.id] = c; }); d.rooms.forEach(function (x) { R[x.id] = x; }); d.staff.forEach(function (x) { St[x.id] = x; }); return { K: K, R: R, S: St }; }
+  function ageMo(c) { return (Date.now() - c.dob) / (30.44 * DAY); }
+  function present(d, c) { var a = d.att[c.id]; return !!(a && a.in && !a.out); }
+  function cap(d, rm) { return Math.floor(rm.area / d.settings.m2); }
+  function roomState(d, rm) {
+    var kids = d.kids.filter(function (c) { return c.room === rm.id && c.status === 'active'; });
+    var here = kids.filter(function (c) { return present(d, c); }).length;
+    var carers = d.staff.filter(function (s) { return s.role === 'carer' && s.room === rm.id && s.on; });
+    var ratio = d.settings.ratios[rm.g], need = Math.ceil(here / ratio), c = cap(d, rm);
+    return { kids: kids, enrolled: kids.length, here: here, carers: carers, need: need, ok: carers.length >= need, ratio: ratio, cap: c, free: c - kids.length, over: kids.length > c };
+  }
+  function weekKids(d) { return d.kids.filter(function (c) { return c.status === 'active'; }); }
+  function overdue(d) { return d.inv.filter(function (v) { return v.status === 'late'; }); }
+  function qLeft(q) { return S.qurrah.acceptHours - (Date.now() - q.at) / H; }
+
+  function gaps(d) {
+    var ix = idx(d), out = [], now = Date.now();
+    var rb = d.rooms.filter(function (rm) { return !roomState(d, rm).ok; });
+    if (rb.length) out.push({ id: 'ratio', sev: 3, title: 'غرفة تحت النسبة المطلوبة الآن', why: 'عدد الحاضنات أقل من المطلوب لعدد الأطفال الحاضرين · هذا أول ما يسأل عنه المفتش وأول ما تلاحظه الأم', fix: 'انقلي حاضنة الآن', act: 'عالجي', view: 'rooms', items: rb.map(function (x) { var s = roomState(d, x); return x.name + ' · ' + s.here + ' أطفال و' + s.carers.length + ' حاضنة والمطلوب ' + s.need; }) });
+    var qr = d.qreq.filter(function (q) { return q.status === 'wait'; });
+    if (qr.length) out.push({ id: 'qurrah', sev: qr.some(function (q) { return qLeft(q) < 24; }) ? 3 : 2, title: 'طلبات قرة تنتظر قبولك', why: 'الطلب يلغى تلقائيا إذا لم يقبله المركز خلال 72 ساعة · وتذهب الأم لمركز آخر', fix: 'اقبلي الطلبات', act: 'اقبلي', view: 'qurrah', items: qr.map(function (q) { return q.mom + ' · يتبقى ' + Math.max(0, Math.round(qLeft(q))) + ' ساعة'; }) });
+    var ui = d.inc.filter(function (x) { return !x.notified || !x.signed; });
+    if (ui.length) out.push({ id: 'inc', sev: 3, title: 'إصابة لم تبلغ الأم أو لم توقع', why: 'الأم التي تكتشف الكدمة في البيت قبل أن تسمعها منكم تفقد ثقتها مرة واحدة وللأبد', fix: 'أبلغي ووقعي', act: 'افتحي', view: 'health', items: ui.map(function (x) { return ix.K[x.k].first + ' · ' + S.incTypes[x.type]; }) });
+    var cm = d.cams.filter(function (c) { return !c.ok || c.days < S.camDays; });
+    if (cm.length) out.push({ id: 'cams', sev: 3, title: 'كاميرا متوقفة أو حفظ أقل من 30 يوما', why: 'شرط في ضوابط 1447 · وأي شكوى بدون تسجيل تحسب ضد المركز', fix: 'راجعي الكاميرات', act: 'راجعي', view: 'comp', items: cm.map(function (c) { return c.n + (c.ok ? ' · يحفظ ' + c.days + ' يوما' : ' · متوقفة منذ ' + F.ago(c.last).replace('قبل ', '')); }) });
+    var al = d.kids.filter(function (c) { return c.allergy && !c.allergyPlan; });
+    if (al.length) out.push({ id: 'allergy', sev: 2, title: 'حساسية بدون خطة مكتوبة', why: 'الطاهية والحاضنة البديلة لا تعرف ماذا تفعل لحظة رد الفعل', fix: 'اكتبي الخطة', act: 'افتحي', view: 'health', items: al.map(function (c) { return c.first + ' · ' + c.allergy; }) });
+    var pk = d.kids.filter(function (c) { return c.pickup.some(function (p) { return p.noId; }); });
+    if (pk.length) out.push({ id: 'pickup', sev: 2, title: 'مخولون بالاستلام بدون هوية مسجلة', why: 'تسليم طفل لشخص غير موثق أخطر لحظة في يوم الحضانة', fix: 'اطلبي الهوية', act: 'افتحي', view: 'kids', items: pk.map(function (c) { var p = c.pickup.filter(function (x) { return x.noId; })[0]; return c.first + ' · ' + p.n; }) });
+    var ce = d.staff.filter(function (s) { return s.certs.some(function (x) { return x.exp - now < 30 * DAY; }); });
+    if (ce.length) out.push({ id: 'certs', sev: 1, title: 'شهادات إسعافات تنتهي قريبا', why: 'حاضنة بلا شهادة سارية لا تحسب ضمن النسبة عند التفتيش في كثير من الأنظمة', fix: 'احجزي الدورة', act: 'افتحي', view: 'team', items: ce.map(function (s) { return s.name; }) });
+    var lf = d.leads.filter(function (l) { return (l.stage === 'ask' && !l.touch && now - l.at > 2 * H) || (l.stage === 'toured' && !l.follow); });
+    if (lf.length) out.push({ id: 'leads', sev: 2, title: 'أمهات سألن ولم يتابعهن أحد', why: 'الأم تسأل ثلاث حضانات في نفس اليوم · من ترد أولا وبوضوح تكسبها', fix: 'تابعي الآن', act: 'تابعي', view: 'admit', items: lf.map(function (l) { return l.mom + ' · ' + S.stages[l.stage]; }) });
+    var od = overdue(d);
+    if (od.length) out.push({ id: 'money', sev: 1, title: 'رسوم متأخرة أكثر من شهر', why: 'التذكير اللطيف المبكر يحفظ العلاقة · التأخير يحوله لإحراج عند الباب', fix: 'أرسلي التذكير', act: 'افتحي', view: 'money', items: od.map(function (v) { return ix.K[v.k].first + ' · ' + F.n(v.parent); }) });
+    var um = d.msgs.filter(function (m) { return m.from === 'parent' && !m.read; });
+    if (um.length) out.push({ id: 'msgs', sev: 2, title: 'رسائل أمهات بلا رد', why: 'كل دقيقة صمت على سؤال عن الطفل تطول في قلب الأم', fix: 'ردي الآن', act: 'ردي', view: 'outbox', items: um.map(function (m) { return ix.K[m.k].first + ' · ' + m.text.slice(0, 40); }) });
+    out.sort(function (a, b) { return b.sev - a.sev; });
+    return out;
+  }
+  function score(d) {
+    var g = gaps(d), p = 0; g.forEach(function (x) { p += x.sev * x.sev * 0.8 + 1; });
+    return Math.max(38, Math.min(99, 100 - p));
+  }
+  function compScore(d) {
+    var c = compItems(d); var ok = c.filter(function (x) { return x.st === 'ok'; }).length; return Math.round(ok / c.length * 100);
+  }
+  function compItems(d) {
+    var rs = d.rooms.map(function (rm) { return roomState(d, rm); });
+    var camBad = d.cams.filter(function (c) { return !c.ok || c.days < S.camDays; }).length;
+    var nonSaudi = d.staff.filter(function (s) { return (s.role === 'carer' || s.role === 'director') && !s.saudi; }).length;
+    return [
+      { id: 'cams', st: camBad ? 'bad' : 'ok', note: camBad ? camBad + ' كاميرا تحتاج تدخل' : d.cams.length + ' كاميرا تعمل وتحفظ 30 يوما أو أكثر' },
+      { id: 'space', st: rs.some(function (s) { return s.over; }) ? 'bad' : 'ok', note: 'السعة محسوبة من المساحة · ' + rs.map(function (s, i) { return d.rooms[i].name.replace('غرفة ', '') + ' ' + s.enrolled + '/' + s.cap; }).join(' · ') },
+      { id: 'ratio', st: rs.some(function (s) { return !s.ok; }) ? 'bad' : 'ok', note: rs.filter(function (s) { return !s.ok; }).length ? 'غرفة واحدة على الأقل تحت النسبة الآن' : 'كل الغرف ضمن النسبة الآن' },
+      { id: 'saudi', st: nonSaudi ? 'bad' : 'ok', note: nonSaudi ? nonSaudi + ' في أدوار تشترط السعودة' : 'المديرة وكل الحاضنات سعوديات · الطاهية والمساعدة خارج الشرط' },
+      { id: 'report', st: d.inc.some(function (x) { return !x.signed; }) ? 'warn' : 'ok', note: 'قناة إبلاغ داخلية مفعلة · ' + d.inc.filter(function (x) { return !x.signed; }).length + ' تقرير ينتظر التوقيع' },
+      { id: 'register', st: 'ok', note: 'سجل الأطفال يتحدث تلقائيا ويصدر بصيغة جاهزة للوزارة' },
+      { id: 'access', st: d.kids.some(function (c) { return c.pickup.some(function (p) { return p.noId; }); }) ? 'warn' : 'ok', note: 'الاستلام برمز لكل طفل · بعض المخولين بلا هوية مسجلة' },
+      { id: 'notice', st: 'ok', note: 'قالب إشعار جاهز يرسل لكل الأهالي بضغطة' },
+      { id: 'incl', st: 'warn', note: 'جهزي خطة فردية قبل قبول أي طفل دمج' },
+      { id: 'hours', st: 'ok', note: 'ساعات المركز ضمن النطاق المسموح للنوع' },
+      { id: 'licence', st: 'ok', note: 'الترخيص ساري · تذكير قبل الانتهاء بـ 120 يوما' },
+      { id: 'fines', st: 'ok', note: 'لا إنذارات مفتوحة' }
+    ];
+  }
+  function money(d) {
+    var months = {}, ms = [];
+    d.inv.forEach(function (v) { if (!months[v.month]) { months[v.month] = { m: v.month, total: 0, q: 0, emp: 0, par: 0, paid: 0, due: 0 }; ms.push(v.month); } var x = months[v.month]; x.total += v.total; x.q += v.qurrah; x.emp += v.emp; x.par += v.parent; if (v.status === 'paid') x.paid += v.parent; else x.due += v.parent; });
+    ms.sort(); return ms.map(function (m) { return months[m]; });
+  }
+  function occupancy(d) { var c = 0, e = 0; d.rooms.forEach(function (rm) { var s = roomState(d, rm); c += s.cap; e += s.enrolled; }); return { cap: c, enrolled: e, pct: c ? e / c * 100 : 0 }; }
+  function nps(d, days) { var since = Date.now() - (days || 90) * DAY, a = d.fb.filter(function (f) { return f.at >= since; }); if (!a.length) return { n: 0, nps: 0 }; var p = a.filter(function (f) { return f.s >= 9; }).length, dt = a.filter(function (f) { return f.s <= 6; }).length; return { n: a.length, nps: Math.round((p - dt) / a.length * 100), avg: a.reduce(function (s, f) { return s + f.s; }, 0) / a.length }; }
+  function funnel(d) { var o = {}; Object.keys(S.stages).forEach(function (k) { o[k] = 0; }); d.leads.forEach(function (l) { o[l.stage]++; }); return o; }
+  function kidLogs(d, kid, since) { since = since || dayStart(Date.now()); return d.logs.filter(function (l) { return l.k === kid && l.at >= since; }).sort(function (a, b) { return a.at - b.at; }); }
+  function addLog(d, e) { e.id = uid('L'); e.at = e.at || Date.now(); d.logs.unshift(e); return e; }
+  function note(d, text) { d.log.unshift({ at: Date.now(), text: text }); if (d.log.length > 60) d.log.length = 60; }
+  function msg(d, kid, text, kind) { var o = { id: uid('O'), k: kid, at: Date.now(), text: text, kind: kind || 'info', status: 'sent' }; d.outbox.unshift(o); return o; }
+  function qurrahFor(d, ageMoV, wage, priv, year) {
+    var ok = priv && wage <= S.qurrah.wage && ageMoV < S.qurrah.maxAge; return ok ? d.settings.qurrah[Math.max(0, Math.min(3, (year || 1) - 1))] : 0;
+  }
+  function groupFor(ageMoV) { for (var g in S.groups) if (ageMoV >= S.groups[g].from && ageMoV < S.groups[g].to) return g; return ageMoV < 0 ? 'inf' : 'sch'; }
+  function daySummary(d, c) {
+    var L = kidLogs(d, c.id), o = { meals: [], naps: 0, napMin: 0, diapers: 0, acts: [], photos: 0, mood: null };
+    L.forEach(function (l) { if (l.type === 'meal') o.meals.push(l.amt); if (l.type === 'nap') { o.naps++; o.napMin += l.mins || 0; } if (l.type === 'diaper') o.diapers++; if (l.type === 'act') o.acts.push(l.text); if (l.type === 'photo') o.photos++; if (l.type === 'mood') o.mood = l.mood; });
+    return o;
+  }
+
+  /* assistant: plain keyword router over live data */
+  function ask(d, q) {
+    q = (q || '').trim(); var ix = idx(d);
+    if (!q) return { text: 'اكتبي سؤالك عن الأطفال أو الغرف أو الرسوم أو الامتثال' };
+    var has = function () { for (var i = 0; i < arguments.length; i++) if (q.indexOf(arguments[i]) >= 0) return true; return false; };
+    if (has('نسب', 'نسبة', 'حاضن', 'غرف')) { var bad = d.rooms.filter(function (rm) { return !roomState(d, rm).ok; }); return { text: bad.length ? bad.map(function (rm) { var s = roomState(d, rm); return rm.name + ': ' + s.here + ' أطفال حاضرين مع ' + s.carers.length + ' حاضنة والمطلوب ' + s.need; }).join(' · ') : 'كل الغرف ضمن النسبة الآن', go: ['rooms'] }; }
+    if (has('قرة')) { var w = d.qreq.filter(function (x) { return x.status === 'wait'; }); return { text: w.length + ' طلب قرة ينتظر القبول · أقربها للإلغاء يتبقى له ' + (w.length ? Math.round(Math.min.apply(null, w.map(qLeft))) : 0) + ' ساعة · ' + d.kids.filter(function (c) { return c.qurrah; }).length + ' طفلا مستفيدا حاليا', go: ['qurrah'] }; }
+    if (has('حساس')) { var a = d.kids.filter(function (c) { return c.allergy; }); return { text: a.length + ' أطفال عندهم حساسية: ' + a.map(function (c) { return c.first + ' (' + c.allergy + (c.allergyPlan ? '' : ' بلا خطة') + ')'; }).join('، '), go: ['health'] }; }
+    if (has('غاب', 'غائب', 'حضور', 'حضر')) { var ab = d.kids.filter(function (c) { var x = d.att[c.id]; return x && x.abs; }), hr = d.kids.filter(function (c) { return present(d, c); }); return { text: hr.length + ' طفلا في المركز الآن · غائب ' + ab.length + ': ' + ab.map(function (c) { return c.first + ' (' + d.att[c.id].why + ')'; }).join('، '), go: ['attend'] }; }
+    if (has('متأخر', 'رسوم', 'فلوس', 'تحصيل')) { var od = overdue(d), s = od.reduce(function (t, v) { return t + v.parent; }, 0); return { text: od.length + ' فاتورة متأخرة بمجموع ' + F.sar(s), go: ['money'] }; }
+    if (has('إصاب', 'اصاب', 'حادث')) { var ui = d.inc.filter(function (x) { return !x.notified || !x.signed; }); return { text: d.inc.length + ' حادثة في 90 يوما · ' + ui.length + ' تحتاج إبلاغ أو توقيع', go: ['health'] }; }
+    if (has('انتظار', 'تسجيل', 'زيار', 'جديد')) { var f = funnel(d); return { text: f.ask + ' استفسار جديد · ' + f.tour + ' زيارة محجوزة · ' + f.trial + ' في أسبوع التجربة · مقاعد متاحة ' + (occupancy(d).cap - occupancy(d).enrolled), go: ['admit'] }; }
+    if (has('كاميرا', 'كاميرات', 'امتثال', 'ضوابط', 'تفتيش')) return { text: 'جاهزية الامتثال ' + compScore(d) + '٪ · ' + d.cams.filter(function (c) { return !c.ok || c.days < 30; }).length + ' كاميرا تحتاج تدخل', go: ['comp'] };
+    var k = d.kids.filter(function (c) { return q.indexOf(c.first) >= 0; })[0];
+    if (k) { var sm = daySummary(d, k), st = d.att[k.id]; return { text: k.name + ' · ' + S.groups[k.g].n + ' · ' + (st && st.in && !st.out ? 'في المركز منذ ' + F.t(st.in) : st && st.out ? 'غادر ' + F.t(st.out) : st && st.abs ? 'غائب اليوم' : 'لم يصل بعد') + ' · نام ' + F.dur(sm.napMin) + ' · ' + sm.meals.length + ' وجبات', go: ['kid', k.id] }; }
+    return { text: 'جربي: النسب الآن · طلبات قرة · من غاب اليوم · الرسوم المتأخرة · الحساسية · اسم أي طفل' };
+  }
+
+  window.M = { S: S, F: F, DAY: DAY, MIN: MIN, H: H, dayStart: dayStart, load: load, save: save, reset: reset, idx: idx, ageMo: ageMo, present: present, cap: cap, roomState: roomState, gaps: gaps, score: score, compItems: compItems, compScore: compScore, money: money, occupancy: occupancy, nps: nps, funnel: funnel, kidLogs: kidLogs, addLog: addLog, note: note, msg: msg, qurrahFor: qurrahFor, groupFor: groupFor, daySummary: daySummary, qLeft: qLeft, overdue: overdue, ask: ask, uid: uid, active: weekKids };
+})();
+</script>
+<script>/* One-colour line icons (Lucide style, ISC). ic(name, size) -> svg string */
+window.ICONS = {
+  baby: '<circle cx="12" cy="9" r="5"/><path d="M10 9h.01M14 9h.01M10.5 11a2 2 0 0 0 3 0M12 4c0-1 1-1.5 2-1"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/>',
+  door: '<path d="M4 21h16M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M14 12h.01"/>',
+  cam: '<path d="M23 7l-7 5 7 5z"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+  meal: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+  star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  img: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  med: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 11v6M9 14h6"/>',
+  drop: '<path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0z"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  now: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  lift: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M12 2.5v19M8 9l-1.5 2h3zM16 15l-1.5-2h3z"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/>',
+  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  map: '<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  route: '<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v.01"/>',
+  arrow: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>'
+};
+window.ic = function (n, s) { return '<svg class="ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (window.ICONS[n] || '') + '</svg>'; };
+
+/* مهد · nursery app shell */
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var TID = window.TENANTS[Q.get('t')] ? Q.get('t') : 'lulu';
+  var T = window.TENANTS[TID];
+  var db = M.load(TID);
+  var F = M.F, S = M.S;
+  var root = document.documentElement.style;
+  root.setProperty('--brand', T.brand); root.setProperty('--acc', T.acc); root.setProperty('--paper', T.paper);
+  document.querySelector('meta[name=theme-color]').content = T.brand;
+
+  var NAV = [
+    ['now', 'الآن', 'now', 'اليوم'], ['attend', 'الحضور والاستلام', 'door', 'اليوم'], ['rooms', 'الغرف والنسب', 'layers', 'اليوم'], ['day', 'يوميات الغرفة', 'sun', 'اليوم'], ['kids', 'الأطفال', 'baby', 'اليوم'],
+    ['health', 'الصحة والسلامة', 'heart', 'حماية'], ['comp', 'ضوابط 1447', 'shield', 'حماية'], ['team', 'الفريق', 'users', 'حماية'],
+    ['admit', 'القبول والانتظار', 'spark', 'نمو'], ['qurrah', 'قرة', 'star', 'نمو'], ['money', 'الرسوم', 'coins', 'نمو'], ['results', 'النتائج', 'target', 'نمو'],
+    ['outbox', 'رسائل الأهالي', 'msg', 'النظام'], ['settings', 'الإعدادات', 'gear', 'النظام']
+  ];
+  var ROLES = {
+    owner: { n: 'المالكة', v: null },
+    director: { n: 'المديرة', v: ['now', 'attend', 'rooms', 'day', 'kids', 'health', 'comp', 'team', 'admit', 'qurrah', 'outbox', 'results'] },
+    carer: { n: 'الحاضنة', v: ['day', 'attend', 'kids', 'health'] },
+    front: { n: 'الاستقبال', v: ['attend', 'admit', 'qurrah', 'outbox', 'kids'] },
+    accounts: { n: 'الحسابات', v: ['money', 'qurrah', 'outbox', 'results'] }
+  };
+  var role = ROLES[Q.get('role')] ? Q.get('role') : (localStorage.getItem('kon-mahd-role:' + TID) || 'owner');
+  function allowed(v) { var r = ROLES[role].v; return !r || r.indexOf(v) >= 0; }
+  function first() { var r = ROLES[role].v; return r ? r[0] : 'now'; }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
+  function save() { M.save(db); }
+
+  function badges() {
+    var rb = db.rooms.filter(function (r) { return !M.roomState(db, r).ok; }).length;
+    return {
+      rooms: [rb, rb > 0],
+      outbox: [db.msgs.filter(function (m) { return m.from === 'parent' && !m.read; }).length],
+      qurrah: [db.qreq.filter(function (q) { return q.status === 'wait'; }).length, db.qreq.some(function (q) { return q.status === 'wait' && M.qLeft(q) < 24; })],
+      health: [db.inc.filter(function (x) { return !x.notified || !x.signed; }).length, true],
+      admit: [db.leads.filter(function (l) { return l.stage === 'ask' && !l.touch; }).length]
+    };
+  }
+  function renderNav(cur) {
+    var b = badges(), h = '', g = '';
+    var logo = esc(T.short.slice(0, 1));
+    h += '<div class="brandrow"><span class="lg">' + logo + '</span><span><b>' + esc(T.name) + '</b><small>مهد · نظام تشغيل الحضانة</small></span></div>';
+    NAV.forEach(function (n) {
+      if (!allowed(n[0])) return;
+      if (n[3] !== g) { g = n[3]; h += '<div class="grp">' + g + '</div>'; }
+      var bd = b[n[0]] && b[n[0]][0] ? '<span class="bd' + (b[n[0]][1] ? ' r' : '') + '">' + b[n[0]][0] + '</span>' : '';
+      h += '<a href="#' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + '<span>' + n[1] + '</span>' + bd + '</a>';
+    });
+    h += '<div class="foot">بيانات تجريبية للعرض<br>من كُن · مهد</div>';
+    $('#side').innerHTML = h;
+    // phone tabs
+    var tabs = (ROLES[role].v || ['now', 'attend', 'rooms', 'kids']).slice(0, 4), t = '';
+    tabs.forEach(function (id) { var n = NAV.filter(function (x) { return x[0] === id; })[0]; var bd = b[id] && b[id][0] ? '<span class="bd">' + b[id][0] + '</span>' : ''; t += '<a href="#' + id + '"' + (cur === id ? ' aria-current="page"' : '') + '>' + ic(n[2], 20) + n[1] + bd + '</a>'; });
+    t += '<button type="button" id="moreBtn">' + ic('more', 20) + 'المزيد</button>';
+    $('#tabs').innerHTML = t;
+    $('#moreBtn').onclick = function () {
+      var m = '<div class="sh"><h2>كل الأقسام</h2><button class="btn g s" data-close>' + ic('x') + '</button></div><div class="moregrid">';
+      NAV.forEach(function (n) { if (allowed(n[0])) m += '<a href="#' + n[0] + '" data-close>' + ic(n[2], 22) + n[1] + '</a>'; });
+      m += '</div><div class="sec"><label class="f">الدور<select class="inp" id="roleSel2">' + roleOpts() + '</select></label></div>';
+      sheet(m); $('#roleSel2').onchange = function () { setRole(this.value); };
+    };
+  }
+  function roleOpts() { var o = ''; for (var k in ROLES) o += '<option value="' + k + '"' + (k === role ? ' selected' : '') + '>' + ROLES[k].n + '</option>'; return o; }
+  function setRole(r) { role = r; localStorage.setItem('kon-mahd-role:' + TID, r); closeSheet(); location.hash = first(); route(); toast('أنت الآن بدور ' + ROLES[r].n); }
+  function renderTop(title) {
+    $('#top').innerHTML = '<h1>' + esc(title) + '</h1><span class="sp"></span><span class="demo">بيانات تجريبية</span><button class="askb" id="askB" type="button" aria-label="اسأل النظام">' + ic('search', 16) + '<span>اسألي عن أي طفل أو غرفة</span><kbd>⌘K</kbd></button><select class="rolesel" id="roleSel" aria-label="الدور">' + roleOpts() + '</select>';
+    $('#roleSel').onchange = function () { setRole(this.value); };
+    $('#askB').onclick = palette;
+  }
+
+  /* sheet */
+  var lastFocus = null;
+  function sheet(html, onOpen) {
+    lastFocus = document.activeElement;
+    $('#sheetIn').innerHTML = html; $('#sheet').hidden = false; $('#scrim').hidden = false;
+    $$('[data-close]', $('#sheet')).forEach(function (b) { b.addEventListener('click', function () { setTimeout(closeSheet, 0); }); });
+    var f = $('#sheet button, #sheet input, #sheet select'); if (f) f.focus();
+    if (onOpen) onOpen($('#sheetIn'));
+  }
+  function closeSheet() { $('#sheet').hidden = true; $('#scrim').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('#scrim').onclick = closeSheet;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSheet(); var p = $('.palette'); if (p) p.remove(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); }
+  });
+
+  /* assistant palette */
+  function palette() {
+    if ($('.palette')) return;
+    var el = document.createElement('div'); el.className = 'palette'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'اسأل النظام');
+    el.innerHTML = '<input id="askI" placeholder="مثلا من غاب اليوم" autocomplete="off"><div class="ans" id="askA" aria-live="polite"><span class="mute">يجيب من بيانات مركزك الحية مباشرة</span></div><div class="sug">' + ['النسب الآن', 'طلبات قرة', 'من غاب اليوم', 'الرسوم المتأخرة', 'الحساسية', 'الإصابات'].map(function (s) { return '<button type="button">' + s + '</button>'; }).join('') + '</div>';
+    document.body.appendChild(el);
+    $('#scrim').hidden = false; $('#scrim').onclick = function () { el.remove(); closeSheet(); $('#scrim').onclick = closeSheet; };
+    var i = $('#askI'); i.focus();
+    function run(q) {
+      var a = M.ask(db, q);
+      $('#askA').innerHTML = esc(a.text) + (a.go ? ' <button class="btn s" id="askGo" type="button">افتح</button>' : '');
+      if (a.go) $('#askGo').onclick = function () { el.remove(); $('#scrim').hidden = true; if (a.go[0] === 'kid') { location.hash = 'kids'; setTimeout(function () { V.kidSheet(a.go[1]); }, 50); } else location.hash = a.go[0]; };
+    }
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(i.value); });
+    $$('.sug button', el).forEach(function (b) { b.onclick = function () { i.value = b.textContent; run(b.textContent); }; });
+  }
+
+  /* router */
+  function route() {
+    var h = (location.hash || '').slice(1) || first();
+    if (!allowed(h)) h = first();
+    var n = NAV.filter(function (x) { return x[0] === h; })[0] || NAV[0];
+    renderNav(n[0]); renderTop(n[1]);
+    var v = $('#view'); v.classList.remove('vin'); void v.offsetWidth; v.classList.add('vin');
+    v.innerHTML = (V[n[0]] || V.now)();
+    if (V['on_' + n[0]]) V['on_' + n[0]](v);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  setInterval(function () { var h = (location.hash || '').slice(1) || first(); if ((h === 'now' || h === 'rooms' || h === 'attend') && $('#sheet').hidden && !$('.palette')) { var y = window.scrollY; route(); window.scrollTo(0, y); } }, 30000);
+
+  window.A = { T: T, TID: TID, get db() { return db; }, set db(x) { db = x; }, esc: esc, $: $, $$: $$, toast: toast, save: save, sheet: sheet, closeSheet: closeSheet, route: route, role: function () { return role; } };
+  window.V = {};
+  window.addEventListener('DOMContentLoaded', route);
+})();
+
+/* مهد · views part 1: today */
+(function () {
+  'use strict';
+  var V = window.V, F = M.F, S = M.S, esc = A.esc, $ = A.$, $$ = A.$$;
+  function db() { return A.db; }
+  function I() { return M.idx(db()); }
+  function today() { return M.dayStart(Date.now()); }
+  function att(c) { return db().att[c.id] || {}; }
+  function stateOf(c) { var a = att(c); return a.abs ? 'abs' : a.out ? 'out' : a.in ? 'in' : 'exp'; }
+  var STL = { abs: 'غائب', out: 'غادر', in: 'في المركز', exp: 'لم يصل' };
+  function av(c, big) { return '<span class="kav' + (c.girl ? ' g' : '') + (big ? ' big' : '') + '">' + esc(c.first.slice(0, 1)) + '</span>'; }
+  V._av = av; V._stateOf = stateOf; V._STL = STL;
+  function parentUrl(c) { return '../parent/?t=' + A.TID + '&c=' + c.id; }
+  V._parentUrl = parentUrl;
+  function ratioMeter(s) {
+    var need = Math.max(s.need, 1), pct = Math.min(100, s.carers.length / need * 100);
+    return '<div class="rm' + (s.ok ? '' : ' bad') + '"><div class="rmb"><i style="width:' + pct + '%"></i></div><span>' + s.carers.length + ' ' + (s.carers.length > 2 ? 'حاضنات' : 'حاضنة') + ' مناوبة · المطلوب ' + s.need + '</span></div>';
+  }
+  V._ratioMeter = ratioMeter;
+
+  /* ---------------- الآن ---------------- */
+  V.now = function () {
+    var d = db(), ix = I(), h = '', gs = M.gaps(d), g0 = gs[0];
+    var here = d.kids.filter(function (c) { return M.present(d, c); }).length, exp = d.kids.filter(function (c) { return stateOf(c) === 'exp'; }).length, abs = d.kids.filter(function (c) { return stateOf(c) === 'abs'; }).length, out = d.kids.filter(function (c) { return stateOf(c) === 'out'; }).length;
+    var hr = new Date(Date.now() + 3 * M.H).getUTCHours(), greet = hr < 12 ? 'صباح الخير' : 'مساء الخير';
+    h += '<div class="hello"><p class="faint sm">' + F.wd(Date.now()) + ' ' + F.dy(Date.now()) + '</p><h2>' + greet + ' · ' + here + ' طفلا بين أيدينا الآن</h2></div>';
+    if (g0) {
+      var urgent = g0.sev === 3;
+      h += '<section class="spot' + (urgent ? ' urgent' : '') + '" aria-labelledby="spotT"><div class="w">';
+      h += '<span class="tag">' + (urgent ? '<span class="live"></span>' : '') + 'أهم ما يحتاجك الآن</span>';
+      h += '<h2 id="spotT">' + esc(g0.title) + '</h2><p class="lead">' + esc(g0.why) + '</p>';
+      if (g0.id === 'ratio') {
+        var rm = d.rooms.filter(function (x) { return !M.roomState(d, x).ok; })[0], s = M.roomState(d, rm), spare = spareCarer(rm);
+        h += '<div class="sec" style="margin-top:16px">' + ratioMeter(s) + '</div>';
+        if (spare) h += '<div class="row" style="margin-top:16px"><button class="btn p" data-move="' + spare.s.id + '" data-to="' + rm.id + '">' + ic('send', 16) + 'انقلي ' + esc(spare.s.name) + ' من ' + esc(spare.from) + ' إلى ' + esc(rm.name) + '</button><a class="btn" href="#rooms">كل الغرف</a></div><p class="faint xs" style="margin-top:8px">الغرفة التي تخرج منها تبقى ضمن النسبة بعد النقل</p>';
+        else h += '<div class="row" style="margin-top:16px"><a class="btn p" href="#team">استدعي حاضنة احتياط</a></div>';
+      } else h += '<div class="row" style="margin-top:16px"><a class="btn p" href="#' + g0.view + '">' + esc(g0.fix) + '</a></div>';
+      h += '</div><div class="d"><h3>' + g0.items.length + ' ' + (g0.items.length > 2 ? 'عناصر' : 'عنصر') + '</h3><div class="list">' + g0.items.slice(0, 5).map(function (x) { return '<div class="li"><span class="m"><span class="t sm">' + esc(x) + '</span></span></div>'; }).join('') + '</div></div></section>';
+    }
+    h += '<div class="grid g4 sec">';
+    h += '<a class="card kpi" href="#attend"><span>في المركز الآن</span><b>' + here + '</b><small>' + exp + ' لم يصلوا · ' + out + ' غادروا</small></a>';
+    h += '<a class="card kpi" href="#attend"><span>غياب اليوم</span><b>' + abs + '</b><small>' + d.kids.filter(function (c) { var a = att(c); return a.abs && a.why === 'لم يبلغ الأهل'; }).length + ' بدون إبلاغ من الأهل</small></a>';
+    var oc = M.occupancy(d);
+    h += '<a class="card kpi" href="#admit"><span>الإشغال</span><b>' + Math.round(oc.pct) + '٪</b><small>' + (oc.cap - oc.enrolled) + ' مقعدا متاحا</small></a>';
+    var np = M.nps(d, 90);
+    h += '<a class="card kpi" href="#results"><span>رضا الأمهات</span><b>' + np.nps + '</b><small>مؤشر صافي من ' + np.n + ' تقييما · 90 يوما</small></a>';
+    h += '</div>';
+    // rooms strip
+    h += '<section class="sec"><div class="hd"><h3>الغرف الآن</h3><a class="lk" href="#rooms">التفاصيل</a></div><div class="grid g' + Math.min(5, d.rooms.length) + ' rooms">';
+    d.rooms.forEach(function (rm) { var s = M.roomState(d, rm); h += '<a class="card room' + (s.ok ? '' : ' bad') + '" href="#rooms"><span class="faint xs">' + S.groups[rm.g].n + '</span><b>' + esc(rm.name) + '</b><span class="big num">' + s.here + '<small>/' + s.enrolled + '</small></span>' + ratioMeter(s) + '</a>'; });
+    h += '</div></section>';
+    // health + gaps
+    var sc = M.score(d);
+    h += '<div class="split sec"><section class="card"><div class="row" style="gap:18px;align-items:center"><div class="ring" style="--v:' + sc + '"><b>' + sc + '</b></div><div><h3>سلامة اليوم</h3><p class="lead sm">كل ما قد يجرح ثقة أم أو يوقف ترخيصا · كل فجوة تغلقينها ترفع الرقم مباشرة</p></div></div><div class="sec" style="margin-top:14px">';
+    if (!gs.length) h += '<p class="empty">لا فجوات مفتوحة · يوم هادئ</p>';
+    gs.slice(0, 6).forEach(function (g) { h += '<div class="gap sev' + g.sev + '"><span class="n">' + g.items.length + '</span><div><h3>' + esc(g.title) + '</h3><p>' + esc(g.why) + '</p></div><a class="btn s" href="#' + g.view + '">' + esc(g.act) + '</a></div>'; });
+    h += '</div></section>';
+    // timeline of the day
+    var L = d.logs.filter(function (l) { return l.at >= today(); }).slice(0, 9);
+    h += '<section class="card"><h3>آخر ما حدث في المركز</h3><div class="list">' + L.map(function (l) { var c = ix.K[l.k]; return '<div class="li">' + av(c) + '<span class="m"><span class="t sm">' + esc(c.first) + ' · ' + S.logTypes[l.type] + '</span><span class="s">' + esc(logText(l)) + '</span></span><span class="e faint">' + F.t(l.at) + '</span></div>'; }).join('') + '</div>';
+    var wm = d.msgs.filter(function (m) { return m.from === 'parent' && !m.read; });
+    if (wm.length) h += '<a class="btn s" href="#outbox" style="margin-top:12px">' + ic('msg', 15) + wm.length + ' رسائل من الأمهات تنتظر</a>';
+    h += '</section></div>';
+    return h;
+  };
+  function logText(l) {
+    if (l.type === 'mood') return S.moods[l.mood];
+    if (l.type === 'meal') return (l.text || '') + ' · ' + S.meals[l.amt];
+    if (l.type === 'nap') return 'نام ' + F.dur(l.mins || 0);
+    return l.text || '';
+  }
+  V._logText = logText;
+  function spareCarer(target) {
+    var d = db(), best = null;
+    d.rooms.forEach(function (rm) {
+      if (rm.id === target.id) return; var s = M.roomState(d, rm); if (s.carers.length - 1 >= s.need && (!best || s.carers.length - s.need > best.slack)) best = { s: s.carers[s.carers.length - 1], from: rm.name, slack: s.carers.length - s.need };
+    });
+    return best;
+  }
+  V.on_now = function (v) { bindMove(v); };
+  function bindMove(v) {
+    $$('[data-move]', v).forEach(function (b) { b.onclick = function () { var d = db(), ix = I(), s = ix.S[b.dataset.move], to = ix.R[b.dataset.to]; s.room = to.id; M.note(d, 'نقلت ' + s.name + ' إلى ' + to.name); A.save(); A.toast('انتقلت ' + s.name + ' إلى ' + to.name + ' · الغرفة الآن ضمن النسبة'); A.route(); }; });
+  }
+
+  /* ---------------- الحضور والاستلام ---------------- */
+  var attFilter = 'all';
+  V.attend = function () {
+    var d = db(), h = '';
+    var counts = { all: d.kids.length, in: 0, exp: 0, out: 0, abs: 0 }; d.kids.forEach(function (c) { counts[stateOf(c)]++; });
+    h += '<p class="lead">لمسة لتسجيل الوصول · والاستلام لا يتم إلا برمز الطفل أو رمز مؤقت ترسله الأم لمن يستلم عنها</p>';
+    h += '<div class="tools"><div class="seg" role="group" aria-label="تصفية">' + [['all', 'الكل'], ['exp', 'لم يصل'], ['in', 'في المركز'], ['out', 'غادر'], ['abs', 'غائب']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (attFilter === x[0]) + '">' + x[1] + ' <span class="faint">' + counts[x[0]] + '</span></button>'; }).join('') + '</div><span class="sp" style="flex:1"></span><input class="inp" id="attQ" placeholder="ابحثي بالاسم" style="width:200px"></div>';
+    var pm = d.msgs.filter(function (m) { return m.pickup && !m.done; });
+    if (pm.length) h += '<div class="note">' + ic('bell', 16) + '<span>' + pm.map(function (m) { var c = I().K[m.k]; return '<b>' + esc(c.first) + '</b> · ' + esc(m.text); }).join('<br>') + '</span></div>';
+    h += '<div class="tiles" id="tiles">';
+    d.rooms.forEach(function (rm) {
+      var ks = d.kids.filter(function (c) { return c.room === rm.id && (attFilter === 'all' || stateOf(c) === attFilter); });
+      if (!ks.length) return;
+      h += '<h3 class="tg">' + esc(rm.name) + ' <span class="faint sm">' + S.groups[rm.g].n + '</span></h3>';
+      ks.forEach(function (c) { var st = stateOf(c), a = att(c); h += '<button type="button" class="tile ' + st + '" data-k="' + c.id + '" data-n="' + esc(c.name) + '">' + av(c) + '<span class="m"><b>' + esc(c.first) + '</b><small>' + STL[st] + (a.in ? ' · ' + F.t(a.in) : '') + (a.out ? ' ← ' + F.t(a.out) : '') + (c.allergy ? ' · <em>حساسية</em>' : '') + '</small></span></button>'; });
+    });
+    h += '</div>';
+    return h;
+  };
+  V.on_attend = function (v) {
+    $$('[data-f]', v).forEach(function (b) { b.onclick = function () { attFilter = b.dataset.f; A.route(); }; });
+    $('#attQ').oninput = function () { var q = this.value.trim(); $$('.tile', v).forEach(function (t) { t.hidden = q && t.dataset.n.indexOf(q) < 0; }); };
+    $$('.tile', v).forEach(function (t) { t.onclick = function () { attSheet(t.dataset.k); }; });
+  };
+  function attSheet(kid) {
+    var d = db(), c = I().K[kid], st = stateOf(c), a = att(c), h = '';
+    h += '<div class="sh"><div class="row">' + av(c, 1) + '<div><h2>' + esc(c.name) + '</h2><p class="mute sm">' + S.groups[c.g].n + ' · ' + F.age(M.ageMo(c)) + ' · ' + STL[st] + '</p></div></div><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div>';
+    if (c.allergy) h += '<div class="note r">' + ic('alert', 16) + '<span>حساسية من ' + esc(c.allergy) + (c.allergyPlan ? ' · الخطة مكتوبة' : ' · لا توجد خطة مكتوبة') + '</span></div>';
+    if (st === 'exp' || st === 'abs') {
+      h += '<h3 style="margin-top:14px">تسجيل الوصول</h3><label class="f" style="margin-top:8px">من أحضره<select class="inp" id="inBy">' + c.pickup.map(function (p) { return '<option>' + esc(p.n) + '</option>'; }).join('') + '</select></label>';
+      h += '<label class="f" style="margin-top:10px">ملاحظة الأم عند الباب<input class="inp" id="inNote" placeholder="مثلا نام متأخرا · عنده تسنين"></label>';
+      h += '<label class="f" style="margin-top:10px">حرارة الاستقبال<input class="inp" id="inTemp" inputmode="decimal" value="36.8"></label>';
+      h += '<button class="btn p bigbtn" id="doIn" style="margin-top:16px">' + ic('check', 18) + 'وصل ' + esc(c.first) + ' · أبلغي الأم</button>';
+      if (st === 'exp') h += '<button class="btn bigbtn" id="doAbs" style="margin-top:8px">سجليه غائبا واسألي الأم بلطف</button>';
+    } else if (st === 'in') {
+      h += '<h3 style="margin-top:14px">التسليم</h3><p class="mute sm">اطلبي رمز الطفل من المستلم · الرمز يظهر للأم في تطبيقها ولا يطبع على أي ورق</p>';
+      h += '<div class="pin" id="pin">' + [0, 1, 2, 3].map(function () { return '<span></span>'; }).join('') + '</div><div class="pad" id="pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(function (n) { return n === '' ? '<span></span>' : '<button type="button" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>';
+      h += '<label class="f" style="margin-top:10px">المستلم<select class="inp" id="outBy">' + c.pickup.map(function (p) { return '<option' + (p.noId ? ' data-noid="1"' : '') + '>' + esc(p.n) + (p.noId ? ' · بلا هوية مسجلة' : '') + '</option>'; }).join('') + '</select></label>';
+      h += '<p class="faint xs" style="margin-top:8px">للعرض: رمز ' + esc(c.first) + ' هو ' + c.code + '</p>';
+    } else if (st === 'out') {
+      h += '<div class="tl" style="margin-top:14px"><div class="on">وصل ' + F.t(a.in) + ' مع ' + esc(a.inBy) + '</div><div class="on">غادر ' + F.t(a.out) + ' مع ' + esc(a.outBy) + (a.verified ? ' · تحقق بالرمز' : '') + '</div></div>';
+    }
+    h += '<div class="row" style="margin-top:16px"><button class="btn s" id="openKid">' + ic('user', 15) + 'ملف الطفل</button><a class="btn s" href="tel:' + c.momPhone + '">' + ic('phone', 15) + 'اتصلي بالأم</a></div>';
+    A.sheet(h, function (el) {
+      var x = $('#doIn', el); if (x) x.onclick = function () {
+        var by = $('#inBy').value, n = $('#inNote').value.trim(), tp = parseFloat($('#inTemp').value) || 0;
+        if (tp >= 37.8) { A.toast('حرارة ' + tp + ' · لا يستقبل حسب سياسة المركز · أبلغي الأم بلطف'); return; }
+        d.att[c.id] = { in: Date.now(), inBy: by, note: n, temp: tp };
+        M.addLog(d, { k: c.id, type: 'in', text: 'وصل مع ' + by.split(' (')[0] + (n ? ' · ' + n : ''), by: 'front' });
+        M.msg(d, c.id, 'وصل ' + c.first + ' بالسلامة الساعة ' + F.t(Date.now()) + ' · نتابعه معك طول اليوم', 'arrive');
+        M.note(d, 'وصل ' + c.first); A.save(); A.closeSheet(); A.toast('وصل ' + c.first + ' · وصل إشعار للأم'); A.route();
+      };
+      var ab = $('#doAbs', el); if (ab) ab.onclick = function () { d.att[c.id] = { abs: true, why: 'لم يبلغ الأهل', by: 'front' }; M.msg(d, c.id, 'صباح الخير · افتقدنا ' + c.first + ' اليوم · إن شاء الله بخير؟ نحن هنا لو احتجتم أي شيء', 'absent'); A.save(); A.closeSheet(); A.toast('سجل غائبا · وصلت الأم رسالة اطمئنان'); A.route(); };
+      var pin = '', pd = $('#pad', el);
+      if (pd) $$('button', pd).forEach(function (b) { b.onclick = function () {
+        var n = b.dataset.n; if (n === '⌫') pin = pin.slice(0, -1); else if (pin.length < 4) pin += n;
+        $$('#pin span', el).forEach(function (s, i) { s.className = i < pin.length ? 'on' : ''; });
+        if (pin.length === 4) {
+          var ok = pin === c.code || (c.tmp && c.tmp.code === pin && c.tmp.until > Date.now());
+          var sel = $('#outBy').selectedOptions[0];
+          if (!ok) { $('#pin', el).classList.add('err'); A.toast('الرمز غير صحيح · لا تسلمي الطفل واتصلي بالأم'); pin = ''; setTimeout(function () { $$('#pin span', el).forEach(function (s) { s.className = ''; }); $('#pin', el).classList.remove('err'); }, 700); return; }
+          var who = c.tmp && c.tmp.code === pin ? c.tmp.n : $('#outBy').value.split(' · ')[0];
+          d.att[c.id].out = Date.now(); d.att[c.id].outBy = who; d.att[c.id].verified = true;
+          if (c.tmp && c.tmp.code === pin) c.tmp = null;
+          d.msgs.forEach(function (m) { if (m.k === c.id && m.pickup) m.done = true; });
+          M.addLog(d, { k: c.id, type: 'out', text: 'استلمه ' + who.split(' (')[0] + ' · تم التحقق بالرمز', by: 'front' });
+          M.msg(d, c.id, 'استلم ' + who.split(' (')[0] + ' ' + c.first + ' الساعة ' + F.t(Date.now()) + ' · تحقق بالرمز · ملخص يومه في التطبيق', 'pickup');
+          A.save(); A.closeSheet(); A.toast('سلم ' + c.first + ' بأمان · وصل إشعار للأم'); A.route();
+        }
+      }; });
+      $('#openKid', el).onclick = function () { V.kidSheet(c.id); };
+    });
+  }
+
+  /* ---------------- الغرف والنسب ---------------- */
+  V.rooms = function () {
+    var d = db(), h = '';
+    h += '<p class="lead">النسبة تحسب لحظيا من الأطفال الحاضرين فعلا والحاضنات المناوبات · السعة تحسب من مساحة الغرفة بمترين لكل طفل</p><div class="grid g2 sec" style="margin-top:14px">';
+    d.rooms.forEach(function (rm) {
+      var s = M.roomState(d, rm), G = S.groups[rm.g];
+      h += '<section class="card rcard' + (s.ok ? '' : ' bad') + '"><div class="row" style="justify-content:space-between"><div><h3>' + esc(rm.name) + '</h3><p class="faint sm">' + G.n + ' · ' + G.age + '</p></div>' + (s.ok ? '<span class="pill o">ضمن النسبة</span>' : '<span class="pill r">تحت النسبة</span>') + '</div>';
+      h += '<div class="grid g3" style="margin-top:14px"><div class="kpi"><span>حاضر الآن</span><b>' + s.here + '</b></div><div class="kpi"><span>مسجل</span><b>' + s.enrolled + '</b><small>من ' + s.cap + ' حسب المساحة</small></div><div class="kpi"><span>النسبة</span><b>1:' + s.ratio + '</b><small>' + (G.src === 'rule' ? 'من الضوابط' : 'إعداد المركز') + '</small></div></div>';
+      h += '<div style="margin-top:12px">' + ratioMeter(s) + '</div><div class="row" style="margin-top:12px;gap:6px">' + s.carers.map(function (c) { return '<span class="pill b">' + esc(c.name) + '</span>'; }).join('') + '</div>';
+      if (!s.ok) { var sp = spareCarer(rm); h += sp ? '<button class="btn p s" style="margin-top:12px" data-move="' + sp.s.id + '" data-to="' + rm.id + '">انقلي ' + esc(sp.s.name) + ' من ' + esc(sp.from) + '</button>' : '<a class="btn p s" style="margin-top:12px" href="#team">استدعي حاضنة احتياط</a>'; }
+      h += '<div class="faces">' + s.kids.map(function (c) { return '<span title="' + esc(c.first) + '" class="' + (M.present(d, c) ? '' : 'off') + '">' + av(c) + '</span>'; }).join('') + '</div></section>';
+    });
+    h += '</div>';
+    var off = d.staff.filter(function (s) { return !s.on; });
+    if (off.length) h += '<p class="faint sm sec">غائبات اليوم: ' + off.map(function (s) { return s.name + ' (' + (s.offWhy || 'إجازة') + ')'; }).join('، ') + '</p>';
+    return h;
+  };
+  V.on_rooms = function (v) { bindMove(v); };
+
+  /* ---------------- يوميات الغرفة (tablet for the carer) ---------------- */
+  var dayRoom = null, daySel = {};
+  V.day = function () {
+    var d = db(); if (!dayRoom || !I().R[dayRoom]) dayRoom = d.rooms[1] ? d.rooms[1].id : d.rooms[0].id;
+    var rm = I().R[dayRoom], here = d.kids.filter(function (c) { return c.room === rm.id && M.present(d, c); }), h = '';
+    h += '<div class="tools"><div class="seg" role="group" aria-label="الغرفة">' + d.rooms.map(function (r) { return '<button type="button" data-room="' + r.id + '" aria-pressed="' + (r.id === dayRoom) + '">' + esc(r.name.replace('غرفة ', '')) + '</button>'; }).join('') + '</div></div>';
+    h += '<p class="lead">اختاري طفلا أو أكثر ثم لمسة واحدة تسجل للجميع · كل تسجيل يصل للأم فورا بصياغة دافئة</p>';
+    h += '<div class="pick" id="pick"><button type="button" class="allb" id="selAll">الكل (' + here.length + ')</button>' + here.map(function (c) { var sm = M.daySummary(d, c); return '<button type="button" class="pk' + (daySel[c.id] ? ' on' : '') + '" data-k="' + c.id + '">' + av(c) + '<b>' + esc(c.first) + '</b><small>' + (sm.napMin ? 'نام ' + F.dur(sm.napMin) : 'لم ينم') + ' · ' + sm.meals.length + ' وجبات' + (c.g === 'inf' || c.g === 'tod' ? ' · ' + sm.diapers + ' تغيير' : '') + '</small>' + (c.allergy ? '<i class="al">حساسية</i>' : '') + (c.settle ? '<i class="st">يتأقلم</i>' : '') + '</button>'; }).join('') + '</div>';
+    var acts = [['meal', 'meal', 'وجبة'], ['nap', 'moon', 'قيلولة'], ['diaper', 'drop', rm.g === 'inf' || rm.g === 'tod' ? 'تغيير' : 'دورة المياه'], ['act', 'star', 'نشاط'], ['mood', 'heart', 'المزاج'], ['photo', 'img', 'لحظة مصورة'], ['note', 'pen', 'ملاحظة']];
+    h += '<div class="acts" id="acts">' + acts.map(function (a) { return '<button type="button" data-a="' + a[0] + '">' + ic(a[1], 24) + '<span>' + a[2] + '</span></button>'; }).join('') + '</div>';
+    var L = d.logs.filter(function (l) { return l.at >= today() && I().K[l.k] && I().K[l.k].room === rm.id; }).slice(0, 12);
+    h += '<section class="card sec"><h3>سجل الغرفة اليوم</h3><div class="list">' + (L.length ? L.map(function (l) { var c = I().K[l.k]; return '<div class="li">' + av(c) + '<span class="m"><span class="t sm">' + esc(c.first) + ' · ' + S.logTypes[l.type] + '</span><span class="s">' + esc(logText(l)) + '</span></span><span class="e faint">' + F.t(l.at) + '</span></div>'; }).join('') : '<p class="empty">لا تسجيلات بعد</p>') + '</div></section>';
+    return h;
+  };
+  V.on_day = function (v) {
+    $$('[data-room]', v).forEach(function (b) { b.onclick = function () { dayRoom = b.dataset.room; daySel = {}; A.route(); }; });
+    $$('.pk', v).forEach(function (b) { b.onclick = function () { daySel[b.dataset.k] = !daySel[b.dataset.k]; b.classList.toggle('on'); }; });
+    $('#selAll').onclick = function () { var all = $$('.pk', v).every(function (b) { return b.classList.contains('on'); }); $$('.pk', v).forEach(function (b) { daySel[b.dataset.k] = !all; b.classList.toggle('on', !all); }); };
+    $$('#acts button', v).forEach(function (b) { b.onclick = function () { var ks = Object.keys(daySel).filter(function (k) { return daySel[k]; }); if (!ks.length) { A.toast('اختاري طفلا واحدا على الأقل'); return; } logSheet(b.dataset.a, ks); }; });
+  };
+  function logSheet(type, ks) {
+    var d = db(), ix = I(), names = ks.map(function (k) { return ix.K[k].first; }).join('، '), h = '';
+    h += '<div class="sh"><div><h2>' + S.logTypes[type] + '</h2><p class="mute sm">' + esc(names) + '</p></div><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div>';
+    var allergic = ks.filter(function (k) { return ix.K[k].allergy; });
+    if (type === 'meal') {
+      if (allergic.length) h += '<div class="note r">' + ic('alert', 16) + '<span>' + allergic.map(function (k) { return ix.K[k].first + ' حساسية ' + ix.K[k].allergy; }).join(' · ') + ' · تأكدي من الوجبة قبل التقديم</span></div>';
+      h += '<label class="f">الوجبة<select class="inp" id="lM"><option>فطور: لبنة وخبز بر وتفاح</option><option>سناك: موز وبسكويت شوفان</option><option>غداء: أرز بالدجاج وخضار</option><option>سناك العصر: زبادي وتمر</option><option>رضعة حليب</option></select></label><div class="seg" id="lA" style="margin-top:12px">' + Object.keys(S.meals).map(function (k, i) { return '<button type="button" data-v="' + k + '" aria-pressed="' + (i === 0) + '">' + S.meals[k] + '</button>'; }).join('') + '</div>';
+    } else if (type === 'nap') {
+      h += '<div class="seg" id="lA">' + [20, 40, 60, 90, 120].map(function (m, i) { return '<button type="button" data-v="' + m + '" aria-pressed="' + (i === 2) + '">' + F.dur(m) + '</button>'; }).join('') + '</div>';
+    } else if (type === 'diaper') {
+      h += '<div class="seg" id="lA">' + ['جاف', 'مبلل', 'متسخ', 'ذهب لدورة المياه وحده'].map(function (m, i) { return '<button type="button" data-v="' + m + '" aria-pressed="' + (i === 1) + '">' + m + '</button>'; }).join('') + '</div>';
+    } else if (type === 'act') {
+      h += '<label class="f">النشاط<select class="inp" id="lM">' + S.acts.map(function (a) { return '<option>' + a + '</option>'; }).join('') + '</select></label><label class="f" style="margin-top:10px">المهارة التي تنميها<select class="inp" id="lS"><option>لغة</option><option>حركة دقيقة</option><option>حركة كبيرة</option><option>اجتماعي</option><option>إبداع</option><option>تركيز</option></select></label>';
+    } else if (type === 'mood') {
+      h += '<div class="seg" id="lA">' + Object.keys(S.moods).map(function (k, i) { return '<button type="button" data-v="' + k + '" aria-pressed="' + (i === 0) + '">' + S.moods[k] + '</button>'; }).join('') + '</div>';
+    } else if (type === 'photo') {
+      h += '<div class="shot"><span>' + ic('img', 34) + '</span><p class="sm">في التطبيق الحقيقي تفتح الكاميرا · الصورة تصل فقط لأم الطفل الموجود فيها وتحذف من جهاز الغرفة بعد الإرسال</p></div>';
+      var nop = ks.filter(function (k) { return !ix.K[k].photos; }); if (nop.length) h += '<div class="note">' + ic('lock', 16) + '<span>' + nop.map(function (k) { return ix.K[k].first; }).join('، ') + ' بدون إذن تصوير من الأهل · لن يصور</span></div>';
+      h += '<label class="f" style="margin-top:10px">كلمة مع الصورة<input class="inp" id="lM" value="لحظة من ' + S.acts[0] + '"></label>';
+    } else {
+      h += '<label class="f">الملاحظة<textarea class="inp" id="lM" rows="3" style="height:auto;padding:10px" placeholder="اكتبي ما تحب الأم أن تعرفه"></textarea></label>';
+    }
+    h += '<button class="btn p bigbtn" id="lGo" style="margin-top:18px">' + ic('send', 18) + 'سجلي وأرسلي للأمهات</button>';
+    A.sheet(h, function (el) {
+      var val = null; $$('#lA button', el).forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') val = b.dataset.v; b.onclick = function () { $$('#lA button', el).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); val = b.dataset.v; }; });
+      $('#lGo', el).onclick = function () {
+        var txt = $('#lM', el) ? $('#lM', el).value : '';
+        ks.forEach(function (k) {
+          var c = ix.K[k], e = { k: k, type: type, by: 'carer' };
+          if (type === 'photo' && !c.photos) return;
+          if (type === 'meal') { e.text = txt; e.amt = val; e.meal = txt.indexOf('غداء') >= 0 ? 'lunch' : 'snack'; }
+          else if (type === 'nap') e.mins = +val; else if (type === 'diaper') e.text = val; else if (type === 'mood') e.mood = val;
+          else if (type === 'act') { e.text = txt; e.skill = $('#lS', el).value; } else if (type === 'photo') { e.text = txt; e.hue = Math.floor(Math.random() * 6); } else e.text = txt;
+          M.addLog(d, e);
+        });
+        A.save(); A.closeSheet(); daySel = {}; A.toast('سجل ' + S.logTypes[type] + ' لـ ' + ks.length + ' · وصل للأمهات'); A.route();
+      };
+    });
+  }
+
+  /* ---------------- الأطفال ---------------- */
+  var kidQ = '';
+  V.kids = function () {
+    var d = db(), ix = I(), h = '';
+    h += '<div class="tools"><input class="inp" id="kQ" placeholder="ابحثي باسم الطفل أو الأم" value="' + esc(kidQ) + '" style="width:min(320px,100%)"><span class="faint sm">' + d.kids.length + ' طفلا مسجلا · ' + d.kids.filter(function (c) { return c.qurrah; }).length + ' بدعم قرة · ' + d.kids.filter(function (c) { return c.allergy; }).length + ' بحساسية</span></div>';
+    h += '<div class="card" style="padding:0;overflow:auto"><table class="tbl" id="ktbl"><thead><tr><th>الطفل</th><th>الغرفة</th><th class="hm">العمر</th><th class="hm">الأم</th><th>اليوم</th><th class="hm">ملاحظات</th></tr></thead><tbody>';
+    d.kids.forEach(function (c) { var st = stateOf(c); h += '<tr class="cl" data-k="' + c.id + '" data-s="' + esc(c.name + ' ' + c.mom) + '"><td><span class="row" style="gap:8px;flex-wrap:nowrap">' + av(c) + esc(c.name.split(' ').slice(0, 2).join(' ')) + '</span></td><td>' + esc(ix.R[c.room].name.replace('غرفة ', '')) + '</td><td class="hm">' + F.age(M.ageMo(c)) + '</td><td class="hm">' + esc(c.mom) + '</td><td><span class="pill ' + (st === 'in' ? 'o' : st === 'abs' ? 'a' : '') + '">' + STL[st] + '</span></td><td class="hm">' + (c.allergy ? '<span class="pill r">' + esc(c.allergy) + '</span> ' : '') + (c.qurrah ? '<span class="pill b">قرة</span> ' : '') + (c.settle ? '<span class="pill a">يتأقلم يوم ' + c.settle + '</span>' : '') + '</td></tr>'; });
+    h += '</tbody></table></div>';
+    return h;
+  };
+  V.on_kids = function (v) {
+    function f() { var q = $('#kQ').value.trim(); kidQ = q; $$('#ktbl tr[data-k]', v).forEach(function (t) { t.hidden = q && t.dataset.s.indexOf(q) < 0; }); }
+    $('#kQ').oninput = f; f();
+    $$('#ktbl tr[data-k]', v).forEach(function (t) { t.onclick = function () { V.kidSheet(t.dataset.k); }; });
+  };
+  V.kidSheet = function (kid) {
+    var d = db(), ix = I(), c = ix.K[kid], sm = M.daySummary(d, c), h = '';
+    h += '<div class="sh"><div class="row">' + av(c, 1) + '<div><h2>' + esc(c.name) + '</h2><p class="mute sm">' + S.groups[c.g].n + ' · ' + esc(ix.R[c.room].name) + ' · ' + F.age(M.ageMo(c)) + '</p></div></div><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div>';
+    if (c.settle) h += '<div class="script"><b>يوم ' + c.settle + ' من فترة التأقلم</b>الأيام الأولى تقاس بثقة الأم قبل راحة الطفل · رسالة قصيرة كل ساعتين في أول أسبوعين تخفف قلقها وتقلل الاتصالات وتمنع الانسحاب المبكر</div>';
+    h += '<dl class="kv sm" style="margin-top:14px"><dt>الأم</dt><dd>' + esc(c.mom) + ' · ' + esc(c.momJob) + '</dd><dt>الأب</dt><dd>' + esc(c.dad) + '</dd><dt>الخطة</dt><dd>' + S.plans[c.plan] + '</dd><dt>منذ</dt><dd>' + F.dy(c.joined) + '</dd><dt>قرة</dt><dd>' + (c.qurrah ? 'مستفيدة · السنة ' + c.qurrah.year : c.priv && c.wage <= 8000 ? '<span class="pill a">قد تكون مؤهلة ولم تسجل</span>' : 'غير مؤهلة') + '</dd><dt>الحساسية</dt><dd>' + (c.allergy ? esc(c.allergy) + (c.allergyPlan ? ' · الخطة مكتوبة' : ' · <button class="btn s" id="mkPlan">اكتبي الخطة</button>') : 'لا يوجد') + '</dd><dt>دواء</dt><dd>' + (esc(c.med) || 'لا يوجد') + '</dd><dt>التصوير</dt><dd>' + (c.photos ? 'مسموح للأم فقط' : 'غير مسموح') + '</dd></dl>';
+    h += '<h3 class="sec" style="margin-top:20px">المخولون بالاستلام</h3><div class="list">' + c.pickup.map(function (p, i) { return '<div class="li"><span class="m"><span class="t sm">' + esc(p.n) + '</span><span class="s">' + (p.noId ? 'لا توجد صورة هوية مسجلة' : 'الهوية موثقة') + '</span></span>' + (p.noId ? '<button class="btn s" data-id="' + i + '">اطلبي الهوية من الأم</button>' : '<span class="pill o">موثق</span>') + '</div>'; }).join('') + '</div>';
+    h += '<h3 class="sec" style="margin-top:20px">يومه حتى الآن</h3><p class="mute sm">نام ' + F.dur(sm.napMin) + ' · ' + sm.meals.length + ' وجبات · ' + sm.acts.length + ' أنشطة' + (sm.mood ? ' · ' + S.moods[sm.mood] : '') + '</p><div class="tl" style="margin-top:10px">' + M.kidLogs(d, c.id).map(function (l) { return '<div class="on">' + F.t(l.at) + ' · ' + S.logTypes[l.type] + ' · ' + esc(logText(l)) + '</div>'; }).join('') + '</div>';
+    h += '<div class="row sec" style="margin-top:20px"><a class="btn p s" href="' + parentUrl(c) + '" target="_blank" rel="noopener">' + ic('phone', 15) + 'تطبيق الأم كما تراه</a><a class="btn s" href="tel:' + c.momPhone + '">اتصلي بالأم</a></div>';
+    A.sheet(h, function (el) {
+      var mp = $('#mkPlan', el); if (mp) mp.onclick = function () { c.allergyPlan = true; M.note(d, 'كتبت خطة حساسية ' + c.first); A.save(); A.toast('حفظت الخطة · تظهر للطاهية وكل حاضنة تستلم الغرفة'); V.kidSheet(kid); };
+      $$('[data-id]', el).forEach(function (b) { b.onclick = function () { var p = c.pickup[+b.dataset.id]; M.msg(d, c.id, 'لأمان ' + c.first + ' نحتاج صورة هوية ' + p.n.split(' (')[0] + ' مرة واحدة فقط · ترفعينها من التطبيق في أقل من دقيقة', 'id'); p.noId = false; A.save(); A.toast('أرسل الطلب للأم · وسجل كموثق للعرض'); V.kidSheet(kid); }; });
+    });
+  };
+})();
+
+/* مهد · views part 2: protection, growth, system */
+(function () {
+  'use strict';
+  var V = window.V, F = M.F, S = M.S, esc = A.esc, $ = A.$, $$ = A.$$;
+  function db() { return A.db; }
+  function I() { return M.idx(db()); }
+  var av = V._av;
+  var ROLE = { director: 'المديرة', carer: 'حاضنة', nurse: 'ممرضة', front: 'الاستقبال', cook: 'الطاهية', helper: 'مساعدة' };
+
+  /* ---------------- الصحة والسلامة ---------------- */
+  V.health = function () {
+    var d = db(), ix = I(), h = '';
+    var open = d.inc.filter(function (x) { return !x.notified || !x.signed; });
+    h += '<p class="lead">كل إصابة مهما صغرت تصل الأم قبل أن تراها · التقرير يوقع رقميا من الحاضنة والمديرة والأم ويحفظ مع تسجيل الكاميرا لنفس الدقيقة</p>';
+    h += '<div class="grid g4 sec" style="margin-top:14px"><div class="card kpi"><span>حوادث 90 يوما</span><b>' + d.inc.length + '</b><small>' + Math.round(d.inc.length / Math.max(1, d.kids.length) * 100) + ' لكل 100 طفل</small></div><div class="card kpi"><span>متوسط إبلاغ الأم</span><b>' + F.dur(avgNotify(d)) + '</b><small>الهدف أقل من 15 دقيقة</small></div><div class="card kpi"><span>حساسية</span><b>' + d.kids.filter(function (c) { return c.allergy; }).length + '</b><small>' + d.kids.filter(function (c) { return c.allergy && !c.allergyPlan; }).length + ' بلا خطة</small></div><div class="card kpi"><span>أدوية بإذن</span><b>' + d.kids.filter(function (c) { return c.med; }).length + '</b><small>كل جرعة تسجل بالوقت</small></div></div>';
+    h += '<div class="split sec"><section class="card"><div class="row" style="justify-content:space-between"><h3>سجل الحوادث</h3><button class="btn p s" id="newInc">' + ic('plus', 15) + 'سجلي حادثة</button></div><div class="list" style="margin-top:8px">';
+    d.inc.slice(0, 12).forEach(function (x) { var c = ix.K[x.k]; h += '<button type="button" class="li" data-inc="' + x.id + '">' + av(c) + '<span class="m"><span class="t sm">' + esc(c.first) + ' · ' + S.incTypes[x.type] + '</span><span class="s">' + esc(x.action) + '</span></span><span class="e">' + (!x.notified ? '<span class="pill r">لم تبلغ الأم</span>' : !x.signed ? '<span class="pill a">ينتظر التوقيع</span>' : '<span class="faint">' + F.ago(x.at) + '</span>') + '</span></button>'; });
+    h += '</div></section><section class="card"><h3>خطط الحساسية</h3><p class="mute sm">تظهر للطاهية على شاشة المطبخ وللحاضنة البديلة عند استلام الغرفة</p><div class="list" style="margin-top:8px">';
+    d.kids.filter(function (c) { return c.allergy; }).forEach(function (c) { h += '<div class="li">' + av(c) + '<span class="m"><span class="t sm">' + esc(c.first) + ' · ' + esc(c.allergy) + '</span><span class="s">' + esc(ix.R[c.room].name) + '</span></span>' + (c.allergyPlan ? '<span class="pill o">الخطة مكتوبة</span>' : '<button class="btn s" data-plan="' + c.id + '">اكتبي الخطة</button>') + '</div>'; });
+    h += '</div><h3 class="sec" style="margin-top:18px">سياسة المرض</h3><div class="script" style="margin-top:8px"><b>متى يبقى الطفل في البيت</b>حرارة 37.8 فأعلى · استفراغ أو إسهال خلال 24 ساعة · طفح غير مشخص · يعود بعد 24 ساعة بلا حرارة بدون خافض</div></section></div>';
+    return h;
+  };
+  function avgNotify(d) { var a = d.inc.filter(function (x) { return x.notified; }); return a.length ? a.reduce(function (s, x) { return s + (x.notified - x.at) / M.MIN; }, 0) / a.length : 0; }
+  V.on_health = function (v) {
+    $$('[data-plan]', v).forEach(function (b) { b.onclick = function () { var c = I().K[b.dataset.plan]; c.allergyPlan = true; A.save(); A.toast('حفظت خطة ' + c.first); A.route(); }; });
+    $$('[data-inc]', v).forEach(function (b) { b.onclick = function () { incSheet(b.dataset.inc); }; });
+    $('#newInc').onclick = newInc;
+  };
+  function incSheet(id) {
+    var d = db(), x = d.inc.filter(function (i) { return i.id === id; })[0], c = I().K[x.k], by = I().S[x.by], h = '';
+    h += '<div class="sh"><div><h2>' + S.incTypes[x.type] + ' · ' + esc(c.first) + '</h2><p class="mute sm">' + F.dy(x.at) + ' ' + F.t(x.at) + ' · ' + esc(I().R[x.room].name) + '</p></div><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div>';
+    h += '<dl class="kv sm"><dt>ما حدث</dt><dd>' + S.incTypes[x.type] + '</dd><dt>الإجراء</dt><dd>' + esc(x.action) + '</dd><dt>الحاضنة</dt><dd>' + esc(by ? by.name : '') + '</dd><dt>الكاميرا</dt><dd>مقطع ' + F.t(x.at - 2 * M.MIN) + ' إلى ' + F.t(x.at + 3 * M.MIN) + ' محفوظ مع التقرير</dd><dt>إبلاغ الأم</dt><dd>' + (x.notified ? 'بعد ' + F.dur((x.notified - x.at) / M.MIN) : '<span class="pill r">لم تبلغ بعد</span>') + '</dd><dt>التوقيع</dt><dd>' + (x.signed ? 'موقع من الحاضنة والمديرة والأم' : 'ينتظر') + '</dd></dl>';
+    if (!x.notified) h += '<div class="script" style="margin-top:16px"><b>رسالة جاهزة للأم · صادقة وهادئة</b>' + esc(incMsg(c, x)) + '</div><button class="btn p bigbtn" id="notify" style="margin-top:12px">' + ic('send', 18) + 'أرسلي الآن واطلبي التوقيع</button>';
+    else if (!x.signed) h += '<button class="btn p bigbtn" id="sign" style="margin-top:16px">' + ic('pen', 18) + 'وقعي كمديرة واطلبي توقيع الأم</button>';
+    A.sheet(h, function (el) {
+      var n = $('#notify', el); if (n) n.onclick = function () { x.notified = Date.now(); x.signed = true; M.msg(d, c.id, incMsg(c, x), 'incident'); M.note(d, 'أبلغت أم ' + c.first + ' بحادثة'); A.save(); A.closeSheet(); A.toast('وصلت الأم الرسالة مع التقرير للتوقيع'); A.route(); };
+      var s = $('#sign', el); if (s) s.onclick = function () { x.signed = true; A.save(); A.closeSheet(); A.toast('وقع التقرير'); A.route(); };
+    });
+  }
+  function incMsg(c, x) { return 'أهلا أم ' + c.first + ' · نحب نطمنك أولا أن ' + c.first + ' بخير الآن · الساعة ' + F.t(x.at) + ' حصلت ' + S.incTypes[x.type] + ' وتعاملنا معها مباشرة: ' + x.action + ' · التقرير الكامل في التطبيق ونحن على الخط لو حبيتي تتكلمين معنا'; }
+  function newInc() {
+    var d = db(), h = '<div class="sh"><h2>حادثة جديدة</h2><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div>';
+    h += '<label class="f">الطفل<select class="inp" id="nK">' + d.kids.filter(function (c) { return M.present(d, c); }).map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + '</option>'; }).join('') + '</select></label><label class="f" style="margin-top:10px">النوع<select class="inp" id="nT">' + Object.keys(S.incTypes).map(function (k) { return '<option value="' + k + '">' + S.incTypes[k] + '</option>'; }).join('') + '</select></label><label class="f" style="margin-top:10px">ماذا فعلتم<input class="inp" id="nA" value="كمادة باردة ومراقبة لمدة ساعة"></label>';
+    h += '<button class="btn p bigbtn" id="nGo" style="margin-top:16px">سجلي وجهزي رسالة الأم</button>';
+    A.sheet(h, function (el) { $('#nGo', el).onclick = function () { var c = I().K[$('#nK').value]; var x = { id: 'I' + Date.now().toString(36), k: c.id, type: $('#nT').value, at: Date.now(), room: c.room, action: $('#nA').value, notified: null, signed: false, by: d.staff.filter(function (s) { return s.room === c.room; })[0].id }; d.inc.unshift(x); A.save(); incSheet(x.id); }; });
+  }
+
+  /* ---------------- ضوابط 1447 ---------------- */
+  V.comp = function () {
+    var d = db(), items = M.compItems(d), sc = M.compScore(d), R = {}, h = '';
+    S.rules.forEach(function (r) { R[r.id] = r; });
+    h += '<div class="split"><section class="card"><div class="row" style="gap:18px;align-items:center"><div class="ring" style="--v:' + sc + '"><b>' + sc + '</b></div><div><h3>جاهزية التفتيش</h3><p class="lead sm">كل بند مربوط ببياناتك الحية · لا يوجد بند يعبأ يدويا مرة في السنة</p></div></div></section>';
+    h += '<section class="card"><h3>مهلة 180 يوما</h3><p class="mute sm">المراكز القائمة تصحح أوضاعها خلال 180 يوما من نفاذ الضوابط · المخالفة تبدأ بإنذار 30 يوما ثم 15 يوما ثم الإيقاف</p><div class="row" style="margin-top:12px"><button class="btn s" id="expReg">' + ic('file', 15) + 'صدري سجل الأطفال للوزارة</button></div></section></div>';
+    h += '<section class="card sec"><div class="list">';
+    items.forEach(function (x) { var r = R[x.id]; h += '<div class="chk"><span class="dot ' + (x.st === 'ok' ? 'o' : x.st === 'warn' ? 'a' : 'r') + '"></span><span class="m"><b>' + esc(r.ref) + '</b> · ' + esc(r.text) + '<br><span class="faint xs">' + esc(x.note) + '</span></span></div>'; });
+    h += '</div><p class="faint xs" style="margin-top:12px">' + esc(S.rulesSource) + ' · مسودة · تحقق من النص النهائي المنشور</p></section>';
+    h += '<section class="sec"><div class="hd"><h3>الكاميرات</h3><span class="faint sm">الحد الأدنى للحفظ ' + S.camDays + ' يوما</span></div><div class="grid g4">';
+    d.cams.forEach(function (c) { var bad = !c.ok || c.days < S.camDays; h += '<div class="card cam' + (bad ? ' bad' : '') + '"><span class="row" style="justify-content:space-between"><b class="sm">' + esc(c.n) + '</b><span class="dot ' + (c.ok ? 'o' : 'r') + '"></span></span><span class="faint xs">' + (c.ok ? 'آخر إشارة ' + F.ago(c.last) : 'متوقفة منذ ' + F.ago(c.last).replace('قبل ', '')) + ' · يحفظ ' + c.days + ' يوما</span>' + (bad ? '<button class="btn s" data-cam="' + c.id + '" style="margin-top:8px">أصلحت · أعيدي الفحص</button>' : '') + '</div>'; });
+    h += '</div></section>';
+    return h;
+  };
+  V.on_comp = function (v) {
+    $$('[data-cam]', v).forEach(function (b) { b.onclick = function () { var c = db().cams.filter(function (x) { return x.id === b.dataset.cam; })[0]; c.ok = true; c.days = Math.max(c.days, 31); c.last = Date.now(); A.save(); A.toast('الكاميرا تعمل وتحفظ ' + c.days + ' يوما'); A.route(); }; });
+    $('#expReg').onclick = function () {
+      var d = db(), ix = I(), rows = [['رقم', 'الاسم', 'تاريخ الميلاد', 'الغرفة', 'تاريخ الالتحاق', 'ولي الأمر', 'الجوال']].concat(d.kids.map(function (c) { return [c.id, c.name, new Date(c.dob).toISOString().slice(0, 10), ix.R[c.room].name, new Date(c.joined).toISOString().slice(0, 10), c.mom, c.momPhone]; }));
+      var csv = '\ufeff' + rows.map(function (r) { return r.map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'sijil-atfal.csv'; a.click(); A.toast('صدر السجل · ' + d.kids.length + ' طفلا');
+    };
+  };
+
+  /* ---------------- الفريق ---------------- */
+  V.team = function () {
+    var d = db(), ix = I(), h = '', now = Date.now();
+    var sa = d.staff.filter(function (s) { return (s.role === 'carer' || s.role === 'director'); });
+    h += '<p class="lead">الحاضنة هي المنتج الحقيقي · ثباتها يعني ثبات الطفل · لذلك يقيس النظام عبء كل حاضنة ويكافئ الأثر قبل أن تفكر في الرحيل</p>';
+    h += '<div class="grid g4 sec" style="margin-top:14px"><div class="card kpi"><span>الفريق</span><b>' + d.staff.length + '</b><small>' + d.staff.filter(function (s) { return !s.on; }).length + ' غائبة اليوم</small></div><div class="card kpi"><span>سعودة الأدوار المشروطة</span><b>' + Math.round(sa.filter(function (s) { return s.saudi; }).length / sa.length * 100) + '٪</b><small>المديرة والحاضنات</small></div><div class="card kpi"><span>شهادات تنتهي خلال 30 يوما</span><b>' + d.staff.filter(function (s) { return s.certs.some(function (c) { return c.exp - now < 30 * M.DAY; }); }).length + '</b></div><div class="card kpi"><span>متوسط مدة البقاء</span><b>' + (d.staff.reduce(function (t, s) { return t + (now - s.since); }, 0) / d.staff.length / (365 * M.DAY)).toFixed(1) + '</b><small>سنة</small></div></div>';
+    h += '<div class="card sec" style="padding:0;overflow:auto"><table class="tbl"><thead><tr><th>الاسم</th><th>الدور</th><th>الغرفة</th><th class="hm">الشهادات</th><th class="hm">تقييم الأمهات</th><th>اليوم</th></tr></thead><tbody>';
+    d.staff.forEach(function (s) { var exp = s.certs.filter(function (c) { return c.exp - now < 30 * M.DAY; }); h += '<tr><td>' + esc(s.name) + '</td><td>' + ROLE[s.role] + '</td><td>' + (s.room ? esc(ix.R[s.room].name.replace('غرفة ', '')) : '·') + '</td><td class="hm">' + (exp.length ? '<span class="pill ' + (exp[0].exp < now ? 'r' : 'a') + '">' + esc(exp[0].n) + ' ' + (exp[0].exp < now ? 'منتهية' : 'خلال ' + Math.ceil((exp[0].exp - now) / M.DAY) + ' يوما') + '</span> <button class="btn s" data-cert="' + s.id + '">احجزي الدورة</button>' : '<span class="pill o">سارية</span>') + '</td><td class="hm">' + (s.role === 'carer' ? s.score + '٪' : '·') + '</td><td>' + (s.on ? '<span class="pill o">مناوبة</span>' : '<span class="pill a">' + esc(s.offWhy || 'غائبة') + '</span>') + '</td></tr>'; });
+    h += '</tbody></table></div>';
+    h += '<div class="grid g2 sec"><section class="card"><h3>حاضنات احتياط من شبكة كُن</h3><p class="mute sm">حين تغيب حاضنة تطلبين بديلة سعودية مؤهلة من شبكة الحاضنات المعتمدة · تصل خلال ساعتين وتحسب ضمن النسبة</p><button class="btn p s" id="sub" style="margin-top:12px">اطلبي بديلة لليوم</button></section><section class="card"><h3>رحلة الحاضنة</h3><div class="tl" style="margin-top:8px"><div class="on">أسبوع تهيئة بالظل مع حاضنة أقدم</div><div class="on">شهادة إسعافات الأطفال وحماية الطفل</div><div class="on">ملاحظة شهرية من المديرة بنقاط قوة قبل الملاحظات</div><div>مسار إلى حاضنة أولى ثم مشرفة غرفة</div></div></section></div>';
+    return h;
+  };
+  V.on_team = function (v) {
+    $$('[data-cert]', v).forEach(function (b) { b.onclick = function () { var s = I().S[b.dataset.cert]; s.certs.forEach(function (c) { if (c.exp - Date.now() < 30 * M.DAY) c.exp = Date.now() + 730 * M.DAY; }); A.save(); A.toast('حجزت دورة ' + s.name + ' · الشهادة تتجدد سنتين'); A.route(); }; });
+    $('#sub').onclick = function () { var d = db(), off = d.staff.filter(function (s) { return !s.on && s.role === 'carer'; })[0]; if (off) { var n = { id: 'S' + Date.now().toString(36), name: 'أ. شهد (بديلة)', role: 'carer', room: off.room, saudi: true, phone: '', since: Date.now(), certs: [{ n: 'الإسعافات الأولية للأطفال', exp: Date.now() + 500 * M.DAY }], on: true, score: 90 }; d.staff.push(n); A.save(); A.toast('وصلت أ. شهد إلى ' + I().R[off.room].name + ' · النسبة عادت'); A.route(); } else A.toast('كل الحاضنات حاضرات اليوم'); };
+  };
+
+  /* ---------------- القبول والانتظار ---------------- */
+  V.admit = function () {
+    var d = db(), f = M.funnel(d), oc = M.occupancy(d), h = '';
+    var won = f.won, total = d.leads.length, cv = Math.round(won / Math.max(1, total) * 100);
+    h += '<div class="grid g4"><div class="card kpi"><span>مقاعد متاحة</span><b>' + (oc.cap - oc.enrolled) + '</b><small>' + d.rooms.map(function (r) { var s = M.roomState(d, r); return r.name.replace('غرفة ', '') + ' ' + Math.max(0, s.free); }).join(' · ') + '</small></div><div class="card kpi"><span>من سألت حتى سجلت</span><b>' + cv + '٪</b><small>' + won + ' من ' + total + ' في 90 يوما</small></div><div class="card kpi"><span>أسرع رد اليوم</span><b>' + F.dur(fastest(d)) + '</b><small>الهدف أقل من 10 دقائق</small></div><div class="card kpi"><span>أكثر سبب للخسارة</span><b class="sm" style="font-size:18px">' + topLost(d) + '</b></div></div>';
+    h += '<div class="pipe sec">';
+    ['ask', 'tour', 'toured', 'trial', 'won'].forEach(function (st) {
+      var L = d.leads.filter(function (l) { return l.stage === st; });
+      h += '<div class="col"><h4>' + S.stages[st] + '<span class="faint">' + L.length + '</span></h4>';
+      L.slice(0, 8).forEach(function (l) { var late = (st === 'ask' && !l.touch) || (st === 'toured' && !l.follow); h += '<button type="button" class="deal" data-lead="' + l.id + '"' + (late ? ' style="border-color:#efc6c1"' : '') + '><b>' + esc(l.mom) + '</b><span class="faint xs">' + esc(l.kid) + ' · ' + F.age(l.ageMo) + ' · ' + S.leadSrc[l.src] + '</span>' + (late ? '<span class="pill r">لم يتابعها أحد</span>' : l.tourAt && st === 'tour' ? '<span class="pill b">الزيارة ' + F.wd(l.tourAt) + ' ' + F.t(l.tourAt) + '</span>' : '') + (l.q ? '<span class="pill">مؤهلة لقرة</span>' : '') + '</button>'; });
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '<section class="card sec"><h3>زيارة المركز التي تقنع</h3><p class="mute sm">الأم لا تشتري الألوان · تشتري الإحساس بأن طفلها سيعرف ويحب · سيناريو الزيارة المبني على ما يطمئنها فعلا</p><ol class="steps"><li>استقبليها باسم طفلها لا باسمها · أول دقيقة تحدد الانطباع</li><li>اعرضي غرفة عمره وحاضنته بالاسم قبل المرافق</li><li>افتحي تطبيق الأم التجريبي وأريها يوما حقيقيا من غير أسماء</li><li>اشرحي الاستلام بالرمز والكاميرات بسطر واحد لكل منهما</li><li>اسأليها: ما أكثر شيء يقلقك؟ ثم أجيبي عليه هو فقط</li><li>اعرضي أسبوع التجربة بنصف الرسوم · وقرة إن كانت مؤهلة</li></ol></section>';
+    return h;
+  };
+  function fastest(d) { var a = d.leads.filter(function (l) { return l.touch; }).map(function (l) { return (l.touch - l.at) / M.MIN; }); return a.length ? Math.min.apply(null, a) : 0; }
+  function topLost(d) { var c = {}; d.leads.filter(function (l) { return l.why; }).forEach(function (l) { c[l.why] = (c[l.why] || 0) + 1; }); var k = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; })[0]; return k || '·'; }
+  V.on_admit = function (v) { $$('[data-lead]', v).forEach(function (b) { b.onclick = function () { leadSheet(b.dataset.lead); }; }); };
+  var NEXT = { ask: 'tour', tour: 'toured', toured: 'trial', trial: 'won' };
+  function leadSheet(id) {
+    var d = db(), l = d.leads.filter(function (x) { return x.id === id; })[0], h = '', T = A.T;
+    var fee = d.settings.fees[l.g], q = l.q ? d.settings.qurrah[0] : 0;
+    h += '<div class="sh"><div><h2>' + esc(l.mom) + '</h2><p class="mute sm">' + esc(l.kid) + ' · ' + F.age(l.ageMo) + ' · ' + S.groups[l.g].n + ' · ' + S.leadSrc[l.src] + '</p></div><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div>';
+    h += '<dl class="kv sm"><dt>المرحلة</dt><dd>' + S.stages[l.stage] + '</dd><dt>سألت</dt><dd>' + F.ago(l.at) + '</dd><dt>البدء المطلوب</dt><dd>' + F.dy(l.start) + '</dd><dt>الرسوم الشهرية</dt><dd>' + F.sar(fee) + (q ? ' · تدفع بعد قرة ' + F.sar(fee - q) : '') + '</dd></dl>';
+    var wa = 'أهلا أم ' + l.kid + ' · معك ' + T.name + ' · شكرا لسؤالك · عندنا مقعد في ' + S.groups[l.g].n + ' يناسب عمر ' + l.kid + ' · تحبين تزورينا هذا الأسبوع وتشوفين غرفته وحاضنته؟' + (l.q ? ' وبالمناسبة تقدرين تستفيدين من دعم قرة ونساعدك في التسجيل' : '');
+    h += '<div class="script" style="margin-top:14px"><b>رسالة واتساب جاهزة</b>' + esc(wa) + '</div>';
+    h += '<div class="row" style="margin-top:14px"><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/966' + l.phone.slice(1) + '?text=' + encodeURIComponent(wa) + '">' + ic('msg', 15) + 'أرسلي بواتساب</a>' + (NEXT[l.stage] ? '<button class="btn p s" id="adv">انقلي إلى ' + S.stages[NEXT[l.stage]] + '</button>' : '') + '</div>';
+    A.sheet(h, function (el) { var b = $('#adv', el); if (b) b.onclick = function () { l.touch = l.touch || Date.now(); if (l.stage === 'toured') l.follow = Date.now(); l.stage = NEXT[l.stage]; if (l.stage === 'tour') l.tourAt = M.dayStart(Date.now()) + M.DAY + 10 * M.H; A.save(); A.closeSheet(); A.toast(l.mom + ' الآن في ' + S.stages[l.stage]); A.route(); }; });
+  }
+
+  /* ---------------- قرة ---------------- */
+  V.qurrah = function () {
+    var d = db(), ix = I(), h = '', wait = d.qreq.filter(function (q) { return q.status === 'wait'; });
+    var ben = d.kids.filter(function (c) { return c.qurrah; }), maybe = d.kids.filter(function (c) { return !c.qurrah && c.priv && c.wage <= S.qurrah.wage && M.ageMo(c) < S.qurrah.maxAge; });
+    var monthQ = ben.reduce(function (s, c) { return s + Math.min(d.settings.fees[c.g], d.settings.qurrah[c.qurrah.year - 1]); }, 0);
+    h += '<p class="lead">قرة يغطي جزءا من رسوم أطفال الأمهات العاملات في القطاع الخاص · المركز الذي يفهمه يكسب أمهات أكثر ويحصل الجزء المدعوم دون تأخير</p>';
+    h += '<div class="grid g4 sec" style="margin-top:14px"><div class="card kpi"><span>طلبات تنتظر قبولك</span><b>' + wait.length + '</b><small>تلغى بعد 72 ساعة</small></div><div class="card kpi"><span>مستفيدون الآن</span><b>' + ben.length + '</b></div><div class="card kpi"><span>دعم شهري يصل المركز</span><b class="num">' + F.n(monthQ) + '</b><small>ريال تقريبا</small></div><div class="card kpi"><span>أمهات قد يكن مؤهلات</span><b>' + maybe.length + '</b><small>لم يسجلن بعد</small></div></div>';
+    h += '<section class="card sec"><h3>طلبات الحجز المدعوم</h3><div class="list">';
+    if (!wait.length) h += '<p class="empty">لا طلبات تنتظر</p>';
+    wait.forEach(function (q) { var left = M.qLeft(q); h += '<div class="li"><span class="m"><span class="t sm">' + esc(q.mom) + ' · ' + esc(q.kid) + ' ' + F.age(q.ageMo) + '</span><span class="s">وصل ' + F.ago(q.at) + '</span></span><span class="e"><span class="pill ' + (left < 24 ? 'r' : 'a') + '">يتبقى ' + Math.max(0, Math.round(left)) + ' ساعة</span></span><button class="btn p s" data-qa="' + q.id + '">اقبلي</button></div>'; });
+    h += '</div></section>';
+    h += '<section class="card sec"><div class="row" style="justify-content:space-between"><h3>أمهات قد يستفدن ولم يسجلن</h3><button class="btn s" id="qAll">أرسلي لهن طريقة التسجيل</button></div><p class="mute sm">سعودية في القطاع الخاص · الأجر في التأمينات حتى ' + F.n(S.qurrah.wage) + ' · الطفل دون 6 سنوات</p><div class="list" style="margin-top:6px">' + maybe.slice(0, 8).map(function (c) { return '<div class="li">' + av(c) + '<span class="m"><span class="t sm">' + esc(c.mom) + '</span><span class="s">' + esc(c.momJob) + ' · توفر ' + F.sar(d.settings.qurrah[0]) + ' شهريا في السنة الأولى</span></span></div>'; }).join('') + '</div><p class="faint xs" style="margin-top:12px">' + esc(S.qurrah.src) + '</p></section>';
+    return h;
+  };
+  V.on_qurrah = function (v) {
+    $$('[data-qa]', v).forEach(function (b) { b.onclick = function () { var d = db(), q = d.qreq.filter(function (x) { return x.id === b.dataset.qa; })[0]; q.status = 'ok'; d.leads.unshift({ id: 'W' + Date.now().toString(36), mom: q.mom, phone: '0500000000', kid: q.kid, ageMo: q.ageMo, g: M.groupFor(q.ageMo), src: 'qurrah', stage: 'trial', at: q.at, touch: Date.now(), start: Date.now() + 3 * M.DAY, q: true }); A.save(); A.toast('قبلت الطلب · ' + q.mom + ' تكمل الدفع خلال 24 ساعة'); A.route(); }; });
+    var qa = $('#qAll'); if (qa) qa.onclick = function () { var d = db(); d.kids.filter(function (c) { return !c.qurrah && c.priv && c.wage <= S.qurrah.wage; }).forEach(function (c) { M.msg(d, c.id, 'أم ' + c.first + ' · قد تكونين مؤهلة لدعم قرة لرسوم الحضانة · التسجيل من qurrah.sa ونساعدك فيه خطوة بخطوة عند الاستلام', 'qurrah'); }); A.save(); A.toast('أرسلت الرسالة للأمهات'); };
+  };
+
+  /* ---------------- الرسوم ---------------- */
+  V.money = function () {
+    var d = db(), ix = I(), ms = M.money(d), cur = ms[ms.length - 1], h = '', T = A.T;
+    var od = M.overdue(d);
+    h += '<div class="grid g4"><div class="card kpi"><span>إيراد ' + F.mo(cur.m) + '</span><b class="num">' + F.n(cur.total) + '</b><small>ريال</small></div><div class="card kpi"><span>من قرة</span><b class="num">' + F.n(cur.q) + '</b><small>' + Math.round(cur.q / cur.total * 100) + '٪ من الإيراد</small></div>' + (T.type === 'workplace' ? '<div class="card kpi"><span>حصة ' + esc(T.employer) + '</span><b class="num">' + F.n(cur.emp) + '</b><small>' + Math.round(T.empShare * 100) + '٪ من صافي الرسوم</small></div>' : '<div class="card kpi"><span>من الأسر</span><b class="num">' + F.n(cur.par) + '</b><small>حصل ' + F.n(cur.paid) + '</small></div>') + '<div class="card kpi"><span>متأخر</span><b class="num">' + F.n(od.reduce(function (s, v) { return s + v.parent; }, 0)) + '</b><small>' + od.length + ' فاتورة</small></div></div>';
+    h += '<section class="card sec"><h3>آخر 3 أشهر</h3><div class="mbars">' + ms.map(function (m) { var mx = Math.max.apply(null, ms.map(function (x) { return x.total; })); return '<div><span class="num faint xs">' + F.n(m.total) + '</span><i style="height:' + (m.total / mx * 100) + '%"><em style="height:' + (m.q / m.total * 100) + '%"></em></i><b class="xs">' + F.mo(m.m) + '</b></div>'; }).join('') + '</div><p class="faint xs">الجزء الداكن من قرة</p></section>';
+    h += '<section class="card sec"><div class="row" style="justify-content:space-between"><h3>المتأخرات</h3>' + (od.length ? '<button class="btn s" id="remind">أرسلي تذكيرا لطيفا للجميع</button>' : '') + '</div><div class="list">' + (od.length ? od.map(function (v) { var c = ix.K[v.k]; return '<div class="li">' + av(c) + '<span class="m"><span class="t sm">' + esc(c.mom) + '</span><span class="s">' + esc(c.first) + ' · ' + F.mo(v.month) + '</span></span><span class="e num">' + F.sar(v.parent) + '</span></div>'; }).join('') : '<p class="empty">لا متأخرات</p>') + '</div><div class="script" style="margin-top:12px"><b>نص التذكير</b>أهلا أم فلان · تذكير لطيف برسوم شهر ' + F.mo(ms[ms.length - 2] ? ms[ms.length - 2].m : cur.m) + ' · الدفع من التطبيق بمدى أو أبل باي في ثوان · ولو عندك أي ظرف كلمينا ونرتبها معك</div></section>';
+    return h;
+  };
+  V.on_money = function (v) { var r = $('#remind', v); if (r) r.onclick = function () { var d = db(); M.overdue(d).forEach(function (x) { M.msg(d, x.k, 'تذكير لطيف برسوم الشهر · الدفع من التطبيق في ثوان', 'fee'); }); A.save(); A.toast('أرسل التذكير لـ ' + M.overdue(d).length + ' أسرة'); }; };
+
+  /* ---------------- النتائج ---------------- */
+  V.results = function () {
+    var d = db(), oc = M.occupancy(d), np = M.nps(d, 90), h = '';
+    var on = {}; d.fb.forEach(function (f) { if (!on[f.on]) on[f.on] = [0, 0]; on[f.on][0] += f.s; on[f.on][1]++; });
+    var ks = Object.keys(on).sort(function (a, b) { return on[a][0] / on[a][1] - on[b][0] / on[b][1]; });
+    var dl = d.logs.filter(function (l) { return l.at >= M.dayStart(Date.now()); }).length, here = d.kids.filter(function (c) { return d.att[c.id] && d.att[c.id].in; }).length;
+    h += '<p class="lead">ثلاثة أرقام تبني حضانة تمتلئ وحدها: ثقة الأم وثبات الحاضنة وامتلاء الغرف · وكلها هنا مقاسة كل يوم</p>';
+    h += '<div class="grid g4 sec" style="margin-top:14px"><div class="card kpi"><span>رضا الأمهات</span><b>' + np.nps + '</b><small>متوسط ' + (np.avg || 0).toFixed(1) + ' من 10</small></div><div class="card kpi"><span>الإشغال</span><b>' + Math.round(oc.pct) + '٪</b></div><div class="card kpi"><span>تحديثات لكل طفل اليوم</span><b>' + (dl / Math.max(1, here)).toFixed(1) + '</b><small>الهدف 5 أو أكثر</small></div><div class="card kpi"><span>بقاء الأطفال</span><b>' + Math.round(100 - d.leads.filter(function (l) { return l.why === 'الطفل لم يتأقلم'; }).length / Math.max(1, d.kids.length) * 100) + '٪</b><small>بعد أول 30 يوما</small></div></div>';
+    h += '<div class="grid g2 sec"><section class="card"><h3>ما تقيمه الأمهات</h3><div class="list">' + ks.map(function (k) { var a = on[k][0] / on[k][1]; return '<div class="li"><span class="m"><span class="t sm">' + k + '</span></span><span class="hb' + (a >= 8.5 ? '' : a >= 7.5 ? ' a' : ' r') + '"><i><em style="width:' + a * 10 + '%"></em></i>' + a.toFixed(1) + '</span></div>'; }).join('') + '</div><p class="faint xs" style="margin-top:8px">الأضعف أولا · ابدئي به</p></section>';
+    h += '<section class="card"><h3>ما يقوله السلوك</h3><ul class="steps"><li>الأم التي تصلها 5 تحديثات أو أكثر يوميا في أول أسبوعين تتصل أقل وتبقى أطول</li><li>أكثر لحظة قلق عندها بين 10 و11 صباحا · هنا وقت أول صورة</li><li>رسالة الوصول خلال دقيقة من التسليم عند الباب تنهي يوم القلق قبل أن يبدأ</li><li>كل استلام بالرمز يقول لها بصمت: لا أحد يأخذ طفلك غيرك</li></ul></section></div>';
+    return h;
+  };
+
+  /* ---------------- رسائل الأهالي ---------------- */
+  V.outbox = function () {
+    var d = db(), ix = I(), h = '';
+    var inb = d.msgs.filter(function (m) { return m.from === 'parent'; }).sort(function (a, b) { return b.at - a.at; });
+    h += '<div class="split"><section class="card"><h3>من الأمهات</h3><div class="list">' + (inb.length ? inb.map(function (m) { var c = ix.K[m.k]; return '<div class="li' + (m.read ? '' : ' unread') + '">' + av(c) + '<span class="m"><span class="t sm">أم ' + esc(c.first) + ' · ' + F.ago(m.at) + '</span><span class="s" style="white-space:normal">' + esc(m.text) + '</span></span>' + (m.read ? '<span class="pill o">تم الرد</span>' : '<button class="btn p s" data-rep="' + m.id + '">ردي</button>') + '</div>'; }).join('') : '<p class="empty">لا رسائل</p>') + '</div></section>';
+    h += '<section class="card"><h3>ما وصل للأمهات اليوم</h3><p class="mute sm">إشعارات الوصول والاستلام والتقارير تكتب نفسها</p><div class="list">' + (d.outbox.length ? d.outbox.slice(0, 14).map(function (o) { var c = ix.K[o.k]; return '<div class="li"><span class="m"><span class="t sm">أم ' + esc(c ? c.first : '') + '</span><span class="s" style="white-space:normal">' + esc(o.text) + '</span></span><span class="e faint">' + F.t(o.at) + '</span></div>'; }).join('') : '<p class="empty">سجلي وصول طفل أو استلامه لتري الرسائل هنا</p>') + '</div></section></div>';
+    return h;
+  };
+  V.on_outbox = function (v) {
+    $$('[data-rep]', v).forEach(function (b) { b.onclick = function () {
+      var d = db(), m = d.msgs.filter(function (x) { return x.id === b.dataset.rep; })[0], c = I().K[m.k], sm = M.daySummary(d, c);
+      var sug = m.pickup ? 'وصلت يا أم ' + c.first + ' · أرسلي لها الرمز المؤقت من التطبيق وننتظرها الساعة 3 إن شاء الله' : 'أهلا أم ' + c.first + ' · ' + (sm.napMin ? 'نام ' + F.dur(sm.napMin) + ' اليوم وصحى مرتاح' : 'لم ينم بعد وننتبه له') + ' · ' + (sm.meals.length ? 'وأكل ' + sm.meals.length + ' وجبات' : '') + ' · نطمنك أول بأول';
+      A.sheet('<div class="sh"><h2>رد على أم ' + esc(c.first) + '</h2><button class="btn g s" data-close aria-label="إغلاق">' + ic('x') + '</button></div><p class="mute sm">' + esc(m.text) + '</p><label class="f" style="margin-top:12px">الرد المقترح من يوم الطفل الفعلي<textarea class="inp" id="rT" rows="4" style="height:auto;padding:10px">' + esc(sug) + '</textarea></label><button class="btn p bigbtn" id="rGo" style="margin-top:14px">أرسلي</button>', function (el) { $('#rGo', el).onclick = function () { m.read = true; d.msgs.push({ id: M.uid('M'), k: m.k, from: 'center', at: Date.now(), text: $('#rT').value, read: true }); M.msg(d, m.k, $('#rT').value, 'reply'); A.save(); A.closeSheet(); A.toast('وصل الرد'); A.route(); }; });
+    }; });
+  };
+
+  /* ---------------- الإعدادات ---------------- */
+  V.settings = function () {
+    var d = db(), T = A.T, h = '';
+    h += '<section class="card"><h3>نسب الحاضنات لكل فئة</h3><p class="mute sm">فئة الرضع وفئة بعد المدرسة من مسودة الضوابط · الفئات الوسطى إعداد مركزك حتى يصدر النص النهائي</p><div class="grid g2" style="margin-top:12px">';
+    T.rooms.map(function (r) { return r[0]; }).filter(function (g, i, a) { return a.indexOf(g) === i; }).forEach(function (g) { h += '<label class="f">' + S.groups[g].n + ' · طفل لكل حاضنة<input class="inp" type="number" min="2" max="20" data-ratio="' + g + '" value="' + d.settings.ratios[g] + '"></label>'; });
+    h += '</div></section><section class="card sec"><h3>الرسوم الشهرية</h3><div class="grid g3" style="margin-top:12px">';
+    T.rooms.map(function (r) { return r[0]; }).filter(function (g, i, a) { return a.indexOf(g) === i; }).forEach(function (g) { h += '<label class="f">' + S.groups[g].n + '<input class="inp" type="number" data-fee="' + g + '" value="' + d.settings.fees[g] + '"></label>'; });
+    h += '</div></section><section class="card sec"><h3>البيانات التجريبية</h3><p class="mute sm">كل ما تراه بيانات تجريبية في متصفحك فقط · تتجدد كل يوم</p><button class="btn s" id="rst" style="margin-top:10px">أعيدي البيانات لبدايتها</button></section>';
+    return h;
+  };
+  V.on_settings = function (v) {
+    $$('[data-ratio]', v).forEach(function (i) { i.onchange = function () { db().settings.ratios[i.dataset.ratio] = Math.max(2, +i.value || 5); A.save(); A.toast('حفظت النسبة · الغرف تحسب الآن بها'); }; });
+    $$('[data-fee]', v).forEach(function (i) { i.onchange = function () { db().settings.fees[i.dataset.fee] = +i.value || 0; A.save(); A.toast('حفظت الرسوم'); }; });
+    $('#rst').onclick = function () { A.db = M.reset(A.TID); A.toast('عادت البيانات'); A.route(); };
+  };
+})();
+</script>
+</body>
+</html>

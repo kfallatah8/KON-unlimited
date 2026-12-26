@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04262a">
+<title>مهد كُن · منظومة تشغيل حضانات الأطفال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#04262a;--deep:#021a1d;--ink:#eef7f3;--dim:#c6ddd8;--faint:#86aaa3;--aq:#7fe0d2;--gold:#dcc694;--line:rgb(238 247 243 / .13);--line2:rgb(238 247 243 / .24);--w:1180px;--pad:clamp(20px,5vw,56px);--e:cubic-bezier(.2,.7,.15,1)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--deep)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;background:var(--bg)}
+a{color:inherit}
+.room{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(80rem 54rem at 86% -16%,rgb(18 165 150 / .30),transparent 64%),radial-gradient(64rem 52rem at -14% 40%,rgb(11 96 92 / .34),transparent 62%),linear-gradient(180deg,transparent 40%,rgb(1 13 15 / .6)),var(--bg)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(var(--pad),calc((100vw - var(--w))/2));background:rgb(3 30 33 / .74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.lock{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
+.lock b{font-size:24px;font-weight:600;line-height:1}
+.lock span{font-size:14px;color:var(--dim)}
+.menu{display:flex;align-items:center;gap:22px;font-size:14.5px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{text-decoration:none;color:var(--dim);white-space:nowrap}
+.menu a:hover{color:var(--ink)}
+.menu .pill{color:var(--ink);border:1px solid var(--line2);padding:5px 16px;border-radius:99px}
+main{overflow:clip}
+.sec{max-width:var(--w);margin:0 auto;padding:clamp(90px,13vh,140px) var(--pad) 0}
+.hero{max-width:var(--w);margin:0 auto;padding:clamp(80px,15vh,160px) var(--pad) 0}
+h1{font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(40px,6.4vw,84px);line-height:1.15;letter-spacing:-.015em;max-width:15ch;text-wrap:balance}
+h2{font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(30px,3.9vw,50px);line-height:1.25;max-width:22ch;text-wrap:balance}
+h3{font-size:19px;font-weight:500}
+.lede{color:var(--dim);font-size:clamp(17px,1.5vw,20px);max-width:52ch;margin-top:20px}
+.lede .l{display:block}
+.k{color:var(--gold)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 24px;border-radius:12px;border:1px solid var(--line2);text-decoration:none;font-size:16px;font-weight:500;transition:background .25s}
+.btn:hover{background:rgb(238 247 243 / .06)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover{background:#fff}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--aq);outline-offset:3px}
+.demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:70px;border-top:1px solid var(--line)}
+.demos a{padding:22px 0 22px 20px;text-decoration:none;border-bottom:1px solid var(--line)}
+.demos a b{display:block;font-weight:500;font-size:17px}
+.demos a span{color:var(--faint);font-size:14.5px}
+.demos a:hover b{color:var(--aq)}
+.truth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;margin-top:46px}
+.truth div{padding:24px 0;border-top:1px solid var(--line)}
+.truth b{display:block;font-weight:500;font-size:18px}
+.truth p{color:var(--dim);font-size:15.5px;margin-top:4px}
+.truth em{font-style:normal;color:var(--gold)}
+.eco{margin-top:50px}
+.eco svg{width:100%;height:auto;display:block}
+.parties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:40px}
+.parties div{padding:22px 0;border-top:1px solid var(--line)}
+.parties h3 span{color:var(--faint);font-weight:400;font-size:14px;margin-inline-start:8px}
+.parties p{color:var(--dim);font-size:15px;margin-top:6px}
+.parties p b{color:var(--ink);font-weight:500}
+.shot{margin-top:46px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:center}
+.shot.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.shot img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line2);box-shadow:0 40px 80px -40px rgb(0 0 0 / .6)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.phones img{border-radius:22px}
+.shot ul{list-style:none;display:grid;gap:14px}
+.shot li{padding-inline-start:18px;position:relative;color:var(--dim);font-size:15.5px}
+.shot li:before{content:"";position:absolute;inset-inline-start:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--aq)}
+.shot li b{color:var(--ink);font-weight:500}
+.cap{font-size:13px;color:var(--faint);margin-top:10px}
+.flows{margin-top:44px;display:grid;gap:0}
+.flow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;padding:26px 0;border-top:1px solid var(--line)}
+.flow h3{font-size:18px}
+.steps{display:flex;flex-wrap:wrap;gap:8px 0;align-items:center;font-size:15px;color:var(--dim)}
+.steps span{padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:rgb(2 26 29 / .4)}
+.steps i{width:22px;height:1px;background:var(--line2);display:inline-block}
+.psy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;margin-top:44px}
+.psy div{padding:24px 0;border-top:1px solid var(--line)}
+.psy h3{font-size:18px}
+.psy p{color:var(--dim);font-size:15.5px;margin-top:6px}
+.law{margin-top:40px;display:grid;gap:0}
+.law div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid var(--line);font-size:16px}
+.law b{color:var(--gold);font-weight:500;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--faint);margin-top:18px;max-width:80ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px;margin-top:44px}
+.kpis div{padding:22px 0;border-top:1px solid var(--line)}
+.kpis b{display:block;font-weight:500}
+.kpis span{color:var(--dim);font-size:14.5px}
+.market{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:44px}
+.market div{padding:22px 0;border-top:1px solid var(--line)}
+.market b{display:block;font-family:"Readex Pro",sans-serif;font-weight:300;font-size:clamp(32px,3.6vw,46px);line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.market span{color:var(--dim);font-size:15px}
+.market small{display:block;color:var(--faint);font-size:13px;margin-top:6px}
+.routes{counter-reset:r;margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}
+.routes div{padding:24px 0;border-top:1px solid var(--line);counter-increment:r}
+.routes h3:before{content:counter(r);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);font-size:13px;margin-inline-end:12px;color:var(--gold);vertical-align:2px}
+.routes p{color:var(--dim);font-size:15.5px;margin-top:6px}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:44px}
+.phase div{padding:24px 0;border-top:2px solid var(--line2)}
+.phase div:first-child{border-color:var(--aq)}
+.phase small{color:var(--gold);font-size:14px}
+.phase ul{list-style:none;margin-top:10px;display:grid;gap:8px;color:var(--dim);font-size:15px}
+.open{margin-top:40px;display:grid;gap:0}
+.open div{padding:18px 0;border-top:1px solid var(--line);color:var(--dim);font-size:16px}
+.open b{color:var(--ink);font-weight:500}
+.end{max-width:var(--w);margin:0 auto;padding:clamp(110px,16vh,170px) var(--pad) 90px}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:26px max(var(--pad),calc((100vw - var(--w))/2)) 40px;color:var(--faint);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+  .menu a:not(.pill){display:none}
+  .demos{grid-template-columns:1fr 1fr}
+  .truth,.psy,.routes,.parties,.market,.phase{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .shot,.shot.rev{grid-template-columns:1fr}
+  .shot.rev .txt{order:2}
+  .flow{grid-template-columns:1fr;gap:10px}
+  .law div{grid-template-columns:1fr;gap:2px}
+  .lede .l{display:inline}
+}
+
+.map{margin-top:46px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.map div{background:var(--bg);padding:22px}
+.map .core{grid-column:2;grid-row:2;background:linear-gradient(160deg,rgb(18 165 150 / .22),rgb(2 26 29 / .2)),var(--bg);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.map .core b{font-family:"Readex Pro";font-weight:300;font-size:30px}
+.map h3{font-size:16.5px}.map p{color:var(--dim);font-size:14.5px;margin-top:4px}
+.map small{display:block;color:var(--gold);font-size:13px;margin-top:8px}
+.plugs{margin-top:40px;display:grid;gap:0}
+.plug{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:20px 0;border-top:1px solid var(--line);font-size:15.5px}
+.plug b{font-weight:500}.plug span{color:var(--dim)}.plug em{font-style:normal;color:var(--gold);font-size:14px}
+.gaps{margin-top:40px;display:grid;gap:0}
+.gp{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:26px;padding:24px 0;border-top:1px solid var(--line)}
+.gp h3{font-size:18px}.gp p{color:var(--dim);font-size:15px}
+.gp .lb{display:block;font-size:12.5px;color:var(--faint);margin-bottom:4px}
+.gp .fx{color:var(--ink)}
+.ghead{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:26px;font-size:13px;color:var(--gold);margin-top:40px}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:40px}
+.values div{padding:22px 0;border-top:1px solid var(--line)}
+.values p{color:var(--dim);font-size:15px;margin-top:6px}
+.src a{color:var(--dim)}
+@media (max-width:900px){.map{grid-template-columns:1fr}.map .core{grid-column:auto;grid-row:auto;order:-1}.plug,.gp{grid-template-columns:1fr;gap:6px}.ghead{display:none}.values{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+<header class="bar"><a class="lock" href="#top"><b>مهد</b><span>من كُن</span></a><nav class="menu" aria-label="الأقسام"><a href="#truth">الحقيقة</a><a href="#gaps">الفجوات</a><a href="#eco">المنظومة</a><a href="#parts">الأجزاء</a><a href="#mind">النفس</a><a href="#law">الضوابط</a><a href="#start">البداية</a><a class="pill" href="app/?t=lulu">جربي النظام</a></nav></header>
+<main id="top">
+
+<section class="hero rv">
+  <h1>حضانة تمتلئ <span class="k">بثقة الأمهات</span></h1>
+  <p class="lede"><span class="l">الأم لا تشتري مقعدا · تشتري أن تعرف في كل ساعة أين طفلها ومع من وكيف حاله</span><span class="l">مهد منظومة تشغيل كاملة لأي حضانة في المملكة · من لحظة الباب إلى تقرير التفتيش</span></p>
+  <div class="acts"><a class="btn p" href="app/?t=lulu">افتحي نظام الحضانة</a><a class="btn" href="parent/?t=lulu">تطبيق الأم</a></div>
+  <div class="demos">
+    <a href="app/?t=lulu&amp;role=owner"><b>نظام الحضانة</b><span>المالكة والمديرة والاستقبال والحسابات</span></a>
+    <a href="app/?t=lulu&amp;role=carer#day"><b>جهاز الغرفة</b><span>الحاضنة تسجل يوم الأطفال بلمسة</span></a>
+    <a href="parent/?t=lulu"><b>تطبيق الأم</b><span>يوم طفلها لحظة بلحظة ورمز الاستلام</span></a>
+    <a href="site/?t=lulu"><b>موقع الحضانة</b><span>أدوات للأم وحجز الزيارة</span></a>
+  </div>
+  <p class="note">كل الأجزاء مربوطة ببعضها وتعمل ببيانات تجريبية داخل المتصفح · سجلي وصول طفل في النظام وشاهدي الإشعار في تطبيق أمه · نسخة حضانة داخل مقر شركة على <a href="app/?t=ofuq">نظام الأفق</a> و<a href="site/?t=ofuq">موقعها</a></p>
+</section>
+
+<section class="sec rv" id="truth">
+  <h2>ما تقوله الأرقام عن قطاع الحضانات اليوم</h2>
+  <p class="lede">سوق يكبر بسرعة عمل المرأة · وضوابط جديدة ترفع السقف على الجميع في نفس الوقت</p>
+  <div class="market">
+    <div><b>1,900</b><span>مركز ضيافة مرخص يخدم أكثر من 60 ألف طفل</span><small>كين ريسيرش 2025</small></div>
+    <div><b>36.3٪</b><span>مشاركة المرأة في سوق العمل · وكل أم عاملة تحتاج حلا لطفلها</span><small>الربع الأول 2025 كما نقلتها كين ريسيرش</small></div>
+    <div><b>17.3٪</b><span>فقط من أطفال 3 إلى 5 سنوات ملتحقون ببرنامج طفولة مبكرة</span><small>2025 · فجوة طلب واسعة لم تخدم بعد</small></div>
+    <div><b>180 يوما</b><span>مهلة المراكز القائمة لتصحيح أوضاعها بعد نفاذ ضوابط 1447</span><small>مسودة الوزارة كما نشرتها عكاظ واليوم مارس 2026</small></div>
+    <div><b>72 ساعة</b><span>بعدها يلغى طلب الأم المدعوم من قرة تلقائيا إذا لم يقبله المركز</span><small>صحيفة عاجل عن برنامج قرة</small></div>
+    <div><b>30 يوما</b><span>حد أدنى لحفظ تسجيلات الكاميرات داخل الغرف وخارجها</span><small>مسودة ضوابط 1447</small></div>
+  </div>
+  <p class="note">تقديرات حجم السوق متضاربة بين 2.1 و4.2 مليار دولار في 2025 حسب نسخ تقارير كين ريسيرش · لذلك لا نبني عليها · نبني على عدد المراكز والطلب والضوابط</p>
+</section>
+
+<section class="sec rv" id="gaps">
+  <h2>الفجوة عند كل طرف وثمنها</h2>
+  <p class="lede">كل فجوة صغيرة في الحضانة تتحول إلى قلق عند الأم · والقلق يتحول إلى انسحاب أو شكوى</p>
+  <div class="ghead"><span>الطرف</span><span>ما يحدث اليوم</span><span>ما يكلفه</span><span>ما يفعله مهد</span></div>
+  <div class="gaps">
+    <div class="gp"><h3>الأم</h3><p><span class="lb">اليوم</span>تودع طفلها عند الباب ثم صمت حتى الاستلام · وتسأل في مجموعة واتساب لا يرد عليها أحد</p><p><span class="lb">الثمن</span>اتصالات متكررة تقطع يوم الحاضنة · وأول خطأ صغير يصبح سبب انسحاب</p><p class="fx"><span class="lb">مهد</span>إشعار وصول خلال دقيقة · كل وجبة وقيلولة وصورة لها وحدها · رد مقترح من يوم الطفل الفعلي</p></div>
+    <div class="gp"><h3>المالكة</h3><p><span class="lb">اليوم</span>تعرف الإشغال من دفتر · والرسوم المتأخرة من الذاكرة · ورضا الأمهات من التقييمات في قوقل بعد فوات الأوان</p><p><span class="lb">الثمن</span>مقاعد فارغة لا يعرف بها أحد · وأمهات سألن ولم يتابعهن أحد ذهبن للمركز المجاور</p><p class="fx"><span class="lb">مهد</span>شاشة واحدة بأهم ما يحتاجها الآن · رحلة قبول من السؤال إلى التسجيل · رضا مقاس كل شهر</p></div>
+    <div class="gp"><h3>المديرة</h3><p><span class="lb">اليوم</span>تغيب حاضنة فتنكسر النسبة في غرفة ولا يلاحظ أحد حتى يأتي المفتش</p><p><span class="lb">الثمن</span>إنذار أولي ثم نهائي ثم إيقاف حتى سنة حسب المسودة الجديدة</p><p class="fx"><span class="lb">مهد</span>نسبة كل غرفة لحظيا من الحاضرين فعلا · واقتراح نقل حاضنة من غرفة لديها فائض بلمسة</p></div>
+    <div class="gp"><h3>الحاضنة</h3><p><span class="lb">اليوم</span>تكتب دفتر اليوم بيدها لكل طفل وترد على الأمهات من جوالها الشخصي</p><p><span class="lb">الثمن</span>ساعة ضائعة يوميا · وإرهاق يقود للرحيل · والطفل يدفع ثمن تغير الوجه</p><p class="fx"><span class="lb">مهد</span>تختار الأطفال وتسجل للجميع بلمسة · رسائل بصياغة دافئة جاهزة · ومسار نمو وتقدير</p></div>
+    <div class="gp"><h3>صاحب العمل</h3><p><span class="lb">اليوم</span>موظفة ممتازة تعود من إجازة الأمومة ثم تستقيل لأنها لم تجد مكانا قريبا لطفلها</p><p><span class="lb">الثمن</span>تكلفة توظيف وتدريب بديلة · وخسارة نسبة السعودة النسائية</p><p class="fx"><span class="lb">مهد</span>حضانة داخل المقر أو مقاعد محجوزة بحصة من صاحب العمل · تحسب تلقائيا في فاتورة الأم</p></div>
+    <div class="gp"><h3>الجهة المنظمة</h3><p><span class="lb">اليوم</span>تفتيش على أوراق تعبأ قبل الزيارة بيوم</p><p><span class="lb">الثمن</span>صورة لا تعكس الواقع اليومي للأطفال</p><p class="fx"><span class="lb">مهد</span>سجل أطفال حي يصدر بصيغة جاهزة · حوادث موقعة ومربوطة بتسجيل الكاميرا لنفس الدقيقة</p></div>
+  </div>
+</section>
+
+<section class="sec rv" id="eco">
+  <h2>المنظومة · الحضانة في المنتصف وكل طرف يربح</h2>
+  <p class="lede">كُن تشبك الحضانة بكل من يستفيد من وجودها · كل وصلة تجلب أطفالا أو مالا أو ثقة</p>
+  <div class="map">
+    <div><h3>الأم والأسرة</h3><p>تطبيق يومي ورمز استلام ورسائل ودفع</p><small>تبقى أطول وتوصي غيرها</small></div>
+    <div><h3>قرة · صندوق هدف</h3><p>قبول الطلبات قبل 72 ساعة وتنبيه الأمهات المؤهلات</p><small>أمهات أكثر بدخل مدعوم ثابت</small></div>
+    <div><h3>صاحب العمل</h3><p>حضانة مقر عمل أو مقاعد محجوزة لموظفاته</p><small>بقاء الأمهات بعد الإجازة</small></div>
+    <div><h3>شبكة الحاضنات</h3><p>حاضنات سعوديات مؤهلات وبديلات خلال ساعتين من حاضنة كُن للمواهب</p><small>النسبة لا تنكسر</small></div>
+    <div class="core"><b>الحضانة</b><p>نظام مهد</p></div>
+    <div><h3>المطور العقاري</h3><p>حضانة داخل المجمع السكني أو البرج كميزة تبيع الوحدات</p><small>مساحة مجهزة للحضانة وطلب جاهز</small></div>
+    <div><h3>عيادة الأطفال</h3><p>فحص دوري وتذكير التطعيمات ونصيحة للأم</p><small>أسر جديدة للعيادة · ثقة للحضانة</small></div>
+    <div><h3>المدرسة الأهلية</h3><p>انتقال الروضة إلى الصف الأول بملف جاهزية</p><small>طلاب جاهزون للمدرسة · ولاء للحضانة</small></div>
+    <div><h3>الوزارة</h3><p>سجل حي وامتثال مقاس لا يعبأ يدويا</p><small>تفتيش أسرع ومخالفات أقل</small></div>
+  </div>
+  <div class="plugs">
+    <div class="plug"><b>مهد × توقيع كُن</b><span>عقد التسجيل وتقارير الحوادث توقع رقميا</span><em>الأم توقع من جوالها · المركز يحفظ نسخة مختومة</em></div>
+    <div class="plug"><b>مهد × أكاديمية كُن</b><span>تهيئة الحاضنة الجديدة في أسبوع بمسار ممتع</span><em>حاضنة جاهزة أسرع · رحيل أقل</em></div>
+    <div class="plug"><b>مهد × حلقة</b><span>دائرة أمهات الحضانة ودروس قصيرة في التربية</span><em>مجتمع يربط الأم بالمكان لا بالخدمة فقط</em></div>
+    <div class="plug"><b>مهد × بوابة الدفع</b><span>مدى وأبل باي داخل تطبيق الأم مع خصم قرة وحصة صاحب العمل</span><em>تحصيل في يوم بدل أسبوع</em></div>
+    <div class="plug"><b>مهد × زينة كُن</b><span>ساعة للأم في صالون شريك أثناء وجود طفلها في الحضانة</span><em>هدية للأم · عملاء للصالون</em></div>
+  </div>
+</section>
+
+<section class="sec rv" id="parts">
+  <h2>أربعة أجزاء تعمل كجسد واحد</h2>
+  <div class="shot"><img src="bp/now.webp" alt="شاشة الآن في نظام الحضانة" loading="lazy" width="1600" height="1000"><div class="txt"><h3>نظام الحضانة</h3><ul><li><b>الآن</b> أهم ما يحتاجك في هذه اللحظة مع زر الحل</li><li><b>الحضور والاستلام</b> وصول بلمسة · وتسليم برمز الطفل أو رمز مؤقت</li><li><b>الغرف والنسب</b> لحظيا من الحاضرين فعلا والسعة من المساحة</li><li><b>الصحة والسلامة</b> حوادث موقعة وخطط حساسية وسياسة مرض</li><li><b>ضوابط 1447</b> كل بند مربوط ببياناتك الحية</li><li><b>القبول وقرة والرسوم والنتائج</b> من السؤال الأول إلى رضا الأم</li></ul><p class="cap">خمسة أدوار · المالكة والمديرة والحاضنة والاستقبال والحسابات</p></div></div>
+  <div class="shot rev"><div class="txt"><h3>جهاز الغرفة</h3><ul><li><b>اختاري الأطفال</b> ثم لمسة واحدة تسجل وجبة أو قيلولة أو نشاطا للجميع</li><li><b>تنبيه الحساسية</b> يظهر قبل تسجيل أي وجبة</li><li><b>إذن التصوير</b> يحترم تلقائيا · الصورة تصل لأم الطفل وحدها</li></ul></div><img src="bp/day.webp" alt="جهاز الغرفة" loading="lazy" width="1600" height="1000"></div>
+  <div class="shot"><div class="phones"><img src="bp/p1.webp" alt="يوم الطفل في تطبيق الأم" loading="lazy" width="600" height="1300"><img src="bp/p2.webp" alt="رمز الاستلام" loading="lazy" width="600" height="1300"><img src="bp/p3.webp" alt="نمو الطفل" loading="lazy" width="600" height="1300"></div><div class="txt"><h3>تطبيق الأم</h3><ul><li><b>يومه لحظة بلحظة</b> مع حلقات النوم والأكل</li><li><b>رمز الاستلام</b> ورمز مؤقت لمرة واحدة لمن تختاره</li><li><b>محادثة</b> مع الحضانة وأسئلة سريعة</li><li><b>نموه</b> ما ينميه هذا الشهر وما يتوقع لعمره</li><li><b>الرسوم</b> بعد قرة وحصة صاحب العمل والدفع بثوان</li></ul></div></div>
+  <div class="shot rev"><div class="txt"><h3>موقع الحضانة</h3><ul><li><b>أرقام حية</b> من النظام نفسه · الأطفال الآن والنسب والكاميرات</li><li><b>حاسبة الرسوم بعد قرة</b> تجيب على أول سؤال قبل أن تتصل</li><li><b>هل طفلك جاهز لأول يوم</b> خمسة أسئلة تعطي خطة تأقلم باسمه</li><li><b>حجز الزيارة</b> يصل لرحلة القبول في النظام فورا</li></ul></div><div class="phones"><img src="bp/s1.webp" alt="موقع الحضانة" loading="lazy" width="600" height="1300"><img src="bp/s2.webp" alt="حاسبة قرة" loading="lazy" width="600" height="1300"><img src="bp/s3.webp" alt="خطة التأقلم" loading="lazy" width="600" height="1300"></div></div>
+</section>
+
+<section class="sec rv" id="mind">
+  <h2>علم النفس في قلب التصميم</h2>
+  <p class="lede">كل شاشة صممت حول لحظة قلق عند الأم أو عند الطفل · ونقيس أثرها بدل أن نفترضه</p>
+  <div class="psy">
+    <div><h3>لحظة الباب</h3><p>قلق الانفصال يبلغ ذروته عند أكثر الأطفال بين 8 و24 شهرا · لذلك الوداع جملة ثابتة قصيرة · والحاضنة نفسها كل يوم في أول أسبوعين · ورسالة للأم بعد أن يهدأ</p></div>
+    <div><h3>الصمت يولد القصص</h3><p>الأم التي لا تسمع شيئا تملأ الفراغ بأسوأ الاحتمالات · خمس تحديثات يوميا في أول أسبوعين هي هدف النظام · ونقيس أثرها على عدد الاتصالات والبقاء</p></div>
+    <div><h3>الإصابة قبل الكدمة</h3><p>أن تسمع الأم بالإصابة منك قبل أن تراها يحفظ الثقة حتى لو كانت الإصابة نفسها · لذلك الرسالة جاهزة صادقة وهادئة وتبدأ بأن طفلها بخير</p></div>
+    <div><h3>الرمز يقول ما لا يقال</h3><p>كل استلام برمز يطمئن الأم بصمت أن لا أحد يأخذ طفلها غيرها · والرمز المؤقت يعطيها السيطرة حتى في يوم استثنائي</p></div>
+    <div><h3>الحاضنة الثابتة</h3><p>الطفل يتعلق بوجه لا بمكان · كل حاضنة ترحل تعيد الطفل لنقطة الصفر · لذلك يقيس النظام عبءها ويكافئ أثرها قبل أن تفكر في الرحيل</p></div>
+    <div><h3>سؤال واحد محدد</h3><p>نعلم الأم أن تسأل «ورني كيف لعبت بالصلصال» بدل «كيف كان يومك» · فيتحول التطبيق من رقابة إلى حوار بين الأم وطفلها</p></div>
+  </div>
+  <p class="note">بعض ما سبق فرضيات تصميم نقيسها مع أول حضانة · مثل أثر عدد التحديثات على البقاء · وليست نتائج منشورة</p>
+</section>
+
+<section class="sec rv" id="law">
+  <h2>ضوابط 1447 كما يقرؤها النظام</h2>
+  <div class="law">
+    <div><b>الكاميرات</b><span>داخلية وخارجية تعمل باستمرار وتحفظ 30 يوما على الأقل · يطلع عليها الوزارة وولي الأمر عند الشكوى</span></div>
+    <div><b>المساحة</b><span>مترين لكل طفل في منطقة الرعاية · النظام يحسب سعة كل غرفة من مساحتها</span></div>
+    <div><b>النسب</b><span>مسؤولة لكل 5 من حديثي الولادة وصولا إلى مسؤولة لكل 15 من 6 إلى 10 سنوات · الفئات الوسطى يضبطها المركز حتى يصدر النص النهائي</span></div>
+    <div><b>الكوادر</b><span>المديرة ومسؤولات الأطفال سعوديات</span></div>
+    <div><b>حماية الطفل</b><span>إبلاغ فوري عند الاشتباه بإيذاء أو إهمال أيا كان الفاعل</span></div>
+    <div><b>الأنواع</b><span>مستقل من 6 صباحا إلى 9 مساء · منزلي إلى 10 مساء · داخل مقر العمل · و24 ساعة بترخيص خاص</span></div>
+    <div><b>المخالفات</b><span>إنذار أولي مع 30 يوما · إنذار نهائي مع 15 يوما · ثم إيقاف حتى سنة أو إلغاء الترخيص</span></div>
+    <div><b>الترخيص</b><span>خمس سنوات قابلة للتجديد · ومهلة 180 يوما للمراكز القائمة</span></div>
+  </div>
+  <p class="note">المصدر مسودة ضوابط مراكز ضيافة الأطفال من وزارة الموارد البشرية والتنمية الاجتماعية كما نشرتها عكاظ واليوم في 29 مارس 2026 · يراجع كل بند على النص النهائي قبل الاعتماد</p>
+</section>
+
+<section class="sec rv">
+  <h2>ما يقاس كل يوم</h2>
+  <div class="kpis">
+    <div><b>دقائق تحت النسبة</b><span>الهدف صفر · يقاس لكل غرفة</span></div>
+    <div><b>زمن إبلاغ الأم بالإصابة</b><span>الهدف أقل من 15 دقيقة</span></div>
+    <div><b>تحديثات لكل طفل يوميا</b><span>الهدف 5 أو أكثر في أول أسبوعين</span></div>
+    <div><b>زمن الرد على سؤال أم جديدة</b><span>الهدف أقل من 10 دقائق</span></div>
+    <div><b>قبول طلبات قرة</b><span>خلال 24 ساعة لا 72</span></div>
+    <div><b>الإشغال</b><span>لكل غرفة حسب سعتها القانونية</span></div>
+    <div><b>رضا الأمهات</b><span>مؤشر صافي شهري وأضعف بند أولا</span></div>
+    <div><b>بقاء الحاضنات</b><span>متوسط مدة البقاء وأسباب الرحيل</span></div>
+  </div>
+</section>
+
+<section class="sec rv" id="start">
+  <h2>من أين تبدأ أي حضانة</h2>
+  <div class="routes">
+    <div><h3>حضانة قائمة</h3><p>تشغيل خلال 7 أيام · الأطفال والغرف والحاضنات تنقل من الجدول الحالي · وموقع بهويتها يعمل في نفس الأسبوع</p></div>
+    <div><h3>حضانة تفتح من الصفر</h3><p>المساحة تحدد السعة والسعة تحدد الحاضنات والحاضنات تحدد التكلفة · النظام يبني الخطة من مساحة المبنى قبل توقيع الإيجار</p></div>
+    <div><h3>حضانة منزلية</h3><p>نوع مستقل في الضوابط الجديدة · نسخة خفيفة من النظام لغرفة أو غرفتين مع تطبيق الأم كاملا</p></div>
+    <div><h3>حضانة داخل مقر شركة</h3><p>كُن تجمع الشركة مع مشغلة حضانة وتبني النموذج · حصة صاحب العمل تحسب تلقائيا · والنتيجة أمهات يبقين</p></div>
+    <div><h3>حضانة داخل مجمع سكني</h3><p>المطور يوفر المساحة والمشغلة توفر الخدمة · والوحدات تباع بميزة يبحث عنها كل زوجين شابين</p></div>
+    <div><h3>سلسلة حضانات</h3><p>كل فرع بنظامه وشاشة واحدة للمالكة تقارن الفروع بالنسب والرضا والإشغال</p></div>
+  </div>
+</section>
+
+<section class="sec rv">
+  <h2>أول 90 يوما مع أول حضانة</h2>
+  <div class="phase">
+    <div><small>الأيام 1 إلى 30</small><h3>التشغيل</h3><ul><li>نقل الأطفال والغرف والحاضنات</li><li>تطبيق الأم لكل الأسر</li><li>رمز الاستلام بدل المعرفة الشخصية</li><li>قياس أول لرضا الأمهات</li></ul></div>
+    <div><small>الأيام 31 إلى 60</small><h3>الثقة</h3><ul><li>خطط حساسية مكتوبة لكل طفل</li><li>إغلاق فجوات الضوابط واحدة واحدة</li><li>موقع الحضانة وحاسبة قرة</li><li>رحلة القبول من أول سؤال</li></ul></div>
+    <div><small>الأيام 61 إلى 90</small><h3>الامتلاء</h3><ul><li>تنبيه الأمهات المؤهلات لقرة</li><li>أول شراكة مع صاحب عمل قريب</li><li>شبكة الحاضنات البديلات</li><li>مقارنة الأرقام بأول يوم</li></ul></div>
+  </div>
+</section>
+
+<section class="sec rv">
+  <h2>القيمة لكل طرف</h2>
+  <div class="values">
+    <div><h3>الطفل</h3><p>وجه ثابت يعرفه · يوم له إيقاع · وحماية لا تعتمد على ذاكرة أحد</p></div>
+    <div><h3>الأم</h3><p>تعرف ولا تتخيل · تتحكم في من يستلم · وتدفع ما عليها فقط بعد كل دعم</p></div>
+    <div><h3>المالكة</h3><p>غرف ممتلئة · أمهات يبقين ويوصين · وتفتيش لا يخيف</p></div>
+    <div><h3>الحاضنة</h3><p>ساعة أقل من الورق كل يوم · وتقدير مبني على أثرها لا على ساعات حضورها</p></div>
+    <div><h3>صاحب العمل</h3><p>موظفة تعود من إجازتها وتبقى · وسعودة نسائية أعلى</p></div>
+    <div><h3>المجتمع</h3><p>أطفال أكثر في برامج طفولة مبكرة · ووظائف لمئات الحاضنات السعوديات</p></div>
+  </div>
+  <p class="note">قيمة مهد تحددها الحضانة بعد أن ترى النتيجة · كما في كل حلول كُن</p>
+</section>
+
+<section class="sec rv src">
+  <h2>المصادر</h2>
+  <div class="open">
+    <div>مسودة ضوابط مراكز ضيافة الأطفال 1447 · <a href="https://www.okaz.com.sa/local/na/2241842" rel="noopener" target="_blank">عكاظ</a> · <a href="https://www.alyaum.com/articles/6652349" rel="noopener" target="_blank">اليوم</a></div>
+    <div>برنامج قرة · <a href="https://ajel.sa/dm4jPg/" rel="noopener" target="_blank">عاجل</a> · <a href="https://www.hrdf.org.sa/en/products-and-services/programs/individuals/enable/childcare-support-for-working-women/" rel="noopener" target="_blank">صندوق هدف</a> · <a href="https://saudigazette.com.sa/article/636657" rel="noopener" target="_blank">سعودي جازيت</a></div>
+    <div>سوق خدمات رعاية الأطفال في المملكة · <a href="https://www.kenresearch.com/industry-reports/saudi-arabia-child-care-services-market" rel="noopener" target="_blank">كين ريسيرش</a></div>
+  </div>
+</section>
+
+<section class="end rv">
+  <h2>الحضانة التي تعرف الأم ما يحدث فيها <span class="k">لا تحتاج أن تقنعها</span></h2>
+  <div class="acts"><a class="btn p" href="app/?t=lulu">افتحي نظام الحضانة</a><a class="btn" href="site/?t=lulu">موقع الحضانة</a></div>
+</section>
+</main>
+<footer><span>مهد · من كُن</span><span>نماذج ببيانات تجريبية · الأسماء والأرقام داخل النماذج للعرض</span></footer>
+<script>
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});})();
+</script>
+</body>
+</html>
