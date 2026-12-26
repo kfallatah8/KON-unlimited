@@ -7,7 +7,8 @@ import { sendLead } from '../lib/lead'
 import { startSilk } from './Silk'
 import { Seq } from './Parts'
 import { Chapter, Lines, Title } from './Kit'
-import { Home } from './Home'
+import { Home, Rail, RAIL_IDS } from './Home'
+import { LabPage, PartnerPage, TalentPage } from './Depts'
 import { ar as plural, CASE_IDS, childrenOf, forest, HUE, Leaf, MARK, Network, onwardOf, X, type Node } from './Forest'
 
 const readLang = (): Lang => {
@@ -95,23 +96,102 @@ function usePage(lang: Lang, view: string) {
   }, [])
 }
 
-function Header({ c, lang, setLang }: { c: Copy; lang: Lang; setLang: (l: Lang) => void }) {
+const MENU = {
+  ar: [
+    { id: 'who', k: 'من نحن', b: 'من نحن وكيف نرى العمل', top: true },
+    { id: 'need', k: 'حلول الأعمال', b: 'دراسات وخطط وأنظمة وتنفيذ', top: true },
+    { id: 'doors', k: 'القطاعات', b: 'لكل قطاع بابه', top: true },
+    { id: 'lab', k: 'البحث والتطوير', b: 'مختبر كُن', top: true },
+    { id: 'talent', k: 'حاضنة المواهب', b: 'نكتشف الموهبة من طريقة تفكيرها', top: true },
+    { id: 'partner', k: 'الشراكات الاستراتيجية', b: 'للشركات والجهات الحكومية والمستثمرين', top: true },
+    { id: 'own', k: 'أنظمتنا وعلاماتنا', b: 'ما ننصح به بنيناه أولا' },
+    { id: 'cases', k: 'أعمالنا', b: 'قصص من الميدان' },
+    { id: 'price', k: 'القيمة', b: 'لا نضع رقما  أنت من يحدده' },
+    { id: 'team', k: 'الفريق', b: 'أناس عاشوا القطاعات' },
+  ],
+  en: [
+    { id: 'who', k: 'About', b: 'Who we are and how we see business', top: true },
+    { id: 'need', k: 'Solutions', b: 'Studies, plans, systems and delivery', top: true },
+    { id: 'doors', k: 'Sectors', b: 'Every sector has its door', top: true },
+    { id: 'lab', k: 'R&D', b: 'KON Lab', top: true },
+    { id: 'talent', k: 'Talent incubator', b: 'Talent found by the way it thinks', top: true },
+    { id: 'partner', k: 'Partnerships', b: 'For companies, government entities and investors', top: true },
+    { id: 'own', k: 'Systems and brands', b: 'What we recommend, we built first' },
+    { id: 'cases', k: 'Our work', b: 'Stories from the field' },
+    { id: 'price', k: 'Value', b: 'We set no number, you do' },
+    { id: 'team', k: 'Team', b: 'People who lived the sectors' },
+  ],
+}
+
+function Header({ c, lang, setLang, here }: { c: Copy; lang: Lang; setLang: (l: Lang) => void; here: string }) {
+  const [open, setOpen] = useState(false)
+  const items = MENU[lang].map((m) => ({ ...m, b: m.b.replace(/ {2}/g, '\u2002') }))
+  const top = here.split('/')[0]
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-open', open)
+    if (!open) return
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    addEventListener('keydown', k)
+    return () => removeEventListener('keydown', k)
+  }, [open])
+  useEffect(() => { setOpen(false) }, [here])
+  const m = lang === 'ar' ? { menu: 'القائمة', close: 'إغلاق', home: 'الرئيسية', all: 'كل كُن' } : { menu: 'Menu', close: 'Close', home: 'Home', all: 'All of KON' }
   return (
-    <header className="jh">
-      <a className="jh-logo" href="#top" aria-label="KON Unlimited">
-        <b>كُن</b>
-        <span className="jh-for" aria-label={lang === 'ar' ? 'لحلول الأعمال وللبحث والتطوير' : 'Business Solutions, Research and Development'}>
-          <i aria-hidden="true">{lang === 'ar' ? 'لحلول الأعمال' : 'Business Solutions'}</i>
-          <i aria-hidden="true">{lang === 'ar' ? 'للبحث والتطوير' : 'Research & Development'}</i>
-        </span>
-      </a>
-      <nav className="jh-nav" aria-label={lang === 'ar' ? 'رئيسي' : 'Main'}>
-        <button type="button" className="jh-lang" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={c.meta.switchLabel}>{c.meta.switchTo}</button>
-        <a className="jh-start" href="#start">{c.meta.start}</a>
-      </nav>
-      <div className="jp" aria-hidden="true"><i /></div>
-    </header>
+    <>
+      <header className="jh rv-hdr">
+        <a className="jh-logo" href="#top" aria-label="KON Unlimited" onClick={() => { if (location.hash.startsWith('#/')) { location.hash = '#top' } }}>
+          <b>كُن</b>
+          <span className="jh-for" aria-label={lang === 'ar' ? 'لحلول الأعمال وللبحث والتطوير' : 'Business Solutions, Research and Development'}>
+            <i aria-hidden="true">{lang === 'ar' ? 'لحلول الأعمال' : 'Business Solutions'}</i>
+            <i aria-hidden="true">{lang === 'ar' ? 'للبحث والتطوير' : 'Research & Development'}</i>
+          </span>
+        </a>
+        <nav className="rv-nav" aria-label={lang === 'ar' ? 'الأقسام' : 'Sections'}>
+          {items.filter((x) => x.top).map((x) => <a key={x.id} href={`#/${x.id}`} aria-current={top === x.id ? 'page' : undefined}>{x.k}</a>)}
+        </nav>
+        <div className="jh-nav">
+          <button type="button" className="jh-lang" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={c.meta.switchLabel}>{c.meta.switchTo}</button>
+          <a className="jh-start" href="#start" onClick={() => { if (location.hash.startsWith('#/')) { location.hash = '#start' } }}>{c.meta.start}</a>
+          <button type="button" className={`rv-burger${open ? ' is-open' : ''}`} aria-expanded={open} aria-controls="rv-menu" onClick={() => setOpen((o) => !o)}>
+            <span className="rv-burger-t">{open ? m.close : m.menu}</span><i aria-hidden="true" /><i aria-hidden="true" />
+          </button>
+        </div>
+        <div className="jp" aria-hidden="true"><i /></div>
+      </header>
+      <div className={`rv-menu${open ? ' is-open' : ''}`} id="rv-menu" role="dialog" aria-modal="true" aria-label={m.menu} hidden={!open}>
+        <div className="rv-menu-in">
+          <ul className="rv-menu-list">
+            {items.map((x, i) => (
+              <li key={x.id} style={{ ['--i' as string]: i }} className={x.top ? 'is-top' : undefined}>
+                <a href={`#/${x.id}`} aria-current={top === x.id ? 'page' : undefined} onClick={() => setOpen(false)}><b>{x.k}</b><span>{x.b}</span></a>
+              </li>
+            ))}
+          </ul>
+          <div className="rv-menu-foot">
+            <a className="btn is-solid" href="#start" onClick={() => { setOpen(false); if (location.hash.startsWith('#/')) location.hash = '#start' }}>{c.meta.start}</a>
+            <a className="go" href="#top" onClick={() => setOpen(false)}>{m.home}<i aria-hidden="true" /></a>
+            <a className="go" href="#/all" onClick={() => setOpen(false)}>{m.all}<i aria-hidden="true" /></a>
+            <p className="rv-menu-slogan" dir="ltr" lang="en">{slogan}</p>
+          </div>
+        </div>
+      </div>
+    </>
   )
+}
+
+/** Marks the chapter the reader is in on the home rail. */
+function useRail(on: boolean) {
+  useEffect(() => {
+    if (!on || !('IntersectionObserver' in window)) return
+    const els = RAIL_IDS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) {
+        document.querySelectorAll('.rv-rail a').forEach((a) => a.classList.toggle('is-on', a.getAttribute('data-rail') === e.target.id))
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' })
+    els.forEach((e) => io.observe(e))
+    return () => io.disconnect()
+  }, [on])
 }
 
 function Who({ c }: { c: Copy }) {
@@ -283,60 +363,8 @@ function Team({ c }: { c: Copy }) {
           <h3>{t.talentT}</h3>
           <p><Lines t={t.talentB} /></p>
         </div>
-        <a className="go" href="/site.html#/talent">{t.talentGo}<i aria-hidden="true" /></a>
+        <a className="go" href="#/talent">{t.talentGo}<i aria-hidden="true" /></a>
       </aside>
-    </Chapter>
-  )
-}
-
-function Partner({ c, lang }: { c: Copy; lang: Lang }) {
-  const p = c.partner
-  const [type, setType] = useState('')
-  const [name, setName] = useState('')
-  const [company, setCompany] = useState('')
-  const [phone, setPhone] = useState('')
-  const [add, setAdd] = useState('')
-  const [err, setErr] = useState(false)
-  const [done, setDone] = useState(false)
-  const send = (e: React.FormEvent) => {
-    e.preventDefault()
-    const digits = phone.replace(/[^\d+]/g, '')
-    if (!name.trim() || digits.length < 9) { setErr(true); return }
-    sendLead({ kind: 'contact', lang, name: name.trim(), phone: digits, company: company.trim(), title: `${p.formK} · ${type || '-'}`, brief: add.trim() || '-' })
-    setDone(true)
-  }
-  return (
-    <Chapter n="09" id="partner" q={p.q} title={p.title} lede={p.lede}>
-      <Network lang={lang} />
-      <div className="pt">
-        <p className="pt-rule" data-r><Lines t={p.rule} /></p>
-        {done ? (
-          <div className="ob pt-form is-done" role="status"><h3>{p.okT}</h3><p>{p.okB}</p></div>
-        ) : (
-          <form className="ob pt-form" data-r onSubmit={send} noValidate>
-            <p className="lab is-gold">{p.formK}</p>
-            <h3 id="pt-q">{p.typeK}</h3>
-            <div className="ob-opts" role="radiogroup" aria-labelledby="pt-q">
-              {p.types.map((o) => (
-                <button key={o} type="button" role="radio" aria-checked={type === o} className={type === o ? 'is-on' : undefined} onClick={() => setType(o)}><i aria-hidden="true" />{o}</button>
-              ))}
-            </div>
-            <div className="ob-fields">
-              <input value={name} onChange={(e) => setName(e.target.value)} placeholder={c.start.namePh} aria-label={c.start.namePh} autoComplete="name" />
-              <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder={c.start.companyPh} aria-label={c.start.companyPh} autoComplete="organization" />
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={c.start.phonePh} aria-label={c.start.phonePh} inputMode="tel" autoComplete="tel" dir="ltr" />
-              <textarea rows={2} value={add} onChange={(e) => setAdd(e.target.value)} placeholder={p.addPh} aria-label={p.addPh} maxLength={600} />
-              {err && <p className="ob-err" role="alert">{p.need}</p>}
-            </div>
-            <button type="submit" className="btn">{p.send}</button>
-          </form>
-        )}
-      </div>
-      <a className="learn" href={HALQA} target="_blank" rel="noopener" data-r>
-        <span className="own-name"><span>{c.own.with}</span><i aria-hidden="true">×</i><b>{lang === 'ar' ? 'حلقة' : 'Halqa'}</b></span>
-        <span className="learn-b"><b>{p.learnT}</b>{p.learnB}</span>
-        <span className="go">{p.learnGo}<i aria-hidden="true" /></span>
-      </a>
     </Chapter>
   )
 }
@@ -376,17 +404,26 @@ function Start({ c, lang }: { c: Copy; lang: Lang }) {
   )
 }
 
-function Footer({ c }: { c: Copy }) {
+function Footer({ c, lang }: { c: Copy; lang: Lang }) {
+  const items = MENU[lang]
   return (
-    <footer className="jf">
+    <footer className="jf rv-foot">
       <div className="wrap">
-        <p className="jf-mark" aria-hidden="true">كُن</p>
-        <p className="jf-slogan" dir="ltr" lang="en">{slogan}</p>
-        <nav aria-label="footer">
-          {c.foot.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-          <a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a>
-          <a href={`https://wa.me/${WHATSAPP}`} rel="noopener" target="_blank">WhatsApp</a>
-        </nav>
+        <div className="rv-foot-top">
+          <div>
+            <p className="jf-mark" aria-hidden="true">كُن</p>
+            <p className="jf-slogan" dir="ltr" lang="en">{slogan}</p>
+          </div>
+          <nav aria-label="footer" className="rv-foot-nav">
+            <ul>{items.map((x) => <li key={x.id}><a href={`#/${x.id}`}>{x.k}</a></li>)}</ul>
+            <ul>
+              {c.foot.links.filter((l) => l.href.includes('tools')).map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
+              <li><a href="#/all">{lang === 'ar' ? 'كل كُن' : 'All of KON'}</a></li>
+              <li><a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a></li>
+              <li><a href={`https://wa.me/${WHATSAPP}`} rel="noopener" target="_blank">WhatsApp</a></li>
+            </ul>
+          </nav>
+        </div>
         <p className="jf-legal">© {new Date().getFullYear()} {c.foot.legal} · {c.foot.rights}</p>
       </div>
     </footer>
@@ -513,14 +550,17 @@ export default function Journey() {
   }, [here, route.anchor])
   const page: Record<string, React.ReactNode> = {
     who: <Who c={c} />, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
-    cases: <Cases c={c} lang={lang} />, own: <Own c={c} />, team: <Team c={c} />, partner: <Partner c={c} lang={lang} />,
+    cases: <Cases c={c} lang={lang} />, own: <Own c={c} />, team: <Team c={c} />, partner: <PartnerPage lang={lang} />,
+    lab: <LabPage lang={lang} />, talent: <TalentPage lang={lang} />,
   }
+  useRail(!here)
   const sub = here.includes('/')
   const x = X(lang)
   return (
     <div className="jr" key={lang}>
       <a className="skip" href="#what">{c.meta.skip}</a>
-      <Header c={c} lang={lang} setLang={setLang} />
+      <Header c={c} lang={lang} setLang={setLang} here={here} />
+      {!here && <Rail lang={lang} />}
       {here ? (
         <main className="layer" key={here}>
           <p className="layer-back">
@@ -537,7 +577,7 @@ export default function Journey() {
           <Start c={c} lang={lang} />
         </main>
       )}
-      <Footer c={c} />
+      <Footer c={c} lang={lang} />
       <div className="veil" aria-hidden="true" />
     </div>
   )

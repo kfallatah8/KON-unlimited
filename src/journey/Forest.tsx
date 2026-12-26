@@ -12,7 +12,7 @@ import { Chapter, Lines } from './Kit'
 
 export interface Node { path: string; top: string; n: string; q: string; title: string }
 
-const TOPS = ['who', 'doors', 'need', 'begin', 'price', 'cases', 'own', 'team', 'partner'] as const
+const TOPS = ['who', 'need', 'doors', 'own', 'lab', 'talent', 'partner', 'cases', 'begin', 'price', 'team'] as const
 export const CASE_IDS = ['telkomsel', 'gamesclub', 'rosella']
 
 // What each sector is truly tied to: KON's own systems and platforms, a story, a senior lead.
@@ -118,7 +118,8 @@ export const childrenOf = (nodes: Node[], path: string) => nodes.filter((n) => n
 
 const NEXT: Record<string, string[]> = {
   who: ['doors', 'begin', 'team'], doors: ['need', 'own', 'cases'], need: ['begin', 'price', 'own'], begin: ['price', 'cases', 'who'],
-  price: ['cases', 'need', 'begin'], cases: ['own', 'price', 'doors'], own: ['doors', 'partner', 'need'], team: ['partner', 'who', 'cases'], partner: ['team', 'own', 'who'],
+  price: ['cases', 'need', 'begin'], cases: ['own', 'price', 'doors'], own: ['doors', 'lab', 'need'], team: ['talent', 'who', 'cases'], partner: ['lab', 'talent', 'own'],
+  lab: ['need', 'partner', 'own'], talent: ['team', 'partner', 'lab'],
   'who/founder': ['team', 'begin', 'partner'], 'begin/measures': ['price/trust', 'cases', 'price'],
   'price/questions': ['price/trust', 'begin/measures', 'cases'], 'price/trust': ['price/questions', 'cases', 'team'],
   'partner/digetpay': ['partner', 'own/sign', 'doors/retail'],

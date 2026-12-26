@@ -20,6 +20,7 @@ export const KINDS = {
   solution: { ar: 'طلب حل', en: 'Solution request', tag: 'hammer_and_wrench' },
   contact: { ar: 'تواصل', en: 'Contact', tag: 'speech_balloon' },
   waitlist: { ar: 'قائمة انتظار', en: 'Waitlist', tag: 'clipboard' },
+  partner: { ar: 'طلب شراكة استراتيجية', en: 'Strategic partnership', tag: 'handshake' },
 }
 
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '')

@@ -55,6 +55,8 @@ export interface Copy {
     q: string; title: string[]; lede: string; members: { name: string; role: string; b: string; photo?: string }[]
     behind: string; talentK: string; talentT: string; talentB: string; talentGo: string
   }
+  lab: { q: string; title: string[] }
+  talent: { q: string; title: string[] }
   partner: {
     q: string; title: string[]; lede: string
     whoK: string; who: { k: string; b: string }[]
@@ -355,8 +357,10 @@ const ar: Copy = {
     talentB: 'نكتشف موهبتك من طريقة تفكيرك\nسجّل  وإذا جاء مشروع يشبهك تواصلنا معك',
     talentGo: 'سجّل موهبتك',
   },
+  lab: { q: 'البحث والتطوير', title: ['نجرب على أنفسنا أولا', 'ثم نسلمك ما ثبت'] },
+  talent: { q: 'حاضنة المواهب', title: ['نكتشف موهبتك', 'من طريقة تفكيرك'] },
   partner: {
-    q: 'الشراكة',
+    q: 'الشراكات الاستراتيجية',
     title: ['نكمل بعضنا', 'ولا يكتمل أحد وحده'],
     lede: 'مجتمع كُن\nشركاء يضيف كل واحد منهم ما لا يملكه الآخر',
     whoK: 'من ينضم إلينا',
@@ -696,8 +700,10 @@ const en: Copy = {
     talentB: 'We discover your talent from the way you think\nSign up, and when a project fits you we will call',
     talentGo: 'Register your talent',
   },
+  lab: { q: 'Research and development', title: ['We test on ourselves first', 'then hand you what held'] },
+  talent: { q: 'Talent incubator', title: ['We discover your talent', 'from the way you think'] },
   partner: {
-    q: 'Partnership',
+    q: 'Strategic partnerships',
     title: ['We complete each other', 'nobody is complete alone'],
     lede: 'The KON community\nPartners who each add what the other lacks',
     whoK: 'Who joins us',
