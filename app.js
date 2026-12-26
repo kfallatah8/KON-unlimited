@@ -69,3 +69,4 @@ function msg(){var s=[].slice.call(f.querySelectorAll('input[name=s]:checked')).
 function render(){send.href="https://wa.me/"+wa+"?text="+encodeURIComponent(msg())}
 f.addEventListener("submit",function(e){e.preventDefault()});f.addEventListener("input",render);f.addEventListener("change",render);render();
 })();
+(function(){var el=document.querySelector('.aura');if(!el)return;var tk=0;function u(){tk=0;var m=document.documentElement.scrollHeight-innerHeight;el.style.setProperty('--p',m>0?(scrollY/m).toFixed(4):0)}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(u)}},{passive:true});u()})();
