@@ -1,0 +1,3277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3d3a">
+<title>مُنجِز · نظام تشغيل مكتب الخدمات العامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#0f3d3a;--acc:#c08a3e;--paper:#f4f2ee;--card:#fff;--ink:#141c1b;--mute:#5d6866;--faint:#8b9492;--line:#e3e0da;--line2:#d2cec6;--red:#b42318;--redbg:#fdf0ee;--amb:#a15c07;--ambbg:#fdf5e7;--ok:#1f6f4a;--okbg:#ecf6f0;--r:12px;--pad:clamp(14px,2.4vw,28px);--e:cubic-bezier(.2,.7,.15,1)}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--paper)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.ic{flex:none;display:block}
+.num,.tab{font-variant-numeric:tabular-nums}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--brand);color:#fff;padding:18px 12px 24px;display:flex;flex-direction:column;gap:4px}
+.brandrow{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.brandrow .lg{width:38px;height:38px;border-radius:9px;background:rgb(255 255 255 / .1);display:grid;place-items:center;font-weight:700;font-size:17px;overflow:hidden}
+.brandrow .lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.brandrow b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.brandrow small{display:block;font-size:12px;opacity:.65}
+.side .grp{font-size:11.5px;opacity:.5;padding:14px 10px 4px}
+.side a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:9px;text-decoration:none;color:rgb(255 255 255 / .78);font-size:14.5px;transition:background .2s}
+.side a:hover{background:rgb(255 255 255 / .07);color:#fff}
+.side a[aria-current]{background:rgb(255 255 255 / .13);color:#fff}
+.side a .bd{margin-inline-start:auto;font-size:11.5px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.side a .bd.r{background:#e5484d}
+.side .foot{margin-top:auto;padding:14px 10px 0;font-size:11.5px;opacity:.55;line-height:1.6}
+.mainw{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px var(--pad);background:rgb(244 242 238 / .9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;font-weight:600;white-space:nowrap}
+.top .sp{flex:1}
+.askb{display:flex;align-items:center;gap:8px;min-width:0;width:min(340px,42vw);height:38px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--faint);font-size:14px}
+.askb kbd{margin-inline-start:auto;font:11px ui-monospace,monospace;border:1px solid var(--line2);border-radius:5px;padding:1px 5px}
+.rolesel{height:38px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 10px;font-size:14px}
+.demo{font-size:12px;color:var(--amb);background:var(--ambbg);border-radius:8px;padding:4px 9px;white-space:nowrap}
+main{padding:var(--pad);padding-bottom:110px;max-width:1320px;width:100%;outline:none}
+.vin{animation:vin .35s var(--e)}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.vin{animation:none}*{transition:none!important}}
+h2{font-size:20px;font-weight:600;line-height:1.35}
+h3{font-size:15.5px;font-weight:600}
+.lead{color:var(--mute);font-size:14.5px;max-width:64ch}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card.flat{background:transparent}
+.sec{margin-top:26px}
+.sec>.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sec>.hd .lk{font-size:13.5px;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.mute{color:var(--mute)}.faint{color:var(--faint)}.sm{font-size:13px}.xs{font-size:12px}
+.kpi b{display:block;font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi small{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-weight:500;font-size:14.5px;text-decoration:none;transition:background .2s,transform .1s;white-space:nowrap}
+.btn:hover{background:#faf9f6}.btn:active{transform:scale(.98)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.p:hover{filter:brightness(1.12)}
+.btn.d{background:var(--red);border-color:var(--red);color:#fff}
+.btn.s{min-height:32px;padding:0 11px;font-size:13.5px;border-radius:8px}
+.btn.g{border-color:transparent;background:transparent}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:2px 9px;border-radius:20px;background:#efede8;color:var(--mute);white-space:nowrap}
+.pill.r{background:var(--redbg);color:var(--red)}.pill.a{background:var(--ambbg);color:var(--amb)}.pill.o{background:var(--okbg);color:var(--ok)}.pill.b{background:color-mix(in srgb,var(--brand) 10%,#fff);color:var(--brand)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--faint)}
+.dot.r{background:var(--red)}.dot.a{background:#d98f1f}.dot.o{background:var(--ok)}
+/* spotlight */
+.spot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.spot .w{padding:22px 24px}
+.spot .d{padding:22px 22px;background:#faf9f6;border-inline-start:1px solid var(--line)}
+.spot.urgent{border-color:#efc6c1}
+.spot.urgent .w{background:linear-gradient(180deg,#fff,#fff8f7)}
+.spot .tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--red)}
+.spot .tag .live{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgb(180 35 24 / .5);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgb(180 35 24 / 0)}100%{box-shadow:0 0 0 0 rgb(180 35 24 / 0)}}
+.spot h2{font-size:clamp(20px,2.3vw,27px);margin:8px 0 6px;letter-spacing:-.01em}
+.slabar{margin:18px 0 6px}
+.slabar .tr{position:relative;height:10px;border-radius:6px;background:#efede8;overflow:hidden}
+.slabar .fl{position:absolute;inset-block:0;inset-inline-start:0;background:var(--brand);border-radius:6px}
+.slabar .fl.over{background:var(--red)}
+.slabar .lb{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:6px}
+.techopt{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.techopt:last-child{border:0}
+.av{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.techopt .m{flex:1;min-width:0}
+.techopt b{display:block;font-weight:500;font-size:14.5px}
+.techopt small{color:var(--mute);font-size:12.5px}
+.script{margin-top:16px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--brand) 6%,#fff);font-size:14px}
+.script b{display:block;font-size:13px;color:var(--brand);margin-bottom:4px}
+.script ol{padding-inline-start:18px}
+/* lists */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);text-align:start;width:100%}
+.li:last-child{border-bottom:0}
+button.li:hover{background:#faf9f6}
+.li .m{flex:1;min-width:0}
+.li .t{font-weight:500;display:block}
+.li .s{color:var(--mute);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .e{text-align:end;flex:none;font-size:13px}
+.gap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.gap:last-child{border:0}
+.gap .n{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;min-width:34px;text-align:center;line-height:1.2}
+.gap p{font-size:13.5px;color:var(--mute)}
+.sev3 .n{color:var(--red)}.sev2 .n{color:var(--amb)}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:500;color:var(--mute);font-size:12.5px;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;background:#faf9f6}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.cl{cursor:pointer}.tbl tr.cl:hover td{background:#faf9f6}
+.tbl tr[aria-selected="true"] td{background:color-mix(in srgb,var(--brand) 6%,#fff)}
+.hb{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.hb i{display:block;width:44px;height:5px;border-radius:3px;background:#ebe8e2;overflow:hidden}
+.hb i em{display:block;height:100%;background:var(--ok)}
+.hb.a i em{background:#d98f1f}.hb.r i em{background:var(--red)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{padding:7px 13px;font-size:13.5px;color:var(--mute);border-inline-start:1px solid var(--line)}
+.seg button:first-child{border:0}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.inp{height:40px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 12px;font-size:14.5px;min-width:0}
+textarea.inp{height:auto;padding:10px 12px;min-height:80px;width:100%}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}
+label.f .inp{color:var(--ink)}
+/* dispatch map */
+.mapw{position:relative;background:#e9eeec;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;aspect-ratio:1.25}
+.mapw svg{width:100%;height:100%;display:block}
+.maplg{position:absolute;inset-block-end:10px;inset-inline-start:10px;display:flex;gap:12px;font-size:12px;background:rgb(255 255 255 / .9);padding:5px 10px;border-radius:8px}
+.kcol{display:flex;flex-direction:column;gap:10px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px}
+.kc.ent{border-color:#efc6c1;box-shadow:inset 3px 0 0 var(--red)}
+.kc .hdr{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.kc .hdr b{font-weight:600}
+.kc .sl{height:5px;border-radius:3px;background:#efede8;overflow:hidden}
+.kc .sl i{display:block;height:100%;background:var(--brand)}
+.kc .sl i.over{background:var(--red)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgb(10 20 19 / .35);z-index:60;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:fixed;z-index:61;inset-block:0;inset-inline-end:0;width:min(520px,100vw);background:var(--paper);box-shadow:0 0 40px rgb(0 0 0 / .15);overflow:auto;animation:slide .3s var(--e)}
+@keyframes slide{from{transform:translateX(-30px);opacity:0}}
+.sheet-in{padding:22px var(--pad) 60px}
+.sheet .sh{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{font-variant-numeric:tabular-nums}
+.tl{border-inline-start:2px solid var(--line2);padding-inline-start:14px;display:grid;gap:12px;margin-inline-start:6px}
+.tl div{position:relative;font-size:13.5px}
+.tl div:before{content:"";position:absolute;inset-inline-start:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--line2)}
+.tl div.on:before{border-color:var(--brand);background:var(--brand)}
+.qr svg{width:120px;height:120px}
+/* charts */
+figure[data-picture]{margin:0}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;padding-top:18px}
+.bars div{position:relative;background:color-mix(in srgb,var(--brand) 22%,#fff);border-radius:4px 4px 0 0;min-height:2px}
+.bars div i{position:absolute;inset-inline:0;bottom:0;background:var(--red);border-radius:0}
+.bars div span{position:absolute;top:-18px;inset-inline:0;text-align:center;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.barx{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font-size:11px;color:var(--faint);text-align:center;margin-top:5px}
+.rail{position:relative;height:74px;margin:10px 4px 0}
+.rail .ax{position:absolute;inset-inline:0;top:36px;height:2px;background:var(--line2)}
+.rail .tk{position:absolute;top:22px;width:3px;height:30px;border-radius:2px;background:var(--brand);transform:translateX(50%)}
+.rail .tk.r{background:var(--red)}.rail .tk.a{background:#d98f1f}
+.rail .lb{position:absolute;top:56px;font-size:11.5px;color:var(--mute);transform:translateX(50%);white-space:nowrap}
+.rail .now{position:absolute;top:8px;bottom:14px;width:0;border-inline-start:1.5px dashed var(--ink)}
+.rail .now span{position:absolute;top:-6px;font-size:11px;transform:translateX(50%);white-space:nowrap}
+.ring{--v:70;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--v)*1%),#ebe8e2 0);display:grid;place-items:center;flex:none}
+.ring b{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.pipe .col{background:#efede8;border-radius:var(--r);padding:10px;min-height:120px}
+.pipe .col h4{font-size:13px;font-weight:600;padding:2px 4px 8px;display:flex;justify-content:space-between}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;display:grid;gap:3px}
+.deal b{font-weight:500}
+.chk{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.chk .m{flex:1;font-size:14px}
+.chk .seg button{padding:6px 12px}
+.sig{width:100%;height:140px;border:1px dashed var(--line2);border-radius:10px;background:var(--card);touch-action:none}
+.empty{padding:28px;text-align:center;color:var(--mute);font-size:14px}
+.toast{position:fixed;inset-inline:0;bottom:90px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:90;opacity:0;transform:translateY(10px);transition:.3s var(--e);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.tabs{display:none}
+.palette{position:fixed;z-index:80;top:12vh;inset-inline:0;margin:auto;width:min(620px,92vw);background:var(--card);border-radius:16px;box-shadow:0 30px 80px rgb(0 0 0 / .25);overflow:hidden}
+.palette input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:16px;outline:none}
+.palette .ans{padding:16px 18px;font-size:15px;min-height:60px}
+.palette .sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+.palette .sug button{border:1px solid var(--line2);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--mute)}
+.techphone{max-width:460px;margin-inline:auto}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.job.ent{border-color:#efc6c1}
+.bigbtn{width:100%;min-height:52px;font-size:16px;border-radius:12px}
+.inv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14px}
+.inv table{width:100%;border-collapse:collapse;margin:12px 0}
+.inv td{padding:7px 0;border-bottom:1px solid var(--line)}
+.inv td:last-child{text-align:end;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:10px 14px;gap:8px}
+  .top h1{font-size:16px}
+  .askb{width:40px;padding:0;justify-content:center}.askb span,.askb kbd{display:none}
+  .demo{display:none}
+  .rolesel{max-width:120px}
+  main{padding:14px 14px 110px}
+  .spot{grid-template-columns:1fr}.spot .d{border-inline-start:0;border-top:1px solid var(--line)}
+  .spot .w,.spot .d{padding:18px}
+  .g3,.g2{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;z-index:40;background:rgb(255 255 255 / .95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;padding:4px 0;position:relative}
+  .tabs [aria-current]{color:var(--brand);font-weight:600}
+  .tabs .bd{position:absolute;top:0;inset-inline-end:18%;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px}
+  .tbl .hm{display:none}
+  .sheet{width:100vw;top:auto;max-height:92vh;border-radius:18px 18px 0 0;animation:up .3s var(--e)}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .moregrid a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;font-size:13px}
+}
+/* munjiz additions */
+.stp{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 4px;counter-reset:s}
+.stp li{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--faint);line-height:1.3}
+.stp li i{display:block;height:5px;border-radius:3px;background:#e6e3dc}
+.stp li.ok i{background:var(--brand)}.stp li.ok{color:var(--mute)}
+.stp li.on i{background:linear-gradient(90deg,var(--brand) 50%,#e6e3dc 50%);animation:stpp 1.8s ease-in-out infinite alternate}
+.stp li.on{color:var(--ink);font-weight:600}
+.stp li.r i{background:var(--red)}.stp li.r{color:var(--red)}
+@keyframes stpp{from{opacity:.65}to{opacity:1}}
+.evs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.evs button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#faf9f6;font-size:13.5px;text-align:start;line-height:1.35}
+.evs button[aria-pressed="true"]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,#fff);color:var(--brand);font-weight:600}
+button.li[aria-pressed="true"]{background:color-mix(in srgb,var(--brand) 6%,#fff)}
+.pipe .col.rc{background:var(--redbg)}
+.deal.late{box-shadow:inset 3px 0 0 #d98f1f}
+.btn[disabled]{opacity:.5;pointer-events:none}
+@media (max-width:820px){.evs{grid-template-columns:repeat(2,minmax(0,1fr))}.stp li span{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="mainw">
+    <header class="top" id="top"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="التنقل"></nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-in" id="sheetIn"></div></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script>/* مُنجِز · tenants + service catalogue (demo) */
+window.TENANTS = {
+  darb: {
+    name: 'مكتب الدرب للخدمات العامة', short: 'الدرب', mk: 'د', city: 'جدة', brand: '#0c3b3e', acc: '#b07a3a', paper: '#f4f2ee',
+    phone: '0126000000', wa: '966500000000', hours: 'الأحد إلى الخميس · 8 صباحا إلى 9 مساء',
+    area: 'جدة · مكة · الطائف', cr: 'سجل تجاري تجريبي', vat: 'رقم ضريبي تجريبي',
+    promise: 'نجهز ملفك كاملا من أول مرة ونتابعه حتى ينتهي وأنت تعرف أين وصل في كل لحظة'
+  },
+  rukn: {
+    name: 'ركن الأعمال لخدمات المنشآت', short: 'ركن', mk: 'ر', city: 'الرياض', brand: '#22303f', acc: '#a8512b', paper: '#f3f1ec',
+    phone: '0112000000', wa: '966511111111', hours: 'الأحد إلى الخميس · 8 صباحا إلى 6 مساء',
+    area: 'الرياض · الخرج · الدرعية', cr: 'سجل تجاري تجريبي', vat: 'رقم ضريبي تجريبي',
+    promise: 'إدارة حكومية كاملة لمنشأتك بلا غرامات ولا مواعيد منسية'
+  }
+};
+
+window.ENT = {
+  jaw: 'الجوازات · أبشر', muq: 'مقيم', qiwa: 'قوى', gosi: 'التأمينات الاجتماعية', mudad: 'مدد', bal: 'بلدي', sal: 'سلامة · الدفاع المدني',
+  moc: 'المركز السعودي للأعمال', cham: 'الغرفة التجارية', zat: 'هيئة الزكاة والضريبة والجمارك', naj: 'ناجز · وزارة العدل', mur: 'المرور',
+  mofa: 'التأشيرات · وزارة الخارجية', ahw: 'الأحوال المدنية', mus: 'مساند', spl: 'العنوان الوطني'
+};
+
+window.AUTH = {
+  absher: ['تفويض عبر أبشر', 'صاحب الحساب يصدر تفويضا للخدمة المحددة فقط ويقبله المفوض من حسابه'],
+  absherb: ['مستخدم في أبشر أعمال', 'المنشأة تضيف موظف المكتب مستخدما بصلاحيات محددة ثم تحذفه متى شاءت'],
+  qiwa: ['مستخدم مفوض في قوى', 'صاحب المنشأة يضيف مستخدما بصلاحيات الخدمة المطلوبة فقط'],
+  najiz: ['وكالة إلكترونية في ناجز', 'وكالة محددة الغرض والمدة تصدر من ناجز وتلغى بعد الإنجاز'],
+  owner: ['دخول صاحب الحساب بنفسه', 'صاحب الحساب يدخل بنفاذ ويوافق على البيانات بنفسه والمكتب يجهز كل شيء قبلها'],
+  letter: ['خطاب تفويض من المنشأة', 'خطاب على ورق المنشأة بالختم يحدد المعاملة واسم المندوب']
+};
+
+window.EVENTS = {
+  hire: ['توظيف عامل جديد', 'users'], iqama: ['الإقامات والتجديد', 'idcard'], shop: ['فتح نشاط أو محل', 'building'], comp: ['امتثال المنشأة السنوي', 'shield'],
+  family: ['الأسرة والزيارات', 'home'], exit: ['السفر والخروج', 'send'], car: ['المركبات والمرور', 'route'], legal: ['الوكالات والعقار', 'file']
+};
+
+/* d = typical working days (estimate) · who i individual b business */
+window.CATALOG = [
+  { id: 'iq-renew', e: 'muq', n: 'تجديد إقامة عامل', ev: ['iqama', 'comp'], who: 'b', d: 1, auth: 'absherb', docs: ['رقم الإقامة', 'رخصة عمل سارية في قوى', 'تأمين طبي ساري', 'رصيد كاف في حساب المنشأة'], pit: 'رخصة العمل منتهية أو فاتورة التأمينات غير مسددة فيتوقف التجديد' },
+  { id: 'wp-renew', e: 'qiwa', n: 'تجديد رخصة عمل', ev: ['iqama', 'comp'], who: 'b', d: 1, auth: 'qiwa', docs: ['رقم الإقامة', 'عقد عمل موثق في قوى', 'نطاق المنشأة يسمح'], pit: 'المنشأة في نطاق لا يسمح بالتجديد' },
+  { id: 'visa-work', e: 'qiwa', n: 'إصدار تأشيرة عمل', ev: ['hire'], who: 'b', d: 5, auth: 'qiwa', docs: ['رصيد تأشيرات معتمد', 'المهنة والجنسية', 'سجل تجاري مؤكد', 'نطاق المنشأة يسمح'], pit: 'المهنة لا تطابق نشاط السجل' },
+  { id: 'transfer', e: 'qiwa', n: 'نقل خدمات عامل', ev: ['hire'], who: 'b', d: 3, auth: 'qiwa', docs: ['رقم الإقامة', 'موافقة العامل في قوى', 'عرض عمل موثق'], pit: 'العامل لم يقبل العرض من حسابه' },
+  { id: 'iq-issue', e: 'muq', n: 'إصدار إقامة لعامل وصل حديثا', ev: ['hire'], who: 'b', d: 3, auth: 'absherb', docs: ['رقم الحدود', 'فحص طبي', 'تأمين طبي', 'بصمة العامل'], pit: 'الفحص الطبي لم يرتبط بعد' },
+  { id: 'ere', e: 'muq', n: 'خروج وعودة لعامل', ev: ['exit'], who: 'b', d: 1, auth: 'absherb', docs: ['رقم الإقامة', 'جواز ساري', 'مدة السفر'], pit: 'جواز العامل ينتهي قبل موعد العودة' },
+  { id: 'final-exit', e: 'muq', n: 'خروج نهائي لعامل', ev: ['exit'], who: 'b', d: 1, auth: 'absherb', docs: ['رقم الإقامة', 'مخالصة نهائية', 'لا مخالفات مرورية'], pit: 'مخالفات مرورية على العامل' },
+  { id: 'gosi-reg', e: 'gosi', n: 'تسجيل موظف في التأمينات', ev: ['hire', 'comp'], who: 'b', d: 1, auth: 'letter', docs: ['الهوية أو الإقامة', 'الأجر الأساسي والبدلات', 'تاريخ المباشرة'], pit: 'الأجر في التأمينات لا يطابق عقد قوى' },
+  { id: 'wps', e: 'mudad', n: 'رفع ملف الأجور في مدد', ev: ['comp'], who: 'b', d: 1, auth: 'letter', docs: ['ملف الرواتب الشهري', 'حسابات العاملين البنكية'], pit: 'فرق بين الأجر المسجل والمحول' },
+  { id: 'cr-new', e: 'moc', n: 'قيد سجل تجاري جديد', ev: ['shop'], who: 'ib', d: 1, auth: 'owner', docs: ['الهوية الوطنية', 'الاسم التجاري المقترح', 'النشاط', 'العنوان الوطني'], pit: 'الاسم التجاري محجوز أو مخالف' },
+  { id: 'cr-confirm', e: 'moc', n: 'التأكيد السنوي للسجل التجاري', ev: ['comp'], who: 'b', d: 1, auth: 'owner', docs: ['رقم السجل', 'بيانات محدثة للمدير والعنوان'], pit: 'التأخر عن الموعد يعرض السجل للتعليق ثم الشطب' },
+  { id: 'cr-edit', e: 'moc', n: 'تعديل نشاط أو بيانات السجل', ev: ['shop'], who: 'b', d: 2, auth: 'owner', docs: ['رقم السجل', 'التعديل المطلوب', 'قرار الشركاء إن وجد'], pit: 'نشاط جديد يحتاج ترخيصا مسبقا' },
+  { id: 'trade-name', e: 'moc', n: 'حجز اسم تجاري', ev: ['shop'], who: 'ib', d: 1, auth: 'owner', docs: ['ثلاثة أسماء بالأولوية'], pit: 'الاسم يشبه علامة مسجلة' },
+  { id: 'bal-new', e: 'bal', n: 'إصدار رخصة بلدية لنشاط', ev: ['shop'], who: 'b', d: 7, auth: 'owner', docs: ['سجل تجاري ساري', 'عقد إيجار موثق يطابق العنوان', 'شهادة سلامة تناسب النشاط', 'صور الواجهة واللوحة'], pit: 'عقد الإيجار لا يطابق عنوان الموقع الفعلي' },
+  { id: 'bal-renew', e: 'bal', n: 'تجديد رخصة بلدية', ev: ['comp', 'shop'], who: 'b', d: 3, auth: 'owner', docs: ['الرخصة الحالية', 'عقد إيجار ساري', 'شهادة سلامة سارية'], pit: 'شهادة السلامة لنشاط مختلف' },
+  { id: 'bld-permit', e: 'bal', n: 'رخصة بناء أو ترميم', ev: ['legal'], who: 'ib', d: 14, auth: 'owner', docs: ['صك الملكية', 'مخططات من مكتب هندسي معتمد', 'تقرير التربة إن طلب'], pit: 'المخططات بلا اعتماد المكتب الهندسي' },
+  { id: 'sal-cert', e: 'sal', n: 'شهادة سلامة للمنشأة', ev: ['shop', 'comp'], who: 'b', d: 5, auth: 'owner', docs: ['رخصة البلدية', 'فاتورة أدوات السلامة أو تقرير مكتب معتمد', 'مخطط الموقع'], pit: 'تقرير من مكتب غير معتمد من الدفاع المدني' },
+  { id: 'chamber', e: 'cham', n: 'تجديد عضوية الغرفة التجارية', ev: ['comp'], who: 'b', d: 1, auth: 'owner', docs: ['رقم السجل'], pit: 'بيانات السجل غير مؤكدة' },
+  { id: 'zat-vat', e: 'zat', n: 'تسجيل ضريبة القيمة المضافة', ev: ['shop', 'comp'], who: 'b', d: 2, auth: 'owner', docs: ['السجل التجاري', 'الإيرادات المتوقعة', 'الحساب البنكي للمنشأة'], pit: 'تجاوز حد التسجيل الإلزامي دون تسجيل' },
+  { id: 'spl', e: 'spl', n: 'تسجيل أو تحديث العنوان الوطني', ev: ['shop', 'comp'], who: 'ib', d: 1, auth: 'owner', docs: ['رقم المبنى', 'الرمز البريدي'], pit: 'العنوان لا يطابق عقد الإيجار' },
+  { id: 'visit-visa', e: 'mofa', n: 'تأشيرة زيارة عائلية', ev: ['family'], who: 'i', d: 5, auth: 'absher', docs: ['بيانات الزائر وجوازه', 'صلة القرابة', 'إقامة المستضيف سارية'], pit: 'المهنة في الإقامة لا تسمح بنوع الزيارة' },
+  { id: 'visit-ext', e: 'jaw', n: 'تمديد تأشيرة زيارة', ev: ['family'], who: 'i', d: 1, auth: 'absher', docs: ['رقم التأشيرة', 'تأمين طبي ساري لمدة التمديد'], pit: 'التأمين لا يغطي مدة التمديد' },
+  { id: 'dep-add', e: 'jaw', n: 'إضافة تابع أو مولود', ev: ['family'], who: 'i', d: 2, auth: 'absher', docs: ['شهادة الميلاد', 'جواز التابع ساري ثلاثة أشهر على الأقل'], pit: 'جواز التابع قريب الانتهاء' },
+  { id: 'passport', e: 'jaw', n: 'إصدار أو تجديد جواز سعودي', ev: ['exit', 'family'], who: 'i', d: 3, auth: 'owner', docs: ['الهوية الوطنية', 'صورة حديثة بالمواصفات', 'سداد الرسوم'], pit: 'الصورة خارج المواصفات' },
+  { id: 'ahw-id', e: 'ahw', n: 'تجديد الهوية الوطنية أو بطاقة العائلة', ev: ['family'], who: 'i', d: 2, auth: 'owner', docs: ['الهوية الحالية', 'صورة حديثة'], pit: 'الحاجة لحضور شخصي في بعض الحالات' },
+  { id: 'istimara', e: 'mur', n: 'تجديد استمارة مركبة', ev: ['car'], who: 'ib', d: 1, auth: 'absher', docs: ['فحص دوري ساري', 'تأمين ساري', 'سداد المخالفات'], pit: 'الفحص الدوري منتهي' },
+  { id: 'car-transfer', e: 'mur', n: 'نقل ملكية مركبة', ev: ['car'], who: 'ib', d: 1, auth: 'absher', docs: ['موافقة البائع والمشتري في أبشر', 'فحص ساري', 'تأمين على المشتري'], pit: 'أحد الطرفين لم يوافق من حسابه' },
+  { id: 'license', e: 'mur', n: 'تجديد رخصة قيادة', ev: ['car'], who: 'i', d: 1, auth: 'absher', docs: ['فحص طبي مرتبط', 'سداد المخالفات'], pit: 'الفحص الطبي غير مرتبط' },
+  { id: 'wakala', e: 'naj', n: 'إصدار وكالة إلكترونية', ev: ['legal'], who: 'ib', d: 1, auth: 'owner', docs: ['هوية الموكل والوكيل', 'البنود المطلوبة بدقة'], pit: 'بنود عامة أوسع من الغرض' },
+  { id: 'deed', e: 'naj', n: 'تحديث صك عقاري ورقي إلى إلكتروني', ev: ['legal'], who: 'i', d: 10, auth: 'najiz', docs: ['الصك الورقي', 'هوية المالك أو الورثة', 'كروكي الموقع'], pit: 'اختلاف المساحة أو الحدود عن الواقع' },
+  { id: 'musaned', e: 'mus', n: 'استقدام عمالة منزلية', ev: ['hire', 'family'], who: 'i', d: 30, auth: 'absher', docs: ['تأشيرة مساند', 'اختيار مكتب الاستقدام', 'عقد مساند'], pit: 'تأخر مكتب الاستقدام في الدولة المرسلة' },
+  { id: 'dw-transfer', e: 'mus', n: 'نقل خدمات عمالة منزلية', ev: ['hire', 'family'], who: 'i', d: 3, auth: 'absher', docs: ['رقم الإقامة', 'موافقة الطرفين', 'لا بلاغ تغيب'], pit: 'بلاغ تغيب قائم على العامل' },
+  { id: 'customs-card', e: 'zat', n: 'بطاقة جمركية لمركبة مستوردة', ev: ['car'], who: 'ib', d: 2, auth: 'owner', docs: ['بيان جمركي', 'فاتورة الشراء'], pit: 'الخلط بين البطاقة الجمركية ووثيقة التأمين' }
+];
+
+window.STAGES = [
+  ['new', 'استلام الطلب'], ['docs', 'استكمال المستندات'], ['auth', 'التفويض'], ['sub', 'تم التقديم'], ['wait', 'بانتظار الجهة'], ['ret', 'مطلوب استكمال من الجهة'], ['done', 'أنجزت'], ['deliv', 'سلمت للعميل']
+];
+</script>
+<script>/* مُنجِز · data engine (browser only demo) */
+(function () {
+  'use strict';
+  var DAY = 864e5, VER = 4;
+  var C = window.CATALOG, SV = {}; C.forEach(function (s) { SV[s.id] = s; });
+  var STG = {}; window.STAGES.forEach(function (s, i) { STG[s[0]] = { n: s[1], i: i }; });
+
+  function rng(seed) { var x = seed % 2147483647; if (x <= 0) x += 2147483646; return function () { x = x * 16807 % 2147483647; return (x - 1) / 2147483646; }; }
+  function dayStart(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  var F = {
+    n: function (v) { return Math.round(v || 0).toLocaleString('en-US'); },
+    d: function (t) { var d = new Date(t); return d.getDate() + ' ' + ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][d.getMonth()] + ' ' + d.getFullYear(); },
+    ds: function (t) { var d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); },
+    days: function (n) { n = Math.round(n); var a = Math.abs(n); var w = a === 1 ? 'يوم' : a === 2 ? 'يومين' : a <= 10 ? a + ' أيام' : a + ' يوما'; if (a === 1 || a === 2) return w; return w; },
+    left: function (n) { n = Math.round(n); return n < 0 ? 'انتهت قبل ' + F.days(-n) : n === 0 ? 'تنتهي اليوم' : 'بعد ' + F.days(n); },
+    ago: function (t) { var m = (Date.now() - t) / 6e4; if (m < 60) return 'قبل ' + Math.max(1, Math.round(m)) + ' د'; if (m < 1440) return 'قبل ' + Math.round(m / 60) + ' س'; return 'قبل ' + F.days(m / 1440); },
+    mask: function (s) { s = String(s || ''); return s.length < 5 ? s : s.slice(0, 2) + '••••' + s.slice(-3); }
+  };
+  var S = {
+    stage: STG,
+    plan: { sub: 'اشتراك شهري', adhoc: 'حسب الطلب' },
+    kind: { iq: 'إقامة', wp: 'رخصة عمل', pp: 'جواز', ins: 'تأمين طبي', cr: 'تأكيد السجل', bal: 'رخصة البلدية', sal: 'شهادة السلامة', cham: 'عضوية الغرفة', ist: 'استمارة مركبة' },
+    kindSvc: { iq: 'iq-renew', wp: 'wp-renew', pp: 'ere', ins: 'iq-renew', cr: 'cr-confirm', bal: 'bal-renew', sal: 'sal-cert', cham: 'chamber', ist: 'istimara' },
+    /* exposure: SAR at stake if missed (estimates from secondary sources · verify on the platform) */
+    risk: function (k, days) {
+      if (k === 'iq') return days < 0 ? 1000 : 500;
+      if (k === 'wp') return days < 0 ? 10000 : 0;
+      if (k === 'cr') return 0; if (k === 'bal') return 0; return 0;
+    },
+    riskTxt: { iq: 'غرامة تأخير 500 ريال أول مرة و1000 في الثانية', wp: 'تشغيل عامل بلا رخصة عمل سارية قد يصل إلى 10000 ريال للعامل', pp: 'جواز ينتهي يمنع الخروج والعودة', ins: 'لا تجديد للإقامة بلا تأمين ساري', cr: 'تأخر 90 يوما ثم إنذار 14 يوما ثم تعليق السجل', bal: 'رخصة منتهية تعرض المحل للمخالفة والإغلاق', sal: 'لا تجديد لرخصة البلدية بلا شهادة سلامة', cham: 'تتوقف خدمات التصديق', ist: 'مخالفة مرورية عند الضبط' }
+  };
+
+  var NAMES = ['محمد', 'راجو', 'أنور', 'سانتوش', 'عبدالرحمن', 'جون', 'رشيد', 'إمران', 'سليم', 'كومار', 'فيصل', 'أحمد', 'رفيق', 'دينيش', 'جمال', 'نديم', 'بلال', 'عرفان', 'شاهد', 'ريان'];
+  var LAST = ['حسين', 'كومار', 'علي', 'سينغ', 'خان', 'ميا', 'الدين', 'شودري', 'رحمن', 'باتيل'];
+  var NAT = ['الهند', 'باكستان', 'بنغلاديش', 'مصر', 'الفلبين', 'نيبال', 'اليمن', 'السودان'];
+  var JOBS = ['عامل بناء', 'طباخ', 'مصففة', 'سائق', 'فني كهرباء', 'محاسب', 'عامل نظافة', 'خباز', 'نجار', 'مندوب مبيعات'];
+
+  function seed(tid) {
+    var r = rng(tid === 'rukn' ? 7711 : 4242), now = Date.now(), t0 = dayStart(now);
+    function pick(a) { return a[Math.floor(r() * a.length)]; }
+    function within(a, b) { return t0 + Math.round(a + r() * (b - a)) * DAY; }
+    var pre = tid === 'rukn' ? 'RK' : 'DR';
+    var team = [
+      { id: 'u1', n: tid === 'rukn' ? 'تركي السبيعي' : 'عبدالله الحربي', r: 'owner' },
+      { id: 'u2', n: 'نوف الزهراني', r: 'reception' },
+      { id: 'u3', n: 'سلطان الغامدي', r: 'muaqqib', z: 'شمال المدينة' },
+      { id: 'u4', n: 'ماجد العتيبي', r: 'muaqqib', z: 'وسط المدينة' },
+      { id: 'u5', n: 'فهد القرشي', r: 'muaqqib', z: 'جنوب المدينة' },
+      { id: 'u6', n: 'ريم باعشن', r: 'accounts' }
+    ];
+    var biz = [
+      ['سفرة البحر للمأكولات', 'مطاعم', 18, 'sub'], ['نماء للمقاولات', 'مقاولات', 46, 'sub'], ['صالون لمسة', 'تجميل نسائي', 7, 'sub'],
+      ['مسار للخدمات اللوجستية', 'نقل', 22, 'adhoc'], ['مخبز الحارة', 'مخابز', 9, 'adhoc'], ['عيادات رواء', 'صحي', 14, 'sub']
+    ];
+    var clients = [];
+    biz.forEach(function (b, i) {
+      var staff = [];
+      for (var k = 0; k < b[2]; k++) { staff.push({ id: 'w' + i + '_' + k, n: pick(NAMES) + ' ' + pick(LAST), nat: pick(NAT), job: pick(JOBS), iqn: '2' + Math.floor(1e8 + r() * 8e8), iq: 0, wp: 0, pp: within(40, 1500), ins: 0 }); var w = staff[staff.length - 1], base = r() < .07 ? within(-6, 30) : within(31, 365); w.iq = base; w.wp = base + Math.round((r() - .5) * 6) * DAY; w.ins = base + Math.round(r() * 20) * DAY; }
+      clients.push({
+        id: 'c' + (i + 1), type: 'b', n: b[0], sec: b[1], plan: b[3], contact: pick(['أبو خالد', 'أم ريان', 'أ. سامي', 'م. هشام', 'أ. لمى', 'د. وليد']), phone: '05' + Math.floor(1e7 + r() * 9e7),
+        cr: { no: '40' + Math.floor(1e7 + r() * 9e7), confirm: within(-20, 300) }, bal: within(-8, 280), sal: within(-4, 260), cham: within(5, 300),
+        cars: b[1] === 'نقل' ? [0, 1, 2, 3, 4].map(function (z) { return { plate: 'ح ر ' + (1000 + Math.floor(r() * 8999)), ist: within(-5, 300) }; }) : [],
+        staff: staff, since: now - Math.round(60 + r() * 600) * DAY, nps: Math.round(7 + r() * 3)
+      });
+    });
+    ['خالد المالكي', 'سارة العمري', 'Rahul Menon', 'أبو فيصل', 'منى الشهري', 'Ahmed Farouk', 'سلوى باوزير', 'ياسر الجهني'].forEach(function (n, i) {
+      clients.push({ id: 'p' + (i + 1), type: 'i', n: n, phone: '05' + Math.floor(1e7 + r() * 9e7), nat: /[a-z]/i.test(n) ? 'مقيم' : 'مواطن', since: now - Math.round(5 + r() * 300) * DAY, nps: Math.round(6 + r() * 4) });
+    });
+    // requests
+    var plan = [
+      ['c2', 'iq-renew', 'wait', 3], ['c2', 'wp-renew', 'sub', 1], ['c2', 'visa-work', 'ret', 6], ['c1', 'bal-renew', 'docs', 2], ['c1', 'sal-cert', 'wait', 4],
+      ['c3', 'iq-renew', 'auth', 1], ['c3', 'gosi-reg', 'done', 2], ['c4', 'istimara', 'new', 0], ['c4', 'ere', 'sub', 1], ['c5', 'cr-confirm', 'docs', 1],
+      ['c6', 'transfer', 'wait', 5], ['c6', 'iq-issue', 'sub', 2], ['p1', 'visit-visa', 'wait', 4], ['p2', 'dep-add', 'docs', 1], ['p3', 'visit-ext', 'new', 0],
+      ['p4', 'deed', 'ret', 12], ['p5', 'passport', 'done', 2], ['p6', 'car-transfer', 'auth', 1], ['p7', 'musaned', 'wait', 18], ['p8', 'wakala', 'deliv', 1],
+      ['c1', 'chamber', 'deliv', 1], ['c2', 'final-exit', 'deliv', 1], ['c6', 'zat-vat', 'done', 3], ['p1', 'license', 'deliv', 1], ['c4', 'car-transfer', 'deliv', 1], ['c5', 'spl', 'deliv', 1]
+    ];
+    var reqs = [];
+    plan.forEach(function (p, i) {
+      var s = SV[p[1]], si = STG[p[2]].i, opened = now - (p[3] + 1 + r() * 2) * DAY - r() * 5 * 36e5;
+      var hist = []; for (var k = 0; k <= si; k++) { var key = window.STAGES[k][0]; if (key === 'ret' && p[2] !== 'ret' && i % 3) continue; hist.push({ s: key, at: Math.min(now - 36e5, opened + k * (now - opened) / (si + 1)) }); }
+      var gov = s.e === 'muq' ? 650 : s.e === 'qiwa' ? 0 : s.e === 'bal' ? 0 : s.e === 'mofa' ? 300 : s.e === 'mur' ? 100 : s.e === 'jaw' ? 300 : 0;
+      var fee = [150, 200, 250, 300, 350, 500, 750, 1200][Math.floor(r() * 8)];
+      var docs = s.docs.map(function (d, j) { return { n: d, ok: si > 1 || (si === 1 ? j < s.docs.length - 1 : j === 0) }; });
+      reqs.push({
+        id: 'r' + (i + 1), code: pre + '-' + (4100 + i * 37), c: p[0], s: s.id, st: p[2], at: opened, due: si >= 6 ? hist[hist.length - 1].at + (i % 5 ? DAY : -DAY) : (i % 7 === 0 ? now - DAY : Math.max(opened + (s.d * 1.5 + 2) * DAY, now + (1 + Math.floor(r() * 4)) * DAY)),
+        who: ['u3', 'u4', 'u5'][i % 3], docs: docs, auth: si > 2, gov: gov, fee: fee, paidGov: si >= 2 ? gov : 0, paidFee: si >= 6 ? fee : (si >= 3 && i % 2 ? fee : 0), spentGov: si >= 3 ? gov : 0,
+        ret: p[2] === 'ret' ? 1 : (hist.some(function (h) { return h.s === 'ret'; }) ? 1 : 0), views: Math.floor(r() * 6), hist: hist, note: p[2] === 'ret' ? s.pit : ''
+      });
+    });
+    var db = { ver: VER, tid: tid, team: team, clients: clients, reqs: reqs, outbox: [], log: [], settings: { vat: 15, remind: [90, 60, 30, 7], noCodes: true, retention: 90 }, seq: 4100 + plan.length * 37 };
+    db.outbox.push({ id: 'o1', to: 'c2', ch: 'wa', text: 'رادار التجديد · 6 إقامات و4 رخص عمل لدى نماء تنتهي خلال 30 يوما · هل نبدأ بها اليوم', status: 'wait', at: now - 2 * 36e5 });
+    db.outbox.push({ id: 'o2', to: 'p4', ch: 'wa', text: 'الجهة طلبت كروكي حديثا للموقع لإكمال تحديث الصك · نرسل لك المساح المعتمد أو ترسله أنت', status: 'wait', at: now - 5 * 36e5 });
+    db.log.push({ at: now - 40 * 6e4, text: 'سلطان قدم طلب تجديد إقامة لعامل نماء في مقيم' }, { at: now - 3 * 36e5, text: 'صالون لمسة وافقت على تفويض أبشر أعمال' }, { at: now - 26 * 36e5, text: 'تسليم وكالة ناجز للعميل ياسر الجهني مع تقييم 10' });
+    return db;
+  }
+
+  var M = {
+    DAY: DAY, F: F, S: S, SV: SV, dayStart: dayStart,
+    key: function (t) { return 'kon-munjiz-db:' + t; },
+    load: function (t) { try { var x = JSON.parse(localStorage.getItem(M.key(t))); if (x && x.ver === VER) return x; } catch (e) { } var d = seed(t); M.save(d); return d; },
+    save: function (d) { try { localStorage.setItem(M.key(d.tid), JSON.stringify(d)); } catch (e) { } },
+    reset: function (t) { localStorage.removeItem(M.key(t)); return M.load(t); },
+    idx: function (d) { var o = { C: {}, U: {} }; d.clients.forEach(function (c) { o.C[c.id] = c; }); d.team.forEach(function (u) { o.U[u.id] = u; }); return o; },
+    open: function (d) { return d.reqs.filter(function (q) { return q.st !== 'done' && q.st !== 'deliv'; }); },
+    late: function (q) { return q.st !== 'done' && q.st !== 'deliv' && Date.now() > q.due; },
+    missing: function (q) { return q.docs.filter(function (x) { return !x.ok; }); },
+    /* the renewal radar: every expiry across company clients */
+    radar: function (d, horizon) {
+      horizon = horizon || 90; var out = [], now = Date.now();
+      d.clients.forEach(function (c) {
+        if (c.type !== 'b') return;
+        function add(k, date, who, ref) { var dd = (date - now) / DAY; if (dd <= horizon) out.push({ c: c.id, k: k, date: date, days: Math.ceil(dd), who: who, ref: ref, risk: S.risk(k, dd), open: d.reqs.some(function (q) { return q.c === c.id && q.ref === ref && q.st !== 'deliv' && q.st !== 'done'; }) }); }
+        c.staff.forEach(function (w) { add('iq', w.iq, w.n, w.id + ':iq'); add('wp', w.wp, w.n, w.id + ':wp'); add('ins', w.ins, w.n, w.id + ':ins'); if ((w.pp - now) / DAY < 180) add('pp', w.pp, w.n, w.id + ':pp'); });
+        add('cr', c.cr.confirm, 'السجل ' + c.cr.no, c.id + ':cr'); add('bal', c.bal, 'رخصة المحل', c.id + ':bal'); add('sal', c.sal, 'شهادة السلامة', c.id + ':sal'); add('cham', c.cham, 'عضوية الغرفة', c.id + ':cham');
+        (c.cars || []).forEach(function (v) { add('ist', v.ist, 'مركبة ' + v.plate, c.id + ':' + v.plate); });
+      });
+      return out.sort(function (a, b) { return a.days - b.days; });
+    },
+    exposure: function (items) { return items.filter(function (x) { return !x.open && x.days <= 30; }).reduce(function (s, x) { return s + x.risk; }, 0); },
+    trust: function (d) { var inn = 0, out = 0; d.reqs.forEach(function (q) { inn += q.paidGov; out += q.spentGov; }); return { inn: inn, out: out, held: inn - out }; },
+    aging: function (d) { var due = 0, n = 0; d.reqs.forEach(function (q) { if ((q.st === 'done' || q.st === 'deliv') && q.paidFee < q.fee) { due += q.fee - q.paidFee; n++; } }); return { due: due, n: n }; },
+    metrics: function (d) {
+      var fin = d.reqs.filter(function (q) { return q.st === 'done' || q.st === 'deliv'; });
+      var ftr = fin.length ? fin.filter(function (q) { return !q.ret; }).length / fin.length * 100 : 0;
+      var onT = fin.length ? fin.filter(function (q) { var e = (q.hist[q.hist.length - 1] || {}).at || Date.now(); return e <= q.due; }).length / fin.length * 100 : 0;
+      var cyc = fin.length ? fin.reduce(function (s, q) { return s + (((q.hist[q.hist.length - 1] || {}).at || Date.now()) - q.at); }, 0) / fin.length / DAY : 0;
+      var cs = d.clients.map(function (c) { return c.nps; }), pro = cs.filter(function (x) { return x >= 9; }).length, det = cs.filter(function (x) { return x <= 6; }).length;
+      var views = d.reqs.reduce(function (s, q) { return s + (q.views || 0); }, 0);
+      var subs = d.clients.filter(function (c) { return c.plan === 'sub'; }).length;
+      return { ftr: ftr, onT: onT, cyc: cyc, nps: Math.round((pro - det) / cs.length * 100), views: views, subs: subs, fin: fin.length };
+    },
+    score: function (d) {
+      var m = M.metrics(d), o = M.open(d), late = o.filter(M.late).length, rad = M.radar(d, 30).filter(function (x) { return !x.open; }).length;
+      var s = 38 + m.ftr * .25 + m.onT * .2 - late * 3 - Math.min(18, rad * .5) + (m.subs * 2);
+      return Math.max(20, Math.min(97, Math.round(s)));
+    },
+    gaps: function (d) {
+      var ix = M.idx(d), o = M.open(d), g = [];
+      var late = o.filter(M.late); if (late.length) g.push({ sev: 3, title: 'معاملات تجاوزت الموعد الذي وعدنا به', why: 'العميل يتصل ليسأل والثقة تنقص مع كل يوم · رسالة صادقة الآن أرخص من اعتذار لاحقا', act: 'افتحها', view: 'reqs', items: late });
+      var rad = M.radar(d, 30).filter(function (x) { return !x.open; }); if (rad.length) g.push({ sev: 3, title: 'تجديدات خلال 30 يوما لم يفتح لها طلب', why: 'كل واحدة منها دخل جاهز للمكتب وغرامة يتجنبها العميل · إن لم نذكره نحن سيذكره غيرنا', act: 'الرادار', view: 'radar', items: rad });
+      var docs = o.filter(function (q) { return q.st === 'docs' && M.missing(q).length; }); if (docs.length) g.push({ sev: 2, title: 'طلبات واقفة على مستند من العميل', why: 'أغلب التأخير يبدأ هنا · قائمة واضحة بما ينقص تختصر أياما', act: 'ذكرهم', view: 'reqs', items: docs });
+      var auth = o.filter(function (q) { return q.st === 'auth'; }); if (auth.length) g.push({ sev: 2, title: 'بانتظار تفويض من صاحب الحساب', why: 'المكتب لا يطلب رمز نفاذ أبدا · التفويض المحدد يحمي الطرفين ويمشي المعاملة', act: 'أرسل الخطوات', view: 'reqs', items: auth });
+      var ret = o.filter(function (q) { return q.st === 'ret'; }); if (ret.length) g.push({ sev: 2, title: 'الجهة أعادت طلبات للاستكمال', why: 'الإعادة تضاعف الوقت · سببها يضاف لقائمة التحقق حتى لا يتكرر', act: 'عالجها', view: 'reqs', items: ret });
+      var due = M.aging(d); if (due.n) g.push({ sev: 1, title: 'أتعاب لم تحصل بعد الإنجاز', why: 'أرسل الفاتورة مع رسالة التسليم · العميل في أعلى رضاه لحظة الإنجاز', act: 'المال', view: 'money', items: new Array(due.n) });
+      var adhoc = d.clients.filter(function (c) { return c.type === 'b' && c.plan === 'adhoc'; }); if (adhoc.length) g.push({ sev: 1, title: 'منشآت تتعامل معنا بالطلب وليس بالاشتراك', why: 'لديها موظفون ووثائق تتجدد كل عام · الاشتراك يعطيها راحة ويعطي المكتب دخلا ثابتا', act: 'اعرض الاشتراك', view: 'clients', items: adhoc });
+      return g;
+    },
+    /* field route: open requests that need a visit, grouped by entity */
+    route: function (d, uid) {
+      var g = {}; M.open(d).forEach(function (q) { if (uid && q.who !== uid) return; if (q.st === 'new' || q.st === 'docs') return; var e = SV[q.s].e; (g[e] = g[e] || []).push(q); });
+      return Object.keys(g).map(function (e) { return { e: e, items: g[e] }; }).sort(function (a, b) { return b.items.length - a.items.length; });
+    },
+    msg: function (d, q, kind) {
+      var ix = M.idx(d), c = ix.C[q.c], s = SV[q.s], T = window.TENANTS[d.tid], nm = c.type === 'b' ? c.contact : c.n.split(' ')[0];
+      var link = 'رابط المتابعة ' + location.origin + '/site/?t=' + d.tid + '#track=' + q.code;
+      var a = window.AUTH[s.auth];
+      var X = {
+        new: 'أهلا ' + nm + ' · استلمنا طلب ' + s.n + ' ورقمه ' + q.code + ' · نحتاج منك ' + M.missing(q).map(function (x) { return x.n; }).join(' و') + ' · ' + link,
+        docs: 'أهلا ' + nm + ' · باقي لطلب ' + s.n + ' ' + (M.missing(q).map(function (x) { return x.n; }).join(' و') || 'لا شيء') + ' · ترسله صورة هنا ونكمل فورا · ' + link,
+        auth: 'أهلا ' + nm + ' · الخطوة التالية ' + a[0] + ' · ' + a[1] + ' · لن نطلب منك رمز نفاذ أو كلمة مرور أبدا',
+        sub: 'أهلا ' + nm + ' · قدمنا طلب ' + s.n + ' في ' + window.ENT[s.e] + ' والمدة المعتادة ' + F.days(s.d) + ' عمل · نبلغك بأي جديد',
+        wait: 'أهلا ' + nm + ' · طلبك عند ' + window.ENT[s.e] + ' ونتابعه يوميا · ' + link,
+        ret: 'أهلا ' + nm + ' · الجهة طلبت استكمالا ' + (q.note ? '· ' + q.note : '') + ' · جهزنا البديل ونحتاج موافقتك',
+        done: 'أبشر ' + nm + ' · انتهى طلب ' + s.n + ' بنجاح · نرسل لك النسخة النهائية الآن',
+        deliv: 'تم التسليم ' + nm + ' · ' + s.n + ' جاهز · وضعنا تذكيرا بالتجديد القادم قبل موعده بثلاثة أشهر · رأيك من 10 يهمنا · ' + T.short
+      };
+      return X[kind || q.st];
+    },
+    setStage: function (d, q, st) { q.st = st; q.hist.push({ s: st, at: Date.now() }); if (st === 'ret') q.ret = (q.ret || 0) + 1; if (st === 'sub' || st === 'wait') q.spentGov = q.gov; M.log(d, M.idx(d).C[q.c].n + ' · ' + SV[q.s].n + ' · ' + STG[st].n); },
+    newReq: function (d, o) {
+      var s = SV[o.s]; d.seq += 37; var pre = d.tid === 'rukn' ? 'RK' : 'DR';
+      var q = { id: 'r' + Date.now(), code: pre + '-' + d.seq, c: o.c, s: s.id, st: 'new', at: Date.now(), due: Date.now() + Math.max(1, s.d) * 1.4 * DAY + DAY, who: o.who || 'u3', docs: s.docs.map(function (x) { return { n: x, ok: false }; }), auth: false, gov: o.gov || 0, fee: o.fee || 0, paidGov: 0, paidFee: 0, spentGov: 0, ret: 0, views: 0, hist: [{ s: 'new', at: Date.now() }], note: o.note || '', ref: o.ref || '', src: o.src || 'office' };
+      d.reqs.unshift(q); M.log(d, 'طلب جديد ' + q.code + ' · ' + s.n); return q;
+    },
+    log: function (d, t) { d.log.unshift({ at: Date.now(), text: t }); d.log = d.log.slice(0, 40); },
+    search: function (q, who) { q = (q || '').trim(); return C.filter(function (s) { return (!who || s.who.indexOf(who) >= 0) && (!q || (s.n + ' ' + window.ENT[s.e] + ' ' + s.docs.join(' ')).indexOf(q) >= 0); }); },
+    ask: function (d, q) {
+      q = q || ''; var o = M.open(d), ix = M.idx(d);
+      if (/متأخر|تأخر|موعد/.test(q)) { var l = o.filter(M.late); return { text: l.length ? l.length + ' معاملات تجاوزت موعدها · أقدمها ' + SV[l[0].s].n + ' لـ ' + ix.C[l[0].c].n : 'لا توجد معاملة متأخرة الآن', go: ['reqs'] }; }
+      if (/تجديد|تنتهي|رادار|إقام/.test(q)) { var r = M.radar(d, 30); return { text: r.length + ' تجديدا خلال 30 يوما · منها ' + r.filter(function (x) { return !x.open; }).length + ' بلا طلب · غرامات يمكن تجنبها نحو ' + F.n(M.exposure(r)) + ' ريال', go: ['radar'] }; }
+      if (/عهدة|رسوم حكومية|أمانة/.test(q)) { var t = M.trust(d); return { text: 'محتجز للعملاء كرسوم حكومية ' + F.n(t.held) + ' ريال · استلمنا ' + F.n(t.inn) + ' ودفعنا ' + F.n(t.out), go: ['money'] }; }
+      if (/تحصيل|أتعاب|فاتورة|مستحق/.test(q)) { var a = M.aging(d); return { text: a.n + ' معاملات أنجزت ولم تحصل أتعابها · ' + F.n(a.due) + ' ريال', go: ['money'] }; }
+      if (/مستند|ناقص/.test(q)) { var m = o.filter(function (x) { return M.missing(x).length; }); return { text: m.length + ' طلبات تنتظر مستندات من العملاء', go: ['reqs'] }; }
+      if (/جولة|ميدان|اليوم/.test(q)) { var rt = M.route(d); return { text: 'جولة اليوم ' + rt.length + ' جهات · أكثرها ' + (rt[0] ? window.ENT[rt[0].e] + ' بعدد ' + rt[0].items.length : 'لا شيء'), go: ['field'] }; }
+      if (/رضا|تقييم|nps/i.test(q)) { var me = M.metrics(d); return { text: 'مؤشر رضا العملاء ' + me.nps + ' · صحيح من أول مرة ' + Math.round(me.ftr) + '٪', go: ['results'] }; }
+      var hit = o.filter(function (x) { return (ix.C[x.c].n + x.code).indexOf(q.trim()) >= 0; })[0];
+      if (q.trim() && hit) return { text: hit.code + ' · ' + SV[hit.s].n + ' · ' + STG[hit.st].n, go: ['reqs'] };
+      return { text: 'اسأل عن المتأخر أو التجديدات أو العهدة أو التحصيل أو المستندات الناقصة أو جولة اليوم أو اكتب اسم عميل' };
+    }
+  };
+  window.M = M;
+})();
+</script>
+<script>/* One-colour line icons (Lucide style, ISC). ic(name, size) -> svg string */
+window.ICONS = {
+  inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>',
+  radar: '<path d="M19.1 4.9A10 10 0 1 0 22 12"/><path d="M16.2 7.8A6 6 0 1 0 18 12"/><circle cx="12" cy="12" r="2"/><path d="m13.4 10.6 6-6"/>',
+  wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  idcard: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h4M14 14h4M5 17c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  wa: '<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/>',
+  now: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  lift: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M12 2.5v19M8 9l-1.5 2h3zM16 15l-1.5-2h3z"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/>',
+  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  map: '<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  route: '<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v.01"/>',
+  arrow: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>'
+};
+window.ic = function (n, s) { return '<svg class="ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (window.ICONS[n] || '') + '</svg>'; };
+
+/* مُنجِز · office app shell */
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var TID = window.TENANTS[Q.get('t')] ? Q.get('t') : 'darb';
+  var T = window.TENANTS[TID];
+  var db = M.load(TID);
+  var F = M.F, S = M.S;
+  var root = document.documentElement.style;
+  root.setProperty('--brand', T.brand); root.setProperty('--acc', T.acc); root.setProperty('--paper', T.paper);
+  document.querySelector('meta[name=theme-color]').content = T.brand;
+
+  var NAV = [
+    ['now', 'الآن', 'now', 'تشغيل'], ['intake', 'طلب جديد', 'plus', 'تشغيل'], ['reqs', 'المعاملات', 'layers', 'تشغيل'], ['field', 'جولة الميدان', 'route', 'تشغيل'],
+    ['radar', 'رادار التجديد', 'radar', 'نمو'], ['clients', 'العملاء', 'users', 'نمو'], ['catalog', 'دليل الخدمات', 'file', 'نمو'],
+    ['money', 'المال والعهدة', 'wallet', 'المال'], ['results', 'النتائج', 'target', 'المال'],
+    ['outbox', 'الرسائل', 'msg', 'النظام'], ['settings', 'الإعدادات والثقة', 'shield', 'النظام']
+  ];
+  var ROLES = {
+    owner: { n: 'المالك', v: null },
+    reception: { n: 'الاستقبال', v: ['now', 'intake', 'reqs', 'clients', 'catalog', 'radar', 'outbox'] },
+    muaqqib: { n: 'المعقب', v: ['field', 'reqs', 'catalog'] },
+    accounts: { n: 'الحسابات', v: ['money', 'reqs', 'clients', 'results', 'outbox'] }
+  };
+  var role = ROLES[Q.get('role')] ? Q.get('role') : (localStorage.getItem('kon-munjiz-role:' + TID) || 'owner');
+  function allowed(v) { var r = ROLES[role].v; return !r || r.indexOf(v) >= 0; }
+  function first() { var r = ROLES[role].v; return r ? r[0] : 'now'; }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
+  function save() { M.save(db); }
+
+  function badges() {
+    var o = M.open(db);
+    return {
+      reqs: [o.length, o.some(M.late)],
+      radar: [M.radar(db, 30).filter(function (x) { return !x.open; }).length, true],
+      outbox: [db.outbox.filter(function (o) { return o.status === 'wait'; }).length],
+      field: [M.route(db).reduce(function (s, g) { return s + g.items.length; }, 0)]
+    };
+  }
+  function renderNav(cur) {
+    var b = badges(), h = '', g = '';
+    var logo = T.logo ? '<img src="' + T.logo + '" alt="">' : esc(T.mk || T.short.slice(0, 1));
+    h += '<div class="brandrow"><span class="lg">' + logo + '</span><span><b>' + esc(T.name) + '</b><small>مُنجِز · نظام المكتب</small></span></div>';
+    NAV.forEach(function (n) {
+      if (!allowed(n[0])) return;
+      if (n[3] !== g) { g = n[3]; h += '<div class="grp">' + g + '</div>'; }
+      var bd = b[n[0]] && b[n[0]][0] ? '<span class="bd' + (b[n[0]][1] ? ' r' : '') + '">' + b[n[0]][0] + '</span>' : '';
+      h += '<a href="#' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + '<span>' + n[1] + '</span>' + bd + '</a>';
+    });
+    h += '<div class="foot">بيانات تجريبية للعرض<br>من كُن · مُنجِز</div>';
+    $('#side').innerHTML = h;
+    // phone tabs
+    var tabs = (ROLES[role].v || ['now', 'reqs', 'radar', 'intake']).slice(0, 4), t = '';
+    tabs.forEach(function (id) { var n = NAV.filter(function (x) { return x[0] === id; })[0]; var bd = b[id] && b[id][0] ? '<span class="bd">' + b[id][0] + '</span>' : ''; t += '<a href="#' + id + '"' + (cur === id ? ' aria-current="page"' : '') + '>' + ic(n[2], 20) + n[1] + bd + '</a>'; });
+    t += '<button type="button" id="moreBtn">' + ic('more', 20) + 'المزيد</button>';
+    $('#tabs').innerHTML = t;
+    $('#moreBtn').onclick = function () {
+      var m = '<div class="sh"><h2>كل الأقسام</h2><button class="btn g s" data-close>' + ic('x') + '</button></div><div class="moregrid">';
+      NAV.forEach(function (n) { if (allowed(n[0])) m += '<a href="#' + n[0] + '" data-close>' + ic(n[2], 22) + n[1] + '</a>'; });
+      m += '</div><div class="sec"><label class="f">الدور<select class="inp" id="roleSel2">' + roleOpts() + '</select></label></div>';
+      sheet(m); $('#roleSel2').onchange = function () { setRole(this.value); };
+    };
+  }
+  function roleOpts() { var o = ''; for (var k in ROLES) o += '<option value="' + k + '"' + (k === role ? ' selected' : '') + '>' + ROLES[k].n + '</option>'; return o; }
+  function setRole(r) { role = r; localStorage.setItem('kon-munjiz-role:' + TID, r); closeSheet(); location.hash = first(); route(); toast('أنت الآن بدور ' + ROLES[r].n); }
+  function renderTop(title) {
+    $('#top').innerHTML = '<h1>' + esc(title) + '</h1><span class="sp"></span><span class="demo">بيانات تجريبية</span><button class="askb" id="askB" type="button" aria-label="اسأل النظام">' + ic('search', 16) + '<span>اسأل النظام عن أي شيء</span><kbd>⌘K</kbd></button><select class="rolesel" id="roleSel" aria-label="الدور">' + roleOpts() + '</select>';
+    $('#roleSel').onchange = function () { setRole(this.value); };
+    $('#askB').onclick = palette;
+  }
+
+  /* sheet */
+  var lastFocus = null;
+  function sheet(html, onOpen) {
+    lastFocus = document.activeElement;
+    $('#sheetIn').innerHTML = html; $('#sheet').hidden = false; $('#scrim').hidden = false;
+    $$('[data-close]', $('#sheet')).forEach(function (b) { b.addEventListener('click', function () { setTimeout(closeSheet, 0); }); });
+    var f = $('#sheet button, #sheet input, #sheet select'); if (f) f.focus();
+    if (onOpen) onOpen($('#sheetIn'));
+  }
+  function closeSheet() { $('#sheet').hidden = true; $('#scrim').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('#scrim').onclick = closeSheet;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSheet(); var p = $('.palette'); if (p) p.remove(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); }
+  });
+
+  /* assistant palette */
+  function palette() {
+    if ($('.palette')) return;
+    var el = document.createElement('div'); el.className = 'palette'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'اسأل النظام');
+    el.innerHTML = '<input id="askI" placeholder="مثلا ما التجديدات التي تنتهي هذا الشهر" autocomplete="off"><div class="ans" id="askA" aria-live="polite"><span class="mute">النظام يجيب من بياناتك الحية مباشرة</span></div><div class="sug">' + ['المعاملات المتأخرة', 'التجديدات القريبة', 'جولة اليوم', 'العهدة', 'الأتعاب المستحقة', 'المستندات الناقصة'].map(function (s) { return '<button type="button">' + s + '</button>'; }).join('') + '</div>';
+    document.body.appendChild(el);
+    $('#scrim').hidden = false; $('#scrim').onclick = function () { el.remove(); closeSheet(); $('#scrim').onclick = closeSheet; };
+    var i = $('#askI'); i.focus();
+    function run(q) {
+      var a = M.ask(db, q);
+      $('#askA').innerHTML = esc(a.text) + (a.go ? ' <button class="btn s" id="askGo" type="button">افتح</button>' : '');
+      if (a.go) $('#askGo').onclick = function () { el.remove(); $('#scrim').hidden = true; location.hash = a.go[0]; };
+    }
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(i.value); });
+    $$('.sug button', el).forEach(function (b) { b.onclick = function () { i.value = b.textContent; run(b.textContent); }; });
+  }
+
+  /* router */
+  function route() {
+    var h = (location.hash || '').slice(1) || first();
+    if (!allowed(h)) h = first();
+    var n = NAV.filter(function (x) { return x[0] === h; })[0] || NAV[0];
+    renderNav(n[0]); renderTop(n[1]);
+    var v = $('#view'); v.classList.remove('vin'); void v.offsetWidth; v.classList.add('vin');
+    v.innerHTML = (V[n[0]] || V.now)();
+    if (V['on_' + n[0]]) V['on_' + n[0]](v);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  setInterval(function () { var h = (location.hash || '').slice(1) || first(); if ((h === 'now') && $('#sheet').hidden && !$('.palette')) { var y = window.scrollY; route(); window.scrollTo(0, y); } }, 30000);
+
+  window.A = { T: T, TID: TID, get db() { return db; }, set db(x) { db = x; }, esc: esc, $: $, $$: $$, toast: toast, save: save, sheet: sheet, closeSheet: closeSheet, route: route, role: function () { return role; } };
+  window.V = {};
+  window.addEventListener('DOMContentLoaded', route);
+})();
+
+/* مُنجِز · office views */
+(function () {
+  'use strict';
+  var V = window.V, F = M.F, S = M.S, SV = M.SV, esc = A.esc, $ = A.$, $$ = A.$$;
+  var ENT = window.ENT, AUTH = window.AUTH, EV = window.EVENTS, STG = S.stage;
+  function db() { return A.db; }
+  function I() { return M.idx(db()); }
+  function cn(id) { var c = I().C[id]; return c ? c.n : ''; }
+  function stPill(q) { var c = q.st === 'ret' ? 'r' : M.late(q) ? 'a' : q.st === 'done' || q.st === 'deliv' ? 'o' : 'b'; return '<span class="pill ' + c + '">' + STG[q.st].n + '</span>'; }
+  function dueTxt(q) { if (q.st === 'done' || q.st === 'deliv') return 'أنجزت'; var d = (q.due - Date.now()) / M.DAY; return d < 0 ? '<span class="pill r">متأخرة ' + F.days(-d) + '</span>' : '<span class="faint">الموعد ' + F.ds(q.due) + '</span>'; }
+  function daysPill(n) { return n < 0 ? '<span class="pill r">' + F.left(n) + '</span>' : n <= 30 ? '<span class="pill a">' + F.left(n) + '</span>' : '<span class="pill">' + F.left(n) + '</span>'; }
+  function siteUrl(h) { return '../site/?t=' + A.TID + (h ? '#' + h : ''); }
+  function outbox(to, text) { var d = db(); d.outbox.unshift({ id: 'o' + Date.now(), to: to, ch: 'wa', text: text, status: 'wait', at: Date.now() }); A.save(); }
+  function stepper(q) {
+    var keys = ['new', 'docs', 'auth', 'sub', 'wait', 'done', 'deliv'], cur = STG[q.st].i, h = '<ol class="stp" aria-label="مراحل المعاملة">';
+    keys.forEach(function (k) { var i = STG[k].i, cls = q.st === 'ret' && k === 'wait' ? ' r' : i < cur || (q.st === 'ret' && i <= 4) ? ' ok' : i === cur ? ' on' : ''; h += '<li class="' + cls + '"><i></i><span>' + STG[k].n + '</span></li>'; });
+    return h + '</ol>';
+  }
+
+  /* ---------------- الآن ---------------- */
+  V.now = function () {
+    var d = db(), o = M.open(d), gs = M.gaps(d), h = '', late = o.filter(M.late), rad = M.radar(d, 30), mt = M.metrics(d), tr = M.trust(d), ag = M.aging(d);
+    var top = late.sort(function (a, b) { return a.due - b.due; })[0] || o.filter(function (q) { return q.st === 'ret'; })[0];
+    if (top) {
+      var s = SV[top.s], c = I().C[top.c];
+      h += '<section class="spot urgent"><div class="w"><span class="tag"><span class="live"></span>' + (M.late(top) ? 'تجاوزت الموعد الموعود' : 'أعادتها الجهة') + ' · ' + top.code + '</span>';
+      h += '<h2>' + esc(s.n) + ' · ' + esc(c.n) + '</h2><p class="lead">' + esc(top.note || s.pit) + '</p>' + stepper(top);
+      h += '<div class="script"><b>رسالة جاهزة للعميل قبل أن يسأل</b>' + esc(M.msg(d, top)) + '</div>';
+      h += '<div class="row" style="margin-top:16px"><button class="btn p" data-q="' + top.id + '">' + ic('layers', 16) + 'افتح المعاملة</button><button class="btn" data-send="' + top.id + '">' + ic('wa', 16) + 'جهز الرسالة</button></div></div>';
+      h += '<div class="d"><h3>لماذا هذه أولا</h3><p class="mute sm" style="margin-top:6px">العميل الذي ينتظر بلا خبر يتصل ثلاث مرات ويخبر غيره · العميل الذي يصله الخبر قبل أن يسأل يثق أكثر حتى لو تأخرت الجهة</p><dl class="kv sm" style="margin-top:14px"><dt>الجهة</dt><dd>' + esc(ENT[s.e]) + '</dd><dt>المعقب</dt><dd>' + esc(I().U[top.who].n) + '</dd><dt>فتح العميل الرابط</dt><dd>' + (top.views || 0) + ' مرات</dd><dt>المدة المعتادة</dt><dd>' + F.days(s.d) + ' عمل</dd></dl></div></section>';
+    }
+    h += '<div class="grid g4 sec">';
+    h += '<a class="card kpi" href="#reqs" style="text-decoration:none"><span>معاملات جارية</span><b>' + o.length + '</b><small>' + late.length + ' متأخرة · ' + o.filter(function (q) { return q.st === 'docs'; }).length + ' تنتظر مستندا</small></a>';
+    h += '<a class="card kpi" href="#radar" style="text-decoration:none"><span>تجديدات خلال 30 يوما</span><b>' + rad.length + '</b><small>' + rad.filter(function (x) { return !x.open; }).length + ' بلا طلب · غرامات ممكنة ' + F.n(M.exposure(rad)) + ' ريال</small></a>';
+    h += '<a class="card kpi" href="#money" style="text-decoration:none"><span>عهدة الرسوم الحكومية</span><b class="num">' + F.n(tr.held) + '</b><small>ريال للعملاء منفصلة عن دخل المكتب</small></a>';
+    h += '<a class="card kpi" href="#results" style="text-decoration:none"><span>صحيح من أول مرة</span><b>' + Math.round(mt.ftr) + '٪</b><small>رضا العملاء ' + mt.nps + ' · ' + mt.subs + ' منشآت مشتركة</small></a>';
+    h += '</div>';
+    var sc = M.score(d);
+    h += '<div class="split sec"><section class="card"><div class="row" style="gap:18px;align-items:center"><div class="ring" style="--v:' + sc + '"><b>' + sc + '</b></div><div><h3>صحة المكتب</h3><p class="lead sm">تقيس ما يخسرك عميلا أو يضيع عليك دخلا · كل فجوة تغلقها ترفع الرقم مباشرة</p></div></div><div class="sec" style="margin-top:12px">';
+    gs.slice(0, 6).forEach(function (g) { h += '<div class="gap sev' + g.sev + '"><span class="n">' + g.items.length + '</span><div><h3>' + esc(g.title) + '</h3><p>' + esc(g.why) + '</p></div><a class="btn s" href="#' + g.view + '">' + esc(g.act) + '</a></div>'; });
+    h += '</div></section><section class="card"><h3>جولة اليوم</h3><p class="mute sm">المعاملات مجمعة حسب الجهة حتى لا يذهب معقب إلى مكان مرتين</p><div class="list" style="margin-top:8px">';
+    M.route(d).slice(0, 6).forEach(function (g) { h += '<a class="li" href="#field" style="text-decoration:none"><span class="m"><span class="t">' + esc(ENT[g.e]) + '</span><span class="s">' + g.items.map(function (q) { return cn(q.c); }).join(' · ') + '</span></span><span class="e num">' + g.items.length + '</span></a>'; });
+    h += '</div>';
+    if (ag.n) h += '<div class="script" style="margin-top:14px"><b>أتعاب مستحقة</b>' + ag.n + ' معاملات أنجزت بقيمة ' + F.n(ag.due) + ' ريال · أرسل الفاتورة مع رسالة التسليم</div>';
+    h += '</section></div>';
+    if (d.log.length) h += '<section class="sec"><div class="hd"><h3>آخر ما حدث</h3></div><div class="card"><div class="list">' + d.log.slice(0, 6).map(function (x) { return '<div class="li"><span class="m"><span class="t">' + esc(x.text) + '</span></span><span class="e faint">' + F.ago(x.at) + '</span></div>'; }).join('') + '</div></div></section>';
+    return h;
+  };
+  function bindQ(v) {
+    $$('[data-q]', v).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); V.reqSheet(b.getAttribute('data-q')); }; });
+    $$('[data-send]', v).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var q = db().reqs.filter(function (x) { return x.id === b.getAttribute('data-send'); })[0]; outbox(q.c, M.msg(db(), q)); A.toast('الرسالة في صندوق الرسائل بانتظار موافقتك'); A.route(); }; });
+  }
+  V.on_now = bindQ;
+
+  /* ---------------- طلب جديد ---------------- */
+  var IN = { c: '', ev: '', s: '', q: '' };
+  V.intake = function () {
+    var d = db(), h = '<p class="lead">ثلاث خطوات · من هو العميل · ماذا يحتاج · ثم يخرج الطلب ومعه قائمة المستندات وطريقة التفويض والرسالة الأولى</p>';
+    h += '<div class="split sec"><section class="card"><h3>1 · العميل</h3><div class="row" style="margin-top:10px"><select class="inp" id="inC" style="flex:1"><option value="">اختر عميلا</option>' + d.clients.map(function (c) { return '<option value="' + c.id + '"' + (IN.c === c.id ? ' selected' : '') + '>' + esc(c.n) + (c.type === 'b' ? ' · منشأة' : '') + '</option>'; }).join('') + '</select><button class="btn s" id="inNew">' + ic('plus', 15) + 'عميل جديد</button></div>';
+    h += '<h3 style="margin-top:22px">2 · ماذا يحتاج</h3><p class="mute sm">ابدأ من حياة العميل لا من اسم المعاملة</p><div class="evs">';
+    for (var k in EV) h += '<button type="button" data-ev="' + k + '" aria-pressed="' + (IN.ev === k) + '">' + ic(EV[k][1], 18) + EV[k][0] + '</button>';
+    h += '</div><input class="inp" id="inS" placeholder="أو ابحث مثلا إقامة أو بلدي أو وكالة" value="' + esc(IN.q) + '" style="width:100%;margin-top:12px"><div class="list" id="inList" style="margin-top:6px"></div></section>';
+    h += '<section class="card" id="inSum"></section></div>';
+    return h;
+  };
+  function inList() {
+    var c = I().C[IN.c], who = c ? c.type : '';
+    var list = M.search(IN.q, who).filter(function (s) { return !IN.ev || s.ev.indexOf(IN.ev) >= 0; });
+    $('#inList').innerHTML = list.length ? list.slice(0, 14).map(function (s) { return '<button class="li" data-s="' + s.id + '" aria-pressed="' + (IN.s === s.id) + '"><span class="m"><span class="t">' + esc(s.n) + '</span><span class="s">' + esc(ENT[s.e]) + ' · ' + F.days(s.d) + ' عمل تقريبا</span></span>' + (IN.s === s.id ? '<span class="pill b">مختارة</span>' : '') + '</button>'; }).join('') : '<div class="empty">لا خدمة بهذا الوصف · اكتبها كما يقولها العميل وسنضيفها للدليل</div>';
+    $$('[data-s]', $('#inList')).forEach(function (b) { b.onclick = function () { IN.s = b.getAttribute('data-s'); inList(); inSum(); }; });
+  }
+  function inSum() {
+    var s = SV[IN.s], c = I().C[IN.c], h = '';
+    if (!s) { $('#inSum').innerHTML = '<h3>3 · الطلب</h3><div class="empty">اختر العميل والخدمة وسيظهر هنا كل ما يلزم</div>'; return; }
+    var a = AUTH[s.auth];
+    h += '<h3>3 · ' + esc(s.n) + '</h3><p class="mute sm">' + esc(ENT[s.e]) + ' · المدة المعتادة ' + F.days(s.d) + ' عمل</p>';
+    h += '<div class="sec" style="margin-top:14px"><b class="sm">المستندات</b>' + s.docs.map(function (x) { return '<div class="chk"><span class="m">' + esc(x) + '</span>' + ic('check', 16) + '</div>'; }).join('') + '</div>';
+    h += '<div class="script"><b>التفويض · ' + a[0] + '</b>' + a[1] + '<br>لا يطلب المكتب رمز نفاذ ولا كلمة مرور في أي حال</div>';
+    h += '<div class="script" style="background:var(--ambbg)"><b style="color:var(--amb)">أكثر سبب لإعادة هذا الطلب</b>' + esc(s.pit) + '</div>';
+    h += '<div class="grid g2 sec" style="margin-top:14px"><label class="f">أتعاب المكتب بالريال<input class="inp num" id="inFee" inputmode="numeric" value="250"></label><label class="f">الرسوم الحكومية المتوقعة<input class="inp num" id="inGov" inputmode="numeric" value="0"></label></div><p class="xs faint" style="margin-top:6px">الرسوم الحكومية تظهر نهائيا في المنصة عند التقديم وتحفظ في عهدة منفصلة باسم العميل</p>';
+    h += '<label class="f" style="margin-top:12px">المعقب<select class="inp" id="inWho">' + db().team.filter(function (u) { return u.r === 'muaqqib'; }).map(function (u) { return '<option value="' + u.id + '">' + esc(u.n) + ' · ' + esc(u.z) + '</option>'; }).join('') + '</select></label>';
+    h += '<button class="btn p bigbtn" id="inGo" style="margin-top:16px"' + (c ? '' : ' disabled') + '>' + ic('check', 18) + (c ? 'أنشئ الطلب وجهز رسالة العميل' : 'اختر العميل أولا') + '</button>';
+    $('#inSum').innerHTML = h;
+    var go = $('#inGo'); if (go) go.onclick = function () {
+      var q = M.newReq(db(), { c: IN.c, s: IN.s, fee: +$('#inFee').value || 0, gov: +$('#inGov').value || 0, who: $('#inWho').value });
+      outbox(q.c, M.msg(db(), q)); A.save(); IN = { c: '', ev: '', s: '', q: '' }; A.toast('أنشئ الطلب ' + q.code + ' والرسالة الأولى جاهزة'); location.hash = 'reqs'; setTimeout(function () { V.reqSheet(q.id); }, 60);
+    };
+  }
+  V.on_intake = function (v) {
+    $('#inC').onchange = function () { IN.c = this.value; inList(); inSum(); };
+    $$('[data-ev]', v).forEach(function (b) { b.onclick = function () { IN.ev = IN.ev === b.getAttribute('data-ev') ? '' : b.getAttribute('data-ev'); $$('[data-ev]', v).forEach(function (x) { x.setAttribute('aria-pressed', x === b && IN.ev ? 'true' : 'false'); }); inList(); }; });
+    $('#inS').oninput = function () { IN.q = this.value; inList(); };
+    $('#inNew').onclick = function () {
+      A.sheet('<div class="sh"><h2>عميل جديد</h2><button class="btn g s" data-close>' + ic('x') + '</button></div><div class="grid" style="gap:12px"><div class="seg" id="ncT"><button aria-pressed="true" data-t="i">فرد</button><button aria-pressed="false" data-t="b">منشأة</button></div><label class="f">الاسم<input class="inp" id="ncN"></label><label class="f">الجوال<input class="inp" id="ncP" inputmode="tel"></label><p class="xs faint">نحفظ أقل بيانات لازمة · رقم الهوية يظهر مخفيا لمن ليس له صلاحية</p><button class="btn p" id="ncGo">احفظ</button></div>', function (sh) {
+        var t = 'i'; $$('#ncT button', sh).forEach(function (b) { b.onclick = function () { t = b.getAttribute('data-t'); $$('#ncT button', sh).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
+        $('#ncGo').onclick = function () { var n = $('#ncN').value.trim(); if (!n) return A.toast('اكتب الاسم'); var c = { id: 'n' + Date.now(), type: t, n: n, phone: $('#ncP').value, since: Date.now(), nps: 9, plan: 'adhoc', contact: n, cr: { no: '', confirm: Date.now() + 300 * M.DAY }, bal: Date.now() + 300 * M.DAY, sal: Date.now() + 300 * M.DAY, cham: Date.now() + 300 * M.DAY, cars: [], staff: [] }; if (t === 'i') { delete c.cr; delete c.staff; } db().clients.push(c); A.save(); IN.c = c.id; A.closeSheet(); A.route(); };
+      });
+    };
+    inList(); inSum();
+  };
+
+  /* ---------------- المعاملات ---------------- */
+  var RQ = { view: 'board', f: '' };
+  V.reqs = function () {
+    var d = db(), list = d.reqs.filter(function (q) { return !RQ.f || (cn(q.c) + q.code + SV[q.s].n).indexOf(RQ.f) >= 0; }), h = '';
+    h += '<div class="tools"><div class="seg" id="rqV"><button data-v="board" aria-pressed="' + (RQ.view === 'board') + '">لوحة المراحل</button><button data-v="list" aria-pressed="' + (RQ.view === 'list') + '">قائمة</button></div><input class="inp" id="rqF" placeholder="ابحث باسم أو رقم" value="' + esc(RQ.f) + '"><span class="sp" style="flex:1"></span><a class="btn p s" href="#intake">' + ic('plus', 15) + 'طلب جديد</a></div>';
+    if (RQ.view === 'board') {
+      var cols = ['new', 'docs', 'auth', 'sub', 'wait', 'ret', 'done'];
+      h += '<div class="pipe" style="grid-template-columns:repeat(7,minmax(200px,1fr))">';
+      cols.forEach(function (k) {
+        var it = list.filter(function (q) { return q.st === k; });
+        h += '<div class="col' + (k === 'ret' ? ' rc' : '') + '"><h4><span>' + STG[k].n + '</span><span class="num">' + it.length + '</span></h4>';
+        it.forEach(function (q) { h += '<button class="deal' + (M.late(q) ? ' late' : '') + '" data-q="' + q.id + '" style="text-align:start;width:100%"><b>' + esc(SV[q.s].n) + '</b><span class="mute">' + esc(cn(q.c)) + '</span><span class="row" style="gap:6px;justify-content:space-between"><span class="faint xs num">' + q.code + '</span>' + dueTxt(q) + '</span>' + (k === 'docs' ? '<span class="xs" style="color:var(--amb)">ينقص ' + M.missing(q).length + '</span>' : '') + '</button>'; });
+        h += '</div>';
+      });
+      h += '</div><p class="xs faint" style="margin-top:8px">المسلمة للعميل تظهر في القائمة</p>';
+    } else {
+      h += '<div class="card" style="padding:0;overflow:auto"><table class="tbl"><thead><tr><th>الرقم</th><th>الخدمة</th><th>العميل</th><th class="hm">الجهة</th><th>المرحلة</th><th class="hm">الموعد</th></tr></thead><tbody>';
+      list.forEach(function (q) { h += '<tr class="cl" data-q="' + q.id + '"><td class="num">' + q.code + '</td><td>' + esc(SV[q.s].n) + '</td><td>' + esc(cn(q.c)) + '</td><td class="hm mute">' + esc(ENT[SV[q.s].e]) + '</td><td>' + stPill(q) + '</td><td class="hm">' + dueTxt(q) + '</td></tr>'; });
+      h += '</tbody></table></div>';
+    }
+    return h;
+  };
+  V.on_reqs = function (v) {
+    $$('#rqV button', v).forEach(function (b) { b.onclick = function () { RQ.view = b.getAttribute('data-v'); A.route(); }; });
+    $('#rqF').oninput = function () { RQ.f = this.value; var p = this.selectionStart; A.route(); var f = $('#rqF'); f.focus(); f.setSelectionRange(p, p); };
+    bindQ(v);
+  };
+  V.reqSheet = function (id) {
+    var d = db(), q = d.reqs.filter(function (x) { return x.id === id; })[0]; if (!q) return;
+    var s = SV[q.s], c = I().C[q.c], a = AUTH[s.auth], h = '';
+    h += '<div class="sh"><div><span class="faint sm num">' + q.code + '</span><h2>' + esc(s.n) + '</h2><p class="mute sm">' + esc(c.n) + ' · ' + esc(ENT[s.e]) + '</p></div><button class="btn g s" data-close>' + ic('x') + '</button></div>';
+    h += stepper(q);
+    h += '<div class="card sec" style="margin-top:14px"><h3>المستندات</h3>' + q.docs.map(function (x, i) { return '<div class="chk"><span class="m">' + esc(x.n) + '</span><div class="seg"><button data-doc="' + i + '" aria-pressed="' + x.ok + '">' + (x.ok ? 'وصل' : 'ينقص') + '</button></div></div>'; }).join('') + '</div>';
+    h += '<div class="script"><b>التفويض · ' + a[0] + '</b>' + a[1] + '<div class="row" style="margin-top:8px"><span class="pill ' + (q.auth ? 'o' : 'a') + '">' + (q.auth ? 'التفويض قائم' : 'لم يصل بعد') + '</span>' + (q.auth ? '' : '<button class="btn s" id="rqAuth">سجل وصول التفويض</button>') + '</div></div>';
+    h += '<div class="card sec" style="margin-top:14px"><h3>المرحلة التالية</h3><div class="row" style="margin-top:10px">';
+    var nxt = { new: ['docs'], docs: ['auth'], auth: ['sub'], sub: ['wait', 'ret'], wait: ['done', 'ret'], ret: ['sub'], done: ['deliv'], deliv: [] }[q.st];
+    nxt.forEach(function (k) { h += '<button class="btn ' + (k === 'ret' ? '' : 'p') + '" data-st="' + k + '">' + STG[k].n + '</button>'; });
+    if (!nxt.length) h += '<span class="mute sm">سلمت للعميل · التذكير بالتجديد القادم مفعل</span>';
+    h += '</div><p class="xs faint" style="margin-top:8px">كل تغيير مرحلة يجهز رسالة للعميل تنتظر موافقتك قبل الإرسال</p></div>';
+    h += '<dl class="kv sec" style="margin-top:14px"><dt>أتعاب المكتب</dt><dd>' + F.n(q.fee) + ' ريال + ضريبة · ' + (q.paidFee >= q.fee ? 'محصلة' : 'لم تحصل') + '</dd><dt>رسوم حكومية</dt><dd>' + F.n(q.gov) + ' ريال · في العهدة ' + F.n(q.paidGov - q.spentGov) + '</dd><dt>المعقب</dt><dd>' + esc(I().U[q.who].n) + '</dd><dt>فتح العميل الرابط</dt><dd>' + (q.views || 0) + ' مرات</dd></dl>';
+    h += '<h3 class="sec" style="margin-top:16px">السجل</h3><div class="tl" style="margin-top:8px">' + q.hist.slice().reverse().map(function (x, i) { return '<div class="' + (i ? '' : 'on') + '"><b>' + STG[x.s].n + '</b> <span class="faint">' + F.ago(x.at) + '</span></div>'; }).join('') + '</div>';
+    h += '<div class="row sec" style="margin-top:18px"><a class="btn" target="_blank" href="' + siteUrl('track=' + q.code) + '">' + ic('arrow', 16) + 'صفحة المتابعة كما يراها العميل</a>' + (q.st === 'done' || q.st === 'deliv' ? '<button class="btn" id="rqInv">' + ic('file', 16) + 'الفاتورة</button>' : '') + '</div>';
+    A.sheet(h, function (sh) {
+      $$('[data-doc]', sh).forEach(function (b) { b.onclick = function () { var x = q.docs[+b.getAttribute('data-doc')]; x.ok = !x.ok; A.save(); V.reqSheet(id); }; });
+      var au = $('#rqAuth'); if (au) au.onclick = function () { q.auth = true; M.log(d, c.n + ' · وصل التفويض'); A.save(); V.reqSheet(id); };
+      $$('[data-st]', sh).forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-st'); if (k === 'sub' && !q.auth) return A.toast('لا تقديم قبل وصول التفويض'); if (k === 'auth' && M.missing(q).length) return A.toast('ينقص ' + M.missing(q).length + ' مستندات'); M.setStage(d, q, k); if (k === 'done') q.paidFee = q.paidFee; outbox(q.c, M.msg(d, q)); A.save(); A.toast(STG[k].n + ' · الرسالة جاهزة في الصندوق'); A.route(); V.reqSheet(id); }; });
+      var iv = $('#rqInv'); if (iv) iv.onclick = function () { V.invoice(q); };
+    });
+  };
+
+  /* ---------------- جولة الميدان (phone first) ---------------- */
+  V.field = function () {
+    var d = db(), me = A.role() === 'muaqqib' ? 'u3' : '', rt = M.route(d, me), h = '<div class="techphone">';
+    h += '<p class="lead">' + (me ? 'صباح الخير ' + esc(I().U[me].n.split(' ')[0]) + ' · ' : '') + 'جولتك مرتبة حسب الجهة · كل بطاقة فيها ما تحتاجه قبل أن تصل</p>';
+    if (!rt.length) h += '<div class="empty card">لا مهام ميدانية الآن</div>';
+    rt.forEach(function (g) {
+      h += '<div class="job"><div class="row" style="justify-content:space-between"><h3>' + ic('pin', 16) + ' ' + esc(ENT[g.e]) + '</h3><span class="pill b">' + g.items.length + '</span></div>';
+      g.items.forEach(function (q) {
+        var s = SV[q.s];
+        h += '<div class="chk" style="flex-wrap:wrap"><span class="m"><b>' + esc(s.n) + '</b><br><span class="mute sm">' + esc(cn(q.c)) + ' · ' + q.code + '</span><br><span class="xs" style="color:var(--amb)">انتبه · ' + esc(s.pit) + '</span></span>' + stPill(q);
+        h += '<div class="row" style="width:100%;margin-top:8px">' + (q.st === 'auth' ? '<button class="btn s" data-fq="' + q.id + '" data-to="sub">قدمت الطلب</button>' : q.st === 'sub' || q.st === 'ret' ? '<button class="btn s" data-fq="' + q.id + '" data-to="wait">استلمته الجهة</button>' : '<button class="btn s p" data-fq="' + q.id + '" data-to="done">أنجزت</button><button class="btn s" data-fq="' + q.id + '" data-to="ret">طلبوا استكمالا</button>') + '</div></div>';
+      });
+      h += '</div>';
+    });
+    return h + '</div>';
+  };
+  V.on_field = function (v) {
+    $$('[data-fq]', v).forEach(function (b) { b.onclick = function () { var d = db(), q = d.reqs.filter(function (x) { return x.id === b.getAttribute('data-fq'); })[0], k = b.getAttribute('data-to'); if (k === 'sub' && !q.auth) q.auth = true; M.setStage(d, q, k); if (k === 'ret') q.note = 'سجل المعقب أن الجهة طلبت استكمالا · حدد السبب'; outbox(q.c, M.msg(d, q)); A.save(); A.toast('حدث · والعميل سيعرف دون أن يتصل'); A.route(); }; });
+  };
+
+  /* ---------------- رادار التجديد ---------------- */
+  var RD = { h: 90, c: '' };
+  V.radar = function () {
+    var d = db(), all = M.radar(d, RD.h).filter(function (x) { return !RD.c || x.c === RD.c; }), h = '';
+    var exp = M.exposure(all), n30 = all.filter(function (x) { return x.days <= 30; }).length, free = all.filter(function (x) { return !x.open; });
+    h += '<p class="lead">كل وثيقة تنتهي لدى كل منشأة نخدمها · قبل موعدها بوقت كاف · هذا ما يحول المكتب من شباك يطرق عند الحاجة إلى شريك لا تنسى معه المنشأة شيئا</p>';
+    h += '<div class="grid g4 sec"><div class="card kpi"><span>خلال ' + RD.h + ' يوما</span><b>' + all.length + '</b><small>' + n30 + ' منها خلال 30 يوما</small></div><div class="card kpi"><span>بلا طلب مفتوح</span><b>' + free.length + '</b><small>كل واحدة معاملة جاهزة</small></div><div class="card kpi"><span>غرامات يمكن تجنبها</span><b class="num">' + F.n(exp) + '</b><small>ريال خلال 30 يوما · تقديري</small></div><div class="card kpi"><span>منتهية الآن</span><b>' + all.filter(function (x) { return x.days < 0; }).length + '</b><small>تحتاج اتصالا اليوم</small></div></div>';
+    h += '<div class="tools"><div class="seg" id="rdH">' + [30, 60, 90].map(function (x) { return '<button data-h="' + x + '" aria-pressed="' + (RD.h === x) + '">' + x + ' يوما</button>'; }).join('') + '</div><select class="inp" id="rdC"><option value="">كل المنشآت</option>' + d.clients.filter(function (c) { return c.type === 'b'; }).map(function (c) { return '<option value="' + c.id + '"' + (RD.c === c.id ? ' selected' : '') + '>' + esc(c.n) + '</option>'; }).join('') + '</select><span style="flex:1"></span><button class="btn p s" id="rdAll"' + (free.length ? '' : ' disabled') + '>' + ic('plus', 15) + 'افتح طلبات لكل ما خلال 30 يوما</button></div>';
+    h += '<div class="card" style="padding:0;overflow:auto"><table class="tbl"><thead><tr><th>المنشأة</th><th>الوثيقة</th><th>لمن</th><th>الموعد</th><th class="hm">لو تأخرت</th><th></th></tr></thead><tbody>';
+    all.slice(0, 80).forEach(function (x, i) { h += '<tr><td>' + esc(cn(x.c)) + '</td><td>' + S.kind[x.k] + '</td><td class="mute">' + esc(x.who) + '</td><td>' + daysPill(x.days) + '</td><td class="hm xs mute">' + esc(S.riskTxt[x.k]) + '</td><td>' + (x.open ? '<span class="pill o">طلب مفتوح</span>' : '<button class="btn s" data-rd="' + i + '">افتح طلبا</button>') + '</td></tr>'; });
+    h += '</tbody></table></div><p class="xs faint" style="margin-top:8px">الغرامات المذكورة تقديرية من مصادر منشورة وتتغير · المرجع النهائي هو المنصة الرسمية</p>';
+    V._rd = all; return h;
+  };
+  function openFromRadar(x) { var q = M.newReq(db(), { c: x.c, s: S.kindSvc[x.k], ref: x.ref, note: S.kind[x.k] + ' · ' + x.who, fee: 200 }); return q; }
+  V.on_radar = function (v) {
+    $$('#rdH button', v).forEach(function (b) { b.onclick = function () { RD.h = +b.getAttribute('data-h'); A.route(); }; });
+    $('#rdC').onchange = function () { RD.c = this.value; A.route(); };
+    $$('[data-rd]', v).forEach(function (b) { b.onclick = function () { var q = openFromRadar(V._rd[+b.getAttribute('data-rd')]); A.save(); A.toast('فتح ' + q.code); A.route(); }; });
+    $('#rdAll').onclick = function () {
+      var by = {}, n = 0; V._rd.forEach(function (x) { if (!x.open && x.days <= 30) { openFromRadar(x); n++; by[x.c] = (by[x.c] || 0) + 1; } });
+      for (var c in by) outbox(c, 'أهلا ' + I().C[c].contact + ' · لديكم ' + by[c] + ' وثائق تنتهي خلال 30 يوما · فتحنا لها الطلبات ونحتاج موافقتكم لنبدأ · لن تدفعوا غرامة تأخير واحدة');
+      A.save(); A.toast('فتح ' + n + ' طلبا وجهزت رسالة لكل منشأة'); A.route();
+    };
+  };
+
+  /* ---------------- العملاء ---------------- */
+  V.clients = function () {
+    var d = db(), h = '<div class="grid g2">';
+    ['b', 'i'].forEach(function (t) {
+      h += '<section class="card"><h3>' + (t === 'b' ? 'المنشآت' : 'الأفراد') + '</h3><div class="list" style="margin-top:6px">';
+      d.clients.filter(function (c) { return c.type === t; }).forEach(function (c) {
+        var o = d.reqs.filter(function (q) { return q.c === c.id && q.st !== 'deliv'; }).length, r = t === 'b' ? M.radar({ clients: [c], reqs: d.reqs }, 30).length : 0;
+        h += '<button class="li" data-c="' + c.id + '"><span class="av">' + esc(c.n.slice(0, 1)) + '</span><span class="m"><span class="t">' + esc(c.n) + '</span><span class="s">' + (t === 'b' ? esc(c.sec) + ' · ' + c.staff.length + ' موظفا · ' + S.plan[c.plan] : esc(c.nat)) + '</span></span><span class="e">' + (r ? '<span class="pill a">' + r + ' تجديد</span> ' : '') + (o ? '<span class="pill b">' + o + ' جارية</span>' : '') + '</span></button>';
+      });
+      h += '</div></section>';
+    });
+    return h + '</div>';
+  };
+  V.on_clients = function (v) { $$('[data-c]', v).forEach(function (b) { b.onclick = function () { V.clientSheet(b.getAttribute('data-c')); }; }); };
+  V.clientSheet = function (id) {
+    var d = db(), c = I().C[id], h = '<div class="sh"><div><h2>' + esc(c.n) + '</h2><p class="mute sm">' + (c.type === 'b' ? esc(c.sec) + ' · المسؤول ' + esc(c.contact) : esc(c.nat)) + ' · ' + esc(c.phone) + '</p></div><button class="btn g s" data-close>' + ic('x') + '</button></div>';
+    if (c.type === 'b') {
+      var r = M.radar({ clients: [c], reqs: d.reqs }, 365);
+      h += '<div class="grid g2"><div class="card kpi"><span>وثائق تحت المراقبة</span><b>' + (c.staff.length * 3 + 4 + (c.cars || []).length) + '</b><small>' + r.filter(function (x) { return x.days <= 30; }).length + ' خلال 30 يوما</small></div><div class="card kpi"><span>العلاقة</span><b style="font-size:18px">' + S.plan[c.plan] + '</b><small>منذ ' + F.d(c.since) + '</small></div></div>';
+      if (c.plan !== 'sub') h += '<div class="script"><b>اقتراح</b>' + c.staff.length + ' موظفا تتجدد وثائقهم كل عام · اشتراك شهري يجعل المكتب إدارة حكومية لهم بلا غرامات ويعطيك دخلا ثابتا<br><button class="btn s p" id="csSub" style="margin-top:8px">حوله إلى اشتراك</button></div>';
+      h += '<dl class="kv sec" style="margin-top:14px"><dt>تأكيد السجل</dt><dd>' + F.left((c.cr.confirm - Date.now()) / M.DAY) + '</dd><dt>رخصة البلدية</dt><dd>' + F.left((c.bal - Date.now()) / M.DAY) + '</dd><dt>شهادة السلامة</dt><dd>' + F.left((c.sal - Date.now()) / M.DAY) + '</dd><dt>عضوية الغرفة</dt><dd>' + F.left((c.cham - Date.now()) / M.DAY) + '</dd></dl>';
+      h += '<h3 class="sec" style="margin-top:16px">الموظفون</h3><div class="card" style="padding:0;overflow:auto;margin-top:8px"><table class="tbl"><thead><tr><th>الاسم</th><th>الإقامة</th><th>رخصة العمل</th><th class="hm">رقم الإقامة</th></tr></thead><tbody>' + c.staff.slice().sort(function (a, b) { return Math.min(a.iq, a.wp) - Math.min(b.iq, b.wp); }).map(function (w) { return '<tr><td>' + esc(w.n) + '<br><span class="xs faint">' + esc(w.job) + ' · ' + esc(w.nat) + '</span></td><td>' + daysPill((w.iq - Date.now()) / M.DAY) + '</td><td>' + daysPill((w.wp - Date.now()) / M.DAY) + '</td><td class="hm num faint">' + F.mask(w.iqn) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      h += '<div class="row sec" style="margin-top:14px"><a class="btn" target="_blank" href="' + siteUrl('portal=' + c.id) + '">' + ic('arrow', 16) + 'بوابة المنشأة كما تراها</a></div>';
+    }
+    var rq = d.reqs.filter(function (q) { return q.c === id; });
+    h += '<h3 class="sec" style="margin-top:16px">المعاملات</h3><div class="list">' + (rq.map(function (q) { return '<button class="li" data-q="' + q.id + '"><span class="m"><span class="t">' + esc(SV[q.s].n) + '</span><span class="s num">' + q.code + '</span></span>' + stPill(q) + '</button>'; }).join('') || '<div class="empty">لا معاملات بعد</div>') + '</div>';
+    A.sheet(h, function (sh) { bindQ(sh); var b = $('#csSub'); if (b) b.onclick = function () { c.plan = 'sub'; M.log(d, c.n + ' تحولت إلى اشتراك'); A.save(); A.toast('صار اشتراكا · الرادار يغطيها بالكامل'); V.clientSheet(id); }; });
+  };
+
+  /* ---------------- دليل الخدمات ---------------- */
+  V.catalog = function () {
+    var h = '<p class="lead">كل خدمة مكتوبة مرة واحدة بما تحتاجه وكيف يفوض العميل وأكثر سبب لإعادتها · الموظف الجديد يعمل من أول يوم كأنه خبير</p><div class="grid g3 sec">';
+    window.CATALOG.forEach(function (s) { h += '<div class="card"><span class="pill">' + esc(ENT[s.e]) + '</span><h3 style="margin-top:8px">' + esc(s.n) + '</h3><p class="xs mute" style="margin-top:4px">' + s.docs.map(esc).join(' · ') + '</p><p class="xs" style="margin-top:6px;color:var(--amb)">' + esc(s.pit) + '</p><p class="xs faint" style="margin-top:6px">' + AUTH[s.auth][0] + ' · ' + F.days(s.d) + ' عمل</p></div>'; });
+    return h + '</div>';
+  };
+
+  /* ---------------- المال والعهدة ---------------- */
+  V.money = function () {
+    var d = db(), tr = M.trust(d), ag = M.aging(d), rev = d.reqs.reduce(function (s, q) { return s + q.paidFee; }, 0), h = '';
+    h += '<div class="grid g4"><div class="card kpi"><span>أتعاب محصلة</span><b class="num">' + F.n(rev) + '</b><small>ريال دخل المكتب</small></div><div class="card kpi"><span>أتعاب مستحقة</span><b class="num">' + F.n(ag.due) + '</b><small>' + ag.n + ' معاملات منجزة</small></div><div class="card kpi"><span>عهدة العملاء</span><b class="num">' + F.n(tr.held) + '</b><small>رسوم حكومية لم تصرف بعد</small></div><div class="card kpi"><span>صرف للجهات</span><b class="num">' + F.n(tr.out) + '</b><small>من ' + F.n(tr.inn) + ' استلمت</small></div></div>';
+    h += '<div class="script sec"><b>لماذا عهدة منفصلة</b>أكبر شكوى من المعقبين هي خلط رسوم الحكومة بالأتعاب · هنا كل ريال حكومي له إيصال باسم العميل والأتعاب وحدها عليها الضريبة · العميل يرى الرقمين منفصلين في صفحة المتابعة</div>';
+    h += '<div class="card sec" style="padding:0;overflow:auto"><table class="tbl"><thead><tr><th>الرقم</th><th>العميل</th><th>رسوم حكومية</th><th>أتعاب</th><th>الحالة</th><th></th></tr></thead><tbody>';
+    d.reqs.forEach(function (q) { h += '<tr><td class="num">' + q.code + '</td><td>' + esc(cn(q.c)) + '</td><td class="num">' + F.n(q.gov) + '</td><td class="num">' + F.n(q.fee) + '</td><td>' + (q.paidFee >= q.fee ? '<span class="pill o">محصلة</span>' : (q.st === 'done' || q.st === 'deliv') ? '<span class="pill a">مستحقة</span>' : '<span class="pill">جارية</span>') + '</td><td>' + (q.st === 'done' || q.st === 'deliv' ? '<button class="btn s" data-inv="' + q.id + '">الفاتورة</button>' : '') + '</td></tr>'; });
+    return h + '</tbody></table></div>';
+  };
+  V.on_money = function (v) { $$('[data-inv]', v).forEach(function (b) { b.onclick = function () { V.invoice(db().reqs.filter(function (q) { return q.id === b.getAttribute('data-inv'); })[0]); }; }); };
+  function tlv(tag, val) { var b = unescape(encodeURIComponent(val)); return String.fromCharCode(tag) + String.fromCharCode(b.length) + b; }
+  V.invoice = function (q) {
+    var T = A.T, c = I().C[q.c], vat = q.fee * .15, tot = q.fee + vat, now = new Date().toISOString();
+    var b64 = btoa(tlv(1, T.name) + tlv(2, '300000000000003') + tlv(3, now) + tlv(4, (tot + q.gov).toFixed(2)) + tlv(5, vat.toFixed(2)));
+    var qr = ''; try { var qq = qrcode(0, 'M'); qq.addData(b64); qq.make(); qr = qq.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (e) { }
+    var h = '<div class="sh"><h2>فاتورة ضريبية مبسطة</h2><button class="btn g s" data-close>' + ic('x') + '</button></div><div class="inv"><b>' + esc(T.name) + '</b><div class="xs mute">' + esc(T.vat) + ' · ' + F.d(Date.now()) + '</div><div class="sm" style="margin-top:8px">إلى ' + esc(c.n) + ' · ' + q.code + '</div><table><tr><td>أتعاب ' + esc(SV[q.s].n) + '</td><td>' + F.n(q.fee) + '</td></tr><tr><td>ضريبة القيمة المضافة 15٪</td><td>' + vat.toFixed(2) + '</td></tr><tr><td><b>إجمالي الأتعاب</b></td><td><b>' + tot.toFixed(2) + '</b></td></tr><tr><td>رسوم حكومية مدفوعة نيابة عنك بلا ضريبة</td><td>' + F.n(q.gov) + '</td></tr></table><div class="row" style="justify-content:space-between;align-items:center"><span class="xs faint">رمز الاستجابة بصيغة الفوترة الإلكترونية · نموذج للعرض</span><span class="qr">' + qr + '</span></div></div><button class="btn p bigbtn" id="ivPaid" style="margin-top:14px">' + (q.paidFee >= q.fee ? 'محصلة' : 'سجل التحصيل') + '</button>';
+    A.sheet(h, function () { $('#ivPaid').onclick = function () { q.paidFee = q.fee; M.log(db(), 'تحصيل ' + q.code); A.save(); A.closeSheet(); A.route(); A.toast('سجل التحصيل'); }; });
+  };
+
+  /* ---------------- النتائج ---------------- */
+  V.results = function () {
+    var d = db(), m = M.metrics(d), h = '<div class="grid g4">';
+    [['صحيح من أول مرة', Math.round(m.ftr) + '٪', 'الهدف 90٪ · كل إعادة تضيف أياما'], ['في الموعد الموعود', Math.round(m.onT) + '٪', 'الهدف 95٪'], ['متوسط مدة الإنجاز', m.cyc.toFixed(1) + ' يوم', 'من الاستلام حتى الإنجاز'], ['مؤشر رضا العملاء', m.nps, 'من 100- إلى 100']].forEach(function (k) { h += '<div class="card kpi"><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; });
+    h += '</div><div class="grid g2 sec"><section class="card"><h3>اتصالات وفرها رابط المتابعة</h3><p class="mute sm">كل فتح للرابط سؤال أين وصلت معاملتي لم يحتج اتصالا</p><b style="font-size:40px;font-weight:600" class="num">' + m.views + '</b></section>';
+    var by = {}; d.reqs.forEach(function (q) { var e = SV[q.s].e; by[e] = by[e] || { n: 0, r: 0 }; by[e].n++; if (q.ret) by[e].r++; });
+    h += '<section class="card"><h3>الإعادة حسب الجهة</h3><p class="mute sm">أين يحتاج دليل الخدمات تحسينا</p><div class="list" style="margin-top:6px">' + Object.keys(by).sort(function (a, b) { return by[b].n - by[a].n; }).slice(0, 7).map(function (e) { var p = Math.round(by[e].r / by[e].n * 100); return '<div class="li"><span class="m"><span class="t">' + esc(ENT[e]) + '</span><span class="s">' + by[e].n + ' معاملات</span></span><span class="hb' + (p > 30 ? ' r' : p > 10 ? ' a' : '') + '"><i><em style="width:' + (100 - p) + '%"></em></i>' + p + '٪</span></div>'; }).join('') + '</div></section></div>';
+    h += '<section class="card sec"><h3>أهداف الربع</h3><div class="list">' + [['تحويل 3 منشآت من الطلب إلى الاشتراك', m.subs + ' من ' + (m.subs + 3)], ['صفر غرامات تأخير على عملاء الاشتراك', 'يقاس من الرادار'], ['خفض الإعادة إلى أقل من 10٪', Math.round(100 - m.ftr) + '٪ الآن'], ['نصف الطلبات من الموقع لا من الهاتف', d.reqs.filter(function (q) { return q.src === 'site'; }).length + ' من الموقع']].map(function (x) { return '<div class="li"><span class="m"><span class="t">' + x[0] + '</span></span><span class="e mute">' + x[1] + '</span></div>'; }).join('') + '</div></section>';
+    return h;
+  };
+
+  /* ---------------- الرسائل ---------------- */
+  V.outbox = function () {
+    var d = db(), h = '<p class="lead">لا يخرج شيء للعميل قبل أن توافق · الرسائل كتبها النظام من حالة المعاملة الحقيقية</p><div class="list card sec">';
+    if (!d.outbox.length) h += '<div class="empty">لا رسائل</div>';
+    d.outbox.slice(0, 30).forEach(function (o) { h += '<div class="li" style="align-items:flex-start"><span class="av">' + ic('wa', 16) + '</span><span class="m"><span class="t">' + esc(cn(o.to)) + '</span><span class="sm" style="display:block;white-space:normal;color:var(--mute)">' + esc(o.text) + '</span></span><span class="e">' + (o.status === 'wait' ? '<button class="btn s p" data-ok="' + o.id + '">وافق وأرسل</button>' : '<span class="pill o">أرسلت</span>') + '</span></div>'; });
+    return h + '</div>';
+  };
+  V.on_outbox = function (v) { $$('[data-ok]', v).forEach(function (b) { b.onclick = function () { var o = db().outbox.filter(function (x) { return x.id === b.getAttribute('data-ok'); })[0]; o.status = 'sent'; A.save(); A.toast('في النسخة الفعلية تخرج عبر واتساب الأعمال'); A.route(); }; }); };
+
+  /* ---------------- الإعدادات والثقة ---------------- */
+  V.settings = function () {
+    var d = db(), st = d.settings, h = '<div class="grid g2"><section class="card"><h3>ميثاق الثقة</h3><p class="mute sm">يظهر للعميل في الموقع وفي كل رسالة تفويض</p><div class="list" style="margin-top:6px">';
+    ['لا نطلب رمز نفاذ ولا كلمة مرور أبشر في أي حال', 'كل تفويض محدد بالخدمة والمدة ويلغى بعد الإنجاز', 'رسوم الحكومة في عهدة منفصلة بإيصال لكل ريال', 'لا نعد بموافقة الجهة · نعد بملف كامل ومتابعة يومية', 'تحذف صور المستندات بعد ' + st.retention + ' يوما من التسليم'].forEach(function (x) { h += '<div class="li"><span class="m"><span class="t">' + ic('check', 15) + ' ' + x + '</span></span></div>'; });
+    h += '</div></section><section class="card"><h3>التذكير بالتجديد</h3><p class="mute sm">قبل الموعد بـ</p><div class="row" style="margin-top:8px">' + st.remind.map(function (x) { return '<span class="pill b">' + x + ' يوما</span>'; }).join('') + '</div>';
+    h += '<h3 style="margin-top:20px">الفريق والأدوار</h3><div class="list">' + d.team.map(function (u) { return '<div class="li"><span class="av">' + esc(u.n.slice(0, 1)) + '</span><span class="m"><span class="t">' + esc(u.n) + '</span><span class="s">' + { owner: 'المالك', reception: 'الاستقبال', muaqqib: 'معقب', accounts: 'الحسابات' }[u.r] + (u.z ? ' · ' + esc(u.z) : '') + '</span></span></div>'; }).join('') + '</div>';
+    h += '<h3 style="margin-top:20px">بيانات العرض</h3><button class="btn s" id="stReset" style="margin-top:8px">أعد البيانات التجريبية</button></section></div>';
+    return h;
+  };
+  V.on_settings = function () { $('#stReset').onclick = function () { A.db = M.reset(A.TID); A.toast('أعيدت البيانات'); A.route(); }; };
+})();
+</script>
+</body>
+</html>
