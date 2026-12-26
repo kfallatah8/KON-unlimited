@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3eee4">
+<title>شيفرة كُن · في القيمة والضغط والإنسان</title>
+<meta name="description" content="كتاب كُن الحي · وجه واحد كل يوم في القيمة والضغط والإنسان · بالعربية والإنجليزية · اسأل الكتاب">
+<meta property="og:title" content="شيفرة كُن · The KON Code">
+<meta property="og:description" content="وجه واحد كل يوم · كتاب حي يكبر معك">
+<meta property="og:image" content="/book/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="fonts/markazitext-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibmplexsansarabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>:root{
+ --paper:#f3eee4;--paper2:#ebe4d6;--ink:#10292c;--ink2:#41585a;--mute:#6d7c7b;--line:rgba(16,41,44,.14);--line2:rgba(16,41,44,.08);
+ --acc:#a8512b;--accs:rgba(168,81,43,.12);--sel:rgba(168,81,43,.22);
+ --serif:'Markazi Text','Noto Naskh Arabic',Georgia,serif;--sans:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+ --fs:1.32rem;--lh:1.7;--bar:64px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+ color-scheme:light;
+}
+html[data-theme=night]{--paper:#0c1517;--paper2:#122023;--ink:#e9e2d4;--ink2:#b9b3a6;--mute:#8d9592;--line:rgba(233,226,212,.16);--line2:rgba(233,226,212,.08);--acc:#d88a5f;--accs:rgba(216,138,95,.14);--sel:rgba(216,138,95,.28);color-scheme:dark}
+html[data-size=s]{--fs:1.16rem}html[data-size=l]{--fs:1.52rem}html[data-size=xl]{--fs:1.74rem}
+html[lang=en]{--lh:1.6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:15px;line-height:1.55;min-height:100svh;overflow-x:hidden}
+::selection{background:var(--sel)}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top + bottom bars */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2);padding-top:var(--safe-t)}
+.top .wrap{display:flex;align-items:center;gap:1rem;height:58px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:0}
+.brand svg{width:26px;height:26px}
+.tnav{display:flex;gap:1.4rem;margin-inline-start:auto;font-size:15px}
+.tnav a{text-decoration:none;color:var(--ink2);padding:.4rem 0}
+.tnav a.on{color:var(--ink);box-shadow:inset 0 -1.5px 0 var(--ink)}
+.ibtn{width:42px;height:42px;display:grid;place-items:center;border-radius:50%}
+.ibtn:hover{background:var(--line2)}
+.ibtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bnav{display:none}
+@media(max-width:760px){
+ .tnav{display:none}
+ .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset-inline:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line2);padding-bottom:var(--safe-b)}
+ .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;text-decoration:none;font-size:12px;color:var(--mute)}
+ .bnav a.on{color:var(--ink)}
+ .bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ main{padding-bottom:calc(76px + var(--safe-b))}
+ body.reading main{padding-bottom:0}
+ body.reading .bnav{display:none}
+}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:clamp(2rem,6vw,5rem) 0 clamp(2rem,5vw,4rem)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(3.4rem,11vw,8.6rem);line-height:.95;margin:0 0 .9rem;letter-spacing:-.01em}
+.hero .sub{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.9rem);color:var(--ink2);margin:0 0 1.6rem;line-height:1.35}
+.hero .today{border-top:1px solid var(--line);padding-top:1.1rem;max-width:32rem}
+.today small{display:block;color:var(--mute);font-size:13.5px;margin-bottom:.25rem}
+.today b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.25;margin-bottom:.3rem}
+.today p{margin:0 0 1.1rem;color:var(--ink2)}
+.hero .art{display:grid;place-items:center}
+.hero .art svg{width:min(100%,25rem);height:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.4rem;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15.5px}
+.btn:hover{opacity:.92}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.sm{min-height:38px;padding:0 1rem;font-size:14px}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:.5rem;padding-top:1.4rem}.hero .art{order:-1}.hero .art svg{width:62%}}
+
+.sec{padding:clamp(2.2rem,5vw,3.6rem) 0;border-top:1px solid var(--line2)}
+.sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.1;margin:0 0 .4rem}
+.sec .lead{color:var(--ink2);margin:0 0 1.6rem;max-width:40rem;font-size:16px}
+.streak{display:flex;gap:.45rem;align-items:center;margin:.2rem 0 1.4rem}
+.streak i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-style:normal;font-size:11.5px;color:var(--mute)}
+.streak i.on{background:var(--ink);color:var(--paper);box-shadow:none}
+.stat{display:flex;gap:2.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.stat div b{display:block;font-family:var(--serif);font-size:2.3rem;font-weight:600;line-height:1}
+.stat div span{color:var(--mute);font-size:13.5px}
+
+.veins{display:grid;gap:2.2rem}
+.vein h3{font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 .8rem}
+.stones{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.4rem 1rem}
+.stone{display:grid;grid-template-columns:44px 1fr;gap:.75rem;align-items:center;text-decoration:none;padding:.65rem 0;border-bottom:1px solid var(--line2)}
+.stone svg{width:44px;height:44px}
+.stone b{display:block;font-family:var(--serif);font-size:1.32rem;font-weight:600;line-height:1.15}
+.stone small{color:var(--mute);font-size:12.5px}
+
+.roles{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{min-height:40px;padding:0 1rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;font-size:14.5px;background:transparent}
+.chip.on{background:var(--ink);color:var(--paper);box-shadow:none}
+.rolebox{margin-top:1rem;color:var(--ink2);min-height:1.5em}
+
+.askline{display:flex;gap:.5rem;align-items:center;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);padding:.35rem .35rem .35rem .35rem;max-width:40rem;background:var(--paper)}
+.askline input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:.6rem .9rem;color:var(--ink)}
+.askline input:focus{outline:none}
+.sugg{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.sugg button{font-size:14px;color:var(--ink2);padding:.45rem .85rem;border-radius:999px;background:var(--line2)}
+
+.circles{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0 1.6rem}
+.circle{display:block;text-decoration:none;padding:1rem 0;border-bottom:1px solid var(--line2)}
+.circle b{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:600}
+.circle span{color:var(--mute);font-size:13.5px}
+.log{list-style:none;margin:0;padding:0;max-width:40rem}
+.log li{padding:.7rem 0;border-bottom:1px solid var(--line2);display:grid;grid-template-columns:7.5rem 1fr;gap:1rem}
+.log time{color:var(--mute);font-size:13.5px}
+.foot{padding:2.4rem 0 3rem;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line2)}
+.foot .slogan{font-family:var(--serif);font-size:1.25rem;color:var(--ink2);direction:ltr;unicode-bidi:isolate}
+
+/* reader */
+.reader{position:fixed;inset:0;z-index:30;background:var(--paper);display:grid;grid-template-rows:auto 1fr auto}
+.rhead{display:flex;align-items:center;gap:.4rem;padding:calc(var(--safe-t) + 6px) .6rem 6px;border-bottom:1px solid var(--line2)}
+.rhead .rt{flex:1;min-width:0;display:flex;align-items:center;gap:.6rem}
+.rhead .rt svg{width:30px;height:30px;flex:none}
+.rhead .rt b{font-family:var(--serif);font-size:1.25rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhead .rt small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.leaves{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.leaves::-webkit-scrollbar{display:none}
+.leaf{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.page{width:min(100% - 2.6rem,37rem);margin:0 auto;padding:clamp(1.6rem,5vh,3.4rem) 0 4rem}
+.kind{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:.4rem}
+.page h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,2.9rem);line-height:1.12;margin:0 0 1.2rem}
+.txt{font-family:var(--serif);font-size:var(--fs);line-height:var(--lh)}
+.txt p{margin:0 0 1em}
+.txt ul,.txt ol{margin:0 0 1em;padding-inline-start:1.2em}
+.txt li{margin-bottom:.45em;padding-inline-start:.2em}
+.txt li::marker{color:var(--acc)}
+.txt b{font-weight:700}
+.txt em{color:var(--ink2);font-size:.88em}
+.plate{min-height:calc(100svh - 140px);display:grid;align-content:center;justify-items:center;text-align:center;padding:2rem 0 3rem}
+.plate svg{width:min(62vw,17rem);height:auto;margin-bottom:1.6rem}
+.plate .no{font-size:13px;color:var(--mute);margin-bottom:.4rem}
+.plate h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,9vw,4.2rem);line-height:1.02;margin:0 0 .35rem}
+.plate .stn{font-family:var(--serif);font-size:1.4rem;color:var(--ink2);margin-bottom:1.3rem}
+.plate .line{font-family:var(--serif);font-size:calc(var(--fs) * 1.08);line-height:1.6;max-width:30rem;margin:0 auto 1.6rem}
+.plate .fact{font-size:14px;color:var(--mute);max-width:30rem;line-height:1.7;margin:0 auto;border-top:1px solid var(--line);padding-top:1rem}
+.lens{display:grid;gap:0}
+.lens .lr{padding:1rem 0;border-bottom:1px solid var(--line2)}
+.lens .lr b{display:block;font-family:var(--sans);font-size:13.5px;color:var(--acc);font-weight:600;margin-bottom:.2rem}
+.lens .lr p{margin:0;font-family:var(--serif);font-size:var(--fs);line-height:var(--lh)}
+.lens .lr.mine{box-shadow:inset 3px 0 0 var(--acc);padding-inline-start:1rem}
+[dir=rtl] .lens .lr.mine{box-shadow:inset -3px 0 0 var(--acc)}
+.endnote{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.endnote .done{color:var(--mute);font-size:14px}
+.mt{margin-top:1.4rem}
+.rfoot{display:flex;align-items:center;gap:.3rem;padding:6px .6rem calc(6px + var(--safe-b));border-top:1px solid var(--line2)}
+.dots{flex:1;display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.r{background:var(--ink2)}
+.dots i.on{background:var(--acc);transform:scale(1.25)}
+.nbtn{min-width:44px;height:44px;border-radius:999px;display:grid;place-items:center}
+.nbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .flip svg{transform:scaleX(-1)}
+.nbtn.next{background:var(--ink);color:var(--paper);padding:0 1rem;gap:.4rem;display:flex;align-items:center;font-weight:600;font-size:14px}
+.nbtn:disabled{opacity:.35}
+.speaking{color:var(--acc)}
+
+/* tools */
+.tool{margin-top:1.4rem;padding:1.2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sl{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:center;margin-bottom:1rem}
+.sl label{font-size:15px}
+.sl label small{display:block;color:var(--mute);font-size:12.5px}
+.sl output{font-family:var(--serif);font-size:1.5rem;font-weight:600;min-width:3ch;text-align:end}
+.sl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--acc)}
+.res{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin-top:.6rem}
+.res b{font-size:2.6rem;display:block;line-height:1}
+.res span{display:block;font-size:1.1rem;color:var(--ink2);margin-top:.3rem}
+.ul2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1rem}
+.num{display:grid;gap:.25rem;margin-bottom:.9rem}
+.num input{font:inherit;font-size:18px;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);width:100%}
+.chk{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line2);font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--acc);margin-top:2px;flex:none}
+.bar{height:6px;background:var(--line2);border-radius:9px;overflow:hidden;margin:.5rem 0 .2rem}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.lensrow{padding:.6rem 0;border-bottom:1px solid var(--line2)}
+.lensrow .h{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:.25rem}
+.lensrow .h span{color:var(--mute);font-size:13px}
+.lensrow input{width:100%;accent-color:var(--acc)}
+.lensrow .two{display:grid;grid-template-columns:auto 1fr;gap:.1rem .6rem;align-items:center;font-size:12.5px;color:var(--mute)}
+
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.open{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(6,14,15,.42)}
+.sheet .card{position:absolute;inset-inline:0;bottom:0;max-height:88svh;overflow:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:1.2rem 1.3rem calc(1.4rem + var(--safe-b));width:min(100%,40rem);margin-inline:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sheet .card{animation:none}}
+.sheet h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;margin:.2rem 0 1rem}
+.sheet h4{font-size:13.5px;color:var(--mute);font-weight:600;margin:1.3rem 0 .55rem}
+.seg{display:flex;flex-wrap:wrap;gap:.45rem}
+.sheet .x{position:absolute;inset-inline-end:.8rem;top:.8rem}
+.note{font-size:13.5px;color:var(--mute);margin-top:.6rem}
+
+/* ask */
+.ask{padding:1.6rem 0 2rem}
+.ask h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;margin:0 0 .4rem}
+.msgs{display:grid;gap:1.2rem;margin:1.4rem 0 1.4rem;max-width:42rem}
+.msg.q{justify-self:end;background:var(--ink);color:var(--paper);padding:.7rem 1.05rem;border-radius:18px;max-width:85%;font-size:15.5px}
+.msg.a{font-family:var(--serif);font-size:calc(var(--fs) * .95);line-height:var(--lh)}
+.msg.a p{margin:0 0 .8em}
+.cites{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem;font-family:var(--sans)}
+.cites a{font-size:13.5px;text-decoration:none;padding:.4rem .8rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;gap:.4rem;align-items:center}
+.cites a svg{width:16px;height:16px}
+.msg .lbl{font-family:var(--sans);font-size:12.5px;color:var(--mute);margin-bottom:.3rem}
+.typing{color:var(--mute);font-family:var(--sans);font-size:14px}
+.askbar{position:sticky;bottom:calc(70px + var(--safe-b));padding:.6rem 0;background:linear-gradient(transparent,var(--paper) 30%)}
+@media(min-width:761px){.askbar{bottom:0}}
+
+/* vault */
+.qlist{display:grid;gap:0;max-width:42rem}
+.qitem{padding:1.1rem 0;border-bottom:1px solid var(--line2)}
+.qitem blockquote{margin:0 0 .5rem;font-family:var(--serif);font-size:calc(var(--fs) * .98);line-height:1.6}
+.qitem .meta{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:13px}
+.qitem .meta a,.qitem .meta button{color:var(--ink2);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.empty{color:var(--mute);padding:1.5rem 0;max-width:34rem}
+
+/* selection pill */
+.pill{position:fixed;z-index:60;display:none;gap:2px;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pill.on{display:flex}
+.pill button{padding:.5rem .85rem;border-radius:999px;font-size:13.5px;font-weight:600}
+.pill button:hover{background:rgba(255,255,255,.12)}
+.toast{position:fixed;inset-inline:0;bottom:calc(90px + var(--safe-b));margin-inline:auto;width:max-content;max-width:90vw;z-index:70;background:var(--ink);color:var(--paper);padding:.6rem 1.1rem;border-radius:999px;font-size:14px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+/* onboarding */
+.ob .card h3{font-size:2rem}
+.ob p{color:var(--ink2)}
+.trn{font-size:12.5px;color:var(--mute);margin-bottom:.8rem}
+</style>
+<script>try{var s=JSON.parse(localStorage.getItem('kon-code-v1')||'{}');var th=s.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper');document.documentElement.dataset.theme=th;if(s.size)document.documentElement.dataset.size=s.size;if(s.lang&&s.lang!=='ar'){document.documentElement.dir=['ur','fa'].indexOf(s.lang)>-1?'rtl':'ltr'}}catch(e){}</script>
+</head>
+<body>
+<div id="app"><noscript>شيفرة كُن يحتاج تفعيل جافاسكربت</noscript></div>
+<script>/* شيفرة كُن · The KON Code · book meta. Chapter files c1..c6 push into BOOK.ch, then BOOK_ORDER sorts them. */
+const BOOK = {
+ v:'1.0', ed:'2026-12-26',
+ name:{ar:'شيفرة كُن',en:'The KON Code'},
+ sub:{ar:'في القيمة والضغط والإنسان',en:'On worth, pressure and people'},
+ by:{ar:'خالد · كُن أنليميتد',en:'Khalid · KON Unlimited'},
+ epi:{ar:'كلنا لدينا مشاكل، لكن المشكلة بداية الحل',en:'We all have problems. But the problem is where the solution begins'},
+ veins:[
+  {ar:'المدخل',en:'Opening'},
+  {ar:'الإنسان',en:'The human'},
+  {ar:'القيمة',en:'Value'},
+  {ar:'التشغيل',en:'Operations'},
+  {ar:'المال',en:'Money'},
+  {ar:'الامتداد',en:'Reach'},
+  {ar:'الخاتمة',en:'Closing'}
+ ],
+ roles:{
+  sales:{ar:'مبيعات',en:'Sales',d:{ar:'تجد من يدفع أولا وتبيع بلا ضغط',en:'Find who pays first and sell without pressure'}},
+  marketing:{ar:'تسويق',en:'Marketing',d:{ar:'تبني هالة تتذكرها العقول قبل أن تحتاجك',en:'Build an aura minds remember before they need you'}},
+  ops:{ar:'عمليات',en:'Operations',d:{ar:'تبني نظاما يعمل بدونك',en:'Build a system that runs without you'}},
+  hr:{ar:'موارد بشرية',en:'People and HR',d:{ar:'تكتشف المواهب وتبني فريقا لا ينكسر',en:'Discover talent and build a team that does not break'}},
+  finance:{ar:'مالية',en:'Finance',d:{ar:'تحرك المال بثلاث سرعات وتحمي ما لا يعوض',en:'Move money at three speeds and protect what cannot be replaced'}},
+  tech:{ar:'تقنية',en:'Technology',d:{ar:'تفشل صغيرا وسريعا وتبني ما يُستخدم فعلا',en:'Fail small and fast and build what is actually used'}},
+  ceo:{ar:'رئيس تنفيذي',en:'CEO',d:{ar:'تقود من النهاية وتشبك ما لم يشبكه أحد',en:'Lead from the end and plug what nobody plugged'}},
+  advisor:{ar:'مستشار',en:'Advisor',d:{ar:'تقرأ العاقبة وتعطي أولا',en:'Read consequences and give first'}},
+  investor:{ar:'مستثمر',en:'Investor',d:{ar:'تقرأ المخاطرة قبل العائد وتشتري الفجوة',en:'Read risk before return and buy the gap'}},
+  vc:{ar:'رأس مال جريء',en:'Venture capital',d:{ar:'ترى المؤسس الذي يلاحظ ما لا يلاحظه السوق',en:'Spot the founder who sees what the market misses'}},
+  fund:{ar:'صناديق وتداول',en:'Funds and trading',d:{ar:'تهدئ العاصفة حين يتكلم صوت واحد في السوق',en:'Calm the storm when one voice speaks in the market'}},
+  individual:{ar:'فرد',en:'Individual',d:{ar:'ترى قيمتك وتبني عاداتك',en:'See your worth and build your habits'}},
+  talent:{ar:'موهبة',en:'Talent',d:{ar:'تجد مكانك من طريقة تفكيرك',en:'Find your place from the way you think'}}
+ },
+ kinds:{idea:{ar:'الفكرة',en:'The idea'},frame:{ar:'الإطار',en:'The framework'},tool:{ar:'الأداة',en:'The tool'},lens:{ar:'في عملك',en:'In your work'},act:{ar:'التمرين',en:'The exercise'},code:{ar:'الشيفرة',en:'The code'}},
+ ch:[]
+};
+const BOOK_ORDER=['carbon','pearl','redberyl','moldavite','painite','blackopal','alexandrite','musgravite','benitoite','paraiba','taaffeite','grandidierite','jadeite','rhodium','tanzanite','iridium','ruby','padparadscha','diamond'];
+const BOOK_VEIN={carbon:0,pearl:1,redberyl:1,moldavite:1,painite:1,blackopal:1,alexandrite:1,musgravite:2,benitoite:2,paraiba:2,taaffeite:3,grandidierite:3,jadeite:3,rhodium:4,tanzanite:4,iridium:4,ruby:5,padparadscha:5,diamond:6};
+
+/* شيفرة كُن · prologue + human chapters (part 1) */
+BOOK.ch.push(
+{id:'carbon',n:0,vein:0,color:'#2b2a28',ink:'#5d5a55',
+ stone:{ar:'الكربون',en:'Carbon'},
+ title:{ar:'العنصر نفسه والظروف مختلفة',en:'Same element, different conditions'},
+ line:{ar:'الفحم والألماس من عنصر واحد. الفرق في الظروف التي مرا بها، لا في المادة التي بدآ منها',en:'Coal and diamond are one element. What separates them is the conditions they went through, not the material they started with'},
+ fact:{ar:'يقول الجيولوجيون إن أغلب الألماس تكون من كربون في أعماق الأرض على بعد نحو مئة وخمسين كيلومترا، تحت ضغط وحرارة هائلين، وليس من الفحم كما يشاع. لكن الدرس يبقى صحيحا: نفس ذرة الكربون تصير قلم رصاص أو ألماسة بحسب ما تمر به',en:'Geologists say most diamonds formed from carbon deep in the mantle, around 150 km down, under immense heat and pressure, not from coal as the popular story goes. The lesson still holds: the same carbon atom becomes pencil lead or a diamond depending on what it goes through'},
+ facets:[
+ {k:'idea',t:{ar:'المدخل',en:'Before you begin'},
+  b:{ar:`منحنا الحجر قيمة عالية، ونسينا أن نمنحها لأنفسنا.
+
+هذا الكتاب محاولة لتصحيح ذلك. جمعنا فيه ما تعلمناه من سنوات العمل مع رواد الأعمال والشركات والفرق، ومن قاعات الورش، ومن الأسئلة التي لا يقولها الناس بصوت عال. لن تجد هنا وصفات جاهزة. ستجد **طريقة في النظر** إلى نفسك، وإلى عملك، وإلى الناس من حولك.
+
+لهذا اخترنا لكل فصل حجرا من أندر أحجار الأرض. ليس للزينة، بل لأن كل حجر منها يحمل في طريقة تكونه الدرس نفسه الذي يحمله الفصل. نبدأ من الإنسان، لأن كل شيء آخر يبدأ منه: البيع والتسويق والتشغيل والمال والقيادة كلها قرارات بشرية قبل أن تكون أرقاما.
+
+بعض الأفكار هنا قد تزعجك، وهذا مقصود. فالتغيير يبدأ من الداخل، والداخل لا يتحرك دون ضغط. اقرأه ببطء، وتوقف حيث تشعر أن الكلام عنك.`,
+     en:`We gave stones a great price, and forgot to give one to ourselves.
+
+This book is an attempt to fix that. It gathers what we learned from years of working with founders, companies and teams, from workshop rooms, and from the questions people never ask out loud. You will not find recipes here. You will find **a way of looking** at yourself, at your work, and at the people around you.
+
+That is why every chapter carries one of the rarest stones on Earth. Not as decoration, but because each stone holds, in the way it formed, the same lesson its chapter holds. We begin with the human being, because everything else begins there: selling, marketing, operations, money and leadership are human decisions before they are numbers.
+
+Some ideas here may unsettle you, and that is the point. Change starts from within, and nothing within moves without pressure. Read slowly, and stop wherever it feels like it is about you.`}},
+ {k:'code',t:{ar:'الشيفرة',en:'The code'},
+  b:{ar:`هذه هي الشيفرة التي نعمل بها في كُن. بنود نعيش بها قبل أن نكتبها:
+
+1. **الصدق، ولو كان ثقيلا.**
+2. **الثقة تُبنى بالفعل، وتُحفظ بالوفاء.**
+3. **نحن أسرة: نحمي بعضنا، ونرفع بعضنا.**
+4. **نتحسن كل يوم، ولا نكتفي بما وصلنا إليه.**
+5. **لا أحد منا يربح وحده.**
+
+وفوقها جملة واحدة نعود إليها في كل مشكلة: كلنا لدينا مشاكل، لكن المشكلة بداية الحل.`,
+     en:`This is the code we work by at KON. Lines we live by before we write them:
+
+1. **Honesty, even when it is heavy.**
+2. **Trust is built by what we do, and kept by loyalty.**
+3. **We are family: we protect each other and lift each other.**
+4. **We improve every day, and never settle.**
+5. **None of us wins alone.**
+
+And above them, one sentence we return to with every problem: we all have problems, but the problem is where the solution begins.`}},
+ {k:'frame',t:{ar:'الشروط الثلاثة لكل تحول',en:'The three conditions of every transformation'},
+  b:{ar:`الألماس لا يتكون بالضغط وحده. يحتاج ثلاثة شروط معا، وكذلك الإنسان والشركة:
+
+1. **الضغط الصحيح**: ليس كل ضغط يصنع ألماسا. ضغط بلا اتجاه يكسر. الضغط الصحيح له هدف واضح ومدة معروفة.
+2. **الحرارة**: الشغف والطاقة والسبب. بدون سبب يحرك الإنسان من داخله، يتحول الضغط إلى إرهاق.
+3. **الزمن**: التحولات العميقة لا تحدث في ليلة. تحدث بتكرار صغير يومي لا يلاحظه أحد، ثم يلاحظه الجميع.
+
+لهذا صُمم الكتاب ليُقرأ وجها واحدا كل يوم. سبع دقائق فقط. الضغط الصحيح، بالجرعة الصحيحة، كل يوم.`,
+     en:`A diamond does not form from pressure alone. It needs three conditions together, and so do people and companies:
+
+1. **The right pressure**: not every pressure makes a diamond. Pressure without direction breaks things. The right pressure has a clear goal and a known duration.
+2. **Heat**: passion, energy, a reason. Without a reason that moves a person from within, pressure turns into burnout.
+3. **Time**: deep change does not happen overnight. It happens through small daily repetition nobody notices, until everybody does.
+
+That is why this book is built to be read one facet a day. Seven minutes. The right pressure, in the right dose, every day.`}},
+ {k:'act',t:{ar:'كيف تقرأ هذا الكتاب',en:'How to read this book'},
+  b:{ar:`- **وجه واحد كل يوم**: كل حجر له أوجه. اقرأ وجها، ونفذ ما فيه، وارجع غدا. كلما قرأت وجها صقلته، وظهر لون الحجر في خزانتك.
+- **مسارك أنت**: اختر دورك في العمل، وسيرتب الكتاب لك الأوجه الأهم لك أولا.
+- **اسأل الكتاب**: إذا عندك سؤال محدد، اسأله. سيأخذك إلى الجواب داخل الفصول، ويخبرك من أين أخذه.
+- **احفظ ما يلمعك**: ظلل أي جملة واحفظها في خزانتك، أو حولها إلى بطاقة تشاركها.
+- **اقرأ مع غيرك**: داخل «حلقة» توجد حلقات قراءة لكل قطاع، تناقش وجه اليوم معا.
+
+سؤال اليوم: ما الشيء الذي تملكه الآن، وتراه فحما، وقد يكون ألماسا في ظروف أخرى؟`,
+     en:`- **One facet a day**: every stone has facets. Read one, act on it, come back tomorrow. Each facet you read gets polished, and the stone's colour appears in your vault.
+- **Your own path**: choose your role at work and the book orders the facets that matter most to you first.
+- **Ask the book**: if you have a specific question, ask it. It takes you to the answer inside the chapters and tells you where it found it.
+- **Keep what shines**: highlight any sentence and keep it in your vault, or turn it into a card to share.
+- **Read with others**: inside «Halqa» there are reading circles for every sector that discuss the facet of the day together.
+
+Question of the day: what do you own right now that you see as coal, and that might be a diamond under different conditions?`}}
+ ]},
+
+{id:'painite',n:1,vein:1,color:'#8a3b2a',ink:'#b5654d',
+ stone:{ar:'البينيت',en:'Painite'},
+ title:{ar:'المواهب المدفونة',en:'Buried talent'},
+ line:{ar:'أندر ما على هذا الكوكب إنسان يعرف ما بداخله',en:'The rarest thing on this planet is a person who knows what is inside them'},
+ fact:{ar:'اكتُشف البينيت في ميانمار في خمسينيات القرن الماضي، وظل لعقود من أندر المعادن المعروفة، إذ لم يُعرف منه إلا عدد قليل جدا من البلورات. ثم بدأت تظهر بلورات أكثر بعد عام ألفين حين عرف الناس أين يبحثون. لم يكن نادرا بقدر ما كان غير مبحوث عنه',en:'Painite was discovered in Myanmar in the 1950s and for decades counted among the rarest minerals known, with only a handful of crystals on record. After 2000 many more turned up once people learned where to look. It was less rare than it was unsearched'},
+ facets:[
+ {k:'idea',t:{ar:'الندرة غالبا قلة بحث',en:'Rarity is often a lack of searching'},
+  b:{ar:`قصة البينيت هي قصة أغلب المواهب في الشركات. نظن أن الموهوبين قلة، والحقيقة أن أغلب الناس لم يبحث فيهم أحد بالطريقة الصحيحة.
+
+الشركات تبحث عن الموهبة في الأوراق: الشهادة، المسمى، سنوات الخبرة. والأوراق تقيس ما فعله الإنسان في ظروف غيره. أما الموهبة فتظهر في **طريقة تفكيره**: كيف يرى المشكلة، ماذا يلاحظ قبل غيره، أين يذهب عقله حين يُترك حرا.
+
+في كُن نقولها ببساطة: نكتشف موهبتك من طريقة تفكيرك. لأن الموهبة ليست ما تعرفه، بل ما لا تستطيع ألا تفعله.`,
+     en:`Painite's story is the story of most talent inside companies. We assume gifted people are few. The truth is that most people were never searched the right way.
+
+Companies look for talent on paper: degree, title, years of experience. Paper measures what someone did under somebody else's conditions. Talent shows in **the way a person thinks**: how they see a problem, what they notice before others, where their mind goes when it is left free.
+
+At KON we say it simply: we discover your talent from the way you think. Because talent is not what you know. It is what you cannot help doing.`}},
+ {k:'frame',t:{ar:'خمس علامات تكشف الموهبة المدفونة',en:'Five signs of buried talent'},
+  b:{ar:`ابحث عن هذه العلامات في نفسك وفي فريقك. واحدة منها تكفي لتبدأ الحفر:
+
+1. **الوقت يختفي**: عمل تبدأه فتنسى الساعة. هذا ليس كسلا عن غيره، هذا مكانك.
+2. **السهل عليك صعب على غيرك**: ما تراه بديهيا ولا تفهم لماذا يتعب فيه الآخرون. أغلب الناس يهملون موهبتهم لأنها سهلة عليهم.
+3. **الأسئلة التي لا تتوقف**: الموضوع الذي تسأل فيه أسئلة لم يطلبها أحد منك.
+4. **الانزعاج الدقيق**: ما يزعجك حين يُعمل بشكل سيئ. الانزعاج الدقيق يدل على معيار داخلي عال.
+5. **الناس يعودون إليك**: في أي أمر يطلب الناس رأيك دون أن تعلن أنك خبير فيه؟
+
+الموهبة لا تحتاج أن تُخلق. تحتاج أن تُرى، ثم أن توضع في الظروف الصحيحة.`,
+     en:`Look for these signs in yourself and your team. One is enough to start digging:
+
+1. **Time disappears**: work you start and lose track of the clock. That is not laziness about other work. That is your place.
+2. **What is easy for you is hard for others**: what feels obvious to you, and you cannot see why others struggle with it. Most people neglect their talent because it comes easily.
+3. **Questions that never stop**: the topic where you ask questions nobody asked you to.
+4. **Precise irritation**: what bothers you when it is done badly. Precise irritation reveals a high internal standard.
+5. **People come back to you**: on which matters do people ask your opinion without you ever claiming to be an expert?
+
+Talent does not need to be created. It needs to be seen, then placed in the right conditions.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{hr:{ar:'أضف إلى كل مقابلة سؤالا عن طريقة التفكير: «احك لي عن مشكلة لاحظتها ولم يطلب منك أحد حلها». الجواب يكشف أكثر من السيرة الذاتية كلها',en:'Add one thinking question to every interview: "Tell me about a problem you noticed that nobody asked you to solve." The answer reveals more than the whole CV'},
+     ceo:{ar:'في كل فريق شخص يحمل حل مشكلتك الكبرى ولا يعرف أحد. اجلس مع ثلاثة من الصف الثاني هذا الشهر واسألهم: لو كانت الشركة لك، ماذا تغير أولا؟',en:'Every team holds someone carrying the answer to your biggest problem, unnoticed. Sit with three people from your second line this month and ask: if this company were yours, what would you change first?'},
+     talent:{ar:'لا تبحث عن وظيفة تناسب شهادتك. ابحث عن مشكلة تناسب طريقة تفكيرك، ثم اعرض حلها على من يدفع ثمنها',en:'Do not look for a job that fits your degree. Look for a problem that fits the way you think, then offer its solution to whoever pays for it'},
+     individual:{ar:'اكتب العلامات الخمس، وضع بجانب كل علامة مثالا من حياتك. المكان الذي يتكرر فيه المثال هو منجمك',en:'Write the five signs and next to each put one example from your life. Where the example repeats is your mine'},
+     vc:{ar:'المؤسس الذي يلاحظ ما لا يلاحظه السوق أندر من الفكرة نفسها. اسأل كل مؤسس: ما الذي تراه بوضوح ولا يصدقه غيرك؟',en:'A founder who notices what the market misses is rarer than the idea itself. Ask every founder: what do you see clearly that others refuse to believe?'}}},
+ {k:'act',t:{ar:'تمرين: خريطة المنجم',en:'Exercise: the mine map'},
+  b:{ar:`خذ عشر دقائق اليوم وارسم ثلاث دوائر:
+
+- **ما يسهل علي**: ثلاثة أشياء يتعب فيها غيري ولا أتعب.
+- **ما يحتاجه الناس**: ثلاث مشاكل أسمع الناس يشتكون منها.
+- **ما يدفع الناس ثمنه**: ثلاث مشاكل من الدائرة الثانية يصرف عليها الناس مالا الآن.
+
+المنطقة التي تلتقي فيها الدوائر الثلاث هي موهبتك التي تساوي مالا. إذا لم تلتق، فلم تحفر بما يكفي بعد.
+
+سؤال اليوم: من الشخص في حياتك أو فريقك الذي تعامله كفحم، وقد يكون أندر من البينيت؟`,
+     en:`Take ten minutes today and draw three circles:
+
+- **What comes easily to me**: three things others struggle with and I do not.
+- **What people need**: three problems I keep hearing people complain about.
+- **What people pay for**: three problems from the second circle that people spend money on right now.
+
+Where all three circles meet is the talent of yours that is worth money. If they do not meet, you have not dug deep enough yet.
+
+Question of the day: who in your life or team do you treat as coal, who may be rarer than painite?`}}
+ ]},
+
+{id:'alexandrite',n:2,vein:1,color:'#2f6b55',ink:'#9c3a52',ink2:'#9c3a52',
+ stone:{ar:'الألكسندريت',en:'Alexandrite'},
+ title:{ar:'اقلب ضعفك',en:'Turn your weakness'},
+ line:{ar:'لا تغير الحجر. غير الضوء الذي ينظر به الناس إليه',en:'Do not change the stone. Change the light people see it in'},
+ fact:{ar:'اكتُشف الألكسندريت في جبال الأورال في ثلاثينيات القرن التاسع عشر. يبدو أخضر في ضوء النهار وأحمر مائلا إلى البنفسجي تحت ضوء المصابيح الدافئة. الحجر نفسه لم يتغير، الضوء هو الذي تغير',en:'Alexandrite was discovered in the Ural Mountains in the 1830s. It looks green in daylight and red to purplish under warm lamplight. The stone never changes. The light does'},
+ facets:[
+ {k:'idea',t:{ar:'إعادة التأطير ليست تجميلا',en:'Reframing is not decoration'},
+  b:{ar:`كل ضعف هو قوة في إطار آخر. هذا ليس كلاما تحفيزيا، هذه طريقة عمل.
+
+مطعم صغير في حي هادئ يرى نفسه «بعيدا عن الزحام». في إطار آخر هو «المكان الذي تجد فيه طاولة يوم الخميس». شركة صغيرة تخجل من حجمها، وفي إطار آخر هي «الشركة التي يرد فيها المدير على هاتفك بنفسه». موظف يقال عنه بطيء، وفي إطار آخر هو الوحيد الذي لا تخرج من تحت يده أخطاء.
+
+الحقيقة لم تتغير في أي مثال. تغير الضوء فقط. ومن يملك الضوء يملك القرار، لأن الناس لا يشترون الأشياء كما هي، بل كما يرونها.`,
+     en:`Every weakness is a strength in another frame. This is not motivation talk. It is a working method.
+
+A small restaurant on a quiet street sees itself as "far from the crowds". In another frame it is "the place where you can still get a table on Thursday night". A small firm is shy about its size. In another frame it is "the firm where the director answers your call himself". An employee is called slow. In another frame he is the only one whose work never comes back with errors.
+
+The truth did not change in any example. Only the light did. And whoever holds the light holds the decision, because people do not buy things as they are. They buy them as they see them.`}},
+ {k:'frame',t:{ar:'القوى التسع التي تحرك القرار',en:'The nine forces that move a decision'},
+  b:{ar:`خلف كل قرار قوة غالبة. اعرفها وستعرف أي ضوء تستخدم:
+
+1. **تجنب الخسارة**: ألم الخسارة أقوى من متعة ربح مساو لها، كما بينت أبحاث كانمان وتفيرسكي. قل ما يضيع كل شهر.
+2. **تجنب اللوم**: من سيُسأل إذا فشل الأمر يتحرك أسرع من الجميع. أعطه ما يحميه.
+3. **المكانة**: أن يُرى في موقع أعلى. أره كيف سيبدو بعد النتيجة.
+4. **اليقين**: الخوف من الخطأ يوقف صفقات أكثر مما يوقفه المنافسون. صغر الخطوة الأولى.
+5. **التقدم**: أن يشعر أنه يتحرك. أعطه نتيجة صغيرة سريعة.
+6. **الراحة**: أن يزول هم يثقله كل يوم. صف يومه بعد زواله.
+7. **الانتماء**: أن يكون مع من يشبههم أو يريد أن يشبههم.
+8. **الاستقلال**: أن يبقى صاحب القرار. اعرض الخيارات واترك له الاختيار.
+9. **الأثر**: أن يترك شيئا يبقى بعده.
+
+لا تسأل فقط ماذا يحتاج. اسأل أي قوة تحركه الآن.`,
+     en:`Behind every decision there is a dominant force. Know it and you will know which light to use:
+
+1. **Loss avoidance**: the pain of losing outweighs the pleasure of an equal gain, as Kahneman and Tversky showed. Say what slips away every month.
+2. **Blame avoidance**: whoever will be held responsible if it fails moves faster than anyone. Give them what protects them.
+3. **Status**: being seen in a higher place. Show them how they will look after the result.
+4. **Certainty**: fear of being wrong stops more deals than competitors do. Make the first step smaller.
+5. **Progress**: feeling movement. Give a small, fast result.
+6. **Relief**: removing a weight they carry every day. Describe their day once it is gone.
+7. **Belonging**: being with people like them, or people they want to be like.
+8. **Autonomy**: staying the one who decides. Lay out options and let them choose.
+9. **Legacy**: leaving something that lasts after them.
+
+Do not only ask what they need. Ask which force is moving them right now.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{sales:{ar:'قبل أي اتصال اكتب في سطر واحد: أي قوة من التسع تحرك هذا الشخص؟ ثم ابدأ المكالمة من خسارته لا من منتجك',en:'Before any call, write one line: which of the nine forces moves this person? Then open the call from what they are losing, not from your product'},
+     marketing:{ar:'اختبر نفس العرض بثلاثة أضواء: خسارة، مكانة، راحة. الفرق في الاستجابة يخبرك من هو جمهورك فعلا',en:'Test the same offer in three lights: loss, status, relief. The difference in response tells you who your audience really is'},
+     ceo:{ar:'حين تعرض قرارا على المجلس، أعطه جملة واحدة يستطيع أن يدافع بها عنه. الوضوح يحمي، والحماية تقنع',en:'When you bring a decision to the board, give them one sentence they can defend it with. Clarity protects, and protection persuades'},
+     advisor:{ar:'العميل الذي يقول «لسنا جاهزين» غالبا تحركه قوة اليقين. لا تضغط. صغر الخطوة حتى تصير بلا خطر',en:'A client who says "we are not ready" is usually moved by certainty. Do not push. Shrink the step until it carries no risk'},
+     hr:{ar:'الموظف الذي يستقيل نادرا ما يرحل بسبب الراتب وحده. اسأل أي قوة من التسع لم يجدها عندك',en:'People who resign rarely leave over pay alone. Ask which of the nine forces they could not find with you'}}},
+ {k:'act',t:{ar:'تمرين: ثلاثة أضواء',en:'Exercise: three lights'},
+  b:{ar:`اختر شيئا تراه ضعفا: في نفسك، أو في منتجك، أو في شركتك. اكتبه في سطر.
+
+ثم أعد كتابته ثلاث مرات:
+- **ضوء الخسارة**: ماذا يخسر من لا يملك هذا الشيء؟
+- **ضوء المكانة**: لمن يكون هذا الشيء علامة تميز؟
+- **ضوء الراحة**: أي هم يزيله هذا الشيء عن صاحبه؟
+
+ستجد أن واحدة من الكتابات الثلاث أقوى من كل ما قلته عن نفسك من قبل. استخدمها هذا الأسبوع.
+
+سؤال اليوم: ما الذي يعتذر عنه فريقك للعملاء، ويستطيع أن يفخر به لو رآه في ضوء آخر؟`,
+     en:`Pick something you see as a weakness: in yourself, your product or your company. Write it in one line.
+
+Then rewrite it three times:
+- **The light of loss**: what does someone lose by not having this?
+- **The light of status**: for whom is this a mark of distinction?
+- **The light of relief**: what burden does this lift from its owner?
+
+One of the three rewrites will be stronger than anything you have ever said about yourself. Use it this week.
+
+Question of the day: what does your team apologise to customers for, that it could be proud of if it saw it in another light?`}}
+ ]},
+
+{id:'redberyl',n:3,vein:1,color:'#a3243f',ink:'#cf6b80',
+ stone:{ar:'البيريل الأحمر',en:'Red beryl'},
+ title:{ar:'قيمتك تصنعها أنت',en:'You make your own worth'},
+ line:{ar:'الناس يقدرون الألماس أكثر مما يقدرون أنفسهم. ابدأ من هنا',en:'People value diamonds more than they value themselves. Start there'},
+ fact:{ar:'يكاد البيريل الأحمر بجودة الأحجار الكريمة لا يُستخرج إلا من موقع واحد معروف في جبال واه واه بولاية يوتا. يتكون في ظروف قاسية وشحيحة، وبلوراته صغيرة في الغالب، لذلك يعد من أندر الأحجار في العالم',en:'Gem-quality red beryl comes almost entirely from one known site in the Wah Wah Mountains of Utah. It forms in harsh, scarce conditions, its crystals are usually small, and that is why it ranks among the rarest gems on Earth'},
+ facets:[
+ {k:'idea',t:{ar:'أنت من يصنع قيمتك',en:'You make your own worth'},
+  b:{ar:`لا أحد يعطيك قيمتك. لا شهادة، ولا مدير، ولا سوق. القيمة تُبنى بثلاثة أشياء تملكها أنت: **ما تلتزم به**، و**ما تحققه**، و**ما ترفض أن تنزل عنه**.
+
+البيريل الأحمر يتكون في ظروف شحيحة وقاسية، ومع ذلك يخرج من أندر ما في الأرض. الظروف الصعبة ليست عذرا لانخفاض القيمة، بل هي أحيانا سببها.
+
+التغيير يبدأ من الداخل. من يرى نفسه فحما سيقبل أن يباع بسعر الفحم. ومن يرى ما بداخله سيتصرف بطريقة تجعل الآخرين يرونه أيضا. ليس بالكلام، بل بالمعيار.`,
+     en:`Nobody gives you your worth. Not a certificate, not a manager, not the market. Worth is built from three things you own: **what you commit to**, **what you deliver**, and **what you refuse to go below**.
+
+Red beryl forms in scarce, harsh conditions and still comes out as one of the rarest things on Earth. Hard conditions are no excuse for low worth. Sometimes they are the reason for it.
+
+Change starts within. Whoever sees themselves as coal will accept coal's price. Whoever sees what is inside them behaves in a way that makes others see it too. Not through words. Through standards.`}},
+ {k:'frame',t:{ar:'المعيار: الشيء الوحيد الذي لا يقلده أحد',en:'The standard: the one thing nobody can copy'},
+  b:{ar:`يستطيع المنافس أن ينسخ منتجك، وسعرك، وتصميمك، وإعلانك. لا يستطيع أن ينسخ معيارك، لأن المعيار عادة يومية لا وثيقة.
+
+ابن معيارك على أربع طبقات:
+
+1. **معيار الوعد**: لا تعد بما لا تستطيع تجاوزه. في كُن نقول: نعد بأقل، ونسلم أكثر.
+2. **معيار التفاصيل**: الطريقة التي ترد بها على رسالة، وترتيب ملف، ووقت وصولك. الناس يحكمون على الكبير من الصغير.
+3. **معيار الرفض**: قائمة بما لا تقبله مهما كان المقابل. القيمة تظهر فيما ترفضه أكثر مما تقبله.
+4. **معيار الصمت**: أن تعمل بنفس الجودة حين لا يراك أحد. هذه الطبقة هي التي تبني السمعة على المدى الطويل.`,
+     en:`A competitor can copy your product, your price, your design and your ad. They cannot copy your standard, because a standard is a daily habit, not a document.
+
+Build your standard in four layers:
+
+1. **The standard of promise**: never promise what you cannot exceed. At KON we say: promise less, deliver more.
+2. **The standard of detail**: how you answer a message, how a file is ordered, what time you arrive. People judge the large by the small.
+3. **The standard of refusal**: a list of what you will not accept whatever the price. Worth shows in what you refuse more than in what you accept.
+4. **The standard of silence**: working at the same quality when nobody is watching. This is the layer that builds reputation over the long run.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{individual:{ar:'اكتب قائمة رفضك: خمسة أشياء لن تفعلها بعد اليوم مهما كان المقابل. ستشعر بقيمتك ترتفع قبل أن يراها أحد',en:'Write your refusal list: five things you will no longer do whatever the reward. You will feel your worth rise before anyone else sees it'},
+     sales:{ar:'البائع الذي يخفض سعره عند أول اعتراض يعلم العميل أن قيمته قابلة للتفاوض. ارفع الوضوح قبل أن تخفض السعر',en:'A salesperson who drops the price at the first objection teaches the client that their worth is negotiable. Raise clarity before you lower price'},
+     talent:{ar:'موهبتك لا تحتاج إذنا. ابن ثلاثة أعمال صغيرة منشورة تثبت معيارك، وستتغير طريقة تعامل الناس معك',en:'Your talent needs no permission. Build three small public pieces of work that prove your standard and watch how people treat you change'},
+     hr:{ar:'بيئة العمل الصحية تبدأ من معيار واضح يطبق على الجميع، وأولهم الإدارة. المعيار الانتقائي يقتل الثقة أسرع من أي راتب منخفض',en:'A healthy workplace starts with a clear standard applied to everyone, management first. A selective standard kills trust faster than any low salary'},
+     ceo:{ar:'ثقافة الشركة هي أسوأ سلوك يقبله القائد. راجع ما تسكت عنه هذا الشهر',en:"A company's culture is the worst behaviour its leader tolerates. Review what you stay silent about this month"}}},
+ {k:'act',t:{ar:'تمرين: سجل القيمة',en:'Exercise: the worth ledger'},
+  b:{ar:`لمدة سبعة أيام، اكتب كل مساء ثلاثة أسطر فقط:
+
+- **التزام وفيت به اليوم**، مهما كان صغيرا.
+- **شيء سلمته أفضل مما طُلب**.
+- **شيء رفضته لأنه أقل من معياري**.
+
+بعد أسبوع ستملك واحدا وعشرين دليلا مكتوبا على قيمتك. هذا ليس تمرين ثقة، هذا سجل يغير طريقة كلامك عن نفسك أمام العملاء والمديرين والمستثمرين، لأنك ستتكلم من أدلة لا من آمال.
+
+سؤال اليوم: ما السعر الذي تبيع به وقتك الآن، وما السعر الذي يستحقه معيارك فعلا؟`,
+     en:`For seven days, write three lines every evening:
+
+- **A commitment I kept today**, however small.
+- **Something I delivered better than asked**.
+- **Something I refused because it fell below my standard**.
+
+After a week you will own twenty-one written proofs of your worth. This is not a confidence exercise. It is a ledger that changes how you talk about yourself in front of clients, managers and investors, because you will speak from evidence, not hope.
+
+Question of the day: what price do you sell your time at now, and what price does your standard actually deserve?`}}
+ ]}
+);
+
+/* Vein 2 (القيمة / Value) */
+BOOK.ch.push(
+{id:'musgravite',n:4,vein:2,color:'#5b5566',ink:'#8c82a0',
+ stone:{ar:'المسغرافيت',en:'Musgravite'},
+ title:{ar:'الدافع أولا',en:'The payer first'},
+ line:{ar:'المال موجود قبلك. مهمتك أن تجد مجراه، وتعرف من يقف عنده، وتسأله ماذا يريد مقابل ما يدفعه',en:'The money exists before you. Your job is to find where it flows, who stands beside it, and ask what they want in return for paying'},
+ fact:{ar:'اكتُشف المسغرافيت عام ألف وتسعمئة وسبعة وستين في سلسلة جبال مسغريف بأستراليا، ويعد من أندر الأحجار الكريمة. قلة من يبحثون عنه لأن قلة من يعرفون أين يوجد',en:'Musgravite was discovered in 1967 in the Musgrave Ranges of Australia and is among the rarest gemstones. Few look for it because few know where it is found'},
+ facets:[
+ {k:'idea',t:{ar:'المعادلة المقلوبة',en:'The inverted equation'},
+  b:{ar:`الطريق المعتاد: فكرة، ثم منتج، ثم تسويق، ثم بحث عن عميل، ثم أمل. كل خطوة تزيد الكلفة وتؤجل الحقيقة إلى آخر لحظة.
+
+الطريق المقلوب: نبحث أين يُصرف المال الآن، ثم من يقف عنده، ثم ماذا يريد بالضبط، ثم نصمم معه ما سيدفع ثمنه، ثم نبني. الحقيقة تظهر في أول أسبوع لا في آخر سنة.
+
+صاحب تطبيق صرف مئات الآلاف على منتج جميل لم يطلبه أحد. وفي نفس الحي مكتب صغير لاحظ أن ضمان المكيفات في العمائر الجديدة يسقط بدون صيانة موثقة، فذهب إلى مديري العمائر لا إلى السكان، ووقع عقودا خلال شهرين. الأول بدأ من منتج يبحث عن عميل. الثاني بدأ من مال يجب أن يُصرف، ومن شخص سيُلام إن لم يُصرف.
+
+*القصة مركبة من حالات شائعة للتوضيح*`,
+     en:`The usual road: idea, then product, then marketing, then a hunt for a customer, then hope. Every step adds cost and pushes the truth to the very end.
+
+The inverted road: find where money is being spent right now, then who stands beside it, then what exactly they want, then design with them what they will pay for, then build. The truth shows up in week one, not year one.
+
+An app founder spent hundreds of thousands on a beautiful product nobody asked for. In the same district a small office noticed that air-conditioning warranties in new buildings lapse without documented maintenance, went to the building managers rather than the residents, and signed contracts within two months. The first started from a product looking for a customer. The second started from money that had to be spent, and from someone who would be blamed if it was not.
+
+*A composite story built from common market cases, for illustration*`}},
+ {k:'frame',t:{ar:'معادلة الدافع والأدوار الخمسة',en:'The payer formula and the five roles'},
+  b:{ar:`**الدافع الحقيقي = مال × سبب × عجلة × وصول**
+
+ضرب لا جمع. إذا كان أحدها صفرا، صارت النتيجة صفرا مهما كبرت البقية. مال كثير بلا سبب لا يتحرك، وسبب قوي بلا عجلة يؤجل، وكل ذلك بلا وصول إليه لا يفيدك.
+
+وفي كل صفقة خمسة أدوار، والخامس هو ما ينساه الجميع:
+
+1. **المستخدم**: من سيعمل بالحل.
+2. **المستفيد**: من تتحسن أرقامه.
+3. **الدافع**: من ستُصرف ميزانيته.
+4. **الموقع**: من يملك الصلاحية.
+5. **الملام**: من سيُحاسب إذا فشل الأمر أو لم يُفعل شيء.
+
+الملام يتحرك أسرع من صاحب الميزانية نفسه لأنه يرى الخطر بعينه. اعرفه، وأعطه ما يحميه، واجعله جسرك إلى الدافع.`,
+     en:`**Real payer = Money × Reason × Urgency × Access**
+
+Multiplied, not added. If any one is zero, the result is zero however large the rest. Plenty of money with no reason does not move. A strong reason with no urgency gets postponed. All of it without access to the person is useless to you.
+
+Every deal has five roles, and the fifth is the one everybody forgets:
+
+1. **The user**: who will work with the solution.
+2. **The beneficiary**: whose numbers improve.
+3. **The payer**: whose budget gets spent.
+4. **The signer**: who holds the authority.
+5. **The blamed**: who will be held accountable if it fails, or if nothing is done.
+
+The blamed moves faster than the budget owner because they see the risk with their own eyes. Find them, give them what protects them, and make them your bridge to the payer.`}},
+ {k:'tool',tool:'payer',t:{ar:'أداة: مقياس الدافع',en:'Tool: the payer score'},
+  b:{ar:`قيم أي عميل محتمل على خمسة محاور قبل أن تصرف عليه ساعة واحدة. المجموع من مئة.`,
+     en:`Score any prospect on five axes before you spend a single hour on them. The total is out of one hundred.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{sales:{ar:'رتب قائمتك كلها بمقياس الدافع اليوم، واترك كل من هو تحت الخمسين لنشرتك البريدية لا لمكالماتك',en:'Re-rank your whole list with the payer score today, and move everyone under fifty to your newsletter, not your calls'},
+     marketing:{ar:'لا تستهدف من يحب منتجك. استهدف من يملك ميزانية مرصودة لمشكلته هذا الربع',en:'Do not target people who like your product. Target people with budget already allocated to their problem this quarter'},
+     ceo:{ar:'اسأل فريق المبيعات سؤالا واحدا كل أسبوع: من الملام في كل صفقة مفتوحة؟ إذا لم يعرفوا فالصفقة لم تبدأ بعد',en:'Ask your sales team one question every week: who is the blamed in each open deal? If they do not know, the deal has not started yet'},
+     finance:{ar:'قبل أي استثمار في منتج جديد اطلب دليلا على مال يُصرف الآن على نفس المشكلة. الطلب الموجود أرخص من الطلب المصنوع',en:'Before investing in any new product, ask for evidence of money being spent right now on the same problem. Existing demand is cheaper than manufactured demand'},
+     vc:{ar:'اسأل المؤسس عن دافعيه الثلاثة الأوائل بالاسم، وكم دفعوا، ولماذا الآن. الإجابة تساوي أكثر من أي عرض تقديمي',en:'Ask the founder for their first three payers by name, how much they paid, and why now. The answer is worth more than any pitch deck'}}},
+ {k:'act',t:{ar:'تمرين: أنهار المال السبعة',en:'Exercise: the seven rivers of money'},
+  b:{ar:`المال يجري في سبعة أنهار. اختر قطاعك وابحث في كل نهر عن مثال واحد:
+
+1. **الإلزامي**: ما يجب أن يُصرف بحكم نظام أو عقد أو ضمان.
+2. **المرصود**: ميزانية معتمدة تنتظر من يصرفها.
+3. **الموسمي**: ما يُصرف في رمضان والأعياد والمواسم والفعاليات.
+4. **المهدور**: ما يُصرف الآن بلا نتيجة ويبحث صاحبه عن بديل.
+5. **المعطل**: أصول ووقت ومساحات مدفوعة ولا تعمل.
+6. **المتحول**: ميزانية تنتقل من قناة قديمة إلى جديدة.
+7. **الجديد**: مال يخلقه قرار أو نظام أو مشروع جديد.
+
+سؤال اليوم: أي نهر من السبعة أقرب إليك، ومن يقف عنده الآن؟`,
+     en:`Money runs in seven rivers. Pick your sector and find one example in each:
+
+1. **Mandatory**: what must be spent because of a regulation, contract or warranty.
+2. **Allocated**: an approved budget waiting for someone to spend it.
+3. **Seasonal**: what is spent in Ramadan, the Eids, seasons and events.
+4. **Wasted**: what is spent today without results, while its owner looks for an alternative.
+5. **Idle**: paid assets, time and spaces that are not working.
+6. **Shifting**: budget moving from an old channel to a new one.
+7. **New**: money created by a new decision, regulation or project.
+
+Question of the day: which of the seven rivers is closest to you, and who stands beside it right now?`}}
+ ]},
+
+{id:'benitoite',n:5,vein:2,color:'#2f5fa8',ink:'#6f9be0',
+ stone:{ar:'البنيتويت',en:'Benitoite'},
+ title:{ar:'القيمة التي لا تظهر من أول نظرة',en:'Value that does not show at first glance'},
+ line:{ar:'مو كل قيمة تبان من أول نظرة. بعضها يحتاج ضوءا لا يحمله إلا من يعرف أين يوجهه',en:'Not all value shows at first glance. Some of it needs a light that only those who know where to aim can carry'},
+ fact:{ar:'اكتُشف البنيتويت عام ألف وتسعمئة وسبعة في مقاطعة سان بنيتو بكاليفورنيا. لونه أزرق هادئ في الضوء العادي، لكنه يتوهج بأزرق ساطع تحت الأشعة فوق البنفسجية قصيرة الموجة. نفس الحجر، وضوء مختلف يكشف ما كان مخفيا فيه',en:'Benitoite was discovered in 1907 in San Benito County, California. It is a calm blue in ordinary light, yet it glows a vivid blue under short-wave ultraviolet. The same stone, and a different light reveals what was hidden in it'},
+ facets:[
+ {k:'idea',t:{ar:'اقرأ العاقبة لا الحدث',en:'Read the consequence, not the event'},
+  b:{ar:`أغلب الناس يقرؤون ما حدث. القلة يقرؤون ما يعنيه.
+
+تقييم سلبي على خرائط قوقل يقول «الخدمة سيئة». القراءة السطحية: موظف أخطأ. القراءة العميقة: هذا العميل غالبا حاول أن يتصل فلم يرد أحد، وكتب إيميلا فلم يجبه أحد، ثم كتب التقييم لأنه الباب الوحيد الذي بقي مفتوحا. المشكلة ليست في التقييم. المشكلة في الأبواب التي أُغلقت قبله، وكل باب مغلق يعني عملاء غادروا بصمت ولم يكتبوا شيئا.
+
+هذه هي القيمة المخفية: المال الذي يتسرب في مكان لا ينظر إليه أحد. وحين تريها لصاحبها بالدليل، لا تحتاج أن تقنعه بشيء. هو يقتنع وحده.`,
+     en:`Most people read what happened. A few read what it means.
+
+A negative Google Maps review says "terrible service". The shallow reading: an employee made a mistake. The deep reading: this customer probably called and nobody answered, emailed and nobody replied, then wrote the review because it was the only door left open. The problem is not the review. It is every door that closed before it, and each closed door means customers who left silently and never wrote a word.
+
+This is hidden value: money leaking somewhere nobody looks. When you show it to its owner with evidence, you do not need to convince them of anything. They convince themselves.`}},
+ {k:'frame',t:{ar:'ميزان كُن: سبع عدسات',en:'The KON scale: seven lenses'},
+  b:{ar:`لكشف القيمة المخفية في أي جهة، انظر بسبع عدسات. حروفها الأولى بالإنجليزية تكتب كلمة UNLIMIT:
+
+1. **الناس الذين تخدمهم (Users)**: من يأتي، ومن يغادر، ولماذا؟
+2. **الأرقام (Numbers)**: ما الذي تقوله الأرقام ولا يقوله أحد؟
+3. **التسربات (Leaks)**: أين يضيع المال والوقت والعملاء؟
+4. **الصورة (Image)**: كيف يراك الناس قبل أن يجربوك؟
+5. **الآلة (Machine)**: هل تعمل العمليات بدون صاحبها؟
+6. **الناس من الداخل (Inner people)**: هل الفريق في المكان الذي يناسب موهبته؟
+7. **التوقيت (Timing)**: ما الذي يتغير حولك الآن من أنظمة ومواسم وسوق؟
+
+قيم كل عدسة مرتين: أين أنت الآن، وأين يمكن أن تكون. الفرق بين الرقمين هو القيمة المخفية.`,
+     en:`To uncover hidden value in any organisation, look through seven lenses. Their initials spell UNLIMIT:
+
+1. **Users**: who comes, who leaves, and why?
+2. **Numbers**: what do the numbers say that nobody is saying?
+3. **Leaks**: where are money, time and customers slipping away?
+4. **Image**: how do people see you before they try you?
+5. **Machine**: do operations run without the owner?
+6. **Inner people**: is the team placed where their talent fits?
+7. **Timing**: what is changing around you right now, in regulation, seasons and the market?
+
+Score each lens twice: where you are now, and where you could be. The gap between the two numbers is the hidden value.`}},
+ {k:'tool',tool:'unlimit',t:{ar:'أداة: كاشف القيمة المخفية',en:'Tool: the hidden value finder'},
+  b:{ar:`حرك كل عدسة مرتين: الآن، والممكن. ستظهر لك العدسة التي تخفي أكبر قيمة.`,
+     en:`Move each lens twice: now, and possible. The lens hiding the most value will stand out.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{advisor:{ar:'ابدأ أي علاقة بقراءة مجانية مختصرة فيها ثلاث فجوات حقيقية بالدليل. العطاء أولا يفتح أبوابا لا يفتحها أي عرض',en:'Open every relationship with a short free reading showing three real gaps with evidence. Giving first opens doors no pitch can'},
+     ops:{ar:'عدسة الآلة: اكتب ما يتوقف في شركتك إذا غاب المدير أسبوعا. كل سطر في القائمة تسرب ينتظر نظاما',en:'Machine lens: write down what stops if the manager is away for a week. Every line is a leak waiting for a system'},
+     marketing:{ar:'عدسة الصورة: ابحث عن شركتك كما يبحث عميل جديد، على الجوال، الساعة الحادية عشرة ليلا. ما تراه هو انطباعك الأول الحقيقي',en:'Image lens: search for your company the way a new customer would, on a phone, at eleven at night. What you see is your real first impression'},
+     investor:{ar:'الأصل المقوم بأقل من قيمته غالبا يعاني في عدسة واحدة فقط. اعثر عليها واشتر الفرق',en:'An undervalued asset usually suffers in one lens only. Find it and buy the gap'},
+     fund:{ar:'ابحث عن الشركات التي تحسنت أرقامها وما زالت صورتها قديمة. السوق يسعر الصورة قبل أن يسعر الأرقام',en:'Look for companies whose numbers improved while their image stayed old. Markets price the image before they price the numbers'}}},
+ {k:'act',t:{ar:'تمرين: قراءة في عشرين دقيقة',en:'Exercise: a twenty-minute reading'},
+  b:{ar:`اختر شركة تعرفها، عميلا أو منافسا أو شركتك أنت. خلال عشرين دقيقة:
+
+- اقرأ آخر عشرين تقييما لها، واكتب ثلاثة أبواب مغلقة تظهر خلفها.
+- افتح موقعها من الجوال، واكتب أول شيء يجعلك تغادر.
+- ابحث عن خبر أو نظام جديد في قطاعها هذا العام.
+
+اكتب النتيجة في ثلاثة أسطر، كل سطر فيه فجوة وعاقبتها بالأرقام إن أمكن. هذه الأسطر الثلاثة تساوي أكثر من أي عرض تقديمي، لأنها تتكلم عن صاحبها لا عنك.
+
+سؤال اليوم: ما الذي يتسرب في عملك الآن دون أن يكتب عنه أحد؟`,
+     en:`Pick a company you know: a client, a competitor, or your own. In twenty minutes:
+
+- Read its last twenty reviews and write down three closed doors behind them.
+- Open its website on a phone and note the first thing that makes you leave.
+- Find one piece of news or new regulation in its sector this year.
+
+Write the result in three lines, each with a gap and its consequence, in numbers if you can. Those three lines are worth more than any pitch deck, because they talk about the owner, not about you.
+
+Question of the day: what is leaking from your work right now without anyone writing about it?`}}
+ ]},
+
+{id:'paraiba',n:6,vein:2,color:'#19b3b8',ink:'#5fd4d2',
+ stone:{ar:'تورمالين البارايبا',en:'Paraíba tourmaline'},
+ title:{ar:'الهالة',en:'The aura'},
+ line:{ar:'كل مكان له هالة، وكل علامة لها رائحة. الناس لا يتذكرون ما قلت، يتذكرون ما شعروا به',en:'Every place has an aura, every brand has a scent. People do not remember what you said, they remember what they felt'},
+ fact:{ar:'اكتُشف تورمالين البارايبا في البرازيل أواخر الثمانينيات بعد سنوات من الحفر الصبور. توهجه الأزرق المخضر الذي يشبه النيون يأتي من آثار ضئيلة من النحاس داخله. مكون صغير جدا، يغير كل ما تراه العين',en:'Paraíba tourmaline was found in Brazil in the late 1980s after years of patient digging. Its neon blue-green glow comes from tiny traces of copper inside it. A very small ingredient that changes everything the eye sees'},
+ facets:[
+ {k:'idea',t:{ar:'نظرية الهالة',en:'The aura theory'},
+  b:{ar:`في كل متجر قطعة لا تُباع. أغلب التجار يخفونها أو يخفضون سعرها. نظرية الهالة تقول العكس: اجعلها نجمة المكان.
+
+خذ أقل عباية مبيعا في المتجر، وضعها في المكان الأبرز، واصنع لها حكاية، وأحطها برائحة واحدة تناسبها في الهواء من حولها لا على قماشها. فجأة تصبح القطعة التي يسأل عنها الجميع، وتصبح رائحة المتجر ذاكرة يعود إليها الزائر.
+
+الأبحاث في التسويق الحسي تقول شيئا مهما هنا: الرائحة تنجح حين تكون **متناسقة** مع المكان و**بسيطة**، وتفشل حين تكون معقدة أو غريبة عنه. الهالة ليست كثرة، بل انسجام.
+
+*فكرة العباية تجربة مقترحة لم تُقس نتائجها بعد*`,
+     en:`Every shop has a piece that does not sell. Most merchants hide it or discount it. The aura theory says the opposite: make it the star of the place.
+
+Take the least-selling abaya in the store, put it in the most prominent spot, give it a story, and surround it with one matching scent in the air around it, never on the fabric. Suddenly it becomes the piece everyone asks about, and the shop's scent becomes a memory the visitor returns to.
+
+Research in sensory marketing says something important here: scent works when it is **congruent** with the place and **simple**, and fails when it is complex or foreign to it. An aura is not abundance. It is harmony.
+
+*The abaya idea is a proposed pilot whose results have not yet been measured*`}},
+ {k:'frame',t:{ar:'عقل المستهلك: خمس طبقات',en:"The consumer's mind: five layers"},
+  b:{ar:`المستهلك لا يقرر مرة واحدة. يمر بخمس طبقات، وكل طبقة تبني على التي قبلها:
+
+1. **الانتباه**: ماذا يلفت نظره في ثانيتين؟ اللون، الحركة، الاسم، الوجه.
+2. **الإحساس**: ماذا يشعر قبل أن يفكر؟ الأمان، الفضول، الرغبة، النفور.
+3. **المعنى**: ماذا يقول هذا الشيء عنه هو؟ المكانة، الذوق، الانتماء.
+4. **المبرر**: ما الجملة المنطقية التي سيقولها لنفسه ولغيره ليبرر القرار؟
+5. **الذاكرة**: ماذا يبقى بعد أسبوع؟ غالبا لحظة واحدة، والطريقة التي انتهت بها التجربة.
+
+أغلب التسويق يعمل في الطبقة الرابعة فقط: يشرح ويبرر. والقرار في الحقيقة يُحسم في الثانية والثالثة.`,
+     en:`A consumer does not decide once. They pass through five layers, and each layer builds on the one before:
+
+1. **Attention**: what catches the eye in two seconds? Colour, motion, a name, a face.
+2. **Feeling**: what do they feel before they think? Safety, curiosity, desire, aversion.
+3. **Meaning**: what does this say about them? Status, taste, belonging.
+4. **Justification**: the logical sentence they will tell themselves and others to justify the choice.
+5. **Memory**: what remains after a week? Usually a single moment, and the way the experience ended.
+
+Most marketing works only on the fourth layer: it explains and justifies. In reality the decision is settled in the second and third.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{marketing:{ar:'أغلب من سيشترون منك ليسوا في السوق الآن. الأبحاث المعروفة بقاعدة خمسة وتسعين إلى خمسة تقول إن قلة صغيرة فقط من المشترين جاهزة للشراء في أي لحظة. ابن ذاكرة لدى الباقين قبل أن يحتاجوك',en:'Most people who will buy from you are not in the market now. Research known as the 95:5 rule says only a small minority of buyers are ready to buy at any moment. Build memory among the rest before they need you'},
+     sales:{ar:'نهاية الاجتماع أهم من بدايته. اختم كل لقاء بلحظة يتذكرها العميل: رقم، أو ملاحظة عنه هو، أو هدية صغيرة لها معنى',en:'The end of a meeting matters more than its start. Close every meeting with a moment the client will remember: a number, an observation about them, or a small gift with meaning'},
+     ops:{ar:'الهالة تُصنع في التشغيل لا في الإعلان: درجة حرارة المكان، وقت الانتظار، صوت الموظف على الهاتف. قس ثلاثة منها هذا الأسبوع',en:'An aura is made in operations, not advertising: the room temperature, the waiting time, the tone on the phone. Measure three of them this week'},
+     ceo:{ar:'اسأل نفسك: ما الرائحة التي تتركها شركتك في ذاكرة من تعامل معها؟ إذا لم تعرف فهي غالبا ليست ما تريد',en:'Ask yourself: what scent does your company leave in the memory of those who dealt with it? If you do not know, it is probably not the one you want'}}},
+ {k:'act',t:{ar:'تمرين: النجمة المنسية',en:'Exercise: the forgotten star'},
+  b:{ar:`ابحث في عملك عن «العباية النائمة»: منتج أو خدمة أو مساحة أو موظف لا يأخذ حقه.
+
+- اكتب لماذا لا يُرى: المكان، الاسم، الحكاية، التوقيت؟
+- صمم له طبقة واحدة جديدة فقط هذا الأسبوع: حكاية من ثلاثة أسطر، أو مكان أبرز، أو اسم جديد.
+- قس قبل وبعد: كم سؤالا عنه، وكم طلبا.
+
+الهالة لا تحتاج ميزانية كبيرة. تحتاج انتباها لما أهمله الجميع.
+
+سؤال اليوم: ما اللحظة الواحدة التي يتذكرها عملاؤك عنك، وهل اخترتها أنت أم حدثت صدفة؟`,
+     en:`Look in your work for the "sleeping abaya": a product, service, space or person not getting their due.
+
+- Write why it is unseen: location, name, story, timing?
+- Design one new layer for it this week only: a three-line story, a more prominent spot, or a new name.
+- Measure before and after: how many questions about it, how many orders.
+
+An aura does not need a big budget. It needs attention to what everyone else neglected.
+
+Question of the day: what single moment do your customers remember about you, and did you choose it or did it happen by chance?`}}
+ ]}
+);
+
+/* Vein 3 (التشغيل / Operations) */
+BOOK.ch.push(
+{id:'taaffeite',n:7,vein:3,color:'#9d6f9a',ink:'#c49ac1',
+ stone:{ar:'التافيت',en:'Taaffeite'},
+ title:{ar:'الكنز الذي في يدك',en:'The treasure already in your hands'},
+ line:{ar:'قبل أن تبحث عن مورد جديد، افتح الصندوق الذي تملكه. أغلب القيمة نائمة في أصول مدفوعة الثمن',en:'Before you look for a new resource, open the box you already own. Most value sleeps inside assets already paid for'},
+ fact:{ar:'في عام ألف وتسعمئة وخمسة وأربعين لاحظ الكونت ريتشارد تافي في دبلن حجرا مقطوعا في صندوق جواهري يُظن أنه سبينل، لكنه يعكس الضوء بطريقة مختلفة. تبين أنه معدن لم يعرفه العالم من قبل. الحجر كان مصقولا ومعروضا وفي يد الناس، ولم يره أحد على حقيقته',en:"In 1945 Count Richard Taaffe, in Dublin, noticed a cut stone in a jeweller's lot that was thought to be spinel but bent light differently. It turned out to be a mineral the world had never identified. The stone was already cut, displayed and in people's hands, and nobody had seen it for what it was"},
+ facets:[
+ {k:'idea',t:{ar:'صناعة القيمة من لا شيء',en:'Creating value from nothing'},
+  b:{ar:`«من لا شيء» لا تعني من الفراغ. تعني من الأشياء التي لا يراها أحد شيئا.
+
+مطعم يدفع إيجارا ورواتب طوال اليوم، ويمتلئ ثلاث ساعات فقط. الساعات الأخرى ليست فراغا، هي **أصل مدفوع الثمن لا يعمل**. نسميها قاعدة المئة ريال: كل ساعة ميتة دفعت ثمنها بالفعل، فأي شيء تكسبه منها ربح تقريبا. حولها إلى عروض ولاء، أو مساحة عمل للشركات، أو تجربة لجمهور جديد.
+
+مكتب فارغ نصف الأسبوع، قاعة اجتماعات لا تُستخدم، أرض بيضاء تنتظر التطوير، خبرة موظف لا يسأله أحد، قاعدة عملاء لم يُتصل بهم منذ سنة. كل واحد منها تافيت في صندوقك.`,
+     en:`"From nothing" does not mean from empty space. It means from things nobody sees as anything.
+
+A restaurant pays rent and salaries all day and fills up for three hours. The other hours are not empty. They are **a paid-for asset that is not working**. We call it the hundred-riyal rule: every dead hour is already paid for, so almost anything you earn from it is profit. Turn it into loyalty offers, a workspace for companies, or a trial for a new audience.
+
+An office empty half the week, a meeting room nobody books, white land waiting for development, an employee's expertise nobody asks about, a customer base nobody has called in a year. Each one is a taaffeite sitting in your box.`}},
+ {k:'frame',t:{ar:'قاعدة مرتين',en:'The rule of twice'},
+  b:{ar:`أي أصل يمكن أن يعمل مرتين. اسأل عن كل أصل تملكه أربعة أسئلة:
+
+1. **المساحة مرتين**: هل يمكن أن يستخدمها طرف ثان في الوقت الذي لا أستخدمها فيه؟ مكتب نهاري يصير عنوانا تجاريا، وقاعة تصير مكانا للفعاليات.
+2. **الوقت مرتين**: هل يمكن بيع الساعات الهادئة لجمهور مختلف؟ ساعات الصباح في الصالون لموظفات الشركات عبر صاحب العمل.
+3. **الحدث مرتين**: هل يمكن أن يعيش الحدث بعد انتهائه؟ معرض مادي يصير معرضا افتراضيا طوال السنة.
+4. **الأرض مرتين**: هل يمكن استخدام الأرض مؤقتا قبل تطويرها؟ أسواق موسمية أو ملاعب أو فعاليات بشكل قابل للإزالة.
+
+الشرط الوحيد: أن يكون الاستخدام الثاني نظاميا، وأن يربح منه صاحب الأصل والمستخدم والمجتمع معا.`,
+     en:`Any asset can work twice. Ask four questions about every asset you own:
+
+1. **Space twice**: can a second party use it while I am not? A daytime office becomes a business address, a hall becomes an event venue.
+2. **Time twice**: can quiet hours be sold to a different audience? Morning hours at a salon for company employees, paid through their employer.
+3. **Event twice**: can an event live on after it ends? A physical exhibition becomes a virtual one all year round.
+4. **Land twice**: can land be used temporarily before it is developed? Seasonal markets, courts or events in a removable form.
+
+The one condition: the second use must be lawful, and the asset owner, the user and the community must all profit from it.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{ops:{ar:'اعمل جردا للأصول النائمة: المساحات، الساعات، المعدات، البيانات. ضع بجانب كل واحد كلفته الشهرية التي تُدفع وهو لا يعمل',en:'Run an inventory of sleeping assets: spaces, hours, equipment, data. Next to each, write its monthly cost paid while idle'},
+     finance:{ar:'الأصل النائم ليس محايدا، هو مصروف بلا عائد. احسب عائد كل أصل على مساحته ووقته لا على قيمته الدفترية فقط',en:'An idle asset is not neutral. It is an expense with no return. Measure each asset’s return per space and per hour, not only on book value'},
+     investor:{ar:'أفضل الصفقات أحيانا ليست أصلا جديدا، بل تشغيل ثان لأصل قائم. ابحث عن مالك يدفع على أصل لا يعمل نصف الوقت',en:'Sometimes the best deal is not a new asset but a second operation on an existing one. Look for an owner paying for an asset idle half the time'},
+     individual:{ar:'مهاراتك أصل يعمل مرة واحدة في وظيفتك. أين يمكن أن تعمل مرة ثانية؟ في تعليم، أو استشارة، أو محتوى',en:'Your skills are an asset that works once, in your job. Where could they work a second time? In teaching, advising or content'},
+     sales:{ar:'قاعدة عملائك القدامى أرخص سوق لديك. اتصل بعشرة لم تكلمهم منذ سنة، واسأل فقط ماذا تغير عندهم',en:'Your past customers are your cheapest market. Call ten you have not spoken to in a year and simply ask what has changed for them'}}},
+ {k:'act',t:{ar:'تمرين: صندوق تافي',en:"Exercise: Taaffe's box"},
+  b:{ar:`اكتب عشرة أشياء تملكها أنت أو شركتك ولا تعمل بكامل طاقتها. لا تحكم عليها الآن، فقط اكتبها.
+
+بجانب كل واحد اكتب:
+- **كم يكلف** وهو نائم كل شهر.
+- **من غيرك** قد يدفع ليستخدمه.
+- **متى** يكون متاحا.
+
+اختر الأعلى كلفة والأوضح طلبا، وصمم له تجربة صغيرة لمدة أسبوعين. لا تبن شيئا جديدا. افتح الصندوق فقط.
+
+سؤال اليوم: ما الشيء الذي في يدك الآن، ويظنه الجميع حجرا عاديا؟`,
+     en:`Write ten things you or your company own that are not working at full capacity. Do not judge them yet. Just list them.
+
+Next to each, write:
+- **What it costs** while asleep every month.
+- **Who else** might pay to use it.
+- **When** it is available.
+
+Pick the costliest one with the clearest demand and design a two-week trial for it. Build nothing new. Just open the box.
+
+Question of the day: what is in your hands right now that everyone takes for an ordinary stone?`}}
+ ]},
+
+{id:'grandidierite',n:8,vein:3,color:'#3f8a88',ink:'#79b7b3',
+ stone:{ar:'الغرانديدييريت',en:'Grandidierite'},
+ title:{ar:'النظام الذي يعمل بدونك',en:'The system that runs without you'},
+ line:{ar:'الشركة التي تحتاج صاحبها في كل قرار ليست شركة. هي وظيفة متعبة باسم تجاري',en:'A company that needs its owner for every decision is not a company. It is an exhausting job with a trade name'},
+ fact:{ar:'وُصف الغرانديدييريت لأول مرة عام ألف وتسعمئة واثنين في مدغشقر، وسمي باسم المستكشف ألفريد غرانديدييه. يظهر بلون أزرق مخضر صاف حين يُنظر إليه من زاوية، وبلون آخر من زاوية ثانية. البلورة الشفافة منه نادرة جدا لأن بنيتها يجب أن تكون منتظمة تماما من الداخل',en:'Grandidierite was first described in 1902 in Madagascar and named after the explorer Alfred Grandidier. It shows a clear blue-green from one angle and another colour from another. Transparent crystals are extremely rare because the inner structure must be perfectly ordered'},
+ facets:[
+ {k:'idea',t:{ar:'الشفافية تأتي من الانتظام',en:'Clarity comes from order'},
+  b:{ar:`الحجر الشفاف نادر لأن داخله منتظم. والشركة الواضحة نادرة للسبب نفسه.
+
+حين يعمل كل شيء من رأس صاحبه، تكون الشركة معتمة: لا أحد يعرف لماذا اتُخذ القرار، ولا أحد يستطيع أن يكرره. وحين يُكتب كل شيء في نظام، تصبح شفافة: أي شخص جديد يفهم، وأي خطأ يُرى، وأي تحسين يُقاس.
+
+لكن انتبه: النظام ليس كثرة إجراءات. أغلب الإجراءات المكتوبة في الشركات تصف ما يفعله الموظف، لا ما يجب أن يحققه. **النظام الصحيح يبدأ من النتيجة**: ما الذي يجب أن يحدث للعميل، ومتى، وكيف نعرف أنه حدث؟ ثم نكتب أقل عدد من الخطوات يوصل إليه.`,
+     en:`A clear stone is rare because its inside is ordered. A clear company is rare for the same reason.
+
+When everything runs from the owner's head, the company is opaque: nobody knows why a decision was made, and nobody can repeat it. When everything is written into a system, it becomes transparent: any newcomer understands, any mistake is visible, any improvement is measurable.
+
+But careful: a system is not a pile of procedures. Most written procedures in companies describe what the employee does, not what must be achieved. **A real system starts from the result**: what must happen for the customer, when, and how do we know it happened? Then we write the fewest steps that get there.`}},
+ {k:'frame',t:{ar:'نظام التشغيل في سبع قطع',en:'The operating system in seven pieces'},
+  b:{ar:`في كُن نبني لكل قطاع نظام تشغيل كاملا. المكتب القانوني، الصالون، الجمعية الخيرية، مكتب تأجير السيارات، المكتب الهندسي. والقطع السبع نفسها تتكرر في كل نظام:
+
+1. **النتيجة**: جملة واحدة تصف ما يحصل عليه العميل.
+2. **الرحلة**: كل لحظة يمر بها العميل من أول سماع حتى العودة مرة أخرى.
+3. **الأدوار**: من يملك كل لحظة، ومن يستلم إذا غاب.
+4. **الأدوات**: ما يحتاجه الدور ليعمل بلا سؤال: نموذج، قائمة، شاشة، حاسبة.
+5. **المؤشرات**: ثلاثة أرقام فقط لكل دور، تُقرأ كل أسبوع.
+6. **الإيقاع**: متى يجتمع الفريق، ولماذا، وكم دقيقة.
+7. **التحسين**: أين نكتب ما توقعناه وما حدث فعلا، ونصحح على أساسه.
+
+نظام بلا القطعة السابعة يشيخ في سنة. ونظام فيها يتحسن كل أسبوع.`,
+     en:`At KON we build a full operating system for each sector: the law office, the salon, the charity, the car rental office, the engineering firm. The same seven pieces repeat in every one:
+
+1. **Result**: one sentence describing what the customer gets.
+2. **Journey**: every moment the customer passes through, from first hearing about you to coming back again.
+3. **Roles**: who owns each moment, and who takes over when they are away.
+4. **Tools**: what a role needs to work without asking: a form, a checklist, a screen, a calculator.
+5. **Metrics**: three numbers per role, read every week.
+6. **Rhythm**: when the team meets, why, and for how many minutes.
+7. **Improvement**: where we write what we predicted and what actually happened, and correct from it.
+
+A system without the seventh piece ages in a year. A system with it improves every week.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{ops:{ar:'اختر عملية واحدة تتكرر أكثر من عشرين مرة في الشهر، واكتب نتيجتها في جملة واحدة قبل أن تكتب خطواتها',en:'Pick one process that repeats more than twenty times a month, and write its result in one sentence before writing its steps'},
+     tech:{ar:'لا تبرمج إجراء سيئا. التقنية تضاعف ما تضعه فيها. نظف الرحلة على الورق أولا ثم أتمتها',en:'Do not automate a bad process. Technology multiplies whatever you feed it. Clean the journey on paper first, then automate it'},
+     ceo:{ar:'اختبار الغياب: لو غبت أسبوعين، ما القرارات الثلاثة التي ستتوقف؟ هذه أول ثلاث قطع في نظامك',en:'The absence test: if you were gone for two weeks, which three decisions would stop? Those are the first three pieces of your system'},
+     hr:{ar:'الوصف الوظيفي الجيد يصف النتيجة والمؤشرات الثلاثة، لا قائمة المهام. الموظف الذي يعرف نتيجته يبتكر طريقه',en:'A good job description states the result and the three metrics, not a task list. An employee who knows their result invents their own path'},
+     advisor:{ar:'أعط العميل نظاما لا تقريرا. التقرير يُقرأ مرة، والنظام يعمل كل يوم ويذكره بك',en:'Give clients a system, not a report. A report is read once. A system runs every day and reminds them of you'}}},
+ {k:'act',t:{ar:'تمرين: صفحة واحدة',en:'Exercise: one page'},
+  b:{ar:`اختر أهم عملية في عملك واكتبها في صفحة واحدة فقط بالقطع السبع:
+
+- النتيجة في سطر.
+- الرحلة في سبع لحظات كحد أقصى.
+- لكل لحظة مالك واحد.
+- أداة واحدة لكل لحظة.
+- ثلاثة مؤشرات.
+- موعد أسبوعي ثابت لمدة خمس عشرة دقيقة.
+- خانة «توقعنا وحدث» تملؤها كل أسبوع.
+
+إذا لم تتسع العملية في صفحة، فهي ليست عملية واحدة. قسمها.
+
+سؤال اليوم: ما القرار الذي تتخذه كل يوم بنفسك، ويمكن أن يتخذه نظام؟`,
+     en:`Pick the most important process in your work and write it on a single page using the seven pieces:
+
+- The result in one line.
+- The journey in seven moments at most.
+- One owner per moment.
+- One tool per moment.
+- Three metrics.
+- A fixed fifteen-minute weekly slot.
+- A "predicted vs happened" box filled in every week.
+
+If the process does not fit on one page, it is not one process. Split it.
+
+Question of the day: which decision do you make yourself every day that a system could make?`}}
+ ]},
+
+{id:'jadeite',n:9,vein:3,color:'#2e7d4f',ink:'#6dbb8a',
+ stone:{ar:'الجاديت',en:'Jadeite'},
+ title:{ar:'الفريق الذي لا ينكسر',en:'The team that does not break'},
+ line:{ar:'القوة ليست في صلابة كل فرد، بل في الطريقة التي تتشابك بها الأيدي',en:'Strength is not in how hard each individual is, but in how the hands interlock'},
+ fact:{ar:'الجاديت ليس أقسى الأحجار، فالألماس أقسى منه بكثير. لكنه من أكثرها مقاومة للكسر، لأن بلوراته الدقيقة متشابكة كالألياف. القساوة تقاوم الخدش، والمتانة تقاوم الكسر، وهما شيئان مختلفان',en:'Jadeite is not the hardest stone; diamond is far harder. But it is one of the most resistant to breaking, because its tiny crystals interlock like fibres. Hardness resists scratches, toughness resists fracture, and they are not the same thing'},
+ facets:[
+ {k:'idea',t:{ar:'المتانة لا القساوة',en:'Toughness, not hardness'},
+  b:{ar:`أغلب الشركات توظف بالقساوة: نجم في المبيعات، خبير لا يخطئ، مدير صارم. ثم تتفاجأ أن الفريق ينكسر عند أول ضغط حقيقي.
+
+الألماس قاس جدا، لكنه ينشق إذا ضُرب في الاتجاه الخطأ. والجاديت أقل قساوة، لكنه يتحمل الضربة لأن أجزاءه متشابكة. الفريق المتين مثله: أفراد عاديون أحيانا، لكن كل واحد يمسك بطرف الآخر، ويعرف متى يستلم منه.
+
+بيئة العمل الصحية ليست امتيازات ولا شعارات. هي ثلاثة أشياء: **أمان** أن تقول الخطأ دون أن تُعاقب، و**وضوح** أن تعرف ما المطلوب منك بالضبط، و**معنى** أن ترى أثر عملك على إنسان حقيقي.`,
+     en:`Most companies hire for hardness: a star in sales, an expert who never errs, a strict manager. Then they are surprised when the team breaks under the first real pressure.
+
+Diamond is extremely hard, yet it cleaves if struck in the wrong direction. Jadeite is less hard, but it absorbs the blow because its parts interlock. A tough team is the same: sometimes ordinary individuals, but each holds the other's edge and knows when to take over.
+
+A healthy workplace is not perks or slogans. It is three things: **safety** to name a mistake without punishment, **clarity** about exactly what is expected of you, and **meaning** in seeing your work's effect on a real person.`}},
+ {k:'frame',t:{ar:'عقلية الموظف: أربعة أسئلة صامتة',en:'The employee mindset: four silent questions'},
+  b:{ar:`كل موظف يسأل كل يوم أربعة أسئلة لا يقولها بصوت عال. إذا كانت الإجابة لا عن أي منها، يبدأ الانسحاب قبل الاستقالة بشهور:
+
+1. **هل أنا آمن هنا؟** هل أستطيع أن أخطئ وأتعلم، أم أن كل خطأ يُسجل علي؟
+2. **هل أعرف ما المطلوب؟** هل أعرف نتيجتي ومؤشراتي، أم أخمن ما يرضي المدير؟
+3. **هل أتقدم؟** هل أنا اليوم أفضل مما كنت قبل ستة أشهر، وهل يرى أحد ذلك؟
+4. **هل يهم ما أفعله؟** هل أرى أثر عملي على عميل أو زميل أو مجتمع؟
+
+المدير الجيد لا ينتظر الاستقالة ليعرف الإجابة. يسأل الأسئلة الأربعة بلغته الخاصة كل شهر، ويصلح أول إجابة سلبية قبل الثانية.`,
+     en:`Every employee asks four questions each day without saying them aloud. If the answer to any of them is no, withdrawal begins months before resignation:
+
+1. **Am I safe here?** Can I make a mistake and learn, or is every mistake held against me?
+2. **Do I know what is expected?** Do I know my result and my metrics, or am I guessing what pleases my manager?
+3. **Am I growing?** Am I better today than six months ago, and does anyone see it?
+4. **Does what I do matter?** Do I see the effect of my work on a customer, a colleague or the community?
+
+A good manager does not wait for a resignation to learn the answers. They ask the four questions in their own words every month and fix the first negative answer before the second arrives.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{hr:{ar:'حول الأسئلة الأربعة إلى استبيان شهري من أربعة بنود فقط، وانشر النتيجة للفريق كله مع ما ستغيره. الشفافية وحدها ترفع الثقة',en:'Turn the four questions into a four-item monthly pulse and share the result with the whole team along with what you will change. Transparency alone raises trust'},
+     ceo:{ar:'وزع الفريق على أزواج يمسك فيها كل واحد بعمل الآخر. الفريق الذي يعرف من يستلم عند الغياب لا ينكسر',en:'Pair your team so each person can hold the other’s work. A team that knows who takes over in an absence does not break'},
+     ops:{ar:'أول يوم للموظف الجديد يحدد سنته. صمم يوما أول فيه نتيجة صغيرة حقيقية يحققها قبل أن يغادر',en:'A new hire’s first day shapes their year. Design a first day in which they achieve one small, real result before they leave'},
+     sales:{ar:'فريق المبيعات المتين يتشارك المعلومات لا يحتكرها. كافئ من يساعد زميله على الإغلاق كما تكافئ من يغلق',en:'A tough sales team shares information instead of hoarding it. Reward the person who helps a colleague close as you reward the one who closes'},
+     talent:{ar:'اختر الفريق قبل الشركة. اسأل في المقابلة: من سيستلم عملي إذا مرضت، وكيف يعامل المدير أول خطأ؟',en:'Choose the team before the company. Ask in the interview: who takes over my work if I fall ill, and how does the manager treat a first mistake?'}}},
+ {k:'act',t:{ar:'تمرين: اختبار التشابك',en:'Exercise: the interlock test'},
+  b:{ar:`ارسم فريقك على ورقة: كل شخص دائرة. ثم ارسم خطا بين كل شخصين يستطيع أحدهما أن يستلم عمل الآخر يوما كاملا دون مشكلة.
+
+- الدائرة بلا خطوط **نقطة كسر**: إذا غاب هذا الشخص توقف شيء.
+- الدائرة بخطوط كثيرة **نقطة متانة**: كافئها وتعلم منها.
+
+اختر نقطة كسر واحدة هذا الشهر، واصنع لها خطين جديدين بالتدريب المتبادل.
+
+سؤال اليوم: ما الخطأ الذي يخاف فريقك أن يخبرك به الآن؟`,
+     en:`Draw your team on paper: each person a circle. Then draw a line between any two people where one could take over the other’s work for a full day without trouble.
+
+- A circle with no lines is **a breaking point**: if this person is away, something stops.
+- A circle with many lines is **a point of toughness**: reward it and learn from it.
+
+Pick one breaking point this month and give it two new lines through cross-training.
+
+Question of the day: what mistake is your team afraid to tell you about right now?`}}
+ ]}
+);
+
+/* شيفرة كُن · human chapters (part 2): fail, storm, nobody wins alone */
+BOOK.ch.push(
+{id:'pearl',n:1,vein:1,color:'#d8cfc0',ink:'#8f8573',
+ stone:{ar:'اللؤلؤ الطبيعي',en:'Natural pearl'},
+ title:{ar:'كُن فاشلا',en:'Dare to fail'},
+ line:{ar:'لكي تفشل، لا بد أنك فعلت شيئا. الفشل دليل على أنك تحركت',en:'To fail, you must have done something. Failure is proof that you moved'},
+ fact:{ar:'يبدأ اللؤلؤ الطبيعي بشيء مزعج: جسم غريب يدخل المحارة ويؤلمها. لا تطرده، بل تغلفه بطبقات رقيقة من الصدف طبقة بعد طبقة لسنوات، حتى يصير الألم أثمن ما فيها. وكان الخليج العربي لقرون من أشهر مغاصات اللؤلؤ في العالم',en:'A natural pearl begins with something that hurts: a foreign body enters the oyster. The oyster does not expel it. It coats it in thin layers of nacre, one after another, for years, until the hurt becomes the most precious thing it holds. For centuries the Arabian Gulf was among the most famous pearl grounds in the world'},
+ facets:[
+ {k:'idea',t:{ar:'من علمك أن الفشل عيب؟',en:'Who taught you that failing is shameful?'},
+  b:{ar:`أعرف، العنوان يبدو متناقضا. كيف يدعوك من يؤمن بك إلى أن تكون فاشلا؟ لكن توقف لحظة، واسأل نفسك بهدوء: **من علمك أن الفشل عيب؟**
+
+علمونا منذ الصغر أن الفاشل سيئ، وأن الخطأ يستحق العقاب. الورقة المصححة بالأحمر، ونظرة الأهل، وضحكة الزملاء. فتعلمنا الدرس الخطأ: أن ننجو من العقاب بأي طريقة. وأسهل طريقة للنجاة ألا نحاول أصلا.
+
+ومن هنا يبدأ القيد الخفي. نخاف أن نجرب، ونخاف أن نفعل ما نحب، ونخاف أن نبدأ. وكل هذا يحدث في أعماقنا دون أن ننتبه. نسميه حذرا، أو واقعية، أو «الوقت غير مناسب». وهو في الحقيقة خوف قديم من ورقة حمراء.`,
+     en:`I know. The title sounds like a contradiction. How can someone who believes in you ask you to be a failure? But stop for a moment and ask yourself, quietly: **who taught you that failing is shameful?**
+
+From childhood we were taught that a failure is a bad person and a mistake deserves punishment. The paper marked in red, the look from our parents, the laugh from classmates. So we learned the wrong lesson: escape punishment by any means. And the easiest escape is never to try at all.
+
+That is where the hidden chain begins. We are afraid to try, afraid to do what we love, afraid to start. And all of it happens deep inside, without us noticing. We call it caution, or realism, or "the timing is wrong". In truth it is an old fear of a red-marked paper.`}},
+ {k:'frame',t:{ar:'علم الخوف من الخسارة',en:'The science of fearing loss'},
+  b:{ar:`يقول علم النفس إن ألم الخسارة عندنا يعادل تقريبا ضعف لذة مكسب مساو لها. هذا ما وجده كانمان وتفيرسكي في أبحاثهم، ولهذا نؤجل، ونقنع أنفسنا أن الانتظار أذكى.
+
+لكن انظر إلى ما لا يحسبه العقل الخائف: **كلفة عدم المحاولة**. هي خسارة أيضا، لكنها صامتة. لا تأتي في يوم واحد، بل تتراكم: فرصة لم تُطلب، فكرة لم تُختبر، سنة مرت في نفس المكان.
+
+اقلب الصورة. كل محاولة لم تنجح تضيق المسافة بينك وبين هدفك، لأنها تخبرك بطريق لا يوصل. والذي لم يفشل قط ما زال واقفا في مكانه. مثل اللؤلؤة: الشيء الذي آلمك، إذا غلفته بالتعلم طبقة بعد طبقة، يصير أثمن ما تملك.
+
+في الشركات الأمر نفسه. الفريق الذي يُعاقب على كل تجربة فاشلة يتوقف عن التجربة، ثم يتوقف عن الابتكار، ثم يتوقف عن النمو. الفشل الصغير السريع الرخيص هو أرخص بحث وتطوير في العالم.`,
+     en:`Psychology tells us a loss hurts roughly twice as much as an equal gain pleases. That is what Kahneman and Tversky found, and it is why we postpone and convince ourselves that waiting is smarter.
+
+But look at what the frightened mind does not count: **the cost of not trying**. It is a loss too, only a silent one. It does not arrive in one day. It accumulates: an opportunity never asked for, an idea never tested, a year spent in the same place.
+
+Turn the picture over. Every attempt that did not work narrows the distance to your goal, because it tells you which road does not lead there. Whoever has never failed is still standing where they started. Like a pearl: the thing that hurt you, wrapped in learning layer after layer, becomes the most precious thing you own.
+
+Companies are no different. A team punished for every failed experiment stops experimenting, then stops innovating, then stops growing. Small, fast, cheap failure is the cheapest research and development in the world.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{ceo:{ar:'خصص ميزانية صغيرة اسمها «ميزانية الفشل» لتجارب يُتوقع أن يفشل أغلبها. ما تقيسه هو سرعة التعلم لا نسبة النجاح',en:'Set a small "failure budget" for experiments most of which are expected to fail. Measure the speed of learning, not the success rate'},
+     hr:{ar:'اسأل في التقييم السنوي: ما التجربة التي فشلت فيها هذا العام، وماذا تعلمت؟ من لا يملك إجابة لم يحاول بما يكفي',en:'Ask in every annual review: which experiment failed for you this year, and what did you learn? Whoever has no answer has not tried enough'},
+     sales:{ar:'كل «لا» تسمعها معلومة عن الطريق. سجل سبب كل رفض في سطر، وبعد عشرين رفضا ستعرف ما يجب تغييره',en:'Every "no" is information about the road. Log the reason for each refusal in one line, and after twenty you will know what to change'},
+     tech:{ar:'أطلق النسخة الناقصة لعشرة مستخدمين قبل أن تكمل النسخة الكاملة لألف. الخطأ الذي يكتشفه عشرة أرخص بمئة مرة',en:'Ship the imperfect version to ten users before you finish the complete one for a thousand. A mistake ten people find is a hundred times cheaper'},
+     individual:{ar:'الخوف من رأي الناس هو الورقة الحمراء نفسها وقد كبرت. أغلب الناس مشغولون بأنفسهم أكثر مما تظن',en:'Fear of what people think is the same red-marked paper, grown up. Most people are far busier with themselves than you imagine'},
+     vc:{ar:'اسأل المؤسس عن أكبر فشل له وماذا غير بعده. من يحكي فشله بوضوح يملك أهم مهارة في الشركات الناشئة',en:'Ask a founder about their biggest failure and what changed after it. One who tells it clearly holds the most important skill in startups'}}},
+ {k:'act',t:{ar:'تمرين: ثلاث لؤلؤات',en:'Exercise: three pearls'},
+  b:{ar:`- اكتب ثلاث مرات فشلت فيها.
+- بجانب كل واحدة: ماذا تعلمت؟ وما الذي صرت تفعله بشكل مختلف؟
+- ثم اسأل نفسك: ما المحاولة التي أؤجلها الآن خوفا من النتيجة؟
+- ابدأها هذا الأسبوع، بنسخة صغيرة وناقصة.
+
+ستلاحظ أن كل فشل كتبته صار طبقة، وأن الطبقات الثلاث معا تقول عنك شيئا لا يقوله أي نجاح: أنك تتحرك.
+
+كُن فاشلا اليوم، لتصل غدا إلى ما لم يتوقعه أحد.`,
+     en:`- Write down three times you failed.
+- Next to each: what did you learn, and what do you now do differently?
+- Then ask yourself: which attempt am I putting off right now for fear of the result?
+- Start it this week, in a small, imperfect version.
+
+You will notice each failure you wrote has become a layer, and that the three layers together say something about you no success can: that you move.
+
+Fail today, and reach tomorrow what nobody expected.`}}
+ ]},
+
+{id:'moldavite',n:3,vein:1,color:'#4f6b2a',ink:'#93b25a',
+ stone:{ar:'المولدافيت',en:'Moldavite'},
+ title:{ar:'العاصفة',en:'The storm'},
+ line:{ar:'بين العاطفة والمنطق معركة لا تنتهي. والقرار الجيد يولد حين تهدأ العاصفة وتسمع الصوتين معا',en:'Emotion and logic fight a battle that never ends. A good decision is born when the storm calms and you can hear both voices'},
+ fact:{ar:'المولدافيت زجاج طبيعي أخضر تكون قبل نحو خمسة عشر مليون سنة حين ضرب نيزك أرض أوروبا الوسطى. حرارة الاصطدام صهرت الصخور وقذفتها في الهواء، ثم بردت وسقطت أحجارا شفافة. من أعنف لحظة خرج شيء هادئ وصاف',en:'Moldavite is a green natural glass formed around fifteen million years ago when a meteorite struck central Europe. The heat of impact melted rock and flung it into the air, where it cooled and fell as translucent stones. Out of the most violent moment came something calm and clear'},
+ facets:[
+ {k:'idea',t:{ar:'الصوتان',en:'The two voices'},
+  b:{ar:`في داخل كل إنسان صوتان. صوت سريع يشعر ويحكم في جزء من الثانية، وصوت بطيء يحسب ويقارن ويتعب. علماء النفس يسمونهما أحيانا النظام السريع والنظام البطيء، ونحن نسميهما العاطفة والمنطق.
+
+المشكلة ليست في أحدهما. المشكلة أن أغلب الناس يسمعون صوتا واحدا فقط في كل قرار. من يقرر بالعاطفة وحدها يندم بسرعة، ومن يقرر بالمنطق وحده يتأخر حتى تضيع الفرصة، أو يختار ما يبدو صحيحا على الورق ولا يستطيع أن يعيش معه.
+
+القرار الجيد لا يأتي من إسكات أحد الصوتين. يأتي من انتظار هدوء العاصفة حتى يتكلم كل صوت بوضوح، ثم يتفقان. العاطفة تخبرك **ماذا تريد**، والمنطق يخبرك **كيف تصل**. وتحتاج الاثنين.`,
+     en:`Inside every person there are two voices. A fast one that feels and judges in a fraction of a second, and a slow one that calculates, compares and tires. Psychologists sometimes call them the fast and slow systems. We call them emotion and logic.
+
+Neither is the problem. The problem is that most people hear only one voice in each decision. Decide by emotion alone and regret comes quickly. Decide by logic alone and you arrive late, after the opportunity is gone, or you choose what looks right on paper and cannot live with it.
+
+A good decision does not come from silencing one voice. It comes from waiting for the storm to calm until each voice speaks clearly, and then letting them agree. Emotion tells you **what you want**. Logic tells you **how to get there**. You need both.`}},
+ {k:'frame',t:{ar:'أربع مراحل لتهدئة العاصفة',en:'Four stages to calm the storm'},
+  b:{ar:`حين تشعر أن قرارا يضغط عليك، امش في هذه المراحل الأربع بالترتيب:
+
+1. **سم العاصفة**: اكتب ما تشعر به بكلمة واحدة. خوف، غضب، حماس، غيرة. تسمية الشعور تخفف حدته، وهذا ما تقوله أبحاث كثيرة في علم النفس العصبي.
+2. **اسأل العاطفة ماذا تحمي**: كل شعور قوي يحرس شيئا. الغضب يحرس كرامة، والخوف يحرس أمانا، والحماس يحرس حلما. ما الذي يحرسه شعورك الآن؟
+3. **أعط المنطق ورقة**: اكتب الخيارات، وكلفة كل خيار، وما يحدث بعد سنة في كل حالة. المنطق يعمل أفضل على الورق لا في الرأس.
+4. **انتظر نوما واحدا**: القرارات الكبيرة التي تؤجلها ليلة واحدة تتغير في أغلب الأحيان. ما يبقى صحيحا في الصباح، غالبا صحيح.
+
+العاصفة لا تعني أنك ضعيف. تعني أن الأمر مهم لك. احترمها، ولا تدعها تقود.`,
+     en:`When a decision presses on you, walk through these four stages in order:
+
+1. **Name the storm**: write what you feel in one word. Fear, anger, excitement, envy. Naming a feeling softens it, as much research in affective neuroscience suggests.
+2. **Ask what the emotion protects**: every strong feeling guards something. Anger guards dignity, fear guards safety, excitement guards a dream. What is your feeling guarding right now?
+3. **Give logic a sheet of paper**: write the options, the cost of each, and what happens a year from now in each case. Logic works better on paper than in your head.
+4. **Wait one night**: big decisions postponed by a single night change more often than not. What still looks right in the morning usually is.
+
+A storm does not mean you are weak. It means the matter is important to you. Respect it, and do not let it drive.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{sales:{ar:'العميل يشتري بالعاطفة ويبرر بالمنطق. أعطه الشعور أولا، ثم أعطه الجملة المنطقية التي سيقولها لمديره',en:'Clients buy with emotion and justify with logic. Give them the feeling first, then hand them the logical sentence they will tell their manager'},
+     fund:{ar:'أخطر لحظة في السوق هي حين يتكلم صوت واحد عند الجميع: الخوف أو الطمع. القاعدة المكتوبة مسبقا هي منطقك حين تعلو العاصفة',en:'The most dangerous moment in a market is when one voice speaks in everyone: fear or greed. A rule written in advance is your logic when the storm is loud'},
+     investor:{ar:'لا توقع في نفس يوم الحماس. اكتب لماذا تريد الصفقة، ثم اقرأه بعد يومين. إذا بقي السبب، فالصفقة تستحق النظر',en:'Never sign on the day of excitement. Write why you want the deal and read it two days later. If the reason survives, the deal deserves a look'},
+     hr:{ar:'في الخلافات بين الموظفين لا تبدأ بالحكم. اسأل كل طرف ماذا يحمي شعوره. أغلب الخلافات تنتهي حين يُرى ما تحت الغضب',en:'In conflicts between staff do not start with judgment. Ask each side what their feeling protects. Most conflicts end once what sits under the anger is seen'},
+     ceo:{ar:'اجعل لقرارات الشركة الكبرى قاعدة النوم الواحد. لا قرار يتجاوز حجما معينا يُعتمد في نفس الاجتماع الذي طُرح فيه',en:'Give your company a one-night rule for big decisions: nothing above a set size is approved in the same meeting it was raised'},
+     marketing:{ar:'الإعلان الذي يخاطب المنطق وحده يُفهم ويُنسى. والذي يخاطب العاطفة وحدها يُحب ولا يُشترى. اجمع شعورا واحدا وسببا واحدا',en:'An ad that speaks only to logic is understood and forgotten. One that speaks only to emotion is liked and not bought. Pair one feeling with one reason'}}},
+ {k:'act',t:{ar:'تمرين: ورقة العاصفة',en:'Exercise: the storm sheet'},
+  b:{ar:`اختر قرارا مؤجلا تفكر فيه منذ مدة. خذ ورقة وقسمها نصفين:
+
+**نصف العاطفة**: ماذا أشعر؟ ماذا يحرس هذا الشعور؟ ماذا أريد فعلا لو لم يكن هناك خوف؟
+
+**نصف المنطق**: ما الخيارات؟ ما كلفة كل خيار؟ ماذا يحدث بعد سنة؟ ما أسوأ نتيجة وهل أتحملها؟
+
+ثم اكتب في الأسفل جملة واحدة يتفق عليها النصفان. هذه الجملة هي قرارك. نم عليها ليلة، واقرأها في الصباح.
+
+سؤال اليوم: ما القرار الذي يقوده عندك صوت واحد فقط الآن؟`,
+     en:`Pick a decision you have been postponing. Take a sheet and split it in two:
+
+**The emotion half**: what do I feel? What does this feeling guard? What do I actually want if there were no fear?
+
+**The logic half**: what are the options? What does each cost? What happens a year from now? What is the worst outcome, and can I carry it?
+
+Then write one sentence at the bottom that both halves agree on. That sentence is your decision. Sleep on it one night and read it in the morning.
+
+Question of the day: which decision in your life is being driven by only one voice right now?`}}
+ ]},
+
+{id:'blackopal',n:5,vein:1,color:'#1c2340',ink:'#5aa0c8',
+ stone:{ar:'الأوبال الأسود',en:'Black opal'},
+ title:{ar:'لا أحد يربح وحده',en:'Nobody wins alone'},
+ line:{ar:'صفقة يربح فيها طرف واحد، يخسر فيها الجميع لاحقا. إما أن نربح معا، أو لا نبدأ',en:'A deal where one side wins is a deal where everyone loses later. We win together, or we do not begin'},
+ fact:{ar:'يُستخرج أغلب الأوبال الأسود من لايتننغ ريدج في أستراليا. ألوانه التي تتحرك مع كل زاوية لا تأتي من صبغة، بل من ملايين الكرات الدقيقة من السيليكا المرتبة بانتظام، تكسر الضوء معا. كل كرة وحدها شفافة لا لون لها. اللون يولد من ترتيبها معا',en:"Most black opal comes from Lightning Ridge in Australia. Its colours, shifting with every angle, come from no pigment at all but from millions of tiny silica spheres arranged in order, diffracting light together. Each sphere alone is clear and colourless. The colour is born from their arrangement"},
+ facets:[
+ {k:'idea',t:{ar:'كُن تشبك',en:'KON plugs'},
+  b:{ar:`كرة السيليكا وحدها لا لون لها. ملايين منها مرتبة معا تصنع أجمل ألوان الأرض. وهذه هي فكرة كُن من أولها: **القيمة تولد من الشبك**.
+
+فرصة بلا مال تبقى فكرة. ومال بلا فرصة يبقى رقما في حساب. وموهبة بلا منصة تبقى مدفونة. وعلامة تجارية بلا توقيت تبقى صامتة. لكن حين تشبك الفرصة بالمال، والمال بالناس، والناس بالعلامة، والعلامة بالتوقيت والتموضع الصحيح، يظهر شيء لم يكن موجودا في أي منها وحده.
+
+لهذا لا نسأل في كُن فقط «ماذا نبيع؟». نسأل «ماذا يمكن أن يُشبك هنا ولم يشبكه أحد؟». مطور عنده وحدات لا تباع، ومستثمر يبحث عن عائد ثابت، وجهة تحتاج سكنا لموظفيها. ثلاثة أطراف كل منها يملك نصف الحل، ولا يعرف أحدهم الآخر.`,
+     en:`A silica sphere alone has no colour. Millions of them arranged together make some of the most beautiful colours on Earth. That is KON's idea from the very beginning: **value is born from plugging things together**.
+
+An opportunity without money stays an idea. Money without an opportunity stays a number in an account. Talent without a platform stays buried. A brand without timing stays silent. But when you plug opportunity into money, money into people, people into a brand, and the brand into the right timing and positioning, something appears that existed in none of them alone.
+
+That is why at KON we do not only ask "what do we sell?" We ask "what could be plugged together here that nobody has connected?" A developer holding units that will not sell, an investor looking for steady returns, an organisation that needs housing for its staff. Three parties, each holding half the solution, none of them aware of the others.`}},
+ {k:'frame',t:{ar:'معيار الأطراف الستة',en:'The six-party standard'},
+  b:{ar:`أي صفقة أو فكرة أو شراكة في كُن يجب أن يربح فيها ستة أطراف، كل طرف بالأرقام لا بالكلام:
+
+1. **المستثمر**: عائد واضح بأقل مخاطرة ممكنة.
+2. **المالك أو المطور**: أصل يعمل، وقيمة ترتفع.
+3. **المستخدم النهائي**: حياة أسهل أو أجمل أو أرخص.
+4. **العميل المؤسسي**: مشكلة تُحل، وكلفة تنخفض.
+5. **المجتمع والدولة**: وظائف، وامتثال، وأثر يبقى.
+6. **كُن**: عائد عادل، وسمعة، وعلاقة تتجدد.
+
+إذا خسر طرف واحد، فالصفقة ليست صفقة بعد. هي ديْن مؤجل سيدفعه الجميع. أعد تصميمها حتى يربح الستة، أو اتركها.
+
+وهذا ليس كرما. هذا ذكاء طويل المدى: الطرف الذي خسر معك مرة لن يعود، وسيخبر غيره.`,
+     en:`Every deal, idea or partnership at KON must make six parties win, each in numbers, not words:
+
+1. **The investor**: a clear return at the lowest possible risk.
+2. **The owner or developer**: an asset that works and value that rises.
+3. **The end user**: a life made easier, better or cheaper.
+4. **The institutional client**: a problem solved and a cost lowered.
+5. **Community and state**: jobs, compliance and a lasting effect.
+6. **KON**: a fair return, reputation and a relationship that renews.
+
+If a single party loses, the deal is not a deal yet. It is a deferred debt that everyone will pay. Redesign it until all six win, or walk away.
+
+This is not generosity. It is long-term intelligence: a party that lost with you once will not return, and will tell others.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{advisor:{ar:'في كل مشروع ارسم الأطراف الستة واكتب ماذا يربح كل طرف برقم. الطرف الذي لا تجد له رقما هو أول مكان ستفشل منه الصفقة',en:'For every project, draw the six parties and write what each wins, as a number. The party you cannot find a number for is where the deal will fail first'},
+     investor:{ar:'أفضل الفرص مخفية بين طرفين لا يعرف أحدهما الآخر. ابحث عن الشبك المفقود قبل أن تبحث عن الأصل',en:'The best opportunities hide between two parties who do not know each other. Look for the missing plug before you look for the asset'},
+     marketing:{ar:'الشراكة مع علامة لها نفس جمهورك ولا تنافسك أرخص من أي إعلان. من الطرف الثالث الذي يخدم عملاءك قبلك أو بعدك؟',en:'A partnership with a brand that shares your audience without competing is cheaper than any ad. Who is the third party serving your customers just before or after you?'},
+     talent:{ar:'لا تقبل عرضا يربح فيه صاحب العمل وحده. ولا تطلب عرضا تربح فيه أنت وحدك. العلاقة العادلة هي الوحيدة التي تكبر',en:'Do not accept an offer where only the employer wins. Do not demand one where only you win. A fair relationship is the only kind that grows'},
+     ceo:{ar:'اطلب من فريقك كل ربع ثلاث «شبكات» جديدة: طرفان في محيطكم يستفيدان من بعضهما ولم يلتقيا بعد',en:'Ask your team each quarter for three new plugs: two parties in your circle who would benefit from each other and have not met yet'}}},
+ {k:'act',t:{ar:'تمرين: خريطة الشبك',en:'Exercise: the plug map'},
+  b:{ar:`ارسم ست دوائر: فرصة، مال، ناس، علامة، توقيت، تموضع.
+
+- في كل دائرة اكتب ما تملكه أنت أو تعرفه أو تستطيع الوصول إليه.
+- ثم ابحث عن دائرتين بينهما فراغ: شيء عندك يحتاجه طرف تعرفه، ولم تربط بينهما بعد.
+- اكتب جملة واحدة تشرح لماذا يربح كل طرف من الشبك.
+
+ابدأ بشبك واحد هذا الأسبوع. اتصال واحد، أو تعارف واحد، أو اجتماع واحد. لا تطلب لنفسك شيئا فيه. ما يعود إليك من الشبك الجيد أكبر دائما مما تطلبه.
+
+سؤال اليوم: من شخصان في حياتك سيكسب كل منهما من معرفة الآخر، ولم يلتقيا بعد؟`,
+     en:`Draw six circles: opportunity, money, people, brand, timing, positioning.
+
+- In each, write what you own, know or can reach.
+- Then look for two circles with a gap between them: something you have that someone you know needs, not yet connected.
+- Write one sentence explaining why each side wins from the plug.
+
+Start with one plug this week. One call, one introduction, one meeting. Ask nothing for yourself in it. What returns to you from a good plug is always larger than what you would have asked.
+
+Question of the day: which two people in your life would each gain from knowing the other, and have not met yet?`}}
+ ]}
+);
+
+/* شيفرة كُن · Money vein */
+BOOK.ch.push(
+{id:'rhodium',n:13,vein:4,color:'#8d9399',ink:'#c3c8cc',
+ stone:{ar:'الروديوم',en:'Rhodium'},
+ title:{ar:'المال الذي يحرك ولا يُستهلك',en:'Money that moves things without being used up'},
+ line:{ar:'المال مثل المحفز: لا يُقاس بكميته، بل بما يحركه. والوقت أغلى منه',en:'Money is like a catalyst: measured not by how much there is, but by what it sets in motion. And time is worth more'},
+ fact:{ar:'الروديوم من أندر المعادن الثمينة في القشرة الأرضية، وغالبا ما يكون أغلاها سعرا. أهم استخداماته في المحولات الحفازة للسيارات، حيث يسرع تفاعلات تحول الغازات الضارة إلى غازات أقل ضررا دون أن يُستهلك هو نفسه',en:"Rhodium is among the rarest precious metals in Earth's crust and often the most expensive. Its main use is in cars' catalytic converters, where it speeds up reactions that turn harmful gases into less harmful ones without being consumed itself"},
+ facets:[
+ {k:'idea',t:{ar:'ثلاث سرعات للمال',en:'Three speeds of money'},
+  b:{ar:`المال لا يعمل بسرعة واحدة. من يخلط بين السرعات يخسر حتى لو كانت أرقامه جيدة:
+
+- **السريع**: صفقة تدخل وتخرج في أسابيع. عائد صغير متكرر، ومخاطرة محدودة لأن المدة قصيرة. يغذي السيولة.
+- **المتوسط**: مشروع يأخذ أشهرا إلى سنة أو سنتين. يبني دخلا ثابتا ويحتاج تشغيلا جيدا.
+- **الطويل**: أصل أو علامة أو منظومة تكبر لسنوات. لا يُقاس بعائد الشهر بل بقيمته بعد خمس سنوات.
+
+الشركات التي تعيش طويلا توزع مالها على السرعات الثلاث معا. السريع يدفع الرواتب اليوم، والمتوسط يبني الاستقرار، والطويل يبني الثروة. والقاعدة التي تربطها: **العجلة تدور، والمال يصنع المال**، لكن بشرط أن يتحرك. المال الواقف يخسر قيمته كل يوم بصمت.`,
+     en:`Money does not run at one speed. Whoever confuses the speeds loses even with good numbers:
+
+- **Fast**: a deal in and out within weeks. A small, repeated return with limited risk because the period is short. It feeds liquidity.
+- **Medium**: a project of months to a year or two. It builds steady income and needs good operations.
+- **Long**: an asset, brand or ecosystem that grows for years. Measured not by this month's return but by its value five years out.
+
+Companies that last spread their money across all three speeds at once. Fast pays salaries today, medium builds stability, long builds wealth. And the rule that ties them: **the wheel keeps turning and money makes money**, on one condition: that it moves. Standing money loses value every day, silently.`}},
+ {k:'frame',t:{ar:'الدفع حسب القيمة',en:'Pay by the value'},
+  b:{ar:`أغلب الشركات تسعر بالساعة أو بالكلفة. كلاهما يربط السعر بما تبذله أنت، لا بما يحصل عليه العميل. وفي كُن نعمل بطريقة مختلفة: **العميل يحدد المبلغ بعد أن يرى القيمة**.
+
+نقدم الدراسة أو الخطة أو القراءة أولا. يراها العميل، ويرى ما تكشفه وما توفره وما تفتحه. ثم يحدد هو ما تستحقه. وفي أعمال التنفيذ يحدد النسبة. هذه ليست مخاطرة كما تبدو، لأنها تقوم على ثلاثة شروط:
+
+1. **معايير القبول**: لا نعمل مع كل أحد. نختار من يقدر القيمة ويملك القرار.
+2. **وضوح النتيجة**: كل عمل يبدأ بنتيجة مكتوبة يمكن قياسها.
+3. **حماية الكلفة**: تكاليف الأطراف الأخرى تُدفع كما هي، والحسابات والأدوات تكون باسم العميل.
+
+النتيجة الأعمق نفسية: حين يحدد العميل السعر، يصبح شريكا في القيمة لا خصما في التفاوض.`,
+     en:`Most firms price by the hour or by cost. Both tie the price to what you spend, not to what the client receives. At KON we work differently: **the client sets the amount after seeing the value**.
+
+We deliver the study, plan or reading first. The client sees it, sees what it reveals, saves and opens. Then they decide what it is worth. For execution work they set the percentage. This is less risky than it sounds, because it rests on three conditions:
+
+1. **Acceptance criteria**: we do not work with everyone. We choose those who value value and hold the decision.
+2. **A clear result**: every piece of work starts from a written, measurable result.
+3. **Cost protection**: third-party costs are paid at cost, and accounts and tools sit in the client's name.
+
+The deeper effect is psychological: when the client sets the price, they become a partner in the value, not an opponent in a negotiation.`}},
+ {k:'tool',tool:'cow',t:{ar:'أداة: كلفة الانتظار',en:'Tool: the cost of waiting'},
+  b:{ar:`كم يكلف تأجيل القرار؟ أدخل ما يضيع كل شهر، وعدد أشهر التأجيل.`,
+     en:`What does postponing a decision cost? Enter what slips away each month and how many months of delay.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{finance:{ar:'صنف كل التزام مالي في الشركة بسرعته: سريع، متوسط، طويل. إذا كان أغلب المال في سرعة واحدة فالشركة معرضة مهما كانت أرباحها',en:'Classify every financial commitment by speed: fast, medium, long. If most money sits in one speed, the company is exposed whatever its profits'},
+     ceo:{ar:'احسب كلفة الانتظار لكل قرار مؤجل على طاولتك. الرقم وحده يحسم نصف القرارات',en:'Calculate the cost of waiting for every postponed decision on your desk. The number alone settles half of them'},
+     advisor:{ar:'جرب أن تقدم أول قراءة لعميل جديد قبل أي حديث عن السعر. ستتغير طريقة التفاوض كلها',en:'Try delivering the first reading to a new client before any talk of price. The whole negotiation changes'},
+     individual:{ar:'وقتك هو المال الوحيد الذي لا يعود. احسب كم ساعة في الأسبوع تبيعها بأقل من قيمتها، وابدأ برفع واحدة',en:'Your time is the only money that never comes back. Count the hours a week you sell below their value and start by raising one'},
+     fund:{ar:'المحفظة المتوازنة توزع الزمن كما توزع الأصول. اسأل عن كل مركز: متى يتحرك هذا المال مرة أخرى؟',en:'A balanced portfolio spreads time as it spreads assets. Ask of every position: when does this money move again?'}}},
+ {k:'act',t:{ar:'تمرين: خريطة السرعات',en:'Exercise: the speed map'},
+  b:{ar:`اكتب كل مصادر دخلك أو دخل شركتك في ثلاثة أعمدة: سريع، متوسط، طويل.
+
+- أي عمود فارغ؟ هذا أول مكان تبني فيه.
+- أي عمود يحمل أكثر من نصف المال؟ هذا أول مكان تحميه.
+- ما المال الواقف الآن بلا حركة؟ اكتب أين يمكن أن يتحرك خلال ثلاثين يوما.
+
+سؤال اليوم: لو كان عليك أن تحدد سعر عملك بعد أن يرى العميل نتيجته، هل كنت سترفع السعر أم تخفضه؟`,
+     en:`Write every source of your or your company's income in three columns: fast, medium, long.
+
+- Which column is empty? That is the first place to build.
+- Which column holds more than half the money? That is the first place to protect.
+- What money is standing still right now? Write where it could move within thirty days.
+
+Question of the day: if you had to let clients set your price after seeing the result, would your price go up or down?`}}
+ ]},
+
+{id:'tanzanite',n:14,vein:4,color:'#3b3f9e',ink:'#7f7fd6',
+ stone:{ar:'التنزانيت',en:'Tanzanite'},
+ title:{ar:'احم ما لا يعوض',en:'Protect what cannot be replaced'},
+ line:{ar:'أعلى عائد ممكن بأقل مخاطرة ممكنة. وكل فرصة لا تنجو من الأسوأ ليست فرصة',en:'The highest return possible at the lowest risk possible. And an opportunity that cannot survive the worst is not an opportunity'},
+ fact:{ar:'لا يُستخرج التنزانيت بجودة الأحجار الكريمة إلا من منطقة صغيرة واحدة في تلال ميريلاني شمال تنزانيا، مساحتها بضعة كيلومترات مربعة فقط. اكتُشف في ستينيات القرن الماضي. مصدر واحد في العالم كله، ولهذا كل قرار حوله قرار مصيري',en:'Gem-quality tanzanite comes from a single small area in the Merelani Hills of northern Tanzania, only a few square kilometres in size. It was discovered in the 1960s. One source in the whole world, which makes every decision around it a decisive one'},
+ facets:[
+ {k:'idea',t:{ar:'المخاطرة تقرأ قبل العائد',en:'Read the risk before the return'},
+  b:{ar:`أغلب الناس يسألون عن الفرصة: كم تربح؟ والمستثمر الذي يعيش طويلا يسأل أولا: **كم أخسر في أسوأ حالة، وهل أتحمل ذلك؟**
+
+العائد الكبير يجذب العاطفة، والمخاطرة تحتاج المنطق. ولهذا تُخسر الثروات غالبا في لحظات الحماس، لا في لحظات الخوف.
+
+حين يكون مصدرك واحدا، مثل التنزانيت، فكل قرار مصيري: عميل واحد يمثل نصف الدخل، مورد واحد، شخص واحد يحمل كل المعرفة، قناة تسويق واحدة. هذه ليست قوة، هذه نقطة كسر تنتظر يوما سيئا. الحماية ليست تشاؤما. الحماية هي ما يسمح لك أن تبقى في اللعبة حتى تأتي الفرصة الكبيرة.`,
+     en:`Most people ask of an opportunity: how much do I make? The investor who lasts asks first: **how much do I lose in the worst case, and can I carry it?**
+
+A big return attracts emotion. Risk needs logic. That is why fortunes are usually lost in moments of excitement, not moments of fear.
+
+When your source is single, like tanzanite, every decision is decisive: one client who is half the income, one supplier, one person holding all the knowledge, one marketing channel. That is not strength. It is a breaking point waiting for a bad day. Protection is not pessimism. Protection is what keeps you in the game until the big opportunity arrives.`}},
+ {k:'frame',t:{ar:'البوابات الخمس',en:'The five gates'},
+  b:{ar:`قبل أن تعرض كُن أي فرصة على أحد، تمر من خمس بوابات. إذا سقطت في واحدة، أعدنا تصميمها أو تركناها:
+
+1. **نظامية بالكامل**: مسموحة بالأنظمة واللوائح، ومرخصة حيث يلزم الترخيص.
+2. **مربحة لكل الأطراف**: الأطراف الستة كلها تربح بالأرقام.
+3. **تنجو من الأسوأ**: تبقى مربحة إذا انخفض الطلب خمس عشرة نقطة وارتفعت التكاليف خمسة عشر بالمئة.
+4. **لها مخرج**: نعرف كيف نخرج منها ومتى، قبل أن ندخل.
+5. **مربوطة بالصورة الكبرى**: نظام جديد، أو رؤية، أو اتجاه طلب، يجعلها تفتح سوقا أو تصنعه.
+
+هذه البوابات هي أساس «حصانة كُن»، النظام الذي نمرر عليه كل فرصة استثمار.`,
+     en:`Before KON presents any opportunity to anyone, it passes five gates. Fail one and we redesign it or walk away:
+
+1. **Fully lawful**: permitted under regulations, and licensed wherever a licence is required.
+2. **Profitable for every party**: all six parties win in numbers.
+3. **Survives the worst**: stays profitable if demand falls fifteen points and costs rise fifteen percent.
+4. **Has an exit**: we know how and when we leave, before we enter.
+5. **Tied to the big picture**: a new regulation, a vision or a demand trend that lets it open or create a market.
+
+These gates are the base of «KON Immunity», the system every investment opportunity runs through.`}},
+ {k:'tool',tool:'gate',t:{ar:'أداة: البوابات الخمس والأطراف الستة',en:'Tool: five gates and six parties'},
+  b:{ar:`مرر أي فرصة أمامك الآن. علّم ما تتحقق منه فعلا، لا ما تتمناه.`,
+     en:`Run any opportunity in front of you now. Tick only what you have actually verified, not what you hope.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{investor:{ar:'لا تنظر إلى نموذج مالي لم يُختبر عليه سيناريو الأسوأ. اطلبه أولا، ثم اقرأ الأفضل',en:'Do not look at a financial model that has not been run through the worst case. Ask for it first, then read the best case'},
+     vc:{ar:'اسأل المؤسس: ما الشيء الواحد الذي إذا حدث تنتهي الشركة؟ إذا لم يعرف، فهو لم يفكر في الحماية بعد',en:'Ask the founder: what single event would end the company? If they do not know, they have not thought about protection yet'},
+     fund:{ar:'التركيز يصنع الثروة والتنويع يحفظها. اعرف أي مرحلة أنت فيها، ولا تخلط بينهما',en:'Concentration builds wealth and diversification keeps it. Know which phase you are in and do not confuse the two'},
+     finance:{ar:'احسب نسبة أكبر عميل من الدخل، وأكبر مورد من التكاليف. أي رقم فوق الثلث يحتاج خطة حماية هذا الربع',en:'Calculate your largest client’s share of revenue and largest supplier’s share of costs. Anything above a third needs a protection plan this quarter'},
+     ops:{ar:'لكل عملية حرجة اكتب خطة بديلة في سطرين: من يستلم، ومن أين نأتي بالبديل',en:'For every critical process, write a two-line fallback: who takes over, and where the alternative comes from'}}},
+ {k:'act',t:{ar:'تمرين: يوم سيئ',en:'Exercise: one bad day'},
+  b:{ar:`تخيل يوما سيئا واحدا: أكبر عميل يغادر، وأهم موظف يستقيل، والتكاليف ترتفع.
+
+- ماذا يحدث لشركتك أو دخلك في الأسبوع الأول؟ وفي الشهر الأول؟
+- ما الشيء الواحد الذي لو جهزته اليوم، صار ذلك اليوم مزعجا لا مدمرا؟
+
+جهزه هذا الأسبوع. الحماية الجيدة لا يراها أحد، إلى أن تنقذ كل شيء.
+
+سؤال اليوم: ما التنزانيت في عملك، الشيء الذي لا يوجد له مصدر ثان؟`,
+     en:`Imagine one bad day: your largest client leaves, your key employee resigns, and costs rise.
+
+- What happens to your company or income in the first week? In the first month?
+- What one thing, prepared today, would turn that day from destructive into merely annoying?
+
+Prepare it this week. Good protection is invisible, until it saves everything.
+
+Question of the day: what is the tanzanite in your work, the thing that has no second source?`}}
+ ]},
+
+{id:'iridium',n:15,vein:4,color:'#3a3d42',ink:'#9aa1aa',
+ stone:{ar:'الإيريديوم',en:'Iridium'},
+ title:{ar:'التوقيت والأنظمة',en:'Timing and regulation'},
+ line:{ar:'كل نظام جديد يصنع سوقا جديدا. من يقرأ القرار يوم صدوره يسبق من يقرؤه يوم تطبيقه بسنة',en:'Every new regulation creates a new market. Whoever reads the decision the day it is issued is a year ahead of whoever reads it the day it applies'},
+ fact:{ar:'في عام ألف وتسعمئة وثمانين لاحظ فريق لويس وولتر ألفاريز طبقة رقيقة غنية بالإيريديوم في صخور تعود إلى نهاية عصر الديناصورات. الإيريديوم نادر في قشرة الأرض وأكثر في النيازك، فاستنتجوا أن اصطداما هائلا ترك بصمته في طبقة واحدة حول العالم. حدث واحد، وأثر في كل مكان',en:"In 1980 the team of Luis and Walter Alvarez noticed a thin layer rich in iridium in rocks dating from the end of the age of dinosaurs. Iridium is rare in Earth's crust and more common in meteorites, so they concluded that a vast impact left its mark in a single layer around the world. One event, and a trace everywhere"},
+ facets:[
+ {k:'idea',t:{ar:'كل قرار طبقة',en:'Every decision is a layer'},
+  b:{ar:`حين يصدر نظام أو لائحة أو قرار حكومي جديد، يترك طبقة في السوق كله مثل طبقة الإيريديوم. بعض الشركات تختفي تحتها، وبعضها يولد منها.
+
+أغلب الناس يقرؤون القرار كخبر. القلة يقرؤونه كخريطة: من سيتأثر؟ ماذا سيُجبر على تغييره؟ ومتى؟ ومن سيدفع ليتغير بسرعة وبشكل صحيح؟
+
+التوقيت ليس حظا. التوقيت قراءة. والفرق بين من يلحق بالسوق ومن يقوده غالبا هو تاريخ القراءة: من قرأ القرار يوم صدوره كان عنده وقت ليبني، ومن قرأه يوم تطبيقه وجد الطابور طويلا. ولهذا نقول في كُن إن الوقت أغلى ما نملك، وإن أهم مصدر للفرص هو ما يتغير اليوم.`,
+     en:`When a new regulation, bylaw or government decision is issued, it leaves a layer across the whole market, like the iridium layer. Some companies disappear beneath it. Others are born from it.
+
+Most people read a decision as news. A few read it as a map: who will be affected? What will they be forced to change, and when? Who will pay to change quickly and correctly?
+
+Timing is not luck. Timing is reading. The difference between those who follow a market and those who lead it is often the date they read: whoever read the decision the day it was issued had time to build; whoever read it the day it applied found a long queue. That is why at KON we say time is the most valuable thing we own, and the richest source of opportunity is whatever is changing today.`}},
+ {k:'frame',t:{ar:'الفجوات الثلاث في كل نظام',en:'The three gaps in every regulation'},
+  b:{ar:`كل نظام جديد يفتح ثلاث فجوات على الأقل. اقرأه وابحث عنها بالترتيب:
+
+1. **فجوة الامتثال، وتصير خدمة**: من يحتاج مساعدة ليطبق النظام بشكل صحيح وفي الوقت؟ مثل منشآت تحتاج توثيقا أو تدريبا أو تقارير.
+2. **فجوة البديل، وتصير منتجا**: النظام يمنع أو يقيد شيئا قديما. ما البديل الذي سيحتاجه الناس؟
+3. **فجوة البنية، وتصير مشروعا أو أصلا**: ما الذي يجب أن يُبنى ليعمل النظام؟ مساحات، أو منصات، أو مرافق، أو شبكات.
+
+ومعها انظر إلى الصورة كاملة: لا تقرأ القرار وحده، بل مع ما حوله. المواسم، والمشاريع الكبرى، والفعاليات القادمة، وتحول الميزانيات. الفرصة الحقيقية غالبا عند التقاء قرارين لم يربط بينهما أحد.`,
+     en:`Every new regulation opens at least three gaps. Read it and look for them in order:
+
+1. **The compliance gap, which becomes a service**: who needs help to apply the rule correctly and on time? Organisations needing documentation, training or reporting.
+2. **The substitute gap, which becomes a product**: the rule bans or restricts something old. What alternative will people need?
+3. **The infrastructure gap, which becomes a project or an asset**: what must be built for the rule to work? Spaces, platforms, facilities, networks.
+
+And look at the whole picture: never read the decision alone, but with what surrounds it. Seasons, giga-projects, upcoming events, shifting budgets. The real opportunity often sits where two decisions meet that nobody has connected.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{advisor:{ar:'خصص نصف ساعة أسبوعيا لقراءة ما صدر من أنظمة في قطاعات عملائك. أول من يخبر العميل بقرار يمسه يصبح مستشاره',en:'Spend half an hour a week reading new regulations in your clients’ sectors. The first to tell a client about a rule that touches them becomes their advisor'},
+     investor:{ar:'قبل أي استثمار اسأل: ما النظام الذي صدر أو سيصدر ويجعل هذا الطلب حتميا؟ الطلب الذي يصنعه نظام أثبت من الطلب الذي تصنعه موضة',en:'Before any investment ask: which regulation, issued or coming, makes this demand inevitable? Demand created by regulation outlasts demand created by fashion'},
+     marketing:{ar:'التقويم أقوى أداة تسويق تملكها. رمضان والأعياد والعودة للمدارس والمواسم والفعاليات الكبرى. خطط لها قبل ثلاثة أشهر لا ثلاثة أيام',en:'The calendar is the strongest marketing tool you own. Ramadan, the Eids, back to school, seasons and major events. Plan for them three months ahead, not three days'},
+     ceo:{ar:'اجعل في اجتماعك الشهري بندا ثابتا من دقيقتين: ما الذي تغير في الأنظمة حولنا، وما الفجوة التي فتحها؟',en:'Put a fixed two-minute item in your monthly meeting: what changed in the regulations around us, and what gap did it open?'},
+     fund:{ar:'الأنظمة الجديدة تعيد توزيع الأرباح بين القطاعات. تتبع التشريعات كما تتبع نتائج الشركات',en:'New regulations redistribute profit between sectors. Track legislation the way you track earnings'}}},
+ {k:'act',t:{ar:'تمرين: رادار الأسبوع',en:'Exercise: this week’s radar'},
+  b:{ar:`ابحث عن قرار أو نظام صدر في قطاعك خلال آخر ستة أشهر. اكتب في صفحة واحدة:
+
+- **ما الذي تغير** بالضبط، ومن تاريخ ماذا.
+- **من سيتأثر** أولا، وبأي عدد تقريبا.
+- **الفجوات الثلاث**: خدمة امتثال، ومنتج بديل، وبنية مطلوبة.
+- **من سيدفع** لسد كل فجوة، ومتى.
+
+ثم اختر فجوة واحدة واتصل بثلاثة ممن سيتأثرون. لا تبع شيئا. اسأل فقط: كيف تستعدون؟
+
+سؤال اليوم: ما القرار الذي صدر هذا العام، وتعامل معه الجميع كخبر عادي؟`,
+     en:`Find a decision or regulation issued in your sector in the last six months. On one page write:
+
+- **What changed** exactly, and from which date.
+- **Who is affected** first, and roughly how many.
+- **The three gaps**: a compliance service, a substitute product, a required infrastructure.
+- **Who will pay** to close each gap, and when.
+
+Then pick one gap and call three of those affected. Sell nothing. Just ask: how are you preparing?
+
+Question of the day: which decision issued this year did everyone treat as ordinary news?`}}
+ ]}
+);
+
+/* شيفرة كُن · Reach vein + diamond */
+BOOK.ch.push(
+{id:'ruby',n:16,vein:5,color:'#9b1028',ink:'#e0475f',
+ stone:{ar:'ياقوت دم الحمام',en:"Pigeon's blood ruby"},
+ title:{ar:'علاقات حقيقية مع أناس حقيقيين',en:'Real connections with real people'},
+ line:{ar:'الثقة تُبنى بالفعل، وتُحفظ بالوفاء. وكل تفاوض جيد يبدأ قبل أن يجلس الطرفان',en:'Trust is built by what you do and kept by loyalty. And every good negotiation begins before the two sides sit down'},
+ fact:{ar:'«دم الحمام» اسم تجاري قديم لأعلى درجات الياقوت الأحمر، وارتبط تاريخيا بمناجم موغوك في ميانمار. سر توهجه نسبة الكروم المرتفعة وقلة الحديد، فيتوهج الحجر بالأحمر تحت الضوء كأنه يشع من داخله',en:'"Pigeon\'s blood" is an old trade name for the finest red rubies, historically tied to the Mogok mines of Myanmar. The secret of its glow is high chromium and very little iron, so the stone fluoresces red under light as if it shone from within'},
+ facets:[
+ {k:'idea',t:{ar:'الثقة قبل العرض',en:'Trust before the offer'},
+  b:{ar:`الياقوت الأفضل لا يلمع من سطحه فقط، بل يتوهج من داخله. والعلاقة الحقيقية كذلك: لا تُبنى بالمجاملة، بل بما يحدث حين لا يراك أحد.
+
+في ثقافتنا الثقة تسبق أي ورقة. اللقاء والمعرفة المشتركة والسمعة تأتي قبل العرض. أول اجتماع غالبا للتعارف، فمن يحوله إلى عرض يخسر الثاني. والقرار قد يكون عند من لا يحضر الاجتماع: الأب، أو الأخ الأكبر، أو مجلس العائلة. والرفض أحيانا مهذب: «إن شاء الله نشوف» قد تعني لا. الفرق في الموعد: من يحدد موعدا التزم، ومن لا يحدد لم يلتزم.
+
+وفوق ذلك كله: الناس يشعرون بمن يريد منهم شيئا، وبمن يريد لهم شيئا. الأول يُعامل بحذر مهما كان لطيفا. والثاني يُفتح له الباب.`,
+     en:`The finest ruby does not only shine on its surface. It glows from within. A real relationship is the same: it is not built on flattery, but on what happens when nobody is watching.
+
+In our culture trust comes before any paper. The meeting, shared acquaintances and reputation come before the offer. The first meeting is usually for getting to know each other; turn it into a pitch and you lose the second. The decision may sit with someone who never attends: the father, the elder brother, the family council. And refusal can be polite: "God willing, we will see" may mean no. The difference is the date: whoever sets a date has committed, whoever does not has not.
+
+Above all: people can feel who wants something from them and who wants something for them. The first is treated with caution, however pleasant. The second gets the door opened.`}},
+ {k:'frame',t:{ar:'التفاوض بلا خاسر',en:'Negotiating without a loser'},
+  b:{ar:`التفاوض الجيد لا يعني أن تأخذ أكثر. يعني أن يخرج الطرفان وكل منهما يريد أن يعمل مع الآخر مرة ثانية. خمس قواعد:
+
+1. **اعرف ما يحميه الطرف الآخر**: خلف كل موقف مصلحة، وخلف كل مصلحة خوف. تفاوض على المصلحة لا على الموقف.
+2. **وسع الكعكة قبل أن تقسمها**: أضف ما يكلفك قليلا ويساوي له كثيرا. التوقيت، والمرونة، والاسم، والتعريف بآخرين.
+3. **اعرف بديلك**: ما الذي ستفعله إذا لم يتم الاتفاق؟ من يعرف بديله لا يقبل صفقة سيئة.
+4. **قل الرقم بهدوء ثم اصمت**: الصمت بعد الرقم أقوى من أي شرح.
+5. **الوعد أقل والتسليم أكثر**: كل وعد تتجاوزه يصبح رصيدا في الصفقة القادمة.
+
+والقاعدة التي تحكمها: ثقة تُبنى بالفعل، وتُحفظ بالوفاء.`,
+     en:`Good negotiation does not mean taking more. It means both sides leave wanting to work together again. Five rules:
+
+1. **Know what the other side protects**: behind every position is an interest, behind every interest a fear. Negotiate the interest, not the position.
+2. **Grow the pie before you split it**: add what costs you little and is worth a lot to them. Timing, flexibility, a name, an introduction.
+3. **Know your alternative**: what will you do if there is no agreement? Whoever knows their alternative never accepts a bad deal.
+4. **State the number calmly, then be silent**: silence after a number is stronger than any explanation.
+5. **Promise less, deliver more**: every promise you exceed becomes credit in the next deal.
+
+And the rule over all of them: trust built by what we do, and kept by loyalty.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{sales:{ar:'اجعل أول اجتماع بلا عرض. اسأل، واستمع، واكتب. ثم أرسل بعده شيئا مفيدا لا يطلب شيئا',en:'Make the first meeting pitch-free. Ask, listen, take notes. Then send something useful afterwards that asks for nothing'},
+     advisor:{ar:'العميل الذي يثق بك يعرفك بثلاثة آخرين. اسأل نفسك بعد كل مشروع: هل فعلت ما يجعله يذكرني دون أن أطلب؟',en:'A client who trusts you introduces three others. After each project ask: did I do what makes them mention me without my asking?'},
+     ceo:{ar:'العلاقة مع شريك استراتيجي تُقاس بأسوأ يوم مرت به، لا بأفضلها. كيف تصرفتم حين تعثر الأمر؟',en:'A strategic partnership is measured by its worst day, not its best. How did you behave when things stumbled?'},
+     vc:{ar:'الصفقات الأفضل تأتي من شبكة تثق بك قبل أن تحتاجها. استثمر في العلاقات كما تستثمر في الشركات',en:'The best deals come from a network that trusted you before you needed it. Invest in relationships as you invest in companies'},
+     hr:{ar:'الموظف يثق بالمدير الذي يعترف بخطئه أمامه مرة. الاعتراف الواحد يبني أكثر من عشرة خطابات',en:'Employees trust a manager who admits a mistake in front of them once. One admission builds more than ten speeches'}}},
+ {k:'act',t:{ar:'تمرين: رصيد الثقة',en:'Exercise: the trust balance'},
+  b:{ar:`اكتب أسماء خمسة أشخاص مهمين في عملك: عميل، وشريك، وزميل، ومدير، ومورد.
+
+بجانب كل اسم اكتب:
+- آخر مرة **أعطيته** شيئا لم يطلبه.
+- آخر مرة **طلبت** منه شيئا.
+
+إذا كان الطلب أحدث من العطاء في أغلب الأسماء، فرصيدك ينخفض. أعط واحدا منهم شيئا مفيدا هذا الأسبوع: معلومة، أو تعريفا، أو ملاحظة صادقة، بلا طلب.
+
+سؤال اليوم: من الشخص الذي يثق بك أكثر مما تستحق الآن، وكيف تستحق ثقته؟`,
+     en:`Write the names of five people who matter in your work: a client, a partner, a colleague, a manager, a supplier.
+
+Next to each name write:
+- The last time you **gave** them something they did not ask for.
+- The last time you **asked** them for something.
+
+If the ask is more recent than the gift for most names, your balance is falling. Give one of them something useful this week: information, an introduction, an honest observation, with no request.
+
+Question of the day: who trusts you more than you currently deserve, and how will you earn it?`}}
+ ]},
+
+{id:'padparadscha',n:17,vein:5,color:'#e2876a',ink:'#f2b29a',
+ stone:{ar:'البادبارادشا',en:'Padparadscha'},
+ title:{ar:'البداية هي النهاية',en:'The beginning is the end'},
+ line:{ar:'ابدأ من النهاية التي تريدها، ثم امش إلى الوراء خطوة خطوة حتى تصل إلى خطوة اليوم',en:'Start from the end you want, then walk backwards step by step until you reach today’s step'},
+ fact:{ar:'البادبارادشا ياقوت نادر بلون يجمع الوردي والبرتقالي معا، كلون زهرة اللوتس عند الغروب. اسمه مأخوذ من كلمة سنهالية في سريلانكا تعني زهرة اللوتس. لا هو وردي ولا هو برتقالي، بل توازن دقيق بين الاثنين',en:'Padparadscha is a rare sapphire whose colour joins pink and orange, like a lotus flower at sunset. Its name comes from a Sinhalese word in Sri Lanka for the lotus blossom. It is neither pink nor orange, but a delicate balance of both'},
+ facets:[
+ {k:'idea',t:{ar:'المشي إلى الوراء',en:'Walking backwards'},
+  b:{ar:`أغلب الخطط تبدأ من اليوم وتمشي إلى الأمام: ماذا نفعل الآن، ثم ماذا بعده. فتضيع في الطريق، لأن كل خطوة تختار نفسها.
+
+مبدأ «البداية هي النهاية» يقلب الاتجاه. صف النهاية بدقة: كيف تبدو الشركة، أو حياتك، بعد خمس سنوات؟ ماذا يقول عنك الناس؟ ما الأرقام؟ ثم اسأل: ما الذي يجب أن يكون صحيحا قبل ذلك بسنة؟ وقبله بسنة؟ حتى تصل إلى سؤال واحد بسيط: **ما خطوة اليوم؟**
+
+القائد ليس من يرى المستقبل. القائد من يصف المستقبل بوضوح يكفي ليجعل الآخرين يمشون إليه، ويوازن مثل البادبارادشا بين لونين: الحلم البعيد والخطوة القريبة. من يملك الحلم وحده يبقى حالما، ومن يملك الخطوة وحدها يبقى مشغولا.`,
+     en:`Most plans start from today and walk forward: what do we do now, and then what next. So they wander, because every step chooses itself.
+
+The principle "the beginning is the end" reverses the direction. Describe the end precisely: what does the company, or your life, look like five years from now? What do people say about you? What are the numbers? Then ask: what must be true a year before that? And the year before? Until you reach one simple question: **what is today’s step?**
+
+A leader is not someone who sees the future. A leader describes the future clearly enough that others walk towards it, and balances, like padparadscha, two colours: the distant dream and the near step. Whoever holds only the dream stays a dreamer. Whoever holds only the step stays busy.`}},
+ {k:'frame',t:{ar:'سلم الخمس سنوات',en:'The five-year ladder'},
+  b:{ar:`اكتب على ورقة واحدة سلما من ست درجات، وابدأ من الأعلى:
+
+1. **السنة الخامسة**: النهاية التي تريدها بثلاثة أرقام وجملة واحدة.
+2. **السنة الثالثة**: ما الذي يجب أن يكون قائما حتى تصبح السنة الخامسة ممكنة؟
+3. **السنة الأولى**: أي نتيجة واحدة تثبت أنك على الطريق؟
+4. **الربع القادم**: ثلاثة أهداف فقط: واحد للمال، وواحد للناس، وواحد للسوق.
+5. **الشهر القادم**: ما الذي ستنهيه، لا ما ستبدأه؟
+6. **اليوم**: خطوة واحدة تستطيع أن تنهيها قبل أن تنام.
+
+اقرأ السلم كل يوم أحد. إذا لم تعد خطوة اليوم مرتبطة بالسنة الخامسة، فإما أن الخطوة خطأ، أو أن النهاية تغيرت. وكلاهما يستحق أن تعرفه.`,
+     en:`On a single page, write a six-rung ladder and start from the top:
+
+1. **Year five**: the end you want, in three numbers and one sentence.
+2. **Year three**: what must exist for year five to become possible?
+3. **Year one**: which single result proves you are on the road?
+4. **Next quarter**: three goals only: one for money, one for people, one for the market.
+5. **Next month**: what will you finish, not start?
+6. **Today**: one step you can finish before you sleep.
+
+Read the ladder every Sunday. If today’s step no longer connects to year five, either the step is wrong or the end has changed. Both are worth knowing.`}},
+ {k:'lens',t:{ar:'في عملك',en:'In your work'},
+  r:{ceo:{ar:'اكتب رسالة من نفسك بعد خمس سنوات إلى فريقك اليوم. اقرأها عليهم. ستعرف من يتحمس ومن يتردد، وكلاهما معلومة',en:'Write a letter from yourself five years ahead to your team today. Read it to them. You will see who lights up and who hesitates, and both are information'},
+     talent:{ar:'لا تسأل ماذا أريد أن أعمل. اسأل كيف أريد أن يكون يومي بعد خمس سنوات، ثم امش إلى الوراء',en:'Do not ask what job you want. Ask what you want your day to look like five years from now, then walk backwards'},
+     individual:{ar:'خطوة اليوم يجب أن تكون صغيرة بما يكفي لتنجزها حتى في أسوأ أيامك. الاستمرار يهزم الحماس',en:'Today’s step must be small enough to finish even on your worst day. Consistency beats enthusiasm'},
+     ops:{ar:'حول هدف السنة إلى إيقاع أسبوعي: رقم واحد يُقرأ كل أسبوع ويخبرك هل أنت متقدم أم متأخر',en:'Turn the yearly goal into a weekly rhythm: one number read every week that tells you if you are ahead or behind'},
+     tech:{ar:'خارطة الطريق التقنية تُكتب من تجربة العميل المطلوبة بعد سنتين إلى الوراء، لا من التقنيات المتاحة إلى الأمام',en:'A technical roadmap is written backwards from the customer experience required in two years, not forwards from available technologies'}}},
+ {k:'act',t:{ar:'تمرين: رسالة من المستقبل',en:'Exercise: a letter from the future'},
+  b:{ar:`اكتب رسالة قصيرة من نفسك بعد خمس سنوات إلى نفسك اليوم. اجعلها محددة:
+
+- أين أنت، ومع من تعمل، وما الذي تفخر به؟
+- ما الخطأ الذي تحذر نفسك منه؟
+- ما الخطوة التي تتمنى لو بدأتها اليوم؟
+
+ثم ابدأ تلك الخطوة قبل نهاية اليوم. خمس دقائق تكفي.
+
+سؤال اليوم: إذا كانت البداية هي النهاية، فما النهاية التي تستحق أن تبدأ لها اليوم؟`,
+     en:`Write a short letter from yourself five years from now to yourself today. Make it specific:
+
+- Where are you, who do you work with, what are you proud of?
+- Which mistake are you warning yourself about?
+- Which step do you wish you had started today?
+
+Then start that step before the day ends. Five minutes is enough.
+
+Question of the day: if the beginning is the end, which end deserves a beginning today?`}}
+ ]},
+
+{id:'diamond',n:18,vein:6,color:'#d9e4ea',ink:'#7a96a6',
+ stone:{ar:'الألماس',en:'Diamond'},
+ title:{ar:'من هنا إلى ما لا نهاية',en:'From here to infinity'},
+ line:{ar:'الضغط الصحيح، بالجرعة الصحيحة، كل يوم. هكذا يصير الكربون ألماسا',en:'The right pressure, in the right dose, every day. That is how carbon becomes diamond'},
+ fact:{ar:'الألماس أقسى مادة طبيعية معروفة، ويتكون من ذرات كربون مرتبطة بأقوى ترتيب ممكن. وأغلب الألماس المستخرج تكون قبل مليارات السنين، ثم صعد إلى السطح في ثورات بركانية قديمة. ما تراه اليوم صبر الأرض كله في حجر صغير',en:'Diamond is the hardest natural material known, made of carbon atoms bound in the strongest possible arrangement. Most mined diamonds formed billions of years ago and reached the surface in ancient volcanic eruptions. What you see today is the whole patience of the Earth in one small stone'},
+ facets:[
+ {k:'idea',t:{ar:'الألماس عادة لا حدث',en:'A diamond is a habit, not an event'},
+  b:{ar:`لم يصر الكربون ألماسا في لحظة. صار ألماسا لأن نفس الظروف تكررت بلا توقف لزمن طويل. وأنت كذلك.
+
+قرأت في هذا الكتاب عن الفشل الذي يصير لؤلؤة، والقيمة التي تصنعها أنت، والعاصفة التي تهدأ، والموهبة المدفونة، والشبك الذي لا يربح فيه أحد وحده، والضعف الذي ينقلب قوة. وقرأت عن المال الذي يحرك، والمخاطرة التي تُقرأ أولا، والتوقيت الذي يُصنع بالقراءة، والثقة، والنهاية التي تبدأ منها.
+
+لا شيء من ذلك يعمل إذا قرأته مرة. كل شيء منه يعمل إذا عشته كل يوم بجرعة صغيرة. لهذا الكتاب لا ينتهي هنا. هو يتجدد ويكبر، وستجد فيه أوجها جديدة، ودوائر قراءة، وأدوات، وقصصا من قاعات الورش. ارجع إليه غدا.`,
+     en:`Carbon did not become diamond in a moment. It became diamond because the same conditions repeated, without pause, for a very long time. So do you.
+
+In this book you read about failure that becomes a pearl, worth you make yourself, the storm that calms, buried talent, the plug where nobody wins alone, and weakness turned to strength. You read about money that moves things, risk read first, timing made by reading, trust, and the end you start from.
+
+None of it works if you read it once. All of it works if you live it every day in a small dose. That is why this book does not end here. It renews and grows, and you will find new facets, reading circles, tools and stories from the workshop floor. Come back tomorrow.`}},
+ {k:'frame',t:{ar:'الطقوس الأربعة',en:'The four rituals'},
+  b:{ar:`أربع عادات صغيرة تحول الكتاب كله إلى حياة يومية:
+
+1. **وجه كل صباح**: سبع دقائق مع وجه واحد من الكتاب، وخطوة واحدة منه في نفس اليوم.
+2. **سؤال كل مساء**: اسأل نفسك سؤال اليوم واكتب جوابه في سطر. بعد شهر سيكون عندك أصدق كتاب عن نفسك.
+3. **شبك كل أسبوع**: عرف شخصين ببعضهما، أو اربط فكرة بفرصة، بلا طلب.
+4. **مراجعة كل شهر**: اقرأ ما توقعته وما حدث. صحح، ولا تلم نفسك. ثم ارفع المعيار درجة واحدة.
+
+الضغط الصحيح، بالجرعة الصحيحة، كل يوم.
+
+أيا كان التحدي، وكيفما كان، وأينما كان، سنكون هناك.
+*Any challenge... Any way... Anywhere... We'll be there*`,
+     en:`Four small habits turn the whole book into daily life:
+
+1. **A facet every morning**: seven minutes with one facet, and one step from it the same day.
+2. **A question every evening**: ask yourself the question of the day and write the answer in one line. After a month you will own the most honest book about yourself.
+3. **A plug every week**: introduce two people, or connect an idea to an opportunity, asking nothing.
+4. **A review every month**: read what you predicted and what happened. Correct, do not blame. Then raise the standard by one notch.
+
+The right pressure, in the right dose, every day.
+
+*Any challenge... Any way... Anywhere... We'll be there*`}},
+ {k:'act',t:{ar:'تمرينك الأخير، وأول تمرين',en:'Your last exercise, and your first'},
+  b:{ar:`ارجع إلى سؤال الفصل الأول: ما الشيء الذي تملكه الآن، وتراه فحما، وقد يكون ألماسا في ظروف أخرى؟
+
+اكتب جوابك اليوم، وقارنه بما كتبته أول مرة. إذا تغير الجواب، فالكتاب عمل.
+
+ثم اختر شخصا واحدا تظن أن هذا الكتاب سيغير شيئا فيه، وأرسل له الوجه الذي غيرك أنت أكثر. هكذا تنتقل الشيفرة: من إنسان إلى إنسان.`,
+     en:`Return to the question from the first chapter: what do you own right now that you see as coal, and that might be a diamond under different conditions?
+
+Write your answer today and compare it with what you wrote the first time. If the answer changed, the book worked.
+
+Then choose one person you think this book would change something in, and send them the facet that changed you most. That is how the code travels: from one person to the next.`}}
+ ]}
+);
+
+(()=>{'use strict';
+/* ---------- data ---------- */
+const CH=BOOK_ORDER.map(id=>BOOK.ch.find(c=>c.id===id)).filter(Boolean);
+CH.forEach((c,i)=>{c.n=i;c.vein=BOOK_VEIN[c.id]});
+const byId=Object.fromEntries(CH.map(c=>[c.id,c]));
+const KEY='kon-code-v1';
+const AI_LANGS={fr:['Français','ltr'],es:['Español','ltr'],tr:['Türkçe','ltr'],ur:['اردو','rtl'],id:['Bahasa Indonesia','ltr'],hi:['हिन्दी','ltr'],zh:['中文','ltr'],de:['Deutsch','ltr'],ru:['Русский','ltr'],pt:['Português','ltr'],ms:['Bahasa Melayu','ltr'],fa:['فارسی','rtl']};
+let S=load();
+function load(){try{return Object.assign(base(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return base()}}
+function base(){return{lang:'ar',role:'',theme:'',size:'m',read:{},days:{},saved:[],tr:{},seen:0,chat:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const qp=new URLSearchParams(location.search);
+if(qp.get('lang')&&(qp.get('lang')==='ar'||qp.get('lang')==='en'||AI_LANGS[qp.get('lang')]))S.lang=qp.get('lang');
+if(qp.get('role')&&BOOK.roles[qp.get('role')])S.role=qp.get('role');
+
+/* ---------- ui strings (Arabic UI copy: no commas or full stops) ---------- */
+const UI={
+ar:{home:'اليوم',toc:'الفهرس',ask:'اسأل الكتاب',vault:'خزانتي',today:'وجه اليوم',todayFirst:'ابدأ من هنا',read:'اقرأ',cont:'أكمل القراءة',min:'دقائق',facets:'أوجه',facet:'وجه',of:'من',next:'التالي',prev:'السابق',finish:'أنهيت هذا الحجر',done:'قرأت هذا الوجه',back:'رجوع',settings:'الإعدادات',lang:'اللغة',aiLangs:'لغات أخرى بترجمة آلية',size:'حجم الخط',theme:'المظهر',paper:'ورق',night:'ليل',auto:'تلقائي',role:'دورك في العمل',roleQ:'من أنت في العمل؟',roleLead:'نرتب لك الأوجه الأهم لك أولا ونبرز سطرك في كل فصل',skip:'لاحقا',start:'ابدأ',streak:'أيام متتالية',polished:'وجه مصقول',stones:'أحجار',yourPath:'مسارك',allStones:'الأحجار التسعة عشر',allLead:'كل حجر فصل وكل فصل فكرة واحدة تستحق أن تعيش بها',askLead:'اسأل أي سؤال عن عملك أو حياتك وسيجيبك الكتاب من فصوله ويخبرك من أين أخذ الجواب',askPh:'اكتب سؤالك',send:'اسأل',sources:'من الكتاب',fallback:'أقرب ما في الكتاب لسؤالك',aiNote:'الإجابة يكتبها الذكاء الاصطناعي من نص الكتاب فقط وقد يخطئ فارجع دائما إلى الوجه المذكور',saveQ:'احفظ',card:'بطاقة',savedT:'حُفظ في خزانتك',vaultLead:'الجمل التي لمعتك وملاحظاتك',vaultEmpty:'ظلل أي جملة أثناء القراءة واختر احفظ وستجدها هنا',del:'احذف',open:'افتحها',copy:'انسخ',copied:'نُسخ',listen:'استمع',stop:'أوقف',share:'شارك',translate:'ترجم',circles:'اقرأ مع غيرك',circlesLead:'حلقات قراءة في منصة حلقة لكل قطاع تناقش وجه اليوم معا',edition:'كتاب حي',editionLead:'يتجدد ويكبر وهذا سجل ما تغير فيه',remind:'ذكرني كل صباح',remindN:'يضيف موعدا يوميا في تقويم جوالك',reset:'امسح تقدمي',resetQ:'سيُمسح تقدمك ومحفوظاتك من هذا الجهاز',translating:'نترجم هذا الوجه',trNote:'ترجمة آلية من النص الإنجليزي',trFail:'تعذرت الترجمة الآن فعرضنا النص الإنجليزي',export:'انسخ كل المحفوظ',yours:'سطرك',noRole:'كل الأدوار',stoneOf:'حجر',vein:'',open2:'افتح',mine:'لك',kinds:BOOK.kinds,
+ sugg:['كيف أتغلب على خوفي من الفشل','كيف أعرف من سيدفع أولا','كيف أكتشف موهبة في فريقي','كيف أقرر حين تتعارض عاطفتي مع المنطق','كيف أقرأ المخاطرة قبل الاستثمار','كيف أصنع قيمة من أصول نائمة'],
+ log:[['2026-12-26','الإصدار ١٫٠ من «شيفرة كُن» في تسعة عشر حجرا وتسعة وسبعين وجها بالعربية والإنجليزية'],['2026-12-26','فصول الإنسان الستة كتبت كاملة ومنها كُن فاشلا والعاصفة'],['2026-12-26','أربع أدوات تفاعلية واسأل الكتاب وترجمة آلية لاثنتي عشرة لغة']]},
+en:{home:'Today',toc:'Contents',ask:'Ask the book',vault:'My vault',today:'Facet of the day',todayFirst:'Start here',read:'Read',cont:'Continue reading',min:'min',facets:'facets',facet:'facet',of:'of',next:'Next',prev:'Previous',finish:'I finished this stone',done:'Facet read',back:'Back',settings:'Settings',lang:'Language',aiLangs:'More languages, machine translated',size:'Text size',theme:'Theme',paper:'Paper',night:'Night',auto:'Auto',role:'Your role at work',roleQ:'What do you do at work?',roleLead:'We order the facets that matter most to you first, and highlight your line in every chapter',skip:'Later',start:'Start',streak:'day streak',polished:'facets polished',stones:'stones',yourPath:'Your path',allStones:'The nineteen stones',allLead:'Each stone is a chapter, and each chapter one idea worth living by',askLead:'Ask anything about your work or life. The book answers from its own chapters and tells you where the answer came from',askPh:'Type your question',send:'Ask',sources:'From the book',fallback:'Closest passages in the book',aiNote:'Answers are written by AI from the book text only and can be wrong. Always check the facet cited',saveQ:'Save',card:'Card',savedT:'Saved to your vault',vaultLead:'Lines that struck you, and your notes',vaultEmpty:'Highlight any sentence while reading and choose Save. It will appear here',del:'Delete',open:'Open',copy:'Copy',copied:'Copied',listen:'Listen',stop:'Stop',share:'Share',translate:'Translate',circles:'Read with others',circlesLead:'Reading circles on the Halqa platform, one for every sector, discussing the facet of the day together',edition:'A living book',editionLead:'It renews and grows. This is the log of what changed',remind:'Remind me every morning',remindN:'Adds a daily event to your phone calendar',reset:'Clear my progress',resetQ:'Your progress and saved lines on this device will be erased',translating:'Translating this facet',trNote:'Machine translated from the English text',trFail:'Translation is unavailable right now, showing the English text',export:'Copy everything saved',yours:'Your line',noRole:'All roles',stoneOf:'Stone',open2:'Open',mine:'You',kinds:BOOK.kinds,
+ sugg:['How do I get past my fear of failing?','How do I find who will pay first?','How do I spot talent in my team?','How do I decide when emotion and logic disagree?','How do I read risk before investing?','How can I create value from idle assets?'],
+ log:[['2026-12-26','Edition 1.0 of The KON Code: nineteen stones, seventy-nine facets, Arabic and English'],['2026-12-26','All six human chapters written in full, including Dare to fail and The storm'],['2026-12-26','Four interactive tools, Ask the book, and machine translation into twelve languages']]}
+};
+const L=()=>S.lang==='ar'?'ar':'en';           // content base language
+const U=()=>UI[S.lang==='ar'?'ar':'en'];        // ui language (AI langs use English UI)
+const dirOf=()=>S.lang==='ar'?'rtl':(AI_LANGS[S.lang]?AI_LANGS[S.lang][1]:'ltr');
+const t=o=>o?(o[L()]||o.ar||''):'';
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>S.lang==='ar'?Number(n).toLocaleString('ar-SA'):Number(n).toLocaleString('en-US');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function md(s){
+ const blocks=String(s).trim().split(/\n\s*\n/);
+ return blocks.map(b=>{
+  const lines=b.split('\n');
+  if(lines.every(l=>/^- /.test(l)))return '<ul>'+lines.map(l=>'<li>'+inl(l.slice(2))+'</li>').join('')+'</ul>';
+  if(lines.every(l=>/^\d+\. /.test(l)))return '<ol>'+lines.map(l=>'<li>'+inl(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
+  if(/^\*[^*].*\*$/.test(b.trim()))return '<p><em>'+inl(b.trim().slice(1,-1))+'</em></p>';
+  return '<p>'+lines.map(inl).join('<br>')+'</p>';
+ }).join('');
+}
+function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>')}
+const plain=s=>String(s).replace(/\*\*/g,'').replace(/(^|\s)\*|\*(\s|$)/g,'$1$2').replace(/^- |^\d+\. /gm,'');
+function facetText(f,lang){lang=lang||L();if(f.b)return f.b[lang];return Object.entries(f.r).map(([r,v])=>BOOK.roles[r][lang]+': '+v[lang]).join('\n\n')}
+const ico={
+ vault:'<path d="M4 8.5 12 3l8 5.5v9L12 21l-8-3.5z"/><path d="M12 3v18M4 8.5 12 13l8-4.5"/>',
+ toc:'<path d="M5 6h14M5 12h14M5 18h9"/>',
+ ask:'<path d="M5 18.5 3.5 21l.7-3.6A8 8 0 1 1 12 20a8 8 0 0 1-7-1.5z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.4v.3"/><path d="M12 16.5h.01"/>',
+ mine:'<path d="M7 3h10v18l-5-3.5L7 21z"/>',
+ set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',
+ sound:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+ share:'<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ aa:'<path d="M4 19 9 5l5 14M5.8 14h6.4"/><path d="M15 19l3-8 3 8M15.9 16.6h4.2"/>',
+ send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ bookmark:'<path d="M7 3h10v18l-5-3.5L7 21z"/>'
+};
+const I=(n,cls='')=>`<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true">${ico[n]}</svg>`;
+
+/* ---------- the stone (two-ink register) ---------- */
+function gem(c,size,opts={}){
+ const n=c.facets.length,done=c.facets.filter((_,i)=>S.read[c.id+':'+i]).length;
+ const R=46,r=25,cx=50,cy=50,seg=16,pts=[],ins=[];
+ for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);ins.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+ const tri=[];for(let i=0;i<8;i++){const j=(i+1)%8,mx=(pts[i][0]+pts[j][0])/2,my=(pts[i][1]+pts[j][1])/2;tri.push([ins[i],pts[i],[mx,my]]);tri.push([ins[i],[mx,my],ins[j]]);tri.push([ins[j],[mx,my],pts[j]])}
+ const per=Math.ceil(tri.length/n);const all=opts.full;
+ const P=p=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+ const fill=tri.map((tr,k)=>{const g=Math.floor(k/per);const on=all||S.read[c.id+':'+g];return `<polygon points="${P(tr)}" fill="${on?c.color:'none'}" opacity="${on?(.55+((k*37)%40)/100).toFixed(2):1}"/>`}).join('');
+ const tableOn=all||done===n;
+ const ink=c.ink||'#0f2f33';
+ const lines=tri.map(tr=>`<polygon points="${P(tr)}"/>`).join('');
+ return `<svg viewBox="-4 -4 108 108" width="${size||100}" height="${size||100}" role="img" aria-label="${esc(t(c.stone))}">
+ <g style="mix-blend-mode:multiply">${fill}<polygon points="${P(ins)}" fill="${tableOn?c.color:'none'}" opacity=".9"/></g>
+ <g transform="translate(2.2 1.6)" fill="none" stroke="var(--ink)" stroke-width=".7" stroke-linejoin="round" opacity=".78"><polygon points="${P(pts)}" stroke-width="1.1"/><polygon points="${P(ins)}"/>${lines}</g></svg>`;
+}
+const markSVG=`<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="none" stroke="currentColor" stroke-width="6"/><polygon points="50,30 68,40 68,60 50,70 32,60 32,40" fill="var(--acc)"/></svg>`;
+
+/* ---------- progress ---------- */
+const keysOf=c=>c.facets.map((_,i)=>c.id+':'+i);
+const allKeys=()=>CH.flatMap(keysOf);
+function pathOrder(){
+ if(!S.role)return CH.slice();
+ const mine=[],rest=[];
+ CH.forEach(c=>{if(c.id==='carbon')return;(c.facets.some(f=>f.r&&f.r[S.role])?mine:rest).push(c)});
+ return [byId.carbon,...mine,...rest];
+}
+function nextFacet(){for(const c of pathOrder()){for(let i=0;i<c.facets.length;i++)if(!S.read[c.id+':'+i])return [c,i]}return [byId.diamond,0]}
+function markRead(c,i){const k=c.id+':'+i;if(S.read[k])return;S.read[k]=Date.now();const d=today();S.days[d]=(S.days[d]||0)+1;save()}
+function streak(){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.days[k]){n++;d.setDate(d.getDate()-1)}else{if(n===0&&k===today()){d.setDate(d.getDate()-1);const k2=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.days[k2]){continue}}break}}return n}
+const readCount=()=>Object.keys(S.read).length;
+
+/* ---------- translation (AI) ---------- */
+async function trFacet(c,i){
+ const lang=S.lang;if(lang==='ar'||lang==='en')return null;
+ const k=c.id+':'+i;S.tr[lang]=S.tr[lang]||{};
+ if(S.tr[lang][k])return S.tr[lang][k];
+ const f=i<0?null:c.facets[i];
+ const items=i<0?[{k:'title',v:c.title.en},{k:'line',v:c.line.en},{k:'fact',v:c.fact.en},{k:'stone',v:c.stone.en}]:[{k:'title',v:f.t.en},{k:'body',v:facetText(f,'en')}];
+ try{
+  const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'translate',lang,langName:AI_LANGS[lang][0],items})});
+  const j=await r.json();if(!j.ok)throw 0;
+  S.tr[lang][k]=j.items;save();return j.items;
+ }catch(e){return false}
+}
+
+/* ---------- shell ---------- */
+const app=$('#app');
+function applyPrefs(){
+ document.documentElement.lang=S.lang==='ar'?'ar':(AI_LANGS[S.lang]?S.lang:'en');
+ document.documentElement.dir=dirOf();
+ const th=S.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper');
+ document.documentElement.dataset.theme=th;document.documentElement.dataset.size=S.size||'m';
+ $('meta[name=theme-color]').content=th==='night'?'#0c1517':'#f3eee4';
+ document.title=t(BOOK.name)+' · '+t(BOOK.sub);
+}
+function shell(active,inner){
+ const u=U();
+ const nav=[['home','#/',u.home,'vault'],['toc','#/toc',u.toc,'toc'],['ask','#/ask',u.ask,'ask'],['vault','#/vault',u.vault,'mine']];
+ return `<header class="top"><div class="wrap"><a class="brand" href="#/">${markSVG}<span>${esc(t(BOOK.name))}</span></a>
+ <nav class="tnav" aria-label="${esc(u.toc)}">${nav.map(n=>`<a href="${n[1]}" class="${active===n[0]?'on':''}">${esc(n[2])}</a>`).join('')}</nav>
+ <button class="ibtn" id="setBtn" aria-label="${esc(u.settings)}">${I('set')}</button></div></header>
+ <main>${inner}</main>
+ <nav class="bnav" aria-label="${esc(u.toc)}">${nav.map(n=>`<a href="${n[1]}" class="${active===n[0]?'on':''}">${I(n[3])}<span>${esc(n[2])}</span></a>`).join('')}</nav>`;
+}
+
+/* ---------- home ---------- */
+function vHome(){
+ const u=U(),[nc,ni]=nextFacet(),first=readCount()===0,f=nc.facets[ni];
+ const st=streak(),rc=readCount(),tot=allKeys().length,stonesDone=CH.filter(c=>keysOf(c).every(k=>S.read[k])).length;
+ const wk=[];const d=new Date();d.setDate(d.getDate()-6);for(let i=0;i<7;i++){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');wk.push([k,d.toLocaleDateString(S.lang==='ar'?'ar-SA':'en-US',{weekday:'narrow'})]);d.setDate(d.getDate()+1)}
+ const veins=BOOK.veins.map((v,vi)=>{const cs=CH.filter(c=>c.vein===vi);return `<div class="vein"><h3>${esc(t(v))}</h3><div class="stones">${cs.map(c=>{const dn=keysOf(c).filter(k=>S.read[k]).length;return `<a class="stone" href="#/r/${c.id}/0">${gem(c,44)}<span><b>${esc(t(c.title))}</b><small>${esc(t(c.stone))} · ${num(dn)} ${esc(u.of)} ${num(c.facets.length)}</small></span></a>`}).join('')}</div></div>`}).join('');
+ const CK={sales:'sales',ceo:'lead',hr:'people',investor:'inv',marketing:'mkt',talent:'talent'};
+ const circles=[['sales',{ar:'حلقة البائعين',en:'Sellers circle'}],['ceo',{ar:'حلقة القادة',en:'Leaders circle'}],['hr',{ar:'حلقة الناس والثقافة',en:'People and culture circle'}],['investor',{ar:'حلقة المستثمرين',en:'Investors circle'}],['marketing',{ar:'حلقة المسوقين',en:'Marketers circle'}],['talent',{ar:'حلقة المواهب',en:'Talent circle'}]];
+ return shell('home',`<div class="wrap">
+ <section class="hero"><div>
+  <h1>${esc(t(BOOK.name))}</h1><p class="sub">${esc(t(BOOK.sub))}</p>
+  <div class="today"><small>${esc(first?u.todayFirst:u.today)} · ${esc(t(nc.stone))}</small><b>${esc(t(f.t))}</b><p>${esc(t(nc.title))}</p>
+  <div class="row"><a class="btn" href="#/r/${nc.id}/${ni+1}">${esc(first?u.read:u.cont)}</a><a class="btn ghost" href="#/ask">${esc(u.ask)}</a></div></div>
+ </div><div class="art" aria-hidden="true">${gem(nc,400,{})}</div></section>
+
+ <section class="sec"><h2>${esc(u.yourPath)}</h2>
+  <div class="stat"><div><b>${num(st)}</b><span>${esc(u.streak)}</span></div><div><b>${num(rc)}<small style="font-size:.5em;color:var(--mute)"> / ${num(tot)}</small></b><span>${esc(u.polished)}</span></div><div><b>${num(stonesDone)}</b><span>${esc(u.stones)}</span></div></div>
+  <div class="streak" aria-hidden="true">${wk.map(([k,w])=>`<i class="${S.days[k]?'on':''}">${esc(w)}</i>`).join('')}</div>
+  <div class="roles" role="group" aria-label="${esc(u.role)}"><button class="chip ${!S.role?'on':''}" data-role="">${esc(u.noRole)}</button>${Object.entries(BOOK.roles).map(([k,v])=>`<button class="chip ${S.role===k?'on':''}" data-role="${k}" aria-pressed="${S.role===k}">${esc(t(v))}</button>`).join('')}</div>
+  <p class="rolebox">${S.role?esc(t(BOOK.roles[S.role].d)):esc(u.roleLead)}</p>
+ </section>
+
+ <section class="sec"><h2>${esc(u.ask)}</h2><p class="lead">${esc(u.askLead)}</p>
+  <form class="askline" id="homeAsk"><input name="q" placeholder="${esc(u.askPh)}" aria-label="${esc(u.askPh)}" autocomplete="off"><button class="btn sm">${esc(u.send)}</button></form>
+  <div class="sugg">${u.sugg.slice(0,4).map(s=>`<button data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+ </section>
+
+ <section class="sec" id="all"><h2>${esc(u.allStones)}</h2><p class="lead">${esc(u.allLead)}</p><div class="veins">${veins}</div></section>
+
+ <section class="sec"><h2>${esc(u.circles)}</h2><p class="lead">${esc(u.circlesLead)}</p>
+  <div class="circles">${circles.map(([r,n])=>`<a class="circle" href="/app/?t=${CK[r]}#/library"><b>${esc(t(n))}</b><span>${esc(t(BOOK.roles[r].d))}</span></a>`).join('')}</div>
+ </section>
+
+ <section class="sec"><h2>${esc(u.edition)}</h2><p class="lead">${esc(u.editionLead)}</p>
+  <ul class="log">${u.log.map(([d,x])=>`<li><time datetime="${d}">${esc(new Date(d+'T12:00').toLocaleDateString(S.lang==='ar'?'ar-SA':'en-GB',{day:'numeric',month:'long',year:'numeric'}))}</time><span>${esc(x)}</span></li>`).join('')}</ul>
+ </section>
+ </div>
+ <footer class="foot"><div class="wrap"><p>${esc(t(BOOK.epi))}</p><p class="slogan">Any challenge... Any way... Anywhere... We'll be there</p><p>${esc(t(BOOK.by))} · ${esc(S.lang==='ar'?'الإصدار':'Edition')} ${num(1)}٫${num(0)}</p></div></footer>`);
+}
+
+/* ---------- contents ---------- */
+function vToc(){
+ const u=U();
+ return shell('toc',`<div class="wrap"><section class="sec" style="border:0"><h2>${esc(u.toc)}</h2><p class="lead">${esc(u.allLead)}</p>
+ <div class="veins">${BOOK.veins.map((v,vi)=>`<div class="vein"><h3>${esc(t(v))}</h3>${CH.filter(c=>c.vein===vi).map(c=>`<div class="tocc" style="padding:.9rem 0;border-bottom:1px solid var(--line2)"><a href="#/r/${c.id}/0" style="display:grid;grid-template-columns:48px 1fr;gap:.9rem;align-items:center;text-decoration:none">${gem(c,48)}<span><b style="font-family:var(--serif);font-size:1.45rem;font-weight:600;display:block;line-height:1.15">${esc(t(c.title))}</b><small style="color:var(--mute)">${esc(t(c.stone))}</small></span></a>
+ <div style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.55rem;padding-inline-start:calc(48px + .9rem);font-size:14px">${c.facets.map((f,i)=>`<a href="#/r/${c.id}/${i+1}" style="color:${S.read[c.id+':'+i]?'var(--mute)':'var(--ink2)'};text-decoration:none">${S.read[c.id+':'+i]?'◆ ':'◇ '}${esc(t(f.t))}</a>`).join('')}</div></div>`).join('')}</div>`).join('')}</div></section></div>`);
+}
+
+/* ---------- reader ---------- */
+let RD=null;
+function vReader(cid,idx){
+ const c=byId[cid]||CH[0],u=U();idx=Math.max(0,Math.min(c.facets.length,+idx||0));
+ const ci=CH.indexOf(c),nextC=CH[ci+1];
+ const leaves=[plateHTML(c)].concat(c.facets.map((f,i)=>facetHTML(c,f,i,nextC)));
+ document.body.classList.add('reading');
+ return `<div class="reader" id="reader"><div class="rhead">
+  <a class="ibtn flip" href="#/" aria-label="${esc(u.back)}">${I('right')}</a>
+  <div class="rt">${gem(c,30)}<div style="min-width:0"><b>${esc(t(c.title))}</b><br><small>${esc(t(c.stone))} · <span id="pos"></span></small></div></div>
+  <button class="ibtn" id="ttsBtn" aria-label="${esc(u.listen)}">${I('sound')}</button>
+  <button class="ibtn" id="langBtn" aria-label="${esc(u.lang)}">${I('globe')}</button>
+  <button class="ibtn" id="setBtn" aria-label="${esc(u.settings)}">${I('aa')}</button>
+ </div>
+ <div class="leaves" id="leaves" tabindex="-1">${leaves.map((h,i)=>`<section class="leaf" data-i="${i}" aria-label="${i}">${h}</section>`).join('')}</div>
+ <div class="rfoot"><button class="nbtn flip" id="prevBtn" aria-label="${esc(u.prev)}">${I('left')}</button><div class="dots" id="dots">${leaves.map((_,i)=>`<i data-i="${i}"></i>`).join('')}</div><button class="nbtn next" id="nextBtn"><span>${esc(u.next)}</span></button></div></div>`;
+}
+function plateHTML(c){
+ const u=U();return `<div class="page plate"><div>${gem(c,260,{full:true})}</div><div class="no">${esc(u.stoneOf)} ${num(c.n)} · ${esc(t(BOOK.veins[c.vein]))}</div><h1 data-tr="title">${esc(t(c.title))}</h1><div class="stn" data-tr="stone">${esc(t(c.stone))}</div><p class="line" data-tr="line">${esc(t(c.line))}</p><p class="fact" data-tr="fact">${esc(t(c.fact))}</p></div>`;
+}
+function facetHTML(c,f,i,nextC){
+ const u=U(),k=c.id+':'+i;let body='';
+ if(f.r){body=`<div class="lens">${Object.entries(f.r).sort((a,b)=>(b[0]===S.role)-(a[0]===S.role)).map(([r,v])=>`<div class="lr ${r===S.role?'mine':''}"><b>${esc(t(BOOK.roles[r]))}${r===S.role?' · '+esc(u.yours):''}</b><p>${esc(t(v))}</p></div>`).join('')}</div>`;
+  if(S.role&&!f.r[S.role])body+=`<p class="note">${esc(S.lang==='ar'?'دورك ليس في هذا الوجه، وستجده في فصول أخرى من مسارك':'Your role is not in this facet. You will find it in other chapters of your path')}</p>`}
+ else body=`<div class="txt" data-tr="body">${md(t(f.b))}</div>`;
+ if(f.tool)body+=`<div class="tool" data-tool="${f.tool}"></div>`;
+ const last=i===c.facets.length-1;
+ const end=last?`<div class="endnote"><span class="done">${esc(u.finish)}</span>${nextC?`<a class="btn sm" href="#/r/${nextC.id}/0">${esc(t(nextC.title))}</a>`:''}<a class="btn ghost sm" href="#/">${esc(u.home)}</a></div>`:'';
+ return `<article class="page"><div class="kind">${esc(t(BOOK.kinds[f.k]))}</div><h2 data-tr="title">${esc(t(f.t))}</h2>${body}${end}</article>`;
+}
+function wireReader(c,idx){
+ const box=$('#leaves'),lv=$$('.leaf',box),dots=$$('#dots i'),u=U();let cur=-1,timer=null;
+ RD={c,go};
+ function go(i,smooth=true){i=Math.max(0,Math.min(lv.length-1,i));lv[i].scrollIntoView({behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto',block:'nearest',inline:'start'})}
+ function setCur(i){if(i===cur)return;cur=i;stopTTS();
+  dots.forEach((d,j)=>{d.className=(j===i?'on':'')+(j>0&&S.read[c.id+':'+(j-1)]?' r':'')});
+  $('#pos').textContent=i===0?u.stoneOf+' '+num(c.n)+' · '+t(BOOK.veins[c.vein]):`${num(i)} ${u.of} ${num(c.facets.length)}`;
+  $('#prevBtn').disabled=i===0&&CH.indexOf(c)===0;
+  const nb=$('#nextBtn span');nb.textContent=i===lv.length-1?(CH[CH.indexOf(c)+1]?t(CH[CH.indexOf(c)+1].stone):u.home):u.next;
+  history.replaceState(null,'','#/r/'+c.id+'/'+i);
+  clearTimeout(timer);if(i>0){const leaf=lv[i];const chk=()=>{const sc=leaf.scrollHeight-leaf.clientHeight;if(sc<40||leaf.scrollTop>sc*.6){markRead(c,i-1);dots[i].classList.add('r');refreshHeadGem()}};timer=setTimeout(chk,3500);leaf.onscroll=()=>{clearTimeout(leaf._t);leaf._t=setTimeout(chk,1200)}}
+  const tool=$('.tool',lv[i]);if(tool&&!tool.dataset.on){tool.dataset.on=1;TOOLS[tool.dataset.tool](tool)}
+  if(S.lang!=='ar'&&S.lang!=='en')applyTr(c,i);
+  lv[i].focus({preventScroll:true});
+ }
+ function refreshHeadGem(){const h=$('.rhead .rt svg');if(h)h.outerHTML=gem(c,30)}
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)setCur(+e.target.dataset.i)})},{root:box,threshold:[.6]});
+ lv.forEach(l=>{l.tabIndex=-1;io.observe(l)});
+ requestAnimationFrame(()=>{go(idx,false);setTimeout(()=>{if(cur<0)setCur(idx)},120)});
+ $('#nextBtn').onclick=()=>{if(cur<lv.length-1){if(cur>0)markRead(c,cur-1);go(cur+1)}else{markRead(c,cur-1);const n=CH[CH.indexOf(c)+1];location.hash=n?'#/r/'+n.id+'/0':'#/'}};
+ $('#prevBtn').onclick=()=>{if(cur>0)go(cur-1);else{const p=CH[CH.indexOf(c)-1];if(p)location.hash='#/r/'+p.id+'/'+p.facets.length}};
+ dots.forEach(d=>d.onclick=()=>go(+d.dataset.i));
+ $('#ttsBtn').onclick=()=>toggleTTS(lv[cur]);
+ $('#langBtn').onclick=()=>openSettings('lang');
+ box.addEventListener('keydown',e=>{const rtl=dirOf()==='rtl';if(e.key==='ArrowLeft')go(cur+(rtl?1:-1));if(e.key==='ArrowRight')go(cur+(rtl?-1:1))});
+}
+async function applyTr(c,i){
+ const leaf=$$('.leaf')[i];if(!leaf||leaf.dataset.tr===S.lang)return;
+ const u=U();const note=document.createElement('div');note.className='trn';note.textContent=u.translating;leaf.querySelector('.page').prepend(note);
+ const items=await trFacet(c,i-1);
+ if(!items){note.textContent=u.trFail;leaf.dataset.tr=S.lang;return}
+ const m=Object.fromEntries(items.map(x=>[x.k,x.v]));
+ $$('[data-tr]',leaf).forEach(el=>{const k=el.dataset.tr;if(m[k]==null)return;if(k==='body')el.innerHTML=md(m[k]);else el.textContent=m[k]});
+ if(m.body&&$('.lens',leaf)){$('.lens',leaf).outerHTML=`<div class="txt">${md(m.body)}</div>`}
+ note.textContent=u.trNote;leaf.dataset.tr=S.lang;
+}
+
+/* ---------- read aloud ---------- */
+let speaking=false;
+function toggleTTS(leaf){
+ if(!('speechSynthesis' in window))return toast('—');
+ if(speaking){stopTTS();return}
+ const text=leaf.innerText.replace(/\s+\n/g,'\n');const ut=new SpeechSynthesisUtterance(text);
+ const lang=S.lang==='ar'?'ar-SA':(S.lang==='en'?'en-US':S.lang);ut.lang=lang;
+ const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2)));if(v)ut.voice=v;ut.rate=S.lang==='ar'?.92:.98;
+ ut.onend=stopTTS;speechSynthesis.cancel();speechSynthesis.speak(ut);speaking=true;$('#ttsBtn')&&$('#ttsBtn').classList.add('speaking');
+}
+function stopTTS(){if('speechSynthesis' in window)speechSynthesis.cancel();speaking=false;$('#ttsBtn')&&$('#ttsBtn').classList.remove('speaking')}
+
+/* ---------- tools ---------- */
+const TOOLS={
+ payer(el){const ar=L()==='ar';const ax=ar?[['دليل الألم','هل يعاني الآن من مشكلة يمكن رؤيتها؟',25],['القدرة على الدفع','هل يملك المال أو الميزانية؟',25],['سرعة النعم','هل يستطيع أن يقرر خلال أسابيع؟',20],['الصدى','هل سيخبر غيره إذا نجح الأمر؟',20],['التكرار','هل سيدفع مرة أخرى؟',10]]:[['Proof of pain','Is there a visible problem right now?',25],['Ability to pay','Do they have the money or budget?',25],['Yes speed','Can they decide within weeks?',20],['Echo','Will they tell others if it works?',20],['Recurrence','Will they pay again?',10]];
+  el.innerHTML=ax.map(([n,d,m],i)=>`<div class="sl"><label for="p${i}">${esc(n)}<small>${esc(d)}</small></label><output id="po${i}">0</output><input type="range" id="p${i}" min="0" max="${m}" value="${Math.round(m/2)}"></div>`).join('')+`<div class="res" id="pres" aria-live="polite"></div>`;
+  const up=()=>{let s=0;ax.forEach((_,i)=>{const v=+$('#p'+i,el).value;s+=v;$('#po'+i,el).textContent=num(v)});const vr=s>=80?(ar?'تواصل الآن':'Reach out now'):s>=65?(ar?'هذا الربع':'This quarter'):s>=50?(ar?'ابن ذاكرة لديه':'Build memory with them'):(ar?'ليس الآن':'Not now');$('#pres',el).innerHTML=`<b>${num(s)}</b>${esc(vr)}<span>${esc(ar?'ثمانون فأعلى الآن، من خمسة وستين ربع قادم، من خمسين ذاكرة':'80 and above now, 65 to 79 next quarter, 50 to 64 memory')}</span>`};
+  $$('input',el).forEach(x=>x.oninput=up);up()},
+ unlimit(el){const ar=L()==='ar';const ls=ar?['الناس الذين تخدمهم','الأرقام','التسربات','الصورة','الآلة','الناس من الداخل','التوقيت']:['Users','Numbers','Leaks','Image','Machine','Inner people','Timing'];
+  el.innerHTML=ls.map((n,i)=>`<div class="lensrow"><div class="h"><b>${'UNLIMIT'[i]} · ${esc(n)}</b><span id="ug${i}"></span></div><div class="two"><span>${ar?'الآن':'Now'}</span><input type="range" min="0" max="10" value="4" id="un${i}" aria-label="${esc(n)} ${ar?'الآن':'now'}"><span>${ar?'الممكن':'Possible'}</span><input type="range" min="0" max="10" value="8" id="up${i}" aria-label="${esc(n)} ${ar?'الممكن':'possible'}"></div></div>`).join('')+`<div class="res" id="ures" aria-live="polite"></div>`;
+  const up=()=>{let best=-1,bi=0,tot=0;ls.forEach((_,i)=>{const n=+$('#un'+i,el).value,p=Math.max(n,+$('#up'+i,el).value),g=p-n;tot+=g;$('#ug'+i,el).textContent=(ar?'الفجوة ':'gap ')+num(g);if(g>best){best=g;bi=i}});$('#ures',el).innerHTML=`<b>${num(tot)}</b>${esc(ar?'نقاط قيمة مخفية من سبعين':'points of hidden value out of 70')}<span>${esc(ar?'أكبر فجوة في عدسة ':'Largest gap in the lens: ')}${esc(ls[bi])}</span>`};
+  $$('input',el).forEach(x=>x.oninput=up);up()},
+ cow(el){const ar=L()==='ar';el.innerHTML=`<div class="num"><label for="cm">${ar?'ما يضيع كل شهر بالريال':'What slips away each month (SAR)'}</label><input id="cm" inputmode="numeric" value="20000"></div><div class="num"><label for="cn">${ar?'أشهر التأجيل':'Months of delay'}</label><input id="cn" inputmode="numeric" value="6"></div><div class="res" id="cres" aria-live="polite"></div>`;
+  const up=()=>{const m=+String($('#cm',el).value).replace(/[^\d]/g,'')||0,n=+String($('#cn',el).value).replace(/[^\d]/g,'')||0;$('#cres',el).innerHTML=`<b>${num(m*n)}</b>${esc(ar?'ريال كلفة الانتظار':'SAR cost of waiting')}<span>${esc(ar?'كل يوم تأجيل يكلف تقريبا ':'Each day of delay costs about ')}${num(Math.round(m/30))}${esc(ar?' ريال':' SAR')}</span>`};
+  $$('input',el).forEach(x=>x.oninput=up);up()},
+ gate(el){const ar=L()==='ar';const g=ar?['نظامية بالكامل ومرخصة حيث يلزم','مربحة لكل الأطراف بالأرقام','تنجو من انخفاض الطلب خمس عشرة نقطة وارتفاع الكلفة خمسة عشر بالمئة','لها مخرج واضح قبل الدخول','مربوطة بنظام أو رؤية أو اتجاه طلب']:['Fully lawful, licensed where required','Profitable for all parties in numbers','Survives demand −15 points and costs +15%','Has a clear exit before entry','Tied to a regulation, vision or demand trend'];
+  const p=ar?['المستثمر','المالك أو المطور','المستخدم النهائي','العميل المؤسسي','المجتمع والدولة','كُن']:['Investor','Owner or developer','End user','Institutional client','Community and state','KON'];
+  el.innerHTML=`<h4 style="margin:.2rem 0 .4rem;font-size:13.5px;color:var(--mute)">${ar?'البوابات الخمس':'Five gates'}</h4>${g.map((x,i)=>`<label class="chk"><input type="checkbox" data-g="${i}">${esc(x)}</label>`).join('')}<h4 style="margin:1.2rem 0 .4rem;font-size:13.5px;color:var(--mute)">${ar?'من يربح':'Who wins'}</h4>${p.map((x,i)=>`<label class="chk"><input type="checkbox" data-p="${i}">${esc(x)}</label>`).join('')}<div class="res" id="gres" aria-live="polite"></div>`;
+  const up=()=>{const gg=$$('[data-g]:checked',el).length,pp=$$('[data-p]:checked',el).length;const ok=gg===5&&pp===6;$('#gres',el).innerHTML=`<b>${num(gg+pp)} / ${num(11)}</b>${esc(ok?(ar?'الفرصة جاهزة لتُعرض':'Ready to present'):(ar?'أعد التصميم قبل العرض':'Redesign before presenting'))}<span>${esc(ok?(ar?'مرت من كل البوابات ويربح فيها الستة':'Passed every gate and all six win'):(ar?'كل بوابة أو طرف غير محقق هو أول مكان ستفشل منه':'Every unchecked gate or party is where it will fail first'))}</span>`};
+  $$('input',el).forEach(x=>x.onchange=up);up()}
+};
+
+/* ---------- ask ---------- */
+const STOP=new Set('في من على إلى عن ما ماذا كيف هل أن إن لا لم لن هو هي هم أنا أنت نحن هذا هذه ذلك التي الذي كل مع أو ثم قد كان يكون لكن بعد قبل عند حين the a an of to in is are and or how what why do does i my me you your for with on at be can it this that'.split(' '));
+const norm=s=>String(s).toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ');
+const toks=s=>norm(s).split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)).map(w=>w.replace(/^(ال|وال|بال|لل|و)(?=..)/,''));
+let IDX=null;
+function buildIdx(){IDX=[];CH.forEach(c=>c.facets.forEach((f,i)=>{['ar','en'].forEach(lg=>{const text=t2(c,lg)+' '+f.t[lg]+' '+f.t[lg]+' '+facetText(f,lg);IDX.push({c,i,lg,tk:toks(text)})})}))}
+const t2=(c,lg)=>c.title[lg]+' '+c.title[lg]+' '+c.stone[lg]+' '+c.line[lg];
+function search(q,k=6){if(!IDX)buildIdx();const qt=toks(q);if(!qt.length)return[];const N=IDX.length,df={};qt.forEach(w=>{df[w]=IDX.filter(d=>d.tk.some(x=>x.startsWith(w)||w.startsWith(x)&&x.length>3)).length});
+ const sc=IDX.map(d=>{let s=0;qt.forEach(w=>{const tf=d.tk.filter(x=>x.startsWith(w)||(w.startsWith(x)&&x.length>3)).length;if(tf)s+=(1+Math.log(tf))*Math.log(1+N/(1+df[w]))});if(S.role&&d.c.facets[d.i].r&&d.c.facets[d.i].r[S.role])s*=1.1;return [s,d]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+ const seen=new Set(),out=[];for(const [s,d] of sc){const key=d.c.id+':'+d.i;if(seen.has(key))continue;seen.add(key);out.push(d);if(out.length>=k)break}return out}
+function vAsk(){
+ const u=U();
+ return shell('ask',`<div class="wrap ask"><h1>${esc(u.ask)}</h1><p class="lead" style="color:var(--ink2);max-width:40rem">${esc(u.askLead)}</p>
+ <div class="msgs" id="msgs" aria-live="polite">${(S.chat||[]).map(msgHTML).join('')}</div>
+ ${(S.chat||[]).length?'':`<div class="sugg" id="sugg">${u.sugg.map(s=>`<button data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
+ <div class="askbar"><form class="askline" id="askF"><input name="q" placeholder="${esc(u.askPh)}" aria-label="${esc(u.askPh)}" autocomplete="off" enterkeyhint="send"><button class="btn sm">${esc(u.send)}</button></form><p class="note">${esc(u.aiNote)}</p></div></div>`);
+}
+function msgHTML(m){
+ const u=U();if(m.r==='q')return `<div class="msg q">${esc(m.x)}</div>`;
+ const cites=(m.c||[]).map(k=>{const [cid,i]=k.split(':');const c=byId[cid];if(!c||!c.facets[+i])return '';return `<a href="#/r/${cid}/${+i+1}">${gem(c,16)}${esc(t(c.facets[+i].t))}</a>`}).join('');
+ return `<div class="msg a">${m.fb?`<div class="lbl">${esc(u.fallback)}</div>`:''}${md(m.x||'')}${cites?`<div class="lbl" style="margin-top:.6rem">${esc(u.sources)}</div><div class="cites">${cites}</div>`:''}</div>`;
+}
+async function ask(q){
+ q=q.trim().slice(0,600);if(!q)return;const u=U();
+ S.chat=(S.chat||[]).concat([{r:'q',x:q}]).slice(-30);save();
+ const box=$('#msgs');if(box){box.insertAdjacentHTML('beforeend',msgHTML({r:'q',x:q})+`<div class="typing" id="typing">…</div>`);$('#sugg')&&$('#sugg').remove();box.lastElementChild.scrollIntoView({block:'end',behavior:'smooth'})}
+ const hits=search(q,7);const lg=L();
+ const ctx=hits.map(d=>({id:d.c.id+':'+d.i,chapter:d.c.title[lg],stone:d.c.stone[lg],title:d.c.facets[d.i].t[lg],text:plain(facetText(d.c.facets[d.i],lg)).slice(0,1800)}));
+ let ans=null;
+ try{const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'ask',q,lang:S.lang,langName:AI_LANGS[S.lang]?AI_LANGS[S.lang][0]:(lg==='ar'?'Arabic':'English'),role:S.role?BOOK.roles[S.role].en:'',history:(S.chat||[]).slice(-6,-1).map(m=>({r:m.r,x:String(m.x).slice(0,600)})),ctx})});const j=await r.json();if(j.ok&&j.answer)ans={r:'a',x:j.answer,c:(j.cites||[]).filter(k=>ctx.some(c=>c.id===k)).slice(0,4)}}catch(e){}
+ if(!ans){ans=hits.length?{r:'a',fb:1,x:hits.slice(0,3).map(d=>'**'+d.c.facets[d.i].t[lg]+'**\n'+plain(facetText(d.c.facets[d.i],lg)).split('\n').filter(Boolean)[0].slice(0,260)+'…').join('\n\n'),c:hits.slice(0,4).map(d=>d.c.id+':'+d.i)}:{r:'a',fb:1,x:lg==='ar'?'لم أجد في الكتاب ما يقترب من سؤالك جرب كلمات أخرى مثل الفشل أو القيمة أو المخاطرة':'Nothing in the book comes close yet. Try words like failure, worth or risk',c:[]}}
+ if(!ans.c.length&&hits.length)ans.c=hits.slice(0,3).map(d=>d.c.id+':'+d.i);
+ S.chat.push(ans);save();
+ const ty=$('#typing');if(ty)ty.outerHTML=msgHTML(ans);else if(location.hash.startsWith('#/ask'))render();
+ const last=$('#msgs')&&$('#msgs').lastElementChild;last&&last.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+/* ---------- vault ---------- */
+function vVault(){
+ const u=U();const list=(S.saved||[]).slice().reverse();
+ return shell('vault',`<div class="wrap"><section class="sec" style="border:0"><h2>${esc(u.vault)}</h2><p class="lead">${esc(u.vaultLead)}</p>
+ ${list.length?`<div class="row" style="margin-bottom:.6rem"><button class="btn ghost sm" id="expAll">${esc(u.export)}</button></div><div class="qlist">${list.map(q=>{const c=byId[q.cid];return `<div class="qitem"><blockquote>${esc(q.x)}</blockquote><div class="meta">${c?gem(c,18):''}<span>${c?esc(t(c.stone)):''}</span><a href="#/r/${q.cid}/${q.fi}">${esc(u.open)}</a><button data-card="${q.id}">${esc(u.card)}</button><button data-del="${q.id}">${esc(u.del)}</button></div></div>`}).join('')}</div>`:`<p class="empty">${esc(u.vaultEmpty)}</p>`}
+ </section></div>`);
+}
+
+/* ---------- quote card ---------- */
+async function quoteCard(text,c){
+ await (document.fonts&&document.fonts.ready);
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const night=document.documentElement.dataset.theme==='night';
+ g.fillStyle=night?'#0c1517':'#f3eee4';g.fillRect(0,0,W,H);
+ const ink=night?'#e9e2d4':'#10292c';const rtl=/[\u0600-\u06FF]/.test(text);
+ // stone
+ const img=new Image();const svg=gem(c,300,{full:true}).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/var\(--ink\)/g,ink);
+ await new Promise(r=>{img.onload=r;img.onerror=r;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ try{g.drawImage(img,W/2-110,120,220,220)}catch(e){}
+ g.fillStyle=ink;g.textAlign='center';g.direction=rtl?'rtl':'ltr';
+ const fs=text.length>160?54:text.length>90?62:72;g.font=`600 ${fs}px "Markazi Text", serif`;
+ const words=text.split(/\s+/),lines=[];let line='';for(const w of words){const tt=line?line+' '+w:w;if(g.measureText(tt).width>W-200&&line){lines.push(line);line=w}else line=tt}if(line)lines.push(line);
+ const lh=fs*1.45,y0=Math.max(430,(H-lines.length*lh)/2+40);lines.slice(0,12).forEach((l,i)=>g.fillText(l,W/2,y0+i*lh));
+ g.font='500 34px "Markazi Text", serif';g.fillStyle=night?'#b9b3a6':'#41585a';g.fillText(t(c.stone)+' · '+t(BOOK.name),W/2,H-150);
+ g.font='400 26px "IBM Plex Sans Arabic", sans-serif';g.fillStyle='#a8512b';g.fillText(location.host+'/book',W/2,H-95);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'kon-code.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:t(BOOK.name)});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kon-code.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
+/* ---------- selection pill ---------- */
+const pill=document.createElement('div');pill.className='pill';pill.innerHTML=`<button data-a="save"></button><button data-a="card"></button><button data-a="ask"></button>`;document.body.appendChild(pill);
+let selInfo=null;
+document.addEventListener('selectionchange',()=>{clearTimeout(pill._t);pill._t=setTimeout(()=>{
+ const s=getSelection();const x=s&&String(s).trim();if(!x||x.length<8||!RD){pill.classList.remove('on');selInfo=null;return}
+ const leaf=s.anchorNode&&s.anchorNode.parentElement&&s.anchorNode.parentElement.closest('.leaf');if(!leaf){pill.classList.remove('on');return}
+ const rect=s.getRangeAt(0).getBoundingClientRect();const u=U();
+ pill.children[0].textContent=u.saveQ;pill.children[1].textContent=u.card;pill.children[2].textContent=u.ask;
+ selInfo={x:x.slice(0,600),cid:RD.c.id,fi:+leaf.dataset.i};
+ pill.style.top=Math.max(70,rect.top-52)+'px';pill.style.left=Math.min(innerWidth-230,Math.max(10,rect.left+rect.width/2-110))+'px';pill.classList.add('on')},180)});
+pill.addEventListener('mousedown',e=>e.preventDefault());
+pill.onclick=e=>{const a=e.target.dataset.a;if(!a||!selInfo)return;const c=byId[selInfo.cid];
+ if(a==='save'){S.saved=(S.saved||[]).concat([{id:Date.now().toString(36),...selInfo,ts:Date.now()}]);save();toast(U().savedT)}
+ if(a==='card')quoteCard(selInfo.x,c);
+ if(a==='ask'){const q=(L()==='ar'?'اشرح لي هذا وكيف أطبقه: ':'Explain this and how I apply it: ')+selInfo.x;location.hash='#/ask';setTimeout(()=>ask(q),60)}
+ pill.classList.remove('on');getSelection().removeAllRanges()};
+
+/* ---------- settings + onboarding ---------- */
+const sheet=document.createElement('div');sheet.className='sheet';sheet.innerHTML='<div class="bg"></div><div class="card" role="dialog" aria-modal="true"></div>';document.body.appendChild(sheet);
+sheet.querySelector('.bg').onclick=closeSheet;
+function closeSheet(){sheet.classList.remove('open');sheet.classList.remove('ob')}
+function openSettings(focus){
+ const u=U(),card=$('.card',sheet);
+ card.innerHTML=`<button class="ibtn x" aria-label="×">${I('x')}</button><h3>${esc(u.settings)}</h3>
+ <h4 id="lh">${esc(u.lang)}</h4><div class="seg">${[['ar','العربية'],['en','English']].map(([k,n])=>`<button class="chip ${S.lang===k?'on':''}" data-lang="${k}">${n}</button>`).join('')}</div>
+ <h4>${esc(u.aiLangs)}</h4><div class="seg">${Object.entries(AI_LANGS).map(([k,[n]])=>`<button class="chip ${S.lang===k?'on':''}" data-lang="${k}">${n}</button>`).join('')}</div>
+ <h4>${esc(u.size)}</h4><div class="seg">${['s','m','l','xl'].map((k,i)=>`<button class="chip ${S.size===k?'on':''}" data-size="${k}" style="font-size:${13+i*2}px">${S.lang==='ar'?'أ':'A'}</button>`).join('')}</div>
+ <h4>${esc(u.theme)}</h4><div class="seg">${[['',u.auto],['paper',u.paper],['night',u.night]].map(([k,n])=>`<button class="chip ${S.theme===k?'on':''}" data-theme="${k}">${esc(n)}</button>`).join('')}</div>
+ <h4>${esc(u.role)}</h4><div class="seg">${Object.entries(BOOK.roles).map(([k,v])=>`<button class="chip ${S.role===k?'on':''}" data-role="${k}">${esc(t(v))}</button>`).join('')}</div>
+ <h4>${esc(u.remind)}</h4><button class="btn ghost sm" id="ics">${esc(u.remind)}</button><p class="note">${esc(u.remindN)}</p>
+ <h4>${esc(u.reset)}</h4><button class="btn ghost sm" id="rst">${esc(u.reset)}</button>`;
+ $('.x',card).onclick=closeSheet;
+ card.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang){S.lang=b.dataset.lang;save();closeSheet();applyPrefs();render()}
+  else if(b.dataset.size){S.size=b.dataset.size;save();applyPrefs();openSettings()}
+  else if(b.dataset.theme!=null&&b.dataset.theme!==undefined&&b.hasAttribute('data-theme')){S.theme=b.dataset.theme;save();applyPrefs();openSettings()}
+  else if(b.dataset.role){S.role=S.role===b.dataset.role?'':b.dataset.role;save();openSettings();if(!RD)render()}
+  else if(b.id==='ics')ics();
+  else if(b.id==='rst'){if(confirm(u.resetQ)){localStorage.removeItem(KEY);S=base();applyPrefs();closeSheet();location.hash='#/';render()}}};
+ sheet.classList.add('open');setTimeout(()=>{(focus==='lang'?$('#lh',card):$('.x',card)).scrollIntoView({block:'nearest'});$('.x',card).focus()},30);
+}
+function onboarding(){
+ const u=U(),card=$('.card',sheet);sheet.classList.add('ob');
+ card.innerHTML=`<h3>${esc(u.roleQ)}</h3><p>${esc(u.roleLead)}</p><div class="seg">${Object.entries(BOOK.roles).map(([k,v])=>`<button class="chip" data-r="${k}">${esc(t(v))}</button>`).join('')}</div>
+ <h4>${esc(u.lang)}</h4><div class="seg">${[['ar','العربية'],['en','English']].map(([k,n])=>`<button class="chip ${S.lang===k?'on':''}" data-l="${k}">${n}</button>`).join('')}</div>
+ <div class="row mt"><button class="btn ghost sm" id="obSkip">${esc(u.skip)}</button></div>`;
+ card.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.l){S.lang=b.dataset.l;save();applyPrefs();onboarding();render(true)}
+  if(b.dataset.r){S.role=b.dataset.r;S.seen=1;save();closeSheet();render()}
+  if(b.id==='obSkip'){S.seen=1;save();closeSheet()}};
+ sheet.classList.add('open');
+}
+function ics(){
+ const d=new Date();d.setDate(d.getDate()+1);const ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ const url=location.origin+'/book/';const title=(L()==='ar'?'وجه اليوم من ':'Facet of the day · ')+t(BOOK.name);
+ const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//KON//Code//AR','BEGIN:VEVENT','UID:kon-code-daily-'+Date.now()+'@kon','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+ds+'T080000','DURATION:PT7M','RRULE:FREQ=DAILY','SUMMARY:'+title,'URL:'+url,'DESCRIPTION:'+url,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='kon-code-daily.ics';a.click();
+}
+const toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+
+/* ---------- router ---------- */
+function render(keepSheet){
+ stopTTS();RD=null;document.body.classList.remove('reading');pill.classList.remove('on');
+ const h=location.hash.replace(/^#\/?/,'').split('/');
+ if(h[0]==='r'){app.innerHTML=vReader(h[1],h[2]);wireReader(byId[h[1]]||CH[0],+h[2]||0)}
+ else if(h[0]==='toc')app.innerHTML=vToc();
+ else if(h[0]==='ask')app.innerHTML=vAsk();
+ else if(h[0]==='vault')app.innerHTML=vVault();
+ else app.innerHTML=vHome();
+ if(h[0]!=='r')window.scrollTo(0,0);
+ const sb=$('#setBtn');if(sb)sb.onclick=()=>openSettings();
+ $$('[data-role]',app).forEach(b=>b.onclick=()=>{S.role=b.dataset.role;save();render();setTimeout(()=>$('.roles').scrollIntoView({block:'center'}),10)});
+ $$('[data-q]',app).forEach(b=>b.onclick=()=>{if(!location.hash.startsWith('#/ask'))location.hash='#/ask';setTimeout(()=>ask(b.dataset.q),40)});
+ const ha=$('#homeAsk');if(ha)ha.onsubmit=e=>{e.preventDefault();const q=ha.q.value;location.hash='#/ask';setTimeout(()=>ask(q),40)};
+ const af=$('#askF');if(af)af.onsubmit=e=>{e.preventDefault();const q=af.q.value;af.q.value='';ask(q)};
+ $$('[data-del]',app).forEach(b=>b.onclick=()=>{S.saved=S.saved.filter(q=>q.id!==b.dataset.del);save();render()});
+ $$('[data-card]',app).forEach(b=>b.onclick=()=>{const q=S.saved.find(x=>x.id===b.dataset.card);if(q)quoteCard(q.x,byId[q.cid])});
+ const ex=$('#expAll');if(ex)ex.onclick=async()=>{const s=S.saved.map(q=>'«'+q.x+'»\n— '+t(byId[q.cid].stone)+' · '+t(BOOK.name)).join('\n\n');try{await navigator.clipboard.writeText(s);toast(U().copied)}catch(e){}};
+ if(!keepSheet&&!S.seen&&h[0]!=='r'&&!sheet.classList.contains('open'))setTimeout(onboarding,700);
+}
+addEventListener('hashchange',()=>{closeSheet();render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();pill.classList.remove('on')}});
+applyPrefs();render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+window.KONCODE={CH,search,S:()=>S};
+})();
+</script>
+</body>
+</html>
