@@ -1,4 +1,4 @@
-const V='kon-code-337d85dd0c';
+const V='kon-code-17beb895ff';
 const CORE=['./','fonts/fonts.css','fonts/markazitext-400-arabic.woff2','fonts/markazitext-400-latin.woff2','fonts/ibmplexsansarabic-400-arabic.woff2','fonts/ibmplexsansarabic-400-latin.woff2','fonts/ibmplexsansarabic-600-arabic.woff2','fonts/ibmplexsansarabic-600-latin.woff2','icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
