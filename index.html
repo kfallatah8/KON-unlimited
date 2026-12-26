@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0f0e">
+<title>مشاريع 88 من كُن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0f0e;--ink2:#151816;--line:#2a2e2b;--ivory:#efe9dc;--mute:#a39d8f;--brass:#c3a36b;--brass2:#8a7149;--teal:#4f8f86}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--ivory);font:400 16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.brand{font-family:Amiri,serif;color:var(--brass);font-size:15px;letter-spacing:.5px}
+h1{font-family:Amiri,serif;font-size:clamp(44px,11vw,76px);line-height:1.1;margin:10px 0 14px;font-weight:700}
+h1 span{color:var(--brass)}
+.lead{color:var(--mute);max-width:560px}
+.meter{display:flex;align-items:center;gap:14px;margin-top:26px}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass2),var(--brass));width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.meter b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tools{position:sticky;top:0;z-index:5;background:rgba(13,15,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid var(--line)}
+.search{width:100%;background:var(--ink2);border:1px solid var(--line);color:var(--ivory);border-radius:12px;padding:12px 14px;font:inherit;outline:none}
+.search:focus{border-color:var(--brass2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:none;color:var(--mute);border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{border-color:var(--brass);color:var(--ivory);background:rgba(195,163,107,.1)}
+.list{padding:18px 0 80px;display:grid;gap:12px}
+.card{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--brass2);transform:translateY(-1px)}
+.num{font-family:Amiri,serif;font-size:28px;color:var(--brass);line-height:1;text-align:center;padding-top:4px}
+.card h3{font-size:19px;font-weight:600;line-height:1.4}
+.card h3 small{font-weight:400;color:var(--mute);font-size:13px;margin-inline-start:6px;direction:ltr;unicode-bidi:isolate}
+.card p{color:#cfc8b8;font-size:15px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}
+.tag.deep{border-color:var(--teal);color:#9fd1c9}
+.empty-slot{border:1px dashed var(--line);border-radius:16px;padding:16px 18px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between}
+/* detail */
+#detail{display:none}
+body.d #detail{display:block}
+body.d #home{display:none}
+.back{display:inline-flex;gap:8px;align-items:center;margin:26px 0 10px;color:var(--mute);text-decoration:none;font-size:15px}
+.dh{padding:10px 0 26px;border-bottom:1px solid var(--line)}
+.dh .num{text-align:start;font-size:40px}
+.dh h2{font-family:Amiri,serif;font-size:clamp(36px,9vw,58px);line-height:1.15;margin:6px 0 6px}
+.dh .en{color:var(--mute);direction:ltr;unicode-bidi:isolate;font-size:15px}
+.dh .line{font-size:19px;margin-top:14px;max-width:640px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.fact{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact span{display:block;font-size:12px;color:var(--mute)}
+.fact b{font-weight:500;font-size:14px}
+.sec{padding:26px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(10px);animation:in .6s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.sec h4{font-size:13px;color:var(--brass);font-weight:500;letter-spacing:.3px;margin-bottom:10px}
+.sec ul{list-style:none;display:grid;gap:8px}
+.sec li{position:relative;padding-inline-start:18px}
+.sec li:before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--brass2)}
+.step{background:linear-gradient(135deg,rgba(195,163,107,.12),rgba(79,143,134,.08));border:1px solid var(--brass2);border-radius:16px;padding:18px;font-size:17px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;padding:26px 0 70px}
+.btn{border:1px solid var(--brass);background:none;color:var(--ivory);border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}
+.btn.ghost{border-color:var(--line);color:var(--mute)}
+.note{color:var(--mute);font-size:13px;margin-top:8px}
+footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ivory);color:var(--ink);padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;font-size:14px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:520px){.facts{grid-template-columns:1fr 1fr}.card{grid-template-columns:40px 1fr;padding:16px}.num{font-size:24px}}
+@media print{.tools,.actions,.back,footer{display:none}body{background:#fff;color:#111}.card,.fact{background:#fff}.sec{opacity:1;transform:none;animation:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sec{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="wrap">
+    <header>
+      <div class="brand">كُن</div>
+      <h1>مشاريع <span>88</span></h1>
+      <p class="lead">فرص وفجوات ونماذج عمل جاهزة للنقاش مع أي مستثمر أو جهة أو شريك<br>كل مشروع يبدأ من مشكلة حقيقية وينتهي بخطوة أولى واضحة</p>
+      <div class="meter"><div class="bar"><i id="bar"></i></div><b id="count"></b></div>
+    </header>
+  </div>
+  <div class="tools"><div class="wrap">
+    <input class="search" id="q" type="search" placeholder="ابحث عن مشروع أو قطاع" aria-label="بحث">
+    <div class="chips" id="chips"></div>
+  </div></div>
+  <div class="wrap"><div class="list" id="list"></div>
+  <footer>الأرقام والأسماء أولية وتتأكد في الدراسة الكاملة لكل مشروع<br>آخر تحديث <span id="upd"></span></footer></div>
+</main>
+<section id="detail"><div class="wrap" id="dbody"></div></section>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.K88,items=D.items.slice().sort(function(a,b){return a.n-b.n}),sector="الكل",q="";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+$("count").textContent=items.length+" من "+D.goal;
+$("upd").textContent=D.updated;
+requestAnimationFrame(function(){setTimeout(function(){$("bar").style.width=Math.min(100,items.length/D.goal*100)+"%"},150)});
+var secs=["الكل"].concat(D.sectors.filter(function(s){return items.some(function(i){return i.sector===s})}));
+$("chips").innerHTML=secs.map(function(s){return '<button class="chip'+(s===sector?' on':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("");
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;sector=b.dataset.s;[].forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c===b)});render()});
+$("q").addEventListener("input",function(e){q=e.target.value.trim();render()});
+function render(){
+  var r=items.filter(function(i){return(sector==="الكل"||i.sector===sector)&&(!q||(i.name+i.en+i.line+i.sector).toLowerCase().indexOf(q.toLowerCase())>-1)});
+  var h=r.map(function(i){return '<a class="card" href="#'+esc(i.id)+'"><div class="num">'+i.n+'</div><div><h3>'+esc(i.name)+'<small>'+esc(i.en)+'</small></h3><p>'+esc(i.line)+'</p><div class="tags"><span class="tag">'+esc(i.sector)+'</span><span class="tag">'+esc(i.stage)+'</span>'+(i.deep?'<span class="tag deep">دراسة حالة كاملة</span>':'')+'</div></div></a>'}).join("");
+  if(sector==="الكل"&&!q&&items.length<D.goal)h+='<div class="empty-slot"><span>المشروع '+(items.length+1)+'</span><span>يضاف قريبا</span></div>';
+  $("list").innerHTML=h||'<p class="note">لا توجد نتائج</p>';
+}
+function list(t,a){return a&&a.length?'<div class="sec"><h4>'+t+'</h4><ul>'+a.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div>':""}
+function detail(id){
+  var i=items.filter(function(x){return x.id===id})[0];
+  if(!i){document.body.classList.remove("d");return}
+  var h='<a class="back" href="#">→ كل المشاريع</a><div class="dh"><div class="num">'+i.n+'</div><h2>'+esc(i.name)+'</h2><div class="en">'+esc(i.en)+'</div><p class="line">'+esc(i.line)+'</p><div class="facts"><div class="fact"><span>القطاع</span><b>'+esc(i.sector)+'</b></div><div class="fact"><span>المرحلة</span><b>'+esc(i.stage)+'</b></div><div class="fact"><span>رأس المال</span><b>'+esc(i.capital)+'</b></div></div></div>';
+  h+=list("المشكلة",i.problem)+list("الفكرة الأعمق",i.insight)+list("ما يدعمها",i.proof)+list("النموذج",i.model)+list("مصادر الدخل",i.revenue)+list("لماذا الآن",i.why_now)+list("المخاطر وما يجب التحقق منه",i.risks);
+  h+='<div class="sec"><h4>الخطوة الأولى</h4><div class="step">'+esc(i.first_step)+'</div></div>';
+  if(i.kon_role)h+='<div class="sec"><h4>دور كُن</h4><p>'+esc(i.kon_role)+'</p></div>';
+  if(!i.deep)h+='<p class="note">ملخص أولي والدراسة الكاملة تضاف لاحقا</p>';
+  h+='<div class="actions"><button class="btn" id="share">مشاركة الرابط</button><button class="btn ghost" onclick="print()">حفظ PDF</button></div>';
+  $("dbody").innerHTML=h;
+  [].forEach.call(document.querySelectorAll(".sec"),function(s,k){s.style.animationDelay=(k*60)+"ms"});
+  $("share").addEventListener("click",function(){var u=location.href;if(navigator.share){navigator.share({title:i.name+" من كُن",url:u}).catch(function(){})}else{navigator.clipboard.writeText(u);toast("تم نسخ الرابط")}});
+  document.body.classList.add("d");window.scrollTo(0,0);document.title=i.name+" | مشاريع 88";
+}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1800)}
+function route(){var id=location.hash.slice(1);if(id){detail(decodeURIComponent(id))}else{document.body.classList.remove("d");document.title="مشاريع 88 من كُن"}}
+window.addEventListener("hashchange",route);render();route();
+})();
+</script>
+</body>
+</html>
