@@ -37,7 +37,7 @@ function intl(p){p=num(p);return p.startsWith('05')?'966'+p.slice(1):''}
 function draw(){L.innerHTML='';D.filter(x=>F=='all'||x.seg==F||(F=='mob'&&num(x.phone).startsWith('05'))||(F=='todo'&&!st[x.name])).forEach(x=>{
  const c=document.createElement('div');c.className='c'+(st[x.name]?' done':'');
  const tel=num(x.phone),wa=intl(x.phone);const q=encodeURIComponent(x.name.split('(')[0]+' جدة');
- const msg=encodeURIComponent(x.seg=='car'?'السلام عليكم · معك فريق كُن':'السلام عليكم · معك فريق كُن · ودنا نكلم مديرة الاستوديو بخصوص نظام الحجز والاشتراكات');
+ const msg=encodeURIComponent(x.seg=='car'?'السلام عليكم · معك فريق كُن · ودنا نكلم المسؤول عن التشغيل بخصوص تجهيز المكتب لموسم رمضان':'السلام عليكم · معك فريق كُن · ودنا نكلم مديرة الاستوديو بخصوص نظام الحجز والاشتراكات');
  c.innerHTML=`<div class="top"><div class="rk">${x.rank}</div><div><div class="nm">${esc(x.name)}</div><div class="meta">${x.seg=='car'?'تأجير سيارات':esc(x.kind)} · ${esc(x.area)} · ${x.rating??'-'}★ (${x.reviews})</div></div><div class="sc"><b>${x.score}</b><small>من 100</small></div></div>
  <div class="bar"><i style="width:${x.fit*2}px"></i><i class="s" style="width:${x.sig*2}px"></i><i class="r" style="width:${x.reach*2}px"></i></div>
  <div class="rs">${esc(x.reason)}</div>
