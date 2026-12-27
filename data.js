@@ -36,11 +36,6 @@ window.STAGES = [
   why:"Credible cultural stage in Jeddah for the deeper, conscious side of the album, and it links to Art Jameel's arts and health work.",
   route:"Pitch a listening session of FLOWING with a talk on music as healing.",
   contacts:[["+966 55 834 7921 (official site + Google Maps)","2"],["hayyjameel.org/contact","site"]], link:"https://hayyjameel.org" },
-{ id:"asiancup", name:"AFC Asian Cup Saudi Arabia 2027", ar:"كأس آسيا 2027", org:"Local Organising Committee + SAFF", where:"Riyadh, Jeddah, Al-Khobar (8 stadiums)", region:"sa", when:"Postponed: now 23 Dec 2027 to 21 Jan 2028 (AFC decision 3 Nov 2026, FIFA approval pending)", status:"watch", fit:4,
-  facts:"The AFC moved the tournament from January 2027 to 23 Dec 2027 to 21 Jan 2028 because of the regional security situation. It keeps the name AFC Asian Cup 2027 and the same three host cities. No official tournament song is listed publicly.",
-  why:"Khalid already works with the LOC, so this stays the warmest door, and the delay gives a full year to prepare a supporters' song properly instead of rushing it.",
-  route:"Through the proper internal channel only: ask your LOC manager who owns fan zones and ceremonies, declare that you manage the artists, and offer a fan zone set or a supporters' version of a hit. Do not use the VIP role to pitch guests.",
-  contacts:[["Internal LOC channel","nf"]], link:"https://www.aljazeera.com/sports/2026/11/3/afc-reschedules-asian-cup-2027-in-saudi-arabia-amid-regional-conflict" },
 { id:"marathon", name:"Riyadh Marathon 2027", ar:"ماراثون الرياض", org:"Sports for All Federation", where:"Riyadh, venue not confirmed (listings disagree)", region:"sa", when:"Saturday 30 Jan 2027 (several race listings agree)", status:"open", fit:3,
   facts:"Race village with food trucks and music. Past registration ran through the Riyadh Marathon site and the Sports for All app.",
   why:"Energy song plus a positive message, family crowd, government sport brand.",
@@ -155,9 +150,6 @@ window.PARTNERS = [
 { id:"qatrah", name:"Ministry of Environment, Water and Agriculture, «Qatrah» water saving", ar:"برنامج قطرة", type:"gov", song:"A FLOWING song about every drop", hook:"Qatrah aims to cut daily use per person to 150 litres by 2030. No 2026 campaign found.",
   idea:"A playful school song about water flowing and being saved, with a dance challenge.", when:"World Water Day, 22 March",
   contacts:[["Not found","nf"]], link:"https://www.waterworld.com/international/potable-water/article/16202937/saudi-arabia-launches-program-for-a-drastic-reduction-in-water-use" },
-{ id:"loc", name:"AFC Asian Cup 2027 LOC and SAFF", ar:"اللجنة المنظمة لكأس آسيا", type:"sport", song:"A fun chant style hit or a new supporters' song", hook:"Now 23 Dec 2027 to 21 Jan 2028 after the AFC postponement. No official song listed publicly. Khalid works with the LOC.",
-  idea:"Fan zone sets and a supporters' version for the Saudi team run. Go through the internal owner of fan engagement and declare the interest.", when:"Prepare through 2027. A supporters' song needs to be out by autumn 2027",
-  contacts:[["Internal LOC channel","nf"]], link:"https://www.aljazeera.com/sports/2026/11/3/afc-reschedules-asian-cup-2027-in-saudi-arabia-amid-regional-conflict" },
 { id:"sfa", name:"Saudi Sports for All Federation", ar:"الاتحاد السعودي للرياضة للجميع", type:"sport", song:"No Time (if its message fits) or a new running anthem", hook:"Runs the Riyadh Marathon (30 Jan 2027) and national activity campaigns such as «Start Now» and walking challenges.",
   idea:"An official running and walking anthem with a tempo for runners, played in the race village and the app.", when:"Marathon week, National Day walks",
   contacts:[["Not found (office: Building 4.07, Al Aqiq, Riyadh, from Maps)","nf"]], link:"https://www.sportsforall.com.sa" },
@@ -177,7 +169,7 @@ window.PARTNERS = [
   idea:"Sherlock Holmes as the promo song for a detective or crime series. The brand has already bought Saudi rap.", when:"Ramadan 2027 series season",
   contacts:[["Not found","nf"]], link:"https://scenenow.com/Buzz/Shahid-Launches-New-Campaign-Starring-Mandoob-El-Saytara" },
 { id:"telco", name:"Telcos and big brands via their agencies", ar:"stc، موبايلي، زين، بيبسي", type:"brand", song:"Party hits, FLOWING singles", hook:"Mobily ran a 20th anniversary campaign. Pepsi's largest global campaign of 2026 was made by Saudi agency BigTime Creative Shop. Lay's made a football chant with Anghami.",
-  idea:"Agencies choose the music, so pitch the agencies with a sync catalogue page: clean edits, instrumentals, 15 and 30 second cuts.", when:"Ramadan, Asian Cup, National Day",
+  idea:"Agencies choose the music, so pitch the agencies with a sync catalogue page: clean edits, instrumentals, 15 and 30 second cuts.", when:"Ramadan, National Day",
   contacts:[["Not found","nf"]], link:"https://www.arabnews.pk/node/2640742" },
 { id:"ea", name:"EA Sports FC and game soundtracks", ar:"", type:"brand", song:"An Afro track from FLOWING", hook:"Elyanna's «Ganeny» was the first Arabic song on an EA Sports FC soundtrack (FC 25). EA's music team picks the tracks.",
   idea:"Pitch one Arabic Afro track through a sync agent or distributor with a games pitch.", when:"Soundtracks are usually picked months before the autumn release",
@@ -206,5 +198,5 @@ window.CAL = [
 ["October 2027","NCA cyber awareness month, World Mental Health Day 10 Oct, Riyadh Season opens","gov"],
 ["Nov 2027","All Africa Festival Abu Dhabi, Cairo Jazz Festival","stage"],
 ["December 2027","Riyadh Music Week and Fringe (no 2026 edition found), Soundstorm 2027 (dates not announced), Sole DXB, XP Music Futures","stage"],
-["23 Dec 2027 to 21 Jan 2028","AFC Asian Cup (postponed from January 2027), Riyadh, Jeddah, Al-Khobar","sport"]
+["23 Dec 2027 to 21 Jan 2028","sport"]
 ];
