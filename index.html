@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>خطة لينكدإن كُن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Readex+Pro:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d3b3a;      /* dark royal teal */
+  --ink2:#3d5c5a;
+  --paper:#f4efe5;    /* cream */
+  --paper2:#ebe4d6;
+  --cu:#a8512b;       /* copper, the single accent */
+  --rule:rgba(13,59,58,.18);
+  --max:760px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.95 "IBM Plex Sans Arabic",system-ui,sans-serif;text-rendering:optimizeLegibility}
+.en{direction:ltr;text-align:left;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:500;line-height:1.45}
+a{color:var(--cu);text-decoration:none;border-bottom:1px solid rgba(168,81,43,.35)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* cover */
+.cover{background:var(--ink);color:var(--paper);min-height:92vh;display:flex;align-items:flex-end}
+.cover .wrap{padding-top:80px;padding-bottom:64px}
+.mark{font-family:"Readex Pro";font-size:20px;letter-spacing:.02em;opacity:.85}
+.cover h1{font-size:clamp(36px,8vw,58px);font-weight:500;margin:28vh 0 18px}
+.cover p{font-size:18px;max-width:30em;opacity:.82;line-height:1.9}
+.cover .meta{margin-top:40px;padding-top:18px;border-top:1px solid rgba(244,239,229,.22);font-size:14px;opacity:.65;display:flex;gap:24px;flex-wrap:wrap}
+.slogan{font-family:"Instrument Serif",serif;font-style:italic;direction:ltr;display:block;margin-top:10px;font-size:18px;opacity:.7}
+
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:rgba(244,239,229,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{max-width:var(--max);margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;border:0;color:var(--ink2);font-size:14px;padding:6px 12px;border-radius:2px;white-space:nowrap}
+nav a.on{color:var(--paper);background:var(--ink)}
+
+section{padding:88px 0 24px}
+.num{font-family:"Instrument Serif",serif;font-style:italic;color:var(--cu);font-size:22px;display:block;margin-bottom:6px;direction:ltr;text-align:right}
+h2{font-size:clamp(28px,6vw,38px);margin-bottom:20px}
+h3{font-size:20px;margin:40px 0 10px}
+p{margin-bottom:16px}
+.lead{font-size:19px;color:var(--ink2)}
+hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+ul.clean{list-style:none}
+ul.clean li{padding:12px 0;border-bottom:1px solid var(--rule)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean b{font-weight:600}
+.k{color:var(--cu);font-weight:500}
+.small{font-size:14.5px;color:var(--ink2);line-height:1.85}
+
+/* rows */
+.rowx{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.rowx:last-child{border-bottom:0}
+.rowx .t{font-family:"Readex Pro";font-size:15px;color:var(--cu)}
+@media(max-width:560px){.rowx{grid-template-columns:1fr;gap:4px}}
+
+/* plate */
+.plate{background:var(--ink);color:var(--paper);padding:56px 0;margin:56px 0 0}
+.plate p{opacity:.88}
+.plate .q{font-family:"Readex Pro";font-size:clamp(22px,5vw,30px);line-height:1.7;opacity:1}
+
+/* arcs */
+.arc{padding:28px 0;border-top:1px solid var(--rule)}
+.arc h3{margin:0 0 4px}
+.arc .why{color:var(--ink2);font-size:15.5px;margin-bottom:12px}
+.arc ol{padding-right:22px}
+.arc ol li{padding:5px 0}
+.tag{display:inline-block;font-size:12.5px;color:var(--cu);border:1px solid rgba(168,81,43,.4);padding:0 8px;margin-inline-start:6px;vertical-align:middle;line-height:1.9}
+
+/* calendar */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:12px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"Readex Pro";font-weight:500;font-size:13.5px;color:var(--ink2)}
+td:first-child{white-space:nowrap;color:var(--cu);font-family:"Readex Pro"}
+.tw{overflow-x:auto}
+
+/* posts */
+.post{margin:28px 0;padding:28px 0 8px;border-top:1px solid var(--ink)}
+.post .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.post .h b{font-family:"Readex Pro";font-weight:500}
+.post .body{white-space:pre-line;background:var(--paper2);padding:22px 22px;font-size:16.5px;line-height:2}
+.post .body.en{line-height:1.75}
+.copy{font:500 13px "Readex Pro";background:none;border:1px solid var(--ink);color:var(--ink);padding:4px 12px;cursor:pointer}
+.copy.done{background:var(--ink);color:var(--paper)}
+.post .note{font-size:14px;color:var(--ink2);margin-top:10px}
+
+footer{padding:80px 0 60px;font-size:14px;color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="mark">كُن</div>
+    <h1>خطة لينكدإن كُن</h1>
+    <p>حضور هادئ يفتح أبوابا كبيرة<br>الخطة الكاملة للحسابات والقصص الطويلة وأول تسعين يوما من 3 يناير 2027</p>
+    <span class="slogan">Any challenge... Any way... Anywhere... We'll be there</span>
+    <div class="meta"><span>للفريق فقط</span><span>نسخة 1 · 24 ديسمبر 2026</span></div>
+  </div>
+</header>
+
+<nav><div class="row" id="nav">
+  <a href="#idea">الفكرة</a>
+  <a href="#accounts">الحسابات</a>
+  <a href="#pillars">الأعمدة</a>
+  <a href="#stories">القصص الطويلة</a>
+  <a href="#craft">صنعة القصة</a>
+  <a href="#calendar">التسعين يوما</a>
+  <a href="#posts">منشورات جاهزة</a>
+  <a href="#engage">التفاعل</a>
+  <a href="#measure">القياس</a>
+  <a href="#rules">القواعد</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="idea"><div class="wrap">
+  <span class="num">01</span>
+  <h2>الفكرة</h2>
+  <p class="lead">لينكدإن عند كُن ليس منصة إعلان ولا سباق متابعين<br>هو المجلس الذي يجلس فيه أصحاب القرار كل صباح قبل أن يبدأ يومهم</p>
+  <p>كُن لا تحتاج أن تثبت شيئا هناك. تحتاج أن تكون الصوت الذي يرى ما لا يراه الآخرون في أعمالهم ثم يقوله بهدوء. من يقرأ ثلاث قصص لنا ويشعر أننا فهمنا شركته أكثر من فريقه سيكتب لنا بنفسه</p>
+
+  <h3>الهدف خلال تسعين يوما</h3>
+  <ul class="clean">
+    <li><b>محادثات حقيقية لا إعجابات</b> · أن تصل رسائل من ملاك ومديرين عامين لشركات قائمة تطلب قراءة كُن دون أن نعرضها عليهم</li>
+    <li><b>سمعة قبل الاجتماع</b> · أي شخص يبحث عن خالد أو عن كُن قبل لقاء يجد سجلا متصلا من التفكير يغنيه عن العرض التقديمي</li>
+    <li><b>باب لكل قطاع</b> · كل عضو في الفريق يصبح الوجه المعروف لقطاعه في لينكدإن السعودي</li>
+  </ul>
+
+  <h3>لماذا الآن</h3>
+  <ul class="clean">
+    <li>نحو 11 مليون مستخدم لينكدإن في السعودية وأكثر من نصفهم بين 25 و34 سنة <span class="small">(تقدير NapoleonCat منتصف 2026)</span> والمحتوى العربي العميق فيه قليل جدا مقارنة بالإنجليزي</li>
+    <li>الترتيب في 2026 يكافئ وقت القراءة والحفظ والتعليقات الطويلة ويعاقب طُعم التفاعل والروابط الخارجية داخل المنشور <span class="small">(حسب أغلب المصادر المتخصصة · نتحقق من أرقامنا بأنفسنا)</span> وهذا يخدم من يكتب قصة طويلة صادقة بالضبط</li>
+    <li>الموقع الجديد بالأزرق المخضر الملكي صار مباشرا منذ 24 ديسمبر وفيه الغابة العميقة التي يحتاج القارئ أن يصل إليها</li>
+    </ul>
+
+  <h3>رحلة القارئ</h3>
+  <div class="rowx"><div class="t">يرى</div><div>قصة طويلة في الخلاصة تبدأ من مشهد يعرفه</div></div>
+  <div class="rowx"><div class="t">يتوقف</div><div>يضغط «عرض المزيد» ويقرأ حتى النهاية لأن القصة عنه</div></div>
+  <div class="rowx"><div class="t">يزور</div><div>يفتح ملف خالد · العنوان والنبذة والمحتوى المميز تكمل الصورة</div></div>
+  <div class="rowx"><div class="t">يتعمق</div><div>من الرابط في الملف أو في أول تعليق إلى kon-unlimited.com وصفحات القطاع</div></div>
+  <div class="rowx"><div class="t">يكتب</div><div>رسالة أو تعليق · نرد بقيمة أولا بأسلوب لمحة كُن ثم قراءة كُن</div></div>
+</div></section>
+
+<!-- 2 -->
+<section id="accounts"><div class="wrap">
+  <span class="num">02</span>
+  <h2>الحسابات</h2>
+  <p class="lead">الناس يتابعون الناس لا الشعارات<br>المحرك هو حساب خالد وصفحة الشركة هي الأرشيف والفريق هم الأبواب</p>
+
+  <h3>حساب خالد · المحرك</h3>
+  <p><b>العنوان المقترح بالعربية</b></p>
+  <p class="k">مؤسس كُن · أخصائي نفسي ومطور أعمال · أقرأ ما لا يظهر في الشركات وأحوله إلى نتيجة</p>
+  <p><b>Headline in English</b></p>
+  <p class="en k">Founder, KON Unlimited · Psychologist &amp; business developer · I read what companies can't see in themselves, then turn it into results</p>
+  <p class="small">بديل أقصر عند الحاجة: مؤسس كُن · نصنع القيمة من لا قيمة</p>
+
+  <p><b>النبذة</b> · تبدأ بنصك المعتمد كما هو ثم سطران عن كُن</p>
+  <div class="post"><div class="body">أنا خالد
+منذ عام 2007 وأنا ضمن الموهوبين تحت إشراف الإدارة العامة للتعليم بالمدينة المنورة
+أخصائي نفسي ورائد أعمال ومطور أعمال
+عملت في مناصب مختلفة وقطاعات مختلفة وقدمت أكثر من 4,200 ساعة استشارية لرواد أعمال ومشاريع متنوعة
+وخضت مشاريع لم تنجح فكانت أصدق مدرسة مررت بها
+شغفي الابتكار وأؤمن بقدرتي على إضافة قيمة حقيقية لأي كيان تجاري ولأي رائد أعمال
+كلنا لدينا مشكلات لكن المشكلة بداية الحل
+
+اليوم أقود كُن
+نعمل كقسم تطوير خارجي للشركات القائمة
+نقرأ المشروع قراءة ثانية ونربط الفرصة بالمال والناس والتوقيت حتى تظهر القيمة التي كانت مدفونة
+
+Any challenge... Any way... Anywhere... We'll be there</div>
+  <p class="note">النص الأول بكلماتك من رسالة 21 أكتوبر دون تغيير سوى حذف الفواصل لقاعدة النص · الفقرة الثانية اقتراح</p></div>
+
+  <ul class="clean">
+    <li><b>الخبرة الحالية</b> · لا تفاصيل تشغيلية</li>
+    <li><b>المحتوى المميز</b> · ثلاثة فقط: الموقع kon-unlimited.com · أفضل قصة طويلة لديك · مستند «قراءة ثانية» حين يصدر</li>
+    <li><b>الغلاف</b> · من تصاميم <a href="https://kon-banners.vercel.app">لافتات الفريق</a> · أقترح التصميم الهادئ «مو كل قيمة تبان من أول نظرة» على الأزرق المخضر لأنه يطابق الموقع الجديد</li>
+    <li><b>الصورة</b> · صورة حقيقية بإضاءة طبيعية وخلفية هادئة · لا صور مولدة</li>
+    <li><b>الرابط المخصص</b> · linkedin.com/in/ باسم واضح وثابت</li>
+    <li><b>اللغة الثانوية</b> · فعّل ملفا ثانيا بالإنجليزية في الإعدادات حتى يرى المستثمر الأجنبي النسخة الإنجليزية</li>
+  </ul>
+
+  <h3>صفحة كُن · الأرشيف</h3>
+  <ul class="clean">
+    <li><b>السطر التعريفي</b> · قسم التطوير الخارجي لشركتك · نقرأ ما لا يظهر ونحوله إلى نتيجة</li>
+    <li><b>ما تنشره</b> · إعادة نشر قصص خالد مع سطر واحد · صفحة لكل نظام قطاعي كحل مميز مثل ديوان وزينة وأثر ومحفظة ومعمار وزمام · إعلانات الفريق · وثائق «قراءة ثانية»</li>
+    <li><b>صفحات العرض</b> · لاحقا صفحة عرض لكل خط كبير عندما يصبح جاهزا للعلن</li>
+    <li><b>الموظفون</b> · كل عضو يربط وظيفته بالصفحة حتى يظهر الفريق كاملا</li>
+    <li class="small">ممنوع في الصفحة وفي كل الحسابات: وصف كُن بأنها قابضة · ذكر أن الحل مفتوح المصدر · أي سعر</li>
+  </ul>
+
+  <h3>الفريق · باب لكل قطاع</h3>
+  <p>كل عضو ينشر قصة واحدة في الأسبوع من قطاعه ويعلق يوميا. كل منشور منهم يعيد القارئ إلى كُن دون أن يبيع</p>
+  <div class="rowx"><div class="t">فهد الشريف</div><div>العقار · دراسات أعلى وأفضل استخدام · قصص الأرض التي كانت تساوي أكثر مما بيعت به</div></div>
+  <div class="rowx"><div class="t">موسى البرناوي</div><div>الضيافة والفنادق والاستثمار الفندقي · قصص الغرف الفارغة والساعات الميتة</div></div>
+  <div class="rowx"><div class="t">عمار تكر</div><div>التشغيل والكفاءة · قصص التسرب الصامت في العمليات</div></div>
+  <div class="rowx"><div class="t">يحيى ربيع</div><div>التجزئة ونماذج الأعمال · لماذا يبيع فرع ولا يبيع الآخر</div></div>
+  <div class="rowx"><div class="t">عبدالرحمن بيلدر</div><div>التقنية والذكاء الاصطناعي والأتمتة · قصص ساعة عمل وفرتها أداة واحدة</div></div>
+  <div class="rowx"><div class="t">بشار تكر</div><div>تجربة العميل · ماذا حدث قبل التقييم السلبي</div></div>
+  <div class="rowx"><div class="t">سعيد عواتي</div><div>الإخراج الإبداعي والإعلان · كيف يصنع المشهد قرار الشراء</div></div>
+  <div class="rowx"><div class="t">البراء</div><div>صناعة القيمة والهوية · علامات تملك قيمة ولا تظهرها</div></div>
+  <p class="small">عناوين الفريق تبدأ بمجاله ثم «في كُن» مثال: مختص العقار وأعلى وأفضل استخدام · كُن</p>
+</div></section>
+
+<!-- 3 -->
+<section id="pillars"><div class="wrap">
+  <span class="num">03</span>
+  <h2>الأعمدة الخمسة</h2>
+  <p class="lead">كل منشور يخدم عمودا واحدا · والأعمدة الخمسة معا هي رسائل العلامة الثلاث: رفع الوعي · علاقات حقيقية مع أناس حقيقيين · إطلاق كامل الإمكانيات</p>
+
+  <div class="rowx"><div class="t">قراءة ثانية<br><span class="small">35%</span></div><div><b>القيمة المخفية</b> · قصص شركات بلا أسماء: المشكلة الظاهرة ثم ما تحتها ثم العاقبة ثم إعادة التأطير ثم ما تغير. هذا العمود هو الذي يجلب العملاء لأن القارئ يرى شركته في القصة</div></div>
+  <div class="rowx"><div class="t">العقل قبل الرقم<br><span class="small">20%</span></div><div><b>علم النفس وسلوك المستهلك</b> · لماذا يشتري الناس ولماذا يرحل الموظف ولماذا يتردد المستثمر. هنا ميزة خالد التي لا يملكها مستشار آخر</div></div>
+  <div class="rowx"><div class="t">كُن تشبك<br><span class="small">20%</span></div><div><b>الربط</b> · فرصة ومال وناس وعلامة وتوقيت وتموضع. أمثلة لقطع موجودة في السوق لم يربطها أحد بعد · وهذا العمود يجلب الشركاء والمستثمرين</div></div>
+  <div class="rowx"><div class="t">التوقيت والأنظمة<br><span class="small">15%</span></div><div><b>قراءة التنظيمات والمواسم</b> · قرار حكومي أو موسم أو حدث مثل رمضان ويوم التأسيس وما يعنيه لقطاع محدد قبل أن يفهمه السوق</div></div>
+  <div class="rowx"><div class="t">من الداخل<br><span class="small">10%</span></div><div><b>بناء كُن أمام الناس</b> · الفريق والقرارات والأخطاء وما تعلمناه. يبني الثقة ويجذب المواهب</div></div>
+
+  <h3>الأشكال</h3>
+  <ul class="clean">
+    <li><b>القصة النصية الطويلة</b> · الشكل الأساسي · بين 1,300 و2,600 حرف · بلا روابط في المتن</li>
+    <li><b>المستند</b> · من 6 إلى 10 صفحات بتصميم كُن · لقراءات القطاعات والأطر · يُحفظ كثيرا</li>
+    <li><b>النشرة «قراءة ثانية»</b> · كل أسبوعين من حساب خالد · مقال 900 إلى 1,400 كلمة · كل مشترك يصله إشعار</li>
+    <li><b>الفيديو القصير</b> · مرة كل أسبوعين · خالد يتحدث للكاميرا دقيقة واحدة بفكرة واحدة · تصوير حقيقي لا رسوم متحركة</li>
+    <li><b>الصورة الواحدة</b> · لمشهد حقيقي من العمل · لا صور مولدة للأشخاص أو المنتجات</li>
+  </ul>
+</div></section>
+
+<!-- 4 -->
+<section id="stories"><div class="wrap">
+  <span class="num">04</span>
+  <h2>القصص الطويلة</h2>
+  <p class="lead">القصة الطويلة هنا لها معنيان<br>منشور طويل يُقرأ حتى آخره · وسلسلة تمتد أسابيع يتابعها الناس كما يتابعون مسلسلا</p>
+  <p>كل سلسلة لها اسم ثابت وعدد حلقات معروف ونهاية. الاسم يتكرر في أول سطر من كل حلقة حتى يتعرف عليه القارئ. السلاسل تتداخل فلا يمر أسبوع دون حلقة من سلسلتين</p>
+
+  <div class="arc">
+    <h3>من 2007 <span class="tag">خالد · 8 حلقات</span></h3>
+    <p class="why">قصة المؤسس · لماذا يقرأ أخصائي نفسي الشركات · تبني الثقة الشخصية التي يقوم عليها كل شيء</p>
+    <ol>
+      <li>الطفل الذي وُضع في برنامج الموهوبين ولم يعرف ماذا يفعل بالموهبة</li>
+      <li>أول مرة فهمت أن المشكلة ليست ما يقوله الناس بل ما لا يقولونه</li>
+      <li>المشروع الذي لم ينجح وما علمني إياه أكثر من أي شهادة</li>
+      <li>4,200 ساعة استشارية · ثلاث جمل سمعتها من كل صاحب شركة</li>
+      <li>الفحم والضغط والألماس · لماذا نقدر الحجر ولا نقدر أنفسنا</li>
+      <li>لماذا لا نضع سعرا ونترك العميل يقدّر القيمة</li>
+      <li>الفريق · كيف اخترت كل شخص من طريقة تفكيره</li>
+      <li>كُن · لماذا هذا الاسم ولماذا الآن</li>
+    </ol>
+  </div>
+
+  <div class="arc">
+    <h3>قراءة ثانية <span class="tag">خالد والفريق · 12 حلقة</span></h3>
+    <p class="why">السلسلة التي تبيع دون أن تبيع · كل حلقة شركة بلا اسم وقطاع معروف</p>
+    <ol>
+      <li>مطور عقاري يملك وحدات غير مباعة ويظن أن المشكلة في السعر</li>
+      <li>مطعم تقييماته سيئة · والحقيقة أن الهاتف لا يُرد عليه</li>
+      <li>مصنع يخسر كل شهر في مكان لا يظهر في التقارير</li>
+      <li>صالون نسائي بساعات فارغة كل صباح · قاعدة المئة ريال</li>
+      <li>مكتب محاماة يرفض نصف العملاء دون أن يعلم</li>
+      <li>جمعية خيرية تملك متبرعين نائمين أكثر من النشطين</li>
+      <li>علامة فاخرة لا يعرفها أحد خارج حيها</li>
+      <li>مستثمر عرضت عليه صفقة جميلة في الظاهر · حصانة كُن تقرأها</li>
+      <li>شركة عائلية · الجيل الثاني يريد التغيير والأول يخافه</li>
+      <li>مكتب هندسي يبيع ساعات وكان يستطيع أن يبيع نتائج</li>
+      <li>ما تعلمناه من اثنتي عشرة قراءة</li>
+    </ol>
+    <p class="small">كل قصة مركبة من خبرة مهنية دون اسم أو رقم يدل على عميل · وتحمل وسم الحالة: خبرة مهنية أو منجز أو قيد التنفيذ · أي عميل حقيقي يُذكر فقط بموافقتك</p>
+  </div>
+
+  <div class="arc">
+    <h3>كُن تشبك <span class="tag">خالد · 6 حلقات</span></h3>
+    <p class="why">أفكار ربط لم يجمعها أحد بعد · تجذب الشركاء والمستثمرين وتثبت فلسفة كُن</p>
+    <ol>
+      <li>عمارة مكتملة لا تُباع + ضيوف المواسم = عمارة الضيوف</li>
+      <li>مكتب فارغ نصف اليوم + رائد أعمال بلا مقر = مقر يؤجر مرتين</li>
+      <li>موهبة مدفونة + مصنع يحتاج خبيرا نادرا</li>
+      <li>متبرع + أثر يمكن قياسه</li>
+      <li>مغنٍّ صاعد + قضية وطنية تحتاج صوتا</li>
+      <li>الفرصة لا تكفي وحدها · التوقيت هو القطعة الناقصة</li>
+    </ol>
+  </div>
+
+  <div class="arc">
+    <h3>العقل قبل الرقم <span class="tag">خالد · 10 حلقات</span></h3>
+    <p class="why">علم النفس داخل الشركات · المحتوى الذي يُحفظ ويُرسل</p>
+    <ol>
+      <li>لماذا يقول العميل «سأفكر» وهو قرر مسبقا</li>
+      <li>الموظف الذي يستقيل في عقله قبل الورقة بستة أشهر</li>
+      <li>سعر الألماس · كيف يصنع الإدراك القيمة</li>
+      <li>العاطفة والمنطق · العاصفة ثم الهدوء في كل قرار شراء</li>
+      <li>أنماط الشخصية على طاولة التفاوض</li>
+      <li>لماذا يخاف صاحب الشركة من النمو</li>
+      <li>بيئة العمل الصحية ليست طاولة بلياردو</li>
+      <li>المستهلك السعودي في رمضان · قرار مختلف تماما</li>
+      <li>الثقة تُبنى في التفاصيل الصغيرة التي لا يقيسها أحد</li>
+      <li>لماذا نكتشف الموهبة من طريقة التفكير لا من السيرة الذاتية</li>
+    </ol>
+  </div>
+
+  <div class="arc">
+    <h3>أبواب الفريق <span class="tag">كل عضو · حلقة أسبوعيا</span></h3>
+    <p class="why">كل عضو يكتب سلسلة باسم ثابت من قطاعه · مثال: فهد «الأرض تتكلم» · موسى «غرفة فارغة» · بشار «قبل التقييم» · عمار «تسرب صامت»</p>
+    <p class="small">خالد يراجع أول ثلاث حلقات لكل عضو ثم يكفي مراجعة سريعة · القالب نفسه: مشهد ثم توتر ثم ما تحت السطح ثم خلاصة هادئة</p>
+  </div>
+
+  <div class="arc">
+    <h3>بناء كُن <span class="tag">صفحة الشركة وخالد · شهريا</span></h3>
+    <p class="why">من الداخل · إطلاق الموقع · أول نظام قطاعي · أول شريك · ما لم ينجح · يجذب المواهب والشركاء ويجعل الناس يشعرون أنهم شهدوا البداية</p>
+  </div>
+
+  <div class="arc">
+    <h3>الطريق إلى رمضان</h3>
+    
+  </div>
+
+  <div class="plate"><div class="wrap">
+    <p class="q">الناس لا يتذكرون ما قلناه<br>يتذكرون أين رأوا أنفسهم في القصة</p>
+  </div></div>
+</div></section>
+
+<!-- 5 -->
+<section id="craft"><div class="wrap">
+  <span class="num">05</span>
+  <h2>صنعة القصة</h2>
+  <p class="lead">بنية واحدة لكل قصة طويلة · خمس حركات</p>
+  <div class="rowx"><div class="t">المشهد</div><div>أول سطرين فقط يظهران قبل «عرض المزيد» · مكان وشخص ولحظة. لا تعريف ولا مقدمة ولا سؤال مستهلك</div></div>
+  <div class="rowx"><div class="t">التوتر</div><div>ما يظنه صاحب الشركة · والسبب الذي يجعله منطقيا · القارئ يوافقه</div></div>
+  <div class="rowx"><div class="t">ما تحت السطح</div><div>القراءة الثانية · العاقبة التي لا يراها · هنا يتوقف القارئ ويعيد القراءة</div></div>
+  <div class="rowx"><div class="t">إعادة التأطير</div><div>الضعف يصبح قوة · ما الذي تغير عندما نظرنا من زاوية أخرى</div></div>
+  <div class="rowx"><div class="t">الخلاصة الهادئة</div><div>جملة واحدة تُحفظ · بلا دعوة للشراء · وأحيانا سؤال حقيقي يستحق تعليقا طويلا</div></div>
+
+  <h3>قواعد الكتابة</h3>
+  <ul class="clean">
+    <li>عربية رسمية ودودة بسيطة يقرؤها رئيس مجلس إدارة · بلا لهجة شارع وبلا تشكيل</li>
+    <li>جملة قصيرة في كل سطر · سطر فارغ بين الأفكار · لا فقرات كثيفة على الهاتف</li>
+    <li>لا رموز تعبيرية · لا وسوم كثيرة · ثلاثة وسوم بحد أقصى في آخر المنشور</li>
+    <li>لا «هل توافقني» ولا «اكتب نعم في التعليقات» · الخوارزمية تعاقبها والقارئ الراقي ينفر منها</li>
+    <li>الرابط في أول تعليق لا في المتن · وغالبا لا رابط أبدا</li>
+    <li>رقم واحد حقيقي أقوى من خمسة أرقام تقريبية · وكل رقم عن عميل يحتاج موافقة</li>
+    <li>لا مبالغة ولا أنا · نصف الحقيقة كما هي ونترك القارئ يستنتج</li>
+  </ul>
+
+  <h3>اللغة</h3>
+  <p>العربية أولا لأنها الميدان الخالي ولأن أصحاب القرار السعوديين يقرؤونها بثقة. منشور إنجليزي واحد كل أسبوع موجه للمستثمرين والشركات الأجنبية الداخلة للسوق · نفس القصة مكتوبة من جديد لا مترجمة</p>
+
+  <h3>التوقيت</h3>
+  <p>نبدأ بموعدين ونقيس أسبوعين: <b>8:30 صباحا</b> بتوقيت الرياض قبل الاجتماعات و<b>9:00 مساء</b> بعد العشاء · ثم نثبت الأفضل. في رمضان ننقل الموعد إلى ما بعد التراويح</p>
+  <p class="small">أول ساعة بعد النشر: خالد يرد على كل تعليق بجملة حقيقية · والفريق يعلق تعليقا مفيدا لا «منشور رائع»</p>
+</div></section>
+
+<!-- 6 -->
+<section id="calendar"><div class="wrap">
+  <span class="num">06</span>
+  <h2>التسعون يوما</h2>
+  <p class="lead">من الأحد 3 يناير إلى السبت 3 أبريل 2027<br>خالد ثلاث مرات أسبوعيا · الأحد والثلاثاء والخميس · والنشرة كل أسبوعين</p>
+  <div class="tw"><table>
+    <thead><tr><th>الأسبوع</th><th>الأحد</th><th>الثلاثاء</th><th>الخميس</th></tr></thead>
+    <tbody>
+      <tr><td>1 · 3 يناير</td><td>من 2007 · 1</td><td>قراءة ثانية · 1 المطور العقاري</td><td>العقل قبل الرقم · 1 «سأفكر»</td></tr>
+      <tr><td>2 · 10 يناير</td><td>من 2007 · 2</td><td>قراءة ثانية · 2 المطعم والهاتف</td><td>English · The second reading</td></tr>
+      <tr><td>3 · 17 يناير</td><td>كُن تشبك · 1 عمارة الضيوف</td><td>قراءة ثانية · 3 المصنع</td><td>النشرة · العدد 1</td></tr>
+      <tr><td>4 · 24 يناير</td><td>من 2007 · 3 المشروع الذي لم ينجح</td><td>العقل قبل الرقم · 2 الاستقالة الصامتة</td><td>مستند · 7 أسئلة قبل ميزانية 2027</td></tr>
+      <tr><td>5 · 31 يناير</td><td>قراءة ثانية · 4 الصالون والمئة ريال</td><td>كُن تشبك · 2 المقر الذي يؤجر مرتين</td><td>English · Hidden value in Saudi real estate</td></tr>
+      <tr><td>6 · 7 فبراير</td><td>العقل قبل الرقم · 8 المستهلك في رمضان</td><td>قراءة ثانية · 6 المتبرع النائم</td><td>النشرة · العدد 2 · رمضان</td></tr>
+      <tr><td>7 · 14 فبراير</td><td>من 2007 · 4 الساعات الاستشارية</td><td>قراءة ثانية · 7 تأجير السيارات</td><td>فيديو · فكرة واحدة</td></tr>
+      <tr><td>8 · 21 فبراير</td><td>التوقيت · يوم التأسيس وما يعنيه للعلامات</td><td>العقل قبل الرقم · 3 سعر الألماس</td><td>English · Why we don't set prices</td></tr>
+      <tr><td>9 · 28 فبراير</td><td>من 2007 · 5 الفحم والألماس</td><td>قراءة ثانية · 9 المستثمر والصفقة الجميلة</td><td>النشرة · العدد 3</td></tr>
+      <tr><td>10 · 7 مارس</td><td>كُن تشبك · 3 الموهبة والمصنع</td><td>قراءة ثانية · 5 مكتب المحاماة</td><td>مستند · العيد والأيام الميتة</td></tr>
+      <tr><td>11 · 14 مارس</td><td>من 2007 · 6 لماذا لا نضع سعرا</td><td>العقل قبل الرقم · 6 الخوف من النمو</td><td>English · A plug nobody made</td></tr>
+      <tr><td>12 · 21 مارس</td><td>بناء كُن · ما تعلمناه في الربع الأول</td><td>قراءة ثانية · 10 الشركة العائلية</td><td>النشرة · العدد 4</td></tr>
+      <tr><td>13 · 28 مارس</td><td>من 2007 · 7 الفريق</td><td>قراءة ثانية · 12 ما تعلمناه من القراءات</td><td>من 2007 · 8 لماذا كُن</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">رمضان 1448 يبدأ تقريبا في 8 فبراير 2027 حسب الرؤية · يوم التأسيس 22 فبراير · الفريق ينشر حلقة أسبوعية لكل عضو من الأسبوع الثالث بعد تجهيز ملفاتهم في الأسبوعين الأولين</p>
+
+  <h3>الأسبوعان قبل البداية · من 25 ديسمبر</h3>
+  <ul class="clean">
+    <li>تحديث ملف خالد كاملا · العنوان والنبذة والغلاف والمحتوى المميز</li>
+    <li>صفحة كُن · السطر التعريفي والغلاف وربط الفريق</li>
+    <li>ملفات الفريق · العنوان والنبذة لكل عضو</li>
+    <li>قائمة المئة · مئة صاحب قرار مستهدف يتابعهم خالد ويعلق عندهم قبل أن ينشر أول قصة</li>
+    <li>كتابة أول ست قصص مسبقا حتى لا يتوقف النشر في أسبوع مزدحم</li>
+  </ul>
+</div></section>
+
+<!-- 7 -->
+<section id="posts"><div class="wrap">
+  <span class="num">07</span>
+  <h2>منشورات جاهزة</h2>
+  <p class="lead">ست قصص طويلة جاهزة للنشر · أربع بالعربية واثنتان بالإنجليزية<br>القصص مركبة من خبرة مهنية دون أي عميل حقيقي</p>
+
+  <div class="post"><div class="h"><b>من 2007 · الحلقة 1</b><button class="copy">نسخ</button></div>
+  <div class="body">كنت في الصف الرابع عندما قالوا لأمي إن ابنها موهوب
+لم يشرح لي أحد ماذا أفعل بهذه الكلمة
+
+مرت سنوات وأنا أظن أن الموهبة شيء يُعطى
+ثم فهمت أنها شيء يُدفن
+يدفنها الخوف أحيانا والانشغال أحيانا والمكان الخطأ في أغلب الأحيان
+
+دخلت علم النفس لأفهم لماذا يتوقف الناس عن أنفسهم
+ودخلت عالم الأعمال فوجدت أن الشركات تفعل الشيء نفسه
+شركة تملك فريقا ممتازا في المكان الخطأ
+منتجا جيدا يُقدم بالطريقة الخطأ
+فرصة كاملة أمامها لا تراها لأنها تنظر كل يوم من الزاوية نفسها
+
+منذ 2007 وأنا أتعلم شيئا واحدا بطرق مختلفة
+ما تبحث عنه غالبا موجود عندك
+لكنه تحت السطح
+
+هذه أول حلقة من سلسلة أكتب فيها كيف وصلت إلى كُن
+وماذا تعلمت من كل خطأ في الطريق
+
+#كن #تطوير_الأعمال #علم_النفس</div>
+  <p class="note">عدّل تفاصيل الطفولة إن لم تطابق قصتك الحقيقية · القصة يجب أن تكون صادقة حرفيا</p></div>
+
+  <div class="post"><div class="h"><b>قراءة ثانية · الحلقة 1</b><button class="copy">نسخ</button></div>
+  <div class="body">جلس أمامي مطور عقاري وقال
+عندي وحدات جاهزة منذ عشرة أشهر ولا تُباع
+سأخفض السعر عشرة في المئة
+
+كان منطقيا تماما
+السوق أبطأ والمنافسون يخفضون والبنك ينتظر
+
+سألته سؤالا واحدا
+من آخر شخص زار المشروع ولم يشترِ ولماذا
+
+لم يكن يعرف
+لم يكن أحد في الشركة يعرف
+
+القراءة الثانية كانت مختلفة
+الزوار يأتون ويُعجبون ثم يعودون إلى بيوتهم ولا أحد يتصل بهم
+والإعلان يعد بإطلالة لا تظهر إلا من ثلاث وحدات فقط
+والسعر لم يكن المشكلة أصلا
+
+التخفيض كان سيخسر الملايين ليحل مشكلة غير موجودة
+
+ما تغير لم يكن السعر
+تغير الطريق من الزيارة إلى القرار
+
+المشكلة التي تراها هي غالبا عرض لمشكلة لا تراها
+
+#قراءة_ثانية #العقار #تطوير_الأعمال</div>
+  <p class="note">وسم الحالة: خبرة مهنية · بلا أرقام نتائج حتى توافق</p></div>
+
+  <div class="post"><div class="h"><b>قراءة ثانية · الحلقة 2</b><button class="copy">نسخ</button></div>
+  <div class="body">مطعم جميل في جدة
+طعام ممتاز وموقع ممتاز وتقييمات تهبط كل شهر
+
+المالك كان يقرأ كل تقييم سلبي ويغضب من الطاهي
+ثم من النادل
+ثم من العملاء أنفسهم
+
+قرأنا التقييمات من جديد
+ليس ما يقوله العميل بل ما حدث قبل أن يكتب
+
+أغلب التقييمات السيئة لم تكن عن الطعام
+كانت من أشخاص اتصلوا للحجز فلم يرد أحد
+فجاؤوا دون حجز فانتظروا
+فجلسوا غاضبين قبل أن يصل الطبق الأول
+
+التقييم السلبي غالبا ليس بداية المشكلة
+هو آخر محطة فيها
+
+الحل لم يكن طاهيا جديدا
+كان هاتفا يُرد عليه
+
+#قراءة_ثانية #تجربة_العميل #المطاعم</div></div>
+
+  <div class="post"><div class="h"><b>العقل قبل الرقم · الحلقة 1</b><button class="copy">نسخ</button></div>
+  <div class="body">قال العميل سأفكر وأرد عليك
+وخرج مندوب المبيعات سعيدا
+
+لكن العميل لم يكن سيفكر
+كان قد قرر
+
+في علم النفس نسمي هذا طريقة مهذبة لإنهاء موقف غير مريح
+الناس لا يحبون الرفض المباشر
+فيعطونك وعدا لا ينوون الوفاء به
+
+السؤال ليس كيف تقنعه بعد ذلك
+السؤال ماذا حدث قبل تلك الجملة
+
+غالبا واحد من ثلاثة
+لم يفهم القيمة بلغته هو
+أو لم يشعر أنه هو من يقرر
+أو أن صاحب القرار الحقيقي ليس في الغرفة
+
+فريق المبيعات الذي يسمع «سأفكر» كثيرا لا يحتاج نصوصا جديدة
+يحتاج أن يسمع ما لا يقال
+
+#العقل_قبل_الرقم #المبيعات #سلوك_المستهلك</div></div>
+
+  <div class="post"><div class="h"><b>English · The second reading</b><button class="copy">Copy</button></div>
+  <div class="body en">A company owner told me last month:
+"We don't have a sales problem. We have a people problem."
+
+He was half right.
+
+His team wasn't weak. They were standing in the wrong places.
+His best closer was answering emails.
+His most patient person was handling angry customers on the phone, alone, at night.
+His most creative mind was filling in spreadsheets.
+
+Nobody had looked at the company as a group of humans before looking at it as a group of numbers.
+
+That's what we call a second reading.
+The first reading is the report. Revenue, costs, targets.
+The second reading is what the report can't see.
+Who is tired. Who is wasted. Who is one conversation away from leaving.
+Which opportunity is sitting in the CRM because nobody plugged it to the right person.
+
+Most growth isn't hidden in the market.
+It's hidden inside the company, waiting for someone to look twice.
+
+#KON #BusinessDevelopment #Leadership</div></div>
+
+  <div class="post"><div class="h"><b>English · Why we don't set prices</b><button class="copy">Copy</button></div>
+  <div class="body en">We don't put a price on our work.
+
+People think it's a sales trick. It isn't.
+
+When a consultant sets the price first, the conversation becomes about cost.
+Every meeting after that is a negotiation, not a partnership.
+
+So we flipped it.
+We do the study. We show the plan. We show what we found under the surface.
+Then the client decides what it's worth to them.
+
+Two things happen.
+We are forced to deliver something worth paying for, every time.
+And the client stops buying hours and starts buying a result.
+
+It also means we are selective.
+We only take work where we're confident the value will be obvious.
+
+It's not the easiest model.
+But it's the only one where both sides want the same thing from day one.
+
+#KON #ValueBasedPricing #Consulting</div>
+  <p class="note">لا أرقام ولا نسب في المنشور · حسب قاعدة الدفع بالقيمة</p></div>
+</div></section>
+
+<!-- 8 -->
+<section id="engage"><div class="wrap">
+  <span class="num">08</span>
+  <h2>التفاعل</h2>
+  <p class="lead">نصف قوة لينكدإن في التعليق على منشورات غيرك<br>عشرون دقيقة يوميا تكفي</p>
+
+  <h3>الروتين اليومي لخالد</h3>
+  <div class="rowx"><div class="t">10 دقائق</div><div>خمسة تعليقات طويلة عند أشخاص من قائمة المئة · كل تعليق يضيف فكرة لم يذكرها الكاتب · ثلاثة أسطر على الأقل</div></div>
+  <div class="rowx"><div class="t">5 دقائق</div><div>الرد على كل تعليق في منشوراتك برد حقيقي</div></div>
+  <div class="rowx"><div class="t">5 دقائق</div><div>طلبات تواصل جديدة بملاحظة شخصية قصيرة · عشرة يوميا بحد أقصى</div></div>
+
+  <h3>قائمة المئة</h3>
+  <p>مئة شخص نريدهم أن يعرفوا كُن: ملاك ومديرون عامون لمطورين عقاريين وفنادق وتجزئة ومجموعات مطاعم وصناديق ومكاتب عائلية وشركاء محتملون. نبنيها من <a href="https://kon-radar.vercel.app">رادار كُن</a> و<a href="https://kon-deciders.vercel.app">قوائم أصحاب القرار</a> بعد التحقق من كل حساب · قاعدة التحقق نفسها: لا تخمين</p>
+
+  <h3>ملاحظة طلب التواصل</h3>
+  <div class="post"><div class="h"><b>نموذج</b><button class="copy">نسخ</button></div>
+  <div class="body">أهلا أستاذ [الاسم]
+قرأت ما كتبته عن [موضوع حقيقي من منشوره] وأضاف لي زاوية لم أفكر فيها
+يسعدني أن نكون على تواصل</div></div>
+
+  <h3>الرسائل الخاصة</h3>
+  <ul class="clean">
+    <li><b>من كتب لنا</b> · نرد خلال ساعات بسؤال عن شركته لا بعرض · ثم ملاحظة واحدة حقيقية عنها بأسلوب لمحة كُن · ثم نعرض قراءة كُن إن طلبها</li>
+    <li><b>من تفاعل مرتين أو أكثر</b> · رسالة شكر قصيرة وملاحظة عن منشوره · لا عرض في الرسالة الأولى أبدا</li>
+    <li><b>ممنوع</b> · الرسائل الجماعية · أدوات الإرسال الآلي · أي رسالة تبدأ بتعريف كُن</li>
+  </ul>
+
+  <div class="post"><div class="h"><b>رد على رسالة صاحب قرار</b><button class="copy">نسخ</button></div>
+  <div class="body">شكرا أستاذ [الاسم] على رسالتك
+قبل أي شيء يهمني أن أفهم شركتكم
+ما الشيء الذي لو تغير هذا العام لشعرت أن السنة نجحت
+وإن أحببت أرسل لك قراءة قصيرة لما يظهر لنا من الخارج</div></div>
+</div></section>
+
+<!-- 9 -->
+<section id="measure"><div class="wrap">
+  <span class="num">09</span>
+  <h2>القياس</h2>
+  <p class="lead">لا نقيس الإعجابات<br>نقيس ما يقربنا من طاولة القرار</p>
+  <div class="rowx"><div class="t">الأهم</div><div><b>محادثات مؤهلة</b> · رسائل من أصحاب قرار في شركات مستهدفة · نسجلها في <span class="k">CRM كُن</span> بمصدر «لينكدإن»</div></div>
+  <div class="rowx"><div class="t">النتيجة</div><div><b>قراءات كُن من لينكدإن</b> · وكم منها صار عملا</div></div>
+  <div class="rowx"><div class="t">الإشارة</div><div><b>زيارات الملف من مسميات مستهدفة</b> · مالك · رئيس تنفيذي · مدير عام · مدير استثمار</div></div>
+  <div class="rowx"><div class="t">جودة القصة</div><div><b>الحفظ والمشاركة والتعليقات الطويلة</b> لكل منشور · أهم من مرات الظهور</div></div>
+  <div class="rowx"><div class="t">النشرة</div><div><b>المشتركون ونسبة الفتح</b></div></div>
+  <div class="rowx"><div class="t">الموقع</div><div><b>زيارات kon-unlimited.com من لينكدإن</b> في PostHog</div></div>
+
+  <h3>أهداف مقترحة للتسعين يوما</h3>
+  <ul class="clean">
+    <li>39 قصة من خالد و6 أعداد من النشرة دون انقطاع أسبوع واحد</li>
+    <li>من 10 إلى 15 محادثة مؤهلة بدأها الطرف الآخر</li>
+    <li>من 3 إلى 5 قراءات كُن مصدرها لينكدإن</li>
+    <li>كل عضو في الفريق نشر 10 حلقات على الأقل</li>
+  </ul>
+  <p class="small">الأرقام اقتراح للبداية · نراجعها بعد الأسبوع الرابع بأرقامنا الحقيقية</p>
+
+  <h3>المراجعة الأسبوعية · كل خميس 15 دقيقة</h3>
+  <p>أي قصة حُفظت أكثر ولماذا · أي سلسلة تجلب رسائل · ماذا نوقف · ماذا نكرر بشكل جديد</p>
+</div></section>
+
+<!-- 10 -->
+<section id="rules"><div class="wrap">
+  <span class="num">10</span>
+  <h2>القواعد</h2>
+  <ul class="clean">
+    <li>لا أسعار ولا نسب في أي منشور · الدفع بالقيمة</li>
+    <li>لا أسماء عملاء ولا أرقام نتائج ولا شهادات إلا بموافقتك · كل قصة تحمل وسم حالتها</li>
+    <li>لا وصف لكُن بأنها قابضة ولا ذكر أن الحل مفتوح المصدر · كل الحلول جاهزة للتشغيل</li>
+    <li>لا صور مولدة للأشخاص أو المشاريع · تصوير حقيقي</li>
+    <li>لا أدوات أتمتة للتعليق أو الرسائل · لينكدإن يحظر الحسابات بسببها</li>
+    <li>لا أرقام اقتصاديات الوحدة أو التكاليف أو الاستراتيجية الداخلية · هذه للفريق فقط</li>
+    <li>العربية رسمية ودودة بلا لهجة · «إمكانيات» لا «إمكانات»</li>
+  </ul>
+
+  <h3>قرارات بانتظارك</h3>
+  <ul class="clean">
+    <li>أي غلاف تختار للملف</li>
+    <li>من يكتب لك المسودات · أنت بصوتك ثم نحررها · أم نكتب ثم تعدلها</li>
+    <li>هل يشارك كل الفريق من البداية أم نبدأ بثلاثة: فهد وموسى وبشار</li>
+    <li>هل توافق على ذكر عميل حقيقي مثل مؤسسة عثمان للمصاعد في قصة لاحقة</li>
+  </ul>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  كُن · خطة لينكدإن · للفريق فقط<br>
+  مصادر الخلفية: <a href="https://napoleoncat.com/stats/linkedin-users-in-saudi_arabia/">NapoleonCat</a> · <a href="https://metricool.com/linkedin-algorithm/">Metricool</a> · <a href="https://www.sendible.com/insights/linkedin-algorithm">Sendible</a> · <a href="https://meetedgar.com/blog/how-the-linkedin-algorithm-works-2026-guide">MeetEdgar</a>
+</div></footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.closest('.post').querySelector('.body').innerText;
+  navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent=b.textContent==='Copy'?'Copied':'تم النسخ';b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1600)});
+}));
+const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const l=links[secs.indexOf(e.target)];l.classList.add('on')}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
