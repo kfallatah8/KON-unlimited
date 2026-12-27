@@ -388,7 +388,7 @@ const ar: Copy = {
       'شغفي الابتكار، وأؤمن بقدرتي على إضافة قيمة حقيقية لأي كيان تجاري ولأي رائد أعمال',
     ],
     punch: 'كلّنا لدينا مشاكل، لكن المشكلة بداية الحل',
-    name: 'خالد', role: 'مدير أول  نقل كبار الشخصيات', roleSub: 'كأس آسيا 2027 · ضمن اللجنة المنظمة المحلية',
+    name: 'خالد', role: 'المؤسس', roleSub: 'كُن أنليميتد',
   },
   start: {
     done: 'كانت هنا منذ البداية',
@@ -729,7 +729,7 @@ const en: Copy = {
       'Innovation drives me, and I believe I can add real value to any business and any founder',
     ],
     punch: 'We all have problems. But the problem is where the solution begins',
-    name: 'Khalid', role: 'Senior Manager, VIP Transportation', roleSub: 'AFC Asian Cup 2027 · Local Organising Committee',
+    name: 'Khalid', role: 'Founder', roleSub: 'KON Unlimited',
   },
   start: {
     done: 'It was here from the beginning',
