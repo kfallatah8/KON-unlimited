@@ -961,8 +961,8 @@ const ar: LaunchCopy = {
   },
   founderRole: {
     k: 'المنصب الحالي',
-    t: 'مدير أول، نقل كبار الشخصيات',
-    s: 'كأس آسيا 2027 · ضمن اللجنة المنظمة المحلية',
+    t: 'المؤسس',
+    s: 'كُن أنليميتد',
   },
   pageCta: { t: 'كل شي يبدأ بجلسة', b: '30 دقيقة، مجانًا، وبلا أي التزام', go: 'احجز جلستك' },
   solK: 'حلول مختصة',
@@ -1843,8 +1843,8 @@ const en: LaunchCopy = {
   },
   founderRole: {
     k: 'Current role',
-    t: 'Senior Manager, VIP Transportation',
-    s: 'AFC Asian Cup 2027 · Local Organising Committee',
+    t: 'Founder',
+    s: 'KON Unlimited',
   },
   pageCta: { t: 'Every reading starts with a session', b: '30 minutes, free, no commitment', go: 'Book your session' },
   solK: 'Dedicated solutions',
