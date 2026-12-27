@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دليل مِعمار للمالك | من الأرض إلى المفتاح</title>
+<meta name="description" content="دليل مجاني لمالك الأرض والمبنى في جدة يشرح كل مرحلة من الفكرة إلى شهادة إتمام البناء ويساعده على اختيار مكتب هندسي موثق">
+<meta name="theme-color" content="#14263a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14263a;--acc:#c8873a;--paper:#f5f2eb;--card:#fffdf8;--text:#17212b;--mute:#5d6873;--line:#e2dccf;--ok:#2f6b4f;--warn:#a5522a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:400 17px/1.95 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Amiri,serif;font-weight:700;color:var(--ink);margin:0}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.45}h2{font-size:clamp(26px,4.6vw,38px);line-height:1.5}h3{font-size:21px;line-height:1.55}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(245,242,235,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font-family:Amiri,serif;font-size:22px;font-weight:700;color:var(--ink);text-decoration:none}
+.brand small{font-family:"IBM Plex Sans Arabic";font-size:13px;color:var(--mute);font-weight:500;margin-inline-start:6px}
+nav.top a{font-size:15px;text-decoration:none;color:var(--mute);margin-inline-start:18px}nav.top a:hover{color:var(--ink)}
+@media(max-width:700px){nav.top{display:none}}
+.hero{padding:clamp(36px,8vw,72px) 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:14px;letter-spacing:.02em;color:var(--acc);font-weight:600;margin-bottom:14px}
+.hero p.lead{font-size:19px;color:var(--mute);max-width:620px;margin:18px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:600 16px "IBM Plex Sans Arabic";text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.fact{border-top:2px solid var(--acc);padding-top:12px}.fact b{display:block;font-family:Amiri,serif;font-size:24px;color:var(--ink);line-height:1.5}.fact span{font-size:14px;color:var(--mute);line-height:1.7;display:block}
+@media(max-width:700px){.facts{grid-template-columns:1fr}}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{max-width:680px;margin-bottom:30px}.sec-head p{color:var(--mute);margin:10px 0 0}
+.stages{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.stage-btn{flex:0 0 auto;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 15px "IBM Plex Sans Arabic";cursor:pointer;white-space:nowrap}
+.stage-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.stage-btn i{font-style:normal;color:var(--acc);margin-inline-end:6px;font-weight:600}
+.stage-btn[aria-pressed=true] i{color:#f0c48f}
+.panel{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+@media(max-width:760px){.panel .grid{grid-template-columns:1fr}}
+.box h4{margin:0 0 6px;font-size:15px;color:var(--acc);font-weight:600}.box ul{margin:0;padding-inline-start:20px}.box li{margin:2px 0}
+.box.warn h4{color:var(--warn)}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:820px){.tools{grid-template-columns:1fr}}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.tool p.d{margin:0;color:var(--mute);font-size:15.5px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-size:15.5px;line-height:1.8}
+.chk:last-of-type{border-bottom:0}.chk input{width:20px;height:20px;margin-top:5px;accent-color:var(--ink);flex:0 0 auto}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.result{font-size:15px;color:var(--mute)}.result b{color:var(--ink)}
+label.f{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+select,input[type=text],input[type=number]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font:16px "IBM Plex Sans Arabic";color:var(--text)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.brief{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;line-height:1.9;display:none}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}.steps li{counter-increment:s;position:relative;padding:6px 40px 6px 0;font-size:15.5px}
+.steps li:before{content:counter(s);position:absolute;right:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;display:grid;place-items:center}
+.dir-tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.dir-tools select{max-width:240px}
+.offices{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.office{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.tag{display:inline-block;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:2px 0 2px 4px;color:var(--mute)}
+.badge{position:absolute;top:14px;left:14px;font-size:12px;background:#f3e6d4;color:#7a4a17;border-radius:999px;padding:2px 10px}
+.empty{border:1px dashed var(--acc);border-radius:16px;padding:22px;background:#fbf6ee}
+.join{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}@media(max-width:760px){.join{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--mute)}
+footer{padding:36px 0 60px;color:var(--mute);font-size:14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+@media print{header.top,.btns,nav,.stages,footer,#dir,#join{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#">دليل مِعمار <small>للمالك</small></a>
+<nav class="top"><a href="#path">رحلة المبنى</a><a href="#tools">أدوات مجانية</a><a href="#dir">المكاتب الموثقة</a></nav>
+<a class="btn sm" href="#brief">لخص مشروعي</a>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<div class="eyebrow">دليل مجاني لملاك الأراضي والمباني في جدة</div>
+<h1>من الأرض إلى المفتاح<br>بخطوات تفهمها قبل أن توقع</h1>
+<p class="lead">أكبر قرار مالي في حياة كثير من الناس يمر بمكتب هندسي مرتين على الأقل<br>هنا تعرف ماذا تحتاج في كل مرحلة وماذا تسأل المكتب وكيف تتحقق منه</p>
+<div class="btns"><a class="btn" href="#path">أين أنا الآن</a><a class="btn ghost" href="#check">تحقق من مكتب</a></div>
+<div class="facts">
+<div class="fact"><b>أكثر من 78 ألف</b><span>رخصة بناء أصدرتها وزارة البلديات والإسكان في 2025</span></div>
+<div class="fact"><b>مرتان على الأقل</b><span>يمر المبنى بالمكتب الهندسي عند الرخصة ثم عند شهادة إتمام البناء</span></div>
+<div class="fact"><b>تحقق مجاني</b><span>الهيئة السعودية للمهندسين تتيح الاستعلام عن ترخيص المكتب وتاريخ انتهائه</span></div>
+</div>
+</div></div>
+
+<section id="path"><div class="wrap">
+<div class="sec-head"><h2>أين أنت في رحلة المبنى</h2><p>اختر مرحلتك لترى ما تحتاجه ومن يقوم به وما تسأله للمكتب وما يجب أن ينبهك</p></div>
+<div class="stages" role="group" aria-label="مراحل المبنى" id="stages"></div>
+<div class="panel" id="panel" aria-live="polite"></div>
+<p class="note" style="margin-top:14px">هذا دليل عام للفهم وليس رأيا هندسيا ولا نظاميا<br>المتطلبات تختلف حسب نوع المبنى والحي والأمانة فتأكد دائما من منصة بلدي ومن مكتبك الهندسي</p>
+</div></section>
+
+<section id="tools"><div class="wrap">
+<div class="sec-head"><h2>أدوات مجانية قبل أن تتصل</h2><p>كل أداة تعمل على جهازك ولا ترسل بياناتك لأحد</p></div>
+<div class="tools">
+
+<div class="tool" id="ready">
+<h3>هل ملفك جاهز للرخصة</h3>
+<p class="d">ضع علامة على ما لديك الآن لتعرف ما ينقصك قبل زيارة المكتب</p>
+<div id="readyList"></div>
+<div class="meter"><i id="readyBar"></i></div>
+<div class="result" id="readyRes"></div>
+</div>
+
+<div class="tool" id="ask">
+<h3>عشرة أسئلة قبل التوقيع مع مكتب</h3>
+<p class="d">اسألها في أول لقاء واكتب الإجابة فالمكتب الجيد يجيب عنها بوضوح</p>
+<div id="askList"></div>
+<div class="btns"><button class="btn sm ghost" id="askShare" type="button">أرسل الأسئلة لنفسي على واتساب</button></div>
+</div>
+
+<div class="tool" id="check">
+<h3>تحقق من المكتب قبل أن تختار</h3>
+<p class="d">أربع خطوات تأخذ دقائق وتحميك من أكبر الأخطاء</p>
+<ol class="steps">
+<li>اطلب من المكتب رقم ترخيصه المهني واسم المهندس المسؤول عن مشروعك</li>
+<li>استعلم عن المكتب في خدمة الاستعلام لدى الهيئة السعودية للمهندسين وتأكد أن الترخيص ساري</li>
+<li>تأكد أن المهندس نفسه معتمد مهنيا في التخصص الذي سيعمل فيه</li>
+<li>اقرأ تقييمات المكتب في خرائط Google وانتبه لطريقة رده على الشكوى أكثر من عدد النجوم</li>
+</ol>
+<a class="btn sm ghost" href="https://www.saudieng.sa" target="_blank" rel="noopener">موقع الهيئة السعودية للمهندسين</a>
+</div>
+
+<div class="tool" id="brief">
+<h3>لخص مشروعي في رسالة واحدة</h3>
+<p class="d">بدل أن تشرح مشروعك لكل مكتب من البداية جهز ملخصا واحدا وأرسله لمن تختار</p>
+<div class="row2">
+<div><label class="f" for="bType">نوع المبنى</label><select id="bType"><option>فيلا سكنية</option><option>عمارة سكنية</option><option>مبنى تجاري</option><option>ترميم أو إضافة دور</option><option>تصميم داخلي</option></select></div>
+<div><label class="f" for="bStage">المرحلة</label><select id="bStage"></select></div>
+</div>
+<div class="row2">
+<div><label class="f" for="bArea">مساحة الأرض بالمتر</label><input id="bArea" type="number" inputmode="numeric" min="0" placeholder="مثال 600"></div>
+<div><label class="f" for="bDist">الحي</label><input id="bDist" type="text" placeholder="مثال الشاطئ"></div>
+</div>
+<div><label class="f" for="bNeed">ماذا تحتاج من المكتب</label><select id="bNeed"><option>تصميم ورخصة</option><option>إشراف على التنفيذ</option><option>تصميم وإشراف</option><option>فحص مبنى قبل الشراء</option><option>رفع مساحي</option><option>شهادة إتمام البناء</option></select></div>
+<div class="btns"><button class="btn sm" id="bMake" type="button">جهز الملخص</button><button class="btn sm ghost" id="bSend" type="button" hidden>أرسله على واتساب</button></div>
+<div class="brief" id="bOut"></div>
+</div>
+
+</div>
+</div></section>
+
+<section id="dir"><div class="wrap">
+<div class="sec-head"><h2>المكاتب الموثقة في جدة</h2><p>لا نضيف مكتبا إلا بعد التحقق من ترخيصه في الهيئة وموافقته على الظهور<br>ولا يدفع المكتب لكي يظهر أعلى</p></div>
+<div class="dir-tools">
+<select id="fSvc" aria-label="الخدمة"><option value="">كل الخدمات</option><option>تصميم</option><option>إشراف</option><option>فحص</option><option>مساحة</option><option>تصميم داخلي</option></select>
+</div>
+<div class="offices" id="offices"></div>
+<div class="empty" style="margin-top:18px"><h3>الدليل في أول أيامه</h3><p style="margin:6px 0 0">نتحقق الآن من المكاتب واحدا واحدا ونضيف كل مكتب بعد موافقته<br>المكتب الظاهر أعلاه مثال يوضح شكل البطاقة وليس مكتبا حقيقيا</p></div>
+</div></section>
+
+<section id="join"><div class="wrap join">
+<div><h2>هل أنت مكتب هندسي</h2><p style="color:var(--mute)">انضم إلى الدليل مجانا بعد التحقق من ترخيصك<br>وإذا أردت أن يصلك كل مالك بملخص مشروعه وتتابعه من لوحة واحدة فهذا ما يقدمه نظام مِعمار من كُن</p></div>
+<div class="btns"><a class="btn" href="https://kon-unlimited.com" target="_blank" rel="noopener">اطلب الانضمام عبر كُن</a><a class="btn ghost" href="/site/?t=nasaq">شاهد مثالا لموقع مكتب</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">دليل مِعمار للمالك من كُن<br>المعلومات عامة للفهم وتتغير الأنظمة فارجع دائما إلى منصة بلدي والهيئة السعودية للمهندسين ومكتبك الهندسي</div></footer>
+
+<script>
+(function(){
+var S=[
+{k:"قبل الشراء",need:["فحص المبنى أو الأرض قبل دفع العربون","معرفة استخدام الأرض المسموح ونظام البناء في الحي","رفع مساحي يطابق الصك"],who:["مكتب فحص أو مساحة معتمد","منصة بلدي لمعرفة اشتراطات الموقع"],ask:["ما الذي ستفحصه بالضبط وما الذي لن تفحصه","متى يصلني التقرير وهل فيه صور لكل ملاحظة"],warn:["تقرير بلا صور ولا توقيع","بائع يمنع الفحص أو يستعجلك"]},
+{k:"الفكرة والميزانية",need:["عدد الأدوار والغرف التي تحتاجها فعلا","ميزانية للبناء وميزانية احتياط","تصور للمدة التي تقدر أن تنتظرها"],who:["أنت وأسرتك","مكتب هندسي لجلسة أولى"],ask:["ما الذي يرفع التكلفة في تصميم مثل هذا","ما البدائل لو كانت الميزانية أقل"],warn:["سعر نهائي قبل أن يرى المكتب الأرض","وعود بمواعيد رخصة محددة"]},
+{k:"التصميم",need:["مخططات معمارية وإنشائية وكهربائية وميكانيكية حسب نوع المبنى","عرض يوضح التصميم قبل الاعتماد","اعتماد مكتوب لكل مرحلة"],who:["المكتب الهندسي المصمم"],ask:["كم مراجعة يشملها العقد قبل أن تحسب التعديلات","هل أستطيع رؤية التصميم بشكل ثلاثي الأبعاد قبل الاعتماد"],warn:["لا يوجد جدول مراحل مكتوب","تعديلات تطلب منك دون توضيح أثرها على المدة والتكلفة"]},
+{k:"رخصة البناء",need:["الصك والهوية والرفع المساحي","المخططات المعتمدة من المكتب","طلب عبر منصة بلدي يقدمه المكتب الهندسي"],who:["المكتب الهندسي مع الأمانة أو البلدية"],ask:["من يرد على ملاحظات البلدية وفي كم يوم","كيف أعرف أين وصل الطلب دون أن أتصل"],warn:["المكتب لا يشاركك ملاحظات البلدية","تأخير طويل بلا تفسير مكتوب"]},
+{k:"التنفيذ والإشراف",need:["عقد مقاول واضح بالمراحل والدفعات","زيارات إشراف في المراحل المهمة","تقرير لكل زيارة"],who:["المقاول","المكتب الهندسي المشرف"],ask:["في أي مراحل ستزور الموقع","هل يصلني تقرير مصور بعد كل زيارة وفي أي يوم"],warn:["زيارات لا تترك أثرا مكتوبا","تعليمات شفهية للمقاول تختلف عليها لاحقا"]},
+{k:"شهادة إتمام البناء",need:["مطابقة المبنى للرخصة","تقرير من المكتب الهندسي بالإتمام","طلب عبر منصة بلدي باختيار المكتب"],who:["المكتب الهندسي المشرف مع البلدية"],ask:["ما الذي قد يؤخر الشهادة في مبناي","هل هناك ملاحظات يجب إصلاحها قبل الطلب"],warn:["مخالفة للرخصة لم تعالج","ترك الشهادة لآخر لحظة قبل توصيل الخدمات"]},
+{k:"بعد التسليم",need:["ملف المبنى كاملا من مخططات وتقارير وضمانات","جدول صيانة للمصعد والعزل والتسربات","نسخة من كل اعتماد وتقرير"],who:["أنت","موردو الصيانة"],ask:["أين أجد المخططات النهائية كما نفذت","ما الضمانات التي تغطي المبنى ومدتها"],warn:["لا تملك نسخة من المخططات النهائية","ضمانات شفهية بلا ورق"]}
+];
+var st=document.getElementById('stages'),pn=document.getElementById('panel');
+function li(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+function show(i){[].forEach.call(st.children,function(b,j){b.setAttribute('aria-pressed',j===i)});var s=S[i];
+pn.innerHTML='<h3>'+s.k+'</h3><div class="grid"><div class="box"><h4>ما تحتاجه</h4>'+li(s.need)+'</div><div class="box"><h4>من يقوم به</h4>'+li(s.who)+'</div><div class="box"><h4>اسأل المكتب</h4>'+li(s.ask)+'</div><div class="box warn"><h4>علامة تنبهك</h4>'+li(s.warn)+'</div></div>';}
+S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='stage-btn';b.innerHTML='<i>'+(i+1)+'</i>'+s.k;b.onclick=function(){show(i)};st.appendChild(b)});
+show(0);
+var bs=document.getElementById('bStage');S.forEach(function(s){var o=document.createElement('option');o.textContent=s.k;bs.appendChild(o)});
+
+var R=["صك الملكية باسمك أو وكالة سارية","صورة الهوية الوطنية أو السجل التجاري","رفع مساحي حديث يطابق الصك","معرفة اشتراطات البناء في الحي من منصة بلدي","مكتب هندسي ترخيصه ساري","تصور واضح لعدد الأدوار والاستخدام","ميزانية تقديرية مع احتياط"];
+var rl=document.getElementById('readyList');
+R.forEach(function(t,i){rl.insertAdjacentHTML('beforeend','<label class="chk"><input type="checkbox" data-i="'+i+'"><span>'+t+'</span></label>')});
+function rd(){var c=rl.querySelectorAll('input:checked').length;document.getElementById('readyBar').style.width=(c/R.length*100)+'%';
+var miss=[].filter.call(rl.querySelectorAll('input'),function(x){return !x.checked}).map(function(x){return R[x.dataset.i]});
+document.getElementById('readyRes').innerHTML=c===R.length?'<b>ملفك جاهز للقاء المكتب</b><br>يبقى أن يحدد المكتب المخططات المطلوبة لنوع مبناك':'<b>لديك '+c+' من '+R.length+'</b><br>ينقصك: '+miss.join(' ـ ');}
+rl.addEventListener('change',rd);rd();
+
+var Q=["ما رقم ترخيص المكتب ومن المهندس المسؤول عن مشروعي","ما الخدمات التي يشملها العقد بالضبط وما الذي لا يشمله","كم مراجعة للتصميم قبل أن تحسب التعديلات","كيف تحسب الأتعاب ومتى تستحق كل دفعة","من يرد على ملاحظات البلدية وفي كم يوم","في أي مراحل سيزور المهندس الموقع","هل يصلني تقرير مصور بعد كل زيارة","كيف أتابع مشروعي دون أن أتصل كل مرة","ماذا يحدث لو تأخرت الرخصة أو تغير المقاول","هل أستلم المخططات النهائية وملف المبنى عند التسليم"];
+var al=document.getElementById('askList');
+Q.forEach(function(t){al.insertAdjacentHTML('beforeend','<label class="chk"><input type="checkbox"><span>'+t+'</span></label>')});
+document.getElementById('askShare').onclick=function(){var t='أسئلتي قبل التوقيع مع المكتب الهندسي\n'+Q.map(function(q,i){return (i+1)+'. '+q}).join('\n')+'\n\nمن دليل مِعمار للمالك';window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+
+var out=document.getElementById('bOut'),send=document.getElementById('bSend'),txt='';
+document.getElementById('bMake').onclick=function(){
+var a=document.getElementById('bArea').value.trim(),d=document.getElementById('bDist').value.trim();
+txt='السلام عليكم\nأبحث عن مكتب هندسي لمشروعي\n\nنوع المبنى: '+bType.value+'\nالمرحلة: '+bStage.value+'\nالمطلوب: '+bNeed.value+'\nمساحة الأرض: '+(a?a+' متر':'لم أحددها بعد')+'\nالحي: '+(d||'لم أحدده بعد')+' في جدة\n\nأرجو إرسال رقم ترخيص المكتب وطريقة حساب الأتعاب والمدة المتوقعة لكل مرحلة\nشكرا لكم';
+out.textContent=txt;out.style.display='block';send.hidden=false;};
+send.onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')};
+
+var O=[{n:"نسق للاستشارات الهندسية",d:"مثال توضيحي",s:["تصميم","إشراف"],a:"جدة",demo:1}];
+var oc=document.getElementById('offices'),fs=document.getElementById('fSvc');
+function ro(){var v=fs.value;oc.innerHTML=O.filter(function(o){return !v||o.s.indexOf(v)>-1}).map(function(o){return '<div class="office">'+(o.demo?'<span class="badge">مثال</span>':'')+'<h3>'+o.n+'</h3><div style="color:var(--mute);font-size:14px">'+o.a+'</div><div style="margin-top:8px">'+o.s.map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+'</div><div style="margin-top:12px"><a class="btn sm ghost" href="/site/?t=nasaq">صفحة المكتب</a></div></div>'}).join('')||'<p class="note">لا يوجد مكتب موثق لهذه الخدمة بعد</p>';}
+fs.onchange=ro;ro();
+})();
+</script>
+</body>
+</html>
