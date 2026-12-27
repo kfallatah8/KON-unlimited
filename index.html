@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06191a">
+<title>كُن | رسائل الاتصال المؤسسي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06191a;--bg2:#0b2526;--card:rgba(255,255,255,.04);--line:rgba(214,192,143,.18);--tx:#e9efe9;--mute:#9fb3ad;--teal:#8cc9bd;--gold:#d6c08f;--ok:#7fd1a8;--warn:#e6b86a;--no:#e08a8a;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(120% 80% at 80% -10%,#0f3a39 0%,var(--bg) 55%) fixed;color:var(--tx)}
+body{font:500 16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:0 0 80px;-webkit-text-size-adjust:100%}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding:44px 0 20px}
+.k{color:var(--gold);letter-spacing:.06em;font-size:13px}
+h1{font-weight:600;font-size:clamp(26px,6vw,38px);line-height:1.35;margin:8px 0 10px}
+h2{font-weight:600;font-size:22px;margin:0 0 6px}
+h3{font-weight:600;font-size:17px}
+p.lede{color:var(--mute);max-width:640px}
+nav{position:sticky;top:0;z-index:5;background:rgba(6,25,26,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+nav a{white-space:nowrap;color:var(--tx);text-decoration:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+nav a.on{background:var(--gold);color:#10201f;border-color:var(--gold)}
+section{padding:34px 0 8px;scroll-margin-top:60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}}
+.muted{color:var(--mute)} .small{font-size:13px}
+ul.clean{list-style:none} ul.clean li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)} ul.clean li:last-child{border:0}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--gold);margin-inline-end:6px}
+.tag.gov{color:var(--teal);border-color:rgba(140,201,189,.35)}
+.tag.p1{background:rgba(214,192,143,.14)}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+select,input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:320px;line-height:1.8;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button,.btn{font:inherit;font-size:14px;cursor:pointer;border-radius:999px;padding:9px 16px;border:1px solid var(--gold);background:transparent;color:var(--gold);text-decoration:none;display:inline-block}
+button.pri,.btn.pri{background:var(--gold);color:#10201f}
+.tpl h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tpl pre{white-space:pre-wrap;font:inherit;background:rgba(0,0,0,.18);border-radius:12px;padding:14px;margin-top:10px;font-size:15px}
+.tpl .sub{color:var(--gold);font-size:14px;margin-top:8px}
+details summary{cursor:pointer;list-style:none} details summary::-webkit-details-marker{display:none}
+details summary:after{content:"＋";float:left;color:var(--gold)} details[open] summary:after{content:"－"}
+.lead{display:grid;gap:4px}
+.lead .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.lead .mail{direction:ltr;text-align:right;font-size:14px;color:var(--teal);word-break:break-all}
+.st{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--tx);width:auto}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.filters button{padding:6px 12px;font-size:13px}
+.filters button.on{background:var(--gold);color:#10201f}
+.ltr{direction:ltr;text-align:left}
+.cal td,.cal th{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right;font-size:14px;vertical-align:top}
+.cal{width:100%;border-collapse:collapse}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#10201f;padding:9px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;font-size:14px}
+.toast.on{opacity:1}
+footer{color:var(--mute);font-size:13px;padding:40px 0}
+</style>
+</head>
+<body>
+<header class="w">
+  <div class="k">كُن · الاتصال المؤسسي</div>
+  <h1>رسائل وحلول جاهزة لإدارات الاتصال المؤسسي في الشركات والجهات الحكومية</h1>
+  <p class="lede">العرض الذي نبدأ به: عيّنة قصيرة مجانية لمناسبة قادمة عند الشركة. وللجهات الحكومية: عرض تعريفي وتسجيل في اعتماد بدل العمل المجاني. أول رسالة دائمًا تطلب الإذن فقط. لا يُرسل شيء من هنا إلا بيدك.</p>
+</header>
+<nav><div class="w">
+  <a href="#build" class="on">اكتب رسالة</a><a href="#sol">الحلول</a><a href="#leads">قائمة الجهات</a><a href="#co">قوالب الشركات</a><a href="#gov">قوالب الحكومة</a><a href="#en">English</a><a href="#cal">مواسم 2027</a><a href="#rules">طريقة الإرسال</a>
+</div></nav>
+
+<main class="w">
+
+<section id="build">
+  <h2>اكتب رسالة في دقيقة</h2>
+  <p class="muted small">اختر الجهة والقالب واكتب حقيقة واحدة حقيقية عنها من خبر حديث. ثم انسخ أو افتح البريد مباشرة</p>
+  <div class="card">
+    <div class="grid g2">
+      <div><label>الجهة</label><select id="bLead"></select></div>
+      <div><label>القالب</label><select id="bTpl"></select></div>
+      <div style="grid-column:1/-1"><label>الحل الذي تعرضه</label><select id="bSol"></select></div>
+      <div><label>المناسبة أو المشروع القادم</label><input id="bOcc" placeholder="مثال: يوم التأسيس 2027"></div>
+      <div><label>حقيقة حقيقية عنهم من خبر حديث</label><input id="bFact" placeholder="مثال: إطلاقكم مركز الاتصال المؤسسي الجديد"></div>
+    </div>
+    <label>الموضوع</label><input id="bSub">
+    <label>نص الرسالة</label><textarea id="bBody"></textarea>
+    <div class="row">
+      <button class="pri" id="bMail">افتح في البريد</button>
+      <button id="bCopy">انسخ النص</button>
+    </div>
+    <p class="small muted" style="margin-top:10px">زر البريد يعمل فقط مع الجهات التي لها بريد منشور. البقية: انسخ النص وأرسله عبر نموذج التواصل في موقعهم أو LinkedIn</p>
+  </div>
+</section>
+
+<section id="sol">
+  <h2>الحلول التي تقدمها لهم</h2>
+  <p class="muted small">14 حلًا مبنيًا على ما يملكه فريق كُن اليوم. كل جهة في القائمة مربوطة بالحلول الأنسب لها. اختر حلًا واحدًا في كل رسالة. اسم المسؤول للفريق فقط ولا يُذكر في الرسائل</p>
+  <div class="filters" id="solF"><button data-g="all" class="on">الكل</button><button data-g="start">مداخل سريعة</button><button data-g="big">مشاريع أكبر</button></div>
+  <div id="solList" class="grid g2"></div>
+  <p class="small muted">الأسعار تُحدد بعد أول مكالمة. المرجع العام المنشور في الموقع: الدعم الشهري يبدأ من 8,800 ريال</p>
+</section>
+
+<section id="leads">
+  <h2>قائمة الجهات</h2>
+  <p class="muted small">22 جهة. 11 منها لها بريد منشور من مصادرها أو بياناتها الصحفية. البقية لها قناة رسمية عبر الموقع أو الهاتف. افتح المصدر وتحقق قبل الإرسال لأن البريد قد يتغير. حالة كل جهة تُحفظ في جهازك فقط</p>
+  <div class="filters" id="filters">
+    <button data-f="all" class="on">الكل</button><button data-f="p1">ابدأ بها</button><button data-f="co">شركات</button><button data-f="gov">حكومي</button><button data-f="jed">جدة ومكة والمدينة</button><button data-f="mail">بريد منشور</button>
+  </div>
+  <div id="leadList"></div>
+  <div class="row"><button id="csv">نسخ القائمة كـ CSV</button></div>
+</section>
+
+<section id="co">
+  <h2>قوالب الشركات</h2>
+  <p class="muted small">التسلسل: إذن ← عيّنة ← متابعة بعد 4 أيام ← إغلاق بعد 10 أيام ثم توقف. قالب التحويل للبريد الإعلامي المخصص للصحفيين</p>
+  <div id="coList"></div>
+</section>
+
+<section id="gov">
+  <h2>قوالب الجهات الحكومية</h2>
+  <p class="muted small">لغة رسمية. لا هدايا ولا عمل مجاني مخصص لموظف أو جهة. الطريق: عرض تعريفي ثم التسجيل في اعتماد</p>
+  <div id="govList"></div>
+</section>
+
+<section id="en">
+  <h2>English</h2>
+  <p class="muted small">For teams that work in English such as Aramco NEOM Riyadh Air and ALJ</p>
+  <div id="enList"></div>
+</section>
+
+<section id="cal">
+  <h2>مواسم 2027 التي تخطط لها فرق الاتصال الآن</h2>
+  <p class="muted small">التواريخ الهجرية تقريبية وتعتمد على رؤية الهلال</p>
+  <div class="card"><table class="cal">
+    <tr><th>المناسبة</th><th>التاريخ</th><th>متى تكتب لهم</th></tr>
+    <tr><td>رمضان 1448</td><td>حوالي 8 فبراير</td><td>الآن. أغلب الحملات تُقفل في ديسمبر ويناير</td></tr>
+    <tr><td>يوم التأسيس</td><td>22 فبراير</td><td>الآن حتى منتصف يناير</td></tr>
+    <tr><td>عيد الفطر</td><td>حوالي 10 مارس</td><td>يناير</td></tr>
+    <tr><td>يوم المرأة العالمي</td><td>8 مارس</td><td>يناير</td></tr>
+    <tr><td>عيد الأضحى وموسم الحج</td><td>حوالي 16 مايو</td><td>فبراير ومارس</td></tr>
+    <tr><td>رأس السنة الهجرية</td><td>حوالي 6 يونيو</td><td>أبريل</td></tr>
+    <tr><td>اليوم الوطني 97</td><td>23 سبتمبر</td><td>يونيو ويوليو</td></tr>
+    <tr><td>خطط وميزانيات 2028</td><td>أكتوبر إلى ديسمبر</td><td>سبتمبر</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>طريقة الإرسال</h2>
+  <div class="card"><ul class="clean">
+    <li><b>من بريد الشركة</b> على نطاق kon-unlimited.com وليس Gmail. التوقيع باسمك ورقمك والموقع</li>
+    <li><b>أول رسالة نص عادي</b> بلا مرفقات ولا روابط تتبع ولا أسعار. هدفها كلمة «نعم» فقط</li>
+    <li><b>حقيقة واحدة حقيقية</b> عن الجهة في كل رسالة من خبر آخر 90 يومًا. بدونها احذف السطر ولا تخترع</li>
+    <li><b>الإيقاع</b>: 10 إلى 15 رسالة يوميًا في البداية. متابعة واحدة بعد 4 أيام وإغلاق بعد 10 أيام ثم توقف</li>
+    <li><b>«لا» تعني توقف</b> فورًا وسجّلها في القائمة. هذا يحميك نظاميًا ويحمي سمعة النطاق</li>
+    <li><b>البريد الإعلامي</b> مثل media@ مخصص للصحفيين. استخدم قالب التحويل واطلب القناة الصحيحة بأدب</li>
+    <li><b>الطريق الأقوى</b>: ابحث في LinkedIn عن «مدير الاتصال المؤسسي» في الجهة وأرسل له رسالة الإذن مختصرة. ثم البريد</li>
+    <li><b>الحكومة</b>: سجّل كُن في منصة اعتماد قبل أي عرض. لا تقدّم عملًا مجانيًا مخصصًا ولا هدايا لأي موظف</li>
+    <li><b>نظام حماية البيانات الشخصية</b>: نراسل قنوات العمل المنشورة فقط ونبدأ بطلب الإذن. البريد الشخصي لموظف من بيان صحفي لا يُستخدم للتسويق. هذا ليس رأيًا قانونيًا وراجع محاميًا قبل تجاوز 50 رسالة أسبوعيًا</li>
+    <li><b>المقياس</b>: 3 إلى 6 بالمئة ردود إيجابية بداية جيدة. بعد 30 رسالة لكل قالب احتفظ بالأفضل وغيّر شيئًا واحدًا فقط</li>
+  </ul></div>
+</section>
+
+<footer>كُن KON Unlimited · صفحة داخلية غير مفهرسة · ديسمبر 2026 · العناوين جُمعت من مصادر عامة وتحتاج تحققًا قبل الإرسال</footer>
+</main>
+<div class="toast" id="toast">تم النسخ</div>
+
+<script>
+const NL=String.fromCharCode(10);
+const SIGN_AR=["خالد","المؤسس | كُن KON Unlimited","kon-unlimited.com"].join(NL);
+const SIGN_EN=["Khalid","Founder | KON Unlimited","kon-unlimited.com"].join(NL);
+
+const T=[
+// ===== companies
+{id:"A1",g:"co",n:"1 · طلب الإذن (أول رسالة)",s:"فكرة لـ{المناسبة} في {الجهة}",b:
+`السلام عليكم فريق الاتصال المؤسسي في {الجهة}
+
+أنا خالد من كُن في جدة
+لاحظت {حقيقة}
+
+عندي فكرة محددة لـ{المناسبة} عندكم وأحب أرسلها لكم كعيّنة قصيرة بدون أي مقابل أو التزام
+مثال لما نقدر نقدمه: {الحل}
+
+يناسبكم أرسلها على هذا البريد أو توجهوني للشخص المختص؟
+وإذا الموضوع خارج اهتمامكم الآن يكفي رد بكلمة «لا» ولن أراسلكم مرة ثانية
+
+${SIGN_AR}`},
+{id:"A2",g:"co",n:"2 · إرسال العيّنة (بعد نعم)",s:"العيّنة لـ{المناسبة} | {الجهة}",b:
+`شكرًا على الرد
+
+العيّنة هنا: [الرابط]
+الفكرة في سطر: [اكتب الفكرة]
+ليش هذه الفكرة: [سبب سلوكي واحد عن جمهورهم في المناسبة]
+
+إذا أعجبتكم نقدر نكمل بأحد طريقين
+الأول: ننفذها كاملة لـ{المناسبة} فقط
+الثاني: نكون فريق دعم شهري معكم طوال 2027 من خطة الرسائل إلى الإنتاج والقياس
+
+يناسبكم اتصال 20 دقيقة [يوم] أو [يوم]؟
+
+${SIGN_AR}`},
+{id:"A3",g:"co",n:"زاوية التواصل الداخلي",s:"موظفو {الجهة} أول جمهور لرسالتكم",b:
+`السلام عليكم فريق الاتصال المؤسسي في {الجهة}
+
+أي رسالة خارجية تنجح أكثر لما يصدقها الموظف أولًا
+لاحظت {حقيقة}
+
+في كُن نشتغل على هذا الجزء بأدوات علم النفس السلوكي: كيف يقرأ الموظف القرار وماذا يفهم فعلًا وما الذي يجعله يتبناه ويحكيه
+
+أقترح «قراءة الرسالة»: نأخذ رسالة داخلية واحدة عندكم ونقيس كيف فهمتها عينة من الموظفين ونرجع لكم بثلاث تعديلات واضحة قبل إطلاقها للجميع
+
+يناسبكم أرسل الفكرة في صفحة واحدة؟
+
+${SIGN_AR}`},
+{id:"A4",g:"co",n:"خطة 2027 (بعد أول اهتمام)",s:"دعم الاتصال المؤسسي في {الجهة} لعام 2027",b:
+`السلام عليكم
+
+أغلب الفرق تعتمد خطة 2027 هذه الأيام لذلك أختصر
+
+بدل وكالة لكل مشروع يعمل فريق كُن معكم شهريًا كامتداد لفريقكم
+خطة الرسائل والمواسم
+المحتوى والإنتاج: فيديو سينمائي وتصميم وتجارب تفاعلية ثلاثية الأبعاد
+التواصل الداخلي وقياس فهم الرسالة
+تقرير شهري بما تغير فعلًا
+
+الباقات تبدأ من 8,800 ريال شهريًا
+وإذا ما شفتم نتيجة واضحة خلال 30 يومًا فالشهر الثاني علينا
+والتعاقد السنوي قبل 31 يناير 2027 يشمل «قراءة كُن» بدون مقابل
+
+نقبل عددًا محدودًا من الجهات كل ربع
+يناسبكم اتصال 20 دقيقة هذا الأسبوع؟
+
+${SIGN_AR}`},
+{id:"A5",g:"co",n:"تحويل (للبريد الإعلامي media@)",s:"طلب تحويل لإدارة الاتصال المؤسسي",b:
+`السلام عليكم
+
+أعرف أن هذا البريد مخصص للإعلام فأعتذر عن المقاطعة
+رسالتي لإدارة الاتصال المؤسسي أو التسويق في {الجهة}: عندي فكرة جاهزة لـ{المناسبة} أحب أعرضها عليهم كعيّنة بدون مقابل
+
+أكون ممتنًا لو حولتموها للشخص المختص أو دليتموني على القناة الصحيحة
+
+شكرًا لكم
+${SIGN_AR}`},
+{id:"A6",g:"co",n:"3 · متابعة بعد 4 أيام",s:"بخصوص {المناسبة} في {الجهة}",b:
+`السلام عليكم
+
+أرجع لرسالتي السابقة باختصار: العيّنة لـ{المناسبة} جاهزة
+
+أرسلها أو أترك الموضوع؟ الردّان يناسبوني
+
+${SIGN_AR}`},
+{id:"A7",g:"co",n:"4 · إغلاق بعد 10 أيام",s:"آخر رسالة مني",b:
+`السلام عليكم
+
+هذه آخر رسالة مني في الموضوع حتى لا أثقل عليكم
+إذا تغيّر الوقت أو احتجتم فكرة لموسم قادم أنا موجود على هذا البريد
+
+أتمنى لكم {المناسبة} موفقة
+${SIGN_AR}`},
+{id:"A8",g:"co",n:"عرض حل محدد",s:"{اسم الحل} لـ{الجهة}",b:
+`السلام عليكم فريق الاتصال المؤسسي في {الجهة}
+
+لاحظت {حقيقة}
+وكثير من فرق الاتصال تواجه هذا: {المشكلة}
+
+في كُن {الحل}
+
+يناسبكم أرسل لكم مثالًا قصيرًا في صفحة واحدة؟
+وإذا الموضوع خارج اهتمامكم الآن يكفي رد بكلمة «لا»
+
+${SIGN_AR}`},
+// ===== government
+{id:"B1",g:"gov",n:"تعريف رسمي وطلب عرض",s:"طلب عرض تعريفي لإدارة الاتصال المؤسسي | كُن",b:
+`سعادة مدير عام الاتصال المؤسسي في {الجهة}     المحترم
+السلام عليكم ورحمة الله وبركاته
+
+يسرّني أن أعرّفكم بشركة كُن KON Unlimited في جدة
+نعمل مع فرق الاتصال على صناعة الرسالة وقياس أثرها من منظور علم النفس السلوكي إلى جانب الإنتاج المرئي والمحتوى والتجارب التفاعلية
+
+اطّلعنا على {حقيقة}
+ومن أمثلة ما نقدمه لفرق الاتصال: {الحل}
+ونتطلع إلى عرض تعريفي لفريقكم مدته 30 دقيقة حضوريًا أو عن بُعد نستعرض فيه نماذج مختصرة وأفكارًا تخدم خطة {الجهة} لعام 2027 بما ينسجم مع توجهات التواصل الحكومي
+
+كما نرجو التكرم بإفادتنا بالإجراء المعتمد لتسجيلنا ضمن مزودي الخدمات لديكم عبر منصة اعتماد
+
+وتقبلوا خالص التحية والتقدير
+خالد
+المؤسس | كُن KON Unlimited
+السجل التجاري: [الرقم]
+kon-unlimited.com`},
+{id:"B2",g:"gov",n:"تهنئة بتغيير تنظيمي (مركز جديد أو قيادة جديدة)",s:"تهنئة وعرض دعم لـ{الجهة}",b:
+`سعادة المشرف العام على الاتصال المؤسسي في {الجهة}     المحترم
+السلام عليكم ورحمة الله وبركاته
+
+نبارك لكم {حقيقة}
+والمرحلة الأولى لأي كيان جديد هي التي تحدد طريقة عمله لسنوات
+
+نود أن نضع خبرتنا في خدمة فريقكم الجديد بجلسة تعريفية بعنوان «كيف يقرأ الناس رسالتنا» مدتها ساعة
+نعرض فيها أدوات بسيطة من علم النفس السلوكي لقياس فهم الجمهور للرسالة قبل نشرها وبعده
+
+يسعدنا تحديد الموعد المناسب لكم
+وتقبلوا خالص التحية والتقدير
+
+خالد
+المؤسس | كُن KON Unlimited
+السجل التجاري: [الرقم]
+kon-unlimited.com`},
+{id:"B3",g:"gov",n:"طلب تسجيل مزود خدمة",s:"طلب تسجيل مزود خدمات اتصال وإنتاج | كُن",b:
+`سعادة مدير إدارة المشتريات في {الجهة}     المحترم
+نسخة: الإدارة العامة للاتصال المؤسسي
+السلام عليكم ورحمة الله وبركاته
+
+نتقدم بطلب إدراج شركة كُن KON Unlimited ضمن مزودي خدمات الاتصال المؤسسي والإنتاج المرئي والمحتوى لديكم وإشعارنا بالمنافسات وطلبات الشراء المباشر ذات الصلة عبر منصة اعتماد
+
+مجالاتنا
+صناعة الرسالة وقياس أثرها
+التواصل الداخلي وإدارة التغيير
+الإنتاج المرئي والمحتوى
+التجارب التفاعلية ثلاثية الأبعاد والواقع المعزز
+
+مرفق: السجل التجاري وشهادة الزكاة والضريبة وملف الشركة
+
+وتقبلوا خالص التحية والتقدير
+خالد
+المؤسس | كُن KON Unlimited
+kon-unlimited.com`},
+{id:"B4",g:"gov",n:"متابعة رسمية بعد 7 أيام",s:"متابعة: طلب عرض تعريفي | كُن",b:
+`سعادة مدير عام الاتصال المؤسسي في {الجهة}     المحترم
+السلام عليكم ورحمة الله وبركاته
+
+أتابع رسالتي السابقة بخصوص العرض التعريفي لفريقكم
+وإن كان الأنسب توجيهنا إلى إدارة أخرى أو إلى منصة اعتماد مباشرة فنكون شاكرين لإفادتكم
+
+وتقبلوا خالص التحية والتقدير
+خالد | كُن KON Unlimited`},
+{id:"B5",g:"gov",n:"عرض حل محدد",s:"مقترح {اسم الحل} | كُن",b:
+`سعادة مدير عام الاتصال المؤسسي في {الجهة}     المحترم
+السلام عليكم ورحمة الله وبركاته
+
+اطّلعنا على {حقيقة}
+ومن التحديات الشائعة لدى فرق الاتصال: {المشكلة}
+
+ونقترح عليكم في شركة كُن KON Unlimited حل «{اسم الحل}»: {الحل}
+
+ويسعدنا تقديمه لفريقكم في عرض مدته 30 دقيقة حضوريًا أو عن بُعد
+مع التكرم بإفادتنا بالإجراء المعتمد للتسجيل ضمن مزودي الخدمات عبر منصة اعتماد
+
+وتقبلوا خالص التحية والتقدير
+خالد
+المؤسس | كُن KON Unlimited
+السجل التجاري: [الرقم]
+kon-unlimited.com`},
+// ===== english
+{id:"E1",g:"en",n:"Permission first",s:"An idea for {المناسبة} at {الجهة}",b:
+`Hello {الجهة} corporate communications team,
+
+I'm Khalid from KON in Jeddah. I noticed {حقيقة}.
+
+I have one specific idea for your {المناسبة} and would like to send it as a short sample, free and with no commitment.
+
+May I send it to this address, or could you point me to the right person?
+If it isn't relevant right now, a simple "no" is enough and I won't write again.
+
+${SIGN_EN}`},
+{id:"E2",g:"en",n:"Forward request (media inbox)",s:"Request to forward to Corporate Communications",b:
+`Hello,
+
+I know this inbox is for media enquiries, so apologies for the detour.
+My note is for the corporate communications or marketing team at {الجهة}: I have a ready idea for {المناسبة} that I'd like to share as a free sample.
+
+I'd be grateful if you could forward this or point me to the right channel.
+
+Thank you,
+${SIGN_EN}`},
+{id:"E3",g:"en",n:"Follow-up after 4 days",s:"Re: {المناسبة} at {الجهة}",b:
+`Hello,
+
+A short follow-up: the sample for {المناسبة} is ready.
+Shall I send it, or leave it here? Either answer is fine.
+
+${SIGN_EN}`}
+];
+
+// solutions: id, n name, p problem, d deliverables, f fit, o owner (internal), l email line
+const S=[
+{id:"S1",n:"قراءة الرسالة قبل النشر",p:"حملة أو إعلان مهم يُنشر ثم يُفهم بشكل مختلف عن المقصود",d:"نختبر الرسالة على عينة من الجمهور المستهدف قبل إطلاقها ونقيس ماذا فهموا وماذا شعروا وأين أساؤوا القراءة ثم نسلّم ثلاثة تعديلات واضحة ونسخة نهائية",f:"كل الجهات · أسرع حل للبداية",o:"خالد",l:"نختبر رسالتكم القادمة على عينة من جمهوركم قبل نشرها ونرجع لكم بما فهموه فعلًا وثلاثة تعديلات واضحة"},
+{id:"S2",n:"التواصل الداخلي وإدارة التغيير",p:"إعادة هيكلة أو استراتيجية أو هوية جديدة يسمعها الموظف من الممرات قبل الإدارة",d:"خطة رسائل داخلية بالمراحل · نقاط حديث للمدراء · أسئلة وأجوبة الموظفين · قياس الفهم والقبول قبل وبعد",f:"جهات فيها تغيير تنظيمي · جامعات · شركات بمواقع متعددة",o:"خالد · عمار",l:"نبني معكم رسالة التغيير الداخلية بالمراحل ونقيس فهم الموظفين لها قبل الإطلاق وبعده"},
+{id:"S3",n:"أفلام المواسم بالإنتاج السينمائي والذكاء الاصطناعي",p:"المناسبة قريبة والإنتاج التقليدي يحتاج أسابيع وميزانية كبيرة",d:"فيلم رئيسي للمناسبة بإخراج سينمائي مع نسخ قصيرة لكل منصة ولغة · إنتاج أسرع وبتكلفة أقل من التصوير الكامل",f:"طيران · سياحة · علامات استهلاكية · جهات المواسم",o:"سعيد عواتي",l:"ننتج فيلم {المناسبة} بإخراج سينمائي ونسخًا قصيرة لكل منصة في وقت أقل بكثير من التصوير التقليدي"},
+{id:"S4",n:"باقة المواسم السنوية 2027",p:"كل مناسبة تبدأ من الصفر وتُنجز تحت ضغط الوقت",d:"تقويم 2027 كامل · لكل مناسبة فكرة ورسالة وتصاميم وفيديو قصير وصيغ عربية وإنجليزية جاهزة قبل موعدها بثلاثة أسابيع",f:"شركات بعلامات استهلاكية · جهات حكومية بمناسبات وطنية",o:"البراء · سعيد",l:"نجهّز لكم مواسم 2027 كاملة مسبقًا: الفكرة والرسالة والتصميم والفيديو قبل كل مناسبة بثلاثة أسابيع"},
+{id:"S5",n:"المشروع التفاعلي ثلاثي الأبعاد",p:"مخططات ومشاريع لا يفهمها الجمهور من صور ثابتة",d:"تحويل المخطط أو المشروع إلى عرض ثلاثي الأبعاد على الويب يُفتح من الجوال · جولة داخلية · واقع معزز يضع المشروع أمام المستخدم",f:"مطورون · تطوير وجهات · بلديات · هيئات تطوير المدن",o:"عبدالرحمن · فهد",l:"نحوّل مشروعكم من مخطط وصور إلى تجربة ثلاثية الأبعاد يفتحها الجمهور من جواله ويتجول فيها"},
+{id:"S6",n:"خريطة المشاريع الحية",p:"الناس لا يعرفون ماذا يُبنى حولهم ومتى يكتمل فتكثر الشكاوى والإشاعات",d:"خريطة ثلاثية الأبعاد على الويب لمشاريع الجهة · مرحلة كل مشروع وموعده · تحديث من فريقكم بدون مبرمج",f:"أمانات وبلديات · هيئات تطوير · مطورون كبار",o:"عبدالرحمن",l:"نبني لكم خريطة حية ثلاثية الأبعاد لمشاريعكم يرى فيها الناس ماذا يُبنى ومتى يكتمل"},
+{id:"S7",n:"رسائل الحشود متعددة اللغات",p:"رسالة واحدة تصل لجمهور من ثقافات ولغات كثيرة فيفهمها كل واحد بطريقته",d:"اختبار فهم الرسالة عبر اللغات والثقافات الأكثر حضورًا · تبسيط الصياغة والرموز · دليل رسائل للمواسم",f:"الحج والعمرة · الطيران · السياحة · المشاعر المقدسة",o:"خالد · موسى",l:"نختبر رسائلكم الموسمية عبر اللغات والثقافات الأكثر حضورًا ونبسّطها حتى يفهمها كل ضيف كما تقصدونها"},
+{id:"S8",n:"التقرير السنوي التفاعلي",p:"تقرير سنوي أو تقرير استدامة يُصرف عليه كثيرًا ولا يقرؤه أحد",d:"تحويل التقرير إلى قصة تفاعلية على الويب بأرقام متحركة ومقاطع قصيرة قابلة للمشاركة",f:"شركات مدرجة · صناديق · جهات ترفع تقارير أداء",o:"البراء · عبدالرحمن",l:"نحوّل تقريركم السنوي إلى قصة تفاعلية قصيرة على الويب يقرؤها الناس ويشاركونها"},
+{id:"S9",n:"صوت الجمهور الشهري",p:"الفريق يعرف ما نشره لكنه لا يعرف بدقة ما يقوله الناس عنه",d:"رصد شهري لما يُقال عن الجهة · أهم ثلاث قصص وانطباعات · ردود مقترحة · ما يجب تعديله في الرسالة",f:"كل الجهات ذات الحضور الإعلامي",o:"بشار · عبدالرحمن",l:"نرصد لكم شهريًا ما يقوله الناس عنكم فعلًا ونسلّمكم ثلاث نقاط وردودًا مقترحة"},
+{id:"S10",n:"جاهزية الأزمات",p:"الأزمة تأتي فجأة والرد الأول هو الذي يبقى في الذاكرة",d:"دليل أزمات مختصر بالأدوار والقوالب · تمرين محاكاة لفريقكم مبني على علم نفس الجمهور وقت القلق",f:"طيران · صحة · بلديات · جهات خدمية",o:"خالد",l:"نجهّز فريقكم لأول ساعة في أي أزمة بدليل مختصر وتمرين محاكاة مبني على علم نفس الجمهور"},
+{id:"S11",n:"مكتب الاستفسارات الذكي",p:"استفسارات الإعلام والجمهور تتراكم في البريد وواتساب ويضيع منها الكثير",d:"أتمتة استقبال وتصنيف الاستفسارات · ردود أولية جاهزة · لوحة متابعة للفريق · متوافق مع نظام حماية البيانات",f:"جهات بحجم استفسارات كبير",o:"عبدالرحمن",l:"نؤتمت استقبال استفسارات الإعلام والجمهور وتصنيفها والرد الأول عليها حتى لا يضيع شيء"},
+{id:"S12",n:"البصمة الحسية للفعاليات",p:"الفعالية تُنسى بعد أسبوع لأنها تشبه غيرها",d:"توقيع حسي للجهة في فعالياتها وأجنحتها: رائحة مميزة وتجربة زائر مصممة من أول خطوة إلى آخر انطباع",f:"جهات بمعارض وفعاليات · سياحة · مواسم",o:"بشار · موسى",l:"نصمم بصمة حسية لفعالياتكم وأجنحتكم تجعل الزائر يتذكركم بعد الحدث بأسابيع"},
+{id:"S13",n:"قصة الهوية والقيمة",p:"الهوية تتغير بصريًا ويبقى الناس لا يعرفون ماذا تعني",d:"صياغة قصة الهوية بلغة يفهمها الموظف والجمهور · دليل نبرة الصوت · أمثلة جاهزة للفريق",f:"جهات أعادت إطلاق هويتها أو ستعيده",o:"البراء",l:"نصيغ قصة هويتكم بلغة يفهمها الموظف والجمهور ونسلّم فريقكم دليل نبرة صوت جاهزًا للاستخدام"},
+{id:"S14",n:"البطاقة الرقمية لفريق العلاقات",p:"بطاقات ورقية تضيع في المعارض واللقاءات ولا تقيس من تواصل",d:"بطاقة رقمية بهوية الجهة لكل عضو في الفريق تُضاف لمحفظة الجوال وتُشارك بلمسة",f:"فرق العلاقات العامة والإعلام · مدخل صغير وسريع",o:"عبدالرحمن",l:"نجهّز لفريقكم بطاقات رقمية بهويتكم تُضاف لمحفظة الجوال وتُشارك بلمسة في المعارض واللقاءات"}
+];
+
+// leads: n name, t co|gov, c city, s sector, e email, et email type, a alt route, u source, w why now, tp template, p priority(1 start), j west region
+const L=[
+{sol:["S6", "S2", "S11"],n:"أمانة محافظة جدة · مركز الاتصال المؤسسي",t:"gov",c:"جدة",s:"بلديات",e:"",a:"خطاب رسمي عبر قنوات الأمانة الرسمية · المشرف العام على المركز هو المتحدث الرسمي للأمانة",u:"https://sabq.org/article/fht9iej",w:"سبتمبر 2026 تحولت الإدارة العامة للاتصال المؤسسي إلى «مركز» وأُنشئت تحته إدارة عامة للإعلام وأخرى للعلاقات العامة والتسويق. فريق جديد يبني طريقته الآن",tp:"B2",f:"تحويل الإدارة العامة للاتصال المؤسسي إلى مركز الاتصال المؤسسي",p:1,j:1},
+{sol:["S2", "S1", "S14"],n:"جامعة الملك عبدالعزيز · مركز الاتصال المؤسسي",t:"gov",c:"جدة",s:"تعليم",e:"cic@kau.edu.sa",et:"بريد المركز المنشور في موقع الجامعة",a:"هاتف 0126951523",u:"https://kau.edu.sa/page/institutional-communication-center",w:"مركز يدير الاتصال الداخلي والخارجي لأكبر جامعة في جدة. زاوية التواصل الداخلي مع آلاف الموظفين والطلاب",tp:"B1",p:1,j:1},
+{sol:["S7", "S3", "S10"],n:"مجموعة السعودية (الخطوط السعودية)",t:"co",c:"جدة",s:"طيران",e:"mediacenter@saudia.com",et:"المركز الإعلامي في بياناتها الصحفية 2024 و2025",a:"",u:"https://www.zawya.com/en/press-release/companies-news/saudia-group-redefines-the-hajj-experience-with-launch-of-new-hajj-services-for-2025-ezznz9ks",w:"مقرها جدة ومواسم رمضان والعمرة والحج 2027 أكبر لحظات تواصلها",tp:"A5",p:1,j:1},
+{sol:["S2", "S13", "S8"],n:"عبداللطيف جميل",t:"co",c:"جدة",s:"مجموعة قابضة",e:"media@alj.ae",et:"ورد في بيانين صحفيين للمجموعة",a:"alj.com",u:"https://alj.com",w:"مجموعة جداوية بعلامات كثيرة ومجتمع موظفين كبير. تحقق من البريد في alj.com قبل الإرسال",tp:"A5",p:1,j:1},
+{sol:["S4", "S3", "S8"],n:"مجموعة صافولا",t:"co",c:"جدة",s:"أغذية وتجزئة",e:"info@savola.com",et:"بريد عام وليس للاتصال تحديدًا",a:"هاتف +966 12 268 7700",u:"https://www.savola.com/en",w:"مقرها جدة وعلاماتها الاستهلاكية تعيش أكبر موسم في رمضان",tp:"A1",p:1,j:1},
+{sol:["S1", "S14", "S12"],n:"غرفة جدة",t:"gov",c:"جدة",s:"قطاع أعمال",e:"",a:"jcci.org.sa · هاتف +966 12 239 8000",u:"https://jcci.org.sa",w:"عندك حزمة زيارة الغرفة جاهزة. الاتصال المؤسسي فيها بوابة لآلاف الشركات الأعضاء",tp:"B1",p:2,j:1},
+{sol:["S5", "S3", "S12"],n:"شركة تطوير وسط جدة",t:"co",c:"جدة",s:"تطوير وجهات",e:"",a:"نموذج التواصل في jeddahcentral.com",u:"https://www.jeddahcentral.com/",w:"وجهة جديدة على الواجهة البحرية بمشاريع ثقافية ورياضية. تحتاج قصصًا تفاعلية وثلاثية الأبعاد",tp:"A1",p:2,j:1},
+{sol:["S5", "S7", "S6"],n:"الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",t:"gov",c:"مكة المكرمة",s:"تطوير مدن",e:"",a:"rcmc.gov.sa",u:"https://www.rcmc.gov.sa/",w:"تطلق حملات عن تراث مكة وتنظم جولات إعلامية في موسم الحج",tp:"B1",p:2,j:1},
+{sol:["S7", "S10", "S11"],n:"وزارة الحج والعمرة · المركز الإعلامي",t:"gov",c:"مكة المكرمة",s:"حج وعمرة",e:"",a:"صفحة المركز الإعلامي. لا تستخدم care@ فهو لخدمة ضيوف الرحمن",u:"https://haj.gov.sa/en/Media-Center",w:"رسائل بأكثر من 80 لغة كل موسم. زاوية فهم الرسالة عبر الثقافات",tp:"B1",p:2,j:1},
+{sol:["S3", "S12", "S7"],n:"الهيئة الملكية لمحافظة العلا",t:"gov",c:"العلا",s:"سياحة وثقافة",e:"publicrelations@rcu.gov.sa",et:"بريد العلاقات العامة في بياناتها الصحفية",a:"rcu.gov.sa/en/contactus",u:"https://www.rcu.gov.sa/en/contactus/",w:"مواسم ثقافية وسياحية على مدار السنة",tp:"B1",p:2,j:1},
+{sol:["S1", "S7", "S9"],n:"وزارة الإعلام · مركز التواصل الحكومي",t:"gov",c:"الرياض",s:"إعلام",e:"info@media.gov.sa",et:"بريد الوزارة العام في صفحة التواصل",a:"هاتف 0112974700",u:"https://media.gov.sa/en/form/contactus",w:"المركز ينسق رسائل الجهات الحكومية ويجتمع بممثليها دوريًا. أن يعرفوا كُن يفتح أبوابًا كثيرة",tp:"B1",p:2,j:0},
+{sol:["S2", "S3", "S10"],n:"طيران الرياض",t:"co",c:"الرياض",s:"طيران",e:"media@riyadhair.com",et:"بريد الإعلام في بياناتها الصحفية",a:"riyadhair.com/en/media-hub",u:"https://www.riyadhair.com/en/media-hub",w:"شركة جديدة توسّع وجهاتها وفريقها بسرعة. محتوى كثير وتواصل داخلي مع موظفين جدد",tp:"E2",p:2,j:0},
+{sol:["S5", "S6", "S4"],n:"روشن",t:"co",c:"الرياض · جدة",s:"تطوير عقاري",e:"",a:"register.roshn.sa/en/contact-us · 920022288",u:"https://register.roshn.sa/en/contact-us",w:"مجتمع العروس في جدة. تجارب ثلاثية الأبعاد للمشترين وقصص المجتمع",tp:"A1",p:2,j:1},
+{sol:["S8", "S1"],n:"صندوق الاستثمارات العامة",t:"gov",c:"الرياض",s:"استثمار",e:"media@pif.gov.sa",et:"بريد مكتب الإعلام في موقع الصندوق",a:"نموذج في صفحة الإعلام",u:"https://www.pif.gov.sa/en/news-and-insights/press-contacts/",w:"هدف بعيد. الأفضل الوصول لشركات المحفظة أولًا",tp:"A5",p:3,j:0},
+{sol:["S5", "S3"],n:"نيوم",t:"co",c:"تبوك",s:"مشاريع كبرى",e:"media@neom.com",et:"بريد الإعلام في بياناتها الصحفية",a:"neom.com/en-us/newsroom",u:"https://www.neom.com/en-us/newsroom",w:"هدف بعيد ويعمل بالإنجليزية. استخدم E2",tp:"E2",p:3,j:0},
+{sol:["S2", "S8"],n:"أرامكو السعودية",t:"co",c:"الظهران",s:"طاقة",e:"media.inquiries@aramco.com",et:"بريد استفسارات الإعلام في صفحة جهات الاتصال",a:"",u:"https://www.aramco.com/en/global-contacts",w:"هدف بعيد. الطريق الأقرب عبر برنامج اكتفاء والتسجيل كمورد",tp:"E2",p:3,j:0},
+{sol:["S8", "S1"],n:"مجموعة تداول السعودية",t:"co",c:"الرياض",s:"أسواق مالية",e:"csc@tadawul.com.sa",et:"البريد المنشور في صفحة الإعلام",a:"",u:"https://www.tadawulgroup.sa/wps/portal/tadawulgroup/media/pressreleases",w:"تواصل مع المستثمرين والشركات المدرجة. زاوية تبسيط الرسالة المالية",tp:"A5",p:3,j:0},
+{sol:["S4", "S5", "S12"],n:"شركة الدرعية",t:"co",c:"الرياض",s:"تطوير وجهات",e:"",a:"نموذج الإعلام في diriyah.sa · واتساب 920021727",u:"https://diriyah.sa/en/news",w:"يوم التأسيس لحظتها الكبرى كل سنة",tp:"A1",p:3,j:0},
+{sol:["S12", "S3"],n:"البحر الأحمر الدولية",t:"co",c:"الرياض",s:"سياحة",e:"",a:"redseaglobal.com · مدير الشؤون المؤسسية عبر LinkedIn",u:"https://www.redseaglobal.com",w:"وجهات تفتح تباعًا. تعمل بالإنجليزية",tp:"E1",p:3,j:0},
+{sol:["S12", "S3", "S11"],n:"القدية",t:"co",c:"الرياض",s:"ترفيه",e:"",a:"qiddiya.com · العلاقات العامة المحلية عبر LinkedIn",u:"https://qiddiya.com",w:"افتتاح أصولها الأولى وموسم تشغيل مكثف",tp:"A1",p:3,j:0},
+{sol:["S2", "S13"],n:"معادن",t:"co",c:"الرياض",s:"تعدين",e:"",a:"maaden.com.sa",u:"https://www.maaden.com.sa",w:"أعادت إطلاق هويتها. زاوية التواصل الداخلي مع موظفين في مواقع بعيدة",tp:"A3",p:3,j:0},
+{sol:["S7", "S5"],n:"الهيئة السعودية للبحر الأحمر",t:"gov",c:"—",s:"تنظيم سياحة ساحلية",e:"",a:"redsea.gov.sa",u:"https://www.redsea.gov.sa",w:"أطلقت أدلة وحملات توعية للسياحة الساحلية",tp:"B1",p:3,j:1}
+];
+
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$("#toast");t.textContent=m||"تم النسخ";t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1400)};
+const copy=txt=>{navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast()):(()=>{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast()})()};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+// templates render
+function renderT(g,el){$(el).innerHTML=T.filter(t=>t.g===g).map(t=>`<details class="card tpl"><summary><h3><span>${t.n}</span></h3><div class="sub">الموضوع: ${esc(t.s)}</div></summary><pre ${g==="en"?'class="ltr"':''}>${esc(t.b)}</pre><div class="row"><button data-copy="${t.id}">انسخ</button><button data-use="${t.id}">استخدمه في الكاتب</button></div></details>`).join("")}
+renderT("co","#coList");renderT("gov","#govList");renderT("en","#enList");
+document.addEventListener("click",e=>{const c=e.target.dataset.copy,u=e.target.dataset.use;if(c){const t=T.find(x=>x.id===c);copy(t.s+NL+NL+t.b)}if(u){$("#bTpl").value=u;fill();location.hash="build"}});
+
+// builder
+$("#bLead").innerHTML=L.map((l,i)=>`<option value="${i}">${l.n}</option>`).join("");
+$("#bSol").innerHTML=S.map(s=>`<option value="${s.id}">${s.id} · ${s.n}</option>`).join("");
+$("#bTpl").innerHTML=T.map(t=>`<option value="${t.id}">${t.id} · ${t.n}</option>`).join("");
+function fill(){const l=L[+$("#bLead").value],t=T.find(x=>x.id===$("#bTpl").value);
+ const name=l.n.split(" · ")[0];const occ=$("#bOcc").value||"[المناسبة]";const fact=$("#bFact").value||"[حقيقة حقيقية من خبر حديث]";
+ const so=S.find(x=>x.id===$("#bSol").value);
+ const r=s=>s.replaceAll("{الجهة}",name).replaceAll("{المناسبة}",occ).replaceAll("{حقيقة}",fact).replaceAll("{اسم الحل}",so.n).replaceAll("{المشكلة}",so.p).replaceAll("{الحل}",so.l.replaceAll("{المناسبة}",occ));
+ $("#bSub").value=r(t.s);$("#bBody").value=r(t.b);$("#bBody").dir=t.g==="en"?"ltr":"rtl";$("#bMail").disabled=!l.e;$("#bMail").style.opacity=l.e?1:.4}
+function pickLead(){const l=L[+$("#bLead").value];$("#bTpl").value=l.tp;$("#bSol").value=l.sol[0];if(l.f&&!$("#bFact").value)$("#bFact").value=l.f;fill()}
+$("#bLead").onchange=()=>{$("#bFact").value="";pickLead()};$("#bTpl").onchange=fill;$("#bSol").onchange=fill;$("#bOcc").oninput=fill;$("#bFact").oninput=fill;
+$("#bCopy").onclick=()=>copy($("#bSub").value+NL+NL+$("#bBody").value);
+$("#bMail").onclick=()=>{const l=L[+$("#bLead").value];if(!l.e)return;location.href=`mailto:${l.e}?subject=${encodeURIComponent($("#bSub").value)}&body=${encodeURIComponent($("#bBody").value)}`};
+pickLead();
+
+// leads
+const ST=["لم يُرسل","أُرسل","تابعت","رد إيجابي","لا · توقف"];
+const getS=i=>localStorage.getItem("konc-"+i)||"0";
+let F="all";
+function renderL(){$("#leadList").innerHTML=L.map((l,i)=>({l,i})).filter(({l})=>F==="all"||(F==="p1"&&l.p===1)||(F==="co"&&l.t==="co")||(F==="gov"&&l.t==="gov")||(F==="jed"&&l.j)||(F==="mail"&&l.e)).map(({l,i})=>`
+<div class="card lead"><div class="top"><div><span class="tag ${l.t}">${l.t==="gov"?"حكومي":"شركة"}</span>${l.p===1?'<span class="tag p1">ابدأ بها</span>':''}<span class="small muted">${l.c} · ${l.s}</span><h3 style="margin-top:6px">${l.n}</h3></div>
+<select class="st" data-st="${i}">${ST.map((s,k)=>`<option value="${k}" ${getS(i)==k?"selected":""}>${s}</option>`).join("")}</select></div>
+${l.e?`<div class="mail">${l.e}</div><div class="small muted">${l.et}</div>`:""}
+${l.a?`<div class="small">${l.a}</div>`:""}
+<div class="small muted">${l.w}</div>
+<div class="small" style="margin-top:4px">الحلول الأنسب: ${l.sol.map(id=>`<span class="tag">${S.find(s=>s.id===id).n}</span>`).join("")}</div>
+<div class="row"><button class="pri" data-write="${i}">اكتب له (${l.tp})</button><a class="btn" href="${l.u}" target="_blank" rel="noopener">المصدر</a></div></div>`).join("")}
+renderL();
+$("#filters").onclick=e=>{if(!e.target.dataset.f)return;F=e.target.dataset.f;[...$("#filters").children].forEach(b=>b.classList.toggle("on",b===e.target));renderL()};
+document.addEventListener("change",e=>{if(e.target.dataset.st!==undefined)localStorage.setItem("konc-"+e.target.dataset.st,e.target.value)});
+document.addEventListener("click",e=>{const w=e.target.dataset.write;if(w!==undefined){$("#bLead").value=w;$("#bFact").value="";pickLead();location.hash="build"}});
+$("#csv").onclick=()=>{const q=s=>'"'+String(s||"").replaceAll('"','""')+'"';copy(["الجهة,النوع,المدينة,القطاع,البريد,قناة أخرى,لماذا الآن,الحلول,القالب,الأولوية,المصدر,الحالة"].concat(L.map((l,i)=>[l.n,l.t==="gov"?"حكومي":"شركة",l.c,l.s,l.e,l.a,l.w,l.sol.map(id=>S.find(s=>s.id===id).n).join(" | "),l.tp,l.p,l.u,ST[+getS(i)]].map(q).join(","))).join(NL))};
+
+// solutions render
+const QUICK=["S1","S14","S9","S11","S13"];
+let SG="all";
+function renderS(){$("#solList").innerHTML=S.filter(s=>SG==="all"||(SG==="start"&&QUICK.includes(s.id))||(SG==="big"&&!QUICK.includes(s.id))).map(s=>{const fits=L.filter(l=>l.sol.includes(s.id));return `<div class="card" style="margin:0"><span class="tag">${s.id}</span>${QUICK.includes(s.id)?'<span class="tag p1">مدخل سريع</span>':''}<h3 style="margin-top:6px">${s.n}</h3>
+<p class="small" style="margin-top:6px"><b>المشكلة</b> ${s.p}</p>
+<p class="small muted" style="margin-top:4px"><b style="color:var(--tx)">ما نسلّمه</b> ${s.d}</p>
+<p class="small muted" style="margin-top:4px"><b style="color:var(--tx)">يناسب</b> ${s.f}</p>
+<p class="small muted" style="margin-top:4px"><b style="color:var(--tx)">المسؤول</b> ${s.o} · <b style="color:var(--tx)">جهات في القائمة</b> ${fits.length}</p>
+<p class="small" style="margin-top:6px;color:var(--teal)">سطر الرسالة: ${s.l}</p>
+<div class="row"><button data-usesol="${s.id}">اكتب به رسالة</button></div></div>`}).join("")}
+renderS();
+$("#solF").onclick=e=>{if(!e.target.dataset.g)return;SG=e.target.dataset.g;[...$("#solF").children].forEach(b=>b.classList.toggle("on",b===e.target));renderS()};
+document.addEventListener("click",e=>{const u=e.target.dataset.usesol;if(u){const i=L.findIndex(l=>l.sol[0]===u);if(i>=0){$("#bLead").value=i;$("#bFact").value="";pickLead()}$("#bSol").value=u;$("#bTpl").value=L[+$("#bLead").value].t==="gov"?"B5":"A8";fill();location.hash="build"}});
+
+// nav highlight
+const secs=[...document.querySelectorAll("section")],links=[...document.querySelectorAll("nav a")];
+addEventListener("scroll",()=>{let cur=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
+</script>
+</body>
+</html>
