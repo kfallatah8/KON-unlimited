@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1416">
+<title>حملة كُن الأولى · 8 مفاهيم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1416;--ink2:#0f1d20;--ink3:#14272b;--line:rgba(198,179,134,.18);--line2:rgba(239,233,220,.08);
+  --sage:#8cc9bd;--brass:#c6b386;--brass2:#e3d3a6;--ivory:#efe9dc;--mute:#9fb0ad;--dim:#6d817e;
+  --red:#d98b7a;--ok:#9fd3a8;
+  --r:18px;--r2:12px;
+  --f:"IBM Plex Sans Arabic",system-ui,sans-serif;--d:"Amiri",serif;--e:"Cormorant Garamond",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ivory);font-family:var(--f);font-weight:400;-webkit-text-size-adjust:100%}
+body{line-height:1.85;font-size:16px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+ radial-gradient(60vw 50vh at 85% -10%,rgba(140,201,189,.10),transparent 70%),
+ radial-gradient(50vw 40vh at 0% 30%,rgba(198,179,134,.07),transparent 70%);z-index:0}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px 120px}
+a{color:var(--sage)}
+h1,h2,h3{font-weight:500;line-height:1.35}
+.kicker{font-size:12.5px;letter-spacing:.08em;color:var(--brass);text-transform:uppercase}
+.mute{color:var(--mute)}
+.dim{color:var(--dim);font-size:13.5px}
+/* hero */
+.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--d);font-size:clamp(2.2rem,6vw,3.6rem);font-weight:400;margin:10px 0 14px}
+.hero h1 b{color:var(--brass);font-weight:400}
+.hero p.lede{max-width:760px;color:#d7d2c6;font-size:17.5px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--mute)}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(11,20,22,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2);margin:0 -20px;padding:10px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--mute);font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid transparent}
+nav.toc a:hover,nav.toc a.on{color:var(--ivory);border-color:var(--line)}
+section{padding:56px 0 8px}
+section>h2{font-family:var(--d);font-size:clamp(1.7rem,4vw,2.4rem);font-weight:400;margin:6px 0 10px}
+section>p.sub{color:var(--mute);max-width:760px;margin-bottom:26px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:linear-gradient(180deg,rgba(20,39,43,.75),rgba(15,29,32,.75));border:1px solid var(--line2);border-radius:var(--r);padding:22px}
+.card h3{font-size:17px;margin-bottom:6px;color:var(--ivory)}
+.card p,.card li{color:#cfd6d3;font-size:15px}
+.card ul{list-style:none}
+.card li{padding:5px 0;border-bottom:1px dashed var(--line2)}
+.card li:last-child{border:0}
+.num{font-family:var(--e);font-size:34px;color:var(--brass);line-height:1}
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;counter-reset:s}
+.step{position:relative;border:1px solid var(--line);border-radius:var(--r2);padding:16px 16px 14px;background:rgba(15,29,32,.6)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-11px;right:14px;background:var(--ink);color:var(--brass);font-family:var(--e);font-size:18px;padding:0 8px}
+.step b{display:block;color:var(--ivory);font-weight:500}
+.step span{font-size:13.5px;color:var(--mute)}
+/* table */
+.tbl{width:100%;min-width:720px;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{padding:11px 10px;border-bottom:1px solid var(--line2);text-align:right;vertical-align:top}
+.tbl th{color:var(--brass);font-weight:500;font-size:13px}
+.tbl td.c{text-align:center}
+.tblwrap{overflow-x:auto;border:1px solid var(--line2);border-radius:var(--r);background:rgba(15,29,32,.55)}
+.dots{letter-spacing:2px;color:var(--brass)}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.tag.now{color:var(--ok);border-color:rgba(159,211,168,.35)}
+.tag.p2{color:var(--mute)}
+.tag.film{color:var(--brass2)}
+/* concept */
+.concept{margin-top:44px;border-top:1px solid var(--line);padding-top:34px;scroll-margin-top:60px}
+.chead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:6px}
+.chead .n{font-family:var(--e);font-size:46px;color:var(--brass);line-height:1}
+.chead h2{font-family:var(--d);font-size:clamp(1.6rem,4.2vw,2.3rem);font-weight:400}
+.chead .en{font-family:var(--e);font-size:18px;color:var(--mute);direction:ltr}
+.cwhy{color:#d7d2c6;max-width:820px;margin:4px 0 22px;font-size:16.5px}
+.cbody{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:860px){.cbody{grid-template-columns:1fr}}
+/* ad mockup */
+.phone{position:sticky;top:70px;background:#000;border-radius:34px;padding:10px;border:1px solid #222;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(198,179,134,.08)}
+@media(max-width:860px){.phone{position:relative;top:0;max-width:390px;margin:0 auto}}
+.feed{background:#0d0f10;border-radius:26px;overflow:hidden;font-size:13.5px;color:#e9e9e9}
+.fhead{display:flex;align-items:center;gap:9px;padding:12px 13px 8px}
+.av{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a4d50,#0b1416);border:1px solid rgba(198,179,134,.5);display:grid;place-items:center;font-family:var(--d);color:var(--brass);font-size:16px}
+.fhead b{display:block;font-weight:500;font-size:13.5px}
+.fhead small{color:#8a8f90;font-size:11.5px}
+.ftext{padding:0 13px 10px;line-height:1.75;color:#dadada;white-space:pre-line;max-height:7.2em;overflow:hidden;position:relative}
+.ftext::after{content:"... المزيد";position:absolute;left:13px;bottom:0;background:#0d0f10;color:#8a8f90;padding-right:6px}
+.art{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0b1416}
+.art svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.art .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 20px 20px;background:linear-gradient(0deg,rgba(6,12,13,.92) 0%,rgba(6,12,13,.55) 32%,transparent 58%)}
+.art .ov.top{justify-content:flex-start;background:linear-gradient(180deg,rgba(6,12,13,.9) 0%,rgba(6,12,13,.4) 34%,transparent 60%)}
+.art .hl{font-family:var(--d);font-size:27px;line-height:1.35;color:var(--ivory)}
+.art .hl em{font-style:normal;color:var(--brass2)}
+.art .sl{font-size:12.5px;color:#cfd2c9;margin-top:6px;letter-spacing:.01em}
+.art .mark{position:absolute;top:16px;left:18px;font-family:var(--d);color:var(--brass);font-size:20px;opacity:.9}
+.art .chip{position:absolute;top:16px;right:16px;font-size:10.5px;color:var(--brass2);border:1px solid rgba(227,211,166,.4);border-radius:999px;padding:2px 9px;background:rgba(0,0,0,.25)}
+.art .play{position:absolute;inset:0;display:grid;place-items:center}
+.art .play i{width:58px;height:58px;border-radius:50%;border:1px solid rgba(239,233,220,.6);display:grid;place-items:center;background:rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+.art .sub{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:15px;color:#fff;padding:0 22px}
+.art .sub span{background:rgba(0,0,0,.55);padding:3px 8px;border-radius:6px;line-height:2}
+.fcta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#151819;border-top:1px solid #1e2223}
+.fcta div{min-width:0}
+.fcta small{display:block;color:#8a8f90;font-size:11px}
+.fcta b{display:block;font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcta button{flex:0 0 auto;font:inherit;font-size:13px;border:0;border-radius:8px;padding:8px 13px;background:#2b3133;color:#fff}
+.freact{display:flex;gap:16px;padding:9px 13px 13px;color:#7d8384;font-size:12px}
+.fmt{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.fmt span{font-size:11.5px;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:2px 9px}
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:inherit;font-size:13.5px;color:var(--mute);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:6px 13px;cursor:pointer}
+.tabs button.on{color:var(--ink);background:var(--brass);border-color:var(--brass)}
+.pane{display:none}
+.pane.on{display:block;animation:fd .35s ease}
+@keyframes fd{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.blk{border:1px solid var(--line2);border-radius:var(--r2);padding:16px 18px;margin-bottom:12px;background:rgba(15,29,32,.55)}
+.blk h4{font-size:13px;color:var(--brass);font-weight:500;margin-bottom:6px;letter-spacing:.02em}
+.blk p,.blk li{font-size:15px;color:#d5dbd8}
+.blk ul{list-style:none}
+.blk li{padding:4px 0;padding-right:16px;position:relative}
+.blk li::before{content:"";position:absolute;right:0;top:15px;width:6px;height:1px;background:var(--brass)}
+.copy{font-family:var(--d);font-size:20px;line-height:1.7;color:var(--ivory);white-space:pre-line}
+.copy.en{font-family:var(--e);direction:ltr;text-align:left;font-size:20px}
+.hooks li{font-family:var(--d);font-size:18.5px;color:var(--ivory);padding:8px 16px 8px 0;border-bottom:1px dashed var(--line2)}
+.hooks li:last-child{border:0}
+.hooks.en li{font-family:var(--e);direction:ltr;text-align:left;padding:8px 0 8px 16px}
+.hooks.en li::before{right:auto;left:0}
+.veq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.veq div{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:14px;color:#d5dbd8}
+.veq b{display:block;font-size:11.5px;color:var(--sage);font-weight:500}
+.script{font-size:15px}
+.script div{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line2)}
+.script div:last-child{border:0}
+.script span{color:var(--brass);font-family:var(--e);font-size:15px;direction:ltr;text-align:left}
+.prompt{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#bcc7c4;background:#0a1214;border:1px solid var(--line2);border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.6}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.flow span{border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--ivory);background:rgba(11,20,22,.6)}
+.flow i{color:var(--brass);font-style:normal}
+/* calc */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.calc label{display:block;font-size:12px;color:var(--mute)}
+.calc input{width:100%;font:inherit;font-size:15px;color:var(--ivory);background:#0a1214;border:1px solid var(--line2);border-radius:8px;padding:7px 9px;direction:ltr;text-align:left}
+.calc input:focus{outline:none;border-color:var(--brass)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.out div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(11,20,22,.55)}
+.out small{display:block;font-size:11.5px;color:var(--mute)}
+.out b{font-family:var(--e);font-size:24px;font-weight:600;color:var(--ivory);direction:ltr;display:block;text-align:right}
+.out div.hi{border-color:var(--brass)}
+.out div.hi b{color:var(--brass2)}
+.score{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.score span{font-size:12.5px;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:3px 11px}
+.score span b{color:var(--brass);font-weight:500;letter-spacing:1px}
+/* plan */
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rule{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line2);font-size:15px;color:#d5dbd8}
+.rule:last-child{border:0}
+.rule b{flex:0 0 auto;color:var(--brass);font-weight:500;min-width:96px}
+.bar{height:8px;border-radius:99px;background:var(--ink3);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--sage))}
+footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+.ask li{padding:9px 0}
+.ask li b{color:var(--brass2);font-weight:500}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="kicker">كُن · داخلي للفريق · 20 ديسمبر 2026</div>
+  <h1>حملة كُن الأولى<br><b>ثمانية مفاهيم تبيع جلسة القرار</b></h1>
+  <p class="lede">كل مفهوم هنا جاهز للإطلاق كفكرة إبداعية وعرض ونسخ إعلانية واستهداف ومسار بيع وأرقام عائد قابلة للتعديل. القاعدة اللي يمشي عليها كل شي: الإعلان ما يبيع استشارة. يبيع خطوة وحدة واضحة وقليلة المخاطرة لصاحب القرار الصح. والإغلاق يصير في الجلسة مو في الإعلان</p>
+  <div class="meta">
+    <span class="pill">الجمهور: ملاك ومدراء شركات قائمة</span>
+    <span class="pill">السوق: جدة · الرياض · مكة · المدينة</span>
+    <span class="pill">المرحلة الأولى: 21 ديسمبر ← 31 يناير</span>
+    <span class="pill">ميزانية مقترحة: 15,000 ريال</span>
+  </div>
+</header>
+
+<nav class="toc" id="toc">
+  <a href="#strategy">الأساس</a><a href="#rank">الترتيب</a>
+  <a href="#c1">1 القسم</a><a href="#c2">2 بند 2027</a><a href="#c3">3 المهداة</a><a href="#c4">4 الريال الضايع</a>
+  <a href="#c5">5 النايمين</a><a href="#c6">6 أنا خالد</a><a href="#c7">7 رمضان</a><a href="#c8">8 Saudi</a>
+  <a href="#launch">خطة الإطلاق</a><a href="#ask">قراراتك</a>
+</nav>
+
+<section id="strategy">
+  <div class="kicker">الأساس</div>
+  <h2>ليش هالحملة بتشتغل</h2>
+  <p class="sub">ثلاث أشياء لازم تكون صح قبل أي تصميم: من نكلم بالضبط وش اللي يضغط عليه الحين ووش السلم اللي ينقله من إعلان إلى عقد شهري</p>
+  <div class="grid g3">
+    <div class="card">
+      <div class="kicker">العميل المثالي</div>
+      <h3>شركة قائمة نموها واقف</h3>
+      <ul>
+        <li>من 20 إلى 200 موظف · إيراد تقريبي 5 إلى 100 مليون</li>
+        <li>النمو ثابت 12 شهر أو أكثر وهو عارف إن عنده فرصة أكبر</li>
+        <li>المالك نفسه صار قسم التطوير والاختناق في نفس الوقت</li>
+        <li>القرار عند شخص واحد أو اثنين: المالك · الرئيس التنفيذي · المدير العام · المدير المالي</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="kicker">التوقيت الحين</div>
+      <h3>ثلاث ضغوط حقيقية مو مصطنعة</h3>
+      <ul>
+        <li><b>ميزانية 2027</b> تنقفل هالأسابيع وبند النمو غالبا رقم بدون خطة</li>
+        <li><b>رمضان 1448</b> تقريبا 8 فبراير يعني سبعة أسابيع للقطاعات الموسمية</li>
+        <li><b>عرض العقد السنوي</b> قبل 31 يناير معه قراءة كُن قيمتها 9,500 (معتمد منك)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="kicker">سلم القيمة</div>
+      <h3>الباب صغير والبيت كبير</h3>
+      <ul>
+        <li>إعلان ← خطوة بلا مخاطرة (جلسة القرار أو قراءة مهداة أو صفقة على النتيجة)</li>
+        <li>نتيجة سريعة تبني الثقة في 7 إلى 30 يوم</li>
+        <li>ترقية إلى قسم التطوير الخارجي الشهري: 8,800 · 18,500 · 34,000 + 10%</li>
+        <li>هذا هو «كُن تشبك»: كل مفهوم يشبك عرض صغير بعقد كبير</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:22px" class="ladder">
+    <div class="step"><b>يشوف الإعلان</b><span>ألم يعرفه باسمه · بلا مبالغة</span></div>
+    <div class="step"><b>يطلب الخطوة</b><span>نموذج 3 أسئلة أو واتساب مباشر</span></div>
+    <div class="step"><b>نرد خلال 5 دقايق</b><span>أكبر رافعة إغلاق في كل الحملة</span></div>
+    <div class="step"><b>جلسة القرار 45 دقيقة</b><span>لصاحب القرار فقط · نقرأ ولا نبيع</span></div>
+    <div class="step"><b>ثلاث مسارات بأسعار</b><span>الأعلى أول · الرقم ثم الصمت</span></div>
+    <div class="step"><b>عقد شهري</b><span>دفع متكرر · ضمان الشهر الثاني</span></div>
+  </div>
+</section>
+
+<section id="rank">
+  <div class="kicker">الترتيب</div>
+  <h2>المفاهيم الثمانية بنظرة وحدة</h2>
+  <p class="sub">التقييم من 5: سرعة الفلوس · حجم الصفقة · مطابقة العميل المثالي · سهولة الإطلاق. الأرقام تقديرية من خبرة القطاع وتتعدل من أول أسبوعين بيانات</p>
+  <div class="tblwrap">
+  <table class="tbl">
+    <thead><tr><th>#</th><th>المفهوم</th><th>العرض</th><th class="c">سرعة</th><th class="c">صفقة</th><th class="c">مطابقة</th><th class="c">سهولة</th><th>القرار</th></tr></thead>
+    <tbody id="rankBody"></tbody>
+  </table>
+  </div>
+</section>
+
+<div id="concepts"></div>
+
+<section id="launch">
+  <div class="kicker">خطة الإطلاق</div>
+  <h2>أول 6 أسابيع: 15,000 ريال بقواعد قتل وتوسيع واضحة</h2>
+  <p class="sub">نطلق 6 مفاهيم ونخلي 2 للمرحلة الثانية. الهدف مو أرخص نقرة. الهدف أرخص جلسة قرار مع صاحب قرار حقيقي</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>توزيع الميزانية</h3>
+      <div id="budget"></div>
+      <p class="dim" style="margin-top:10px">ميتا وسناب تقريبا 14 إلى 18 ريال لكل ألف ظهور ولينكدإن 45 إلى 85 ريال حسب مدونات وكالات سعودية. أرقام استرشادية غير موثقة رسميا وأول أسبوعين هم المرجع الحقيقي</p>
+    </div>
+    <div class="card">
+      <h3>قواعد القتل والتوسيع</h3>
+      <div class="rule"><b>إيقاف</b><span>أي مجموعة صرفت 600 ريال بدون ولا طلب</span></div>
+      <div class="rule"><b>تبديل تصميم</b><span>تكلفة الطلب فوق 250 ريال في ميتا وسناب أو فوق 450 في لينكدإن بعد 1,500 ريال صرف</span></div>
+      <div class="rule"><b>سقف الجلسة</b><span>تكلفة جلسة القرار المحجوزة لا تتعدى 1,200 ريال</span></div>
+      <div class="rule"><b>توسيع</b><span>إذا تكلفة الجلسة أقل من 700 ريال نزيد 20% كل 72 ساعة</span></div>
+      <div class="rule"><b>قرار نهائي</b><span>بعد 4 أسابيع أو 10 جلسات مؤهلة أيهما أول نثبت أفضل 3 مفاهيم</span></div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card">
+      <h3>قبل الإطلاق (هالأسبوع)</h3>
+      <ul>
+        <li>حسابات إعلانية باسم كُن في ميتا وسناب ولينكدإن وتيك توك</li>
+        <li>بكسل ميتا مع الربط من السيرفر + علامة لينكدإن + PostHog الموجود</li>
+        <li>صفحة هبوط خفيفة لكل عرض. لا نرسل الإعلانات للصفحة الرئيسية الثقيلة</li>
+        <li>رابط UTM لكل مفهوم ومرحلة في CRM عشان نعرف أي مفهوم جاب العقد</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>سرعة الرد تبيع قبلنا</h3>
+      <ul>
+        <li>شخص واحد مسؤول عن واتساب من 9 الصبح إلى 11 الليل</li>
+        <li>رد خلال 5 دقايق برسالة جاهزة تسأل سؤال واحد وتعرض موعدين</li>
+        <li>تذكير قبل الجلسة بيوم وبساعة يقلل الغياب للنص</li>
+        <li>بعد الجلسة متابعتين بحد أقصى. لا خصم. نصغر النطاق بدل السعر</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>حماية وامتثال</h3>
+      <ul>
+        <li>شروط الضمان مكتوبة في صفحة الهبوط والعقد بنفس الكلمات</li>
+        <li>موافقة صريحة على البيانات في كل نموذج (نظام حماية البيانات الشخصية)</li>
+        <li>لا أسماء عملاء ولا أرقام نتائج بدون موافقة مكتوبة</li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="kicker">قراراتك</div>
+  <h2>خمسة أشياء أحتاجها منك عشان نطلق الأحد الجاي</h2>
+  <div class="card">
+    <ol class="ask" style="padding-right:18px">
+      <li><b>الميزانية والبداية:</b> 15,000 ريال للمرحلة الأولى من الأحد 27 ديسمبر؟</li>
+      <li><b>المفاهيم:</b> أوصي بإطلاق 1 و2 و3 و5 و6 و7 الحين و4 و8 في المرحلة الثانية</li>
+      <li><b>السعر في الإعلان:</b> نختبر نسخة فيها «من 8,800» ضد نسخة بدون سعر في المفهوم 1 فقط؟</li>
+      <li><b>فيلم أنا خالد:</b> تصوير 45 ثانية بلقطة وحدة. يكفيه ساعة وحدة من وقتك هالأسبوع</li>
+      <li><b>مين يرد على واتساب:</b> اسم الشخص المسؤول عن الرد خلال 5 دقايق</li>
+    </ol>
+    <p class="dim" style="margin-top:10px">أسعار سبرنت رمضان 24,000 وعرض الريال الضايع والعملاء النايمين مأخوذة من الخطة الرئيسية 2027. موعد إغلاق سبرنت رمضان 20 يناير اقتراح مني بدل 5 يناير</p>
+  </div>
+</section>
+
+<footer>
+  كُن · حملة كُن الأولى · مادة داخلية للفريق · الأرقام تقديرية وتتعدل من بيانات الحملة الفعلية<br>
+  <span style="font-family:var(--e);direction:ltr;display:inline-block">Any challenge...Any way...Anywhere…We'll be there</span>
+</footer>
+</main>
+
+<script>
+const ART = {
+ org:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ga" cx="50%" cy="58%" r="38%"><stop offset="0" stop-color="#e3d3a6" stop-opacity=".55"/><stop offset=".45" stop-color="#c6b386" stop-opacity=".14"/><stop offset="1" stop-color="#0b1416" stop-opacity="0"/></radialGradient><linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10292c"/><stop offset="1" stop-color="#070d0e"/></linearGradient></defs><rect width="400" height="500" fill="url(#gbg)"/><rect width="400" height="500" fill="url(#ga)"/><g stroke="#c6b386" stroke-opacity=".55" fill="none" stroke-width="1"><rect x="160" y="60" width="80" height="34" rx="4"/><path d="M200 94v36M70 130h260M70 130v34M160 130v34M240 130v34M330 130v34"/><rect x="34" y="164" width="72" height="30" rx="4"/><rect x="124" y="164" width="72" height="30" rx="4"/><rect x="294" y="164" width="72" height="30" rx="4"/><path d="M240 194v56"/></g><rect x="194" y="164" width="92" height="30" rx="4" fill="none" stroke="#e3d3a6" stroke-dasharray="4 4" stroke-width="1.3"/><rect x="150" y="250" width="180" height="70" rx="6" fill="#e3d3a6" fill-opacity=".12" stroke="#e3d3a6" stroke-width="1.4"/><text x="240" y="292" fill="#efe9dc" font-family="Amiri" font-size="22" text-anchor="middle">قسم التطوير</text><g fill="#c6b386" fill-opacity=".5" font-family="IBM Plex Sans Arabic" font-size="11" text-anchor="middle"><text x="200" y="82">الإدارة</text><text x="70" y="183">المالية</text><text x="160" y="183">التشغيل</text><text x="330" y="183">الموارد</text></g></svg>`,
+ ledger:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe9dc"/><stop offset="1" stop-color="#d9d0bc"/></linearGradient></defs><rect width="400" height="500" fill="#0c1a1c"/><g transform="rotate(-6 200 250)"><rect x="40" y="40" width="320" height="400" fill="url(#lp)"/><g stroke="#8c7f62" stroke-opacity=".35"><path d="M40 92h320M40 132h320M40 172h320M40 212h320M40 252h320M40 292h320M40 332h320M40 372h320M270 40v400"/></g><rect x="40" y="212" width="320" height="40" fill="#c6b386" fill-opacity=".55"/><g font-family="IBM Plex Sans Arabic" font-size="13" fill="#3a3326" text-anchor="end"><text x="258" y="117">الرواتب</text><text x="258" y="157">التسويق</text><text x="258" y="197">التشغيل</text><text x="258" y="237" font-weight="600" fill="#1d1a12">تطوير الأعمال</text><text x="258" y="277">التقنية</text><text x="258" y="317">احتياطي</text></g><g font-family="Cormorant Garamond" font-size="15" fill="#3a3326"><text x="288" y="117">—</text><text x="288" y="157">—</text><text x="288" y="197">—</text><text x="284" y="237" font-weight="600">2027</text><text x="288" y="277">—</text></g><text x="200" y="74" font-family="Amiri" font-size="20" fill="#2c271c" text-anchor="middle">ميزانية 2027</text></g><path d="M300 470 L392 360" stroke="#1d1a12" stroke-width="7" stroke-linecap="round"/><path d="M300 470 L312 456" stroke="#c6b386" stroke-width="7" stroke-linecap="round"/></svg>`,
+ seal:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="sl" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1a3337"/><stop offset="1" stop-color="#060b0c"/></radialGradient><radialGradient id="wx" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e3d3a6"/><stop offset=".6" stop-color="#a8935f"/><stop offset="1" stop-color="#6e5d36"/></radialGradient></defs><rect width="400" height="500" fill="url(#sl)"/><g transform="translate(200 210) rotate(-4)"><rect x="-140" y="-92" width="280" height="184" rx="3" fill="#efe9dc"/><path d="M-140 -92 L0 18 L140 -92" fill="#e4dccb" stroke="#cfc4ac"/><circle cx="0" cy="18" r="34" fill="url(#wx)"/><circle cx="0" cy="18" r="25" fill="none" stroke="#5d4f2d" stroke-opacity=".5"/><text x="0" y="29" font-family="Amiri" font-size="26" fill="#4a3f24" text-anchor="middle">كُن</text></g><text x="200" y="350" font-family="IBM Plex Sans Arabic" font-size="12" fill="#c6b386" fill-opacity=".8" text-anchor="middle" letter-spacing="2">شركتان كل شهر</text></svg>`,
+ leak:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="lm" cx="55%" cy="30%" r="55%"><stop offset="0" stop-color="#e3d3a6" stop-opacity=".35"/><stop offset="1" stop-color="#0b1416" stop-opacity="0"/></radialGradient><linearGradient id="dr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d3a6"/><stop offset="1" stop-color="#c6b386" stop-opacity="0"/></linearGradient></defs><rect width="400" height="500" fill="#091112"/><rect width="400" height="500" fill="url(#lm)"/><g stroke="#8cc9bd" stroke-opacity=".22">${Array.from({length:9},(_,i)=>`<path d="M30 ${60+i*34}h340"/>`).join('')}${Array.from({length:6},(_,i)=>`<path d="M${30+i*68} 60v272"/>`).join('')}</g><g font-family="Cormorant Garamond" font-size="14" fill="#8cc9bd" fill-opacity=".55">${Array.from({length:8},(_,r)=>Array.from({length:5},(_,c)=>`<text x="${44+c*68}" y="${82+r*34}">${(((r+1)*(c+3)*7919)%90000+10000).toLocaleString('en')}</text>`).join('')).join('')}</g><rect x="166" y="162" width="68" height="34" fill="#e3d3a6" fill-opacity=".14" stroke="#e3d3a6"/><rect x="234" y="230" width="68" height="34" fill="#e3d3a6" fill-opacity=".14" stroke="#e3d3a6"/><rect x="98" y="264" width="68" height="34" fill="#e3d3a6" fill-opacity=".14" stroke="#e3d3a6"/><g fill="url(#dr)"><path d="M200 196 q-5 18 0 30 q5 -12 0 -30z"/><ellipse cx="200" cy="244" rx="3.5" ry="5"/><path d="M268 264 q-5 18 0 30 q5 -12 0 -30z"/><ellipse cx="268" cy="312" rx="3.5" ry="5"/><path d="M132 298 q-5 18 0 30 q5 -12 0 -30z"/><ellipse cx="132" cy="346" rx="3.5" ry="5"/></g></svg>`,
+ sleep:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#0a1415"/><rect x="95" y="30" width="210" height="420" rx="30" fill="#0f1d20" stroke="#c6b386" stroke-opacity=".35"/>${Array.from({length:9},(_,i)=>{const lit=[2,5,7].includes(i);return `<g transform="translate(0 ${80+i*38})"><circle cx="275" cy="0" r="12" fill="${lit?'#c6b386':'#1d3236'}" fill-opacity="${lit?.9:1}"/><rect x="128" y="-7" width="${100-(i%3)*18}" height="6" rx="3" fill="#efe9dc" fill-opacity="${lit?.75:.16}"/><rect x="148" y="3" width="${70-(i%2)*14}" height="4" rx="2" fill="#efe9dc" fill-opacity="${lit?.35:.08}"/>${lit?'<circle cx="275" cy="0" r="20" fill="none" stroke="#e3d3a6" stroke-opacity=".35"/>':'<path d="M120 -4a6 6 0 1 0 6 8a5 5 0 1 1 -6 -8z" fill="#8cc9bd" fill-opacity=".45"/>'}</g>`}).join('')}</svg>`,
+ film:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="lamp" cx="70%" cy="40%" r="55%"><stop offset="0" stop-color="#e3c98f" stop-opacity=".55"/><stop offset=".5" stop-color="#7a6434" stop-opacity=".18"/><stop offset="1" stop-color="#050909" stop-opacity="0"/></radialGradient></defs><rect width="400" height="500" fill="#050909"/><rect width="400" height="500" fill="url(#lamp)"/><path d="M310 150 l-26 46 h52z" fill="#2a2416" stroke="#c6b386" stroke-opacity=".5"/><path d="M310 196 v70 M290 266 h40" stroke="#c6b386" stroke-opacity=".45" stroke-width="2"/><ellipse cx="150" cy="210" rx="52" ry="62" fill="#0e1516"/><path d="M50 500 q20 -170 100 -190 q80 20 100 190z" fill="#0e1516"/><path d="M196 190 q10 30 2 60" stroke="#c6b386" stroke-opacity=".25" fill="none" stroke-width="3"/><rect x="0" y="380" width="400" height="120" fill="#000" fill-opacity=".2"/></svg>`,
+ crescent:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="cg" cx="50%" cy="38%" r="50%"><stop offset="0" stop-color="#1b3a3e"/><stop offset="1" stop-color="#060c0d"/></radialGradient><linearGradient id="cl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c6b386" stop-opacity=".1"/><stop offset="1" stop-color="#e3d3a6"/></linearGradient></defs><rect width="400" height="500" fill="url(#cg)"/>${Array.from({length:28},(_,i)=>`<circle cx="${(i*137)%400}" cy="${(i*89)%300}" r="${i%4?0.8:1.4}" fill="#efe9dc" fill-opacity="${.2+(i%5)/10}"/>`).join('')}<path d="M60 330 C120 320 170 300 205 250 C240 200 250 150 236 100" stroke="url(#cl)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M236 100 C300 130 320 230 270 290 C230 335 150 345 60 330" stroke="#e3d3a6" stroke-opacity=".18" fill="none"/><g fill="#e3d3a6">${[[60,330],[120,322],[170,298],[205,250],[232,180],[236,100]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"/>`).join('')}</g><g stroke="#c6b386" stroke-opacity=".5" fill="none"><path d="M330 60 v26"/><path d="M318 86 h24 l-4 34 h-16z" fill="#c6b386" fill-opacity=".12"/></g></svg>`,
+ door:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="dl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3d3a6" stop-opacity=".0"/><stop offset="1" stop-color="#e3d3a6" stop-opacity=".55"/></linearGradient></defs><rect width="400" height="500" fill="#081011"/><g stroke="#c6b386" stroke-opacity=".45" fill="none"><path d="M0 330 h400"/><path d="M30 330 v-60 h30 v60 M70 330 v-110 h22 v110 M100 330 v-80 h40 v80 M150 330 v-150 l14 -40 l14 40 v150 M196 330 v-95 h28 v95 M236 330 v-200 q14 -30 28 0 v200 M276 330 v-70 h34 v70 M318 330 v-120 h24 v120 M350 330 v-60 h30 v60"/></g><rect x="160" y="350" width="80" height="140" fill="#0f1d20" stroke="#c6b386" stroke-opacity=".7"/><path d="M240 350 L290 340 L290 500 L240 490z" fill="url(#dl)"/><path d="M160 490 L240 490 L330 500 L70 500z" fill="#e3d3a6" fill-opacity=".08"/></svg>`
+};
+
+const C = [
+{
+ id:'c1', n:'1', name:'قسمك الخارجي', en:'Your outsourced development department', art:'org', tag:['now','أطلق الحين'], sc:[4,5,5,5],
+ offerShort:'قسم التطوير الخارجي الشهري',
+ why:'فكرتك الأساسية وهي العرض الأهم لأنها العقد الشهري اللي تنبني عليه الشركة. نبيعها كقرار تنظيمي ذكي مو كخدمة: بدل ما توظف قسم كامل تفعل قسم جاهز من الأحد',
+ hl:'قسم تطوير كامل<br><em>بدون ما توظف أحد</em>', sl:'من 8,800 ريال بالشهر بدل 85 ألف لفريق داخلي', chip:'عدد محدود كل ربع',
+ feed:'أغلب الشركات اللي وقف نموها ما ينقصها جهد\nينقصها قسم يفكر في النمو كل يوم\nكُن تشتغل كقسم التطوير الخارجي لشركتك\nاستراتيجية ومبيعات وتسويق وتجربة عميل وتشغيل',
+ cta:'احجز جلسة القرار', ctaBtn:'احجز الآن',
+ pain:['يعرف إنه يحتاج قسم تطوير بس توظيف 5 أشخاص يكلف تقريبا 85 ألف بالشهر (تقديرنا) وياخذ شهور','هو اللي يسوي التطوير بنفسه بين الاجتماعات فصار هو الاختناق','جرب موظف تسويق أو مستشار مرة وحدة وما طلع بنتيجة فصار يشك'],
+ psych:'الإرساء السعري (85 ألف مقابل 8,800) + تجنب الخسارة (كل شهر بدون قسم له ثمن) + المكانة (قسم مو مورد)',
+ stack:['فريق كامل: استراتيجية · مبيعات · تسويق · تجربة عميل · تشغيل · بيانات','ساعات المؤسس شهريا 4 أو 8 أو 14 حسب الباقة','تقرير نتائج كل أسبوع ولوحة مؤشرات حية','قراءة كُن مجانا (قيمتها 9,500) للعقد السنوي قبل 31 يناير','ضمان كُن: ما شفت نتيجة واضحة في أول 30 يوم الشهر الثاني علينا','عدد محدود من الشركات كل ربع عشان الجودة'],
+ veq:[['النتيجة اللي يحلم فيها','قسم نمو يشتغل بدون ما يديره هو'],['احتمال النجاح','ضمان الشهر الثاني + تقرير أسبوعي'],['الوقت','نبدأ خلال أسبوع مو بعد 6 شهور توظيف'],['الجهد','ساعة أسبوعيا من وقته بس']],
+ hooks:['تبي قسم تطوير أعمال؟ قدامك خيارين: توظف خمسة بـ 85 ألف بالشهر أو تبدأ معنا الأحد','شركتك تحتاج قسم تطوير مو موظف زيادة','أنت اليوم قسم التطوير في شركتك وهذا بالضبط سبب إن النمو واقف عندك'],
+ primary:'أغلب الشركات اللي وقف نموها ما ينقصها جهد\nينقصها قسم يفكر في النمو كل يوم\n\nكُن تشتغل كقسم التطوير الخارجي لشركتك\nاستراتيجية ومبيعات وتسويق وتجربة عميل وتشغيل تحت سقف واحد\nوتقرير نتائج كل أسبوع\n\nإذا ما شفت نتيجة واضحة في أول 30 يوم الشهر الثاني علينا\nنستقبل عدد محدود من الشركات كل ربع',
+ headline:'قسم تطوير كامل بدون توظيف', ctaFull:'احجز جلسة القرار · مجانا لصاحب القرار',
+ visual:'هيكل تنظيمي بخط نحاسي رفيع على خلفية حبر داكن. كل الأقسام موجودة إلا مربع منقط مكتوب فيه التطوير. في نسخة الفيديو 9:16 المربع يمتلي ضوء هادي مثل مصباح وتتصل منه خطوط لكل الأقسام (هذي «كُن تشبك» بصريا). بدون وجوه ولا صور مخزون',
+ prompt:'Minimal luxury editorial still, deep ink-teal background (#0b1416), a fine brass line organisational chart drawn like an architect\'s blueprint, every box outlined thin, one empty dashed box in the second row glowing softly like a warm brass desk lamp, volumetric soft light, film grain, quiet old-money mood, generous negative space, 4:5, no text',
+ formats:['4:5 صورة','9:16 حركة 6 ثواني','1:1 لينكدإن'],
+ target:[['لينكدإن','المسمى: Owner · Founder · CEO · Managing Director · General Manager · المسميات العربية المقابلة · حجم الشركة 11 إلى 200 · السعودية · قطاعات: التجزئة والأغذية والضيافة والخدمات والعقار والتصنيع الخفيف'],['ميتا','أعمار 32 إلى 60 · السعودية المدن الأربع · مسؤولو صفحات الأعمال + اهتمامات ريادة الأعمال والإدارة · جمهور مشابه 1% من قائمة الـ 150 اسم وعملاء CRM'],['إعادة استهداف','زوار موقع كُن 180 يوم + مشاهدي 50% من فيلم أنا خالد']],
+ flow:['إعلان','صفحة هبوط «العمل معنا» خفيفة','نموذج 3 أسئلة أو واتساب','جلسة القرار','عرض الباقات الثلاث (النمو أولا)','عقد 6 شهور'],
+ kpi:'تكلفة جلسة القرار ≤ 900 ريال · نسبة الحضور ≥ 70% · إغلاق ≥ 15% من الجلسات',
+ calc:{b:4000,cpm:35,ctr:.6,lead:4,book:30,close:15,deal:111000,dealNote:'باقة النمو 18,500 × 6 شهور'}
+},
+{
+ id:'c2', n:'2', name:'بند 2027', en:'The 2027 budget line', art:'ledger', tag:['now','أطلق الحين · ينتهي 31 يناير'], sc:[4,5,4,4],
+ offerShort:'احجز بند 2027 + قراءة كُن هدية',
+ why:'أقوى توقيت في السنة. الشركات تقفل ميزانياتها الحين. ما نطلب فلوس جديدة نطلب يحطون بند النمو اللي ناويين عليه أصلا في مكان يرجع لهم. يكلم المالك والمدير المالي بلغة الأرقام',
+ hl:'بند واحد في ميزانيتك<br><em>يشتغل 12 شهر</em>', sl:'العقد السنوي قبل 31 يناير معه قراءة كُن قيمتها 9,500 ريال', chip:'ينتهي 31 يناير',
+ feed:'ميزانية 2027 تنقفل هالأسابيع\nفيها بند اسمه النمو؟\nغالبا هو رقم بدون خطة\nخله يصير قسم يشتغل لك 12 شهر',
+ cta:'احجز بند 2027', ctaBtn:'اعرف أكثر',
+ pain:['المدير المالي ما يبي يصرف على شي ما يقدر يقيسه','بند النمو أو التسويق في 2026 انصرف وما أحد يعرف وش رجع','فلوس 2026 اللي ما انصرفت بتضيع لو ما التزم فيها قبل نهاية السنة'],
+ psych:'الموعد النهائي الحقيقي + الالتزام المسبق (القرار مرة وحدة بدل كل شهر) + لغة المدير المالي (بند · عائد · قياس)',
+ stack:['سعر 2027 مثبت طول السنة','قراءة كُن مجانا قيمتها 9,500 تبدأ فيها الشغل','تختار تاريخ البدء: يناير أو فبراير أو مارس أو أبريل','دفع شهري أو ربع سنوي مقدم','تقرير ربع سنوي بلغة المدير المالي: كم ريال صرفت وكم رجع','ضمان كُن في أول 30 يوم من البدء'],
+ veq:[['النتيجة','بند نمو له خطة وعائد مقاس'],['احتمال النجاح','تقرير ربع سنوي + ضمان'],['الوقت','قرار وحد الحين يغطي السنة كلها'],['الجهد','توقيع وحد بدل 12 قرار']],
+ hooks:['ميزانية 2027 تنقفل هالأسابيع فيها بند اسمه النمو؟','لا تخلي بند النمو في ميزانيتك رقم بدون خطة','لو أنت المدير المالي هذا الإعلان لك'],
+ primary:'ميزانية 2027 تنقفل هالأسابيع\nوبند النمو غالبا رقم بدون خطة\n\nحوله إلى قسم تطوير يشتغل لشركتك 12 شهر\nبسعر مثبت وتقرير ربع سنوي يقول لك كم صرفت وكم رجع\n\nالعقد السنوي قبل 31 يناير يبدأ بقراءة كُن كاملة قيمتها 9,500 ريال هدية\nوتختار أنت شهر البداية',
+ headline:'بند واحد يشتغل 12 شهر', ctaFull:'احجز بند 2027',
+ visual:'صفحة دفتر حسابات عاجية بخط يد على قماش داكن. سطر واحد مظلل نحاسي «تطوير الأعمال 2027» وقلم حبر مائل. إحساس مكتب عائلي قديم مو شركة ناشئة. في الحركة: الظل النحاسي يمر على السطر ببطء',
+ prompt:'Top-down photograph of an ivory ledger page on dark green linen desk, handwritten Arabic budget lines, one row softly highlighted in brass, an antique fountain pen resting diagonally, warm low side light, quiet old money, shallow depth of field, 4:5, no legible English text',
+ formats:['4:5 صورة','1:1 لينكدإن','نموذج لينكدإن المدمج'],
+ target:[['لينكدإن','المسمى: CFO · Finance Director · Finance Manager · CEO · Owner · المدير المالي · حجم الشركة 51 إلى 500 · السعودية · نموذج Lead Gen مدمج (أعلى تحويل في B2B)'],['ميتا','إعادة استهداف زوار الموقع + جمهور مشابه للعملاء الحاليين فقط (الاهتمامات المالية في ميتا ضعيفة)'],['قائمة مباشرة','رفع قائمة الـ 22 جهة من الاتصال المؤسسي + قائمة الـ 150 اسم كجمهور مطابق في لينكدإن']],
+ flow:['إعلان','نموذج لينكدإن 3 أسئلة','اتصال خلال ساعة','جلسة قرار مع المالك والمالي','عقد سنوي + حجز تاريخ البدء'],
+ kpi:'10 جلسات مع مدراء ماليين أو ملاك قبل 20 يناير · 3 عقود سنوية قبل 31 يناير',
+ calc:{b:3000,cpm:60,ctr:.5,lead:4,book:35,close:20,deal:222000,dealNote:'باقة النمو 18,500 × 12 شهر'}
+},
+{
+ id:'c3', n:'3', name:'القراءة المهداة', en:'The Gifted Reading', art:'seal', tag:['now','أطلق الحين'], sc:[3,4,5,5],
+ offerShort:'شركتان كل شهر بالتقديم',
+ why:'أعلى جودة طلبات في كل الحملة. نقلب المعادلة: هو اللي يقدم ونحن اللي نختار. المجانية هنا ما تخلينا نبان رخاص لأنها محدودة وبشروط ولها قيمة معلنة',
+ hl:'نقرأ أرقام شركتين<br><em>كل شهر</em>', sl:'قراءة كُن الكاملة قيمتها 9,500 ريال · بالتقديم فقط', chip:'شركتان كل شهر',
+ feed:'قبل ما تدفع ريال لأي مستشار\nاعرف وش اللي فعلا موقف شركتك\nنختار شركتين كل شهر\nونقرأ أرقامها كاملة',
+ cta:'قدم شركتك', ctaBtn:'قدم الآن',
+ pain:['يشك في المستشارين لأنهم يبيعون قبل ما يفهمون','ما يبي جلسة مبيعات يبي يشوف الحقيقة أول','يحس إن المشكلة في مكان ما يشوفه'],
+ psych:'الندرة الحقيقية + الاختيار (هو يقدم ونحن نقبل) + المعاملة بالمثل + قيمة معلنة 9,500',
+ stack:['ملف قراءة 12 إلى 15 صفحة من أرقام شركتك (تحت اتفاقية سرية)','جلسة نتائج 60 دقيقة مع المؤسس','ثلاث مسارات واضحة بأسعارها حتى لو ما اشتغلنا مع بعض','فاتورة صفرية: 9,500 ناقص هدية 9,500','قرار القبول خلال 72 ساعة'],
+ veq:[['النتيجة','يعرف بالضبط وش اللي موقف شركته'],['احتمال النجاح','قراءة من أرقامه هو مو كلام عام'],['الوقت','نتيجة خلال أسبوعين'],['الجهد','يرسل بيانات 6 شهور وبس']],
+ hooks:['نختار شركتين بس كل شهر ونقرأ أرقامها كاملة بدون مقابل','قبل ما تدفع ريال لأي مستشار اعرف وش اللي فعلا موقف شركتك','القراءة قيمتها 9,500 ريال وهذا الشهر باقي مقعد واحد (نستخدمها فقط إذا صحيحة)'],
+ primary:'قبل ما تدفع ريال لأي مستشار\nاعرف وش اللي فعلا موقف شركتك\n\nكل شهر نختار شركتين ونقرأ أرقامها كاملة\nملف من 12 صفحة وجلسة نتائج مع المؤسس\nقيمتها 9,500 ريال وتجيك هدية\n\nالشروط بسيطة: شركة قائمة وصاحب القرار يحضر\nقدم والقرار خلال 72 ساعة',
+ headline:'قدم شركتك للقراءة المهداة', ctaFull:'قدم شركتك',
+ visual:'ظرف عاجي مختوم بختم شمع نحاسي عليه «كُن» على قماش داكن. ضوء جانبي هادي. في الحركة: الختم ينكسر ببطء والظرف ينفتح على أول صفحة من القراءة',
+ prompt:'Close-up still life: an ivory heavyweight envelope sealed with a brass-gold wax seal embossed with Arabic calligraphy, resting on dark teal velvet, single warm side light, dust in the air, luxury stationery, quiet old money, 4:5, no text',
+ formats:['4:5 صورة','9:16 حركة الختم','1:1 لينكدإن'],
+ target:[['ميتا','نموذج فوري «نية أعلى» بثلاث أسئلة: حجم الفريق · نطاق الإيراد · وش أكبر شي موقف النمو · أعمار 30 إلى 60 · المدن الأربع'],['لينكدإن','نفس مسميات المفهوم 1 · حجم 11 إلى 200'],['إعادة استهداف','كل من فتح النموذج وما أكمل']],
+ flow:['إعلان','نموذج تقديم 3 أسئلة','فرز خلال 72 ساعة','مقبول: قراءة مهداة · غير مقبول: جلسة القرار أو قراءة مدفوعة 9,500','ترقية لقسم التطوير'],
+ kpi:'تكلفة الطلب المؤهل ≤ 300 ريال · 60% من غير المقبولين يحجزون جلسة القرار',
+ calc:{b:2500,cpm:30,ctr:.8,lead:6,book:45,close:15,deal:111000,dealNote:'باقة النمو 6 شهور بعد القراءة'}
+},
+{
+ id:'c4', n:'4', name:'الريال الضايع', en:'Pay from what we recover', art:'leak', tag:['p2','المرحلة الثانية'], sc:[3,4,4,3],
+ offerShort:'30% من التوفير الفعلي 12 شهر',
+ why:'صفر مخاطرة على العميل. يدفع من الفلوس اللي نرجعها له. مثالي لأصحاب الفروع المتعددة اللي مبيعاتهم تزيد وربحهم واقف. أجلته للمرحلة الثانية لأنه يحتاج ثقة للوصول لأرقامه ونموذج تتبع جاهز',
+ hl:'مبيعاتك تزيد<br><em>وربحك واقف؟</em>', sl:'نلقى الفلوس اللي تتسرب وندفع من اللي نرجعه لك', chip:'تدفع من التوفير',
+ feed:'الفلوس ما اختفت\nهي تتسرب\nرسوم تطبيقات التوصيل والهدر والعقود القديمة\nنلقاها لك وناخذ حصتنا من اللي نرجعه',
+ cta:'اكشف التسريب', ctaBtn:'اعرف أكثر',
+ pain:['الإيراد يكبر والربح ثابت وما يعرف ليش','رسوم تطبيقات التوصيل والخصومات والهدر تاكل الهامش بصمت','ما عنده وقت يراجع عقود الموردين وفواتيرهم'],
+ psych:'عكس المخاطرة الكامل + الفضول (وين راحت الفلوس) + تجنب الخسارة',
+ stack:['فحص 7 مصادر تسريب: التطبيقات · الموردين · الهدر · الخصومات · الساعات الإضافية · الاشتراكات · التسعير','تقرير بالريال لكل تسريب','تنفيذ الإصلاح معك مو بس توصيات','حصتنا 30% من التوفير الموثق لمدة 12 شهر','رسوم بدء 3,000 تنخصم من حصتنا'],
+ veq:[['النتيجة','ربح أعلى من نفس المبيعات'],['احتمال النجاح','ما ندفعك إلا من توفير موثق'],['الوقت','أول تسريب خلال 7 أيام'],['الجهد','صلاحية قراءة للتقارير وبس']],
+ hooks:['مبيعاتك تزيد وربحك واقف؟ الفلوس ما اختفت هي تتسرب','نلقى الفلوس الضايعة في شركتك وما ناخذ إلا من اللي نرجعه','تطبيقات التوصيل تاخذ أكثر من اللي تتوقع والكشف يثبت'],
+ primary:'مبيعاتك تزيد وربحك واقف؟\nالفلوس ما اختفت هي تتسرب\n\nنفحص 7 أماكن يضيع فيها الربح بصمت\nونطلع لك كل تسريب بالريال\nونصلحه معك\n\nحصتنا 30% من التوفير الفعلي فقط\nما فيه توفير ما فيه حصة',
+ headline:'ادفع من اللي نرجعه لك', ctaFull:'اكشف التسريب',
+ visual:'جدول أرقام مالي تحت ضوء مصباح نحاسي. ثلاث خلايا مضيئة تقطر منها قطرات ذهب ببطء. في الحركة 6 ثواني: الضوء يمر على الجدول ويكشف التسريب خلية خلية',
+ prompt:'Dark moody macro of a printed financial spreadsheet under a single brass desk lamp, three cells glowing warm gold with tiny liquid gold drops slowly dripping from them, teal shadows, cinematic, 4:5, no legible text',
+ formats:['4:5 صورة','9:16 حركة','سناب ستوري'],
+ target:[['ميتا وسناب','ملاك مطاعم وتجزئة متعددة الفروع · اهتمامات الامتياز التجاري وإدارة المطاعم · المدن الأربع · أعمار 28 إلى 55'],['قوقل بحث','كلمات نية: تقليل تكاليف المطعم · رسوم تطبيقات التوصيل · مستشار تكاليف (ميزانية صغيرة للاختبار)'],['إعادة استهداف','زوار صفحات المطاعم والتجزئة في الموقع']],
+ flow:['إعلان','حاسبة تسريب سريعة (3 أرقام)','واتساب','جلسة 30 دقيقة','عقد نتائج','ترقية للقسم الشهري بعد أول توفير'],
+ kpi:'أول توفير موثق خلال 14 يوم · 40% من صفقات النتائج تتحول لقسم شهري خلال 90 يوم',
+ calc:{b:2500,cpm:18,ctr:1,lead:4,book:35,close:20,deal:60000,dealNote:'30% من توفير متوقع 200 ألف'}
+},
+{
+ id:'c5', n:'5', name:'عملاؤك النايمين', en:'Wake your dormant customers', art:'sleep', tag:['now','أطلق الحين'], sc:[5,2,3,4],
+ offerShort:'15 إلى 20% من الإيراد اللي يرجع · 90 يوم',
+ why:'أسرع نعم في الحملة. كل عيادة وصالون ونادي ومتجر عنده آلاف العملاء في نظامه ما رجعوا. نرجعهم ويدفع من اللي يرجع. صفقة صغيرة بس هي الباب: بعد ما يشوف الفلوس يسمع منا عن القسم',
+ hl:'رجع عملاءك<br><em>وادفع من اللي يرجع</em>', sl:'آلاف العملاء في نظامك ما رجعوا من شهور', chip:'تدفع من النتيجة',
+ feed:'عندك آلاف العملاء في نظامك ما رجعوا من شهور\nهذولي أرخص مبيعات ممكن تجيبها\nقبل ما تصرف ريال على عميل جديد\nصحي القدامى',
+ cta:'صحي عملاءك', ctaBtn:'راسلنا',
+ pain:['يصرف على إعلانات لعملاء جدد وعملاؤه القدامى نايمين','ما عنده وقت ولا فريق يتابعهم','جرب رسائل جماعية وطلعت مزعجة وما جابت شي'],
+ psych:'الفلوس اللي في اليد (عملاء موجودين) + عكس المخاطرة + سهولة القرار',
+ stack:['تقسيم العملاء حسب آخر زيارة وقيمة الشراء','رسائل شخصية بالواتساب بنبرة علامتك مو رسائل جماعية','عرض رجوع مصمم لكل شريحة','لوحة تتبع لكل ريال يرجع','حصتنا 15 إلى 20% من الإيراد المتتبع لمدة 90 يوم · رسوم بدء 3,000 تنخصم'],
+ veq:[['النتيجة','إيراد من عملاء موجودين أصلا'],['احتمال النجاح','يدفع فقط من اللي يرجع'],['الوقت','أول رجوع خلال 7 أيام'],['الجهد','تصدير قائمة العملاء وبس']],
+ hooks:['عندك آلاف العملاء في نظامك ما رجعوا من شهور وهذولي أرخص مبيعات ممكن تجيبها','قبل ما تصرف ريال على عميل جديد صحي عملاءك القدامى','آخر مرة زارك هالعميل كانت قبل 7 شهور وما أحد سأل عنه'],
+ primary:'عندك آلاف العملاء في نظامك ما رجعوا من شهور\nهذولي أرخص مبيعات ممكن تجيبها\n\nنرجعهم برسائل شخصية بنبرة علامتك\nوعرض مصمم لكل شريحة\nوكل ريال يرجع تشوفه في لوحة\n\nتدفع لنا من اللي يرجع فقط\n90 يوم',
+ headline:'رجع عملاءك وادفع من اللي يرجع', ctaFull:'صحي عملاءك',
+ visual:'شاشة جوال بقائمة عملاء أسماؤها مموهة وجنبها أهلة صغيرة (نايمين). في الحركة 6 ثواني الأهلة تتحول وحدة وحدة لنقاط ذهب مضيئة. مناسب جدا لسناب وتيك توك',
+ prompt:'Elegant dark UI still: a smartphone screen on dark teal showing a blurred customer list, small crescent-moon icons beside most names, three of them turning into glowing brass-gold dots, soft bokeh, premium, 9:16 and 4:5, no legible text',
+ formats:['9:16 حركة سناب وتيك توك','4:5 صورة','ستوري'],
+ target:[['سناب وميتا','ملاك ومدراء عيادات · صالونات · أندية نسائية ورجالية · متاجر · مطاعم · المدن الأربع · أعمار 25 إلى 50'],['فريق النساء','نسخة خاصة للصالونات والأندية النسائية يتابعها فريق الأبواب النسائية'],['واتساب مباشر','إعلان نقر إلى واتساب برسالة جاهزة: «عندي تقريبا ___ عميل في النظام»']],
+ flow:['إعلان','واتساب مباشر','سؤالين: عدد العملاء ونظام الحجز','مكالمة 20 دقيقة','عقد نتائج 90 يوم','عرض القسم الشهري في اليوم 60'],
+ kpi:'تكلفة المحادثة ≤ 40 ريال · أول إيراد راجع خلال 7 أيام · 30% يترقون للقسم الشهري',
+ calc:{b:2000,cpm:16,ctr:1.2,lead:5,book:40,close:15,deal:25000,dealNote:'حصة 90 يوم تقديرية'}
+},
+{
+ id:'c6', n:'6', name:'أنا خالد', en:'The founder film', art:'film', tag:['film','صور هالأسبوع'], sc:[3,5,5,3],
+ offerShort:'جلسة القرار 45 دقيقة',
+ why:'السلاح اللي ما يقدر أحد يقلده: أخصائي نفسي يقرأ الملاك. فيلم 45 ثانية بلقطة وحدة يبني الثقة قبل أي عرض. يغذي كل المفاهيم الثانية بإعادة الاستهداف لأن اللي يكمل الفيديو أدفأ جمهور عندنا',
+ hl:'', sl:'', chip:'45 ثانية',
+ sub:'شركتك ما وقفت لأن السوق صعب',
+ feed:'شركتك ما وقفت لأن السوق صعب\nوقفت عند حدود الطريقة اللي تشوف فيها\nأنا خالد\nأخصائي نفسي وأكثر من 4,200 ساعة مع ملاك الشركات',
+ cta:'احجز جلسة القرار', ctaBtn:'احجز الآن',
+ pain:['محد حوله يقول له الحقيقة','يحس إنه شايل كل شي لحاله','يبي يفهم قبل ما يقرر'],
+ psych:'السلطة (أخصائي نفسي · 4,200 ساعة · منذ 2007) + المرآة (يشوف نفسه في القصة) + كسر النمط (هدوء وسط ضجيج الإعلانات)',
+ stack:['جلسة القرار 45 دقيقة لصاحب القرار فقط','نقرأ وين واقفة شركتك ولا نعطي حلول جاهزة','تطلع تعرف خطوتك الجاية حتى لو ما اشتغلنا مع بعض','عدد الجلسات محدود أسبوعيا'],
+ veq:[['النتيجة','وضوح: وش الخطوة الجاية'],['احتمال النجاح','يسمعها من شخص قرأ مئات الملاك'],['الوقت','45 دقيقة'],['الجهد','يحضر بس']],
+ hooks:['شركتك ما وقفت لأن السوق صعب','كل مالك شركة جلست معه قال نفس الجملة','أصعب شي على المالك إنه يشوف شركته من برا'],
+ script:[['0-3','(قريب وهادي) شركتك ما وقفت لأن السوق صعب'],['3-8','وقفت عند حدود الطريقة اللي تشوف فيها'],['8-20','أنا خالد أخصائي نفسي ومن 2007 وأنا أقرأ الناس · أكثر من 4,200 ساعة مع ملاك شركات وكل مرة نفس القصة: الشغل يزيد والنمو واقف والمالك صار هو الاختناق'],['20-32','المشكلة مو فيك · المشكلة إنك تشوفها من داخل وما أحد حولك يقول لك الحقيقة'],['32-42','في جلسة القرار نقرأ وين واقفة شركتك وتطلع تعرف خطوتك الجاية حتى لو ما اشتغلنا مع بعض'],['42-45','بطاقة النهاية: جلسة القرار · لصاحب القرار فقط']],
+ primary:'شركتك ما وقفت لأن السوق صعب\nوقفت عند حدود الطريقة اللي تشوف فيها\n\nأنا خالد\nأخصائي نفسي وأكثر من 4,200 ساعة مع ملاك الشركات\n\nفي جلسة القرار نقرأ وين واقفة شركتك\nوتطلع تعرف خطوتك الجاية\nحتى لو ما اشتغلنا مع بعض',
+ headline:'جلسة القرار لصاحب القرار فقط', ctaFull:'احجز جلسة القرار',
+ visual:'لقطة وحدة بدون قطع. غرفة شبه مظلمة ومصباح نحاسي واحد على يمين الإطار. خالد جالس يكلم الكاميرا بهدوء بدون حركات أيدي كثيرة. بدون موسيقى أول 8 ثواني ثم تشيلو منخفض. ترجمة محروقة على الشاشة لأن أغلب المشاهدة بدون صوت',
+ prompt:'(تصوير حقيقي مو ذكاء اصطناعي) Single-take talking head, 9:16 and 4:5 crops, dark study room, one warm brass desk lamp camera-right, 50mm, f/2, slow 3% push-in across 45s, natural skin, no music for first 8s then low cello, burned-in Arabic subtitles',
+ formats:['9:16 ريلز وسناب','4:5 فيد','1:1 لينكدإن فيديو'],
+ target:[['ميتا ريلز','ملاك 30 إلى 60 · المدن الأربع · هدف مشاهدة ThruPlay أول أسبوع ثم تحويل'],['لينكدإن فيديو','مسميات المفهوم 1'],['التغذية','كل من شاهد 50% يدخل جمهور إعادة استهداف المفاهيم 1 و2 و3']],
+ flow:['فيلم 45 ثانية','مشاهدة 50% ← جمهور دافئ','إعلان المفهوم 1 أو 3','جلسة القرار','عقد'],
+ kpi:'تكلفة مشاهدة 50% ≤ 0.15 ريال · معدل حجز من الجمهور الدافئ ضعف البارد',
+ calc:{b:2500,cpm:16,ctr:.7,lead:4,book:40,close:20,deal:111000,dealNote:'باقة النمو 6 شهور'}
+},
+{
+ id:'c7', n:'7', name:'رمضان يبدأ قبل رمضان', en:'Ramadan starts before Ramadan', art:'crescent', tag:['now','أطلق الحين · يقفل 20 يناير'], sc:[5,3,4,4],
+ offerShort:'سبرنت رمضان 30 يوم · 24,000',
+ why:'أوضح ضغط وقت في السوق. المطاعم والتجزئة والعطور والصالونات تكسب نص سنتها في رمضان والعيد وأغلبهم يخطط متأخر. سعر ثابت ونتيجة محددة وموعد ما يتأجل. وبعد رمضان نعرض القسم الشهري',
+ hl:'رمضان باقي له<br><em>سبعة أسابيع</em>', sl:'خطة رمضان والعيد جاهزة قبل 1 فبراير', chip:'6 شركات فقط',
+ feed:'رمضان باقي له سبعة أسابيع\nوالشركات اللي تكسب فيه خلصت خطتها الحين\nلا تدخل موسمك الأكبر بعروض السنة الماضية',
+ cta:'احجز مكانك', ctaBtn:'احجز الآن',
+ pain:['كل سنة يبدأ يجهز رمضان في شعبان ويطلع كل شي مستعجل','عروض السنة الماضية نفسها والمنافس تحرك','الإعلانات تغلى في رمضان واللي ما جهز محتواه بدري يدفع أكثر'],
+ psych:'موعد حقيقي ما يتأجل + الندرة (6 شركات) + الخوف من ضياع أكبر موسم',
+ stack:['هندسة العروض والمنيو أو المنتجات للموسم','تقويم حملة رمضان والعيد يوم بيوم','20 إعلان جاهز من استوديو مرسم كُن','سكربت الفريق والكاشير لرفع متوسط الفاتورة','ضبط تطبيقات التوصيل للموسم','ضمان: الخطة كاملة قبل 1 فبراير أو ما تدفع الدفعة الثانية'],
+ veq:[['النتيجة','أفضل رمضان في تاريخ الشركة'],['احتمال النجاح','خطة مكتملة قبل الموسم بأسبوع'],['الوقت','30 يوم'],['الجهد','جلستين مع المالك']],
+ hooks:['رمضان باقي له سبعة أسابيع والشركات اللي تكسب فيه خلصت خطتها الحين','موسمك الأكبر ما يتحمل تجربة','لا تدخل رمضان بعروض السنة الماضية'],
+ primary:'رمضان باقي له سبعة أسابيع\nوالشركات اللي تكسب فيه خلصت خطتها الحين\n\nفي 30 يوم نجهز لك رمضان والعيد كامل\nالعروض والتقويم و20 إعلان جاهز وسكربت فريقك\n\nالخطة كاملة قبل 1 فبراير أو ما تدفع الدفعة الثانية\nنستقبل 6 شركات فقط والتسجيل يقفل 20 يناير',
+ headline:'خطة رمضان جاهزة قبل 1 فبراير', ctaFull:'احجز مكانك',
+ visual:'هلال نحاسي رفيع مرسوم من منحنى مبيعات صاعد على سماء تركوازية داكنة ونجوم خفيفة وفانوس صغير بخط. في الحركة: المنحنى يرسم نفسه ويصير هلال. فخم وهادي بعيد عن كليشيهات الفوانيس الملونة',
+ prompt:'Minimal luxury Ramadan key visual: a thin brass crescent moon formed by a rising line-chart curve with small data points, deep teal night sky with faint stars, a delicate line-drawn lantern, soft glow, no clichés, premium editorial, 9:16 and 4:5, no text',
+ formats:['9:16 سناب وتيك توك','4:5 فيد','ستوري عد تنازلي'],
+ target:[['سناب','ملاك ومدراء مطاعم ومقاهي وتجزئة وعطور وعبايات · المدن الأربع · 24 إلى 50'],['ميتا','نفس القطاعات + مسؤولو صفحات الأعمال · نسخة للصالونات مع فريق النساء'],['تيك توك','نسخة الحركة فقط · اختبار صغير']],
+ flow:['إعلان','صفحة رمضان خفيفة بعداد','واتساب','جلسة 30 دقيقة','دفعة أولى 50%','تسليم قبل 1 فبراير','عرض القسم الشهري بعد العيد'],
+ kpi:'6 سبرنتات مباعة قبل 20 يناير = 144,000 ريال · 2 منهم يترقون للقسم بعد العيد',
+ calc:{b:2500,cpm:16,ctr:1,lead:4,book:40,close:20,deal:24000,dealNote:'سبرنت رمضان'}
+},
+{
+ id:'c8', n:'8', name:'Entering Saudi', en:'For foreign companies entering the Kingdom', art:'door', tag:['p2','المرحلة الثانية'], sc:[2,5,3,4],
+ offerShort:'قسم التطوير السعودي من 25 ألف دولار شهريا',
+ why:'أعلى قيمة صفقة. شركات أجنبية تدخل السوق مع برنامج المقرات الإقليمية وتحتاج أحد يقرأ الناس قبل السوق. بالإنجليزي على لينكدإن. أجلته لأن دورة بيعه أطول ونحتاج موافقة لذكر قصة تيلكومسيل',
+ hl:'<span style="font-family:var(--e);direction:ltr;display:block;text-align:left">Entering Saudi?<br><em>Read the people before the market</em></span>', sl:'<span style="direction:ltr;display:block;text-align:left">Your on-ground development department from day one</span>', chip:'EN · LinkedIn',
+ feed:'Your Saudi plan was written outside Saudi\nThat is the risk\nKON reads the people the partners and the timing\nbefore you spend on the market',
+ cta:'Book a Saudi Read', ctaBtn:'Learn more', en:true,
+ pain:['They hired a global consultancy and got a market report not relationships','Partners and distributors picked on paper not on trust','Decisions in Saudi happen before the meeting and they are not in the room'],
+ psych:'Insider authority + fear of costly first-year mistakes + speed',
+ stack:['30-minute Saudi Read call with the founder','Market Entry Sprint from SAR 60k: partners, pricing, positioning, first 10 meetings','Then your Saudi development department from USD 25k per month','Arabic-first team, on the ground in Riyadh Jeddah Makkah Madinah'],
+ veq:[['Dream outcome','Right partners and first deals in 90 days'],['Likelihood','Team that reads people not reports'],['Time','First meetings in 30 days'],['Effort','One weekly call']],
+ hooks:['Entering Saudi? Read the people before the market','Your Saudi plan was written outside Saudi. That is the risk','In Saudi the decision happens before the meeting'],
+ primary:'Your Saudi plan was written outside Saudi\nThat is the risk\n\nKON reads the people the partners and the timing\nbefore you spend on the market\n\nMarket Entry Sprint from SAR 60k\nthen your Saudi development department on the ground',
+ headline:'Your Saudi development department', ctaFull:'Book a Saudi Read',
+ visual:'رسم خطي نحاسي لأفق الرياض وجدة وتحته باب مفتوح بشق ينزل منه ضوء دافي. رسالة: الباب موجود بس تحتاج أحد يعرف يفتحه',
+ prompt:'Architectural brass line drawing of a Saudi skyline (Riyadh towers silhouette) on near-black, below it a single tall door slightly ajar spilling warm golden light onto the floor, minimal, luxurious, 1:1 and 4:5, no text',
+ formats:['1:1 لينكدإن','4:5','Document Ad بي دي إف 7 أخطاء'],
+ target:[['لينكدإن','Titles: CEO · Country Manager · Head of International Expansion · VP Business Development · Regional Director MENA · companies 200+ · UAE UK Germany France US India Singapore Korea · plus matched audience of RHQ announcement companies'],['محتوى','إعلان مستند: «7 أخطاء تكلف الشركات الأجنبية أول سنة في السعودية» مقابل البريد']],
+ flow:['Ad','Document ad PDF','Email + LinkedIn follow up','Saudi Read call','Market Entry Sprint','Monthly department'],
+ kpi:'تكلفة الطلب ≤ 450 ريال · 4 مكالمات Saudi Read شهريا · صفقة وحدة في 90 يوم',
+ calc:{b:3000,cpm:70,ctr:.45,lead:3,book:35,close:15,deal:281250,dealNote:'25 ألف دولار × 3 شهور'}
+}
+];
+
+const fmt = n => Math.round(n).toLocaleString('en');
+const stars = n => '●'.repeat(n)+'<span style="opacity:.25">'+'●'.repeat(5-n)+'</span>';
+
+// rank table
+document.getElementById('rankBody').innerHTML = C.map(c=>`<tr><td class="num" style="font-size:22px">${c.n}</td><td><a href="#${c.id}" style="color:var(--ivory);text-decoration:none">${c.name}</a><div class="dim">${c.en===true?"LinkedIn · English":c.en}</div></td><td>${c.offerShort}</td>${c.sc.map(s=>`<td class="c dots">${stars(s)}</td>`).join('')}<td><span class="tag ${c.tag[0]}">${c.tag[1]}</span></td></tr>`).join('');
+
+// concepts
+function adMock(c){
+  const isFilm = c.art==='film';
+  const ov = isFilm ? `<div class="play"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M17 10 1 19V1z" fill="#efe9dc"/></svg></i></div><div class="sub"><span>${c.sub}</span></div>`
+    : `<div class="ov"><div class="hl">${c.hl}</div><div class="sl">${c.sl}</div></div>`;
+  return `<div class="phone"><div class="feed">
+   <div class="fhead"><div class="av">كُن</div><div><b>KON Unlimited · كُن</b><small>${c.en===true?'Sponsored':'ممول'}</small></div></div>
+   <div class="ftext" ${c.en===true?'dir="ltr" style="text-align:left"':''}>${c.feed}</div>
+   <div class="art">${ART[c.art]}<div class="mark">كُن</div><div class="chip">${c.chip}</div>${ov}</div>
+   <div class="fcta" ${c.en===true?'dir="ltr"':''}><div><small>kon-unlimited.com</small><b>${c.headline}</b></div><button>${c.ctaBtn}</button></div>
+   <div class="freact"><span>♡</span><span>💬</span><span>↗</span></div>
+  </div></div><div class="fmt">${c.formats.map(f=>`<span>${f}</span>`).join('')}</div>`;
+}
+function calcHTML(c){
+  const k=c.calc;
+  const f=(id,label,v,step)=>`<div><label>${label}</label><input type="number" inputmode="decimal" step="${step}" data-k="${id}" value="${v}"></div>`;
+  return `<div class="calc" data-c="${c.id}">
+   ${f('b','الميزانية الشهرية ريال',k.b,100)}${f('cpm','تكلفة ألف ظهور',k.cpm,1)}${f('ctr','نسبة النقر %',k.ctr,.1)}
+   ${f('lead','نقرة ← طلب %',k.lead,.5)}${f('book','طلب ← جلسة %',k.book,1)}${f('close','جلسة ← عقد %',k.close,1)}${f('deal','قيمة الصفقة ريال',k.deal,1000)}
+  </div><div class="out" id="out-${c.id}"></div><p class="dim" style="margin-top:8px">قيمة الصفقة: ${k.dealNote}. كل الافتراضات تقديرية قابلة للتعديل</p>`;
+}
+function runCalc(id){
+  const box=document.querySelector(`.calc[data-c="${id}"]`); const v={};
+  box.querySelectorAll('input').forEach(i=>v[i.dataset.k]=parseFloat(i.value)||0);
+  const imp=v.b/v.cpm*1000, clicks=imp*v.ctr/100, leads=clicks*v.lead/100, sess=leads*v.book/100, deals=sess*v.close/100, rev=deals*v.deal;
+  const cpl=leads?v.b/leads:0, cps=sess?v.b/sess:0, roas=v.b?rev/v.b:0, be=v.deal?v.b/v.deal:0;
+  const cell=(l,x,h)=>`<div class="${h?'hi':''}"><small>${l}</small><b>${x}</b></div>`;
+  document.getElementById('out-'+id).innerHTML=
+   cell('ظهور',fmt(imp))+cell('نقرات',fmt(clicks))+cell('طلبات',leads.toFixed(1))+cell('تكلفة الطلب',fmt(cpl))+
+   cell('جلسات قرار',sess.toFixed(1))+cell('تكلفة الجلسة',fmt(cps))+cell('عقود',deals.toFixed(2))+
+   cell('إيراد متوقع',fmt(rev),1)+cell('العائد لكل ريال',roas.toFixed(1)+'x',1)+cell('عقود للتعادل',be.toFixed(2));
+}
+document.getElementById('concepts').innerHTML = C.map(c=>{
+  const en=c.en===true;
+  const tabs=[['offer','العرض'],['copy','النسخ'],['look','الإخراج'],['target','الاستهداف'],['flow','المسار'],['num','الأرقام']];
+  return `<article class="concept" id="${c.id}">
+  <div class="chead"><span class="n">${c.n}</span><h2>${c.name}</h2><span class="en">${en?'LinkedIn · English':c.en}</span></div>
+  <p class="cwhy">${c.why}</p>
+  <div class="score"><span>سرعة الفلوس <b>${stars(c.sc[0])}</b></span><span>حجم الصفقة <b>${stars(c.sc[1])}</b></span><span>المطابقة <b>${stars(c.sc[2])}</b></span><span>السهولة <b>${stars(c.sc[3])}</b></span><span class="tag ${c.tag[0]}">${c.tag[1]}</span></div>
+  <div class="cbody">
+   <div>${adMock(c)}</div>
+   <div>
+    <div class="tabs" role="tablist">${tabs.map((t,i)=>`<button class="${i?'':'on'}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
+    <div class="pane on" data-p="offer">
+      <div class="blk"><h4>الألم اللي يعيشه</h4><ul>${c.pain.map(p=>`<li ${en?'dir="ltr" style="text-align:left"':''}>${p}</li>`).join('')}</ul></div>
+      <div class="blk"><h4>العرض اللي ما ينرفض</h4><ul>${c.stack.map(p=>`<li ${en?'dir="ltr" style="text-align:left"':''}>${p}</li>`).join('')}</ul></div>
+      <div class="blk"><h4>معادلة القيمة</h4><div class="veq">${c.veq.map(q=>`<div><b>${q[0]}</b>${q[1]}</div>`).join('')}</div></div>
+      <div class="blk"><h4>المحرك النفسي</h4><p ${en?'dir="ltr" style="text-align:left"':''}>${c.psych}</p></div>
+    </div>
+    <div class="pane" data-p="copy">
+      <div class="blk"><h4>ثلاث افتتاحيات للاختبار</h4><ul class="hooks ${en?'en':''}">${c.hooks.map(h=>`<li>${h}</li>`).join('')}</ul></div>
+      ${c.script?`<div class="blk"><h4>سكربت الفيلم 45 ثانية</h4><div class="script">${c.script.map(s=>`<div><span>${s[0]}s</span><p>${s[1]}</p></div>`).join('')}</div></div>`:''}
+      <div class="blk"><h4>النص الأساسي</h4><div class="copy ${en?'en':''}">${c.primary}</div></div>
+      <div class="blk"><h4>العنوان · زر الدعوة</h4><div class="copy ${en?'en':''}">${c.headline}\n${c.ctaFull}</div></div>
+    </div>
+    <div class="pane" data-p="look">
+      <div class="blk"><h4>الاتجاه البصري</h4><p>${c.visual}</p></div>
+      <div class="blk"><h4>أمر التوليد للصورة النهائية</h4><div class="prompt">${c.prompt}</div></div>
+      <div class="blk"><h4>المقاسات</h4><p>${c.formats.join(' · ')}</p></div>
+    </div>
+    <div class="pane" data-p="target">${c.target.map(t=>`<div class="blk"><h4>${t[0]}</h4><p>${t[1]}</p></div>`).join('')}</div>
+    <div class="pane" data-p="flow">
+      <div class="blk"><h4>من الإعلان إلى العقد</h4><div class="flow" ${en?'dir="ltr"':''}>${c.flow.map(s=>`<span>${s}</span>`).join(en?'<i>→</i>':'<i>←</i>')}</div></div>
+      <div class="blk"><h4>مؤشرات النجاح</h4><p>${c.kpi}</p></div>
+    </div>
+    <div class="pane" data-p="num">${calcHTML(c)}</div>
+   </div>
+  </div></article>`;
+}).join('');
+C.forEach(c=>runCalc(c.id));
+document.addEventListener('input',e=>{const b=e.target.closest('.calc'); if(b) runCalc(b.dataset.c);});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.tabs button'); if(!t) return;
+  const art=t.closest('.concept');
+  art.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===t));
+  art.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.t));
+});
+
+// budget
+const B=[['1 قسمك الخارجي',4000],['3 القراءة المهداة',2500],['2 بند 2027',2500],['7 رمضان',2000],['5 عملاؤك النايمين',2000],['6 أنا خالد (تغذية)',2000]];
+const tot=B.reduce((a,b)=>a+b[1],0);
+document.getElementById('budget').innerHTML=B.map(b=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14.5px"><span>${b[0]}</span><span style="font-family:var(--e);font-size:17px">${fmt(b[1])}</span></div><div class="bar"><i style="width:${b[1]/4000*100}%"></i></div></div>`).join('')+`<div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:12px"><b style="font-weight:500">المجموع</b><b class="num" style="font-size:24px">${fmt(tot)} ريال</b></div><p class="dim">المفاهيم 2 و7 تتوقف تلقائيا بموعدها والمبلغ المتبقي يروح للأفضل أداء</p>`;
+
+// toc highlight
+const links=[...document.querySelectorAll('#toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id],article[id]').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
