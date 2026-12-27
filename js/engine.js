@@ -165,7 +165,9 @@ export class Engine {
     this.song = song;
     this.position = 0; this.variant = { r: 1, file: 'vocals' };
     // match the new band to the loudness of this song's own instrumental (styles are calibrated to -16 dBFS)
-    this.bandBase = song.inst_db != null ? Math.min(2.5, Math.max(0.4, Math.pow(10, (song.inst_db + 16) / 20))) : 1;
+    // loud masters (inst near -7 dBFS) are trimmed so every song plays at one level and the master never slams
+    this.songTrim = song.inst_db != null ? Math.min(1, Math.pow(10, (-15 - song.inst_db) / 20)) : 1;
+    this.bandBase = (song.inst_db != null ? Math.min(2.5, Math.max(0.4, Math.pow(10, (song.inst_db + 16) / 20))) : 1) * this.songTrim;
     this.setBand(this.bandLevel ?? 1);
     await this.loadStem('vocals', onProgress);
     this.loadStem('inst');  // background
@@ -174,8 +176,9 @@ export class Engine {
   async loadStem(name, onProgress) {
     if (this.stems[name]) return this.stems[name];
     if (this.stems['_p' + name]) return this.stems['_p' + name];
+    const store = this.stems, base = this.song.base;  // a slow load from the previous song must not land in this one
     const p = (async () => {
-      const url = this.song.base + name + '.m4a';
+      const url = base + name + '.m4a';
       const res = await fetch(url);
       const total = +res.headers.get('content-length') || 0;
       const reader = res.body.getReader(); const chunks = []; let got = 0;
@@ -188,10 +191,10 @@ export class Engine {
         const d = buf.getChannelData(0); let i = 0; while (i < d.length && Math.abs(d[i]) < 0.01) i++;
         buf.lead = Math.min(0.2, Math.max(0, i / buf.sampleRate - ref));
       } else buf.lead = 0;
-      this.stems[name] = buf;
+      store[name] = buf;
       return buf;
     })();
-    this.stems['_p' + name] = p;
+    store['_p' + name] = p;
     return p;
   }
 
@@ -205,14 +208,23 @@ export class Engine {
   get duration() { return this.song.duration / this.r; }
   now() { return this.playing ? this.position + (this.ctx.currentTime - this.startCtx) : this.position; }
   origTime(Tp) { return Tp * this.r; }
-  barAtOrig(t) { return Math.floor((t - this.song.first_downbeat) / this.song.bar_len); }
+  // bar grid in original seconds; anchors keep the grid on songs that jump mid-way (DAW edits)
+  get anchors() { return this.song.anchors && this.song.anchors.length ? this.song.anchors : [[0, this.song.first_downbeat]]; }
+  anchorFor(bar) { const A = this.anchors; let a = A[0]; for (const x of A) { if (x[0] <= bar) a = x; else break; } return a; }
+  anchorForTime(t) { const A = this.anchors; let a = A[0]; for (const x of A) { if (x[1] <= t) a = x; else break; } return a; }
+  barTimeOrig(b) { const a = this.anchorFor(b); return a[1] + (b - a[0]) * this.song.bar_len; }
+  tickOrig(k) { const bar = Math.floor(k / 32); return this.barTimeOrig(bar) + (k - bar * 32) * (this.song.bar_len / 32); }
+  tickTime(k) { return this.startCtx + this.tickOrig(k) / this.r - this.position; } // valid while playing
+  kAtOrig(t, round) { const a = this.anchorForTime(t); const x = a[0] * 32 + (t - a[1]) / (this.song.bar_len / 32); return round ? Math.round(x) : Math.ceil(x - 1e-6); }
+  barAtOrig(t) { return Math.floor(this.kAtOrig(t, false) / 32); }
   chordAtOrig(t) {
     const cs = this.song.chordObjs; if (!cs.length) return parseChord('C');
     const half = this.song.bar_len / 2;
-    let i = Math.floor((t - this.song.first_downbeat) / half);
+    let i = Math.floor(this.kAtOrig(t, false) / 16);
     i = Math.max(0, Math.min(cs.length - 1, i));
     return cs[i];
   }
+  chordAtSlot(i) { const cs = this.song.chordObjs; if (!cs.length) return parseChord('C'); return cs[Math.max(0, Math.min(cs.length - 1, i))]; }
   sectionAtBar(bar) {
     const ss = this.song.sections;
     for (let i = 0; i < ss.length; i++) if (bar >= ss[i].bars[0] && bar < ss[i].bars[1]) return { ...ss[i], index: i };
@@ -227,8 +239,8 @@ export class Engine {
     const c = this.ctx;
     this.startCtx = c.currentTime + 0.12;
     this.startStems(this.startCtx, this.position);
-    this.k = Math.ceil((this.position - this.fd) / this.d32);
-    this.nextT = this.startCtx + (this.fd + this.k * this.d32 - this.position);
+    this.k = this.kAtOrig(this.origTime(this.position), false);
+    this.nextT = this.tickTime(this.k);
     this.playing = true;
     this.resetLayerBuses();
     this.timer = setInterval(() => this.schedule(), TICK * 1000);
@@ -275,7 +287,8 @@ export class Engine {
   applyMix(at, tc = 0.04) {
     if (!this.ctx) return;
     const m = this.mix;
-    const set = (k, v) => this.stemGain[k].gain.setTargetAtTime(v, at, tc);
+    const tr = this.songTrim || 1;
+    const set = (k, v) => this.stemGain[k].gain.setTargetAtTime(v * tr, at, tc);
     set('vocals', m.vocal);
     set('inst', this.r === 1 ? m.inst : 0);
     set('drums', this.r === 1 ? m.drums : 0);
@@ -299,7 +312,7 @@ export class Engine {
     const minK = this.k + Math.ceil(0.25 / this.d32);
     let k = Math.ceil(minK / 32) * 32;
     this.pending = { k, fn };
-    const at = this.nextT + (k - this.k) * this.d32;
+    const at = this.tickTime(k);
     this.emit('armed', { at, inSec: at - this.ctx.currentTime });
     return at - this.ctx.currentTime;
   }
@@ -314,7 +327,7 @@ export class Engine {
       else {
         this.position = orig / this.r; this.startCtx = at;
         this.startStems(at, this.position);
-        this.k = Math.round((this.position - this.fd) / this.d32); this.nextT = at;
+        this.k = this.kAtOrig(orig, true); this.nextT = at;
       }
     }
     if (ch.mix) { this.mix = { ...this.mix, ...ch.mix }; }
@@ -347,7 +360,7 @@ export class Engine {
         this.applyChange(p.fn(), this.nextT, false);
       }
       this.tick(this.k, this.nextT);
-      this.k++; this.nextT += this.d32;
+      this.k++; this.nextT = this.tickTime(this.k);
     }
   }
   info(k, t) {
@@ -358,8 +371,8 @@ export class Engine {
     const nsec = this.sectionAtBar(bar + 1);
     return {
       t, k, bar, s32: ((k % 32) + 32) % 32, orig,
-      chord: this.chordAtOrig(orig + 0.04),
-      nextChord: this.chordAtOrig(orig + this.song.bar_len / 2 + 0.04),
+      chord: this.chordAtSlot(Math.floor(k / 16)),
+      nextChord: this.chordAtSlot(Math.floor(k / 16) + 1),
       key: this.song.key, sec, secBar: bar - sec.bars[0], secLen: sec.bars[1] - sec.bars[0],
       lastBar: nsec.index !== sec.index, nextSec: nsec,
       barDur: this.d32 * 32, beat: this.d32 * 8,

@@ -15,12 +15,16 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add
 function renderSongs() {
   $('songs').innerHTML = '';
   for (const s of state.songs) {
-    const b = document.createElement('button'); b.textContent = s.title; b.dataset.slug = s.slug;
+    const b = document.createElement('button'); b.dataset.slug = s.slug;
+    const t = document.createElement('b'); t.textContent = s.title; b.appendChild(t);
+    const m = document.createElement('span');
+    if (s.ar) { m.className = 'ar'; m.textContent = s.ar; } else m.textContent = s.bpm ? `${s.bpm} BPM · ${s.key}` : '';
+    b.appendChild(m);
     b.onclick = () => openSong(s.slug);
     $('songs').appendChild(b);
   }
 }
-function markSong() { for (const b of $('songs').children) b.classList.toggle('on', b.dataset.slug === state.song?.slug); }
+function markSong() { for (const b of $('songs').children) { const on = b.dataset.slug === state.song?.slug; b.classList.toggle('on', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } }
 
 function renderStyles() {
   const g = $('styles'); g.innerHTML = '';
@@ -59,9 +63,11 @@ function renderTimeline() {
     d.textContent = name; tl.insertBefore(d, $('head'));
   };
   if (s.first_downbeat > 0.5) add(0, s.first_downbeat, '', 0);
-  for (const sec of s.sections) {
-    const a = s.first_downbeat + sec.bars[0] * s.bar_len, z = Math.min(dur, s.first_downbeat + sec.bars[1] * s.bar_len);
-    add(a, z, sec.name, sec.name === 'hook' ? 3 : sec.level);
+  let prev = '';
+  for (const sec of s.sections) {  // phrases of the same part share one label
+    const a = E.barTimeOrig(sec.bars[0]), z = Math.min(dur, E.barTimeOrig(sec.bars[1]));
+    add(a, z, sec.name === prev ? '' : sec.name, sec.name === 'hook' ? 3 : sec.level);
+    prev = sec.name;
   }
   $('tDur').textContent = fmt(dur);
 }
@@ -302,7 +308,7 @@ window.__qaRec = async (sec, vocal = 1, band = 1) => {
   E.mix.vocal = vocal; E.genBus.gain.value = band;
   const hook = E.song.sections.find(s => s.name === 'hook') || E.song.sections[0];
   if (E.playing) E.stop();
-  await E.play((E.song.first_downbeat + hook.bars[0] * E.song.bar_len) / E.r);
+  await E.play(E.barTimeOrig(hook.bars[0]) / E.r);
   const r = new MediaRecorder(E.recDest.stream); const ch = [];
   r.ondataavailable = e => ch.push(e.data);
   r.onstop = async () => { const b = new Blob(ch); const a = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); window.__qaOut = btoa(s); E.stop(); };
@@ -313,7 +319,7 @@ window.__qaBand = (sec) => new Promise(async res => {
   const hook = E.song.sections.find(s => s.name === 'hook') || E.song.sections[0];
   if (E.playing) E.stop();
   E.genBus.gain.value = 1;
-  await E.play((E.song.first_downbeat + hook.bars[0] * E.song.bar_len) / E.r);
+  await E.play(E.barTimeOrig(hook.bars[0]) / E.r);
   const sp = E.ctx.createScriptProcessor(4096, 2, 2); let ss = 0, n = 0, pk = 0; const t0 = E.ctx.currentTime;
   sp.onaudioprocess = ev => {
     if (E.ctx.currentTime - t0 < 0.6) return;
@@ -322,3 +328,15 @@ window.__qaBand = (sec) => new Promise(async res => {
   E.genBus.connect(sp); const z = E.ctx.createGain(); z.gain.value = 0; sp.connect(z); z.connect(E.ctx.destination);
   setTimeout(() => { E.genBus.disconnect(sp); sp.disconnect(); E.stop(); res({ db: 10 * Math.log10(ss / Math.max(1, n) + 1e-12), pk }); }, sec * 1000);
 });
+window.__qaLevels = (sec) => new Promise(res => {
+  const taps = { master: E.master, voc: E.stemGain.vocals, band: E.genBus }, acc = {}, sps = [];
+  const z = E.ctx.createGain(); z.gain.value = 0; z.connect(E.ctx.destination);
+  for (const [name, node] of Object.entries(taps)) {
+    const a = acc[name] = { ss: 0, n: 0, pk: 0 };
+    const sp = E.ctx.createScriptProcessor(4096, 2, 2);
+    sp.onaudioprocess = ev => { for (let c = 0; c < 2; c++) { const d = ev.inputBuffer.getChannelData(c); for (let i = 0; i < d.length; i++) { a.ss += d[i] * d[i]; const v = Math.abs(d[i]); if (v > a.pk) a.pk = v; } a.n += d.length; } };
+    node.connect(sp); sp.connect(z); sps.push([node, sp]);
+  }
+  setTimeout(() => { for (const [n, sp] of sps) { n.disconnect(sp); sp.disconnect(); } const out = {}; for (const k in acc) out[k] = { db: +(10 * Math.log10(acc[k].ss / Math.max(1, acc[k].n) + 1e-12)).toFixed(1), pk: +acc[k].pk.toFixed(2) }; res(out); }, sec * 1000);
+});
+window.__E = E;

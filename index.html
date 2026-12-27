@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#05070d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="favicon.svg">
 <title>Flow Lab · Junior</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=El+Messiri:wght@500;600&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -21,9 +21,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .mark{font:600 12px/1 Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--mist)}
 .mark b{color:var(--ivory);font-weight:700}
 .ar{font-family:'El Messiri',Tajawal,sans-serif;direction:rtl}
-.songs{display:flex;gap:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.songs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font:600 12px Manrope;color:var(--mist);white-space:nowrap}
-.songs button.on{background:rgba(255,255,255,.14);color:var(--ivory)}
+.songs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:22px -18px 0;padding:2px 18px 8px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.songs::-webkit-scrollbar{display:none}
+.songs button{all:unset;flex:0 0 auto;scroll-snap-align:start;cursor:pointer;padding:12px 16px;min-width:118px;border-radius:16px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .25s,border-color .25s}
+.songs button b{display:block;font:600 15px/1.25 Manrope;color:var(--ivory);white-space:nowrap}
+.songs button span{display:block;margin-top:4px;font:500 13px/1.3 Manrope;color:var(--mist);white-space:nowrap}
+.songs button span.ar{font-family:'El Messiri',Tajawal,sans-serif;direction:rtl;text-align:left}
+.songs button.on{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.42)}
 .hero{text-align:center;padding:9vh 0 2vh}
 .kicker{font:500 12px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
 h1{font:500 clamp(40px,10vw,74px)/1.02 'Playfair Display',serif;margin:.18em 0 .06em;letter-spacing:-.01em;transition:opacity .5s}
@@ -88,8 +92,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 <main>
   <header>
     <div class="mark"><b>JUNIOR</b> · FLOW LAB</div>
-    <nav class="songs" id="songs"></nav>
   </header>
+  <nav class="songs" id="songs" aria-label="Songs"></nav>
 
   <section class="hero">
     <div class="kicker" id="songTitle">—</div>
