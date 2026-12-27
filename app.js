@@ -26,8 +26,8 @@ async function pull(quiet){
  if(!S.tok||busy)return;busy=true;
  try{const d=await api('konw_state',{p_token:S.tok});
   if(d.error==='auth'){S.tok='';save();busy=false;join();return}
-  T.ok=true;T.at=Date.now();T.me=d.me;T.role=d.role;T.members={};d.members.forEach(m=>T.members[m.id]=m);
-  T.leads={};d.leads.forEach(l=>T.leads[l.c]=l);T.feed=d.feed;
+  T.ok=true;T.at=Date.now();T.me=d.me;T.role=d.role;T.members={};const tst=new Set();d.members.forEach(m=>{if(/^تجربة/.test(m.name)&&m.id!==d.me)tst.add(m.id);else T.members[m.id]=m});
+  T.leads={};d.leads.forEach(l=>T.leads[l.c]=l);T.feed=d.feed.filter(f=>!tst.has(f.m));
   if(Object.keys(S.st||{}).length)await migrate();
  }catch(e){T.ok=false;if(!quiet)toast('النت فيه مشكلة · جربي كمان شوية')}
  busy=false;head();refresh();
