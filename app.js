@@ -97,7 +97,7 @@ function vJourney(){
  refresh=()=>{};
  const total=CHAPTERS.length,done=CHAPTERS.filter(c=>S.done[c.id]).length,pct=Math.round(done/total*100);
  const nextI=CHAPTERS.findIndex(c=>!S.done[c.id]);
- let h=`<section class="hero"><div class="ring"></div><div class="eyebrow" style="color:#E6CF9C">رحلتك في كُن</div><h1>${S.name?'أهلين '+esc(S.name):'أهلا فيكي'}</h1><p style="margin-top:6px">${done===0?'أول ١٠ دقايق تكفي تعرفي مين إحنا وإيش نقدم':done===total?'خلصتي الرحلة كلها 👏 دحين وقت الميدان':'كملي من مكان ما وقفتي'}</p><div class="prog"><i style="width:${pct}%"></i></div><div class="row small" style="color:rgba(255,255,255,.8)"><span class="sp">${ar(done)} من ${ar(total)} فصول</span><span>${ar(S.pts)} نقطة</span></div>${nextI>=0?`<button class="btn" style="margin-top:14px;background:#fff;color:var(--teal)" data-open="${nextI}">${done?'كملي':'ابدأي'}: ${esc(CHAPTERS[nextI].t)}</button>`:`<button class="btn" style="margin-top:14px;background:#fff;color:var(--teal)" data-go="leads">افتحي قايمة المحلات</button>`}</section>`;
+ let h=`<section class="hero"><div class="ring"></div><div class="eyebrow" style="color:#E6CF9C">رحلتك في كُن</div><h1>${S.name?'أهلين '+esc(S.name):'أهلا فيكي'}</h1><p style="margin-top:6px">${done===0?'أول ١٠ دقايق تكفي تعرفي مين إحنا وإيش نقدم':done===total?'خلصتي الرحلة كلها 👏 دحين وقت الميدان':'كملي من مكان ما وقفتي'}</p><div class="prog"><i style="width:${pct}%"></i></div><div class="row small" style="color:rgba(255,255,255,.8)"><span class="sp">${ar(done)} من ${ar(total)} فصول</span><span>${ar(S.pts)} نقطة</span></div>${nextI>=0?`<button class="btn" style="margin-top:14px;background:#fff;color:var(--teal)" data-open="${nextI}">${done?'كملي':'ابدأي'}: ${esc(CHAPTERS[nextI].t)}</button>`:`<button class="btn" style="margin-top:14px;background:#fff;color:var(--teal)" data-go="leads">افتحي قايمة المحلات</button>`}</section>`;h+=installCard();
  let g='';
  CHAPTERS.forEach((c,i)=>{
   if(c.g!==g){g=c.g;h+=`<div class="group-t">${g}</div>`}
@@ -108,6 +108,7 @@ function vJourney(){
  $('#view').innerHTML=h;
  $$('[data-open]').forEach(b=>b.onclick=()=>{if(b.dataset.lock){toast('كملي الفصل اللي قبله أول');return}play(+b.dataset.open)});
  $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ installMount();
 }
 
 
@@ -133,9 +134,16 @@ function play(ci){
   if(s.t==='choice'){gate='اختاري جواب أول'}
   if(s.t==='flips'){gate=`افتحي ${ar(s.need)} بطاقات على الأقل`}
  };
+ const extras=s=>{let h='';
+  if(s.founder){const f=s.founder;h+=`<div class="fdr reveal"><div class="fdr-top"><span class="mono">${f.n[0]}</span><div><b>${f.n}</b><small>${f.r}</small></div></div><div class="fdr-tags">${f.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="stats">${f.stats.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div><blockquote>${f.q}</blockquote></div>`}
+  if(s.cards)h+=`<div class="tiles n${s.cards.length} reveal">${s.cards.map(c=>`<div class="tile ${c[2]||''}">${c[3]?`<i>${c[3]}</i>`:''}<b>${c[0]}</b><small>${c[1]}</small></div>`).join('')}</div>`;
+  if(s.ask)h+=`<div class="ask reveal"><span>لما تكلمي صاحبة محل اسأليها</span><b>${s.ask}</b></div>`;
+  if(s.demo){const d=s.demo,u=DEMO[d.k];h+=`<div class="demo reveal"><a class="phone" href="${u}" target="_blank" rel="noopener" aria-label="${d.b}" style="--c:${d.c};--a:${d.a}"><span class="notch"></span><iframe src="${u}" loading="lazy" tabindex="-1" title="${d.name}"></iframe><span class="ph-cover"></span></a><div class="demo-side"><div class="demo-k" style="color:${d.c}">${d.kind}</div><h3>${d.name}</h3><ol>${d.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="demo-cta"><a class="btn block" target="_blank" rel="noopener" href="${u}">${d.b} ${ic('link')}</a><small class="muted">مثال تجريبي ببيانات وهمية</small></div></div>`}
+  if(s.tenants)h+=`<div class="tens reveal">${s.tenants.map(t=>`<a class="ten" href="${DEMO[t[0]]}" target="_blank" rel="noopener" style="--c:${t[4]};--a:${t[5]}"><span class="ten-m">${t[3]}</span><span class="ten-t"><b>${t[1]}</b><small>${t[2]}</small></span><span class="ten-go">افتحي ${ic('link')}</span></a>`).join('')}</div><div class="word"><b>لاحظي</b><br>الألوان والشعار والخدمات تتغير مع كل محل والحجز والولاء والعروض شغالة بنفس الطريقة</div>`;
+  return h};
  const slide=(s)=>{
   let h=s.h?`<h2>${s.h}</h2>`:'';
-  if(s.t==='text'){h+=`<div class="ld reveal">${s.p}</div>`;if(s.viz)h+=SVG[s.viz];if(s.word)h+=`<div class="word"><b>${s.word[0]}</b><br>${s.word[1]}</div>`;if(s.words)h+=`<div class="gl" style="margin-top:12px">${s.words.map(w=>`<div><b>${w[0]}</b><br>${w[1]}</div>`).join('')}</div>`;if(s.link)h+=`<a class="btn block" style="margin-top:16px" target="_blank" rel="noopener" href="${DEMO[s.link[1]]}">${s.link[0]} ${ic('link')}</a>`}
+  if(s.t==='text'){h+=`<div class="ld reveal">${s.p}</div>`;h+=extras(s);if(s.viz)h+=SVG[s.viz];if(s.word)h+=`<div class="word"><b>${s.word[0]}</b><br>${s.word[1]}</div>`;if(s.words)h+=`<div class="gl" style="margin-top:12px">${s.words.map(w=>`<div><b>${w[0]}</b><br>${w[1]}</div>`).join('')}</div>`;if(s.link)h+=`<a class="btn block" style="margin-top:16px" target="_blank" rel="noopener" href="${DEMO[s.link[1]]}">${s.link[0]} ${ic('link')}</a>`}
   if(s.t==='flips')h+=`<p class="muted">${s.p}</p><div id="fl">${s.i.map((x,k)=>`<button class="flip" data-k="${k}"><span class="q">${x[0]}<span class="tag chip r">صارت معايا</span></span><div class="a">${x[1]}</div></button>`).join('')}</div><p class="muted small" id="fc"></p>`;
   if(s.t==='who'){const ks=Object.keys(s.W);h+=`<p class="muted">${s.p}</p><div class="who">${ks.map((k,j)=>`<button data-w="${k}" class="${j?'':'on'}">${k}</button>`).join('')}</div><div id="wb"></div>`}
   if(s.t==='choice')h+=`<p class="big-q" style="font-size:19px;margin-bottom:14px">${s.q}</p>${s.o.map((o,k)=>`<button class="choice" data-k="${k}">${o[0]}</button>`).join('')}<div id="fbk"></div>`;
@@ -147,7 +155,7 @@ function play(ci){
  };
  const mount=(s,b)=>{
   if(s.t==='flips'){let n=0;$$('.flip',b).forEach(f=>f.onclick=()=>{if(!f.classList.contains('open')){f.classList.add('open');n++;$('#fc',b).textContent=`فتحتي ${ar(n)} من ${ar(s.i.length)}`;if(n>=s.need)gate=false}})}
-  if(s.t==='who'){const show=k=>{const w=s.W[k];$('#wb',b).innerHTML=`<div class="card" style="margin:0"><div class="eyebrow" style="color:var(--rose)">إيش يتعبها اليوم</div>${w.pain.map(p=>`<div class="pain"><span class="d"></span>${p}</div>`).join('')}<div class="eyebrow" style="color:var(--ok);margin-top:12px">إيش يتغير مع كُن</div>${w.gain.map(p=>`<div class="pain g"><span class="d"></span>${p}</div>`).join('')}</div>`;$$('.who button',b).forEach(x=>x.classList.toggle('on',x.dataset.w===k))};$$('.who button',b).forEach(x=>x.onclick=()=>show(x.dataset.w));show(Object.keys(s.W)[0])}
+  if(s.t==='who'){const show=k=>{const w=s.W[k];$('#wb',b).innerHTML=`<div class="card wcard" style="margin:0"><div class="wcol"><div class="eyebrow" style="color:var(--rose)">إيش يتعبها اليوم</div>${w.pain.map(p=>`<div class="pain"><span class="d"></span>${p}</div>`).join('')}</div><div class="wcol"><div class="eyebrow" style="color:var(--ok)">إيش يتغير مع كُن</div>${w.gain.map(p=>`<div class="pain g"><span class="d"></span>${p}</div>`).join('')}</div></div>`;$$('.who button',b).forEach(x=>x.classList.toggle('on',x.dataset.w===k))};$$('.who button',b).forEach(x=>x.onclick=()=>show(x.dataset.w));show(Object.keys(s.W)[0])}
   if(s.t==='choice'){$$('.choice',b).forEach(x=>x.onclick=()=>{const o=s.o[+x.dataset.k];$$('.choice',b).forEach(y=>y.classList.remove('right','wrong'));x.classList.add(o[1]?'right':'wrong');$('#fbk',b).innerHTML=`<div class="fb ${o[1]?'ok':'no'}">${o[2]}</div>`;if(o[1]){gate=false;if(!S.seen[c.id+s.q]){S.seen[c.id+s.q]=1;save();addPts(5,'جواب ذكي')}}else gate='جربي جواب تاني'})}
   if(s.t==='calc')calcMount(b);
   $$('[data-demo]',b).forEach(a=>{a.href=DEMO[a.dataset.demo];a.target='_blank';a.rel='noopener'});
@@ -256,8 +264,8 @@ function report(){
  const d=mineL();if(!d.length){toast('لسه ما أخدتي ولا محل');return}
  const today=new Date().toDateString();
  let t=`تقرير ${S.name||''} · ${new Date().toLocaleDateString('ar-SA')}\n`;
- STS.forEach((s,i)=>{const n=d.filter(x=>x.s===i).map(x=>LBY[x.c]?pname(LBY[x.c])+(x.n?' ('+x.n+')':''):'').filter(Boolean);if(n.length)t+=`\n${s} (${n.length})\n${n.map(x=>'- '+x).join('\n')}\n`});
- t+=`\nاشتغلت اليوم على ${d.filter(x=>new Date(x.u).toDateString()===today).length} محل`;
+ STS.forEach((s,i)=>{const n=d.filter(x=>x.s===i).map(x=>LBY[x.c]?pname(LBY[x.c])+(x.n?' ('+x.n+')':''):'').filter(Boolean);if(n.length)t+=`\n${s} (${ar(n.length)})\n${n.map(x=>'- '+x).join('\n')}\n`});
+ t+=`\nاشتغلت اليوم على ${ar(d.filter(x=>new Date(x.u).toDateString()===today).length)} محل`;
  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
 }
 
@@ -308,6 +316,26 @@ function vRef(){
  <div class="card"><div class="eyebrow">عندك موعد أو سؤال؟</div><p>قولي لخالد على طول في قروب الفريق<br>أي موعد عرض لازم يوصله في نفس الساعة</p></div>
  <p class="small muted" style="text-align:center">Any challenge...Any way...Anywhere…We'll be there</p>`;
 }
+
+
+/* ---------- web app install ---------- */
+var BIP=null;
+function isApp(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;if(cur==='journey')go('journey')});
+addEventListener('appinstalled',()=>{BIP=null;toast('تمام 👏 التطبيق صار في الشاشة الرئيسية')});
+function installCard(){
+ if(isApp()||S.noinst)return '';
+ const how=isIOS()?`<ol class="inst-steps"><li>اضغطي زر المشاركة <span class="kbd">${ic('home')}</span> تحت في سفاري</li><li>اختاري «إضافة إلى الشاشة الرئيسية»</li><li>افتحي «فريق كُن» من الشاشة زي أي تطبيق</li></ol>`
+  :BIP?`<button class="btn block" id="instGo" style="margin-top:10px">${ic('home')} ثبتي التطبيق</button>`
+  :`<p class="small muted" style="margin:6px 0 0">من قايمة المتصفح اختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</p>`;
+ return `<section class="card inst"><button class="inst-x" id="instX" aria-label="إخفاء">${ic('x')}</button><div class="row" style="gap:12px;align-items:center"><img src="icon-192.png" alt="" width="52" height="52" style="border-radius:14px"><div><h3>خلي «فريق كُن» تطبيق في جوالك</h3><p class="small muted" style="margin:0">يفتح بشاشة كاملة وبلمسة وحدة كل صباح</p></div></div>${how}</section>`;
+}
+function installMount(){
+ const x=$('#instX');if(x)x.onclick=()=>{S.noinst=1;save();go('journey')};
+ const g=$('#instGo');if(g)g.onclick=async()=>{if(!BIP)return;BIP.prompt();const r=await BIP.userChoice;BIP=null;if(r.outcome!=='accepted')toast('تقدري تثبتيه بعدين من هنا');go('journey')};
+}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 /* ---------- boot ---------- */
 const TABS=['journey','leads','team','tools','ref'];
