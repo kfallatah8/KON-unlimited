@@ -136,6 +136,9 @@ details.val summary::-webkit-details-marker{display:none}
 .nb p{margin:0;font-size:13.5px;line-height:1.75}.nb b{display:block;font-size:12px;color:var(--mute);font-weight:600}
 .morebtn{margin:14px auto 0;display:block;padding:8px 22px;border:1px solid var(--ink);background:none;font:inherit;cursor:pointer}
 .gapl{margin:6px 0 0;padding-inline-start:18px}.gapl li{margin:5px 0;line-height:1.75;font-size:14px}
+.sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;margin:10px 0}
+.sm div{border:1px solid var(--line);padding:8px 10px;font-size:12.5px;color:var(--mute);line-height:1.5}
+.sm b{display:block;font-size:17px;color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -157,6 +160,25 @@ details.val summary::-webkit-details-marker{display:none}
  <h3>الأعلى تذكرا في إعلاناتهم 2026 (YouGov)</h3>
  <p class="note">زيادة نقاط الوعي بالإعلان خلال الشهر · تقيس أثر الإعلان على الناس لا حجم الإنفاق</p>
  <div class="facts" id="yougov"></div>
+</section>
+
+<section id="spend">
+ <h2>ينفقون كثيرا ويصلون قليلا</h2>
+ <p class="lede">كل القطاعات بلا استثناء · رتبنا أكبر المعلنين من الأقل جمهورا مقابل حجم إعلاناتهم إلى الأكثر · في الأعلى من يدفع على عدد كبير من الإعلانات ولا يملك جمهورا يتلقاها · قراءة 29 ديسمبر 2026</p>
+ <div class="facts" id="sIns"></div>
+ <div class="chips" id="sChips"></div>
+ <div class="note" id="scount"></div>
+ <div class="nl" id="sList"></div>
+ <button class="morebtn" id="sMore" type="button">اعرض المزيد</button>
+ <div class="two">
+  <div><h3>إنفاق كبير وجمهور غير ظاهر</h3><div class="ccs" id="sUnk"></div><p class="note">صفحات لا تظهر عدد متابعيها في مكتبة ميتا · غالبا صفحة إعلانية بلا جمهور أو حساب انستقرام فقط · نتحقق منها يدويا قبل الحديث</p></div>
+  <div><h3>كيف يقرأ</h3><ul class="gapl">
+   <li>حاد أقل من 10 متابعين لكل إعلان حي · واضح 10 إلى 49 · متوسط 50 إلى 199</li>
+   <li>الإنفاق تقدير كُن من عدد الإعلانات الحية وليس رقما من ميتا</li>
+   <li>الجمهور هو متابعو صفحة فيسبوك التي تظهر بها الإعلانات · بعض العلامات جمهورها الأكبر على انستقرام فنتحقق قبل الحديث</li>
+   <li>قرأنا اليوم 848 معلنا · والباقي من قراءة 26 ديسمبر لأن ميتا أوقفت القراءة مؤقتا</li>
+  </ul></div>
+ </div>
 </section>
 
 <section id="need">
@@ -302,6 +324,7 @@ details.val summary::-webkit-details-marker{display:none}
 <script src="values.js"></script>
 <script src="ads.js"></script>
 <script src="need.js"></script>
+<script src="spend.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -322,7 +345,7 @@ const R=(window.A||[]).map(r=>{const o={n:r[0],s:SECS[r[1]],a:r[2],L:r[3],l90:r[
 const QN={0:"نشط",1:"رابح ثابت",2:"متجدد سريع",3:"صغير ثابت",4:"تجريبي"};
 const libUrl=pid=>`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=SA&view_all_page_id=${pid}`;
 // tabs
-const T=[["sum","الخلاصة"],["need","من يحتاجنا أكثر"],["list","القائمة الكاملة"],["ads","الإعلانات"],["an","تحليل الإعلانات"],["goog","قوقل ويوتيوب"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
+const T=[["sum","الخلاصة"],["spend","ينفقون كثيرا ويصلون قليلا"],["need","من يحتاجنا أكثر"],["list","القائمة الكاملة"],["ads","الإعلانات"],["an","تحليل الإعلانات"],["goog","قوقل ويوتيوب"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
 $('#tabs').innerHTML=T.map(([i,t])=>`<a href="#${i}" data-t="${i}">${t}</a>`).join('');
 const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));};
 window.addEventListener('hashchange',()=>{show(location.hash.slice(1)||'sum');window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})});
@@ -516,6 +539,41 @@ ndraw();
  $('#nStop').innerHTML=Z.length?Z.map(([r,p])=>`<a class="cc" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}${p?` · كان ${fmt(p)}`:''}</a>`).join(''):'<span class="note">لا يوجد</span>';
 })();
 document.getElementById('ndate')&&(document.getElementById('ndate').textContent=window.NDATE||'');
+
+// ===== big spend low reach =====
+(function(){
+const SPX={};(window.SP||[]).forEach((x,i)=>SPX[x[0]]=[x,i]);
+const SR=R.filter(r=>SPX[r.b]).map(r=>{const [x,i]=SPX[r.b];return {r,i,c:x[1],lk:x[2],old:x[3],src:x[4],pk:x[2]/x[1]}}).sort((a,b)=>a.i-b.i);
+const sband=a=>a>=600?'3 مليون+':a>=200?'1 إلى 3 مليون':a>=50?'250 ألف إلى مليون':a>=10?'50 إلى 250 ألف':'أقل من 50 ألف';
+const lv=k=>k<10?['حاد','t1']:k<50?['واضح','t2']:k<200?['متوسط','t3']:['خفيف','t4'];
+const read=n=>{const k=Math.max(1,Math.round(n.pk));
+ const a=n.old>=120?`يدفع منذ ${fmt(n.old)} يوما على الأقل · وما زال جمهور صفحته ${fmt(n.lk)} متابع فقط · الإنفاق الطويل لم يتحول إلى رصيد يملكه`:`يشغل ${fmt(n.c)} إعلانا حيا في وقت واحد مقابل ${fmt(n.lk)} متابع · ${n.pk<1.5?'أي أقل من متابعين اثنين لكل إعلان':'أي '+fmt(k)+' متابع تقريبا لكل إعلان'}`;
+ return [a,'كل ظهور يشتريه يصل إلى غريب لا يعرفه · فتبقى تكلفة الوصول عالية ولا تنخفض مع الوقت · غالبا علامة على أن الإعلان يبيع مرة ولا يبني علاقة','مقارنة بين حجم إعلاناتهم وحجم جمهورهم أمام منافسين في قطاعهم · مع خطة تحول كل إعلان إلى متابع وعميل يعود','تنخفض تكلفة العميل شهرا بعد شهر لأن الجمهور الدافئ يكبر بدل أن يبدأ كل إعلان من الصفر','يرى العميل علامة يعرفها ويثق بها بدل إعلان غريب يتكرر أمامه']};
+let ssec='all',sshow=60;
+$('#sChips').innerHTML=nsecs.map(([k,t])=>`<button class="chip${k==='all'?' on':''}" data-s="${k}">${t}</button>`).join('');
+const sIn=n=>ssec==='all'||(ssec==='fin'?FINS.includes(n.r.s):ssec==='oth'?!['Real estate','Clinics & aesthetics'].includes(n.r.s)&&!FINS.includes(n.r.s):n.r.s===ssec);
+function sdraw(){const L=SR.filter(sIn);const t=[0,0];L.forEach(n=>{if(n.pk<10)t[0]++;else if(n.pk<50)t[1]++});
+ $('#scount').textContent=`${fmt(L.length)} معلن له 20 إعلانا حيا أو أكثر · فجوة حادة ${fmt(t[0])} · واضحة ${fmt(t[1])} · نعرض أعلى ${fmt(Math.min(sshow,L.length))}`;
+ $('#sList').innerHTML=L.slice(0,sshow).map((n,i)=>{const r=n.r;const [tw,tc]=lv(n.pk);const p=read(n);const c0=CT[r.b]||{};const f1=v=>v?String(v).split(',')[0]:'';const ct={w:c0.w,tel:f1(c0.tel),wa:f1(c0.wa),em:f1(c0.em)};
+  return `<article class="nd"><div class="nh"><span class="nr">${i+1}</span><div class="nn"><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}${ct.w?` · ${esc(ct.w)}`:''}</div></div><span class="ns ${tc}">${tw}</span></div>
+  <div class="sm"><div><b>${fmt(n.c)}</b>إعلان حي ${n.src?'اليوم':'في 26 ديسمبر'}</div><div><b>${fmt(n.lk)}</b>متابع لصفحته</div><div><b>${n.pk<1?'أقل من 1':fmt(Math.round(n.pk))}</b>متابع لكل إعلان</div><div><b>${n.old?fmt(n.old):'غير ظاهر'}</b>${n.old?'يوما عمر أقدم إعلان حي':'عمر أقدم إعلان'}</div><div><b>${sband(n.c)}</b>ريال شهريا · تقدير كُن</div></div>
+  <div class="nb"><p><b>ما نراه</b>${p[0]}</p><p><b>القراءة النفسية</b>${p[1]}</p><p><b>أول ما نريه لهم</b>${p[2]}</p><p><b>القيمة لهم</b>${p[3]}</p><p><b>القيمة لعملائهم</b>${p[4]}</p></div>
+  <div class="ccs">${chip(libUrl(r.pid),'كل إعلاناته','ad')}${ct.w?chip('https://'+ct.w,ct.w):''}${ct.tel?chip('tel:'+ct.tel,ct.tel,'p'):''}${ct.wa?chip('https://wa.me/'+ct.wa,'واتساب '+ct.wa,'p'):''}${ct.em?chip('mailto:'+ct.em,ct.em,'p'):''}${!(ct.tel||ct.wa||ct.em)?'<span class="note">التواصل لم نحصل</span>':''}</div></article>`}).join('');
+ $('#sMore').hidden=sshow>=L.length}
+$('#sChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;ssec=b.dataset.s;sshow=60;$('#sChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));sdraw()});
+$('#sMore').addEventListener('click',()=>{sshow+=60;sdraw()});
+const N=window.SPN||[0,0,0];const A20=SR.length;const z=SR.filter(n=>n.pk<10).length;const o120=SR.filter(n=>n.pk<50&&n.old>=120).length;
+const big=SR.filter(n=>n.c>=100&&n.pk<50).length;
+$('#sIns').innerHTML=[
+ `<b>كم ينفقون وكم يصلون</b> ميتا لا تنشر الإنفاق ولا مرات الظهور للإعلانات التجارية في السعودية · تنشرها فقط لإعلانات أوروبا والإعلانات السياسية · لذلك قسنا ما يظهر فعلا وهو عدد الإعلانات الحية التي يدفع عليها المعلن الآن وعمرها · مقابل حجم الجمهور الذي بناه`,
+ `<b>فجوة حادة</b> ${fmt(z)} معلن يشغل 20 إعلانا حيا أو أكثر ولديه أقل من 10 متابعين لكل إعلان · كل ظهور تقريبا يصل إلى غريب`,
+ `<b>ينفقون طويلا بلا رصيد</b> ${fmt(o120)} معلن يدفع على إعلان حي منذ 120 يوما أو أكثر وجمهوره أقل من 50 متابعا لكل إعلان`,
+ `<b>الكبار ليسوا بعيدين</b> ${fmt(big)} معلن يشغل 100 إعلان حي أو أكثر وجمهوره أقل من 50 متابعا لكل إعلان`
+].map(x=>`<p>${x}</p>`).join('');
+$('#sUnk').innerHTML=(window.SPU||[]).map(([b,c])=>{const r=R.find(x=>x.b===b);return r?chip(libUrl(r.pid),`${r.n} · ${fmt(c)} إعلان`,'ad'):''}).join('');
+sdraw();
+})();
+
 
 
 
