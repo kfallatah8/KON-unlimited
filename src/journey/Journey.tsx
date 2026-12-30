@@ -7,6 +7,7 @@ import { sendLead } from '../lib/lead'
 import { startSilk } from './Silk'
 import { Seq } from './Parts'
 import { Chapter, Lines, Title } from './Kit'
+import { WhoPage } from './Who'
 import { Home } from './Home'
 import { ar as plural, CASE_IDS, childrenOf, forest, HUE, Leaf, MARK, Network, onwardOf, X, type Node } from './Forest'
 
@@ -108,8 +109,8 @@ function Header({ c, lang, setLang }: { c: Copy; lang: Lang; setLang: (l: Lang) 
       <nav className="jh-nav" aria-label={lang === 'ar' ? 'رئيسي' : 'Main'}>
         <span className="jh-links">
           {(lang === 'ar'
-            ? [['#what', 'من نحن'], ['#how', 'كيف نعمل'], ['#for', 'القطاعات'], ['#/cases', 'أعمالنا'], ['#/partner', 'الشراكة']]
-            : [['#what', 'About'], ['#how', 'How we work'], ['#for', 'Sectors'], ['#/cases', 'Work'], ['#/partner', 'Partners']]
+            ? [['#/who', 'من نحن'], ['#/begin', 'كيف نعمل'], ['#/doors', 'القطاعات'], ['#/cases', 'أعمالنا'], ['#/partner', 'الشراكة']]
+            : [['#/who', 'About'], ['#/begin', 'How we work'], ['#/doors', 'Sectors'], ['#/cases', 'Work'], ['#/partner', 'Partners']]
           ).map(([h, t]) => <a key={h} href={h}>{t}</a>)}
         </span>
         <button type="button" className="jh-lang" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={c.meta.switchLabel}>{c.meta.switchTo}</button>
@@ -120,20 +121,6 @@ function Header({ c, lang, setLang }: { c: Copy; lang: Lang; setLang: (l: Lang) 
   )
 }
 
-function Who({ c }: { c: Copy }) {
-  const w = c.who
-  return (
-    <Chapter n="01" id="who" q={w.q} ask={c.ask} title={w.title} lede={w.lede}>
-      <div className="pillars" data-r>
-        <ul>
-          {w.pillars.map((r, i) => (
-            <li key={i}><h3>{r.k}</h3><p>{r.b}</p></li>
-          ))}
-        </ul>
-      </div>
-    </Chapter>
-  )
-}
 
 function Need({ c }: { c: Copy }) {
   const n = c.need
@@ -518,7 +505,7 @@ export default function Journey() {
     if (route.anchor) document.getElementById(route.anchor)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })
   }, [here, route.anchor])
   const page: Record<string, React.ReactNode> = {
-    who: <Who c={c} />, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
+    who: <WhoPage c={c} lang={lang} />, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
     cases: <Cases c={c} lang={lang} />, own: <Own c={c} />, team: <Team c={c} />, partner: <Partner c={c} lang={lang} />,
   }
   const sub = here.includes('/')

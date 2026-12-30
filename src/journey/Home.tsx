@@ -2,6 +2,7 @@ import type React from 'react'
 import { breathe, type Copy, type Lang } from './content'
 import { CASE_IDS, Network, ar as plural, type Node } from './Forest'
 import { Lines } from './Kit'
+import { W } from './Who'
 
 /**
  * The home as one story (khalid 2026-12-22 18:19Z: "storytelling, copywriting, positioning and
@@ -14,7 +15,7 @@ const hs = {
     title: ['مهما كان التحدي', 'نكون معك'],
     sub: 'نقرأ عملك ونبني معك ما ينقصه\nونبقى حتى تظهر النتيجة',
     go: 'ابدأ من وضعك', how: 'كيف نعمل',
-    stone: 'مو كل قيمة تبان من أول نظرة',
+    stone: 'ليست كل قيمة تظهر من أول نظرة',
     proofK: 'من الميدان',
     proof: ['ريال إيرادات', 'نمو في 30 يوما', 'ريال إيراد يومي'],
     whatK: 'من نحن',
@@ -74,6 +75,7 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
       <section className="h-hero" id="top" aria-labelledby="hero-t">
         <div className="wrap">
           <div className="h-copy">
+            <p className="h-hero-k" data-r>{W[lang].t.join(' ')}</p>
             <h1 id="hero-t" data-r>{x.title.map((l, i) => <span className="l" key={i}>{l}</span>)}</h1>
             <p className="h-sub" data-r><Lines t={x.sub} /></p>
             <p className="h-cta" data-r>
@@ -116,11 +118,11 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
         <div className="wrap h-split">
           <Head k={x.whatK} t={x.whatT} id="what-t" />
           <div>
-            <ol className="h-rows" data-r>
-              {c.who.pillars.map((p, i) => (
-                <li key={i}><i aria-hidden="true">{i + 1}</i><h3>{p.k}</h3><p>{p.b}</p></li>
+            <ul className="h-rows is-houses" data-r>
+              {W[lang].do.map(([t, s, g], i) => (
+                <li key={i}><h3>{t as string}</h3><p>{s as string}</p><ul>{(g as string[]).map((y, j) => <li key={j}>{y}</li>)}</ul></li>
               ))}
-            </ol>
+            </ul>
             <p className="h-more" data-r><a className="go" href="#/who">{x.whoGo}<i aria-hidden="true" /></a></p>
           </div>
         </div>
