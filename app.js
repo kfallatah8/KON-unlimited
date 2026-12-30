@@ -49,7 +49,7 @@ function uses(p) {
     add('مركز خدمات يومية للحي', 58 + (r.w26 ? 10 : 0) + (p.ds <= 100 ? 10 : 0), 'صيدلية ومغسلة وبقالة ومقهى صغير في صف واحد يخدم 144 قطعة سكنية وتجارية', 'عدد الوحدات المسموح والأنشطة المسموحة في الدور الأرضي');
     add('مبنى عيادات أو مكاتب', 50 + (r.outer ? 8 : 0), 'الواجهة على الطريق تعطي لوحة ظاهرة والدور الأول للمكاتب أو العيادات', 'عدد الأدوار المسموح وترخيص النشاط الصحي');
   } else if (a >= 1400) {
-    add('صف محلات من 4 إلى 6 وحدات', 62 + (r.outer ? 18 : 0) + (p.ds <= 60 ? 8 : 0), 'واجهة 30 م تقسم إلى محلات بعرض 5 إلى 7 م وكل محل يرى من الطريق', 'عرض المحل الأدنى ونسبة البناء');
+    add('صف محلات من 4 إلى 6 وحدات', 62 + (r.outer ? 18 : 0) + (p.ds <= 60 ? 8 : 0), 'واجهة ' + Math.round((p.fr.find(f => f.o) || p.fr[0]).len) + ' م تقسم إلى محلات بعرض 5 إلى 7 م وكل محل يرى من ' + (p.fr.some(f => f.o) ? 'الطريق' : 'الشارع'), 'عرض المحل الأدنى ونسبة البناء');
     add('مطعم أو مقهى بخدمة السيارة', 52 + (r.outer ? 20 : 0), 'واجهتان تسمحان بمسار دخول وخروج منفصل للسيارات', 'اشتراطات الأنشطة الغذائية ومسارات السيارات');
     add('مكاتب أو عيادة في دورين', 48 + (p.ds <= 60 ? 6 : 0), 'دخل ثابت بعقود طويلة إذا اكتمل السكن حول المخطط', 'عدد الأدوار المسموح');
   } else {
@@ -83,7 +83,7 @@ function initMap() {
     style: {
       version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
       sources: { sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 19, attribution: 'صور القمر الصناعي Esri Maxar · بيانات المخطط من موقعه الرسمي' } },
-      layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0b1518' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': -0.15, 'raster-contrast': 0.05 } }]
+      layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#021a1d' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': -0.28, 'raster-contrast': 0.06, 'raster-brightness-max': 0.92 } }]
     }
   };
   let map;
@@ -93,14 +93,14 @@ function initMap() {
     map.addSource('plots', { type: 'geojson', data: fc(d.plots, p => ({ id: p.id, av: p.s !== 'sold' ? 1 : 0, n: p.id === 'C1' ? '' : p.id })), promoteId: 'id' });
     map.addSource('svc', { type: 'geojson', data: fc(d.services.filter(s => ['mosque', 'school', 'park'].includes(s.t)), s => ({ t: s.t })) });
     map.addSource('bnd', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'Polygon', coordinates: d.boundary }, properties: {} } });
-    map.addLayer({ id: 'bnd', type: 'line', source: 'bnd', paint: { 'line-color': '#f0d9a6', 'line-width': 1.5, 'line-opacity': 0.55, 'line-dasharray': [3, 2] } });
-    map.addLayer({ id: 'svc-f', type: 'fill', source: 'svc', paint: { 'fill-color': '#5fd3b5', 'fill-opacity': 0.12 } });
-    map.addLayer({ id: 'svc-l', type: 'line', source: 'svc', paint: { 'line-color': '#5fd3b5', 'line-width': 1.4, 'line-dasharray': [2, 1.5], 'line-opacity': 0.9 } });
+    map.addLayer({ id: 'bnd', type: 'line', source: 'bnd', paint: { 'line-color': '#f1e3bb', 'line-width': 1.5, 'line-opacity': 0.55, 'line-dasharray': [3, 2] } });
+    map.addLayer({ id: 'svc-f', type: 'fill', source: 'svc', paint: { 'fill-color': '#7fe0d2', 'fill-opacity': 0.12 } });
+    map.addLayer({ id: 'svc-l', type: 'line', source: 'svc', paint: { 'line-color': '#7fe0d2', 'line-width': 1.4, 'line-dasharray': [2, 1.5], 'line-opacity': 0.9 } });
     map.addLayer({ id: 'sold-l', type: 'line', source: 'plots', filter: ['==', ['get', 'av'], 0], paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 0.5, 18, 1.2], 'line-opacity': 0.55 } });
-    map.addLayer({ id: 'av-f', type: 'fill', source: 'plots', filter: ['==', ['get', 'av'], 1], paint: { 'fill-color': '#d9b878', 'fill-opacity': ['case', ['boolean', ['feature-state', 'sel'], false], 0.3, ['boolean', ['feature-state', 'hl'], false], 0.72, 0.58] } });
-    map.addLayer({ id: 'av-l', type: 'line', source: 'plots', filter: ['==', ['get', 'av'], 1], paint: { 'line-color': ['case', ['boolean', ['feature-state', 'sel'], false], '#ffffff', '#f0d9a6'], 'line-width': ['case', ['boolean', ['feature-state', 'sel'], false], 3.5, 2] } });
+    map.addLayer({ id: 'av-f', type: 'fill', source: 'plots', filter: ['==', ['get', 'av'], 1], paint: { 'fill-color': '#dcc694', 'fill-opacity': ['case', ['boolean', ['feature-state', 'sel'], false], 0.3, ['boolean', ['feature-state', 'hl'], false], 0.72, 0.58] } });
+    map.addLayer({ id: 'av-l', type: 'line', source: 'plots', filter: ['==', ['get', 'av'], 1], paint: { 'line-color': ['case', ['boolean', ['feature-state', 'sel'], false], '#ffffff', '#f1e3bb'], 'line-width': ['case', ['boolean', ['feature-state', 'sel'], false], 3.5, 2] } });
     map.addLayer({ id: 'hit', type: 'fill', source: 'plots', paint: { 'fill-color': '#000', 'fill-opacity': 0 } });
-    map.addLayer({ id: 'num', type: 'symbol', source: 'plots', minzoom: 16, layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 16, 10, 19, 15], 'text-allow-overlap': false, 'text-rotation-alignment': 'viewport' }, paint: { 'text-color': ['case', ['==', ['get', 'av'], 1], '#1a1406', '#ffffff'], 'text-halo-color': ['case', ['==', ['get', 'av'], 1], 'rgba(240,217,166,.9)', 'rgba(0,0,0,.65)'], 'text-halo-width': 1.4 } });
+    map.addLayer({ id: 'num', type: 'symbol', source: 'plots', minzoom: 16, layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 16, 10, 19, 15], 'text-allow-overlap': false, 'text-rotation-alignment': 'viewport' }, paint: { 'text-color': ['case', ['==', ['get', 'av'], 1], '#1a1406', '#ffffff'], 'text-halo-color': ['case', ['==', ['get', 'av'], 1], 'rgba(241,227,187,.9)', 'rgba(0,0,0,.65)'], 'text-halo-width': 1.4 } });
     addMarkers(); S.ready = true;
     map.on('click', 'hit', e => { const f = e.features && e.features[0]; if (f) go('#/p/' + f.properties.id); });
     map.on('mousemove', 'hit', e => { map.getCanvas().style.cursor = 'pointer'; });
@@ -204,9 +204,9 @@ function homeView() {
   const tot = av.reduce((s, p) => s + p.a, 0);
   $('#view').innerHTML =
     '<div class="eyebrow">مخطط الياقوت · جدة</div>' +
-    '<h1><span class="num">' + av.length + '</span> قطعة تجارية متاحة الآن</h1>' +
+    '<h1><span class="num">' + av.length + '</span> قطعة تجارية<br><span class="g">متاحة الآن</span></h1>' +
     '<p class="lead">كل القطع مرسومة من المخطط المساحي المعتمد فوق صورة الأرض الحقيقية · اضغط أي قطعة لترى ملفها</p>' +
-    '<div class="stats"><div class="stat"><b class="num">' + N(tot, 0) + '</b><span>م² متاحة إجمالا</span></div><div class="stat"><b class="num">' + d.plots.length + '</b><span>قطعة في المخطط</span></div><div class="stat"><b><span class="num">4.6</span>&nbsp;كم</b><span>عن برج جدة</span></div></div>' +
+    '<div class="stats"><div class="stat"><b><span class="num">' + N(tot, 0) + '</span><small>م²</small></b><span>متاحة إجمالا</span></div><div class="stat"><b class="num">' + d.plots.length + '</b><span>قطعة في المخطط</span></div><div class="stat"><b><span class="num">4.6</span><small>كم</small></b><span>عن برج جدة</span></div></div>' +
     '<a class="box gold" href="#/auction" style="display:block"><div class="row"><div><div class="eyebrow">مزاد علني إلكتروني</div><h3 style="margin-top:4px">سجل اهتمامك بالمزاد على القطع المتاحة</h3><div class="small muted">الموعد يعلن بعد موافقة الهيئة العامة للعقار</div></div><span class="sp"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></div></a>' +
     '<div class="chips" role="tablist">' + [['all', 'الكل'], ['outer', 'على الطريق الخارجي'], ['w26', 'شارع 26 م'], ['corner', 'زاوية'], ['big', 'أكبر من 2,000 م²']].map(([k, t]) => '<button class="chip' + (F === k ? ' on' : '') + '" role="tab" aria-selected="' + (F === k) + '" data-f="' + k + '">' + t + '</button>').join('') + '</div>' +
     '<div class="cards">' + (list.length ? list.map(plotCard).join('') : '<div class="box muted">لا توجد قطعة متاحة بهذا الوصف الآن</div>') + '</div>' +
@@ -226,9 +226,9 @@ function diagram(p, light) {
   const rs = rings(p.g).map(r => r.map(x => Rt(L(x))));
   const all = [].concat(...rs), b = bbox(all), sc = Math.min((W - 2 * P) / (b[2] - b[0]), (H - 2 * P) / (b[3] - b[1]));
   const T = ([x, y]) => [P + (x - b[0]) * sc + ((W - 2 * P) - (b[2] - b[0]) * sc) / 2, H - P - (y - b[1]) * sc - ((H - 2 * P) - (b[3] - b[1]) * sc) / 2];
-  const ink = light ? '#0b1518' : '#f2ede3', mut = light ? '#555' : 'rgba(242,237,227,.6)';
+  const ink = light ? '#021a1d' : '#f2faf7', mut = light ? '#555' : 'rgba(242,250,247,.6)';
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="شكل القطعة وواجهاتها">';
-  rs.forEach(r => { s += '<path d="' + r.map((q, i) => (i ? 'L' : 'M') + T(q).map(v => v.toFixed(1)).join(' ')).join('') + 'Z" fill="rgba(217,184,120,.35)" stroke="' + (light ? '#8a6a2a' : '#f0d9a6') + '" stroke-width="2"/>'; });
+  rs.forEach(r => { s += '<path d="' + r.map((q, i) => (i ? 'L' : 'M') + T(q).map(v => v.toFixed(1)).join(' ')).join('') + 'Z" fill="rgba(220,198,148,.35)" stroke="' + (light ? '#8a6a2a' : '#f1e3bb') + '" stroke-width="2"/>'; });
   // frontage labels: place each label outside the edge facing its direction
   const dirV = { 'شمال': [0, 1], 'جنوب': [0, -1], 'شرق': [1, 0], 'غرب': [-1, 0], 'شمال شرق': [.7, .7], 'شمال غرب': [-.7, .7], 'جنوب شرق': [.7, -.7], 'جنوب غرب': [-.7, -.7] };
   const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, hw = (b[2] - b[0]) / 2, hh = (b[3] - b[1]) / 2;
@@ -240,7 +240,7 @@ function diagram(p, light) {
     s += '<text x="' + (X + ox).toFixed(1) + '" y="' + (Y + oy + 5).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="600" fill="' + ink + '" font-family="IBM Plex Sans Arabic,system-ui">' + t + '</text>';
   });
   // north arrow
-  const [nx, ny] = Rt([0, 1]); s += '<g transform="translate(' + (W - 24) + ',26) rotate(' + (Math.atan2(nx, ny) / rad) + ')"><path d="M0 -12 L6 8 L0 4 L-6 8Z" fill="' + (light ? '#8a6a2a' : '#d9b878') + '"/></g><text x="' + (W - 24) + '" y="52" text-anchor="middle" font-size="11" fill="' + mut + '" font-family="IBM Plex Sans Arabic,system-ui">شمال</text>';
+  const [nx, ny] = Rt([0, 1]); s += '<g transform="translate(' + (W - 24) + ',26) rotate(' + (Math.atan2(nx, ny) / rad) + ')"><path d="M0 -12 L6 8 L0 4 L-6 8Z" fill="' + (light ? '#8a6a2a' : '#dcc694') + '"/></g><text x="' + (W - 24) + '" y="52" text-anchor="middle" font-size="11" fill="' + mut + '" font-family="IBM Plex Sans Arabic,system-ui">شمال</text>';
   s += '<text x="' + (W / 2) + '" y="' + (H / 2 + 6) + '" text-anchor="middle" font-size="16" font-weight="700" fill="' + ink + '" font-family="IBM Plex Sans Arabic,system-ui">' + N(p.a) + ' م²</text></svg>';
   return s;
 }
@@ -255,7 +255,7 @@ function plotView(p, mode) {
       '<button class="btn ghost sm" type="button" ' + (prev ? 'data-go="' + esc(prev.id) + '"' : 'disabled') + ' aria-label="السابقة">›</button><button class="btn ghost sm" type="button" ' + (next ? 'data-go="' + esc(next.id) + '"' : 'disabled') + ' aria-label="التالية">‹</button>' : '') + '</div>' +
     '<div class="eyebrow" style="margin-top:6px">' + esc(p.u) + (p.b ? ' · بلوك ' + esc(p.b) : '') + ' · ' + (sold ? 'مباعة' : 'متاحة') + '</div>' +
     '<h1>' + esc(name) + '</h1>' +
-    '<div class="stats"><div class="stat"><b class="num">' + N(p.a) + '</b><span>م² من المخطط</span></div><div class="stat"><b><span class="num">' + p.w + '×' + p.d + '</span></b><span>م تقريبا</span></div><div class="stat"><b class="num">' + r.faces + '</b><span>' + (r.faces === 1 ? 'واجهة' : 'واجهات') + '</span></div></div>' +
+    '<div class="stats"><div class="stat"><b><span class="num">' + N(p.a) + '</span><small>م²</small></b><span>من المخطط</span></div><div class="stat"><b><span class="num">' + p.w + '×' + p.d + '</span><small>م</small></b><span>تقريبا</span></div><div class="stat"><b class="num">' + r.faces + '</b><span>' + (r.faces === 1 ? 'واجهة' : 'واجهات') + '</span></div></div>' +
     '<div class="diag">' + diagram(p) + '</div>' +
     '<div class="seg" role="tablist">' + [['over', 'الموقع'], ['inv', 'ملف الاستثمار'], ['auc', 'المزاد']].map(([k, t]) => '<button type="button" role="tab" data-t="' + k + '" class="' + (tab === k || (tab === 'file' && k === 'inv') ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
   let body = '';
