@@ -114,13 +114,13 @@ export function Index({ items, label, current }: { items: { id: string; n: strin
  * Replaces the one-at-a-time carousel on «كيف نعمل» and «القيمة», where four of five steps were
  * hidden behind tabs and the panel sat mostly empty.
  */
-export function Steps({ steps, last, gold }: { steps: { k: string; b: string }[]; last?: React.ReactNode; gold?: boolean }) {
+export function Steps({ steps, last, gold, hrefs }: { steps: { k: string; b: string }[]; last?: React.ReactNode; gold?: boolean; hrefs?: string[] }) {
   return (
     <ol className={`stx${gold ? ' is-gold' : ''}`} style={{ ['--cols' as string]: steps.length }} data-r>
       {steps.map((s, i) => (
         <li key={i}>
           <i aria-hidden="true" />
-          <h3>{s.k}</h3>
+          <h3>{hrefs?.[i] ? <a className="stx-a" href={hrefs[i]} {...(/^https?:/.test(hrefs[i]) ? { target: '_blank', rel: 'noopener' } : {})}>{s.k}</a> : s.k}</h3>
           <p>{s.b.split('\n').map((l, j) => <span className="l" key={j}>{l}</span>)}</p>
           {i === steps.length - 1 && last}
         </li>
