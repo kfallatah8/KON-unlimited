@@ -1785,3 +1785,15 @@ body { font-size: var(--t-sm); }
 .jh-sheet { background: rgb(var(--bg-rgb)); }
 :root[lang] body .jh-sheet { inset-block-start: calc(4.6rem + env(safe-area-inset-top)); padding-block-start: 1rem; }
 :root.is-menu body::before { content: ""; position: fixed; inset: 0 0 auto; height: calc(4.6rem + env(safe-area-inset-top)); background: rgb(var(--bg-rgb)); z-index: 29; }
+/* Clickable department subsections */
+:root[lang] body .dx a.dx-a, :root[lang] body .dx a.dx-li, :root[lang] body .dx a.dx-t { color: inherit; text-decoration: none; display: block; transition: color .2s ease; }
+:root[lang] body .dx a.dx-li { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 40%, transparent); text-underline-offset: 0.3em; padding-block: 0.15em; }
+:root[lang] body .dx a.dx-t { display: inline-flex; align-items: center; gap: 0.5em; }
+:root[lang] body .dx a.dx-t i, :root[lang] body .dx .wx-three a.dx-a h3::after { font-style: normal; color: var(--gold); font-size: 1.1em; line-height: 1; }
+:root[lang] body .dx .wx-three a.dx-a h3::after { content: " ‹"; }
+:root[lang='en'] body .dx .wx-three a.dx-a h3::after { content: " ›"; }
+:root[lang] body .dx-card { position: relative; transition: background-color .2s ease; }
+:root[lang] body .dx-card:hover { background-color: color-mix(in srgb, var(--gold) 6%, transparent); }
+:root[lang] body .dx a:hover, :root[lang] body .dx a:focus-visible, :root[lang] body .stx a.stx-a:hover { color: var(--gold-hi, var(--gold)); }
+:root[lang] body .stx a.stx-a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 50%, transparent); text-underline-offset: 0.3em; }
+:root[lang] body .dx .wx-three a.dx-a { padding-block: var(--s2); }

@@ -1,3 +1,4 @@
+import type React from 'react'
 import { breathe, HALQA, type Lang } from './content'
 import { Lines } from './Kit'
 import { Steps } from './Parts'
@@ -23,6 +24,28 @@ export interface Dept {
   stepsK: string; steps: { k: string; b: string }[]
   go: string; goHref: string; go2: string; go2Href: string
 }
+
+/** Where every subsection leads (khalid 2026-12-31: make all subsections in R&D and the knowledge centre clickable) */
+interface Links { led: string[]; rooms: string[]; bullets: string[][]; three: string[]; steps: string[] }
+const L = (base: string, ps: string[]) => ps.map((x) => (x.startsWith('#') ? x : `${base}/${x}`))
+export const LINKS: Record<string, Links> = {
+  lab: {
+    led: L(LAB_URL, ['files/', 'ledger/', 'frames/', 'open/']),
+    rooms: L(LAB_URL, ['files/', 'ledger/', 'frames/', 'open/']),
+    bullets: [L(LAB_URL, ['method/', 'files/silent-inventory/', 'files/peak-end/']), L(LAB_URL, ['ledger/', 'method/', 'ledger/']), L(LAB_URL, ['frames/', 'files/choice-overload/', 'frames/']), L(LAB_URL, ['open/', 'method/', '#start'])],
+    three: L(LAB_URL, ['files/peak-end/', 'files/silent-inventory/', 'files/busy-but-invisible/']),
+    steps: L(LAB_URL, ['files/', 'method/', 'open/', 'ledger/', '#/own']),
+  },
+  knowledge: {
+    led: L(GUIDE_URL, ['sectors/', 'tools/', 'courses/', 'en/']),
+    rooms: L(GUIDE_URL, ['articles/', 'tools/', 'courses/', 'saudi/']),
+    bullets: [L(GUIDE_URL, ['articles/hidden-revenue/', 'articles/right-questions/', 'newsletters/']), L(GUIDE_URL, ['tools/rental-yield/', 'tools/ltv-cac/', 'articles/kpi-okr-plain/']), L(GUIDE_URL, ['courses/consumer-mind/', 'courses/read-the-numbers/', 'sectors/']), L(GUIDE_URL, ['saudi/residency/', 'saudi/cities/madinah/', 'sources/'])],
+    three: L(GUIDE_URL, ['courses/read-the-numbers/', 'courses/', 'saudi/invest/']),
+    steps: L(GUIDE_URL, ['articles/', 'tools/', 'courses/', '#start']),
+  },
+}
+const A = ({ href, children, className }: { href?: string; children: React.ReactNode; className?: string }) =>
+  href ? <a className={className} href={href} {...(ext(href) ? { target: '_blank', rel: 'noopener' } : {})}>{children}</a> : <>{children}</>
 
 const AR: Dept[] = [
   {
@@ -283,6 +306,7 @@ const Go = ({ href, children, solid }: { href: string; children: React.ReactNode
 export function DeptPage({ id, lang }: { id: string; lang: Lang }) {
   const x = DEPTS[lang].find((d) => d.id === id)
   if (!x) return null
+  const lk = LINKS[id]
   const h = `dx-${id}`
   return (
     <div className="wx dx">
@@ -292,7 +316,7 @@ export function DeptPage({ id, lang }: { id: string; lang: Lang }) {
         <p className="wx-lede" data-r><Lines t={x.lede} /></p>
         {x.led && (
           <ul className="wx-led" data-r>
-            {x.led.map(([n, l], i) => <li key={i}><b dir="ltr">{n}</b><span>{l}</span></li>)}
+            {x.led.map(([n, l], i) => <li key={i}><A href={lk?.led[i]} className="dx-a"><b dir="ltr">{n}</b><span>{l}</span></A></li>)}
           </ul>
         )}
         <p className="wx-end dx-top" data-r>
@@ -313,10 +337,10 @@ export function DeptPage({ id, lang }: { id: string; lang: Lang }) {
         <h2 className="sx-h2" id={`${h}-rooms`} data-r>{x.roomsK}</h2>
         <div className={`wx-do${x.rooms.length === 4 ? ' is-4' : ''}`}>
           {x.rooms.map(([t, s, g], i) => (
-            <article key={i} data-r>
-              <h3>{t}</h3>
+            <article key={i} data-r className={lk ? 'dx-card' : undefined}>
+              <h3><A href={lk?.rooms[i]} className="dx-t">{t}{lk && <i aria-hidden="true">{lang === "ar" ? "‹" : "›"}</i>}</A></h3>
               <p className="wx-s">{s}</p>
-              <ul>{g.map((y, j) => <li key={j}>{y}</li>)}</ul>
+              <ul>{g.map((y, j) => <li key={j}><A href={lk?.bullets[i]?.[j]} className="dx-li">{y}</A></li>)}</ul>
             </article>
           ))}
         </div>
@@ -325,13 +349,13 @@ export function DeptPage({ id, lang }: { id: string; lang: Lang }) {
       <section className="wx-sec wrap" aria-labelledby={`${h}-three`}>
         <h2 className="sx-h2" id={`${h}-three`} data-r>{x.threeK}</h2>
         <ul className="wx-three" data-r>
-          {x.three.map(([t, b], i) => <li key={i}><h3>{t}</h3><p>{b}</p></li>)}
+          {x.three.map(([t, b], i) => <li key={i}><A href={lk?.three[i]} className="dx-a"><h3>{t}</h3><p>{b}</p></A></li>)}
         </ul>
       </section>
 
       <section className="wx-sec wrap" aria-labelledby={`${h}-steps`}>
         <h2 className="sx-h2" id={`${h}-steps`} data-r>{x.stepsK}</h2>
-        <Steps steps={x.steps} gold />
+        <Steps steps={x.steps} gold hrefs={lk?.steps} />
         <p className="wx-end" data-r>
           <Go href={x.goHref} solid>{x.go}</Go>
           <Go href={x.go2Href}>{x.go2}</Go>
