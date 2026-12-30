@@ -2,6 +2,7 @@ import type React from 'react'
 import { breathe, type Copy, type Lang } from './content'
 import { Chapter, Lines } from './Kit'
 import DOORS from './data/doors.json'
+import { DEPTS } from './Depts'
 
 /**
  * The forest (khalid 2026-12-22 16:46Z): the home stays short and proves nothing, and the depth
@@ -115,6 +116,7 @@ export function forest(c: Copy, lang: Lang): Node[] {
     if (id === 'own') [...c.own.ventures, ...c.own.systems].forEach((b) => kid(b.id, b.x, b.line))
     if (id === 'partner') kid('digetpay', x.dpName, one(x.dpT, lang))
   })
+  DEPTS[lang].forEach((d, i) => out.push({ path: d.id, top: d.id, n: String(TOPS.length + i + 1).padStart(2, '0'), q: d.q, title: d.t.join(' ') }))
   return out
 }
 
@@ -126,6 +128,8 @@ const NEXT: Record<string, string[]> = {
   'who/founder': ['team', 'begin', 'partner'], 'begin/measures': ['price/trust', 'cases', 'price'],
   'price/questions': ['price/trust', 'begin/measures', 'cases'], 'price/trust': ['price/questions', 'cases', 'team'],
   'partner/digetpay': ['partner', 'own/sign', 'doors/retail'],
+  lab: ['knowledge', 'begin/measures', 'cases'], knowledge: ['lab', 'community', 'doors'],
+  talent: ['community', 'team', 'who'], community: ['talent', 'knowledge', 'partner'],
 }
 
 /** Where a page leads: only pages it is really tied to, then the nearest general ones. */

@@ -9,6 +9,7 @@ import { Steps } from './Parts'
 import { Chapter, Lines, Title } from './Kit'
 import { WhoPage } from './Who'
 import { Home } from './Home'
+import { DeptPage, DEPTS } from './Depts'
 import { ar as plural, CASE_IDS, childrenOf, forest, HUE, Leaf, MARK, Network, onwardOf, X, type Node } from './Forest'
 
 const readLang = (): Lang => {
@@ -99,8 +100,19 @@ function usePage(lang: Lang, view: string) {
 function Header({ c, lang, setLang, here }: { c: Copy; lang: Lang; setLang: (l: Lang) => void; here: string }) {
   const [open, setOpen] = useState(false)
   const links = lang === 'ar'
-    ? [['#/who', 'من نحن'], ['#/begin', 'كيف نعمل'], ['#/doors', 'القطاعات'], ['#/cases', 'أعمالنا'], ['#/partner', 'الشراكة']]
-    : [['#/who', 'About'], ['#/begin', 'How we work'], ['#/doors', 'Sectors'], ['#/cases', 'Work'], ['#/partner', 'Partners']]
+    ? [['#/who', 'من نحن'], ['#/begin', 'كيف نعمل'], ['#/doors', 'القطاعات'], ['#/cases', 'أعمالنا']]
+    : [['#/who', 'About'], ['#/begin', 'How we work'], ['#/doors', 'Sectors'], ['#/cases', 'Work']]
+  const depts: string[][] = [...DEPTS[lang].map((d) => [`#/${d.id}`, d.menu, d.t[1]]), ['#/partner', lang === 'ar' ? 'الشراكات' : 'Partnerships', lang === 'ar' ? 'من تعمل معه لتكبرا معا' : 'Who you work with to grow together']]
+  const [dd, setDd] = useState(false)
+  const ddRef = useRef<HTMLSpanElement>(null)
+  useEffect(() => { setDd(false) }, [here])
+  useEffect(() => {
+    if (!dd) return
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { setDd(false); ddRef.current?.querySelector('button')?.focus() } }
+    const c = (e: MouseEvent) => { if (!ddRef.current?.contains(e.target as Element)) setDd(false) }
+    addEventListener('keydown', k); addEventListener('click', c)
+    return () => { removeEventListener('keydown', k); removeEventListener('click', c) }
+  }, [dd])
   const top = here.split('/')[0]
   useEffect(() => { setOpen(false) }, [here])
   useEffect(() => {
@@ -123,6 +135,14 @@ function Header({ c, lang, setLang, here }: { c: Copy; lang: Lang; setLang: (l: 
       <nav className="jh-nav" aria-label={lang === 'ar' ? 'رئيسي' : 'Main'}>
         <span className="jh-links">
           {links.map(([h, t]) => <a key={h} href={h} aria-current={cur(h)}>{t}</a>)}
+          <span className="jh-dd" ref={ddRef}>
+            <button type="button" aria-expanded={dd} aria-controls="jh-dd" aria-current={depts.some(([h]) => cur(h)) ? 'page' : undefined} onClick={() => setDd(!dd)}>
+              {lang === 'ar' ? 'الأقسام' : 'Departments'}<i aria-hidden="true" />
+            </button>
+            <span className="jh-dd-p" id="jh-dd" hidden={!dd}>
+              {depts.map(([h, t, s]) => <a key={h} href={h} aria-current={cur(h)}><b>{t}</b><span>{s}</span></a>)}
+            </span>
+          </span>
         </span>
         <button type="button" className="jh-lang" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={c.meta.switchLabel}>{c.meta.switchTo}</button>
         <a className="jh-start" href="#start">{c.meta.start}</a>
@@ -136,7 +156,12 @@ function Header({ c, lang, setLang, here }: { c: Copy; lang: Lang; setLang: (l: 
           {links.map(([h, t]) => <li key={h}><a href={h} aria-current={cur(h)}>{t}</a></li>)}
           <li><a href="#/own">{lang === 'ar' ? 'أنظمتنا الجاهزة' : 'Ready systems'}</a></li>
           <li><a href="#/price">{lang === 'ar' ? 'كيف نتفق على القيمة' : 'How we agree on value'}</a></li>
+          <li><a href="#/team">{lang === 'ar' ? 'الفريق' : 'Team'}</a></li>
         </ul>
+        <div className="jh-sheet-d">
+          <p className="lab">{lang === 'ar' ? 'أقسام كُن' : 'KON departments'}</p>
+          <ul>{depts.map(([h, t]) => <li key={h}><a href={h} aria-current={cur(h)}>{t}</a></li>)}</ul>
+        </div>
         <a className="btn is-solid" href="#start" onClick={() => setOpen(false)}>{c.meta.start}</a>
       </div>
       <div className="jp" aria-hidden="true"><i /></div>
@@ -536,6 +561,8 @@ export default function Journey() {
   const page: Record<string, React.ReactNode> = {
     who: <WhoPage c={c} lang={lang} />, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
     cases: <Cases c={c} lang={lang} />, own: <Own c={c} />, team: <Team c={c} />, partner: <Partner c={c} lang={lang} />,
+    lab: <DeptPage id="lab" lang={lang} />, knowledge: <DeptPage id="knowledge" lang={lang} />,
+    talent: <DeptPage id="talent" lang={lang} />, community: <DeptPage id="community" lang={lang} />,
   }
   const sub = here.includes('/')
   const x = X(lang)
