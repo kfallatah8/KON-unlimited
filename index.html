@@ -139,6 +139,7 @@ details.val summary::-webkit-details-marker{display:none}
 .sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;margin:10px 0}
 .sm div{border:1px solid var(--line);padding:8px 10px;font-size:12.5px;color:var(--mute);line-height:1.5}
 .sm b{display:block;font-size:17px;color:var(--ink);font-weight:700}
+.bar{height:6px;background:var(--line);margin:10px 0 2px}.bar i{display:block;height:100%;background:#b4532a}
 </style>
 </head>
 <body>
@@ -164,19 +165,23 @@ details.val summary::-webkit-details-marker{display:none}
 
 <section id="spend">
  <h2>ينفقون كثيرا ويصلون قليلا</h2>
- <p class="lede">كل القطاعات بلا استثناء · رتبنا أكبر المعلنين من الأقل جمهورا مقابل حجم إعلاناتهم إلى الأكثر · في الأعلى من يدفع على عدد كبير من الإعلانات ولا يملك جمهورا يتلقاها · قراءة 29 ديسمبر 2026</p>
+ <p class="lede">كل القطاعات بلا استثناء · رتبنا أكبر المعلنين حسب إعلاناتهم الحية التي تضع عليها ميتا علامة «عدد مرات ظهور منخفض» · عددها ونسبتها معا · في الأعلى من يدفع على أكبر عدد من الإعلانات التي لا يراها أحد تقريبا · قراءة 30 ديسمبر 2026</p>
  <div class="facts" id="sIns"></div>
  <div class="chips" id="sChips"></div>
  <div class="note" id="scount"></div>
  <div class="nl" id="sList"></div>
  <button class="morebtn" id="sMore" type="button">اعرض المزيد</button>
  <div class="two">
-  <div><h3>إنفاق كبير وجمهور غير ظاهر</h3><div class="ccs" id="sUnk"></div><p class="note">صفحات لا تظهر عدد متابعيها في مكتبة ميتا · غالبا صفحة إعلانية بلا جمهور أو حساب انستقرام فقط · نتحقق منها يدويا قبل الحديث</p></div>
   <div><h3>كيف يقرأ</h3><ul class="gapl">
-   <li>حاد أقل من 10 متابعين لكل إعلان حي · واضح 10 إلى 49 · متوسط 50 إلى 199</li>
-   <li>الإنفاق تقدير كُن من عدد الإعلانات الحية وليس رقما من ميتا</li>
-   <li>الجمهور هو متابعو صفحة فيسبوك التي تظهر بها الإعلانات · بعض العلامات جمهورها الأكبر على انستقرام فنتحقق قبل الحديث</li>
-   <li>قرأنا اليوم 848 معلنا · والباقي من قراءة 26 ديسمبر لأن ميتا أوقفت القراءة مؤقتا</li>
+   <li>الترتيب يجمع عدد الإعلانات المنخفضة ونسبتها من كل إعلاناته · فلا يتقدم معلن صغير بنسبة عالية على معلن يهدر مئات الإعلانات</li>
+   <li>حاد نصف الإعلانات الحية أو أكثر تحمل العلامة · واضح ربعها أو أكثر · متوسط عشرها أو أكثر</li>
+   <li>العلامة والمدى من مكتبة إعلانات ميتا مباشرة لكل إعلان · افتح «كل إعلاناته» وانزل إلى آخر القائمة لتراها</li>
+   <li>الإعلان الذي أطلق قبل يوم أو يومين قد يحمل العلامة لأنه جديد · لذلك نعرض كم منها يعمل منذ أكثر من أسبوع</li>
+   <li>الإنفاق تقدير كُن من عدد الإعلانات الحية وليس رقما من ميتا · ميتا لا تنشر الإنفاق للإعلانات التجارية في السعودية</li>
+  </ul></div>
+  <div><h3>لماذا يهمنا</h3><ul class="gapl">
+   <li>المعلن الذي يدفع على إعلانات لا تصل يعرف أن شيئا لا يعمل · لكنه لا يرى أين بالضبط</li>
+   <li>العلامة دليل من ميتا نفسها وليس رأيا منا · فيبدأ الحديث من حقيقة يراها بعينه</li>
   </ul></div>
  </div>
 </section>
@@ -324,7 +329,7 @@ details.val summary::-webkit-details-marker{display:none}
 <script src="values.js"></script>
 <script src="ads.js"></script>
 <script src="need.js"></script>
-<script src="spend.js"></script>
+<script src="low.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -540,37 +545,40 @@ ndraw();
 })();
 document.getElementById('ndate')&&(document.getElementById('ndate').textContent=window.NDATE||'');
 
-// ===== big spend low reach =====
+// ===== big spend, Meta low impression label =====
 (function(){
-const SPX={};(window.SP||[]).forEach((x,i)=>SPX[x[0]]=[x,i]);
-const SR=R.filter(r=>SPX[r.b]).map(r=>{const [x,i]=SPX[r.b];return {r,i,c:x[1],lk:x[2],old:x[3],src:x[4],pk:x[2]/x[1]}}).sort((a,b)=>a.i-b.i);
+const LX={};(window.LW||[]).forEach((x,i)=>LX[x[0]]=[x,i]);
+const SR=R.filter(r=>LX[r.b]).map(r=>{const [x,i]=LX[r.b];const lo=x[2]+x[3];return {r,i,n:x[1],a:x[2],m:x[3],lo,o:x[4],old:x[5],sh:lo/x[1]}}).sort((p,q)=>p.i-q.i);
 const sband=a=>a>=600?'3 مليون+':a>=200?'1 إلى 3 مليون':a>=50?'250 ألف إلى مليون':a>=10?'50 إلى 250 ألف':'أقل من 50 ألف';
-const lv=k=>k<10?['حاد','t1']:k<50?['واضح','t2']:k<200?['متوسط','t3']:['خفيف','t4'];
-const read=n=>{const k=Math.max(1,Math.round(n.pk));
- const a=n.old>=120?`يدفع منذ ${fmt(n.old)} يوما على الأقل · وما زال جمهور صفحته ${fmt(n.lk)} متابع فقط · الإنفاق الطويل لم يتحول إلى رصيد يملكه`:`يشغل ${fmt(n.c)} إعلانا حيا في وقت واحد مقابل ${fmt(n.lk)} متابع · ${n.pk<1.5?'أي أقل من متابعين اثنين لكل إعلان':'أي '+fmt(k)+' متابع تقريبا لكل إعلان'}`;
- return [a,'كل ظهور يشتريه يصل إلى غريب لا يعرفه · فتبقى تكلفة الوصول عالية ولا تنخفض مع الوقت · غالبا علامة على أن الإعلان يبيع مرة ولا يبني علاقة','مقارنة بين حجم إعلاناتهم وحجم جمهورهم أمام منافسين في قطاعهم · مع خطة تحول كل إعلان إلى متابع وعميل يعود','تنخفض تكلفة العميل شهرا بعد شهر لأن الجمهور الدافئ يكبر بدل أن يبدأ كل إعلان من الصفر','يرى العميل علامة يعرفها ويثق بها بدل إعلان غريب يتكرر أمامه']};
+const pc=v=>Math.round(v*100);
+const lv=s=>s>=.5?['حاد','t1']:s>=.25?['واضح','t2']:s>=.1?['متوسط','t3']:['خفيف','t4'];
+const read=n=>{const p=pc(n.sh);
+ const a=n.lo?`ميتا تضع علامة «عدد مرات ظهور منخفض» على ${fmt(n.lo)} من إعلاناته الحية ${fmt(n.n)} · أي ${p}٪${n.a?` · منها ${fmt(n.a)} لم تظهر لأكثر من 100 شخص`:''}${n.lo>=10&&n.o<n.lo*.3?` · ومعظمها أطلق خلال الأسبوع الأخير · أي أنه يبدل إعلاناته بسرعة قبل أن تأخذ فرصتها`:n.o?` · و${fmt(n.o)} منها تعمل منذ أكثر من أسبوع وليست جديدة`:''}`:`لا يحمل أي من إعلاناته الحية ${fmt(n.n)} علامة الظهور المنخفض`;
+ const b=n.sh>=.5?'نصف ما يطلقه أو أكثر لا يصل إلى أحد تقريبا · غالبا يطلق نسخا كثيرة على أمل أن تنجح إحداها · والخوارزمية تختار إعلانا أو اثنين وتترك الباقي · كثرة الإعلانات هنا علامة قلق أكثر منها قوة':n.sh>=.25?'ربع إعلاناته أو أكثر لا تجد جمهورا · الميزانية موزعة على نسخ متشابهة تتنافس فيما بينها · فيدفع ثمن التجربة دون أن يرى نتيجتها':n.sh>=.1?'جزء من إعلاناته يعمل في الظل · لا يضر كثيرا اليوم لكنه يشتت الرسالة ويخفي ما ينجح فعلا':'إعلاناته تصل في معظمها · الفرصة هنا في رفع جودة ما يصل لا في إنقاذ ما لا يصل';
+ const c=n.lo?'قائمة بإعلاناتهم التي تحمل علامة الظهور المنخفض من مكتبة ميتا نفسها · وأيها يدمج وأيها يوقف وأين تذهب ميزانيتها':'مقارنة إعلاناتهم الأقوى بمنافسيهم وما الذي يجعلها تصل';
+ return [a,b,c,'تتوقف نسخ لا يراها أحد · وتتركز الميزانية على الإعلان الذي يعمل · فيرى الفريق بوضوح ما يبيع','يرى العميل رسالة واحدة واضحة تتكرر أمامه حتى يثق بها · بدل عشرات النسخ المتفرقة التي لا تصله']};
 let ssec='all',sshow=60;
 $('#sChips').innerHTML=nsecs.map(([k,t])=>`<button class="chip${k==='all'?' on':''}" data-s="${k}">${t}</button>`).join('');
 const sIn=n=>ssec==='all'||(ssec==='fin'?FINS.includes(n.r.s):ssec==='oth'?!['Real estate','Clinics & aesthetics'].includes(n.r.s)&&!FINS.includes(n.r.s):n.r.s===ssec);
-function sdraw(){const L=SR.filter(sIn);const t=[0,0];L.forEach(n=>{if(n.pk<10)t[0]++;else if(n.pk<50)t[1]++});
- $('#scount').textContent=`${fmt(L.length)} معلن له 20 إعلانا حيا أو أكثر · فجوة حادة ${fmt(t[0])} · واضحة ${fmt(t[1])} · نعرض أعلى ${fmt(Math.min(sshow,L.length))}`;
- $('#sList').innerHTML=L.slice(0,sshow).map((n,i)=>{const r=n.r;const [tw,tc]=lv(n.pk);const p=read(n);const c0=CT[r.b]||{};const f1=v=>v?String(v).split(',')[0]:'';const ct={w:c0.w,tel:f1(c0.tel),wa:f1(c0.wa),em:f1(c0.em)};
+function sdraw(){const L=SR.filter(sIn);const t=[0,0];L.forEach(n=>{if(n.sh>=.5)t[0]++;else if(n.sh>=.25)t[1]++});
+ $('#scount').textContent=`${fmt(L.length)} معلن له 20 إعلانا حيا أو أكثر · نصف إعلاناته أو أكثر منخفضة الظهور ${fmt(t[0])} · بين الربع والنصف ${fmt(t[1])} · نعرض أعلى ${fmt(Math.min(sshow,L.length))}`;
+ $('#sList').innerHTML=L.slice(0,sshow).map((n,i)=>{const r=n.r;const [tw,tc]=lv(n.sh);const p=read(n);const c0=CT[r.b]||{};const f1=v=>v?String(v).split(',')[0]:'';const ct={w:c0.w,tel:f1(c0.tel),wa:f1(c0.wa),em:f1(c0.em)};
   return `<article class="nd"><div class="nh"><span class="nr">${i+1}</span><div class="nn"><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}${ct.w?` · ${esc(ct.w)}`:''}</div></div><span class="ns ${tc}">${tw}</span></div>
-  <div class="sm"><div><b>${fmt(n.c)}</b>إعلان حي ${n.src?'اليوم':'في 26 ديسمبر'}</div><div><b>${fmt(n.lk)}</b>متابع لصفحته</div><div><b>${n.pk<1?'أقل من 1':fmt(Math.round(n.pk))}</b>متابع لكل إعلان</div><div><b>${n.old?fmt(n.old):'غير ظاهر'}</b>${n.old?'يوما عمر أقدم إعلان حي':'عمر أقدم إعلان'}</div><div><b>${sband(n.c)}</b>ريال شهريا · تقدير كُن</div></div>
+  <div class="bar" aria-hidden="true"><i style="width:${Math.max(2,pc(n.sh))}%"></i></div>
+  <div class="sm"><div><b>${fmt(n.n)}</b>إعلان حي اليوم</div><div><b>${fmt(n.lo)}</b>بعلامة ظهور منخفض</div><div><b>${pc(n.sh)}٪</b>من إعلاناته الحية</div><div><b>${fmt(n.a)}</b>ظهرت لأقل من 100 شخص</div><div><b>${sband(n.n)}</b>ريال شهريا · تقدير كُن</div></div>
   <div class="nb"><p><b>ما نراه</b>${p[0]}</p><p><b>القراءة النفسية</b>${p[1]}</p><p><b>أول ما نريه لهم</b>${p[2]}</p><p><b>القيمة لهم</b>${p[3]}</p><p><b>القيمة لعملائهم</b>${p[4]}</p></div>
-  <div class="ccs">${chip(libUrl(r.pid),'كل إعلاناته','ad')}${ct.w?chip('https://'+ct.w,ct.w):''}${ct.tel?chip('tel:'+ct.tel,ct.tel,'p'):''}${ct.wa?chip('https://wa.me/'+ct.wa,'واتساب '+ct.wa,'p'):''}${ct.em?chip('mailto:'+ct.em,ct.em,'p'):''}${!(ct.tel||ct.wa||ct.em)?'<span class="note">التواصل لم نحصل</span>':''}</div></article>`}).join('');
+  <div class="ccs">${chip(libUrl(r.pid),'كل إعلاناته في مكتبة ميتا','ad')}${ct.w?chip('https://'+ct.w,ct.w):''}${ct.tel?chip('tel:'+ct.tel,ct.tel,'p'):''}${ct.wa?chip('https://wa.me/'+ct.wa,'واتساب '+ct.wa,'p'):''}${ct.em?chip('mailto:'+ct.em,ct.em,'p'):''}${!(ct.tel||ct.wa||ct.em)?'<span class="note">التواصل لم نحصل</span>':''}</div></article>`}).join('');
  $('#sMore').hidden=sshow>=L.length}
 $('#sChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;ssec=b.dataset.s;sshow=60;$('#sChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));sdraw()});
 $('#sMore').addEventListener('click',()=>{sshow+=60;sdraw()});
-const N=window.SPN||[0,0,0];const A20=SR.length;const z=SR.filter(n=>n.pk<10).length;const o120=SR.filter(n=>n.pk<50&&n.old>=120).length;
-const big=SR.filter(n=>n.c>=100&&n.pk<50).length;
+const N=window.LWN||[0,0,0,0];
+const h=SR.filter(n=>n.sh>=.5).length, q=SR.filter(n=>n.sh>=.25).length, big=SR.filter(n=>n.n>=100&&n.sh>=.25).length, old=SR.reduce((s,n)=>s+n.o,0);
 $('#sIns').innerHTML=[
- `<b>كم ينفقون وكم يصلون</b> ميتا لا تنشر الإنفاق ولا مرات الظهور للإعلانات التجارية في السعودية · تنشرها فقط لإعلانات أوروبا والإعلانات السياسية · لذلك قسنا ما يظهر فعلا وهو عدد الإعلانات الحية التي يدفع عليها المعلن الآن وعمرها · مقابل حجم الجمهور الذي بناه`,
- `<b>فجوة حادة</b> ${fmt(z)} معلن يشغل 20 إعلانا حيا أو أكثر ولديه أقل من 10 متابعين لكل إعلان · كل ظهور تقريبا يصل إلى غريب`,
- `<b>ينفقون طويلا بلا رصيد</b> ${fmt(o120)} معلن يدفع على إعلان حي منذ 120 يوما أو أكثر وجمهوره أقل من 50 متابعا لكل إعلان`,
- `<b>الكبار ليسوا بعيدين</b> ${fmt(big)} معلن يشغل 100 إعلان حي أو أكثر وجمهوره أقل من 50 متابعا لكل إعلان`
+ `<b>العلامة من ميتا نفسها</b> تضع مكتبة إعلانات ميتا علامة «عدد مرات ظهور منخفض» على الإعلان الذي لم يصل إلا إلى عدد قليل من الناس منذ إطلاقه · وتكتب بجانبه المدى أقل من 100 أو 100 إلى 999 · قرأنا كل إعلان حي لـ ${fmt(N[0])} معلنا كبيرا واحدا واحدا`,
+ `<b>الحجم</b> ${fmt(N[2])} إعلانا من أصل ${fmt(N[1])} إعلان حي تحمل العلامة · و${fmt(N[3])} معلنا لديهم إعلان واحد على الأقل لا يصل`,
+ `<b>نصف إعلاناتهم لا تصل</b> ${fmt(h)} معلنا كبيرا نصف إعلاناتهم الحية أو أكثر تحمل العلامة · و${fmt(q)} ربعها أو أكثر`,
+ `<b>ليست إعلانات جديدة فقط</b> ${fmt(old)} من الإعلانات المنخفضة تعمل منذ أكثر من أسبوع · أي أنها أخذت وقتها ولم تصل · و${fmt(big)} معلنا يشغل 100 إعلان أو أكثر وربعها منخفض الظهور`
 ].map(x=>`<p>${x}</p>`).join('');
-$('#sUnk').innerHTML=(window.SPU||[]).map(([b,c])=>{const r=R.find(x=>x.b===b);return r?chip(libUrl(r.pid),`${r.n} · ${fmt(c)} إعلان`,'ad'):''}).join('');
 sdraw();
 })();
 
