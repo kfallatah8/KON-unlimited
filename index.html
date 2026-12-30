@@ -226,13 +226,42 @@ td .bar{width:90px;height:4px;margin:8px 0 0}td .bar i{background:var(--teal)}
 @media(min-width:820px){header h1{max-width:19ch}}
 .gc .ccs{gap:8px}.gc .cc{min-height:42px;font-size:14.5px;padding:8px 14px}.gc .cc.ad+.cc.ad{background:transparent;color:var(--ink);border-color:var(--line2);font-weight:500}
 
-.nwt{color:var(--gold);font-weight:600}</style>
+.nwt{color:var(--gold);font-weight:600}
+/* v10 · hero field + depth */
+body{background:radial-gradient(1100px 620px at 12% -8%,rgba(116,186,173,.13),transparent 62%),radial-gradient(900px 520px at 100% 0,rgba(198,167,105,.06),transparent 60%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header.top,nav.tabs,main,footer{position:relative;z-index:1}
+.brandrow{padding-bottom:18px;border-bottom:1px solid rgba(198,167,105,.28)}
+.hero{display:grid;gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(30px,6vw,60px)}
+.hero h1{margin-top:0}
+@media(min-width:980px){.hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
+.field{margin:0;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(242,236,221,.035),rgba(242,236,221,.01))}
+.field .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:5px;direction:rtl}
+.field .fg i{display:block;aspect-ratio:1;border-radius:3px;background:rgba(185,198,188,.16)}
+.field .fg i.a{background:rgba(116,186,173,.62)}
+.field .fg i.g{background:var(--gold);box-shadow:0 0 10px rgba(198,167,105,.45)}
+@media(max-width:600px){.field .fg{grid-template-columns:repeat(auto-fill,minmax(8px,1fr));gap:4px}.field .fg i{border-radius:2px}}
+.field .fg i:hover{outline:1px solid var(--ink);outline-offset:1px}
+.field figcaption{margin-top:18px;font-size:15px;line-height:1.85;color:var(--ink2)}
+.field .lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14.5px;color:var(--mute)}
+.field .lg span{display:inline-flex;align-items:center;gap:8px}
+.field .lg span::before{content:"";width:11px;height:11px;border-radius:3px;background:rgba(185,198,188,.16)}
+.field .lg span.a::before{background:rgba(116,186,173,.62)}
+.field .lg span.g::before{background:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.field .fg i{animation:fin .7s both}@keyframes fin{from{opacity:0;transform:scale(.4)}}}
+.nd .nr{font-family:var(--fh);font-size:22px;color:var(--gold);min-width:1.6em}
+.nd:has(.ns.t1){border-color:rgba(198,167,105,.32)}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
  <div class="brandrow"><span class="wm">كُن</span><span class="meta">خريطة المعلنين · ملف داخلي · 30 ديسمبر 2026</span></div>
+ <div class="hero"><div>
  <h1>من يدفع على الإعلان في السعودية <em>ومن يدفع ولا يصل</em></h1>
  <p class="lead">قرأنا كل إعلان حي لكل معلن على ميتا واحدا واحدا · ورتبنا من تضع ميتا نفسها على إعلاناته علامة الظهور المنخفض منذ أشهر · ولكل شركة ما تكسبه هي وما يكسبه عملاؤها وطريق التواصل المؤكد معها</p>
+ </div>
+ <figure class="field" id="hField" aria-label="كل مربع معلن لديه إعلان بعلامة الظهور المنخفض"><div class="fg" id="hGrid"></div><figcaption id="hCap"></figcaption><div class="lg"><span class="g">إعلان لا يصل يعمل 90 يوما أو أكثر</span><span class="a">30 يوما أو أكثر</span><span>أحدث من ذلك</span></div></figure>
+ </div>
  <div class="kpis" id="kpis"></div>
  <a class="cta" href="#spend">ابدأ بمن يدفع ولا يصل</a>
 </div></header>
@@ -766,6 +795,13 @@ const M=[
  `<b>لم نتواصل</b> مع أي معلن ولم نرسل شيئا`
 ];
 $('#method').innerHTML=M.map(f=>`<p>${f}</p>`).join('');
+})();
+
+(function(){const L=window.LW||[];const g=document.getElementById('hGrid');if(!g||!L.length)return;
+const NM={};(window.A||[]).forEach(r=>NM[r[8]]=r[0]);(window.LWA||[]).forEach(x=>NM[x[0]]=x[1]);
+const K=x=>x[6]>0?0:x[5]>0?1:2;const M=L.map((x,i)=>[x,i]).sort((p,q)=>K(p[0])-K(q[0])||p[1]-q[1]).map(p=>p[0]);let h='';M.forEach((x,i)=>{const c=x[6]>0?'g':x[5]>0?'a':'';h+=`<i class="${c}" style="animation-delay:${Math.min(i,500)*3}ms" title="${(NM[x[0]]||'').replace(/"/g,'')} · ${x[2]+x[3]} من ${x[1]}"></i>`});g.innerHTML=h;
+const n90=L.filter(x=>x[6]>0).length,n30=L.filter(x=>x[5]>0).length;const f=v=>v.toLocaleString('en-US');
+document.getElementById('hCap').innerHTML=`كل مربع معلن واحد من <b>${f(L.length)}</b> معلنا تضع ميتا على إعلاناتهم علامة الظهور المنخفض · <b style="color:var(--gold)">${f(n90)}</b> منهم تركوا إعلانا لا يصل يعمل ثلاثة أشهر أو أكثر · مرتبون من الأشد`;
 })();
 </script>
 </body>
