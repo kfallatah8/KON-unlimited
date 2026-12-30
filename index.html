@@ -175,7 +175,7 @@ async function rpc(fn,body){
  if(S.demo) return fn==='hub_pull'?{now:new Date().toISOString(),docs:[]}:{now:new Date().toISOString()};
  const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok){const t=await r.text();const e=new Error(t);e.status=r.status;throw e}
- return r.json();
+ const j=await r.json();if(j&&j.error){const e=new Error(j.error);e.status=401;throw e}return j;
 }
 let flushing=false;
 async function flush(){
