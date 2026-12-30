@@ -234,3 +234,31 @@ a.gr:hover{background:rgba(198,167,105,.07)}
 .hx .stats a:hover b{color:var(--ink)}
 @media(max-width:640px){.hx .stats{gap:var(--s4);flex-wrap:wrap}}
 .hx .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+/* talk: insight + votes + viewpoints (2026-12-31) */
+.insight{border-inline-start:3px solid var(--copper);padding-inline-start:var(--s4)}
+.insight .ins-k{color:var(--copper);font-size:var(--t-s);margin:0 0 var(--s3)}
+.insight ol{margin:0;padding-inline-start:1.4em;display:grid;gap:var(--s3)}
+.insight li{font-size:var(--t-1);line-height:1.8}
+.talk,.dpoll{margin:var(--s6) 0;padding:var(--s5) var(--s4);border:1px solid rgba(3,25,28,.18);border-radius:2px;background:rgba(3,25,28,.035)}
+.talk .tk,.dpoll .tk{font-size:var(--t-s);letter-spacing:.04em;color:var(--copper);margin:0 0 var(--s2)}
+.talk .tq,.dpoll .tq{font-size:var(--t-2);line-height:1.5;margin:0 0 var(--s4)}
+.vote{display:grid;gap:var(--s2)}
+.vo{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t p" "b b";gap:6px var(--s3);text-align:start;font:inherit;font-size:var(--t-1);color:inherit;background:transparent;border:1px solid rgba(3,25,28,.25);padding:var(--s3) var(--s4);min-height:48px;cursor:pointer;border-radius:2px;transition:border-color .2s,background .2s}
+.vo:hover:not(:disabled){border-color:var(--copper);background:rgba(168,81,43,.06)}
+.vo .vt{grid-area:t}.vo .vp{grid-area:p;font-weight:600;color:var(--copper)}
+.vo .vb{grid-area:b;height:4px;background:rgba(3,25,28,.08);display:none}.vo .vb i{display:block;height:100%;width:0;background:var(--copper);transition:width .6s ease}
+.vo.done .vb{display:block}.vo.done{cursor:default}.vo.mine{border-color:var(--copper)}
+.vo.mine .vt::after{content:" · صوتك";color:var(--copper);font-size:var(--t-s)}
+.vn{font-size:var(--t-s);opacity:.75;margin:var(--s3) 0 0}
+.views{margin-top:var(--s5);border-top:1px solid rgba(3,25,28,.15);padding-top:var(--s4)}
+.views h3{font-size:var(--t-1);margin:0 0 var(--s3)}
+.vf label{display:block;font-size:var(--t-s);margin-bottom:var(--s2)}
+.vf textarea,.vf input{width:100%;font:inherit;font-size:1rem;line-height:1.7;padding:var(--s3);border:1px solid rgba(3,25,28,.25);background:#fffdf7;color:inherit;border-radius:2px;box-sizing:border-box}
+.vf-r{display:flex;gap:var(--s2);margin-top:var(--s2);flex-wrap:wrap}.vf-r input{flex:1 1 12rem}
+.vf button{font:inherit;font-weight:600;padding:0 var(--s4);min-height:48px;background:#03191c;color:#f3ecdc;border:0;border-radius:2px;cursor:pointer}
+.vf-m{font-size:var(--t-s);min-height:1.4em;margin:var(--s2) 0 0;color:var(--copper)}
+.vl{list-style:none;padding:0;margin:var(--s4) 0 0;display:grid;gap:var(--s3)}
+.vl li{border-inline-start:2px solid rgba(3,25,28,.2);padding:var(--s2) var(--s3)}
+.vl li p{margin:0;font-size:var(--t-1);line-height:1.8}.vl li small{display:block;opacity:.7;margin-top:4px;font-size:var(--t-s)}
+.vl .empty{border:0;opacity:.7;padding:0}
+.streak{font-size:var(--t-s);color:var(--copper);margin:var(--s3) 0 0}
