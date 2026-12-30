@@ -218,7 +218,7 @@ export function Leaf({ path, c, lang, founder }: { path: string; c: Copy; lang: 
       <Chapter n={n} id="leaf" q={d.n} title={r.t} lede={r.lede}>
         <div className="door">
           <section className="door-gains" aria-label={x.gainsK} data-r>
-            <p className="lab">{x.gainsK}</p>
+            <h2 className="sx-h2 is-s">{x.gainsK}</h2>
             <ul>{r.gains.map(([t, b], i) => <li key={i}><h3>{t}</h3><p>{b}</p></li>)}</ul>
           </section>
           <figure className="door-mind" data-r>
@@ -226,7 +226,7 @@ export function Leaf({ path, c, lang, founder }: { path: string; c: Copy; lang: 
             <blockquote><b>{r.mind[0]}</b><span>{r.mind[1]}</span></blockquote>
           </figure>
           <section className="door-after" aria-label={x.afterK} data-r>
-            <p className="lab">{x.afterK}</p>
+            <h2 className="sx-h2 is-s">{x.afterK}</h2>
             <ul>{r.after.map((a, i) => <li key={i}>{a}</li>)}</ul>
           </section>
           {lead && <Facts rows={[{ k: x.teamK, b: <><b>{lead.name}</b><span>{lead.b}</span></> }]} />}

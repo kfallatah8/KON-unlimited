@@ -103,14 +103,14 @@ export function WhoPage({ c, lang }: { c: Copy; lang: Lang }) {
       </section>
 
       <section className="wx-sec wrap" aria-labelledby="wx-for">
-        <h2 className="wx-k" id="wx-for" data-r>{x.forK}</h2>
+        <h2 className="sx-h2" id="wx-for" data-r>{x.forK}</h2>
         <ul className="wx-three" data-r>
           {x.for.map(([t, b], i) => <li key={i}><h3>{t}</h3><p>{b}</p></li>)}
         </ul>
       </section>
 
       <section className="wx-sec wrap" aria-labelledby="wx-do">
-        <h2 className="wx-k" id="wx-do" data-r>{x.doK}</h2>
+        <h2 className="sx-h2" id="wx-do" data-r>{x.doK}</h2>
         <div className="wx-do">
           {x.do.map(([t, s, g], i) => (
             <article key={i} data-r>
@@ -124,7 +124,7 @@ export function WhoPage({ c, lang }: { c: Copy; lang: Lang }) {
 
       <section className="wx-sec wx-plug" aria-labelledby="wx-plug">
         <div className="wrap">
-          <h2 className="wx-k" id="wx-plug" data-r>{x.plugK}</h2>
+          <h2 className="sx-h2" id="wx-plug" data-r>{x.plugK}</h2>
           <p className="wx-eq" data-r>
             {x.plug.map((p, i) => <span key={i}>{p}{i < x.plug.length - 1 && <i aria-hidden="true">+</i>}</span>)}
             <span className="is-v"><i aria-hidden="true">=</i>{x.plugEq}</span>
@@ -134,7 +134,7 @@ export function WhoPage({ c, lang }: { c: Copy; lang: Lang }) {
       </section>
 
       <section className="wx-sec wrap" aria-labelledby="wx-how">
-        <h2 className="wx-k" id="wx-how" data-r>{x.howK}</h2>
+        <h2 className="sx-h2" id="wx-how" data-r>{x.howK}</h2>
         <ol className="wx-how" data-r>
           {c.who.rows.map((r, i) => <li key={i}><h3>{r.k}</h3><p><Lines t={r.b} /></p></li>)}
         </ol>
@@ -143,7 +143,7 @@ export function WhoPage({ c, lang }: { c: Copy; lang: Lang }) {
 
       <section className="wx-sec wrap" aria-labelledby="wx-team">
         <header className="wx-head" data-r>
-          <h2 className="wx-k" id="wx-team">{x.teamK}</h2>
+          <h2 className="sx-h2" id="wx-team">{x.teamK}</h2>
           <p className="wx-p">{x.teamB}</p>
         </header>
         <ul className="wx-team" data-r>

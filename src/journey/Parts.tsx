@@ -108,3 +108,23 @@ export function Index({ items, label, current }: { items: { id: string; n: strin
     </nav>
   )
 }
+
+/**
+ * Round 4 (2026-12-30): every step on the page at once, in order, on one line of time.
+ * Replaces the one-at-a-time carousel on «كيف نعمل» and «القيمة», where four of five steps were
+ * hidden behind tabs and the panel sat mostly empty.
+ */
+export function Steps({ steps, last, gold }: { steps: { k: string; b: string }[]; last?: React.ReactNode; gold?: boolean }) {
+  return (
+    <ol className={`stx${gold ? ' is-gold' : ''}`} style={{ ['--cols' as string]: steps.length }} data-r>
+      {steps.map((s, i) => (
+        <li key={i}>
+          <i aria-hidden="true" />
+          <h3>{s.k}</h3>
+          <p>{s.b.split('\n').map((l, j) => <span className="l" key={j}>{l}</span>)}</p>
+          {i === steps.length - 1 && last}
+        </li>
+      ))}
+    </ol>
+  )
+}
