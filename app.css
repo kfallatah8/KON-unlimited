@@ -250,3 +250,27 @@ p.lead{color:var(--tx2);font-size:16.5px;line-height:1.85}
 .meter{background:rgb(238 247 243 / .08)}.meter i{background:linear-gradient(90deg,var(--sand),var(--sand2))}
 .calc input[type=range]{accent-color:var(--sand)}
 .maplibregl-ctrl-attrib{background:rgb(2 26 29 / .6)!important}
+/* actions, search, shortlist, compare */
+.acts{display:flex;gap:8px;margin:4px 0 2px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);font-size:15px;color:var(--tx)}
+.act svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.act.on{background:rgb(220 198 148 / .16);border-color:var(--gedge);color:var(--sand2)}
+.act.on svg{fill:var(--sand)}
+.act:active{transform:scale(.97)}
+.find{display:flex;align-items:center;gap:10px;margin-top:18px;background:rgb(2 16 18 / .45);border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:52px}
+.find svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--tx3);stroke-width:2;stroke-linecap:round}
+.find input{flex:1;background:none;border:0;font-size:16px;min-height:50px;outline:0}
+.find input::placeholder{color:var(--tx3)}
+.find:focus-within{border-color:var(--gedge)}
+.box.mine{display:flex;align-items:center;gap:10px;padding:14px 18px;margin-top:12px;border-color:var(--gedge)}
+.box.mine b{font-family:var(--fn);font-weight:400;font-size:24px;color:var(--sand2);line-height:1}
+.cmp{display:grid;grid-template-columns:minmax(92px,1fr) repeat(var(--n),minmax(0,1.2fr));margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgb(2 16 18 / .4)}
+.cmp>div,.cmp>a{padding:12px 12px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.cmp .ch{border-top:0;font-family:var(--fd);font-weight:600;font-size:16px;color:var(--tx);background:rgb(238 247 243 / .04)}
+.cmp a.ch{text-decoration:underline;text-decoration-color:var(--gedge);text-underline-offset:5px}
+.cmp .ck{color:var(--tx3);font-size:14px}
+.cmp .cv{color:var(--tx2)}
+.cmp .cv.win{color:var(--sand2);font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.me{width:18px;height:18px;border-radius:50%;background:#4fb3ff;border:3px solid #fff;box-shadow:0 0 0 8px rgb(79 179 255 / .25)}
+.btn:disabled{opacity:.6}

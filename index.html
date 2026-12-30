@@ -9,9 +9,12 @@
 <meta name="description" content="قطع تجارية متاحة في مخطط الياقوت شمال جدة مع ملف استثماري لكل قطعة ومزاد إلكتروني">
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
 <link rel="preload" href="fonts/naskh-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-00b30d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="data/yaqout.json?v=4" as="fetch" crossorigin>
+<link rel="preload" href="data/yaqout.json?v=5" as="fetch" crossorigin>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تقصي">
+<meta property="og:title" content="11 قطعة تجارية متاحة في مخطط الياقوت · تقصي × كُن"><meta property="og:description" content="كل قطعة على الأرض الحقيقية مع ملف استثماري ومزاد علني إلكتروني"><meta property="og:image" content="https://kon-atlas-git-taqassi-yaqout-kfallatah8-1637s-projects.vercel.app/og/home.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://eu-assets.i.posthog.com" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <div id="map" aria-label="خريطة المخطط على صورة القمر الصناعي"></div>
@@ -31,6 +34,7 @@
 <div class="mapctl" aria-label="أدوات الخريطة">
   <button type="button" id="cFit" title="المخطط كاملا" aria-label="المخطط كاملا"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button type="button" id="cNorth" title="الشمال للأعلى" aria-label="الشمال للأعلى"><svg viewBox="0 0 24 24"><path d="M12 3l5 14-5-3-5 3z"/></svg><i>ش</i></button>
+  <button type="button" id="cMe" title="موقعي الآن" aria-label="موقعي الآن"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg></button>
   <button type="button" id="cTilt" title="منظور مائل" aria-label="منظور مائل"><svg viewBox="0 0 24 24"><path d="M3 17l9 4 9-4M3 12l9 4 9-4M12 3 3 7l9 4 9-4z"/></svg></button>
 </div>
 
@@ -45,7 +49,12 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias set_config reset setPersonProperties group getFeatureFlag isFeatureEnabled onFeatureFlags opt_out_capturing opt_in_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_mLXSGo6Cr8nB29UwLJMzAxwjAzEXioSGhHivMemqtPqu',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',person_profiles:'always',capture_pageview:true,capture_pageleave:true,autocapture:true,session_recording:{maskAllInputs:true}});
+posthog.register({site:'taqassi-yaqout',client:'northjeddah'});
+</script>
 <script defer src="vendor/maplibre-gl.js"></script>
-<script defer src="app.js?v=4"></script>
+<script defer src="app.js?v=5"></script>
 </body>
 </html>

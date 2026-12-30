@@ -10,6 +10,18 @@ const Q = new URLSearchParams(location.search);
 const WA = (Q.get('wa') || '').replace(/\D/g, '');
 const IS_PHONE = () => innerWidth < 900;
 const BEARING = 52; // plan grid: commercial strip runs across the bottom of the screen
+/* analytics on KON's PostHog (loaded in index.html); safe no-op when blocked */
+const T = (e, p) => { try { window.posthog && posthog.capture(e, Object.assign({ site: 'taqassi-yaqout' }, p || {})); } catch (_) {} };
+/* shortlist kept on this device only */
+const FAV = { get() { try { return JSON.parse(localStorage.getItem('tq.fav') || '[]'); } catch (_) { return []; } }, set(a) { try { localStorage.setItem('tq.fav', JSON.stringify(a)); } catch (_) {} }, has(id) { return this.get().includes(id); }, toggle(id) { const a = this.get(), i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else a.push(id); this.set(a); return i < 0; } };
+const pname = p => p.id === 'C1' ? 'القطعة بدون رقم' : 'قطعة ' + p.id;
+const shareUrl = p => location.origin + '/p/' + encodeURIComponent(p.id) + '/' + location.search;
+async function sharePlot(p) {
+  const url = shareUrl(p), text = pname(p) + ' · ' + N(p.a) + ' م² · مخطط الياقوت شمال جدة';
+  T('plot_shared', { plot: p.id });
+  if (navigator.share) { try { await navigator.share({ title: pname(p) + ' · تقصي', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('نسخت رابط القطعة'); } catch (_) { open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener'); }
+}
 const S = { d: null, map: null, byId: {}, filter: 'all', sel: null, markers: [], selMk: null, tilt: false, north: false };
 
 /* market references (asking prices, not valuations). Checked 30 Dec 2026 */
@@ -62,7 +74,7 @@ function uses(p) {
 
 /* ---------- boot ---------- */
 async function boot() {
-  const res = await fetch('data/yaqout.json?v=3');
+  const res = await fetch('data/yaqout.json?v=5');
   if (!res.ok) throw new Error('data ' + res.status);
   const d = S.d = await res.json();
   d.plots.forEach(p => { S.byId[p.id] = p; p.R = read(p); });
@@ -111,6 +123,7 @@ function initMap() {
     route(true);
   });
   $('#cFit').addEventListener('click', () => fit());
+  $('#cMe').addEventListener('click', locateMe);
   $('#cNorth').addEventListener('click', () => { S.north = !S.north; map.easeTo({ bearing: S.north ? 0 : BEARING, duration: 700 }); });
   $('#cTilt').addEventListener('click', () => { S.tilt = !S.tilt; $('#cTilt').classList.toggle('on', S.tilt); map.easeTo({ pitch: S.tilt ? 50 : 0, duration: 700 }); });
 }
@@ -165,6 +178,24 @@ function flyTo(p) {
   frameTo(pts, P, IS_PHONE() ? 18 : 18.4, 900);
 }
 
+/* ---------- where am I (site visits) ---------- */
+let ME = null, MEW = null;
+function locateMe() {
+  const b = $('#cMe');
+  if (MEW != null) { navigator.geolocation.clearWatch(MEW); MEW = null; if (ME) { ME.remove(); ME = null; } b.classList.remove('on'); return; }
+  if (!navigator.geolocation) { toast('المتصفح لا يدعم تحديد الموقع'); return; }
+  toast('نحدد موقعك'); let first = true;
+  MEW = navigator.geolocation.watchPosition(pos => {
+    const ll = [pos.coords.longitude, pos.coords.latitude], c = S.d.plan.center;
+    const km = Math.hypot((ll[0] - c[0]) * 111.32 * Math.cos(c[1] * rad), (ll[1] - c[1]) * 110.57);
+    if (!ME) { const el = document.createElement('div'); el.className = 'me'; ME = new maplibregl.Marker({ element: el }).setLngLat(ll).addTo(S.map); } else ME.setLngLat(ll);
+    b.classList.add('on');
+    if (first) { first = false; T('locate_used', { km: Math.round(km * 10) / 10 });
+      if (km < 2) S.map.easeTo({ center: ll, zoom: Math.max(S.map.getZoom(), 17.5), duration: 800 });
+      else toast('أنت على بعد ' + N(km, 1) + ' كم من المخطط'); }
+  }, () => { toast('لم نتمكن من تحديد موقعك · اسمح للمتصفح بالموقع'); if (MEW != null) navigator.geolocation.clearWatch(MEW); MEW = null; b.classList.remove('on'); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
+}
+
 /* ---------- sheet (phone) ---------- */
 function initSheet() {
   const sh = $('#sheet'), g = $('#grip'); let y0 = null, t0 = 0, h = 0;
@@ -185,9 +216,10 @@ function route(fromLoad) {
   const h = location.hash.replace(/^#\/?/, ''), [a, b] = h.split('/');
   document.querySelectorAll('.tabs a').forEach(x => x.classList.toggle('on', x.dataset.nav === (a === 'auction' ? 'auction' : 'home')));
   $('#view').scrollTop = 0;
-  if (a === 'p' && S.byId[b]) { plotView(S.byId[b]); if (S.ready) { setSel(b); flyTo(S.byId[b]); } if (IS_PHONE()) snap(1); }
+  if (a === 'compare') { setSel(null); compareView(); if (S.ready) fit(); if (IS_PHONE()) snap(2); T('compare_viewed', { n: FAV.get().length }); return; }
+  if (a === 'p' && S.byId[b]) { T('plot_viewed', { plot: b, status: S.byId[b].s }); plotView(S.byId[b]); if (S.ready) { setSel(b); flyTo(S.byId[b]); } if (IS_PHONE()) snap(1); }
   else if (a === 'file' && S.byId[b]) { plotView(S.byId[b], 'file'); setSel(b); }
-  else if (a === 'auction') { setSel(null); auctionView(b); if (fromLoad !== true && S.ready) fit(); }
+  else if (a === 'auction') { setSel(null); auctionView(b); if (fromLoad !== true && S.ready) fit(); if (b && b.startsWith('reg') && IS_PHONE()) snap(2); }
   else { setSel(null); homeView(); if (fromLoad !== true && S.ready) fit(); }
 }
 
@@ -208,11 +240,14 @@ function homeView() {
     '<p class="lead">كل القطع مرسومة من المخطط المساحي المعتمد فوق صورة الأرض الحقيقية · اضغط أي قطعة لترى ملفها</p>' +
     '<div class="stats"><div class="stat"><b><span class="num">' + N(tot, 0) + '</span><small>م²</small></b><span>متاحة إجمالا</span></div><div class="stat"><b class="num">' + d.plots.length + '</b><span>قطعة في المخطط</span></div><div class="stat"><b><span class="num">4.6</span><small>كم</small></b><span>عن برج جدة</span></div></div>' +
     '<a class="box gold" href="#/auction" style="display:block"><div class="row"><div><div class="eyebrow">مزاد علني إلكتروني</div><h3 style="margin-top:4px">سجل اهتمامك بالمزاد على القطع المتاحة</h3><div class="small muted">الموعد يعلن بعد موافقة الهيئة العامة للعقار</div></div><span class="sp"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></div></a>' +
+    '<form class="find" id="find" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fq" inputmode="numeric" placeholder="ابحث برقم أي قطعة في المخطط" aria-label="رقم القطعة" autocomplete="off"></form>' +
+    (FAV.get().length ? '<a class="box mine" href="#/compare"><span>قائمتي</span><b class="num">' + FAV.get().length + '</b><span class="sp"></span><span class="small">قارن بينها ›</span></a>' : '') +
     '<div class="chips" role="tablist">' + [['all', 'الكل'], ['outer', 'على الطريق الخارجي'], ['w26', 'شارع 26 م'], ['corner', 'زاوية'], ['big', 'أكبر من 2,000 م²']].map(([k, t]) => '<button class="chip' + (F === k ? ' on' : '') + '" role="tab" aria-selected="' + (F === k) + '" data-f="' + k + '">' + t + '</button>').join('') + '</div>' +
     '<div class="cards">' + (list.length ? list.map(plotCard).join('') : '<div class="box muted">لا توجد قطعة متاحة بهذا الوصف الآن</div>') + '</div>' +
     '<p class="src">حالة القطع من موقع المخطط بتاريخ 30 ديسمبر 2026 وقد تتغير · المساحات من المخطط المعتمد · الأطوال تقريبية</p>';
   bindCards();
-  $('#view').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { S.filter = b.dataset.f; homeView(); }));
+  $('#view').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { S.filter = b.dataset.f; T('filter_used', { filter: S.filter }); homeView(); }));
+  $('#find').addEventListener('submit', e => { e.preventDefault(); const q = $('#fq').value.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g, ''); T('plot_searched', { q, found: !!S.byId[q] }); if (S.byId[q]) go('#/p/' + q); else toast(q ? 'لا توجد قطعة بالرقم ' + q + ' في هذا المخطط' : 'اكتب رقم القطعة'); });
 }
 function bindCards() {
   $('#view').querySelectorAll('.card[data-id]').forEach(c => {
@@ -255,6 +290,7 @@ function plotView(p, mode) {
       '<button class="btn ghost sm" type="button" ' + (prev ? 'data-go="' + esc(prev.id) + '"' : 'disabled') + ' aria-label="السابقة">›</button><button class="btn ghost sm" type="button" ' + (next ? 'data-go="' + esc(next.id) + '"' : 'disabled') + ' aria-label="التالية">‹</button>' : '') + '</div>' +
     '<div class="eyebrow" style="margin-top:6px">' + esc(p.u) + (p.b ? ' · بلوك ' + esc(p.b) : '') + ' · ' + (sold ? 'مباعة' : 'متاحة') + '</div>' +
     '<h1>' + esc(name) + '</h1>' +
+    '<div class="acts"><button type="button" class="act' + (FAV.has(p.id) ? ' on' : '') + '" id="aFav" aria-pressed="' + FAV.has(p.id) + '"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>' + (FAV.has(p.id) ? 'في قائمتي' : 'احفظ') + '</span></button><button type="button" class="act" id="aShare"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 14v5h14v-5"/></svg><span>شارك</span></button><a class="act" href="#/compare"><svg viewBox="0 0 24 24"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg><span>قارن</span></a></div>' +
     '<div class="stats"><div class="stat"><b><span class="num">' + N(p.a) + '</span><small>م²</small></b><span>من المخطط</span></div><div class="stat"><b><span class="num">' + p.w + '×' + p.d + '</span><small>م</small></b><span>تقريبا</span></div><div class="stat"><b class="num">' + r.faces + '</b><span>' + (r.faces === 1 ? 'واجهة' : 'واجهات') + '</span></div></div>' +
     '<div class="diag">' + diagram(p) + '</div>' +
     '<div class="seg" role="tablist">' + [['over', 'الموقع'], ['inv', 'ملف الاستثمار'], ['auc', 'المزاد']].map(([k, t]) => '<button type="button" role="tab" data-t="' + k + '" class="' + (tab === k || (tab === 'file' && k === 'inv') ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
@@ -282,11 +318,13 @@ function plotView(p, mode) {
       '<div class="btns"><a class="btn" href="#/auction/reg?lot=' + esc(p.id) + '">سجل اهتمامك بهذه القطعة</a><a class="btn ghost" href="#/auction">كيف يعمل المزاد</a></div>';
   }
   $('#view').innerHTML = head + body + printFile(p, us);
-  $('#view').querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.t; plotView(p); }));
+  $('#view').querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.t; T('plot_tab', { plot: p.id, tab: S.tab }); plotView(p); }));
+  $('#aFav').addEventListener('click', () => { const on = FAV.toggle(p.id); T(on ? 'plot_saved' : 'plot_unsaved', { plot: p.id }); toast(on ? 'أضيفت لقائمتك · قارن حتى 3 قطع' : 'أزيلت من قائمتك'); plotView(p); });
+  $('#aShare').addEventListener('click', () => sharePlot(p));
   $('#view').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go('#/p/' + b.dataset.go)));
   const cp = $('#cp'); if (cp) cp.addEventListener('click', () => { const t = (p.cr || ring(p.g).slice(0, -1)).map(q => q[1].toFixed(6) + ', ' + q[0].toFixed(6)).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('نسخت الإحداثيات'), () => toast('انسخها من المربع')); });
-  const pr = $('#pr'); if (pr) pr.addEventListener('click', () => print());
-  const pp = $('#pp'); if (pp) { const up = () => { const v = +pp.value; $('#ppo').textContent = N(v, 0) + ' ر/م²'; $('#rTot').textContent = N(v * p.a, 0); $('#rDep').textContent = N(v * p.a * 0.05, 0); }; pp.addEventListener('input', up); up(); }
+  const pr = $('#pr'); if (pr) pr.addEventListener('click', () => { T('plot_file_printed', { plot: p.id }); print(); });
+  const pp = $('#pp'); if (pp) { const up = () => { const v = +pp.value; $('#ppo').textContent = N(v, 0) + ' ر/م²'; $('#rTot').textContent = N(v * p.a, 0); $('#rDep').textContent = N(v * p.a * 0.05, 0); }; pp.addEventListener('input', up); pp.addEventListener('change', () => T('calc_used', { plot: p.id, price: +pp.value })); up(); }
   if (mode === 'file') setTimeout(() => print(), 400);
 }
 
@@ -301,6 +339,33 @@ function printFile(p, us) {
     '<h2>القيمة</h2><dl class="kv"><dt>أسعار العرض في الحي</dt><dd>' + N(MKT.lo, 0) + ' إلى ' + N(MKT.hi, 0) + ' ر/م²</dd><dt>قيمة الأرض على هذا النطاق</dt><dd>' + N(MKT.lo * p.a, 0) + ' إلى ' + N(MKT.hi * p.a, 0) + ' ريال</dd><dt>تأمين دخول المزاد</dt><dd>حتى 5% من التقييم المعتمد</dd></dl><p class="note">أسعار العرض من إعلانات حي الياقوت ديسمبر 2026 وليست تقييما · سعر الافتتاح يحدده مقيم معتمد</p>' +
     '<h2>إحداثيات الأركان</h2><div style="direction:ltr;text-align:left">' + (p.cr || ring(p.g).slice(0, -1)).map((q, i) => (i + 1) + '. ' + q[1].toFixed(6) + ', ' + q[0].toFixed(6)).join('<br>') + '</div>' +
     '<p class="src">المصدر: المخطط المساحي المنشور على موقع المخطط · الأطوال محسوبة من الرسم · هذا الملف للتعريف ولا يغني عن الصك واشتراطات الأمانة</p></div></section>';
+}
+
+/* ---------- compare ---------- */
+function compareView() {
+  const ids = FAV.get().filter(id => S.byId[id]), ps = ids.map(id => S.byId[id]);
+  let h = '<a class="back" href="#/">‹ كل القطع</a><div class="eyebrow">قائمتي</div><h1>' + (ps.length ? 'قارن بين قطعك' : 'قائمتك فارغة') + '</h1>';
+  if (!ps.length) { $('#view').innerHTML = h + '<p class="lead">افتح أي قطعة واضغط احفظ لتضيفها هنا · ثم قارن الواجهات والمسافات والقيمة جنبا إلى جنب</p><div class="btns"><a class="btn" href="#/">تصفح القطع</a></div>'; return; }
+  const show = ps.slice(-3), V = p => MKT.mid * p.a, best = (k, hi) => { const v = show.map(k); return v.map(x => x === (hi ? Math.max(...v) : Math.min(...v)) && show.length > 1); };
+  const rows = [
+    ['المساحة', p => N(p.a) + ' م²', best(p => p.a, true)],
+    ['الأبعاد', p => p.w + '×' + p.d + ' م'],
+    ['الواجهات', p => String(p.R.faces), best(p => p.R.faces, true)],
+    ['على الطريق الخارجي', p => p.R.outer ? 'نعم' : 'لا'],
+    ['أعرض شارع', p => Math.max(...p.fr.map(f => f.w || 0)) ? Math.max(...p.fr.map(f => f.w || 0)) + ' م' : 'الطريق'],
+    ['زاوية', p => p.cn ? 'نعم' : 'لا'],
+    ['الجامع', p => N(p.dm, 0) + ' م', best(p => p.dm, false)],
+    ['أقرب مدرسة', p => N(p.ds, 0) + ' م', best(p => p.ds, false)],
+    ['أقرب حديقة', p => N(p.dp, 0) + ' م', best(p => p.dp, false)],
+    ['أفضل استخدام', p => uses(p)[0].name],
+    ['القيمة على <span class="num">' + N(MKT.mid, 0) + '</span> ر/م²', p => N(V(p), 0), null]
+  ];
+  h += '<p class="lead">' + (ps.length > 3 ? 'تظهر آخر 3 قطع حفظتها · ' : '') + 'الأفضل في كل صف بالذهبي</p><div class="cmp" style="--n:' + show.length + '"><div class="ch"></div>' + show.map(p => '<a class="ch" href="#/p/' + esc(p.id) + '">' + esc(pname(p)) + '</a>').join('');
+  rows.forEach(([k, f, b]) => { h += '<div class="ck">' + k + '</div>' + show.map((p, i) => '<div class="cv' + (b && b[i] ? ' win' : '') + '">' + esc(f(p)) + '</div>').join(''); });
+  h += '</div><p class="src">القيمة للمقارنة فقط على متوسط أسعار العرض في الحي وليست تقييما</p><div class="btns"><a class="btn" href="#/auction/reg?lot=' + show.map(p => esc(p.id)).join(',') + '">سجل اهتمامك بها</a><button class="btn ghost" type="button" id="clr">امسح القائمة</button></div>';
+  $('#view').innerHTML = h;
+  $('#clr').addEventListener('click', () => { FAV.set([]); compareView(); });
+  show.forEach(p => hl(p.id, true));
 }
 
 /* ---------- auction ---------- */
@@ -340,27 +405,36 @@ function startLive(p) {
   draw();
 }
 function regView() {
-  const lot = new URLSearchParams(location.hash.split('?')[1] || '').get('lot');
+  const lot = (new URLSearchParams(location.hash.split('?')[1] || '').get('lot') || '').split(',');
+  T('register_started', { lot: lot.join(',') });
   const av = S.d.avail;
   $('#view').innerHTML = '<a class="back" href="#/auction">‹ المزاد</a><div class="eyebrow">تسجيل اهتمام</div><h1>نبلغك أول ما يعتمد موعد المزاد</h1><p class="lead">التسجيل هنا لا يلزمك بشيء ولا يطلب أي دفع · التسجيل الرسمي يكون بنفاذ عند فتح المزاد</p>' +
     '<form class="form" id="reg" novalidate><label for="fn">الاسم</label><input id="fn" name="n" autocomplete="name" required>' +
     '<label for="fp">رقم الجوال</label><input id="fp" name="p" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required>' +
+    '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<label for="fg">هدفك</label><select id="fg" name="g"><option>أبني وأشغل نشاطي</option><option>أبني وأؤجر</option><option>استثمار وإعادة بيع</option><option>أمثل جهة أو شركة</option></select>' +
-    '<label>القطع التي تهمك</label><div class="lots">' + av.map(p => '<label><input type="checkbox" name="l" value="' + esc(p.id) + '"' + (lot === p.id ? ' checked' : '') + '><span>' + (p.id === 'C1' ? 'بدون رقم' : esc(p.id)) + ' · ' + N(p.a, 0) + '</span></label>').join('') + '</div>' +
+    '<label>القطع التي تهمك</label><div class="lots">' + av.map(p => '<label><input type="checkbox" name="l" value="' + esc(p.id) + '"' + (lot.includes(p.id) || FAV.has(p.id) ? ' checked' : '') + '><span>' + (p.id === 'C1' ? 'بدون رقم' : esc(p.id)) + ' · ' + N(p.a, 0) + '</span></label>').join('') + '</div>' +
     '<div class="sticky"><button class="btn" type="submit">أرسل اهتمامي</button></div></form>' +
-    '<p class="src">' + (WA ? 'يرسل طلبك برسالة واتساب إلى فريق المبيعات' : 'رقم فريق المبيعات لم يربط بهذه المعاينة بعد · سيفتح واتساب برسالة جاهزة تختار أنت من ترسلها له') + '</p>';
+    '<p class="src">يصل طلبك لفريق تقصي مباشرة · نستخدم اسمك ورقمك للتواصل بخصوص هذا المزاد فقط</p>';
   $('#reg').addEventListener('submit', e => {
     e.preventDefault(); const f = e.target, nm = f.n.value.trim(), ph = f.p.value.replace(/[^\d+]/g, '');
     if (nm.length < 2) { toast('اكتب اسمك'); f.n.focus(); return; }
     if (!/^(\+?966|0)?5\d{8}$/.test(ph)) { toast('اكتب رقم جوال سعودي صحيح'); f.p.focus(); return; }
     const lots = [...f.querySelectorAll('input[name=l]:checked')].map(x => x.value);
     const msg = 'السلام عليكم\nأرغب في التسجيل بمزاد مخطط الياقوت\nالاسم: ' + nm + '\nالجوال: ' + ph + '\nالهدف: ' + f.g.value + '\nالقطع: ' + (lots.length ? lots.map(x => x === 'C1' ? 'بدون رقم' : x).join(' و ') : 'لم أحدد');
-    open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    $('#view').innerHTML = '<div class="eyebrow">تم</div><h1>جهزنا رسالتك</h1><p class="lead">' + (WA ? 'أرسلها من واتساب ليصل اهتمامك لفريق المبيعات' : 'أرسلها من واتساب للجهة التي تتعامل معها') + '</p><div class="box"><dl class="kv"><dt>الاسم</dt><dd>' + esc(nm) + '</dd><dt>القطع</dt><dd>' + (lots.length ? lots.length + ' قطع' : 'لم تحدد') + '</dd></dl></div><h2>ما يحدث بعدها</h2><ol class="steps"><li><b>تأكيد التسجيل</b><span>نتواصل معك لتأكيد اهتمامك</span></li><li><b>كراسة المزاد</b><span>تصلك قبل الجلسة بـ 5 أيام على الأقل</span></li><li><b>الجلسة</b><span>تدخل بنفاذ وتزايد من جوالك</span></li></ol><div class="btns"><a class="btn ghost" href="#/">تصفح القطع</a><a class="btn ghost" href="#/auction">المزاد</a></div>';
+    const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'جار الإرسال';
+    const done = ok => {
+      T(ok ? 'register_submitted' : 'register_failed', { lots: lots.join(','), goal: f.g.value });
+      if (ok && window.posthog) try { posthog.setPersonProperties({ tq_goal: f.g.value, tq_lots: lots.join(',') }); } catch (_) {}
+      $('#view').innerHTML = '<div class="eyebrow">' + (ok ? 'وصل طلبك' : 'لم يصل الطلب') + '</div><h1>' + (ok ? 'سجلنا اهتمامك يا ' + esc(nm.split(' ')[0]) : 'أرسله من واتساب') + '</h1><p class="lead">' + (ok ? 'فريق تقصي يتواصل معك على <span class="num">' + esc(ph) + '</span> لتأكيد التسجيل' : 'تعذر الإرسال من هنا · رسالتك جاهزة على واتساب') + '</p>' + (WA || !ok ? '<div class="btns"><a class="btn' + (ok ? ' ghost' : '') + '" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '">' + (ok ? 'تابع على واتساب' : 'أرسل على واتساب') + '</a></div>' : '') + '<div class="box"><dl class="kv"><dt>الاسم</dt><dd>' + esc(nm) + '</dd><dt>القطع</dt><dd>' + (lots.length ? lots.length + ' قطع' : 'لم تحدد') + '</dd></dl></div><h2>ما يحدث بعدها</h2><ol class="steps"><li><b>تأكيد التسجيل</b><span>نتواصل معك لتأكيد اهتمامك</span></li><li><b>كراسة المزاد</b><span>تصلك قبل الجلسة بـ 5 أيام على الأقل</span></li><li><b>الجلسة</b><span>تدخل بنفاذ وتزايد من جوالك</span></li></ol><div class="btns"><a class="btn ghost" href="#/">تصفح القطع</a><a class="btn ghost" href="#/auction">المزاد</a></div>';
+    };
+    fetch('/api/interest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: nm, phone: ph, goal: f.g.value, lots, website: f.website.value, page: location.href, referrer: document.referrer, wa: WA }) })
+      .then(r => r.json()).then(j => done(!!j.ok)).catch(() => done(false));
   });
 }
 
 /* ---------- misc ---------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 let TT; function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(TT); TT = setTimeout(() => el.classList.remove('on'), 2400); }
 function fail(err) {
   console.error(err);
