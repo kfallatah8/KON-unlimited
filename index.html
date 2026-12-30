@@ -181,7 +181,7 @@ details.val summary::-webkit-details-marker{display:none}
    <li>حاد خمسة إعلانات منخفضة أو أكثر تعمل منذ 90 يوما أو عشرون منذ 30 يوما · واضح خمسة منذ 30 يوما · متوسط واحد منذ 30 يوما · جديد كلها أحدث من شهر</li>
    <li>العلامة والمدى من مكتبة إعلانات ميتا مباشرة لكل إعلان · افتح «كل إعلاناته» وانزل إلى آخر القائمة لتراها</li>
    <li>عمر الإعلان من تاريخ بدايته في مكتبة ميتا حتى اليوم · وأقدم إعلان منخفض يظهر في كل بطاقة مع رابطه المباشر لتراه كما يراه الناس</li>
-   <li>الموقع من وجهة الإعلان نفسه حين تكون الوجهة ملك المعلن · والهاتف والبريد منقولان من موقعهم الرسمي أو من صفحة تطبيقهم الرسمية في متجر Google Play وApp Store فقط · ومع التطبيقات نذكر الاسم المسجل والعنوان المسجل كما نشرته الشركة · لا رقم ولا بريد مخمن · وإن لم نجده كتبنا لم نحصل عليه</li>
+   <li>الموقع من وجهة الإعلان نفسه حين تكون الوجهة ملك المعلن · والهاتف والبريد منقولان من موقعهم الرسمي أو من صفحة تطبيقهم الرسمية في متجر Google Play وApp Store أو من نص إعلاناتهم نفسها حين يتكرر الرقم في إعلانين أو أكثر فقط · ومع التطبيقات نذكر الاسم المسجل والعنوان المسجل كما نشرته الشركة · لا رقم ولا بريد مخمن · وإن لم نجده كتبنا لم نحصل عليه</li>
    <li>الإنفاق تقدير كُن من عدد الإعلانات الحية وليس رقما من ميتا · ميتا لا تنشر الإنفاق للإعلانات التجارية في السعودية</li>
   </ul></div>
   <div><h3>لماذا يهمنا</h3><ul class="gapl">
@@ -567,7 +567,7 @@ const adRead=o=>{const t=o.tx||'';const w=[];if(/\{\{.*\}\}/.test(t))w.push('إ�
  if((o.cta||'').match(/Install|Download/i))w.push('يطلب تثبيت تطبيق من أول لقاء · وهي أثقل خطوة يمكن طلبها من غريب');
  if(o.fmt==='DCO')w.push('ترك لميتا أن تختار النسخة · ومع ذلك لم يصل · فالمشكلة في الفكرة لا في الصيغة');
  return w.slice(0,2).join(' · ')};
-const ctBox2=(c,pu)=>{const o=[];const A=v=>Array.isArray(v)?v:v?String(v).split(','):[];
+const ctBox2=(c,pu,pid)=>{const o=[];const A=v=>Array.isArray(v)?v:v?String(v).split(','):[];
  if(c.w)o.push(chip('https://'+c.w,c.w,'w'));
  A(c.tel).slice(0,2).forEach(x=>o.push(chip('tel:'+x.replace(/[^\d+]/g,''),'هاتف '+x,'p')));
  [...new Set([...A(c.wa),...A(c.wad)])].slice(0,1).forEach(x=>o.push(chip('https://wa.me/'+x,'واتساب '+x,'p')));
@@ -581,9 +581,9 @@ const ctBox2=(c,pu)=>{const o=[];const A=v=>Array.isArray(v)?v:v?String(v).split
  if(pu)o.push(chip(pageUrl(pu),pu.includes('instagram')?'حسابه في انستقرام':'صفحته في فيسبوك'));
  const has=A(c.tel).length||A(c.wa).length||A(c.wad).length||A(c.em).length;
  const st=c.st?(/play\.google/.test(c.st)?'متجر Google Play':'App Store'):'';
- const srcT=c.src==='app'?`صفحة تطبيقهم الرسمية في ${st}`:c.src==='both'?`موقعهم الرسمي ${esc(c.w||'')} وصفحة تطبيقهم في ${st}`:`موقعهم الرسمي ${esc(c.w||'')}`;
+ const srcT=c.src==='ads'?`إعلاناتهم نفسها في مكتبة ميتا · تكرر في ${c.adn||2} ${(c.adn||2)<=10?'إعلانات':'إعلانا'} منها`:c.src==='both2'?`موقعهم الرسمي ${esc(c.w||'')} وإعلاناتهم نفسها في مكتبة ميتا`:c.src==='app'?`صفحة تطبيقهم الرسمية في ${st}`:c.src==='both'?`موقعهم الرسمي ${esc(c.w||'')} وصفحة تطبيقهم في ${st}`:`موقعهم الرسمي ${esc(c.w||'')}`;
  const lg=c.lg?`<span class="note">الاسم المسجل ${esc(c.lg)}${c.ad?' · العنوان المسجل '+esc(c.ad):''}</span>`:'';
- return o.join('')+lg+(has?`<span class="note">المصدر ${srcT} · لم نخمن أي رقم أو بريد</span>`:'<span class="note">التواصل لم نحصل عليه من مصدر موثوق</span>')};
+ return o.join('')+lg+(has?`<span class="note">المصدر ${srcT} · لم نخمن أي رقم أو بريد</span>`:(pid?chip('https://m.me/'+pid,'راسلهم في ماسنجر','p'):'')+'<span class="note">لم نجد هاتفا أو بريدا منشورا في موقعهم أو إعلاناتهم · لم نحصل · القناة المؤكدة هي رسائل صفحتهم نفسها</span>')};
 const oldAd=o=>!o.id?'':`<div class="old"><b>أقدم إعلان لديه بعلامة الظهور المنخفض</b><div class="tg"><span>يعمل منذ ${fmt(+o.d)} يوما</span><span>وصل إلى ${o.it==='<100'?'أقل من 100 شخص':'100 إلى 999 شخصا'}</span>${o.fmt?`<span>${FMN[o.fmt]||esc(o.fmt)}</span>`:''}${o.cta?`<span>زر ${esc(CTAN[o.cta]||o.cta)}</span>`:''}</div>${o.tx&&!/\{\{/.test(o.tx)?`<blockquote dir="auto">«${esc(o.tx)}${o.tx.length>=149?'…':''}»</blockquote>`:''}${adRead(o)?`<p class="note">${adRead(o)}</p>`:''}<div class="note">${o.h&&!/(^|\.)(fb\.me|fb\.com|facebook\.com|instagram\.com|whatsapp\.com|wa\.me)$/.test(o.h)?`يذهب إلى ${esc(o.h)} · `:/whatsapp|wa\.me/.test(o.h||'')?'يفتح محادثة واتساب · ':''}يظهر في ${(o.pl||'').split('/').map(x=>PLN[x]||x).join(' و')}</div><div class="ccs">${chip('https://www.facebook.com/ads/library/?id='+b2d(o.id),'شاهد هذا الإعلان في مكتبة ميتا','ad')}</div></div>`;
 const sband=a=>a>=600?'3 مليون+':a>=200?'1 إلى 3 مليون':a>=50?'250 ألف إلى مليون':a>=10?'50 إلى 250 ألف':'أقل من 50 ألف';
 const pc=v=>Math.round(v*100);
@@ -604,7 +604,7 @@ function sdraw(){const L=SR.filter(sIn);const t=[0,0];L.forEach(n=>{if(n.o90>0)t
   <div class="sm"><div><b>${fmt(n.lo)}</b>إعلان بعلامة ظهور منخفض من ${fmt(n.n)}</div><div><b>${fmt(n.o30)}</b>منها تعمل 30 يوما أو أكثر</div><div><b>${fmt(n.o90)}</b>منها تعمل 90 يوما أو أكثر</div><div><b>${fmt(n.mx)}</b>يوما عمر أقدمها</div><div><b>${fmt(n.av)}</b>يوما متوسط عمرها</div><div><b>${sband(n.n)}</b>ريال شهريا · تقدير كُن</div></div>
   ${oldAd(o)}
   <div class="nb"><p><b>ما نراه</b>${p[0]}</p><p><b>القراءة النفسية</b>${p[1]}</p><p><b>أول ما نريه لهم</b>${p[2]}</p><p><b>القيمة لهم</b>${p[3]}</p><p><b>القيمة لعملائهم</b>${p[4]}</p></div>
-  <div class="ccs">${chip(libUrl(r.pid),'كل إعلاناته في مكتبة ميتا','ad')}${ctBox2(ct,o.pu)}</div></article>`}).join('');
+  <div class="ccs">${chip(libUrl(r.pid),'كل إعلاناته في مكتبة ميتا','ad')}${ctBox2(ct,o.pu,r.pid)}</div></article>`}).join('');
  $('#sMore').hidden=sshow>=L.length}
 $('#sChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;ssec=b.dataset.s;sshow=60;$('#sChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));sdraw()});
 $('#sMore').addEventListener('click',()=>{sshow+=60;sdraw()});
