@@ -41,7 +41,10 @@ async function pull(){
  finally{dotUpd()}
 }
 function dotUpd(){const d=$('#dot');if(d){d.className='dot'+(S.online?'':' off');$('#dotT').textContent=S.online?(S.out.length?'يحفظ…':'متزامن'):'بدون نت، محفوظ في جهازك'}}
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2400)}
+function toast(t,undo){const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>${undo?'<button id="undo">تراجع</button>':''}`;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),undo?6000:2600);
+ if(undo)$('#undo').onclick=()=>{undo();e.classList.remove('on');toast('رجعناه زي ما كان')}}
+/* snapshot the store, run a change, offer undo */
+function txn(label,fn,after){const before=JSON.parse(JSON.stringify(S.docs));fn();toast(label,()=>{for(const id of Object.keys(S.docs)){const b=before[id],n=S.docs[id];if(!b){if(!n.deleted)del(id)}else if(JSON.stringify(b.data)!==JSON.stringify(n.data)||b.deleted!==n.deleted){if(b.deleted)del(id);else put(b.kind,JSON.parse(JSON.stringify(b.data)))}}closeSheet();render();after&&after()})}
 
 /* ---------- dates + numbers ---------- */
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -117,13 +120,13 @@ function render(){
  if(!me())return whoAmI();
  const dc=dueCount();
  $('#app').innerHTML=`<aside class="side"><div class="brand"><i>كُن</i>ميدان كُن</div>${TABS.map(([k,n,ic])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${ic}${n}${k==='today'&&dc?`<span class="badge">${ar(dc)}</span>`:''}</button>`).join('')}
- <div class="cta"><button class="btn gold block" id="sideP">${I.bolt} ابدأ ساعة الإنجاز</button><button class="btn ghost block" style="margin-top:8px" id="sideQ">+ إجراء سريع</button></div></aside>
- <div class="top"><div class="brand"><i>كُن</i>ميدان كُن</div><div class="topacts"><div class="sync"><span id="dotT"></span><span id="dot" class="dot"></span></div><button class="ib" id="srch" aria-label="بحث">${I.search}</button></div></div>
+ <div class="cta"><div class="keys"><b>اختصارات</b><span><kbd>P</kbd> ساعة الإنجاز</span><span><kbd>N</kbd> عميل جديد</span><span><kbd>T</kbd> مهمة</span><span><kbd>/</kbd> بحث</span></div><button class="btn gold block" id="sideP">${I.bolt} ابدأ ساعة الإنجاز</button><button class="btn ghost block" style="margin-top:8px" id="sideQ">+ إجراء سريع</button></div></aside>
+ <div class="top"><div class="brand"><i>كُن</i>ميدان كُن</div><button class="sbox" id="srch2">${I.search}<span>ابحث في العملاء والمهام والرسائل</span><kbd>⌘K</kbd></button><div class="topacts"><div class="sync"><span id="dotT"></span><span id="dot" class="dot"></span></div><button class="ib" id="srch" aria-label="بحث">${I.search}</button></div></div>
  <main class="wrap" id="main"></main>
  <button class="fab" id="fab" aria-label="إجراء سريع">+</button>
  <nav class="tabs">${TABS.map(([k,n,ic])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${ic}${n}${k==='today'&&dc?`<span class="badge">${ar(dc)}</span>`:''}</button>`).join('')}</nav>`;
  $$('[data-t]').forEach(b=>b.onclick=()=>{closeSheet();S.tab=b.dataset.t;save();render();scrollTo(0,0)});
- $('#fab').onclick=quick;$('#sideQ').onclick=quick;$('#sideP').onclick=()=>power();$('#srch').onclick=search;
+ $('#fab').onclick=quick;$('#sideQ').onclick=quick;$('#sideP').onclick=()=>power();$('#srch').onclick=search;$('#srch2').onclick=search;
  ({today:vToday,leads:vLeads,tasks:vTasks,lib:vLib,team:vTeam})[S.tab]();dotUpd();
 }
 function ringSvg(v,t){const p=Math.min(1,t?v/t:0),r=35,c=2*Math.PI*r;return`<svg viewBox="0 0 86 86" role="img" aria-label="${v} من ${t}"><circle cx="43" cy="43" r="${r}" fill="none" stroke="#0C363A" stroke-width="7"/><circle cx="43" cy="43" r="${r}" fill="none" stroke="${p>=1?'#86CFAF':'#D8BE86'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" opacity="${p?1:0}" transform="rotate(-90 43 43)"/><text x="43" y="51" text-anchor="middle" fill="#F4EEE2" font-size="22" font-weight="700" font-family="IBM Plex Sans Arabic">${ar(v)}</text></svg>`}
@@ -147,6 +150,8 @@ function vToday(){
  $('#main').innerHTML=`<div class="hero"><div class="date">${greg()}${hijri()?' | '+hijri():''}</div><h1>${esc(greet(m))}</h1>
  <p class="muted">${na.length?`عندك ${plural(na.length,'خطوة وحدة','خطوتين','خطوات','خطوة')} اليوم. ابدأ بالأولى بس`:'ما عندك شي متأخر. وقت ممتاز تفتح باب جديد'}${st>1?`، و${ar(st)} أيام ورا بعض وأنت شغال`:''}</p></div>
  ${post&&daysSince(post.at)<4?`<div class="post"><div class="who2">${I.megaphone.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px"')} رسالة اليوم من ${esc(first(get(post.by)))}</div><div style="margin-top:6px">${esc(post.text)}</div></div>`:''}
+ ${!localStorage.getItem('hub-intro')&&!acts(a=>a.by===S.me).length?`<div class="card intro"><div class="row between"><h3>ابدأ في ثلاث خطوات</h3><button class="ib" id="introX" aria-label="إخفاء">×</button></div>
+ <ol><li><b>حط عملاءك.</b> أضف عميل أو الصق قائمة كاملة من إكسل</li><li><b>ابدأ ساعة الإنجاز.</b> عميل ورا عميل، والتطبيق يرتب لك الأولوية ويعطيك السكربت</li><li><b>سجل النتيجة دايما.</b> التطبيق يحدد المتابعة ويذكرك، وآخر اليوم ترسل تقريرك بضغطة</li></ol></div>`:''}
  <div class="dgrid"><div>
  <div class="card lux"><div class="focus"><div class="big">${ar(q.length)}</div><div class="f1"><h3>ساعة الإنجاز</h3><div class="small muted">${q.length?`${plural(q.length,'عميل واحد','عميلين','عملاء','عميل')} جاهزين الحين، مرتبين حسب الأولوية. واحد ورا الثاني بدون تشتيت`:'ما فيه عملاء ينتظرون. أضف عملاء أو خذ من اللي بدون مسؤول'}</div></div></div>
  <button class="btn gold block" style="margin-top:14px" id="pw" ${q.length?'':'disabled'}>${I.bolt} ابدأ الحين</button></div>
@@ -166,7 +171,7 @@ function vToday(){
  <div class="sec"><h2>أدواتك السريعة</h2><div class="grid" style="margin-top:12px">${widgets()}</div></div>
  <button class="btn ghost block sec" id="eod">${I.report} تقرير نهاية اليوم</button>`;
  $$('#main .it').forEach(e=>e.onclick=()=>e.dataset.k==='task'?taskForm(get(e.dataset.id)):leadSheet(e.dataset.id));
- if($('#pw'))$('#pw').onclick=()=>power();$('#eod').onclick=eodReport;bindWidgets();
+ if($('#pw'))$('#pw').onclick=()=>power();if($('#introX'))$('#introX').onclick=()=>{localStorage.setItem('hub-intro',1);vToday()};$('#eod').onclick=eodReport;bindWidgets();
 }
 const W=[['power','ساعة الإنجاز',I.bolt],['call','اتصال',I.call],['wa','واتساب',I.wa],['email','إيميل',I.mail],['newlead','عميل جديد',I.user],['newtask','مهمة',I.task],['script','السكربتات',I.script],['obj','الاعتراضات',I.shield],['qbank','أسئلة الاجتماع',I.q],['offers','العروض',I.gift],['services','خدماتنا',I.star],['mind','علم الإقناع',I.brain],['res','المصادر',I.link],['report','تقرير اليوم',I.report],['post','رسالة للفريق',I.megaphone]];
 const widgets=()=>W.map(([k,n,ic])=>`<button class="wd" data-w="${k}">${ic}${n}</button>`).join('');
@@ -191,6 +196,7 @@ function power(queue,i=0,done=0){
  <div class="lead">${esc(l.name)}</div><div class="muted">${[l.contact,l.sector,STN[l.stage],lt?'آخر تواصل '+fmtD(iso(lt)):'ما تواصلنا للحين'].filter(Boolean).map(esc).join('، ')}</div>
  ${l.nextNote?`<div class="tip">المطلوب: ${esc(l.nextNote)}</div>`:''}${l.notes?`<p class="small muted">${esc(l.notes)}</p>`:''}
  <div class="acts"><button class="btn" id="cC">${I.call}اتصال</button><button class="btn" id="cW">${I.wa}واتساب</button><button class="btn" id="cE">${I.mail}إيميل</button></div>
+ ${kit(l,false)}
  ${tp?`<details ${l.stage==='new'?'open':''}><summary class="gold" style="cursor:pointer;font-weight:600">${esc(tp.title)}</summary><div class="tpl" style="margin-top:8px">${esc(fill(tp.body,l))}</div>${tp.tip?`<div class="tip">${esc(tp.tip)}</div>`:''}</details>`:''}
  <h3 style="margin-top:16px">إيش صار؟</h3><div class="chips wr">${o.map(x=>`<button class="chip" data-o="${x[0]}">${x[1]}</button>`).join('')}</div>
  <div id="cmNext" class="hide"><label>المتابعة الجاية</label><div class="chips">${[[1,'بكرة'],[2,'بعد يومين'],[3,'بعد ٣ أيام'],[7,'أسبوع']].map(([d,n])=>`<button class="chip" data-nd="${d}">${n}</button>`).join('')}</div><input type="date" id="cD">
@@ -214,11 +220,17 @@ function saveOutcome(l,pick,{next,nextNote,note,meetAt,meetTime,place,seq}){
  if(pick[0]==='no')l.nextNote='نرجع له بعد شهر بلطف';
  put('lead',l);log('outcome',l.id,{o:pick[0],note});
  if((seq??true)&&before==='new'&&['noans','later','info'].includes(pick[0])&&!l.seq)startSeq(l);
- if(pick[0]==='won')setTimeout(()=>toast('مبروك، صفقة جديدة للفريق'),300);
+ 
 }
 /* follow-up cadence after the first touch */
 const SEQ=[[2,'call','اتصال متابعة'],[5,'email','إيميل فيه القراءة أو قيمة'],[9,'wa','آخر متابعة بلطف']];
 function startSeq(l){SEQ.forEach(([d,ch,t])=>put('task',{title:t+': '+l.name,to:l.owner||S.me,from:S.me,due:addDays(d),pri:'norm',lead:l.id,ch,seq:true,created:new Date().toISOString()}));l.seq=true;put('lead',l)}
+
+/* psychology layer: what they live with, and the smartest next move */
+function kit(l,open){const k=SECTOR_KIT[l.sector]||SECTOR_KIT['أخرى'];
+ return`<details class="kit" ${open?'open':''}><summary>${I.brain}<span>قبل ما تتواصل مع ${esc(l.name)}</span></summary>
+ <dl><dt>غالبا يعيشون مع</dt><dd>${k.p}</dd><dt>افتح بسؤال</dt><dd class="gold">«${k.q}»</dd><dt>القيمة لهم</dt><dd>${k.v}</dd><dt>القيمة لعملائهم</dt><dd>${k.c}</dd></dl></details>`}
+function coach(l){const c=STAGE_COACH[l.stage];if(!c)return'';return`<div class="coach"><div><span class="tiny muted">إيش يحس الحين</span><p>${c[0]}</p></div><div><span class="tiny gold">الخطوة الأذكى</span><p>${c[1]}</p></div></div>${OPEN(l)?kit(l,false):''}`}
 
 /* ---------- leads ---------- */
 function filtLeads(){
@@ -279,10 +291,11 @@ function confirmInline(id){const b=$('#'+id);if(b.dataset.c)return false;b.datas
 function leadSheet(id){
  const l=get(id);if(!l)return;const A=acts(a=>a.lead===id).sort((a,b)=>b.at.localeCompare(a.at));const o=get(l.owner);
  const tasks=all('task').filter(t=>t.lead===id&&!t.done).sort((a,b)=>String(a.due).localeCompare(String(b.due)));const h=heat(l);
- openSheet(`<div class="row between" style="padding-inline-end:46px"><div class="f1"><h2>${esc(l.name)}</h2><div class="muted small">${[l.contact,l.sector,o?'مع '+o.name:'بدون مسؤول'].filter(Boolean).map(esc).join('، ')}</div></div>${OPEN(l)?`<div class="heat"><b class="${h>=70?'badc':h>=45?'gold':''}">${ar(h)}</b><span>أولوية</span></div>`:''}</div>
+ openSheet(`<div class="lhead"><h2>${esc(l.name)}</h2><div class="muted">${[l.contact,l.sector,o?'مع '+o.name:'بدون مسؤول'].filter(Boolean).map(esc).join('، ')}</div>${OPEN(l)?`<div class="meter" title="الأولوية"><i style="width:${h}%"></i></div><div class="tiny muted">أولوية ${ar(h)} من ١٠٠، ${h>=70?'تواصل اليوم':h>=45?'خلال يومين':'ممكن تنتظر'}</div>`:''}</div>
  <div class="acts"><button class="btn" id="aC">${I.call}اتصال</button><button class="btn" id="aW">${I.wa}واتساب</button><button class="btn" id="aE">${I.mail}إيميل</button></div>
  ${!l.owner?'<button class="btn gold block" id="take">خذه علي</button>':''}
  <h3 style="margin-top:14px">المرحلة</h3><div class="chips">${STAGES.map(([k,n])=>`<button class="chip ${l.stage===k?'on':''}" data-st="${k}">${n}</button>`).join('')}</div>
+ ${coach(l)}
  ${l.meetAt?`<div class="card" style="border-color:var(--ln2)"><div class="row between"><b>${I.cal.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px;color:var(--br)"')} الموعد ${fmtD(l.meetAt)}${l.meetTime?'، '+fmtT(l.meetTime):''}</b><button class="btn sm ghost" id="ics">أضف للتقويم</button></div>${l.meetPlace?`<div class="small muted">${esc(l.meetPlace)}</div>`:''}<button class="btn block sm" style="margin-top:10px" id="prep">${I.q} أسئلة الاجتماع</button></div>`:''}
  <div class="card"><div class="row between"><b>المتابعة الجاية</b><span class="${l.next&&l.next<today()?'tag late':'muted'}">${l.next?fmtD(l.next):'ما تحددت'}</span></div>
  ${l.nextNote?`<div class="small muted">${esc(l.nextNote)}</div>`:''}<button class="btn gold block" style="margin-top:12px" id="out">سجل نتيجة التواصل</button></div>
@@ -300,7 +313,7 @@ function leadSheet(id){
  $('#nn').onclick=()=>{openSheet(`<h2>ملاحظة على ${esc(l.name)}</h2><textarea id="nT" placeholder="أي معلومة تفيد الفريق"></textarea><button class="btn gold block" style="margin-top:12px" id="nS">حفظ</button>`);$('#nT').focus();$('#nS').onclick=()=>{const t=$('#nT').value.trim();if(t)log('note',id,{note:t});leadSheet(id)}};
  if($('#ics'))$('#ics').onclick=()=>ics(l);if($('#prep'))$('#prep').onclick=()=>prep(l);
  if($('#take'))$('#take').onclick=()=>{l.owner=S.me;put('lead',l);log('owner',id);leadSheet(id);toast('صار عندك')};
- $$('[data-st]').forEach(b=>b.onclick=()=>{if(l.stage===b.dataset.st)return;l.stage=b.dataset.st;put('lead',l);log('stage',id,{note:STN[l.stage],o:l.stage==='won'?'won':undefined});leadSheet(id);if(l.stage==='won')toast('مبروك، صفقة جديدة للفريق')});
+ $$('[data-st]').forEach(b=>b.onclick=()=>{if(l.stage===b.dataset.st)return;const ns=b.dataset.st;txn(ns==='won'?'مبروك، صفقة جديدة للفريق':'انتقل إلى '+STN[ns],()=>{l.stage=ns;put('lead',l);log('stage',id,{note:STN[ns],o:ns==='won'?'won':undefined})},()=>leadSheet(id));leadSheet(id)});
  bindTasks();
 }
 function actName(a){return({call:'اتصال',wa:'واتساب',email:'إيميل',new:'انضاف',stage:'غيّر المرحلة',owner:'استلمه',outcome:'النتيجة: '+(OUT.find(o=>o[0]===a.o)?.[1]||''),task:'خلّص مهمة',note:'ملاحظة'})[a.t]||a.t}
@@ -318,8 +331,8 @@ function outcome(id){
  $$('[data-o]').forEach(b=>b.onclick=()=>{$$('[data-o]').forEach(x=>x.classList.remove('on'));b.classList.add('on');pick=OUT.find(o=>o[0]===b.dataset.o);$('#oD').value=pick[2]?addDays(pick[2]):'';$('#oM').classList.toggle('hide',pick[0]!=='meet')});
  $$('[data-nd]').forEach(b=>b.onclick=()=>$('#oD').value=addDays(+b.dataset.nd));
  $('#oS').onclick=()=>{if(!pick)return toast('اختر النتيجة');
-  saveOutcome(l,pick,{next:$('#oD').value,nextNote:$('#oN').value.trim(),note:$('#oT').value.trim(),meetAt:$('#oMD').value,meetTime:$('#oMT').value,place:$('#oMP').value.trim(),seq:$('#oSeq')?$('#oSeq').checked:false});
-  closeSheet();render();if(pick[0]!=='won')toast(pick[0]==='meet'?'ممتاز، موعد جديد':'انحفظ. خطوة ورا خطوة')};
+  const o={next:$('#oD').value,nextNote:$('#oN').value.trim(),note:$('#oT').value.trim(),meetAt:$('#oMD').value,meetTime:$('#oMT').value,place:$('#oMP').value.trim(),seq:$('#oSeq')?$('#oSeq').checked:false};
+  txn(pick[0]==='won'?'مبروك، صفقة جديدة للفريق':pick[0]==='meet'?'ممتاز، موعد جديد':'انحفظ. خطوة ورا خطوة',()=>saveOutcome(l,pick,o));closeSheet();render()};
 }
 function tplPick(type,l,back){
  let T=all('tpl').filter(t=>t.type===type);if(l.pod==='women'&&type==='wa')T.sort((a,b)=>(b.id==='t-wa7')-(a.id==='t-wa7'));
@@ -395,7 +408,8 @@ function taskRow(t){const late=!t.done&&t.due&&t.due<today();const to=get(t.to),
  return`<div class="it" data-tk="${t.id}"><button class="check ${t.done?'on':''}" data-ck="${t.id}" aria-label="خلصت">${t.done?I.check.replace('<svg','<svg style="width:18px;height:18px"'):''}</button><div class="f1"><b class="${t.done?'done':''}">${esc(t.title)}</b>
  <div>${t.pri==='high'?'<span class="tag hot">مهم</span>':''}${late?'<span class="tag late">متأخرة</span>':''}${t.due?`<span class="tag">${fmtD(t.due)}</span>`:''}${to&&t.to!==S.me?`<span class="tag">${esc(first(to))}</span>`:''}${t.from&&t.from!==t.to&&t.to===S.me?`<span class="tag gold">من ${esc(first(get(t.from)))}</span>`:''}</div></div>${ic&&L&&!t.done?`<button class="ib" data-ch="${t.id}" aria-label="نفذ">${ic}</button>`:''}</div>`}
 function bindTasks(){
- $$('[data-ck]').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=get(b.dataset.ck);t.done=!t.done;t.doneAt=t.done?new Date().toISOString():null;put('task',t);if(t.done){log('task',t.lead,{note:t.title});toast(['أحسنت، وحدة أقل','تمام، كمل','شغل نظيف'][Math.floor(Math.random()*3)])}S.tab==='tasks'||S.tab==='today'?render():leadSheet(t.lead)});
+ $$('[data-ck]').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=get(b.dataset.ck);const inSheet=sheetOpen();const re=()=>inSheet&&t.lead?leadSheet(t.lead):render();
+  txn(t.done?'رجعت المهمة مفتوحة':['أحسنت، وحدة أقل','تمام، كمل','شغل نظيف'][Math.floor(Math.random()*3)],()=>{t.done=!t.done;t.doneAt=t.done?new Date().toISOString():null;put('task',t);if(t.done)log('task',t.lead,{note:t.title})});re()});
  $$('[data-ch]').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=get(b.dataset.ch),l=get(t.lead);if(t.ch==='call'){if(!l.phone)return toast('ما فيه رقم');log('call',l.id);location.href='tel:'+l.phone;setTimeout(()=>outcome(l.id),900)}else tplPick(t.ch,l)});
  $$('[data-tk]').forEach(e=>e.onclick=()=>taskForm(get(e.dataset.tk)));
 }
@@ -527,7 +541,10 @@ function search(){
 function openSheet(h){$('#sheetBody').innerHTML=h;$('#sheet').classList.add('on');$('#sheet .panel').scrollTop=0;document.body.style.overflow='hidden'}
 function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow=''}
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};$('#sheetX').onclick=closeSheet;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if((e.metaKey||e.ctrlKey)&&e.key==='k'&&S.code&&me()){e.preventDefault();search()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(!S.code||!me())return;if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();return search()}
+ if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)||sheetOpen())return;
+ const k=e.key.toLowerCase(),map={p:()=>power(),n:()=>leadForm(),t:()=>taskForm(),'/':search};if(map[k]){e.preventDefault();map[k]()}
+ else if(/^[1-5]$/.test(k)){S.tab=TABS[+k-1][0];save();render()}});
 const sheetOpen=()=>$('#sheet').classList.contains('on');
 function notifyDue(){try{if(!('Notification' in window)||Notification.permission!=='granted')return;const k='nt-'+today();if(localStorage.getItem(k))return;const n=dueCount();if(n){new Notification('ميدان كُن',{body:`عندك ${n} متابعة ومهمة اليوم`,icon:'icon-180.png'});localStorage.setItem(k,1)}}catch(e){}}
 
