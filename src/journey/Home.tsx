@@ -12,21 +12,33 @@ import { W } from './Who'
  */
 const hs = {
   ar: breathe({
-    title: ['مهما كان التحدي', 'نكون معك'],
-    sub: 'نقرأ عملك ونبني معك ما ينقصه\nونبقى حتى تظهر النتيجة',
-    go: 'ابدأ من وضعك', how: 'كيف نعمل',
+    kick: 'كُن · خبراء النمو',
+    title: ['النمو الذي يدوم', 'لا يأتي صدفة'],
+    sub: 'ثماني سنوات نقرأ الأسواق والناس والتشغيل\nنجد أين يختبئ نموك ونبنيه معك حتى يظهر في أرقامك',
+    go: 'ابدأ قراءة نموك', how: 'كيف نصنع النمو',
     stone: 'ليست كل قيمة تظهر من أول نظرة',
-    proofK: 'من الميدان',
+    proofK: 'الأرقام قبل الكلام',
     proof: ['ريال إيرادات', 'نمو في 30 يوما', 'ريال إيراد يومي'],
-    whatK: 'من نحن',
-    whatT: ['أنت أعرف الناس بعملك', 'ونحن نرى معك ما لا يظهر من الداخل'],
+    leverK: 'أين يختبئ النمو',
+    leverT: ['أغلب الشركات لا ينقصها جهد', 'ينقصها من يرى أين يضيع'],
+    levers: [
+      ['الطلب', 'من يشتري منك ولماذا يتردد من لم يشتر بعد'],
+      ['التشغيل', 'الوقت والجهد الذي يدفع ولا يعود بشيء'],
+      ['الانطباع', 'كيف يراك السوق قبل أن يسمع منك'],
+      ['الشراكات', 'ما ينقصك موجود عند غيرك وما ينقصه عندك'],
+    ],
+    whatK: 'ما نصنعه',
+    whatT: ['ثلاث طرق', 'نصنع بها نموك'],
     whoGo: 'من نحن ومن معك',
-    howK: 'كيف نعمل',
+    howK: 'كيف نتفق',
     howGo: ['أسئلة القيمة', 'الضمانات'],
     forK: 'لمن',
     forT: ['لكل قطاع بابه'],
     forL: 'اختر قطاعك وادخل',
     ownGo: 'وأنظمة جاهزة بنيناها',
+    pickK: 'معيارنا',
+    pick: ['نعمل مع عدد محدود من الشركات كل ربع', 'لأن النمو الحقيقي يحتاج انتباها كاملا'],
+    pickGo: 'هل يناسبك العمل معنا',
     netT: ['نكمل بعضنا'], netGo: 'قدم طلب الشراكة',
     all: 'كل كُن',
     led: [['+80', 'دراسة حالة منجزة'], ['+4,200', 'ساعة استشارية']],
@@ -35,21 +47,33 @@ const hs = {
     voiceBy: 'خالد · مؤسس كُن', voiceGo: 'القصة كاملة',
   }),
   en: {
-    title: ['Whatever the challenge', 'we will be there'],
-    sub: 'We read your business, build what it is missing\nand stay until the result shows',
-    go: 'Start from where you are', how: 'How we work',
+    kick: 'KON · Growth experts',
+    title: ['Growth that lasts', 'is never an accident'],
+    sub: 'Eight years reading markets, people and operations\nWe find where your growth is hiding and build it with you until it shows in your numbers',
+    go: 'Start your growth reading', how: 'How we build growth',
     stone: 'Not every value shows at first sight',
-    proofK: 'From the field',
+    proofK: 'Numbers before words',
     proof: ['SAR revenue', 'growth in 30 days', 'SAR daily revenue'],
-    whatK: 'What we are',
-    whatT: ['Nobody knows your business like you', 'We see with you what does not show from inside'],
+    leverK: 'Where growth hides',
+    leverT: ['Most companies do not lack effort', 'they lack someone who sees where it is lost'],
+    levers: [
+      ['Demand', 'Who buys from you and why the rest still hesitate'],
+      ['Operations', 'The time and effort you pay for that returns nothing'],
+      ['Perception', 'How the market sees you before it hears you'],
+      ['Partnerships', 'What you lack sits with someone else and what they lack sits with you'],
+    ],
+    whatK: 'What we build',
+    whatT: ['Three ways', 'we build your growth'],
     whoGo: 'Who we are and who is with you',
-    howK: 'How we work',
+    howK: 'How we agree',
     howGo: ['Questions on value', 'Assurances'],
     forK: 'For whom',
     forT: ['Every sector has its door'],
     forL: 'Choose your sector and enter',
     ownGo: 'And ready systems we built',
+    pickK: 'Our standard',
+    pick: ['We work with a limited number of companies each quarter', 'because real growth needs full attention'],
+    pickGo: 'Is working with us right for you',
     netT: ['We complete each other'], netGo: 'Apply for partnership',
     all: 'All of KON',
     led: [['80+', 'case studies delivered'], ['4,200+', 'consulting hours']],
@@ -75,7 +99,7 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
       <section className="h-hero" id="top" aria-labelledby="hero-t">
         <div className="wrap">
           <div className="h-copy">
-            <p className="h-hero-k" data-r>{W[lang].t.join(' ')}</p>
+            <p className="h-hero-k" data-r>{x.kick}</p>
             <h1 id="hero-t" data-r>{x.title.map((l, i) => <span className="l" key={i}>{l}</span>)}</h1>
             <p className="h-sub" data-r><Lines t={x.sub} /></p>
             <p className="h-cta" data-r>
@@ -92,6 +116,7 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
 
       <section className="h-proof" aria-label={x.proofK}>
         <div className="wrap">
+          <p className="h-k h-proof-k" data-r>{x.proofK}</p>
           <ul data-r>
             {x.led.map(([n, l], i) => (
               <li key={`l${i}`}>
@@ -111,6 +136,17 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="h-sec h-lever" id="levers" aria-labelledby="lever-t">
+        <div className="wrap">
+          <Head k={x.leverK} t={x.leverT} id="lever-t" />
+          <ol className="h-levers" data-r>
+            {x.levers.map(([t, b], i) => (
+              <li key={i}><h3>{t}</h3><p>{b}</p></li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -154,6 +190,16 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
             </ul>
             <p className="h-more" data-r><a className="go" href="#/own">{x.ownGo}<i aria-hidden="true" /></a></p>
           </div>
+        </div>
+      </section>
+
+      <section className="h-sec h-pick" aria-label={x.pickK}>
+        <div className="wrap">
+          <figure data-r>
+            <p className="h-k">{x.pickK}</p>
+            <p className="h-pick-t">{x.pick.map((l, i) => <span className="l" key={i}>{l}</span>)}</p>
+            <a className="go" href="#start">{x.pickGo}<i aria-hidden="true" /></a>
+          </figure>
         </div>
       </section>
 

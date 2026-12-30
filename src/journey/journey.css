@@ -1737,3 +1737,23 @@ body { font-size: var(--t-sm); }
 .onward-end .sx-h2 { margin: 0 0 0.5rem !important; }
 .onward-end .oe-t p { margin: 0; color: var(--dim); }
 .onward-end .oe-go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin: 0; }
+
+/* Elite home round (2026-12-30): growth levers, proof label, selectivity band */
+:root[lang] body .h-proof-k { justify-content: center; margin: 0 0 var(--s3); text-align: center; }
+:root[lang] body .h-lever .h-head { max-width: 44rem; margin-inline: auto; text-align: center; }
+:root[lang] body .h-lever .h-head .h-k { justify-content: center; }
+:root[lang] body .h-levers { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); border-block-start: 1px solid var(--line); counter-reset: lv; }
+:root[lang] body .h-levers li { padding: var(--s4) var(--s3) var(--s4); border-block-end: 1px solid var(--line); counter-increment: lv; }
+:root[lang] body .h-levers li::before { content: '0' counter(lv); display: block; font-family: var(--f-n); font-style: italic; font-size: var(--fs-meta); color: var(--gold); margin-block-end: var(--s2); }
+:root[lang] body .h-levers h3 { font-family: var(--f-d); font-weight: 400; font-size: var(--fs-3d); line-height: 1.35; color: var(--ink); margin: 0; }
+:root[lang] body .h-levers p { margin: var(--s2) 0 0; font-size: var(--fs-body); line-height: 1.8; color: var(--dim); max-width: 26ch; }
+:root[lang='en'] body .h-levers p { line-height: 1.55; }
+@media (min-width: 820px) {
+  :root[lang] body .h-levers li + li { border-inline-start: 1px solid var(--line); }
+}
+:root[lang] body .h-pick figure { margin: 0 auto; max-width: 46rem; text-align: center; display: grid; justify-items: center; gap: var(--s3); padding: var(--s5) var(--s4); border-block: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+:root[lang] body .h-pick .h-k { justify-content: center; }
+:root[lang] body .h-pick-t { margin: 0; font-family: var(--f-d); font-size: var(--fs-2); line-height: 1.45; color: var(--ink); text-wrap: balance; }
+:root[lang] body .h-pick-t .l { display: block; }
+:root[lang] body .h-pick-t .l + .l { font-size: 0.62em; color: var(--gold-hi, var(--gold)); margin-block-start: var(--s2); }
+:root[lang='en'] body .h-pick-t { line-height: 1.15; }
