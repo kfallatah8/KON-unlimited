@@ -133,18 +133,25 @@
     openModal(`<div class="x-lead"><div class="x-lh"><b>${p ? (p.no ? `قطعة ${N(p.no)}` : 'القطعة التجارية') : 'اطلب قطعة'}</b><button type="button" class="x-ib" data-close aria-label="إغلاق">✕</button></div>
       ${p ? `<div class="x-lp"><span>${p.block ? 'بلوك ' + N(p.block) + ' · ' : ''}${p.usage} · ${p.facing}</span><b>${N(ar(p.area))} م²</b></div>` : ''}
       <p class="sub">${p && p.status === 'available' ? 'اكتب اسمك ونرسل طلبك لمالك المخطط ليرد عليك بالسعر وموعد المعاينة' : 'اكتب اسمك ونبلغ المالك بطلبك'}</p>
-      <label class="fld" for="lName">الاسم</label><input class="inp" id="lName" autocomplete="name">
+      <label class="fld" for="lPhone">رقم الجوال</label><input class="inp" id="lPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr">
+      <label class="fld" for="lName">الاسم</label><input class="inp" id="lName" autocomplete="name"><input id="lHp" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="fld">الهدف</label><div class="x-seg" id="lGoalSeg">${['سكن', 'استثمار', 'تجاري'].map((g, i) => `<button type="button" class="${(p && p.kind === 'com' ? i === 2 : !i) ? 'on' : ''}" data-goal="${g}">${g}</button>`).join('')}</div>
-      <button type="button" class="btn g w" id="lSend">${wa ? 'أرسل الطلب بالواتساب' : 'جهز الطلب'}</button>
-      ${wa ? '' : '<p class="note">رقم مبيعات المخطط لم يربط بهذا الرابط بعد. نجهز لك رسالة الطلب لترسلها</p>'}</div>`);
+      <button type="button" class="btn g w" id="lSend">أرسل الطلب</button>
+      <p class="note">يصل طلبك مباشرة لفريق مبيعات المخطط · نستخدم رقمك للتواصل بخصوص هذا الطلب فقط</p></div>`);
     let goal = p && p.kind === 'com' ? 'تجاري' : 'سكن'; $('#lGoalSeg').onclick = e => { const g = e.target.closest('[data-goal]'); if (!g) return; goal = g.dataset.goal; $$('#lGoalSeg button').forEach(x => x.classList.toggle('on', x === g)); };
     $('#lSend').onclick = () => {
       const nm = $('#lName').value.trim();
       const msg = `السلام عليكم${nm ? ' معك ' + nm : ''}\nأرغب في ${p ? `السعر ومعاينة ${p.no ? 'القطعة ' + p.no : 'القطعة التجارية'}${p.block ? ' بلوك ' + p.block : ''} في ${plan().name} (${ar(p.area)} م²)` : `قطعة في ${plan().name}`}\nالهدف: ${goal}${p ? '\n' + linkFor(p.id) : ''}`;
-      track('lead', { plot: p && p.id, wa: !!wa });
-      window.open('https://wa.me/' + (wa || '') + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); closeModal(); toast(wa ? 'فتحنا واتساب برسالتك' : 'جهزنا الرسالة في واتساب');
+      const ph = $('#lPhone').value.replace(/[\s-]/g, '');
+      if (!/^(?:\+?966|0)?5\d{8}$/.test(ph)) { const i = $('#lPhone'); i.classList.add('bad'); i.focus(); toast('اكتب رقم جوال سعودي صحيح يبدأ بـ 05'); return; }
+      const sb = $('#lSend'); sb.disabled = true; sb.textContent = 'جار الإرسال';
+      window.sendLead({ type: 'plot', ref: p ? (p.no || 'بدون رقم') : '', name: nm, phone: ph, goal, plan: plan().name, website: $('#lHp').value }).then(ok => {
+        track(ok ? 'lead' : 'lead_failed', { plot: p && p.id, wa: !!wa });
+        const waUrl = 'https://wa.me/' + (wa || '') + '?text=' + encodeURIComponent(msg);
+        $('#modalCard').innerHTML = `<div class="x-lead x-done"><div class="x-lh"><b>${ok ? 'وصل طلبك' : 'لم يصل الطلب'}</b><button type="button" class="x-ib" data-close aria-label="إغلاق">✕</button></div><p class="sub">${ok ? 'يتواصل معك فريق مبيعات المخطط على ' + esc(ph) + ' بالسعر وموعد المعاينة' : 'تعذر الإرسال من هنا · رسالتك جاهزة على واتساب'}</p><div class="row">${ok && !wa ? '' : `<a class="btn ${ok ? 'o' : 'g'}" target="_blank" rel="noopener" href="${waUrl}">${ok ? 'تابع على واتساب' : 'أرسل على واتساب'}</a>`}<button type="button" class="btn g" data-close>كمل التصفح</button></div></div>`;
+      });
     };
-    setTimeout(() => { const i = $('#lName'); i && i.focus(); }, 120);
+    setTimeout(() => { const i = $('#lPhone'); i && i.focus(); }, 120);
   }
 
   /* ================= navigation: explore + favourites (no budget matcher: prices are not published) ================= */

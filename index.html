@@ -21,12 +21,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#06161A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041215'/%3E%3Cpath d='M14 40l18-10 18 10-18 10z' fill='%2312A596'/%3E%3Cpath d='M14 30l18-10 18 10-18 10z' fill='%235FE3D2' opacity='.85'/%3E%3Cpath d='M14 20l18-10 18 10-18 10z' fill='%23D6C08F'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://eu-assets.i.posthog.com" crossorigin><link rel="preconnect" href="https://server.arcgisonline.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="script" href="vendor/maplibre-gl.js"><link rel="preload" as="fetch" href="data/plan.json" crossorigin><link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css?v=202612221800">
 <link rel="stylesheet" href="v24.css?v=202612221800">
-<link rel="stylesheet" href="x.css?v=202612221800">
+<link rel="stylesheet" href="x.css?v=202612310100">
 <link rel="stylesheet" href="xr.css?v=202612301900">
 </head>
 <body>
@@ -128,10 +128,15 @@
 
 <div class="loader" id="loader"><div class="ld-mark"><i></i><i></i><i></i></div><p>نجهّز لك المخطط من فوق…</p></div>
 
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias set_config reset setPersonProperties group getFeatureFlag isFeatureEnabled onFeatureFlags opt_out_capturing opt_in_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_mLXSGo6Cr8nB29UwLJMzAxwjAzEXioSGhHivMemqtPqu',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',person_profiles:'always',capture_pageview:true,capture_pageleave:true,autocapture:true,session_recording:{maskAllInputs:true}});
+posthog.register({site:'atlas',client:new URLSearchParams(location.search).get('client')||'demo'});
+</script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 <script defer src="vendor/maplibre-gl.js"></script>
 <script defer src="vendor/qrcode.js"></script>
-<script defer src="app.js?v=202612301930"></script>
+<script defer src="app.js?v=202612310100"></script>
 <script defer src="planner.js?v=202612221800"></script>
 <script defer src="report.js?v=202612221800"></script>
 <script defer src="sketch.js?v=202612221800"></script>
@@ -142,13 +147,14 @@
 <script defer src="ui.js?v=202612221800"></script>
 <script defer src="eye.js?v=202612221800"></script>
 <script defer src="shell.js?v=202612221800"></script>
-<script defer src="wx.js?v=202612221800"></script>
+<script defer src="wx.js?v=202612310100"></script>
 <script defer src="dims.js?v=202612221800"></script>
-<script defer src="plaza-boot.js?v=202612221800"></script>
+<script defer src="plaza-boot.js?v=202612310100"></script>
 <script defer src="daily.js?v=202612221800"></script>
 <script defer src="v24.js?v=202612221800"></script>
-<script defer src="x.js?v=202612301930"></script>
-<script defer src="xr.js?v=202612301900"></script>
+<script defer src="x.js?v=202612310100"></script>
+<script defer src="xr.js?v=202612310100"></script>
+<script defer src="elev.js?v=202612310100"></script>
 <script defer src="back.js?v=202612221800"></script>
 </body>
 </html>

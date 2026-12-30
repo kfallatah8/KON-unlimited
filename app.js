@@ -21,7 +21,11 @@ const A = window.A = {
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2400); }
 function track(ev, p) { try { const k = 'atlas.ev'; const o = JSON.parse(localStorage.getItem(k) || '{}'); o[ev] = (o[ev] || 0) + 1; localStorage.setItem(k, JSON.stringify(o)); } catch (e) { } if (window.posthog) posthog.capture(ev, p); }
 function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('atlas.' + k) || 'null'); localStorage.setItem('atlas.' + k, JSON.stringify(v)); } catch (e) { return null; } }
-function linkFor(id, rep) { return location.origin + location.pathname + (window.Daily && Daily.code ? '?s=' + Daily.code : '') + '#' + (rep ? 'r=' : 'p=') + id; }
+function linkFor(id, rep) {
+  const q = new URLSearchParams(); const cur = new URLSearchParams(location.search); ['client', 'wa'].forEach(k => cur.get(k) && q.set(k, cur.get(k))); if (window.Daily && Daily.code) q.set('s', Daily.code);
+  const qs = q.toString() ? '?' + q : '';
+  return rep ? location.origin + location.pathname + qs + '#r=' + id : location.origin + '/p/' + encodeURIComponent(id) + qs; // /p/<id> carries its own link preview
+}
 async function copy(txt, msg) { try { await navigator.clipboard.writeText(txt); toast(msg || 'تم النسخ'); } catch (e) { prompt('انسخ:', txt); } }
 function ppmLabel(p) { return fmt(p.price) + ' ر.س/م²'; }
 function walk(m) { return Math.max(1, Math.round(m / 80)); }

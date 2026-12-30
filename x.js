@@ -156,18 +156,23 @@
       <label class="fld" for="lName">الاسم <i>اختياري</i></label><input class="inp" id="lName" autocomplete="name">
       <label class="fld">الهدف</label><div class="x-seg" id="lGoalSeg">${['سكن', 'استثمار', 'تجاري'].map((g, i) => `<button type="button" class="${i ? '' : 'on'}" data-goal="${g}">${g}</button>`).join('')}</div>
       <button type="button" class="btn g w" id="lSend">إرسال الطلب</button>
-      <p class="note">نسخة تجريبية: يحفظ الطلب في جهازك ويظهر في لوحة المالك. بياناتك لا ترسل لأي جهة.</p></div>`);
+      <input id="lHp" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="note">يصل طلبك مباشرة لفريق المبيعات · نستخدم رقمك للتواصل بخصوص هذا الطلب فقط</p></div>`);
     let goal = 'سكن'; $('#lGoalSeg').onclick = e => { const g = e.target.closest('[data-goal]'); if (!g) return; goal = g.dataset.goal; $$('#lGoalSeg button').forEach(x => x.classList.toggle('on', x === g)); };
     setTimeout(() => { const i = $('#lPhone'); i && i.focus(); }, 120);
     $('#lSend').onclick = () => {
       const ph = $('#lPhone').value.replace(/[\s-]/g, '');
       if (!/^(?:\+?966|0)?5\d{8}$/.test(ph)) { const i = $('#lPhone'); i.classList.add('bad'); i.focus(); toast('اكتب رقم جوال سعودي صحيح يبدأ بـ 05'); return; }
-      const leads = store('leads') || []; leads.unshift({ t: Date.now(), name: $('#lName').value.trim() || 'بدون اسم', phone: ph, goal, plot: p ? p.id : null, req: matchReq || null }); store('leads', leads); track('lead', { plot: p && p.id });
+      const leads = store('leads') || []; leads.unshift({ t: Date.now(), name: $('#lName').value.trim() || 'بدون اسم', phone: ph, goal, plot: p ? p.id : null, req: matchReq || null }); store('leads', leads);
+      const sb = $('#lSend'); sb.disabled = true; sb.textContent = 'جار الإرسال';
+      window.sendLead({ type: p ? 'plot' : 'match', ref: p ? p.id : '', name: $('#lName').value.trim(), phone: ph, goal, note: matchReq ? 'طلب مطابقة: ' + JSON.stringify(matchReq).slice(0, 300) : '', website: ($('#lHp') || {}).value || '' }).then(ok => {
+      track(ok ? 'lead' : 'lead_failed', { plot: p && p.id });
+      if (!ok) { sb.disabled = false; sb.textContent = 'أعد الإرسال'; toast('تعذر الإرسال الآن · تحقق من الاتصال وأعد المحاولة'); return; }
       const fav = p && (A.favs || []).includes(p.id);
       $('#modalCard').innerHTML = `<div class="x-lead x-done"><div class="x-tick">${sv(IC.ok, 30)}</div><b>وصل طلبك</b><p class="sub">${p ? `قطعة ${N(p.id)} · ${N(fmt(p.total))} ر.س` : 'سجلنا طلبك'}</p>
         <ol><li>يتواصل معك المالك أو المسوق المعتمد خلال يوم عمل</li><li>${p ? 'تحددون موعد المعاينة على الطبيعة' : 'نرسل لك القطع المطابقة أول ما تتوفر'}</li><li>${p ? 'رابط القطعة وتقريرها معك للمراجعة في أي وقت' : 'تقدر تعدل طلبك في أي وقت'}</li></ol>
         <div class="row">${p && !fav ? `<button type="button" class="btn o" id="xFavNow">احفظها في مفضلتي</button>` : ''}<button type="button" class="btn g" data-close>كمل التصفح</button></div></div>`;
       const fb = $('#xFavNow'); if (fb) fb.onclick = () => { A.favs.push(p.id); store('favs', A.favs); fb.textContent = 'محفوظة ✓'; fb.disabled = true; nav(); };
+      });
     };
   }
 
