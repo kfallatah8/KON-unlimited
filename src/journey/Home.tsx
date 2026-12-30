@@ -26,8 +26,12 @@ const hs = {
     forT: ['لكل قطاع بابه'],
     forL: 'اختر قطاعك وادخل',
     ownGo: 'وأنظمة جاهزة بنيناها',
-    netT: ['نكمل بعضنا'], netGo: 'قدّم طلب الشراكة',
+    netT: ['نكمل بعضنا'], netGo: 'قدم طلب الشراكة',
     all: 'كل كُن',
+    led: [['+80', 'دراسة حالة منجزة'], ['+4,200', 'ساعة استشارية']],
+    voiceK: 'كلمة المؤسس',
+    voice: ['كلنا لدينا مشاكل', 'لكن المشكلة بداية الحل'],
+    voiceBy: 'خالد · مؤسس كُن', voiceGo: 'القصة كاملة',
   }),
   en: {
     title: ['Whatever the challenge', 'we will be there'],
@@ -47,6 +51,10 @@ const hs = {
     ownGo: 'And ready systems we built',
     netT: ['We complete each other'], netGo: 'Apply for partnership',
     all: 'All of KON',
+    led: [['80+', 'case studies delivered'], ['4,200+', 'consulting hours']],
+    voiceK: 'From the founder',
+    voice: ['We all have problems', 'but a problem is where the solution begins'],
+    voiceBy: 'Khalid · founder of KON', voiceGo: 'The full story',
   },
 }
 
@@ -83,7 +91,15 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
       <section className="h-proof" aria-label={x.proofK}>
         <div className="wrap">
           <ul data-r>
-            {c.cases.items.map((k, i) => (
+            {x.led.map(([n, l], i) => (
+              <li key={`l${i}`}>
+                <a href={i === 0 ? '#/cases' : '#/who/founder'}>
+                  <b dir="ltr">{n}</b>
+                  <span>{l}</span>
+                </a>
+              </li>
+            ))}
+            {c.cases.items.slice(0, 2).map((k, i) => (
               <li key={i}>
                 <a href={`#/cases/${CASE_IDS[i]}`}>
                   <b dir="ltr">{k.metric}</b>
@@ -136,6 +152,16 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
             </ul>
             <p className="h-more" data-r><a className="go" href="#/own">{x.ownGo}<i aria-hidden="true" /></a></p>
           </div>
+        </div>
+      </section>
+
+      <section className="h-sec h-voice" aria-label={x.voiceK}>
+        <div className="wrap">
+          <figure data-r>
+            <p className="h-k">{x.voiceK}</p>
+            <blockquote>{x.voice.map((l, i) => <span className="l" key={i}>{l}</span>)}</blockquote>
+            <figcaption>{x.voiceBy}<a className="go" href="#/who/founder">{x.voiceGo}<i aria-hidden="true" /></a></figcaption>
+          </figure>
         </div>
       </section>
 

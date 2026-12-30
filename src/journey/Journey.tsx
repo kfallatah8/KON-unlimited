@@ -106,6 +106,12 @@ function Header({ c, lang, setLang }: { c: Copy; lang: Lang; setLang: (l: Lang) 
         </span>
       </a>
       <nav className="jh-nav" aria-label={lang === 'ar' ? 'رئيسي' : 'Main'}>
+        <span className="jh-links">
+          {(lang === 'ar'
+            ? [['#what', 'من نحن'], ['#how', 'كيف نعمل'], ['#for', 'القطاعات'], ['#/cases', 'أعمالنا'], ['#/partner', 'الشراكة']]
+            : [['#what', 'About'], ['#how', 'How we work'], ['#for', 'Sectors'], ['#/cases', 'Work'], ['#/partner', 'Partners']]
+          ).map(([h, t]) => <a key={h} href={h}>{t}</a>)}
+        </span>
         <button type="button" className="jh-lang" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={c.meta.switchLabel}>{c.meta.switchTo}</button>
         <a className="jh-start" href="#start">{c.meta.start}</a>
       </nav>

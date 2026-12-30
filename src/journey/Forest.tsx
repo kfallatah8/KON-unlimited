@@ -169,7 +169,7 @@ export function Network({ lang, only, bare }: { lang: Lang; only?: string; bare?
         {list.map((p) => (
           <li key={p.id}>
             <a href={only ? undefined : p.href} className={p.keep ? 'is-keep' : undefined}>
-              <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className={`net-${p.id}`} />
+              <img src={p.src} alt={p.alt} width={p.w} height={p.h} decoding="async" className={`net-${p.id}`} />
               {!only && <span>{x.net[p.id]}</span>}
             </a>
           </li>

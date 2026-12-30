@@ -1413,3 +1413,63 @@ body { font-size: var(--t-sm); }
 .lab { font-family: var(--f-d); font-weight: 400; font-size: var(--t-lg); line-height: 1.5; }
 .team-b, .h-proof a, .h-stone figcaption, .start-stone .hint { font-size: var(--t-sm); }
 .team-r { font-size: var(--t-sm); }
+
+/* ── Elevate (2026-12-30) ─────────────────────────────────────────────
+   Audit of the live home: dead vertical gaps (≈40% of the page was empty
+   space between sections), supporting lines at meta size in dim ink,
+   heading columns floating alone while their lists scroll, no way to
+   jump between sections, a disabled button that read as missing.
+   This block tightens rhythm, raises reading size + contrast, pins the
+   section headings beside their content, and adds a quiet section nav.
+   Palette, fonts and silk are unchanged. */
+:root, :root[data-theme] { --hsec: clamp(5.2rem, 13vh, 8.5rem); }
+@media (max-width: 820px) { :root, :root[data-theme] { --hsec: clamp(4.4rem, 11vh, 5.8rem); } }
+.h-sec { padding-block-start: var(--hsec); }
+.h-sec::before { inset-block-start: calc(var(--hsec) * 0.4); }
+
+/* reading size: no supporting line under 17px on phone, 18px on desktop */
+.h-rows p, .h-sub, .h-proof span { font-size: clamp(1.06rem, 1.25vw, 1.16rem); line-height: 1.85; color: var(--dim); }
+.h-rows li { padding-block: calc(var(--s4) * 0.9); }
+.h-rows h3 { font-size: clamp(1.5rem, 2.1vw, 1.85rem); }
+
+/* the heading travels with its list on wide screens */
+@media (min-width: 900px) {
+  .h-split > .h-head { position: sticky; inset-block-start: 6.5rem; }
+}
+
+/* proof ledger: four facts, track record first */
+.h-proof ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.h-proof em { margin-block-start: 0.15rem; color: var(--ink); font-size: var(--t-xs); }
+@media (max-width: 820px) {
+  .h-proof ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-proof li:nth-child(3) { border-inline-start: 0; }
+  .h-proof li:nth-child(n+3) { border-block-start: 1px solid rgb(var(--gold-rgb) / 0.18); }
+  .h-proof li:nth-child(odd) a { padding-inline-start: 0; }
+  .h-proof a { padding: var(--s3) var(--s2); }
+}
+
+/* sectors: a real hit area and a resting affordance */
+.h-doors a { min-height: 3.75rem; justify-content: space-between; gap: var(--s2); }
+.h-doors a::after { content: ''; flex: none; width: 0.42rem; height: 0.42rem; border-block-start: 1px solid currentColor; border-inline-start: 1px solid currentColor; transform: rotate(-135deg); opacity: 0.35; transition: opacity 0.4s var(--e), transform 0.5s var(--e); }
+:root[dir='ltr'] .h-doors a::after { transform: rotate(135deg); }
+.h-doors a:hover::after, .h-doors a:focus-visible::after { opacity: 1; }
+
+/* founder voice: one quiet line with a face behind it */
+.h-voice figure { margin: 0 auto; max-width: 46rem; text-align: center; display: grid; justify-items: center; }
+.h-voice .h-k { justify-content: center; font-family: var(--f-b); font-size: var(--t-sm); letter-spacing: 0.04em; color: var(--gold); }
+.h-voice .h-k::after { content: ''; width: var(--s5); height: 1px; background: currentColor; opacity: 0.5; }
+.h-voice blockquote { margin: var(--s3) 0 0; font-family: var(--f-d); font-weight: 400; font-size: clamp(1.75rem, 3.6vw, 2.9rem); line-height: 1.55; color: var(--ink); text-wrap: balance; }
+.h-voice blockquote .l { display: block; }
+.h-voice blockquote .l + .l { color: var(--gold-hi); }
+.h-voice figcaption { display: grid; justify-items: center; gap: var(--s2); margin-block-start: var(--s4); color: var(--dim); font-size: var(--t-sm); }
+
+/* section nav, wide screens only; phones keep the two-control header */
+.jh-links { display: none; }
+@media (min-width: 1080px) {
+  .jh-links { display: inline-flex; align-items: center; gap: 0.2rem; margin-inline-end: 1.2rem; }
+  .jh-links a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 0.85rem; color: var(--dim); font-size: 0.98rem; text-decoration: none; transition: color 0.35s; }
+  .jh-links a:hover, .jh-links a:focus-visible { color: var(--gold-hi); }
+}
+
+/* a disabled step button still reads as a button */
+.btn:disabled { opacity: 0.55; border-color: rgb(var(--ink-rgb) / 0.22); }
