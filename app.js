@@ -2,8 +2,8 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const fmt = n => Math.round(n).toLocaleString('en-US');
-const money = n => n >= 1e6 ? (Math.round(n / 1e4) / 100).toLocaleString('en-US') + ' مليون' : fmt(n);
+const fmt = n => n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('en-US');
+const money = n => n == null ? '—' : n >= 1e6 ? (Math.round(n / 1e4) / 100).toLocaleString('en-US') + ' مليون' : fmt(n);
 const N = v => `<bdi class="num">${v}</bdi>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const STATUS = { available: 'متاحة', reserved: 'محجوزة', sold: 'مباعة' };
@@ -28,7 +28,7 @@ function walk(m) { return Math.max(1, Math.round(m / 80)); }
 
 /* ---------- client embed: the map on a client's own website, under their name, colour and contact ---------- */
 async function loadClient() {
-  const q = new URLSearchParams(location.search); if (!q.has('embed')) return null;
+  const q = new URLSearchParams(location.search); if (!q.has('embed') && !q.has('client')) return null;
   let c = {}; const slug = (q.get('client') || '').toLowerCase();
   if (/^[a-z0-9-]{2,40}$/.test(slug)) { try { const r = await fetch('data/clients/' + slug + '.json'); if (r.ok) { c = await r.json(); c.slug = slug; } } catch (e) { c = {}; } }
   const b = q.get('brand'), col = q.get('color'), wa = q.get('wa');
@@ -151,7 +151,8 @@ function addHtmlLabels() {
   A.labelMarkers = [];
   d.labels.features.forEach(f => { const el = document.createElement('div'); el.className = 'street-lbl'; el.textContent = 'شارع ' + f.properties.t; A.labelMarkers.push(new maplibregl.Marker({ element: el }).setLngLat(f.geometry.coordinates).addTo(map)); });
   d.services.features.forEach(f => {
-    const cs = f.geometry.coordinates[0]; const lon = (cs[0][0] + cs[2][0]) / 2, lat = (cs[0][1] + cs[2][1]) / 2;
+    if (f.properties.nolabel) return;
+    const cs = f.geometry.coordinates[0]; const [lon, lat] = f.properties.lc || [(cs[0][0] + cs[2][0]) / 2, (cs[0][1] + cs[2][1]) / 2];
     const el = document.createElement('div'); el.className = 'svc-lbl ' + f.properties.type; el.textContent = f.properties.name;
     A.labelMarkers.push(new maplibregl.Marker({ element: el }).setLngLat([lon, lat]).addTo(map));
   });

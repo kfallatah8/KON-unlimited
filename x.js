@@ -240,9 +240,10 @@
     if (start.done) return; start.done = true; document.body.classList.add('x25');
     window.renderExplore = home; window.renderDetail = detail; window.leadForm = lead;
     buildNav(); clicks(); gestures(); drawerExtras(); setTimeout(rail, 400);
-    X.list = sorted().map(p => p.id); if (A.tab === 'explore') { if (A.selected) detail(A.byId[A.selected]); else home(); } nav();
+    if (!(A.data && A.data.plan && A.data.plan.real)) { X.list = sorted().map(p => p.id); if (A.tab === 'explore') { if (A.selected) detail(A.byId[A.selected]); else home(); } } nav(); // a real plan is drawn by xr.js
   }
   const wait = () => { if (document.body.classList.contains('v24')) start(); else if ((wait.n = (wait.n || 0) + 1) < 300) setTimeout(wait, 50); };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', wait); else wait();
+  X.watch = watch; X.nav = nav;
   window.X25 = X;
 })();

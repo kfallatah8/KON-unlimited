@@ -30,7 +30,7 @@ window.Real = (() => {
 
   /* ---------- builders ---------- */
   function buildings() {
-    const out = [];
+    const out = []; if (A.data.plan.real) return out; // a real plan shows the land as it is today: nothing is built on it yet
     A.data.fc.features.forEach((f, i) => {
       const p = A.plots[i]; if (!p || p.status !== 'sold') return;
       const F = frame(f.geometry.coordinates[0]); const h = hash(p.id); const col = VILLA[h % VILLA.length];
@@ -77,6 +77,7 @@ window.Real = (() => {
   }
   function services() {
     const out = [], ground = [], paths = [];
+    if (A.data.plan.real) return { out, ground, paths }; // services are not built yet: the plan shows them as flat areas
     A.data.services.features.forEach(f => {
       const F = frame(f.geometry.coordinates[0]); const t = f.properties.type; const ha = F.L1 / 2, hb = F.L2 / 2;
       if (t === 'park') {
