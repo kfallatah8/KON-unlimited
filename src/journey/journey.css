@@ -1473,3 +1473,34 @@ body { font-size: var(--t-sm); }
 
 /* a disabled step button still reads as a button */
 .btn:disabled { opacity: 0.55; border-color: rgb(var(--ink-rgb) / 0.22); }
+
+/* =====================================================================================
+   Round 2 (2026-12-30): every sector page gets a real body (what we solve, the psychology
+   behind it, what you hold after 90 days); nothing on any page reads under 16px; lists
+   never fade at rest; inner pages use the desktop width.
+   ===================================================================================== */
+:root, :root[data-theme] { --t-xs: 1rem; }
+.map-t { opacity: 1; }
+.door { display: grid; gap: clamp(3.4rem, 8vh, 5.5rem); margin-block-start: clamp(2.6rem, 6vh, 4rem); }
+.door .lab { color: var(--gold); margin-block-end: 1.4rem; }
+.door-gains ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 clamp(2rem, 5vw, 4.5rem); }
+.door-gains li { padding-block: clamp(1.5rem, 3vw, 2rem); border-block-start: 1px solid var(--line); }
+.door-gains h3 { margin: 0 0 0.55rem; font-family: var(--f-d); font-weight: 400; font-size: clamp(1.45rem, 2.1vw, 1.8rem); line-height: 1.45; color: var(--ink); }
+:root[lang='en'] .door-gains h3 { line-height: 1.2; }
+.door-gains p { margin: 0; font-size: clamp(1.06rem, 1.25vw, 1.16rem); line-height: 1.95; color: var(--dim); max-width: 34em; }
+:root[lang='en'] .door-gains p { line-height: 1.65; }
+@media (min-width: 900px) { .door-gains ul { grid-template-columns: 1fr 1fr; } }
+.door-mind { margin: 0; padding: clamp(2rem, 4.5vw, 3.2rem) clamp(1.4rem, 4vw, 3rem); background: rgb(var(--gold-rgb) / 0.05); border-inline-start: 2px solid rgb(var(--gold-rgb) / 0.55); border-radius: 2px; max-width: 52rem; }
+.door-mind .lab { margin-block-end: 0.9rem; }
+.door-mind blockquote { margin: 0; display: grid; gap: 0.6rem; }
+.door-mind b { font-family: var(--f-d); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.35; color: var(--gold-hi); }
+.door-mind span { font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.9; color: var(--ink); }
+.door-after ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 52rem; }
+.door-after li { position: relative; padding: 1.15rem 0; padding-inline-start: 2.1rem; border-block-start: 1px solid var(--line); font-size: clamp(1.12rem, 1.45vw, 1.3rem); line-height: 1.8; color: var(--ink); }
+.door-after li::before { content: ''; position: absolute; inset-inline-start: 0.2rem; inset-block-start: 1.85rem; width: 0.8rem; height: 0.45rem; border-inline-start: 1.5px solid var(--brass-hi); border-block-end: 1.5px solid var(--brass-hi); transform: rotate(-45deg); }
+.door .facts, .door .leaf-go { margin-block: 0; }
+/* inner pages: give the reading column the desktop width instead of a narrow strip */
+@media (min-width: 1100px) { .layer .wrap { max-width: 74rem; } }
+/* sector pages name their sector above the headline */
+.layer #leaf:has(.door) .ch-q { display: flex; align-items: center; margin-block-end: 1.6rem; color: var(--gold); font-size: var(--t-sm); }
+.layer #leaf:has(.door) .ch-n { display: none; }

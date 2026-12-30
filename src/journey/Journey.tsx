@@ -347,17 +347,17 @@ function Partner({ c, lang }: { c: Copy; lang: Lang }) {
   )
 }
 
-function Founder({ c }: { c: Copy }) {
+function Founder({ c, page }: { c: Copy; page?: boolean }) {
   const f = c.founder
   return (
     <section className="ch founder" id="founder" aria-label={f.k}>
       <div className="wrap">
-        <p className="lab" data-r>{f.k}</p>
+        {page ? <h1 className="lab" data-r>{f.k}</h1> : <p className="lab" data-r>{f.k}</p>}
         <div className="founder-t">
           {f.paragraphs.map((p, i) => <p key={i} data-r>{p}</p>)}
         </div>
         <p className="punch" data-r>{f.punch}</p>
-        <p className="sign" data-r><b>{f.name}</b><span>{f.role}</span><span>{f.roleSub}</span></p>
+        <p className="sign" data-r><b>{f.name}</b><span>{f.role}</span>{f.roleSub && <span>{f.roleSub}</span>}</p>
       </div>
     </section>
   )
@@ -534,7 +534,7 @@ export default function Journey() {
               ? <a className="go is-back" href={`#/${top}`}>{index[at]?.q}<i aria-hidden="true" /></a>
               : <a className="go is-back" href={here === 'all' ? '#top' : '#/all'}>{here === 'all' ? x.back : x.all}<i aria-hidden="true" /></a>}
           </p>
-          {here === 'all' ? <All nodes={nodes} lang={lang} /> : sub ? <Leaf path={here} c={c} lang={lang} founder={<Founder c={c} />} /> : page[here]}
+          {here === 'all' ? <All nodes={nodes} lang={lang} /> : sub ? <Leaf path={here} c={c} lang={lang} founder={<Founder c={c} page />} /> : page[here]}
           {here !== 'all' && <Onward path={here} nodes={nodes} c={c} lang={lang} />}
         </main>
       ) : (

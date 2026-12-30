@@ -1,6 +1,7 @@
 import type React from 'react'
 import { breathe, type Copy, type Lang } from './content'
 import { Chapter, Lines } from './Kit'
+import DOORS from './data/doors.json'
 
 /**
  * The forest (khalid 2026-12-22 16:46Z): the home stays short and proves nothing, and the depth
@@ -13,6 +14,7 @@ import { Chapter, Lines } from './Kit'
 export interface Node { path: string; top: string; n: string; q: string; title: string }
 
 const TOPS = ['who', 'doors', 'need', 'begin', 'price', 'cases', 'own', 'team', 'partner'] as const
+type Door = { t: string[]; lede: string; mind: string[]; gains: string[][]; after: string[] }
 export const CASE_IDS = ['telkomsel', 'gamesclub', 'rosella']
 
 // What each sector is truly tied to: KON's own systems and platforms, a story, a senior lead.
@@ -58,6 +60,7 @@ const xs = {
     measuresQ: 'مؤشرات كُن', measuresT: ['ما نقرؤه معك', 'وما نضيفه نحن'],
     questionsQ: 'أسئلة القيمة', questionsT: ['ما قد تسأله', 'عن القيمة'],
     trustQ: 'الضمانات',
+    gainsK: 'ما نحله لك', mindK: 'من علم النفس', afterK: 'بعد 90 يوما بين يديك',
     sectorK: 'قطاعه', teamK: 'من معك فيه', fullGo: 'الصفحة الكاملة للقطاع', openGo: 'افتحه وجرّبه', story: 'اقرأ القصة',
     netK: 'من شبكتنا',
     net: { digetpay: 'الشريك المالي', telkomsel: 'دخول السوق السعودي', gamesclub: 'التشغيل والضيافة' } as Record<string, string>,
@@ -76,6 +79,7 @@ const xs = {
     measuresQ: 'KON measures', measuresT: ['What we read with you', 'and what we add'],
     questionsQ: 'Questions on value', questionsT: ['What you may ask', 'about value'],
     trustQ: 'Assurances',
+    gainsK: 'What we solve', mindK: 'From psychology', afterK: 'In your hands after 90 days',
     sectorK: 'Its sector', teamK: 'With you on this', fullGo: 'The full sector page', openGo: 'Open and try it', story: 'Read the story',
     netK: 'From our network',
     net: { digetpay: 'Financial partner', telkomsel: 'Saudi market entry', gamesclub: 'Operations and hospitality' } as Record<string, string>,
@@ -201,13 +205,33 @@ export function Leaf({ path, c, lang, founder }: { path: string; c: Copy; lang: 
     if (!d) return null
     const m = SECTOR[id]?.team
     const lead = m === undefined ? null : c.team.members[m]
+    const r = (DOORS as Record<Lang, Record<string, Door>>)[lang][id]
+    if (!r) {
+      return (
+        <Chapter n={n} id="leaf" q={parent} title={[d.n]} lede={d.line}>
+          {lead && <Facts rows={[{ k: x.teamK, b: <><b>{lead.name}</b><span>{lead.b}</span></> }]} />}
+          <p className="leaf-go" data-r><a className="btn" href="#start">{c.doors.tailGo}</a></p>
+        </Chapter>
+      )
+    }
     return (
-      <Chapter n={n} id="leaf" q={parent} title={[d.n]} lede={d.line}>
-        {lead && <Facts rows={[{ k: x.teamK, b: <><b>{lead.name}</b><span>{lead.b}</span></> }]} />}
-        <p className="leaf-go" data-r>
-          <a className="btn" href="#start">{c.doors.tailGo}</a>
-          <a className="go" href={`/site.html#/${d.id}`}>{x.fullGo}<i aria-hidden="true" /></a>
-        </p>
+      <Chapter n={n} id="leaf" q={d.n} title={r.t} lede={r.lede}>
+        <div className="door">
+          <section className="door-gains" aria-label={x.gainsK} data-r>
+            <p className="lab">{x.gainsK}</p>
+            <ul>{r.gains.map(([t, b], i) => <li key={i}><h3>{t}</h3><p>{b}</p></li>)}</ul>
+          </section>
+          <figure className="door-mind" data-r>
+            <p className="lab">{x.mindK}</p>
+            <blockquote><b>{r.mind[0]}</b><span>{r.mind[1]}</span></blockquote>
+          </figure>
+          <section className="door-after" aria-label={x.afterK} data-r>
+            <p className="lab">{x.afterK}</p>
+            <ul>{r.after.map((a, i) => <li key={i}>{a}</li>)}</ul>
+          </section>
+          {lead && <Facts rows={[{ k: x.teamK, b: <><b>{lead.name}</b><span>{lead.b}</span></> }]} />}
+          <p className="leaf-go" data-r><a className="btn" href="#start">{c.doors.tailGo}</a></p>
+        </div>
       </Chapter>
     )
   }
