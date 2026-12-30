@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1518">
+<title>مخطط الياقوت · تقصي</title>
+<meta name="description" content="قطع تجارية متاحة في مخطط الياقوت شمال جدة مع ملف استثماري لكل قطعة ومزاد إلكتروني">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="data/yaqout.json?v=3" as="fetch" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<div id="map" aria-label="خريطة المخطط على صورة القمر الصناعي"></div>
+
+<header class="top">
+  <a class="brand" href="#/" aria-label="الرئيسية">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 29 10v12L16 29 3 22V10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 9v14M10 13l6 4 6-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <span class="bt"><b>تقصي</b><small>مخطط الياقوت · جدة</small></span>
+  </a>
+  <nav class="tabs" aria-label="الأقسام">
+    <a href="#/" data-nav="home">القطع</a>
+    <a href="#/auction" data-nav="auction">المزاد</a>
+    <a href="strategy.html" data-nav="ext">المنظومة</a>
+  </nav>
+</header>
+
+<div class="mapctl" aria-label="أدوات الخريطة">
+  <button type="button" id="cFit" title="المخطط كاملا" aria-label="المخطط كاملا"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button type="button" id="cNorth" title="الشمال للأعلى" aria-label="الشمال للأعلى"><svg viewBox="0 0 24 24"><path d="M12 3l5 14-5-3-5 3z"/></svg><i>ش</i></button>
+  <button type="button" id="cTilt" title="منظور مائل" aria-label="منظور مائل"><svg viewBox="0 0 24 24"><path d="M3 17l9 4 9-4M3 12l9 4 9-4M12 3 3 7l9 4 9-4z"/></svg></button>
+</div>
+
+<div class="legend" aria-hidden="true">
+  <span><i class="lg-av"></i>متاحة</span><span><i class="lg-so"></i>مباعة</span><span><i class="lg-sv"></i>خدمات</span>
+</div>
+
+<main class="sheet" id="sheet" data-snap="1" aria-live="polite">
+  <div class="grip" id="grip" role="button" tabindex="0" aria-label="تكبير أو تصغير اللوحة"><i></i></div>
+  <div class="sheet-in" id="view"></div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script defer src="vendor/maplibre-gl.js"></script>
+<script defer src="app.js?v=3"></script>
+</body>
+</html>

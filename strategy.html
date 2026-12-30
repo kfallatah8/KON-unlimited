@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1518">
+<title>منظومة مزادات تقصي · دراسة الحالة والاستراتيجية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1518;--ink2:#111f23;--ink3:#18292e;--line:rgba(236,228,212,.12);--line2:rgba(236,228,212,.22);--tx:#f2ede3;--tx2:rgba(242,237,227,.74);--tx3:rgba(242,237,227,.52);--sand:#d9b878;--sand2:#f0d9a6;--mint:#5fd3b5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--ink);color:var(--tx);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,Tahoma,sans-serif;font-size:18px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,21,24,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1080px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+.bar b{font-size:18px}.bar small{color:var(--tx3);font-size:13px}
+.bar nav{margin-inline-start:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.bar nav a{white-space:nowrap;text-decoration:none;font-size:14px;color:var(--tx2);padding:8px 12px;border-radius:10px;border:1px solid var(--line)}
+.bar nav a.cta{background:var(--sand);color:var(--ink);border-color:var(--sand);font-weight:600}
+main{max-width:780px;margin:auto;padding:0 22px 120px}
+.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--sand);font-size:14px;font-weight:600;letter-spacing:.02em}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.3;font-weight:700;margin:12px 0 18px}
+.lead{font-size:20px;color:var(--tx2);line-height:1.8}
+section{padding:56px 0 8px}
+h2{font-size:28px;line-height:1.4;font-weight:700;margin-bottom:8px}
+h2 small{display:block;font-size:14px;color:var(--sand);font-weight:600;margin-bottom:6px}
+h3{font-size:20px;font-weight:600;margin:26px 0 6px}
+p{margin:12px 0;color:var(--tx2)}
+p strong,li strong{color:var(--tx)}
+ul.l{list-style:none;margin:14px 0}
+ul.l li{position:relative;padding:8px 26px 8px 0;color:var(--tx2);border-top:1px solid var(--line)}
+ul.l li:first-child{border-top:0}
+ul.l li::before{content:"";position:absolute;right:4px;top:22px;width:8px;height:8px;border-radius:2px;background:var(--sand);transform:rotate(45deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card b{display:block;font-size:17px;margin-bottom:4px;color:var(--tx)}
+.card p{margin:4px 0 0;font-size:16px;line-height:1.75}
+.card .k{font-size:30px;font-weight:700;color:var(--sand2);line-height:1.2;display:block;margin-bottom:4px}
+.quote{border-inline-start:3px solid var(--sand);padding:6px 18px;margin:22px 0;font-size:22px;line-height:1.7;color:var(--tx)}
+.tbl{width:100%;border-collapse:collapse;margin:18px 0;font-size:16px}
+.tbl th,.tbl td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--sand);font-weight:600;font-size:14px}
+.tbl td{color:var(--tx2)}.tbl td:first-child{color:var(--tx);font-weight:600}
+.wrap{overflow-x:auto;margin:0 -22px;padding:0 22px}
+.phase{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.phase .t{color:var(--sand2);font-weight:700;font-size:16px}
+.phase b{color:var(--tx);display:block}
+.phase p{margin:4px 0 0;font-size:16px}
+.flow{display:flex;flex-direction:column;gap:0;margin:22px 0}
+.flow div{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative}
+.flow div+div{margin-top:22px}
+.flow div+div::before{content:"";position:absolute;top:-22px;right:34px;width:2px;height:22px;background:var(--line2)}
+.flow b{color:var(--sand2)}
+.flow span{display:block;color:var(--tx2);font-size:16px}
+.note{font-size:15px;color:var(--tx3);border-inline-start:2px solid var(--line2);padding:4px 14px;margin:16px 0}
+.src{font-size:14px;color:var(--tx3)}
+.src a{text-underline-offset:3px}
+.dec{background:linear-gradient(160deg,rgba(217,184,120,.14),rgba(217,184,120,.03));border:1px solid rgba(217,184,120,.4);border-radius:20px;padding:22px;margin-top:18px}
+.dec ol{padding-inline-start:22px;color:var(--tx2)}
+.dec li{margin:8px 0}
+@media (max-width:640px){body{font-size:17px}.tbl tr:first-child{display:none}.tbl tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.tbl td{display:block;border:0;padding:2px 0}.tbl td:first-child{font-size:18px;color:var(--sand2)}.wrap{margin:0;padding:0}.phase{grid-template-columns:1fr;gap:4px}.bar nav a:not(.cta){display:none}}
+@media print{.bar{display:none}body{background:#fff;color:#111}p,li,.tbl td{color:#333!important}.card,.flow div,.dec{background:#fff;border-color:#ccc}h2,h3,.card b,.tbl td:first-child{color:#111}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><div><b>تقصي</b> <small>منظومة المزادات العقارية</small></div>
+<nav><a href="#case">الحالة الأولى</a><a href="#eco">المنظومة</a><a href="#moat">الخنادق</a><a href="#gtm">الانطلاق</a><a href="#money">النموذج</a><a href="#risk">المخاطر</a><a class="cta" href="./">افتح مخطط الياقوت</a></nav></div></header>
+<main>
+
+<div class="hero">
+  <div class="eyebrow">دراسة حالة واستراتيجية طويلة المدى · ديسمبر 2026</div>
+  <h1>مزاد يعرف فيه المستثمر لماذا يزايد</h1>
+  <p class="lead">تقصي تحول كل أرض أو مبنى أو فندق إلى ملف استثماري مفتوح على الخريطة الحقيقية ثم تطرحه في مزاد علني إلكتروني نظامي · البداية من مخطط الياقوت شمال جدة بـ 11 قطعة تجارية متاحة</p>
+</div>
+
+<section id="sum">
+  <h2><small>الخلاصة في دقيقة</small>ما الذي نبنيه ولماذا الآن</h2>
+  <div class="grid">
+    <div class="card"><span class="k num">11</span><b>قطعة تجارية متاحة</b><p>في مخطط الياقوت من أصل 144 · مساحتها <span class="num">18,440</span> م²</p></div>
+    <div class="card"><span class="k">92 إلى 120</span><b>مليون ريال تقريبا</b><p>قيمة القطع المتاحة على نطاق أسعار العرض في الحي <span class="num">5,000</span> إلى <span class="num">6,500</span> ر/م² · ليست تقييما</p></div>
+    <div class="card"><span class="k">7</span><b>قطع متجاورة على الطريق</b><p>من 48 إلى 54 بواجهة تقارب <span class="num">250</span> م على الطريق الخارجي يفصلها ممر مشاة واحد</p></div>
+  </div>
+  <p>السوق السعودي يبيع الأراضي اليوم بإعلانات فيها سعر طلب وصورة · المشتري يقرر دون ملف · والمالك ينتظر شهورا · المزادات النظامية موجودة لكنها في الغالب تعرض الأصل ولا تشرح قيمته</p>
+  <p><strong>تقصي تغير الترتيب</strong> · الملف أولا ثم المزاد · كل قطعة لها خريطتها الدقيقة على الأرض وواجهاتها ومسافاتها وأفضل استخداماتها وما يجب التحقق منه · ثم مزاد علني بنفاذ وتأمين دخول وفق لائحة الهيئة العامة للعقار</p>
+  <div class="quote">المالك يحصل على سعر تصنعه المنافسة لا التفاوض · والمشتري يدخل وهو يعرف ما يشتري</div>
+</section>
+
+<section id="case">
+  <h2><small>الحالة الأولى</small>مخطط الياقوت · ما وجدناه في البيانات</h2>
+  <p>المخطط منشور على موقعه الرسمي بمخطط مساحي بإحداثيات حقيقية · طابقناه على صورة القمر الصناعي فجلست حدود القطع على الأرصفة الفعلية بفرق أقل من متر · ومساحة كل قطعة في الرسم تطابق المساحة المكتوبة بفرق أقل من <span class="num">0.6</span>%</p>
+  <div class="wrap"><table class="tbl">
+    <tr><th>المجموعة</th><th>القطع</th><th>المساحة</th><th>ما يميزها</th></tr>
+    <tr><td>شريط الطريق الكبير</td><td>53 و54</td><td><span class="num">4,985</span> م²</td><td>واجهة 50 م لكل قطعة على الطريق الخارجي وواجهة خلفية على شارع 26 م وهو أعرض شارع في المخطط</td></tr>
+    <tr><td>شريط الطريق</td><td>48 إلى 52</td><td><span class="num">7,485</span> م²</td><td>خمس قطع متجاورة بواجهة 150 م على الطريق الخارجي بجوار مدرسة على بعد <span class="num">45</span> م</td></tr>
+    <tr><td>زاوية</td><td>45</td><td><span class="num">2,184</span> م²</td><td>ثلاث واجهات منها شارعان داخليان والطريق</td></tr>
+    <tr><td>منفردة</td><td>36 و57</td><td><span class="num">2,993</span> م²</td><td>واجهتان متقابلتان · 57 على بعد <span class="num">57</span> م من الحديقة</td></tr>
+    <tr><td>قطعة بدون رقم</td><td>تجاري</td><td><span class="num">792</span> م²</td><td>زاوية بجوار الجامع والمدرسة · رقمها غير موجود في بيانات المخطط ويجب تأكيده من الصك</td></tr>
+  </table></div>
+  <h3>الاكتشاف الأهم</h3>
+  <p>القطع من 48 إلى 54 متجاورة على الطريق الخارجي · من يشتريها مجتمعة يملك واجهة متصلة بطول 250 م تقريبا على الطريق · لذلك نقترح <strong>مزادا مركبا</strong>: تطرح كل قطعة وحدها وتقبل معها مزايدة واحدة على المجموعة كاملة · إذا زادت مزايدة المجموعة على مجموع أعلى المزايدات الفردية تباع مجتمعة وإلا تباع منفردة · هكذا يحصل المالك على أعلى الخيارين دائما</p>
+  <p class="note">المزاد المركب يحتاج موافقة الهيئة على صيغته في كراسة المزاد · وهو أول ما نسأل عنه الشريك المرخص</p>
+  <h3>ما ينقص قبل الطرح</h3>
+  <ul class="l">
+    <li>تقييم معتمد لكل قطعة من مقيم مرخص · منه يخرج سعر الافتتاح وتأمين الدخول</li>
+    <li>اشتراطات البناء للقطع التجارية من أمانة جدة: نسبة البناء والأدوار والارتدادات والمواقف · هذه أكثر معلومة سيسأل عنها المشترون</li>
+    <li>صكوك القطع وخلوها من الرهن ورقم القطعة التجارية التي لا رقم لها في البيانات</li>
+    <li>عرض الطريق الخارجي واسمه الرسمي · غير موجود في بيانات المخطط</li>
+    <li>القيمة الدنيا التي يوافق عليها المالك كتابيا لكل قطعة</li>
+  </ul>
+</section>
+
+<section id="buyers">
+  <h2><small>من سيدفع</small>المشترون الحقيقيون لهذه القطع</h2>
+  <p>القطعة التجارية تشترى لنشاط لا لسكن · لذلك نستهدف من يحتاج موقعا تجاريا في شمال جدة الآن لا جمهور الإعلانات العام</p>
+  <div class="grid">
+    <div class="card"><b>سلاسل التجزئة والصيدليات</b><p>تبحث عن واجهات على طرق رئيسية في الأحياء الجديدة قبل اكتمال السكن</p></div>
+    <div class="card"><b>المقاهي والمطاعم بخدمة السيارة</b><p>الواجهتان المتقابلتان تسمحان بمسار دخول وخروج</p></div>
+    <div class="card"><b>معارض السيارات والأثاث</b><p>تحتاج واجهة 50 م على طريق ظاهر وهذا ما في 53 و54</p></div>
+    <div class="card"><b>مطورو المراكز التجارية الصغيرة</b><p>هدفهم المجموعة المتجاورة من 48 إلى 54</p></div>
+    <div class="card"><b>العيادات والمجمعات الطبية</b><p>دور أرضي تجاري ودور أول للعيادات</p></div>
+    <div class="card"><b>المستثمرون الأفراد</b><p>شراء وانتظار اكتمال الحي · ومع نظام تملك غير السعوديين قد ينضم المقيمون في المناطق المسموحة</p></div>
+  </div>
+  <p class="note">نظام تملك غير السعوديين نافذ منذ يناير 2026 · تملكهم في جدة مرتبط بوثيقة النطاقات الجغرافية ويجب التحقق من شمولها للحي قبل استهدافهم</p>
+</section>
+
+<section id="eco">
+  <h2><small>المنظومة من الألف إلى الياء</small>سبع طبقات تعمل كدورة واحدة</h2>
+  <div class="flow">
+    <div><b>1 · استقبال الأصل</b><span>المالك يرسل المخطط أو الصك أو ملف DXF أو رابط موقعه · نطابقه على الأرض في ساعات لا أسابيع</span></div>
+    <div><b>2 · الملف الاستثماري</b><span>لكل قطعة أو مبنى أو فندق: الموقع الدقيق والواجهات والمسافات وأفضل الاستخدامات وما يجب التحقق منه وحاسبة القيمة · ملف PDF يرسل بضغطة</span></div>
+    <div><b>3 · التقييم والاعتماد</b><span>مقيم معتمد يحدد القيمة · المالك يوقع القيمة الدنيا · الشريك المرخص يرفع طلب المزاد للهيئة قبل 15 يوما على الأقل</span></div>
+    <div><b>4 · صناعة الطلب</b><span>سجل اهتمام لكل قطعة قبل المزاد · رسائل موجهة للفئات التي تحتاج الموقع · جولات ميدانية · كراسة تنشر قبل الجلسة بـ 5 أيام</span></div>
+    <div><b>5 · المزاد</b><span>دخول بنفاذ · تأمين حتى 5% من التقييم · مزايدة علنية مباشرة مع حد أقصى تلقائي · مزاد مركب للقطع المتجاورة</span></div>
+    <div><b>6 · ما بعد الترسية</b><span>السداد والإفراغ وإعادة التأمين خلال 3 أيام عمل · ثم شبكة كُن: تصميم وتنفيذ وتأجير وتشغيل للفائز</span></div>
+    <div><b>7 · سجل النتائج</b><span>كل جلسة تضيف سعرا حقيقيا للحي · مع الوقت يصبح لتقصي مؤشر أسعار مبني على صفقات لا على إعلانات</span></div>
+  </div>
+  <h3>القيمة لكل طرف</h3>
+  <div class="wrap"><table class="tbl">
+    <tr><th>الطرف</th><th>ما يكسبه</th></tr>
+    <tr><td>المالك</td><td>بيع أسرع بسعر تحدده المنافسة · لا بيع تحت قيمته الدنيا · ملف يعرض أرضه أفضل من أي إعلان</td></tr>
+    <tr><td>المشتري</td><td>معلومة كاملة قبل الدفع · شفافية المزايدة · تأمين يعاد إن لم يفز</td></tr>
+    <tr><td>الوسطاء</td><td>عمولة إحالة عن كل مشتر يجلبونه ويفوز</td></tr>
+    <tr><td>المقيم والمحامي</td><td>عمل متكرر من كل أصل يدخل المنظومة</td></tr>
+    <tr><td>البنوك</td><td>عملاء تمويل جاهزون بملف كامل قبل الجلسة</td></tr>
+    <tr><td>الجهات التنظيمية</td><td>مزادات مكتملة البيانات مرتبطة بمنصات الهيئة ونفاذ</td></tr>
+    <tr><td>الحي</td><td>قطع تجارية تتحول لخدمات فعلية بسرعة بدل أن تبقى فارغة</td></tr>
+  </table></div>
+</section>
+
+<section id="moat">
+  <h2><small>الخنادق</small>ما يصعب على المنافس نسخه</h2>
+  <div class="grid">
+    <div class="card"><b>محرك المطابقة</b><p>أي مخطط يتحول إلى خريطة دقيقة على الأرض مع واجهات وعروض شوارع محسوبة · ما أخذ من صاحب المخطط ساعات عندنا</p></div>
+    <div class="card"><b>محرك الملفات</b><p>ملف استثماري لكل أصل تلقائيا · كلما زادت الأصول تحسنت القواعد</p></div>
+    <div class="card"><b>سجل الطلب</b><p>قائمة مشترين مسجلين حسب النشاط والمساحة والحي · كل مزاد جديد يبدأ بجمهور جاهز</p></div>
+    <div class="card"><b>بيانات الصفقات</b><p>أسعار ترسية حقيقية تتراكم · لا يملكها من يعتمد على الإعلانات</p></div>
+    <div class="card"><b>المزاد المركب</b><p>صيغة تبيع القطع المتجاورة بأعلى الخيارين · نادرة في السوق المحلي</p></div>
+    <div class="card"><b>شبكة ما بعد البيع</b><p>تصميم وتنفيذ وتأجير عبر كُن · الفائز يبقى عميلا بعد المزاد</p></div>
+  </div>
+</section>
+
+<section id="gtm">
+  <h2><small>الانطلاق</small>أول 90 يوما ثم الطريق إلى 2030</h2>
+  <div class="phase"><div class="t">الأسبوع 1 إلى 2</div><div><b>تجهيز الياقوت</b><p>اتفاق مع المالك على القيمة الدنيا وطريقة الأتعاب · طلب التقييم المعتمد · اختيار شريك مزادات مرخص · جمع الصكوك والاشتراطات</p></div></div>
+  <div class="phase"><div class="t">الأسبوع 3 إلى 4</div><div><b>صناعة الطلب</b><p>فتح سجل الاهتمام على رابط المخطط · تواصل مباشر مع 100 جهة من الفئات المستهدفة · جولة ميدانية مسائية على الواجهات</p></div></div>
+  <div class="phase"><div class="t">الأسبوع 5 إلى 7</div><div><b>الاعتماد والكراسة</b><p>رفع طلب المزاد للهيئة قبل 15 يوما على الأقل · نشر الكراسة قبل 5 أيام · تسجيل المزايدين بنفاذ ودفع التأمين</p></div></div>
+  <div class="phase"><div class="t">الأسبوع 8</div><div><b>الجلسة</b><p>مزاد مباشر للقطع منفردة مع المزاد المركب للمجموعة · بث مباشر من الموقع</p></div></div>
+  <div class="phase"><div class="t">الأسبوع 9 إلى 12</div><div><b>الإغلاق والدرس</b><p>إفراغ وإعادة التأمينات · نشر نتيجة الجلسة كدراسة حالة · ثلاثة مخططات جديدة في شمال جدة</p></div></div>
+  <h3>بعد الياقوت</h3>
+  <div class="phase"><div class="t">2027</div><div><b>جدة ومكة</b><p>المخططات الجديدة في شمال جدة أولا ثم مكة المكرمة · المباني غير المباعة والأراضي الخام الكبيرة</p></div></div>
+  <div class="phase"><div class="t">2028</div><div><b>الرياض والشرقية</b><p>شراكات مع المطورين لبيع المخزون المتبقي بالمزاد بدل التخفيضات</p></div></div>
+  <div class="phase"><div class="t">2029</div><div><b>الفنادق والأصول المدرة</b><p>ملفات تشغيلية بالدخل والإشغال ومزادات حق المنفعة والتأجير</p></div></div>
+  <div class="phase"><div class="t">2030</div><div><b>مؤشر تقصي</b><p>أكبر سجل لأسعار الترسية الحقيقية في المملكة وبوابة للمستثمر الأجنبي في المناطق المسموحة</p></div></div>
+</section>
+
+<section id="money">
+  <h2><small>النموذج المالي</small>نربح حين يربح المالك</h2>
+  <p>هذه مقترحات للنقاش وليست قرارا:</p>
+  <ul class="l">
+    <li><strong>أتعاب على الفرق:</strong> لا بيع تحت القيمة الدنيا للمالك · أتعاب عادية حتى السعر المستهدف · ونسبة أعلى من أي زيادة فوقه · يحدد المالك والشريك النسب</li>
+    <li><strong>ملف الأصل:</strong> للمالك الذي يريد الملف والخريطة دون مزاد · اشتراك شهري لكل قطعة كما في أطلس</li>
+    <li><strong>ما بعد الترسية:</strong> تصميم وتنفيذ وتأجير عبر شبكة كُن بنموذج الدفع حسب القيمة</li>
+    <li><strong>إحالة الوسطاء:</strong> جزء من الأتعاب لمن يجلب المشتري الفائز</li>
+  </ul>
+  <p class="note">نسبة السعي المحددة في نظام الوساطة للبيع معروفة لكن تطبيقها على المزادات وتقاسمها مع الشريك المرخص لم نتحقق منه بعد · نسأل عنه الشريك والهيئة قبل أي عرض للمالك</p>
+  <h3>مؤشرات النجاح</h3>
+  <div class="wrap"><table class="tbl">
+    <tr><th>المؤشر</th><th>لماذا</th></tr>
+    <tr><td>نسبة القطع المباعة في الجلسة</td><td>تقيس جودة الطلب قبل المزاد</td></tr>
+    <tr><td>الزيادة فوق سعر الافتتاح</td><td>تقيس أثر المنافسة على سعر المالك</td></tr>
+    <tr><td>مزايدون مسجلون لكل قطعة</td><td>أقل من ثلاثة يعني مزادا ضعيفا ويجب تأجيله</td></tr>
+    <tr><td>أيام من استلام الأصل إلى الجلسة</td><td>السرعة ميزة تنافسية</td></tr>
+    <tr><td>فتح الملف إلى تسجيل اهتمام</td><td>يقيس إقناع الملف</td></tr>
+  </table></div>
+</section>
+
+<section id="psy">
+  <h2><small>سلوك المستهلك</small>لماذا يعمل هذا التصميم</h2>
+  <ul class="l">
+    <li><strong>الندرة حقيقية لا مصطنعة:</strong> 11 قطعة من 144 · نعرض الرقم كما هو دون عدادات وهمية</li>
+    <li><strong>الثقة قبل الطلب:</strong> المشتري يرى قطعته على الأرض الحقيقية بإحداثياتها قبل أن يطلب منه أي شيء</li>
+    <li><strong>تقليل الخيارات:</strong> صفحة القطعة فيها ثلاثة أقسام فقط وزر واحد واضح</li>
+    <li><strong>المرساة الصادقة:</strong> نعرض نطاق أسعار العرض في الحي ومصدره ونوضح أنه ليس تقييما</li>
+    <li><strong>الالتزام الصغير أولا:</strong> تسجيل اهتمام مجاني ثم نفاذ والتأمين عند فتح المزاد</li>
+    <li><strong>نهاية واضحة:</strong> بعد التسجيل يعرف المشتري الخطوات الثلاث التالية ومتى تحدث</li>
+  </ul>
+</section>
+
+<section id="risk">
+  <h2><small>المخاطر والنظام</small>ما يجب أن يكون صحيحا قبل أول جلسة</h2>
+  <ul class="l">
+    <li>المزاد ينظمه شريك مرخص لمزاولة المزادات حتى تحصل تقصي على ترخيصها · ورقم ترخيصه يظهر في كل إعلان</li>
+    <li>كل إعلان عن المزاد يتبع لائحة الإعلانات العقارية · والمنصة تربط بمنصات الهيئة ونفاذ</li>
+    <li>حالة القطع في المعاينة لقطة بتاريخ 30 ديسمبر 2026 · قبل الطرح تؤخذ الحالة من المالك مباشرة</li>
+    <li>الملفات تعريفية ولا تغني عن الصك واشتراطات الأمانة والتقييم المعتمد · هذا مكتوب في كل ملف</li>
+    <li>بيانات المسجلين تحفظ بموافقتهم وفق نظام حماية البيانات الشخصية</li>
+    <li>إن قل المزايدون عن ثلاثة لقطعة نؤجلها بدل أن نبيعها رخيصة</li>
+  </ul>
+  <p class="src">مصادر: <a href="https://rega.gov.sa" target="_blank" rel="noopener">لائحة المزادات العقارية · الهيئة العامة للعقار</a> · <a href="https://www.argaam.com/en/article/articledetail/id/1874675" target="_blank" rel="noopener">نفاذ نظام تملك غير السعوديين · أرقام</a> · أسعار طلب في إعلانات حي الياقوت على منصة عقار · بيانات المخطط من موقعه الرسمي</p>
+</section>
+
+<section id="vision">
+  <h2><small>رؤية 2030</small>أين تقف تقصي من الرؤية</h2>
+  <ul class="l">
+    <li><strong>الشفافية:</strong> أسعار ترسية علنية ومزادات مرتبطة بمنصات الهيئة</li>
+    <li><strong>التحول الرقمي:</strong> دخول بنفاذ ومزايدة من الجوال وملفات رقمية لكل أصل</li>
+    <li><strong>تمكين القطاع الخاص:</strong> قطع تجارية تتحول بسرعة إلى خدمات وأعمال ووظائف في الأحياء الجديدة</li>
+    <li><strong>جذب الاستثمار:</strong> ملفات واضحة يفهمها المستثمر المحلي والأجنبي في المناطق المسموحة</li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2><small>قرارات مطلوبة</small>ما نحتاجه للانطلاق</h2>
+  <div class="dec"><ol>
+    <li>موافقة المالك على طرح القطع بالمزاد وعلى القيمة الدنيا لكل قطعة</li>
+    <li>اختيار الشريك المرخص لتنظيم المزاد</li>
+    <li>صيغة الأتعاب بين المالك وتقصي والشريك</li>
+    <li>رقم واتساب فريق المبيعات ليربط بسجل الاهتمام</li>
+    <li>هوية تقصي البصرية: الشعار والألوان لاستبدال الهوية المؤقتة في المعاينة</li>
+  </ol></div>
+</section>
+</main>
+</body>
+</html>
