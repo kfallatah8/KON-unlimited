@@ -67,7 +67,7 @@ function initMap() {
   try { maplibregl.setRTLTextPlugin('vendor/mapbox-gl-rtl-text.js', true); } catch (e) { }
   const c = A.data.plan.center; A.embed = /[?&]embed\b/.test(location.search); if (A.embed) { document.body.classList.add('embed'); const eb = $('#embedBadge'); eb.hidden = false; eb.href = location.origin + location.pathname + location.hash; }
   A.fromSpace = !A.embed && /[?&]space\b/.test(location.search); // the dive from space is opt-in (?space or the dock button): the plan opens straight away
-  const map = A.map = new maplibregl.Map({
+  const mapOpts = {
     container: 'map', ...(A.fromSpace ? { center: [45.2, 22.5], zoom: 1.9 } : { center: [c[0] + 0.01, c[1] - 0.006], zoom: 12.4 }), pitch: 0, bearing: 0, maxPitch: 78,
     attributionControl: { compact: true }, pixelRatio: Math.min(devicePixelRatio || 1, IS_MOBILE() ? 1.75 : 1.5), fadeDuration: 120, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
     style: {
@@ -85,7 +85,9 @@ function initMap() {
         { id: 'sat-hi', type: 'raster', source: 'sat-hi', minzoom: 16.5, layout: { visibility: 'none' }, paint: { 'raster-saturation': -0.1, 'raster-brightness-max': 0.95, 'raster-fade-duration': 150 } },
       ],
     },
-  });
+  };
+  let map; try { map = new maplibregl.Map(mapOpts); } catch (e) { console.warn('map retry', e); mapOpts.canvasContextAttributes = { preserveDrawingBuffer: false, antialias: false, failIfMajorPerformanceCaveat: false }; mapOpts.pixelRatio = 1; map = new maplibregl.Map(mapOpts); }
+  A.map = map;
   map.on('rotate', () => { const ic = $('#northIc'); if (ic) ic.style.transform = `rotate(${-map.getBearing()}deg)`; });
   let ready = false;
   const setup = () => { if (ready) return; ready = true;
@@ -736,4 +738,4 @@ function updateListOnly() { // keep sliders focused while dragging
   renderExplore(); $('#panelBody').scrollTop = sc; if (act) { const el = document.getElementById(act); el && el.focus(); }
 }
 
-boot().catch(err => { console.error(err); $('#loader p').textContent = 'تعذّر تحميل المخطط. حدّث الصفحة.'; });
+boot().catch(err => { console.error(err); const L = $('#loader'); const gl = /webgl|context/i.test(String(err && err.message)); L.querySelector('p').textContent = gl ? 'المتصفح ما سمح بفتح الخريطة ثلاثية الأبعاد. أغلق بعض التبويبات المفتوحة ثم أعد المحاولة' : 'تعذر تحميل المخطط. أعد المحاولة'; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'أعد المحاولة'; b.style.cssText = 'margin-top:14px;padding:10px 22px;border-radius:12px;border:0;background:#d8c49a;color:#1a1406;font:inherit;cursor:pointer'; b.addEventListener('click', () => location.reload()); L.appendChild(b); const c = document.createElement('small'); c.textContent = String(err && (err.message || err)).slice(0, 140); c.style.cssText = 'display:block;margin-top:10px;opacity:.45;font-size:11px;direction:ltr'; L.appendChild(c); });
