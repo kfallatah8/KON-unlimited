@@ -226,7 +226,7 @@ td .bar{width:90px;height:4px;margin:8px 0 0}td .bar i{background:var(--teal)}
 @media(min-width:820px){header h1{max-width:19ch}}
 .gc .ccs{gap:8px}.gc .cc{min-height:42px;font-size:14.5px;padding:8px 14px}.gc .cc.ad+.cc.ad{background:transparent;color:var(--ink);border-color:var(--line2);font-weight:500}
 
-</style>
+.nwt{color:var(--gold);font-weight:600}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -449,7 +449,7 @@ const totAds=R.reduce((s,r)=>s+r.a,0), secs=[...new Set(R.map(r=>r.s))];
 const GG=window.G||[];const reN=R.filter(r=>r.s==="Real estate").length, invN=R.filter(r=>r.s==="Investment & wealth"||r.s==="Banks"||r.s==="Fintech & BNPL").length;
 const k=[[fmt(R.length),"شركة تعلن على ميتا الآن"],[fmt(reN),"منها عقار"],[fmt(invN),"استثمار وتمويل"],[fmt(GG.length),"معلن عقار واستثمار على قوقل"],[fmt(totAds),"إعلان حي مقاس"],[fmt(Object.keys(window.FC||{}).length),"معلن قرأنا إعلاناته"],[fmt((window.NEED||[]).filter(x=>x[1]>=60).length),"معلن بعلامات حاجة عاجلة"],[fmt(Object.values(window.CT||{}).filter(c=>c.tel||c.em||c.wa||c.wad).length),"معلن بهاتف أو بريد منشور"],[secs.length,"قطاع"]];
 const _N=window.LWN||[0,0,0,0];const _X=window.LWX||{};const _ct=Object.values(_X).filter(o=>{const c=o.c||{};return c.tel||c.em||c.wa||c.wad}).length;
-const k2=[[fmt(R.length),'معلنا على ميتا في السعودية'],[fmt(_N[1]||totAds),'إعلانا حيا قرأناه واحدا واحدا'],[fmt(_N[2]),'إعلانا تضع عليه ميتا علامة الظهور المنخفض'],[fmt(_ct),'معلنا معهم تواصل مؤكد من مصادرهم']];
+const k2=[[fmt(Math.max(R.length,_N[0]||0)),'معلنا على ميتا في السعودية'],[fmt(_N[1]||totAds),'إعلانا حيا قرأناه واحدا واحدا'],[fmt(_N[2]),'إعلانا تضع عليه ميتا علامة الظهور المنخفض'],[fmt(_ct),'معلنا معهم تواصل مؤكد من مصادرهم']];
 $('#kpis').innerHTML=k2.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 // summary
 const RS=R.filter(r=>!r.uns);const byHeat=[...RS].sort((a,b)=>b.heat-a.heat), byLong=RS.filter(r=>r.a>=10).sort((a,b)=>b.L-a.L);
@@ -639,7 +639,7 @@ document.getElementById('ndate')&&(document.getElementById('ndate').textContent=
 // ===== Meta low impression label, long running =====
 (function(){
 const LX={};(window.LW||[]).forEach((x,i)=>LX[x[0]]=[x,i]);
-const SR=R.filter(r=>LX[r.b]).map(r=>{const [x,i]=LX[r.b];const lo=x[2]+x[3];return {r,i,n:x[1],a:x[2],m:x[3],lo,o7:x[4],o30:x[5],o90:x[6],mx:x[7],av:x[8],sh:lo/x[1]}}).sort((p,q)=>p.i-q.i);
+const SR=[...R,...(window.LWA||[]).map(x=>({b:x[0],n:x[1],s:x[2],pid:toId(x[0]),nw:1}))].filter(r=>LX[r.b]).map(r=>{const [x,i]=LX[r.b];const lo=x[2]+x[3];return {r,i,n:x[1],a:x[2],m:x[3],lo,o7:x[4],o30:x[5],o90:x[6],mx:x[7],av:x[8],sh:lo/x[1]}}).sort((p,q)=>p.i-q.i);
 const XW=window.LWX||{};
 const b2d=s=>{let a=0n;for(const ch of String(s))a=a*36n+BigInt(parseInt(ch,36));return a.toString()};
 const pageUrl=u=>!u?'':u.startsWith('http')?u:u.startsWith('#')?'https://www.facebook.com/profile.php?id='+b2d(u.slice(1).replace(/\/$/,'')):'https://www.facebook.com/'+u;
@@ -685,7 +685,7 @@ const sIn=n=>ssec==='all'||(ssec==='fin'?FINS.includes(n.r.s):ssec==='oth'?!['Re
 function sdraw(){const L=SR.filter(sIn);const t=[0,0];L.forEach(n=>{if(n.o90>0)t[0]++;if(n.o30>0)t[1]++});
  $('#scount').textContent=`${fmt(L.length)} معلن لديه إعلان واحد على الأقل بعلامة الظهور المنخفض · منهم ${fmt(t[1])} تركوه يعمل 30 يوما أو أكثر · و${fmt(t[0])} 90 يوما أو أكثر · نعرض أعلى ${fmt(Math.min(sshow,L.length))}`;
  $('#sList').innerHTML=L.slice(0,sshow).map((n,i)=>{const r=n.r;const [tw,tc]=lv(n);const p=read(n);const o=XW[r.b]||{};const ct=o.c||CT[r.b]||{};
-  return `<article class="nd"><div class="nh"><span class="nr">${i+1}</span><div class="nn"><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}${o.fl?` · ${fmt(o.fl)} متابع للصفحة`:''}</div></div><span class="ns ${tc}">${tw}</span></div>
+  return `<article class="nd"><div class="nh"><span class="nr">${i+1}</span><div class="nn"><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}${o.fl?` · ${fmt(o.fl)} متابع للصفحة`:''}${r.nw?' · <span class="nwt">جديد في الخريطة</span>':''}</div></div><span class="ns ${tc}">${tw}</span></div>
   <p class="hl"><b>${fmt(n.lo)} من ${fmt(n.n)}</b> من إعلاناته الحية لا تصل${n.o90?` · <b>${fmt(n.o90)}</b> منها تعمل منذ 90 يوما أو أكثر`:n.o30?` · <b>${fmt(n.o30)}</b> منها تعمل منذ 30 يوما أو أكثر`:''}</p><div class="bar" aria-hidden="true"><i style="width:${Math.max(2,pc(n.sh))}%"></i></div><div class="sm"><div><b>${pc(n.sh)}٪</b>من إعلاناته بعلامة الظهور المنخفض</div><div><b>${fmt(n.o30)}</b>منها تعمل 30 يوما أو أكثر</div><div><b>${fmt(n.o90)}</b>منها تعمل 90 يوما أو أكثر</div><div><b>${fmt(n.mx)}</b>يوما عمر أقدمها</div><div><b>${fmt(n.av)}</b>يوما متوسط عمرها</div><div><b>${sband(n.n)}</b>ريال شهريا · تقدير كُن</div></div>
   ${oldAd(o)}
   <div class="nb"><p><b>القراءة النفسية</b>${p[1]}</p><p><b>أول ما نريه لهم</b>${p[2]}</p><p><b>القيمة لهم</b>${p[3]}</p><p><b>القيمة لعملائهم</b>${p[4]}</p></div>
