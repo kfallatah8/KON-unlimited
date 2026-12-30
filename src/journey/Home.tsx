@@ -13,33 +13,37 @@ import { W } from './Who'
 const hs = {
   ar: breathe({
     kick: 'كُن · خبراء النمو',
-    title: ['النمو الذي يدوم', 'لا يأتي صدفة'],
-    sub: 'ثماني سنوات نقرأ الأسواق والناس والتشغيل\nنجد أين يختبئ نموك ونبنيه معك حتى يظهر في أرقامك',
-    go: 'ابدأ قراءة نموك', how: 'كيف نصنع النمو',
-    stone: 'ليست كل قيمة تظهر من أول نظرة',
-    proofK: 'الأرقام قبل الكلام',
+    title: ['الضغط اللي تحسه ما هو نهاية', 'الفحم تحت الضغط يصير ألماس'],
+    sub: 'واحنا نعرف كيف نحول الشكاية\nلقيمة تلمع قدام كل الناس',
+    go: 'حول ضغطك لقيمة', how: 'شف شغلك بعين ثانية',
+    stone: 'الفحم ما يدري إن في قلبه ألماس',
+    proofK: 'الأرقام تتكلم عنا',
     proof: ['ريال إيرادات', 'نمو في 30 يوما', 'ريال إيراد يومي'],
-    leverK: 'أين يختبئ النمو',
-    leverT: ['أغلب الشركات لا ينقصها جهد', 'ينقصها من يرى أين يضيع'],
+    leverK: 'المراية',
+    leverT: ['العين تشوف الكل إلا نفسها', 'والشركة تشوف السوق وتنسى ذاتها'],
+    leverV: ['احنا المراية اللي توريها عكسها', 'وتوريها وين قوتها ووين هفواتها'],
+    leverB: 'علم النفس عندنا مو كلام كتب  نقرأ اللي يشتري ونقرأ اللي يتعب',
     levers: [
-      ['الطلب', 'من يشتري منك ولماذا يتردد من لم يشتر بعد'],
-      ['التشغيل', 'الوقت والجهد الذي يدفع ولا يعود بشيء'],
-      ['الانطباع', 'كيف يراك السوق قبل أن يسمع منك'],
-      ['الشراكات', 'ما ينقصك موجود عند غيرك وما ينقصه عندك'],
+      ['الطلب', 'مين يشتري منك وليش اللي ما اشترى للحين متردد'],
+      ['التشغيل', 'وقت وجهد تدفع حقه وما يرجع لك بشي'],
+      ['الانطباع', 'كيف يشوفك السوق قبل لا يسمع منك'],
+      ['الشراكات', 'اللي ناقصك عند غيرك واللي ناقصه موجود عندك'],
     ],
-    whatK: 'ما نصنعه',
-    whatT: ['ثلاث طرق', 'نصنع بها نموك'],
-    whoGo: 'من نحن ومن معك',
+    whatK: 'اللي نصنعه',
+    whatT: ['ثلاث طرق', 'نكبر فيها شغلك'],
+    whoGo: 'مين احنا ومين معك',
     howK: 'كيف نتفق',
+    howT: ['تشوف الشغل أول', 'وبعدين أنت تقدر قيمته'],
     howGo: ['أسئلة القيمة', 'الضمانات'],
-    forK: 'لمن',
-    forT: ['لكل قطاع بابه'],
-    forL: 'اختر قطاعك وادخل',
+    forK: 'لمين',
+    forT: ['كل قطاع له باب'],
+    forL: 'اختار قطاعك وادخل',
     ownGo: 'وأنظمة جاهزة بنيناها',
-    pickK: 'معيارنا',
-    pick: ['نعمل مع عدد محدود من الشركات كل ربع', 'لأن النمو الحقيقي يحتاج انتباها كاملا'],
-    pickGo: 'هل يناسبك العمل معنا',
-    netT: ['نكمل بعضنا'], netGo: 'قدم طلب الشراكة',
+    pickK: 'النخلة',
+    pick: ['النخلة ما تطلع بليلة وضحاها', 'تمد عروقها قبل لا تعطي ثمرها', 'واحنا نبني لشغلك عروق في ثراها', 'لين إذا هبت الريح ما تكسرها'],
+    pickB: 'ما نزرع في كل أرض تجينا  نزرع في أرض نعرف إنها بتعطينا',
+    pickGo: 'ازرع نموك صح',
+    netT: ['نكمل بعض'], netGo: 'قدم طلب الشراكة',
     all: 'كل كُن',
     led: [['+80', 'دراسة حالة منجزة'], ['+4,200', 'ساعة استشارية']],
     voiceK: 'كلمة المؤسس',
@@ -48,14 +52,18 @@ const hs = {
   }),
   en: {
     kick: 'KON · Growth experts',
-    title: ['Growth that lasts', 'is never an accident'],
-    sub: 'Eight years reading markets, people and operations\nWe find where your growth is hiding and build it with you until it shows in your numbers',
-    go: 'Start your growth reading', how: 'How we build growth',
+    title: ['The pressure you feel is not the end', 'under pressure coal becomes diamond'],
+    sub: 'And we know how to turn the complaint\ninto value that shines in front of everyone',
+    go: 'Turn your pressure into value', how: 'See your business with new eyes',
     stone: 'Not every value shows at first sight',
     proofK: 'Numbers before words',
     proof: ['SAR revenue', 'growth in 30 days', 'SAR daily revenue'],
-    leverK: 'Where growth hides',
-    leverT: ['Most companies do not lack effort', 'they lack someone who sees where it is lost'],
+    leverV: ['We are the mirror that shows it back', 'where its strength lies and where it slips'],
+    leverB: 'Psychology here is not book talk  we read the buyer and we read the tired',
+    howT: ['You see the work first', 'then you set its value'],
+    pickB: 'We do not plant in every land that comes  we plant where we know it will give',
+    leverK: 'The mirror',
+    leverT: ['The eye sees everything but itself', 'a company sees the market and forgets itself'],
     levers: [
       ['Demand', 'Who buys from you and why the rest still hesitate'],
       ['Operations', 'The time and effort you pay for that returns nothing'],
@@ -71,9 +79,9 @@ const hs = {
     forT: ['Every sector has its door'],
     forL: 'Choose your sector and enter',
     ownGo: 'And ready systems we built',
-    pickK: 'Our standard',
-    pick: ['We work with a limited number of companies each quarter', 'because real growth needs full attention'],
-    pickGo: 'Is working with us right for you',
+    pickK: 'The palm',
+    pick: ['A palm does not rise overnight', 'it sends its roots before it gives fruit', 'we build roots for your business in its soil', 'so when the wind blows it does not break'],
+    pickGo: 'Plant your growth right',
     netT: ['We complete each other'], netGo: 'Apply for partnership',
     all: 'All of KON',
     led: [['80+', 'case studies delivered'], ['4,200+', 'consulting hours']],
@@ -142,6 +150,8 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
       <section className="h-sec h-lever" id="levers" aria-labelledby="lever-t">
         <div className="wrap">
           <Head k={x.leverK} t={x.leverT} id="lever-t" />
+          <p className="h-verse" data-r>{x.leverV.map((l, i) => <span className="l" key={i}>{l}</span>)}</p>
+          <p className="h-verse-b" data-r>{x.leverB}</p>
           <ol className="h-levers" data-r>
             {x.levers.map(([t, b], i) => (
               <li key={i}><h3>{t}</h3><p>{b}</p></li>
@@ -166,7 +176,7 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
 
       <section className="h-sec" id="how" aria-labelledby="how-t">
         <div className="wrap h-split">
-          <Head k={x.howK} t={c.price.title} id="how-t" />
+          <Head k={x.howK} t={x.howT} id="how-t" />
           <div>
             <ol className="h-rows is-gold" data-r>
               {c.price.steps.map((p, i) => (
@@ -197,7 +207,8 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
         <div className="wrap">
           <figure data-r>
             <p className="h-k">{x.pickK}</p>
-            <p className="h-pick-t">{x.pick.map((l, i) => <span className="l" key={i}>{l}</span>)}</p>
+            <p className="h-pick-t is-verse">{x.pick.map((l, i) => <span className="l" key={i}>{l}</span>)}</p>
+            <p className="h-verse-b">{x.pickB}</p>
             <a className="go" href="#start">{x.pickGo}<i aria-hidden="true" /></a>
           </figure>
         </div>

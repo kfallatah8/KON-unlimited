@@ -1785,3 +1785,19 @@ body { font-size: var(--t-sm); }
 .jh-sheet { background: rgb(var(--bg-rgb)); }
 :root[lang] body .jh-sheet { inset-block-start: calc(4.6rem + env(safe-area-inset-top)); padding-block-start: 1rem; }
 :root.is-menu body::before { content: ""; position: fixed; inset: 0 0 auto; height: calc(4.6rem + env(safe-area-inset-top)); background: rgb(var(--bg-rgb)); z-index: 29; }
+
+/* Verse test (kon-verse): rhymed couplets set as verse, centred, never cramped */
+:root[lang] body .h-lever .h-head { text-align: center; justify-items: center; margin-inline: auto; }
+:root[lang] body .h-verse { margin: var(--s4) auto 0; max-width: 40rem; text-align: center; font-family: var(--f-d); font-size: var(--fs-3); line-height: 1.6; color: var(--gold-hi, var(--gold)); }
+:root[lang] body .h-verse .l, :root[lang] body .h-pick-t.is-verse .l { display: block; }
+:root[lang] body .h-verse-b { margin: var(--s3) auto var(--s5); max-width: 40rem; text-align: center; font-size: var(--fs-lead); line-height: 1.7; color: var(--ink-2, var(--ink)); }
+:root[lang] body .h-pick-t.is-verse { line-height: 1.7; }
+:root[lang] body .h-pick-t.is-verse .l + .l { font-size: 1em; color: var(--ink); margin: 0; }
+:root[lang] body .h-pick-t.is-verse .l:nth-child(2n) { color: var(--gold-hi, var(--gold)); }
+:root[lang] body .h-pick .h-verse-b { margin-block: 0; }
+/* verse hero: each half-line stays whole on wide screens */
+:root[lang='ar'] body .h-hero h1 { font-size: clamp(2.4rem, 4.4vw, 4.6rem); line-height: 1.5; }
+@media (min-width: 900px) { :root[lang='ar'] body .h-hero h1 .l { white-space: nowrap; } }
+:root[lang] body .h-lever .h-head { max-width: 56rem; }
+:root[lang] body .h-lever .h-head h2 .l { text-wrap: balance; }
+@media (min-width: 900px) { :root[lang='ar'] body .h-lever .h-head h2 .l { white-space: nowrap; } }
