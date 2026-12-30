@@ -83,10 +83,10 @@ const hs = {
   },
 }
 
-function Head({ k, t, id, center }: { k?: string; t: string[]; id: string; center?: boolean }) {
+function Head({ k, t, id }: { k: string; t: string[]; id: string }) {
   return (
-    <header className={`rx-head${center ? ' is-c' : ''}`} data-r>
-      {k && <p className="rx-k">{k}</p>}
+    <header className="h-head" data-r>
+      <p className="h-k">{k}</p>
       <h2 id={id}>{t.map((l, i) => <span className="l" key={i}>{l}</span>)}</h2>
     </header>
   )
@@ -94,127 +94,135 @@ function Head({ k, t, id, center }: { k?: string; t: string[]; id: string; cente
 
 export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: Node[]; stone: React.ReactNode }) {
   const x = hs[lang]
-  const gc = c.cases.items[1]
-  const tk = c.cases.items[0]
-  const ar = lang === 'ar'
   return (
-    <div className="rx">
-      <section className="rx-hero" id="top" aria-labelledby="hero-t">
-        <div className="wrap rx-hero-in">
-          <div className="rx-hero-copy">
-            <p className="rx-kick" data-r>{x.kick}</p>
+    <>
+      <section className="h-hero" id="top" aria-labelledby="hero-t">
+        <div className="wrap">
+          <div className="h-copy">
+            <p className="h-hero-k" data-r>{x.kick}</p>
             <h1 id="hero-t" data-r>{x.title.map((l, i) => <span className="l" key={i}>{l}</span>)}</h1>
-            <p className="rx-sub" data-r><Lines t={x.sub} /></p>
-            <p className="rx-cta" data-r>
+            <p className="h-sub" data-r><Lines t={x.sub} /></p>
+            <p className="h-cta" data-r>
               <a className="btn is-solid" href="#start">{x.go}</a>
               <a className="go" href="#how">{x.how}<i aria-hidden="true" /></a>
             </p>
           </div>
-          <a className="rx-sample" href={`#/cases/${CASE_IDS[1]}`} data-r aria-label={`${gc.metric} ${gc.metricLabel} ${gc.name}`}>
-            <span className="rx-sample-k">{ar ? 'من أعمالنا' : 'From our work'}</span>
-            <b dir="ltr">{gc.metric}</b>
-            <span className="rx-sample-l">{gc.metricLabel}</span>
-            <span className="rx-bars" aria-hidden="true">
-              <span style={{ ['--h' as string]: '38%' }}><em>{ar ? 'قبل' : 'Before'}</em></span>
-              <span className="is-up" style={{ ['--h' as string]: '100%' }}><em>{ar ? 'بعد 30 يوما' : 'After 30 days'}</em></span>
-            </span>
-            <span className="rx-sample-n">{gc.name}</span>
-          </a>
+          <figure className="h-stone" data-r>
+            {stone}
+            <figcaption>{x.stone}</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="rx-proof" aria-label={x.proofK}>
+      <section className="h-proof" aria-label={x.proofK}>
         <div className="wrap">
-          <ul className="rx-ledger" data-r>
-            <li className="is-big"><a href={`#/cases/${CASE_IDS[0]}`}><b dir="ltr">{tk.metric}</b><span>{tk.metricLabel}</span><em>{tk.name}</em></a></li>
+          <p className="h-k h-proof-k" data-r>{x.proofK}</p>
+          <ul data-r>
             {x.led.map(([n, l], i) => (
-              <li key={i}><a href={i === 0 ? '#/cases' : '#/who/founder'}><b dir="ltr">{n}</b><span>{l}</span></a></li>
+              <li key={`l${i}`}>
+                <a href={i === 0 ? '#/cases' : '#/who/founder'}>
+                  <b dir="ltr">{n}</b>
+                  <span>{l}</span>
+                </a>
+              </li>
             ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="rx-sec rx-lever" id="levers" aria-labelledby="lever-t">
-        <div className="wrap">
-          <Head k={x.leverK} t={x.leverT} id="lever-t" center />
-          <ul className="rx-levers" data-r>
-            {x.levers.map(([t, b], i) => (
-              <li key={i}><h3>{t}</h3><p>{b}</p></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="rx-sec rx-what" id="what" aria-labelledby="what-t">
-        <div className="wrap">
-          <Head k={x.whatK} t={x.whatT} id="what-t" />
-          <ul className="rx-houses" data-r>
-            {W[lang].do.map(([t, s, g], i) => (
+            {c.cases.items.slice(0, 2).map((k, i) => (
               <li key={i}>
-                <h3>{t as string}</h3>
-                <div><p>{s as string}</p><ul>{(g as string[]).map((y, j) => <li key={j}>{y}</li>)}</ul></div>
+                <a href={`#/cases/${CASE_IDS[i]}`}>
+                  <b dir="ltr">{k.metric}</b>
+                  <span>{x.proof[i]}</span>
+                  <em>{k.name}</em>
+                </a>
               </li>
             ))}
           </ul>
-          <p className="rx-more" data-r><a className="go" href="#/who">{x.whoGo}<i aria-hidden="true" /></a></p>
         </div>
       </section>
 
-      <section className="rx-moment" aria-label={x.voiceK}>
-        <div className="rx-moment-stone" aria-hidden="true">{stone}</div>
+      <section className="h-sec h-lever" id="levers" aria-labelledby="lever-t">
+        <div className="wrap">
+          <Head k={x.leverK} t={x.leverT} id="lever-t" />
+          <ol className="h-levers" data-r>
+            {x.levers.map(([t, b], i) => (
+              <li key={i}><h3>{t}</h3><p>{b}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="h-sec" id="what" aria-labelledby="what-t">
+        <div className="wrap h-split">
+          <Head k={x.whatK} t={x.whatT} id="what-t" />
+          <div>
+            <ul className="h-rows is-houses" data-r>
+              {W[lang].do.map(([t, s, g], i) => (
+                <li key={i}><h3>{t as string}</h3><p>{s as string}</p><ul>{(g as string[]).map((y, j) => <li key={j}>{y}</li>)}</ul></li>
+              ))}
+            </ul>
+            <p className="h-more" data-r><a className="go" href="#/who">{x.whoGo}<i aria-hidden="true" /></a></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="h-sec" id="how" aria-labelledby="how-t">
+        <div className="wrap h-split">
+          <Head k={x.howK} t={c.price.title} id="how-t" />
+          <div>
+            <ol className="h-rows is-gold" data-r>
+              {c.price.steps.map((p, i) => (
+                <li key={i}><i aria-hidden="true">{i + 1}</i><h3>{p.k}</h3><p>{p.b}</p></li>
+              ))}
+            </ol>
+            <p className="h-more" data-r>
+              <a className="go" href="#/price/questions">{x.howGo[0]}<i aria-hidden="true" /></a>
+              <a className="go" href="#/price/trust">{x.howGo[1]}<i aria-hidden="true" /></a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="h-sec" id="for" aria-labelledby="for-t">
+        <div className="wrap h-split">
+          <Head k={x.forK} t={x.forT} id="for-t" />
+          <div>
+            <ul className="h-doors" data-r aria-label={x.forL}>
+              {c.doors.items.map((d) => <li key={d.id}><a href={`#/doors/${d.id}`}>{d.n}</a></li>)}
+            </ul>
+            <p className="h-more" data-r><a className="go" href="#/own">{x.ownGo}<i aria-hidden="true" /></a></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="h-sec h-pick" aria-label={x.pickK}>
         <div className="wrap">
           <figure data-r>
+            <p className="h-k">{x.pickK}</p>
+            <p className="h-pick-t">{x.pick.map((l, i) => <span className="l" key={i}>{l}</span>)}</p>
+            <a className="go" href="#start">{x.pickGo}<i aria-hidden="true" /></a>
+          </figure>
+        </div>
+      </section>
+
+      <section className="h-sec h-voice" aria-label={x.voiceK}>
+        <div className="wrap">
+          <figure data-r>
+            <p className="h-k">{x.voiceK}</p>
             <blockquote>{x.voice.map((l, i) => <span className="l" key={i}>{l}</span>)}</blockquote>
             <figcaption>{x.voiceBy}<a className="go" href="#/who/founder">{x.voiceGo}<i aria-hidden="true" /></a></figcaption>
           </figure>
         </div>
       </section>
 
-      <section className="rx-sec rx-how" id="how" aria-labelledby="how-t">
+      <section className="h-sec h-net" aria-labelledby="net-t">
         <div className="wrap">
-          <Head k={x.howK} t={c.price.title} id="how-t" />
-          <ol className="rx-steps" data-r style={{ ['--n' as string]: c.price.steps.length }}>
-            {c.price.steps.map((p, i) => (
-              <li key={i}><i aria-hidden="true" /><h3>{p.k}</h3><p>{p.b}</p></li>
-            ))}
-          </ol>
-          <p className="rx-more" data-r>
-            <a className="go" href="#/price/questions">{x.howGo[0]}<i aria-hidden="true" /></a>
-            <a className="go" href="#/price/trust">{x.howGo[1]}<i aria-hidden="true" /></a>
-          </p>
-        </div>
-      </section>
-
-      <section className="rx-sec rx-for" id="for" aria-labelledby="for-t">
-        <div className="wrap">
-          <Head k={x.forK} t={x.forT} id="for-t" />
-          <ul className="rx-doors" data-r aria-label={x.forL}>
-            {c.doors.items.map((d) => <li key={d.id}><a href={`#/doors/${d.id}`}><span>{d.n}</span><i aria-hidden="true" /></a></li>)}
-          </ul>
-          <p className="rx-more" data-r><a className="go" href="#/own">{x.ownGo}<i aria-hidden="true" /></a></p>
-        </div>
-      </section>
-
-      <section className="rx-sec rx-pick" aria-label={x.pickK}>
-        <div className="wrap">
-          <figure data-r>
-            <p className="rx-k">{x.pickK}</p>
-            <p className="rx-pick-t">{x.pick.map((l, i) => <span className="l" key={i}>{l}</span>)}</p>
-            <a className="btn is-solid" href="#start">{x.pickGo}</a>
-          </figure>
-        </div>
-      </section>
-
-      <section className="rx-sec rx-net" aria-labelledby="net-t">
-        <div className="wrap">
-          <Head k={c.partner.q} t={x.netT} id="net-t" center />
+          <Head k={c.partner.q} t={x.netT} id="net-t" />
           <Network lang={lang} bare />
-          <p className="rx-more is-c" data-r>
+          <p className="h-more" data-r>
             <a className="go" href="#/partner">{x.netGo}<i aria-hidden="true" /></a>
             <a className="go" href="#/all">{x.all}<em>{plural(nodes.length, lang)}</em><i aria-hidden="true" /></a>
           </p>
         </div>
       </section>
-    </div>
+    </>
   )
 }
