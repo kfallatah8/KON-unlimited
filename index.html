@@ -8,43 +8,73 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#07090B;--deep:#0E1215;--card:#13181C;--line:#252D33;--gold:#D6B676;--hi:#F0DDB0;--txt:#ECEAE4;--mute:#A3A79F;--ok:#8FE3B5;--amb:#F2C46D;--red:#FF8F84;--teal:#7FD6CC}
+:root{--ink:#03191c;--deep:#041d20;--card:#041f23;--line:#082a2e;--gold:#cdb37f;--hi:#e5d7bb;--txt:#e8e2d1;--mute:#92a9a0;--ok:#a1d1c7;--amb:#d2bb8d;--red:#deafa5;--teal:#8ec7bc}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--txt);font:16.5px/1.85 "IBM Plex Sans Arabic",system-ui,sans-serif}
 h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.35;margin:0 0 .5em}
 h1{font-size:clamp(27px,6vw,44px)}h2{font-size:clamp(21px,4.4vw,29px);color:var(--hi)}h3{font-size:18.5px;color:var(--gold)}
 a{color:var(--teal)}p{margin:.35em 0 .85em}
 .wrap{max-width:1040px;margin:auto;padding:0 18px}
-header{padding:58px 0 30px;background:radial-gradient(900px 420px at 85% -10%,#2a2212 0,transparent 60%),radial-gradient(700px 380px at 0 0,#0f2523 0,transparent 55%)}
+header{padding:58px 0 30px;background:radial-gradient(900px 420px at 85% -10%,#052226 0,transparent 60%),radial-gradient(700px 380px at 0 0,#052024 0,transparent 55%)}
 .k{color:var(--gold);font-weight:600;font-size:14px;letter-spacing:.03em}
-.lead{font-size:18.5px;color:#d9d5ca;max-width:840px}
-nav{position:sticky;top:0;z-index:9;background:rgba(7,9,11,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.lead{font-size:18.5px;color:#d1d2c5;max-width:840px}
+nav{position:sticky;top:0;z-index:9;background:rgba(3,25,28,0.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
 nav a{flex:0 0 auto;text-decoration:none;color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:14px;background:var(--deep)}
-section{padding:42px 0;border-bottom:1px solid #161b1f}
+section{padding:42px 0;border-bottom:1px solid #052124}
 .grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px}
-.card.g{border-color:#5b4a26;background:linear-gradient(180deg,#1b160b,#13181C)}
-.card.r{border-color:#5d2723}
+.card.g{border-color:#7d6331;background:linear-gradient(180deg,#041d21,#041f23)}
+.card.r{border-color:#7f3c2f}
 .big{font-family:"Readex Pro";font-size:29px;color:var(--gold);line-height:1.2}
 .mute{color:var(--mute)}.small{font-size:14px}
 .tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin:2px 0 2px 6px}
-.ok{color:var(--ok);border-color:#21614a}.am{color:var(--amb);border-color:#6b5520}.rd{color:var(--red);border-color:#6b2a26}
+.ok{color:var(--ok);border-color:#397468}.am{color:var(--amb);border-color:#7d6331}.rd{color:var(--red);border-color:#7f3c2f}
 ul,ol{padding-inline-start:20px;margin:.3em 0}li{margin:.25em 0}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}th,td{padding:9px 9px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{color:var(--gold);font-weight:600;background:#0f1316;white-space:nowrap}
-.verdict{border:1px solid var(--gold);border-radius:18px;padding:20px;background:linear-gradient(180deg,#19150b,#0E1215)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}th,td{padding:9px 9px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{color:var(--gold);font-weight:600;background:#041d21;white-space:nowrap}
+.verdict{border:1px solid var(--gold);border-radius:18px;padding:20px;background:linear-gradient(180deg,#041d20,#041d20)}
 .steps{counter-reset:s;display:grid;gap:10px}.steps>div{counter-increment:s;position:relative;padding:14px 16px 14px 14px;padding-inline-start:54px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.steps>div:before{content:counter(s);position:absolute;inset-inline-start:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#111;font:600 15px/28px "Readex Pro";text-align:center}
+.steps>div:before{content:counter(s);position:absolute;inset-inline-start:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#041d20;font:600 15px/28px "Readex Pro";text-align:center}
 .calc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.calc label{font-size:13.5px;color:var(--mute);display:block}.calc input{width:100%;margin-top:4px;background:#0b0f12;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 10px;font:600 16px "Readex Pro"}
+.calc label{font-size:13.5px;color:var(--mute);display:block}.calc input{width:100%;margin-top:4px;background:#041c1f;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 10px;font:600 16px "Readex Pro"}
 .out{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:14px}
-.out div{background:#0b0f12;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.out b{display:block;font:600 21px "Readex Pro";color:var(--hi)}.out span{font-size:13px;color:var(--mute)}
-.q{border-inline-start:3px solid var(--gold);padding:8px 14px;background:#15130c;border-radius:0 12px 12px 0}
+.out div{background:#041c1f;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.out b{display:block;font:600 21px "Readex Pro";color:var(--hi)}.out span{font-size:13px;color:var(--mute)}
+.q{border-inline-start:3px solid var(--gold);padding:8px 14px;background:#041c20;border-radius:0 12px 12px 0}
 footer{padding:30px 0 60px;color:var(--mute);font-size:13.5px}
-@media print{nav{display:none}body{background:#fff;color:#111}.card,.verdict,.out div,.steps>div{background:#fff;border-color:#bbb}h2,h3,.big{color:#6a4f14}}
+@media print{nav{display:none}body{background:#f6f0e2;color:#041d20}.card,.verdict,.out div,.steps>div{background:#f6f0e2;border-color:#b5c3b9}h2,h3,.big{color:#7d6331}}
 </style>
-</head>
+<meta name="kon-royal" content="v1"><style id="kon-royal">/* KON Royal layer v1 (2026-12-31): one look for every KON page.
+   Fonts and palette from the live kon-unlimited.com royal teal theme. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+:root{color-scheme:dark;--kr-bg:#03191c;--kr-deep:#021417;--kr-ink:#f2ecdd;--kr-dim:#b9c6bc;--kr-faint:#7d968e;--kr-teal:#74baad;--kr-gold:#c6a769;--kr-gold-hi:#e6d09c;--kr-line:rgba(242,236,221,.12)}
+html{background:var(--kr-bg);-webkit-text-size-adjust:100%}
+html body{
+  background-color:var(--kr-bg);
+  background-image:
+    radial-gradient(80rem 56rem at 86% -18%,rgba(14,122,112,.26),transparent 64%),
+    radial-gradient(60rem 50rem at -14% 38%,rgba(8,78,76,.30),transparent 62%),
+    radial-gradient(50rem 40rem at 50% 118%,rgba(198,167,105,.06),transparent 60%)!important;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  font-feature-settings:"kern" 1;
+}
+html body,html body :is(p,li,dd,dt,td,th,a,span,div,label,input,select,textarea,button,small,strong,em,b,blockquote,figcaption,summary,caption,legend,option):not([class*="icon"]):not([class*="material"]):not(code):not(pre):not(kbd){
+  font-family:"IBM Plex Sans Arabic","Instrument Serif",system-ui,-apple-system,sans-serif!important}
+html body :is(h1,h2):not([class*="icon"]){
+  font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;text-wrap:balance}
+html body :is(h3,h4,h5){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.55!important}
+html body :is(p,li,dd,blockquote){line-height:1.9}
+html body :is(p,li,dd,td,blockquote,summary){font-size:max(1em,15px)}
+html body :is(small,figcaption,.small,.muted,.mute,.note,.hint,.meta,.sub,.tag,.chip,.pill){font-size:max(.86em,13.5px)}
+html body :is(table){border-collapse:collapse}
+html body :is(th){color:var(--kr-gold)}
+html body hr{border:0;border-top:1px solid var(--kr-line)}
+html body a:focus-visible,html body button:focus-visible,html body input:focus-visible{outline:2px solid var(--kr-gold);outline-offset:2px}
+::selection{background:rgba(198,167,105,.85);color:#03191c}
+html{scrollbar-color:rgba(198,167,105,.35) transparent}
+@media (max-width:560px){html body{font-size:max(1em,16.5px)}}
+</style></head>
 <body>
 <header><div class="wrap">
 <div class="k">دراسة داخلية · كُن أنليميتد · ٢٢ ديسمبر ٢٠٢٦ · لا شيء أُرسل لأي جهة</div>
