@@ -1,0 +1,40 @@
+/* KON Royal layer for Atlas (2026-12-31): one look with kon-unlimited.com and Taqassi */
+@font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-00b30d.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:'Plex';font-weight:500 700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-32d758.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-b9f686.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Plex';font-weight:500 700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-0b17f1.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'KNaskh';font-weight:400 700;font-display:swap;src:url(fonts/naskh-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+:root{
+  --abyss:#021a1d;--ink:#04262a;--ink2:#063238;
+  --card:rgba(236,227,204,.04);--card2:rgba(236,227,204,.075);
+  --line:rgba(236,227,204,.11);--line2:rgba(220,198,148,.26);
+  --teal:#2b8f84;--teal-hi:#7fe0d2;--aqua:#bfeee6;--gold:#dcc694;--gold-hi:#f1e3bb;
+  --txt:#f2faf7;--mut:#c9e0db;--mut2:#93b8b0;
+  --f:'Plex','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --fh:'KNaskh','Plex','IBM Plex Sans Arabic',serif;
+}
+html,body{background:var(--abyss);font-size:15.5px}
+.glass,body.v24 .glass{background:rgb(3 30 33 / .9);border:1px solid var(--line2);box-shadow:0 24px 60px -28px rgba(0,0,0,.8),inset 0 1px 0 rgba(241,227,187,.06)}
+/* headings in Naskh read best a little larger and lighter */
+.brand b{font-weight:600;font-size:19px;letter-spacing:0}
+body.x25 .xc-pr,body.x25 .x-pl>b,.dno,.price-box b,.kpi b{font-family:'Plex',system-ui,sans-serif;letter-spacing:-.4px}
+body.x25 .x-dt b,body.x25 .x-count b,body.x25 .x-lh b,body.x25 .x-done>b,.h{font-weight:600;letter-spacing:0}
+/* one primary action: cream pill, one secondary: gold line */
+.btn.p,.tb-track button.on{background:var(--gold-hi);color:#04262a;box-shadow:0 10px 28px -14px rgba(241,227,187,.55);border:0}
+.btn.p:hover{background:#f7ecca}
+.btn.g{background:var(--gold-hi);color:#04262a;border:0;box-shadow:0 10px 28px -14px rgba(241,227,187,.55)}
+.btn.g:hover{background:#f7ecca}
+body.x25 .x-wa{border-color:rgba(220,198,148,.45);color:var(--gold-hi)}
+.scene-cta{background:rgb(3 30 33 / .9);color:var(--gold-hi);border:1px solid rgba(220,198,148,.55);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.gnav button.on,body.x25 .xnav button.on{color:var(--gold-hi)}
+body.x25 .xnav button.on svg,body.v24 .gnav button.on svg{color:var(--gold-hi)}
+body.x25 .xnav button.on::before,body.v24 .gnav button.on::before{background:var(--gold)}
+.price-box,.hero-kpi>div,.verdict,.brain{background:rgba(236,227,204,.045);border-color:var(--line2)}
+.ai-chip{background:rgba(220,198,148,.14)}
+.lg-dots{background:linear-gradient(90deg,#2b8f84 0 40%,#dcc694 40% 70%,#2a3a3c 70%)}
+.rp-verdict{background:#04262a}
+/* readability: nothing under 12.5px on phone */
+@media (max-width:760px){
+  body small,body .mut,body.x25 .x-dt span,body.x25 .x-fact small{font-size:13px}
+  body.x25 .xc-meta,body.x25 .x-ask small{font-size:13.5px}
+}

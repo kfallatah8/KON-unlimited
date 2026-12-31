@@ -7,7 +7,7 @@ const money = n => n == null ? '—' : n >= 1e6 ? (Math.round(n / 1e4) / 100).to
 const N = v => `<bdi class="num">${v}</bdi>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const STATUS = { available: 'متاحة', reserved: 'محجوزة', sold: 'مباعة' };
-const COL = { teal: '#12A596', hi: '#5FE3D2', gold: '#D6C08F', sold: '#3d4c50', dim: '#13262a', mixed: '#9b8cf0', com: '#E0A36B' };
+const COL = { teal: '#2b8f84', hi: '#7fe0d2', gold: '#dcc694', sold: '#2a3a3c', dim: '#0a2226', mixed: '#8f9bc9', com: '#c9a06b' };
 const IS_MOBILE = () => matchMedia('(max-width:820px)').matches;
 
 const A = window.A = {
@@ -114,7 +114,7 @@ function initMap() {
     map.addLayer({ id: 'raw-fill', type: 'fill', source: 'raw', paint: { 'fill-color': ['case', ['boolean', ['get', 'active'], false], '#1d2b2e', '#D6C08F'], 'fill-opacity': ['case', ['boolean', ['get', 'active'], false], 0.92, 0.16] } });
     map.addLayer({ id: 'raw-line', type: 'line', source: 'raw', paint: { 'line-color': '#D6C08F', 'line-width': 2, 'line-dasharray': [2, 1.5] } });
     map.addLayer({ id: 'pl-3d', type: 'fill-extrusion', source: 'pl', paint: {
-      'fill-extrusion-color': ['match', ['get', 't'], 'com', COL.com, 'mix', COL.mixed, 'park', '#2f8a57', 'mosque', '#bfae80', 'school', '#4f7fb8', ['match', ['get', 'ph'], 1, '#12A596', 2, '#3fbfae', '#86d9c9']],
+      'fill-extrusion-color': ['match', ['get', 't'], 'com', COL.com, 'mix', COL.mixed, 'park', '#2f8a57', 'mosque', '#bfae80', 'school', '#4f7fb8', ['match', ['get', 'ph'], 1, '#2b8f84', 2, '#4fa89b', '#86c9bd']],
       'fill-extrusion-height': ['match', ['get', 't'], 'park', 0.4, ['*', 0.6, ['+', 1, ['get', 'ph']]]], 'fill-extrusion-opacity': 0.95 } });
     map.addLayer({ id: 'pl-line', type: 'line', source: 'pl', paint: { 'line-color': 'rgba(255,255,255,.28)', 'line-width': 0.5 } });
     map.addLayer({ id: 'draw-fill', type: 'fill', source: 'draw', filter: ['==', '$type', 'Polygon'], paint: { 'fill-color': '#D6C08F', 'fill-opacity': 0.15 } });

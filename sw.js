@@ -1,5 +1,5 @@
 /* أطلس كُن — تحميل فوري في الزيارات التالية. الصفحة نفسها دائماً من الشبكة أولاً، فلا تعلق نسخة قديمة. */
-const C = 'atlas-v2', T = 'atlas-tiles-1', MAXT = 1200;
+const C = 'atlas-v3', T = 'atlas-tiles-1', MAXT = 1200;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== T).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
