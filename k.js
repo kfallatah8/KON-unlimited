@@ -168,7 +168,7 @@
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin:"0px 0px -10% 0px"});
     els.forEach(function(el, i){
       if (el.classList.contains("days")) { io.observe(el); return; }
-      var r = el.getBoundingClientRect(); if (r.top > innerHeight * .9){ el.classList.add("rv"); if (el.parentNode && el.parentNode.classList.contains("doors")) el.style.transitionDelay = ([].indexOf.call(el.parentNode.children, el) * .14) + "s"; io.observe(el); }
+      var r = el.getBoundingClientRect(); if (r.top > innerHeight * .9){ el.classList.add("rv"); if (el.parentNode && (el.parentNode.classList.contains("doors") || el.parentNode.classList.contains("six"))) el.style.transitionDelay = ([].indexOf.call(el.parentNode.children, el) * .14) + "s"; io.observe(el); }
     });
     var tr = document.querySelectorAll(".truth"); tr.forEach(function(t){ io.observe(t); });
   } else document.querySelectorAll(".truth,.days").forEach(function(t){ t.classList.add("in"); });
