@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b0c0e;--card:#14161a;--line:#262a31;--txt:#e9e6df;--mute:#9a9790;--gold:#c9a45c;--gold2:#e7c98a;--ok:#5fbf8f;--bad:#e07a6b}
+:root{--ink:#031b1e;--card:#041f23;--line:#07292e;--txt:#e4dfcf;--mute:#7c9991;--gold:#c2a263;--gold2:#d8c399;--ok:#69b5a6;--bad:#cf8a7c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif}
 .wrap{max-width:980px;margin:auto;padding:28px 18px 80px}
@@ -19,7 +19,7 @@ p{margin:.4em 0}.mute{color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px}
 .grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .big{font-size:30px;font-weight:700;color:var(--gold2);line-height:1.2}
-.verdict{border-color:var(--gold);background:linear-gradient(180deg,#1b1812,#14161a)}
+.verdict{border-color:var(--gold);background:linear-gradient(180deg,#041f23,#041f23)}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
 th{color:var(--mute);font-weight:500}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -27,15 +27,45 @@ th{color:var(--mute);font-weight:500}td.n{font-variant-numeric:tabular-nums;whit
 .bad{color:var(--bad)}.ok{color:var(--ok)}
 label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
 input[type=range]{width:100%;accent-color:var(--gold)}
-select,input[type=number]{width:100%;background:#0f1114;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px}
+select,input[type=number]{width:100%;background:#041d20;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px}
 .val{float:left;color:var(--txt);font-weight:600}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--mute)}
 ul{padding-inline-start:20px}li{margin:.3em 0}
-.bar{height:8px;background:#22252b;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.bar{height:8px;background:#06262a;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
 footer{margin-top:50px;font-size:13px;color:var(--mute)}
 a{color:var(--gold2)}
 </style>
-</head>
+<meta name="kon-royal" content="v1"><style id="kon-royal">/* KON Royal layer v1 (2026-12-31): one look for every KON page.
+   Fonts and palette from the live kon-unlimited.com royal teal theme. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+:root{color-scheme:dark;--kr-bg:#03191c;--kr-deep:#021417;--kr-ink:#f2ecdd;--kr-dim:#b9c6bc;--kr-faint:#7d968e;--kr-teal:#74baad;--kr-gold:#c6a769;--kr-gold-hi:#e6d09c;--kr-line:rgba(242,236,221,.12)}
+html{background:var(--kr-bg);-webkit-text-size-adjust:100%}
+html body{
+  background-color:var(--kr-bg);
+  background-image:
+    radial-gradient(80rem 56rem at 86% -18%,rgba(14,122,112,.26),transparent 64%),
+    radial-gradient(60rem 50rem at -14% 38%,rgba(8,78,76,.30),transparent 62%),
+    radial-gradient(50rem 40rem at 50% 118%,rgba(198,167,105,.06),transparent 60%)!important;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  font-feature-settings:"kern" 1;
+}
+html body,html body :is(p,li,dd,dt,td,th,a,span,div,label,input,select,textarea,button,small,strong,em,b,blockquote,figcaption,summary,caption,legend,option):not([class*="icon"]):not([class*="material"]):not(code):not(pre):not(kbd){
+  font-family:"IBM Plex Sans Arabic","Instrument Serif",system-ui,-apple-system,sans-serif!important}
+html body :is(h1,h2):not([class*="icon"]){
+  font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;text-wrap:balance}
+html body :is(h3,h4,h5){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.55!important}
+html body :is(p,li,dd,blockquote){line-height:1.9}
+html body :is(p,li,dd,td,blockquote,summary){font-size:max(1em,15px)}
+html body :is(small,figcaption,.small,.muted,.mute,.note,.hint,.meta,.sub,.tag,.chip,.pill){font-size:max(.86em,13.5px)}
+html body :is(table){border-collapse:collapse}
+html body :is(th){color:var(--kr-gold)}
+html body hr{border:0;border-top:1px solid var(--kr-line)}
+html body a:focus-visible,html body button:focus-visible,html body input:focus-visible{outline:2px solid var(--kr-gold);outline-offset:2px}
+::selection{background:rgba(198,167,105,.85);color:#03191c}
+html{scrollbar-color:rgba(198,167,105,.35) transparent}
+@media (max-width:560px){html body{font-size:max(1em,16.5px)}}
+</style></head>
 <body><div class="wrap">
 <header>
 <div class="k">KON · دراسة مالية · 18 ديسمبر 2026</div>
