@@ -35,8 +35,8 @@ const hs = {
       ['القيمة النائمة', 'وقت ومساحة وعلاقات وبيانات تملكها ولا تعمل'],
     ],
     kpiK: 'مؤشرات كُن',
-    kpiT: ['ثمانية أرقام', 'لا يقيسها أحد غيرنا'],
-    kpiL: 'كل مؤشر يجيب عن سؤال يتجنبه أغلب الناس ويرتبط بالمال أو بالإنسان أو بالسوق ويبدأ من خط أساس نحدده معك',
+    kpiT: ['ثمانية أرقام', 'تقول ما لا تقوله التقارير'],
+    kpiL: 'لم نجدها في كتب الإدارة فصغناها بأنفسنا\nمن قراءة الناس قبل الأرقام',
     kpis: [
       ['CoH', 'كلفة التردد', 'كم يضيع بين الإعجاب والقرار', 'قيمة الفرص التي توقفت عند لحظة القرار كل شهر'],
       ['DTY', 'المسافة إلى نعم', 'كم يوما يحتاج عميلك ليقتنع', 'الأيام من أول تواصل حتى أول دفعة وأين تطول'],
@@ -47,9 +47,10 @@ const hs = {
       ['WoM', 'حصة الكلمة', 'كم عميلا جاء لأن أحدا تكلم', 'نسبة العملاء الجدد القادمين من توصية عميل أو شريك'],
       ['DV', 'القيمة النائمة', 'ما تملكه ولا يعمل', 'قيمة الأصول غير المستغلة التي يمكن تحويلها إلى دخل أو شراكة'],
     ],
+    kpiF: 'تعمل في العقار كما تعمل في العيادة والمطعم والمصنع\nلأنها تقيس الإنسان قبل القطاع',
     okrK: 'أهداف العام',
     okrT: ['عام واحد', 'وأربعة أهداف لا تكتمل إلا معا'],
-    okrL: 'كل هدف عندنا له ثلاث نتائج مال وإنسان وسوق ولا نعده تحقق حتى تتحقق الثلاث',
+    okrL: 'هكذا نكتب الأهداف في كُن\nثلاث نتائج لكل هدف ولا يكتمل حتى تتحقق الثلاث',
     okrM: ['مال', 'إنسان', 'سوق'],
     okrs: [
       ['الربع الأول', 'أن ترى شركتك كما يراها السوق', [
@@ -117,8 +118,8 @@ const hs = {
       ['Sleeping value', 'Time, space, relationships and data you own that do not work'],
     ],
     kpiK: 'KON indicators',
-    kpiT: ['Eight numbers', 'nobody else measures'],
-    kpiL: 'Each indicator answers a question most people avoid, ties to money, people or the market, and starts from a baseline we set with you',
+    kpiT: ['Eight numbers', 'that say what reports do not'],
+    kpiL: 'We did not find them in management books, so we shaped them ourselves\nby reading people before numbers',
     kpis: [
       ['CoH', 'Cost of hesitation', 'What is lost between interest and decision', 'Value of the opportunities that stopped at the moment of decision each month'],
       ['DTY', 'Distance to yes', 'How many days your customer needs to be convinced', 'Days from first contact to first payment, and where they stretch'],
@@ -129,9 +130,10 @@ const hs = {
       ['WoM', 'Share of word', 'How many customers came because someone spoke', 'Share of new customers from a customer or partner recommendation'],
       ['DV', 'Dormant value', 'What you own that does not work', 'Value of unused assets that can become income or a partnership'],
     ],
+    kpiF: 'They work in real estate as they do in a clinic, a restaurant or a factory\nbecause they measure people before sectors',
     okrK: 'Objectives for the year',
     okrT: ['One year', 'four objectives that only count together'],
-    okrL: 'Every objective has three results, money, people and market, and we do not call it achieved until all three are',
+    okrL: 'This is how objectives are written at KON\nthree results for each, and none is complete until all three are',
     okrM: ['Money', 'People', 'Market'],
     okrs: [
       ['Quarter one', 'See your company the way the market sees it', [
@@ -256,24 +258,25 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
       <section className="h-sec h-kpi" id="measure" aria-labelledby="kpi-t">
         <div className="wrap">
           <Head k={x.kpiK} t={x.kpiT} id="kpi-t" />
-          <p className="h-lead" data-r>{x.kpiL}</p>
+          <p className="h-lead" data-r><Lines t={x.kpiL} /></p>
           <ol className="h-kpis" data-r>
             {x.kpis.map(([code, name, q, how]) => (
               <li key={code}>
-                <b dir="ltr">{code}</b>
+                <b className="hm" dir="ltr" aria-hidden="true"><span>{code}</span></b>
                 <h3>{name}</h3>
                 <p className="q">{q}</p>
                 <p>{how}</p>
               </li>
             ))}
           </ol>
+          <p className="h-note is-sig" data-r><Lines t={x.kpiF} /></p>
         </div>
       </section>
 
       <section className="h-sec h-okr" id="year" aria-labelledby="okr-t">
         <div className="wrap">
           <Head k={x.okrK} t={x.okrT} id="okr-t" />
-          <p className="h-lead" data-r>{x.okrL}</p>
+          <p className="h-lead" data-r><Lines t={x.okrL} /></p>
           <ol className="h-okrs" data-r>
             {x.okrs.map(([qt, obj, krs]) => (
               <li key={qt as string}>
