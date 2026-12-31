@@ -1,4 +1,4 @@
-(()=>{
+/*kon-royal*/(()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const K='konw-v1';
 const S=Object.assign({name:'',lvl:0,done:{},pts:0,st:{},seen:{},tok:'',mid:'',role:''},JSON.parse(localStorage.getItem(K)||'{}'));
@@ -8,7 +8,7 @@ const ar=n=>Number(n).toLocaleString('ar-SA');
 const ic=(n,c='')=>`<svg class="${c}"><use href="#i-${n}"/></svg>`;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 function addPts(n,why){S.pts+=n;save();head();const p=document.createElement('div');p.className='pts-pop';p.textContent='+'+ar(n)+' نقطة'+(why?' · '+why:'');document.body.appendChild(p);setTimeout(()=>p.remove(),1400)}
-function confetti(){const c=document.createElement('div');c.className='confetti';const col=['#0E7F74','#A9844B','#E6CF9C','#B5574A','#12A596'];for(let i=0;i<60;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=col[i%5];e.style.animationDelay=Math.random()*.5+'s';e.style.animationDuration=1.2+Math.random()+'s';c.appendChild(e)}document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+function confetti(){const c=document.createElement('div');c.className='confetti';const col=['#a1d0c7','#bb974f','#7d6331','#ba5845','#84c3b6'];for(let i=0;i<60;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=col[i%5];e.style.animationDelay=Math.random()*.5+'s';e.style.animationDuration=1.2+Math.random()+'s';c.appendChild(e)}document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
 function head(){$('#meInit').textContent=S.name?S.name.trim()[0]:'؟';$('#mePts').textContent=ar(S.pts);$('#sync').className='sync '+(T.ok?'on':T.at?'off':'')}
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('انتسخ'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('انتسخ')})}
 const fill=(t,o={})=>t.replace(/\[اسمك\]/g,S.name||'[اسمك]').replace(/\[المحل\]/g,o.place||'[المحل]');
@@ -97,7 +97,7 @@ function vJourney(){
  refresh=()=>{};
  const total=CHAPTERS.length,done=CHAPTERS.filter(c=>S.done[c.id]).length,pct=Math.round(done/total*100);
  const nextI=CHAPTERS.findIndex(c=>!S.done[c.id]);
- let h=`<section class="hero"><div class="ring"></div><div class="eyebrow" style="color:#E6CF9C">رحلتك في كُن</div><h1>${S.name?'أهلين '+esc(S.name):'أهلا فيكي'}</h1><p style="margin-top:6px">${done===0?'أول ١٠ دقايق تكفي تعرفي مين إحنا وإيش نقدم':done===total?'خلصتي الرحلة كلها 👏 دحين وقت الميدان':'كملي من مكان ما وقفتي'}</p><div class="prog"><i style="width:${pct}%"></i></div><div class="row small" style="color:rgba(255,255,255,.8)"><span class="sp">${ar(done)} من ${ar(total)} فصول</span><span>${ar(S.pts)} نقطة</span></div>${nextI>=0?`<button class="btn" style="margin-top:14px;background:#fff;color:var(--teal)" data-open="${nextI}">${done?'كملي':'ابدأي'}: ${esc(CHAPTERS[nextI].t)}</button>`:`<button class="btn" style="margin-top:14px;background:#fff;color:var(--teal)" data-go="leads">افتحي قايمة المحلات</button>`}</section>`;h+=installCard();
+ let h=`<section class="hero"><div class="ring"></div><div class="eyebrow" style="color:#E6CF9C">رحلتك في كُن</div><h1>${S.name?'أهلين '+esc(S.name):'أهلا فيكي'}</h1><p style="margin-top:6px">${done===0?'أول ١٠ دقايق تكفي تعرفي مين إحنا وإيش نقدم':done===total?'خلصتي الرحلة كلها 👏 دحين وقت الميدان':'كملي من مكان ما وقفتي'}</p><div class="prog"><i style="width:${pct}%"></i></div><div class="row small" style="color:rgba(2,22,26,0.8)"><span class="sp">${ar(done)} من ${ar(total)} فصول</span><span>${ar(S.pts)} نقطة</span></div>${nextI>=0?`<button class="btn" style="margin-top:14px;background:#fff;color:var(--teal)" data-open="${nextI}">${done?'كملي':'ابدأي'}: ${esc(CHAPTERS[nextI].t)}</button>`:`<button class="btn" style="margin-top:14px;background:#fff;color:var(--teal)" data-go="leads">افتحي قايمة المحلات</button>`}</section>`;h+=installCard();
  let g='';
  CHAPTERS.forEach((c,i)=>{
   if(c.g!==g){g=c.g;h+=`<div class="group-t">${g}</div>`}

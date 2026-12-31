@@ -1,36 +1,36 @@
-/* Content of the women team playbook v2 (2026-12-28) Copy rules: simple Hijazi dialect for the team (khalid 2026-12-28) no prices no promised numbers no commas or full stops */
+/*kon-royal*//* Content of the women team playbook v2 (2026-12-28) Copy rules: simple Hijazi dialect for the team (khalid 2026-12-28) no prices no promised numbers no commas or full stops */
 window.DEMO={site:'https://kon-zeena-demo.vercel.app/site/?t=lujain',app:'https://kon-zeena-demo.vercel.app/app/?t=lujain',spa:'https://kon-zeena-demo.vercel.app/site/?t=ward',studio:'https://kon-zeena-demo.vercel.app/site/?t=sukun',club:'https://kon-zeena-demo.vercel.app/site/?t=mada'};
 
 window.SVG={
 plugs:`<svg class="diagram" viewBox="0 0 320 230" style="stroke:none">
-<g stroke="#0E7F74" stroke-width="1.4" stroke-dasharray="3 4" fill="none" opacity=".6">
+<g stroke="#a1d0c7" stroke-width="1.4" stroke-dasharray="3 4" fill="none" opacity=".6">
 <path d="M160 115 L60 45"/><path d="M160 115 L260 45"/><path d="M160 115 L40 125"/><path d="M160 115 L280 125"/><path d="M160 115 L75 200"/><path d="M160 115 L245 200"/></g>
-<circle cx="160" cy="115" r="40" fill="#0E7F74"/><text x="160" y="124" text-anchor="middle" font-family="Readex Pro" font-size="26" font-weight="700" fill="#fff">كُن</text>
-<g font-family="IBM Plex Sans Arabic" font-size="13" font-weight="600" fill="#16211F" text-anchor="middle">
-<g><rect x="22" y="28" width="76" height="32" rx="16" fill="#fff" stroke="#E9E3D9"/><text x="60" y="49">فرصة</text></g>
-<g><rect x="222" y="28" width="76" height="32" rx="16" fill="#fff" stroke="#E9E3D9"/><text x="260" y="49">ناس</text></g>
-<g><rect x="2" y="109" width="76" height="32" rx="16" fill="#fff" stroke="#E9E3D9"/><text x="40" y="130">مال</text></g>
-<g><rect x="242" y="109" width="76" height="32" rx="16" fill="#fff" stroke="#E9E3D9"/><text x="280" y="130">علامة</text></g>
-<g><rect x="37" y="184" width="76" height="32" rx="16" fill="#fff" stroke="#E9E3D9"/><text x="75" y="205">توقيت</text></g>
-<g><rect x="207" y="184" width="76" height="32" rx="16" fill="#fff" stroke="#E9E3D9"/><text x="245" y="205">مكانة</text></g></g></svg>`,
+<circle cx="160" cy="115" r="40" fill="#a1d0c7"/><text x="160" y="124" text-anchor="middle" font-family="Readex Pro" font-size="26" font-weight="700" fill="#fff">كُن</text>
+<g font-family="IBM Plex Sans Arabic" font-size="13" font-weight="600" fill="#e4decf" text-anchor="middle">
+<g><rect x="22" y="28" width="76" height="32" rx="16" fill="#fff" stroke="#052226"/><text x="60" y="49">فرصة</text></g>
+<g><rect x="222" y="28" width="76" height="32" rx="16" fill="#fff" stroke="#052226"/><text x="260" y="49">ناس</text></g>
+<g><rect x="2" y="109" width="76" height="32" rx="16" fill="#fff" stroke="#052226"/><text x="40" y="130">مال</text></g>
+<g><rect x="242" y="109" width="76" height="32" rx="16" fill="#fff" stroke="#052226"/><text x="280" y="130">علامة</text></g>
+<g><rect x="37" y="184" width="76" height="32" rx="16" fill="#fff" stroke="#052226"/><text x="75" y="205">توقيت</text></g>
+<g><rect x="207" y="184" width="76" height="32" rx="16" fill="#fff" stroke="#052226"/><text x="245" y="205">مكانة</text></g></g></svg>`,
 twoparts:`<svg class="diagram" viewBox="0 0 320 250" style="stroke:none">
 <g font-family="IBM Plex Sans Arabic" text-anchor="middle">
-<g><rect x="8" y="10" width="92" height="70" rx="14" fill="#F8E9E5"/><text x="54" y="40" font-size="13" font-weight="700" fill="#B5574A">صالون</text><text x="54" y="60" font-size="11" fill="#4A5754">هويتها الخاصة</text></g>
-<g><rect x="114" y="10" width="92" height="70" rx="14" fill="#F5EEE2"/><text x="160" y="40" font-size="13" font-weight="700" fill="#7d5f2f">سبا</text><text x="160" y="60" font-size="11" fill="#4A5754">هويتها الخاصة</text></g>
-<g><rect x="220" y="10" width="92" height="70" rx="14" fill="#E4F3F0"/><text x="266" y="40" font-size="13" font-weight="700" fill="#0E7F74">استوديو</text><text x="266" y="60" font-size="11" fill="#4A5754">هويته الخاصة</text></g>
-<g stroke="#A9844B" stroke-width="1.5" fill="none"><path d="M54 82 V120 H160"/><path d="M266 82 V120 H160"/><path d="M160 82 V150"/></g>
-<rect x="40" y="150" width="240" height="84" rx="18" fill="#16211F"/>
-<text x="160" y="182" font-family="Readex Pro" font-size="16" font-weight="600" fill="#E6CF9C">لوحة تشغيل واحدة</text>
+<g><rect x="8" y="10" width="92" height="70" rx="14" fill="#041c20"/><text x="54" y="40" font-size="13" font-weight="700" fill="#ba5845">صالون</text><text x="54" y="60" font-size="11" fill="#a3b6ac">هويتها الخاصة</text></g>
+<g><rect x="114" y="10" width="92" height="70" rx="14" fill="#041e21"/><text x="160" y="40" font-size="13" font-weight="700" fill="#cfb683">سبا</text><text x="160" y="60" font-size="11" fill="#a3b6ac">هويتها الخاصة</text></g>
+<g><rect x="220" y="10" width="92" height="70" rx="14" fill="#041e21"/><text x="266" y="40" font-size="13" font-weight="700" fill="#a1d0c7">استوديو</text><text x="266" y="60" font-size="11" fill="#a3b6ac">هويته الخاصة</text></g>
+<g stroke="#bb974f" stroke-width="1.5" fill="none"><path d="M54 82 V120 H160"/><path d="M266 82 V120 H160"/><path d="M160 82 V150"/></g>
+<rect x="40" y="150" width="240" height="84" rx="18" fill="#e4decf"/>
+<text x="160" y="182" font-family="Readex Pro" font-size="16" font-weight="600" fill="#7d6331">لوحة تشغيل واحدة</text>
 <text x="160" y="206" font-size="12" fill="#fff">حجز · تذكير · باقات · ولاء · فريق · تقارير</text>
-<text x="160" y="224" font-size="11" fill="#9FB3AF">نفس المحرك لكل المحلات</text></g></svg>`,
+<text x="160" y="224" font-size="11" fill="#1b4b4f">نفس المحرك لكل المحلات</text></g></svg>`,
 callflow:`<svg class="diagram cf" viewBox="0 0 320 300" style="stroke:none">
 <g font-family="IBM Plex Sans Arabic" text-anchor="middle" font-size="13">
-<g><rect x="60" y="4" width="200" height="42" rx="21" fill="#E4F3F0"/><text x="160" y="30" font-weight="700" fill="#0E7F74">١ تتصلي · ترد الاستقبال</text></g>
-<g><rect x="60" y="66" width="200" height="42" rx="21" fill="#fff" stroke="#E9E3D9"/><text x="160" y="92" font-weight="600" fill="#16211F">٢ ناخد اسم المسؤولة ورقم الواتساب</text></g>
-<g><rect x="60" y="128" width="200" height="42" rx="21" fill="#E7F6EC"/><text x="160" y="154" font-weight="700" fill="#1E7A45">٣ واتساب في خلال ٥ دقايق</text></g>
-<g><rect x="60" y="190" width="200" height="42" rx="21" fill="#F5EEE2"/><text x="160" y="216" font-weight="700" fill="#7d5f2f">٤ موعد عرض ١٠ دقايق</text></g>
-<g><rect x="60" y="252" width="200" height="42" rx="21" fill="#16211F"/><text x="160" y="278" font-weight="700" fill="#E6CF9C">٥ خالد يكمل مع صاحبة القرار</text></g>
-<g stroke="#A9844B" stroke-width="1.5"><path d="M160 46v20M160 108v20M160 170v20M160 232v20"/></g></g></svg>`
+<g><rect x="60" y="4" width="200" height="42" rx="21" fill="#041e21"/><text x="160" y="30" font-weight="700" fill="#a1d0c7">١ تتصلي · ترد الاستقبال</text></g>
+<g><rect x="60" y="66" width="200" height="42" rx="21" fill="#fff" stroke="#052226"/><text x="160" y="92" font-weight="600" fill="#e4decf">٢ ناخد اسم المسؤولة ورقم الواتساب</text></g>
+<g><rect x="60" y="128" width="200" height="42" rx="21" fill="#041c20"/><text x="160" y="154" font-weight="700" fill="#99cdc3">٣ واتساب في خلال ٥ دقايق</text></g>
+<g><rect x="60" y="190" width="200" height="42" rx="21" fill="#041e21"/><text x="160" y="216" font-weight="700" fill="#cfb683">٤ موعد عرض ١٠ دقايق</text></g>
+<g><rect x="60" y="252" width="200" height="42" rx="21" fill="#e4decf"/><text x="160" y="278" font-weight="700" fill="#7d6331">٥ خالد يكمل مع صاحبة القرار</text></g>
+<g stroke="#bb974f" stroke-width="1.5"><path d="M160 46v20M160 108v20M160 170v20M160 232v20"/></g></g></svg>`
 };
 
 /* lv: 1 = shown only to beginners */
@@ -78,10 +78,10 @@ window.CHAPTERS=[
  {t:'text',h:'وهادي قاعدة عامة',p:'أي محل يبيع وقت أو خدمة أو مكان عنده ساعات فاضية',cards:[['صالون','كرسي فاضي الصبح','r'],['نادي','حصة نصها فاضي','t'],['عيادة','موعد اتلغى','b'],['قاعة','يوم وسط الأسبوع','g']],ask:'إمتى أهدى وقت عندكم في الأسبوع؟'}
 ]},
 {id:'c6',g:'تفهمي أعمق',t:'جربي النظام بنفسك',m:6,pts:50,s:[
- {t:'text',h:'دحين إنتي العميلة',p:'دا موقع صالون تجريبي اسمه لجين<br>البيانات تجريبية وما تخص أي محل حقيقي',demo:{k:'site',b:'افتحي موقع صالون لجين',name:'لجين للتجميل',kind:'موقع العميلة',c:'#3b1f2b',a:'#c98b8b',steps:['افتحي الموقع','اختاري أي خدمة ووقت','أكدي الحجز وارجعي هنا']}},
- {t:'text',h:'دحين إنتي صاحبة المحل',p:'نفس الحجز اللي سويتيه يطلع هنا عند صاحبة المحل<br>هادا بالضبط اللي حيصير في المحل الحقيقي',demo:{k:'app',b:'افتحي لوحة صاحبة المحل',name:'لجين للتجميل',kind:'لوحة صاحبة المحل',c:'#3b1f2b',a:'#c98b8b',steps:['افتحي اللوحة من نفس الجوال','شوفي حجزك في التقويم','لفي على العروض والفريق والتقارير']}},
+ {t:'text',h:'دحين إنتي العميلة',p:'دا موقع صالون تجريبي اسمه لجين<br>البيانات تجريبية وما تخص أي محل حقيقي',demo:{k:'site',b:'افتحي موقع صالون لجين',name:'لجين للتجميل',kind:'موقع العميلة',c:'#d2d2c5',a:'#7f3c2f',steps:['افتحي الموقع','اختاري أي خدمة ووقت','أكدي الحجز وارجعي هنا']}},
+ {t:'text',h:'دحين إنتي صاحبة المحل',p:'نفس الحجز اللي سويتيه يطلع هنا عند صاحبة المحل<br>هادا بالضبط اللي حيصير في المحل الحقيقي',demo:{k:'app',b:'افتحي لوحة صاحبة المحل',name:'لجين للتجميل',kind:'لوحة صاحبة المحل',c:'#d2d2c5',a:'#7f3c2f',steps:['افتحي اللوحة من نفس الجوال','شوفي حجزك في التقويم','لفي على العروض والفريق والتقارير']}},
  {t:'dash',h:'لفة في اللوحة'},
- {t:'text',h:'نفس المحرك بأشكال مختلفة',p:'افتحي أي مثال وشوفي كيف الشكل يتغير والمحرك نفسه',tenants:[['spa','ورد سبا','سبا وحمام مغربي','و','#24362f','#c9b08a'],['studio','سكون بيلاتس ويوغا','استوديو','س','#2f2a44','#b9a6d9'],['club','نادي مدى النسائي','نادي رياضي','م','#0f2f3a','#e07a5f']]},
+ {t:'text',h:'نفس المحرك بأشكال مختلفة',p:'افتحي أي مثال وشوفي كيف الشكل يتغير والمحرك نفسه',tenants:[['spa','ورد سبا','سبا وحمام مغربي','و','#d2d2c5','#7d6331'],['studio','سكون بيلاتس ويوغا','استوديو','س','#c6ccc1','#397468'],['club','نادي مدى النسائي','نادي رياضي','م','#dbd8ca','#8b4234']]},
  {t:'choice',h:'تحدي',q:'صاحبة صالون قالت: الموقع حلو بس شكله زي غيره؟ إيش تقولي؟',o:[['صح كل المواقع شبه بعض',0,'لا<br>الواجهة تتصمم بهوية كل محل لحاله'],['الواجهة نصممها بهويتك إنتي وألوانك وصورك أما المحرك فهو نفسه لأنه مجرب وقوي',1,'برافو 👏 فرقتي بين الواجهة والمحرك']]}
 ]},
 {id:'c7',g:'الميدان',t:'اقري المحل قبل ما تتصلي',m:4,pts:40,s:[
