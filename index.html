@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ذا ريفر · قراءة كُن</title>
+<meta name="description" content="دراسة حالة مشروع ذا ريفر لشركة سداسيات: SWOT وتحليل الفجوات واقتصاديات الوحدة الفندقية ونموذج التملك الفندقي للمشاريع العقارية">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4efe4;--paper2:#ebe4d4;--ink:#0b2a2d;--ink2:#3c5557;--teal:#03191c;--teal2:#0a3236;--gold:#c6a769;--cu:#a8512b;--line:rgba(11,42,45,.16);--ok:#2f6b4f;--warn:#a8512b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.95 "IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.45;margin:0}
+a{color:var(--cu)}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:15px;letter-spacing:.02em;color:var(--cu);font-weight:600;margin-bottom:14px;display:block}
+h2{font-size:clamp(30px,5.4vw,42px);margin-bottom:22px}
+h3{font-size:24px;margin:34px 0 10px}
+p{margin:0 0 18px}
+.lead{font-size:21px;color:var(--ink2)}
+.muted{color:var(--ink2)}
+.small{font-size:15.5px;color:var(--ink2)}
+/* cover */
+.cover{background:var(--teal);color:#f2ecdd;min-height:min(100svh,920px);display:flex;flex-direction:column;border:0;padding:0;position:relative;overflow:hidden}
+.cover .img{position:absolute;inset:0;background:url(hero.webp) center 30%/cover;opacity:.28}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,25,28,.55),rgba(3,25,28,.92) 70%)}
+.cover .wrap{position:relative;margin-top:auto;padding-bottom:64px;padding-top:120px}
+.cover .tag{font-size:15px;color:var(--gold);letter-spacing:.04em}
+.cover h1{font-size:clamp(44px,9vw,76px);margin:12px 0 18px;color:#f2ecdd}
+.cover .sub{font-size:22px;color:#d9d1bd;max-width:620px}
+.cover .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:38px;font-size:15.5px;color:#bfb6a1;border-top:1px solid rgba(198,167,105,.3);padding-top:18px}
+.top{position:absolute;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:22px 24px;z-index:2;font-size:15px;color:#d9d1bd}
+.top b{font-family:"Noto Naskh Arabic";font-size:24px;color:var(--gold);font-weight:700}
+/* toc */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.toc a{display:flex;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px}
+.toc a span{color:var(--cu);font-variant-numeric:tabular-nums;min-width:26px}
+/* figures */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:30px 0}
+.kpi{background:var(--paper);padding:22px 20px}
+.kpi b{display:block;font-family:"Noto Naskh Arabic";font-size:36px;line-height:1.2;color:var(--ink)}
+.kpi span{font-size:15px;color:var(--ink2);display:block;margin-top:6px;line-height:1.6}
+.kpi.alert b{color:var(--cu)}
+.plate{margin:34px -24px;background:var(--teal);color:#f2ecdd;padding:44px 24px}
+.plate p{color:#d9d1bd}.plate h3{color:#f2ecdd;margin-top:0}
+figure{margin:34px 0}figure img{width:100%;display:block;border-radius:2px}
+figcaption{font-size:15px;color:var(--ink2);margin-top:10px}
+.quote{font-family:"Noto Naskh Arabic";font-size:27px;line-height:1.7;border-inline-start:3px solid var(--cu);padding-inline-start:22px;margin:34px 0;color:var(--ink)}
+/* lists */
+ol.find{list-style:none;padding:0;margin:26px 0;counter-reset:f}
+ol.find li{counter-increment:f;position:relative;padding:18px 54px 18px 0;border-bottom:1px solid var(--line)}
+ol.find li::before{content:counter(f,arabic-indic);position:absolute;right:0;top:16px;font-family:"Noto Naskh Arabic";font-size:26px;color:var(--cu)}
+ol.find li b{display:block;font-size:19px;margin-bottom:4px}
+ul.dots{padding-inline-start:22px;margin:10px 0 20px}ul.dots li{margin-bottom:8px}
+/* fact rows */
+.facts{border-top:1px solid var(--line);margin:24px 0}
+.fact{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fact dt{color:var(--ink2);font-size:16px}.fact dd{margin:0;font-weight:500}
+@media(max-width:620px){.fact{grid-template-columns:1fr;gap:2px}}
+/* swot */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.swot>div{background:var(--paper);padding:26px 22px}
+.swot h3{margin:0 0 12px;font-size:23px}
+.swot .s h3,.swot .o h3{color:var(--ok)}.swot .w h3,.swot .t h3{color:var(--cu)}
+.swot ul{margin:0;padding-inline-start:18px}.swot li{margin-bottom:12px;font-size:16.5px;line-height:1.85}
+@media(max-width:720px){.swot{grid-template-columns:1fr}}
+/* gap cards */
+.gap{border:1px solid var(--line);margin:18px 0;background:#f8f4eb}
+.gap header{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:18px 22px;border-bottom:1px solid var(--line)}
+.gap header h3{margin:0;font-size:22px}
+.sev{font-size:14px;font-weight:600;white-space:nowrap;padding:3px 10px;border:1px solid currentColor;border-radius:99px}
+.sev.h{color:var(--cu)}.sev.m{color:#8a6a2a}.sev.l{color:var(--ok)}
+.gap .g{display:grid;grid-template-columns:repeat(2,1fr)}
+.gap .g div{padding:16px 22px;border-bottom:1px solid var(--line)}
+.gap .g div:nth-child(odd){border-inline-end:1px solid var(--line)}
+.gap .g small{display:block;color:var(--cu);font-size:14px;font-weight:600;margin-bottom:4px}
+.gap .g p{margin:0;font-size:16.5px;line-height:1.85}
+.gap .fix{padding:16px 22px;background:var(--paper2)}
+.gap .fix small{color:var(--ok);font-weight:600;font-size:14px;display:block}
+.gap .fix p{margin:0;font-size:16.5px}
+@media(max-width:620px){.gap .g{grid-template-columns:1fr}.gap .g div:nth-child(odd){border-inline-end:0}}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:24px 0;font-size:16.5px}
+.tbl th,.tbl td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.tbl th{font-weight:600;color:var(--ink2);font-size:15px}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.hl td{background:#efe6d3;font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* model layers */
+.layers{counter-reset:l;margin-top:26px}
+.layer{display:grid;grid-template-columns:64px 1fr;gap:6px 18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.layer::before{counter-increment:l;content:counter(l,arabic-indic);grid-row:span 2;font-family:"Noto Naskh Arabic";font-size:40px;color:var(--gold);line-height:1}
+.layer h3{margin:0;font-size:22px}.layer p{margin:0;font-size:17px}
+/* calc */
+.calc{background:var(--teal);color:#f2ecdd;margin:34px -24px;padding:40px 24px}
+.calc h3{color:#f2ecdd;margin-top:0}
+.calc label{display:block;font-size:15.5px;color:#d9d1bd;margin:18px 0 6px}
+.calc input[type=range]{width:100%;accent-color:var(--gold)}
+.calc .row{display:flex;justify-content:space-between;font-size:15.5px}
+.calc .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(198,167,105,.3);margin-top:26px}
+.calc .out div{background:var(--teal2);padding:18px}
+.calc .out b{display:block;font-family:"Noto Naskh Arabic";font-size:30px;color:var(--gold)}
+.calc .out span{font-size:14.5px;color:#bfb6a1}
+.calc .seg{display:flex;gap:8px;margin-top:8px}
+.calc .seg button{flex:1;font:inherit;font-size:15.5px;padding:10px;border:1px solid rgba(198,167,105,.5);background:transparent;color:#f2ecdd;border-radius:2px;cursor:pointer}
+.calc .seg button.on{background:var(--gold);color:var(--teal);border-color:var(--gold)}
+/* timeline */
+.tl{border-inline-start:2px solid var(--line);margin:26px 8px 0 0;padding-inline-start:26px}
+.tl div{position:relative;padding-bottom:26px}
+.tl div::before{content:"";position:absolute;right:-33px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--cu)}
+.tl b{display:block;font-size:19px}
+.parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.parties div{background:var(--paper);padding:22px}
+.parties b{font-family:"Noto Naskh Arabic";font-size:21px;display:block;margin-bottom:6px}
+.parties p{margin:0;font-size:16.5px}
+.src li{font-size:15.5px;margin-bottom:8px;word-break:break-word}
+footer{background:var(--teal);color:#bfb6a1;padding:60px 0;font-size:15.5px}
+footer b{font-family:"Noto Naskh Arabic";color:var(--gold);font-size:28px}
+.note{font-size:15px;background:var(--paper2);padding:14px 18px;border-inline-start:3px solid var(--gold);margin:20px 0}
+@page{size:A4;margin:14mm 0}@media print{.plate,.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cover{min-height:auto;page-break-after:always}section{page-break-inside:auto}.calc{display:none}body{font-size:15px}}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="img"></div><div class="shade"></div>
+  <div class="top"><b>كُن</b><span>قراءة خاصة · 31 ديسمبر 2026</span></div>
+  <div class="wrap">
+    <span class="tag">دراسة حالة · سداسيات للتطوير العقاري · حي السلامة جدة</span>
+    <h1>ذا ريفر<br>النهر جاهز والمجرى لم يحفر بعد</h1>
+    <p class="sub">مشروع جميل الفكرة وقوي الموقع لكن قصته الاستثمارية لم تكتب بعد. 4 وحدات مباعة من 184 تقول ذلك بهدوء. هذه القراءة تشرح لماذا وكيف يتحول إلى أنجح مشروع فندقي في محفظة المجموعة ثم إلى نموذج يتكرر في كل مشروع قادم</p>
+    <div class="meta"><span>SWOT</span><span>تحليل الفجوات</span><span>اقتصاديات الوحدة</span><span>نموذج التملك الفندقي</span><span>خطة 90 يوما</span></div>
+  </div>
+</section>
+
+<!-- TOC + SUMMARY -->
+<section id="summary">
+<div class="wrap">
+  <span class="eyebrow">الخلاصة في صفحة</span>
+  <h2>ما الذي يحدث في ذا ريفر</h2>
+  <p class="lead">المنتج ممتاز بصريا والمجموعة تملك سجلا حقيقيا في الفندقي. لوفتيك بنفس فئة السعر باع 110 من 118 وحدة. لكن ذا ريفر يطرح على المستثمر وعدا فندقيا دون أن يجيب عن الأسئلة الثلاثة التي يقرر بها أي مستثمر: من يشغل وكم أربح وكيف أخرج</p>
+
+  <div class="kpis">
+    <div class="kpi alert"><b>2%</b><span>نسبة المباع حسب الموقع<br>4 من 184 وحدة</span></div>
+    <div class="kpi"><b>9,330</b><span>ريال للمتر وسيط أسعار<br>76 مخططا منشورا</span></div>
+    <div class="kpi"><b>216</b><span>ريال متوسط سعر الليلة<br>للشقق في جدة · وزارة السياحة</span></div>
+    <div class="kpi alert"><b>≈4.4%</b><span>صافي العائد في السيناريو الأساسي<br>بنموذج المفتاح الواحد</span></div>
+  </div>
+
+  <h3>خمس حقائق تحكم المشروع</h3>
+  <ol class="find">
+    <li><b>الاسم يعد بشيء والمخطط يقدم غيره</b>البروشور يقول «استوديوهات فندقية فاخرة» بينما أغلب المخططات شقق بغرفتي نوم وصالة بين 70 و91 مترا. المستثمر الذي يبحث عن استوديو يتفاجأ بالسعر والمستثمر الذي يبحث عن شقة عائلية لا يصل إليه الإعلان</li>
+    <li><b>ثلاث هويات على مشروع واحد</b>الموقع والبروشور باسم سداسيات والواجهة في التصور مكتوب عليها «SADNA the River» والضمانات في البروشور صادرة باسم سدنة للتطوير العقاري. المستثمر يقرأ هذا التعدد غموضا في المسؤولية</li>
+    <li><b>الوعد الفندقي بلا أرقام</b>عقد تشغيل 10 سنوات واتحاد ملاك مذكوران لكن لا اسم للمشغل ولا نسبة رسوم ولا دخل متوقع ولا طريقة توزيع. في مشاريع شقيقة تُذكر عوائد «تصل إلى 15% و18%» وهي أرقام لا تسندها بيانات السوق المنشورة</li>
+    <li><b>الحساب الهادئ لا يقنع بالسعر الحالي</b>بأرقام وزارة السياحة لجدة وبافتراضات تشغيل معقولة يعطي المفتاح الواحد صافيا بين 2.4% و7.2% وأساسا قريبا من 4.4%. المستثمر الذي يحسب يتردد وهذا ما تقوله سرعة البيع</li>
+    <li><b>الحل داخل المخطط نفسه</b>كثير من المخططات غرفة على كل جانب من صالة. تحويلها إلى «وحدة بمفتاحين» استوديو وجناح يرفع الدخل المتوقع للوحدة نحو 80% ويقرّب الصافي من 8% دون خفض السعر. ومعها يصبح اسم «استوديوهات فندقية» صادقا</li>
+  </ol>
+
+  <div class="quote">ذا ريفر لا يحتاج خصما. يحتاج أن يقول الحقيقة بالأرقام ثم يعيد تصميم الوحدة لتكسب مرتين</div>
+
+  <nav class="toc">
+    <a href="#facts"><span>01</span>الحقائق الموثقة</a>
+    <a href="#product"><span>02</span>قراءة المنتج</a>
+    <a href="#market"><span>03</span>قراءة السوق والأنظمة</a>
+    <a href="#economics"><span>04</span>اقتصاديات الوحدة</a>
+    <a href="#swot"><span>05</span>SWOT</a>
+    <a href="#gaps"><span>06</span>تحليل الفجوات</a>
+    <a href="#mind"><span>07</span>عقل المستثمر</a>
+    <a href="#model"><span>08</span>نموذج التملك الفندقي</a>
+    <a href="#plan"><span>09</span>خطة 90 يوما</a>
+    <a href="#value"><span>10</span>القيمة لكل طرف</a>
+    <a href="#sources"><span>11</span>المصادر والأسئلة المفتوحة</a>
+  </nav>
+</div>
+</section>
+
+<!-- FACTS -->
+<section id="facts">
+<div class="wrap">
+  <span class="eyebrow">01 · الحقائق الموثقة</span>
+  <h2>ما نعرفه يقينا</h2>
+  <p class="muted">كل ما في هذا القسم منشور من سداسيات نفسها على موقعها وفي بروشور المشروع كما ظهر في 31 ديسمبر 2026</p>
+  <dl class="facts">
+    <div class="fact"><dt>المطور</dt><dd>سداسيات للتطوير العقاري · جدة · 15 عاما · 28 مشروعا · 1,350 وحدة · 10 مشاريع مسلّمة · ISO 9001:2015 · الشريك الاستراتيجي الفنار</dd></div>
+    <div class="fact"><dt>القيادة</dt><dd>خالد بن مقبل الصيعري المالك والمدير العام · مساعد الصيعري المدير التنفيذي</dd></div>
+    <div class="fact"><dt>منظومة المجموعة</dt><dd>سدنة للتطوير · سدو للمقاولات · سنديان · سداسيات للتصميم · سداسيات تك · تشغيل وإدارة أملاك · بوابة المسوقين «سفير»</dd></div>
+    <div class="fact"><dt>الموقع</dt><dd>حي السلامة جدة · على 3 شوارع ومباشر على شارع قريش · ممشى اليمامة 1.1 كم · طريق الأمير سلطان 2.1 كم · طريق المدينة 2.8 كم</dd></div>
+    <div class="fact"><dt>المبنى</dt><dd>8 أدوار · مبنيان A و B يتوسطهما ممر مائي هو فكرة «النهر» · واجهة محلات في الدور الأرضي حسب التصور · ملاحق وروف</dd></div>
+    <div class="fact"><dt>الوحدات</dt><dd>184 وحدة فندقية مؤثثة · 76 مخططا · من 70 إلى 171 م² · منها 10 مخططات لوفت دوبلكس وأخرى بتراسات في الدور الثاني</dd></div>
+    <div class="fact"><dt>الأسعار</dt><dd>من 650 ألف إلى 900 ألف ريال · الوسيط 750 ألف · الوسيط للمتر نحو 9,330 ريالا</dd></div>
+    <div class="fact"><dt>المرافق</dt><dd>مسبح · ناد صحي رجالي وآخر نسائي · لاونج · منطقة أطفال · روف بجلسات وشواء · خدمة تدبير · واي فاي · كاميرات · تطبيق للسكان · دخول ذكي</dd></div>
+    <div class="fact"><dt>العرض الفندقي</dt><dd>عقد تشغيل واتحاد ملاك لمدة 10 سنوات مع «الضمانات المعتمدة»</dd></div>
+    <div class="fact"><dt>الضمانات</dt><dd>الهيكل الإنشائي 10 سنوات · الأفياش 10 سنوات · الأدوات الصحية 5 سنوات · السباكة 24 شهرا · صادرة باسم سدنة للتطوير العقاري في البروشور</dd></div>
+    <div class="fact"><dt>حالة البيع</dt><dd>قيد الإنشاء · 4 مباعة و180 متاحة · نسبة الإنجاز معروضة بشرطة «—»</dd></div>
+  </dl>
+  <figure><img src="courtyard.webp" alt="تصور الممر المائي بين مبنيي ذا ريفر" loading="lazy"><figcaption>الممر المائي بين المبنيين هو أجمل ما في المشروع وأقل ما يُستثمر في قصته · من بروشور سداسيات</figcaption></figure>
+</div>
+</section>
+
+<!-- PRODUCT -->
+<section id="product">
+<div class="wrap">
+  <span class="eyebrow">02 · قراءة المنتج</span>
+  <h2>76 مخططا وقصة واحدة غائبة</h2>
+  <p>حللنا كل المخططات المنشورة على الموقع. الصورة التي تظهر واضحة</p>
+  <div class="kpis">
+    <div class="kpi"><b>80 م²</b><span>وسيط المساحة<br>أغلب الوحدات بين 72 و91</span></div>
+    <div class="kpi"><b>750 ألف</b><span>وسيط السعر<br>المدى 650 إلى 900 ألف</span></div>
+    <div class="kpi"><b>+73%</b><span>فرق السعر للمتر عن متوسط<br>حي السلامة لكل الأنواع (5,408)</span></div>
+    <div class="kpi"><b>10</b><span>مخططات لوفت دوبلكس<br>هي الأرخص في المشروع</span></div>
+  </div>
+  <h3>ما يعمل لصالح المنتج</h3>
+  <ul class="dots">
+    <li>الواجهة بأقواسها وشرفاتها المنحنية لها شخصية نادرة في جدة وتصلح أن تكون علامة بصرية للحي</li>
+    <li>فصل النادي الرياضي للرجال والنساء قرار ذكي للسوق السعودي ونادر في الشقق المخدومة</li>
+    <li>الدرج السعري منطقي ويرتفع مع الدور والإطلالة وهذا يعطي البائع مساحة للتفاوض</li>
+    <li>نشر الأسعار والمخططات على الموقع شفافية لا يقدمها أغلب المطورين في جدة</li>
+  </ul>
+  <h3>ما يعمل ضده</h3>
+  <ul class="dots">
+    <li><b>اسم الفئة:</b> «استوديو» في ذهن المستثمر وحدة صغيرة بسعر صغير. هنا وحدة 80 مترا بغرفتين بسعر 750 ألفا. التسمية تصنع خيبة قبل الزيارة</li>
+    <li><b>كثرة الخيارات:</b> 76 مخططا تشل قرار المشتري. علم النفس السلوكي يسمي هذا «عبء الاختيار» وأفضل ما يباع هو ثلاث مجموعات بأسماء واضحة</li>
+    <li><b>تراسات الدور الثاني:</b> وحدات 145 و171 مترا بسعر 820 و850 ألفا لأن المساحة تشمل التراس. الرقم يبدو صفقة لكنه يحتاج شرحا وإلا يقرأ كخطأ</li>
+    <li><b>المحلات في الأرضي:</b> نحو عشرين محلا في التصور دون ذكر في الموقع. لم يقل أحد من سيشغلها ولا كيف تخدم النزيل أو تزعجه</li>
+  </ul>
+  <figure><img src="hero.webp" alt="واجهة ذا ريفر من تصور سداسيات" loading="lazy"><figcaption>الواجهة كما في الموقع · لاحظ اللافتة «SADNA the River» وصف المحلات في الأرضي</figcaption></figure>
+</div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+<div class="wrap">
+  <span class="eyebrow">03 · قراءة السوق والأنظمة</span>
+  <h2>السوق يكافئ المرخّص والمُدار جيدا فقط</h2>
+  <h3>أرقام جدة الرسمية</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>الفئة · جدة</th><th>الإشغال</th><th>متوسط سعر الليلة</th><th>الإيراد لكل غرفة متاحة</th></tr>
+    <tr><td>الفنادق ومنها الشقق الفندقية · الربع الأول 2026</td><td class="n">60.8%</td><td class="n">473 ريالا</td><td class="n">287 ريالا</td></tr>
+    <tr><td>الشقق المخدومة وغيرها · الربع الأول 2026</td><td class="n">57.0%</td><td class="n">216 ريالا</td><td class="n">123 ريالا</td></tr>
+    <tr><td>كل مرافق الضيافة · الربع الأول 2026</td><td class="n">59.2%</td><td class="n">358 ريالا</td><td class="n">212 ريالا</td></tr>
+  </table></div>
+  <p class="small">المصدر تقرير أداء قطاع الضيافة للربع الأول 2026 من وزارة السياحة. سعر الليلة في الشقق انخفض 4.2% عن العام السابق والإشغال ارتفع 2.2 نقطة. مصدر آخر يذكر إشغال الشقق المخدومة في جدة 44.2% في الربع الثاني ولم نتحقق منه من الأصل</p>
+  <p>المعنى: فجوة سعر الليلة بين الفندق والشقة المخدومة أكثر من الضعف. ذا ريفر بمسبحه وناديه وتشطيبه يستطيع أن يقترب من الفئة العليا إذا رُخص وأُدير كمنتج فندقي حقيقي لا كشقق مفروشة</p>
+
+  <h3>الأنظمة التي تغير اللعبة</h3>
+  <ul class="dots">
+    <li><b>لائحة وحدة الضيافة الخاصة من وزارة السياحة (سبتمبر 2026):</b> لا يزيد ما يرخصه الشخص الواحد في المبنى المشترك عن 3 وحدات والحجز فقط عبر منصات معتمدة. أي أن المالك الفرد لا يستطيع وحده تحويل وحدته إلى فندق. المشغل المرخص للمبنى كاملا ليس ميزة تسويقية بل هو العمود القانوني للعرض</li>
+    <li><b>معايير الشقق المخدومة المحدثة (منتصف 2026):</b> تصنيف بالنقاط إلى درجة أولى واقتصادية مع استقبال 24 ساعة وتسجيل النزلاء في المنصة الوطنية. المشروع مصمم ليصل للدرجة الأولى ويجب أن يقال ذلك</li>
+    <li><b>البيع على الخارطة (وافي):</b> أول ما يبحث عنه المستثمر الواعي هو رقم الترخيص. لم نجده منشورا على صفحة المشروع</li>
+    <li><b>الإعلان العقاري:</b> الأرقام التي تعد بعوائد يجب أن تستند إلى أساس قابل للإثبات. عبارات «عوائد تصل إلى 18%» في مشاريع شقيقة خطر على الثقة قبل أن تكون خطرا نظاميا</li>
+  </ul>
+  <h3>محركات الطلب في محيط ذا ريفر</h3>
+  <p>القرب من طريق المدينة والأمير سلطان يجعل المطار ومراكز الأعمال في متناول قصير. شمال جدة الأوسط يخدم ثلاث شرائح لا تجد ما يناسبها في الفنادق: عائلات الزيارة الممتدة وعابري العمرة الذين يقيمون في جدة ويقصدون مكة ثم مسافرو الأعمال والعلاج لإقامات أسبوعية وشهرية. وحدة بغرفتين وصالة هي بالضبط ما تحتاجه الشريحة الأولى والأخيرة</p>
+</div>
+</section>
+
+<!-- ECONOMICS -->
+<section id="economics">
+<div class="wrap">
+  <span class="eyebrow">04 · اقتصاديات الوحدة</span>
+  <h2>الحساب الذي يجريه كل مستثمر في رأسه</h2>
+  <p>وحدة بغرفتين بسعر 750 ألفا. افترضنا خصم 33% من الإيراد للمنصات ورسوم المشغل واحتياطي الأثاث ثم 14 ألف ريال سنويا تكاليف ثابتة للوحدة (خدمات ومرافق وتدبير). كلها افتراضات قابلة للتعديل لا أرقام من سداسيات</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>السيناريو</th><th>سعر الليلة</th><th>الإشغال</th><th>الإيراد السنوي</th><th>صافي المالك</th><th>العائد</th></tr>
+    <tr><td>حذر</td><td class="n">260</td><td class="n">50%</td><td class="n">47,450</td><td class="n">17,790</td><td class="n">2.4%</td></tr>
+    <tr class="hl"><td>أساسي</td><td class="n">330</td><td class="n">58%</td><td class="n">69,860</td><td class="n">32,810</td><td class="n">4.4%</td></tr>
+    <tr><td>قوي</td><td class="n">420</td><td class="n">66%</td><td class="n">101,180</td><td class="n">53,790</td><td class="n">7.2%</td></tr>
+  </table></div>
+  <p>ليصل المفتاح الواحد إلى صاف 7% في السيناريو الأساسي يجب أن يكون السعر قرابة 470 ألفا. خفض السعر بهذا القدر يدمر قيمة المشروع. الحل إذن في رفع الإيراد لا في خفض السعر</p>
+
+  <div class="plate">
+    <h3>الوحدة بمفتاحين</h3>
+    <p>كثير من مخططات ذا ريفر (مثل A-03 و A-04 و B-02 و B-03) غرفة نوم على كل جانب من صالة. بباب داخلي قابل للقفل ومطبخ صغير وحمام لكل جزء تصبح الوحدة <b>استوديو نحو 32 م² + جناح بغرفة نحو 48 م²</b> يؤجران منفصلين أو معا للعائلة. هذه ممارسة معروفة في الشقق الفندقية عالميا ولم يطرحها أحد في جدة بهذا الوضوح</p>
+    <div class="scroll"><table class="tbl" style="color:#f2ecdd">
+      <tr><th style="color:#bfb6a1">المفتاحان · أساسي</th><th style="color:#bfb6a1">الليلة</th><th style="color:#bfb6a1">الإشغال</th><th style="color:#bfb6a1">الإيراد</th></tr>
+      <tr><td>الاستوديو</td><td class="n">240</td><td class="n">65%</td><td class="n">56,940</td></tr>
+      <tr><td>الجناح</td><td class="n">320</td><td class="n">60%</td><td class="n">70,080</td></tr>
+      <tr><td><b>المجموع</b></td><td></td><td></td><td class="n"><b>127,020</b></td></tr>
+    </table></div>
+    <p>بعد نفس الخصومات وتكاليف ثابتة 20 ألفا لمفتاحين وتكلفة تعديل مفترضة 35 ألفا للوحدة: <b>صاف نحو 65 ألفا = 8.3% على 785 ألفا</b>. وفي السيناريو الحذر نحو 5.1% وهو أعلى من أساسي المفتاح الواحد. الشرط: دراسة معمارية لكل مخطط قبل الالتزام وموافقة الدفاع المدني على الأبواب والمخارج</p>
+  </div>
+
+  <div class="calc" id="calc">
+    <h3>حاسبة مستثمر ذا ريفر</h3>
+    <div class="seg"><button class="on" data-m="1">مفتاح واحد</button><button data-m="2">مفتاحان</button></div>
+    <label>سعر الوحدة <span class="row"><span id="vP"></span></span></label><input id="P" type="range" min="600000" max="950000" step="10000" value="750000">
+    <label>سعر الليلة للوحدة كاملة <span class="row"><span id="vA"></span></span></label><input id="A" type="range" min="180" max="600" step="10" value="330">
+    <label>الإشغال <span class="row"><span id="vO"></span></span></label><input id="O" type="range" min="30" max="85" step="1" value="58">
+    <div class="out"><div><b id="oR"></b><span>الإيراد السنوي</span></div><div><b id="oN"></b><span>صافي المالك</span></div><div><b id="oY"></b><span>العائد الصافي</span></div></div>
+    <p class="small" style="color:#bfb6a1;margin-top:16px">في وضع المفتاحين يكون سعر الاستوديو والجناح معا نحو 1.7 ضعف سعر الوحدة كاملة (240 + 320 مقابل 330) ويرتفع الإشغال المرجح 4 نقاط لأن الوحدة الصغيرة تمتلئ أسرع. افتراضات للنقاش</p>
+  </div>
+</div>
+</section>
+
+<!-- SWOT -->
+<section id="swot">
+<div class="wrap">
+  <span class="eyebrow">05 · SWOT</span>
+  <h2>القوة والضعف والفرص والتهديدات</h2>
+  <div class="swot">
+    <div class="s"><h3>نقاط القوة</h3><ul>
+      <li>مجموعة متكاملة رأسيا من التصميم والمقاولات والأخشاب إلى التقنية وإدارة الأملاك فتتحكم في التكلفة والجودة والتشغيل</li>
+      <li>سجل فندقي مثبت: لوفتيك 110 من 118 وبوتيك 1 27 من 28 ووايت تاور مسلّم</li>
+      <li>موقع على 3 شوارع ومباشر على شارع قريش وقريب من محاور المطار ومكة</li>
+      <li>هوية معمارية مميزة وممر مائي يصلح أن يكون رمز المشروع</li>
+      <li>مرافق مفصولة للرجال والنساء ومنطقة أطفال تلائم العائلة السعودية والخليجية</li>
+      <li>شفافية سعرية نادرة وموقع إلكتروني حديث وبوابة مسوقين</li>
+    </ul></div>
+    <div class="w"><h3>نقاط الضعف</h3><ul>
+      <li>تسمية «استوديوهات» لا تطابق وحدات بغرفتين</li>
+      <li>تعدد الهوية بين سداسيات وسدنة على الواجهة والضمانات</li>
+      <li>لا مشغل معلن ولا رسوم ولا دخل متوقع ولا آلية توزيع</li>
+      <li>رقم وافي ونسبة الإنجاز غير معروضين بينما مشاريع شقيقة تعرض زيارات ميدانية وجولات 360</li>
+      <li>76 مخططا بلا مجموعات وبلا قصة لكل فئة</li>
+      <li>سعر للمتر أعلى كثيرا من الحي دون سرد يبرره بالدخل</li>
+      <li>لا مخرج واضح للمستثمر بعد التملك (إعادة بيع أو برنامج شراء)</li>
+    </ul></div>
+    <div class="o"><h3>الفرص</h3><ul>
+      <li>الوحدة بمفتاحين ترفع الدخل وتجعل اسم «استوديو» صادقا</li>
+      <li>تجميع المفاتيح الفندقية في المجموعة (لوفتيك وبوتيك 1 و2 ووايت تاور وذا ريفر أكثر من 430 مفتاحا) تحت علامة ضيافة واحدة تملكها المجموعة</li>
+      <li>نظام تجميع الإيجارات (Rental Pool) يوزع الدخل على كل الملاك فلا يخسر صاحب الوحدة الداخلية</li>
+      <li>عقود إقامة مؤسسية مع شركات ومستشفيات وجهات تدريب لإشغال أساسي ثابت</li>
+      <li>المحلات تتحول إلى خدمات للنزيل: مقهى درجة أولى ومغسلة وصيدلية بدل محلات عشوائية</li>
+      <li>معايير الشقق المخدومة الجديدة تميز من يصل للدرجة الأولى</li>
+      <li>المستثمر الخليجي والمقيم الذي يريد أصلا يدار عنه بالكامل</li>
+    </ul></div>
+    <div class="t"><h3>التهديدات</h3><ul>
+      <li>تراجع سعر الليلة في شقق جدة 4.2% سنويا وموجة عرض جديدة</li>
+      <li>منافسة داخلية من مشاريع المجموعة نفسها: بوتيك 2 لم يبع منه شيء حسب الموقع</li>
+      <li>سقف ترخيص الوحدات الخاصة يجعل المالك رهينة جودة المشغل</li>
+      <li>تجارب سابقة في السوق لشقق فندقية تحولت إلى سكن مفروش متدهور وهي ذاكرة يحملها المستثمر</li>
+      <li>وعود العوائد العالية في مشاريع شقيقة قد تضعف الثقة بالمجموعة كلها</li>
+      <li>عقد 10 سنوات يقلل سيولة إعادة البيع إن لم تبن له سوق ثانوية</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<!-- GAPS -->
+<section id="gaps">
+<div class="wrap">
+  <span class="eyebrow">06 · تحليل الفجوات</span>
+  <h2>بين ما هو قائم وما يحتاجه القرار</h2>
+  <p class="muted">كل فجوة مع أثرها على البيع وطريقة إغلاقها. مرتبة من الأعلى أثرا</p>
+
+  <div class="gap"><header><h3>المشغل والدخل</h3><span class="sev h">أثر عال</span></header>
+    <div class="g"><div><small>القائم</small><p>عقد تشغيل 10 سنوات دون اسم أو رسوم أو أرقام</p></div><div><small>المطلوب</small><p>مشغل مسمى وهيكل رسوم مكتوب ونطاق دخل بثلاثة سيناريوهات وطريقة حسابه</p></div>
+    <div><small>الفجوة</small><p>المستثمر يشتري وعدا لا يستطيع تقييمه</p></div><div><small>الأثر</small><p>تأجيل القرار. 4 مبيعات من 184</p></div></div>
+    <div class="fix"><small>الإغلاق</small><p>إعلان المشغل (ذراع المجموعة أو علامة معروفة) ونشر نموذج دخل بثلاثة سيناريوهات وتقرير ربع سنوي من مشروع فندقي مسلّم للمجموعة كدليل</p></div></div>
+
+  <div class="gap"><header><h3>صدق الفئة</h3><span class="sev h">أثر عال</span></header>
+    <div class="g"><div><small>القائم</small><p>«استوديوهات فندقية فاخرة» لوحدات بغرفتين</p></div><div><small>المطلوب</small><p>اسم يطابق ما يراه المشتري في المخطط</p></div>
+    <div><small>الفجوة</small><p>توقع سعري خاطئ قبل أول اتصال</p></div><div><small>الأثر</small><p>خيبة في الزيارة وضياع شريحة العائلات</p></div></div>
+    <div class="fix"><small>الإغلاق</small><p>إما «أجنحة فندقية» للوحدات كما هي وإما تحويل جزء منها إلى وحدة بمفتاحين فيصح اسم الاستوديو على نصفها</p></div></div>
+
+  <div class="gap"><header><h3>هوية الجهة المسؤولة</h3><span class="sev h">أثر عال</span></header>
+    <div class="g"><div><small>القائم</small><p>سداسيات في الموقع وسدنة على الواجهة وفي الضمانات</p></div><div><small>المطلوب</small><p>جهة واحدة يوقع معها المشتري ويعرف أنها تضمن</p></div>
+    <div><small>الفجوة</small><p>غموض في المسؤولية القانونية</p></div><div><small>الأثر</small><p>تردد عند المستثمر الحذر وأسئلة قانونية مؤجلة</p></div></div>
+    <div class="fix"><small>الإغلاق</small><p>سطر واحد ثابت في كل مادة: «تطوير سداسيات · علامة سدنة» مع اسم الجهة الضامنة كما في العقد</p></div></div>
+
+  <div class="gap"><header><h3>الترخيص والتقدم</h3><span class="sev m">أثر متوسط</span></header>
+    <div class="g"><div><small>القائم</small><p>رقم وافي غير منشور ونسبة الإنجاز «—»</p></div><div><small>المطلوب</small><p>رقم الترخيص وسجل زيارات ميدانية كما في بوتيك 1</p></div>
+    <div><small>الفجوة</small><p>ما يطمئن المشتري موجود في مشاريع شقيقة وغائب هنا</p></div><div><small>الأثر</small><p>الشك يملأ الفراغ</p></div></div>
+    <div class="fix"><small>الإغلاق</small><p>نشر رقم وافي وحساب الضمان وتفعيل سجل التقدم والجولة الافتراضية للمشروع</p></div></div>
+
+  <div class="gap"><header><h3>عبء الاختيار</h3><span class="sev m">أثر متوسط</span></header>
+    <div class="g"><div><small>القائم</small><p>76 مخططا في قائمة واحدة</p></div><div><small>المطلوب</small><p>ثلاث مجموعات بقصة وسعر ودخل لكل منها</p></div>
+    <div><small>الفجوة</small><p>لا يوجد مسار قرار</p></div><div><small>الأثر</small><p>زيارات أطول وقرارات أقل</p></div></div>
+    <div class="fix"><small>الإغلاق</small><p>«على الضفة» للإطلالة على الممر المائي · «الواجهة» للإطلالة الأمامية والتراسات · «المنبع» للوفت والروف. ثلاث كلمات بدل 76 رمزا</p></div></div>
+
+  <div class="gap"><header><h3>المخرج</h3><span class="sev m">أثر متوسط</span></header>
+    <div class="g"><div><small>القائم</small><p>لا ذكر لإعادة البيع</p></div><div><small>المطلوب</small><p>طريق واضح لبيع الوحدة وهي مؤجرة</p></div>
+    <div><small>الفجوة</small><p>المستثمر يرى 10 سنوات قيدا لا أمانا</p></div><div><small>الأثر</small><p>نفور المستثمر الذي يفكر بالسيولة</p></div></div>
+    <div class="fix"><small>الإغلاق</small><p>مكتب إعادة بيع داخلي للمجموعة بسجل دخل كل وحدة وأولوية شراء للملاك الحاليين</p></div></div>
+
+  <div class="gap"><header><h3>المحلات والتجربة</h3><span class="sev l">أثر أقل الآن · أعلى لاحقا</span></header>
+    <div class="g"><div><small>القائم</small><p>نحو عشرين محلا في التصور دون خطة معلنة</p></div><div><small>المطلوب</small><p>مزيج مستأجرين يخدم النزيل ويرفع سعر الليلة</p></div>
+    <div><small>الفجوة</small><p>الأرضي قد يخدم الفندق أو يضره</p></div><div><small>الأثر</small><p>تقييمات النزلاء وسعر الليلة</p></div></div>
+    <div class="fix"><small>الإغلاق</small><p>خطة تأجير منسقة: مقهى ومخبز ومغسلة وصيدلية وخدمة سيارات ومنع الأنشطة المزعجة بعقد</p></div></div>
+
+  <div class="gap"><header><h3>المحفظة الفندقية</h3><span class="sev l">فرصة استراتيجية</span></header>
+    <div class="g"><div><small>القائم</small><p>كل مشروع فندقي يباع وحده بوعد خاص</p></div><div><small>المطلوب</small><p>علامة ضيافة واحدة للمجموعة بمعيار ونتائج منشورة</p></div>
+    <div><small>الفجوة</small><p>أكثر من 430 مفتاحا بلا اسم يجمعها</p></div><div><small>الأثر</small><p>المجموعة تبيع عقارا بينما تستطيع أن تبيع دخلا</p></div></div>
+    <div class="fix"><small>الإغلاق</small><p>إطلاق علامة تشغيل للمجموعة ولوحة أداء موحدة لكل الملاك تجعل كل مشروع جديد يبيع بنتائج ما سبقه</p></div></div>
+</div>
+</section>
+
+<!-- PSYCHOLOGY -->
+<section id="mind">
+<div class="wrap">
+  <span class="eyebrow">07 · عقل المستثمر</span>
+  <h2>لماذا يتردد من يملك المال</h2>
+  <p>المستثمر في الشقق الفندقية لا يشتري مترا بل يشتري راحة البال. وفي ذهنه أربعة أسئلة لا يقولها دائما</p>
+  <ol class="find">
+    <li><b>«هل سأتعب؟»</b>يريد أصلا يدار عنه كاملا. الجواب: مشغل مسمى وتطبيق مالك يرى فيه الحجوزات والدخل كل شهر</li>
+    <li><b>«هل الأرقام حقيقية؟»</b>كلمة «تصل إلى» تثير الشك. نطاق بثلاثة سيناريوهات يبني الثقة أكثر من رقم مرتفع. الصدق هنا أداة بيع</li>
+    <li><b>«ماذا لو ساء التشغيل؟»</b>ذاكرة المباني التي تدهورت حاضرة. الجواب: مؤشرات أداء في العقد وحق الملاك في تغيير المشغل وتقرير مستقل سنوي</li>
+    <li><b>«هل أستطيع الخروج؟»</b>السيولة أهم من العائد عند كثيرين. الجواب: سوق إعادة بيع داخلي بسجل دخل موثق</li>
+  </ol>
+  <p>ومن زاوية «تأثير الملكية» يحب المستثمر أن يستخدم ما يملك. منح كل مالك 14 ليلة سنويا في أي مشروع فندقي للمجموعة يحول الشراء من رقم في جدول إلى انتماء ويخلق شبكة سفراء طبيعيين</p>
+</div>
+</section>
+
+<!-- MODEL -->
+<section id="model">
+<div class="wrap">
+  <span class="eyebrow">08 · نموذج التملك الفندقي الفاخر</span>
+  <h2>سبع طبقات تتكرر في كل مشروع عقاري قادم</h2>
+  <p class="lead">ذا ريفر هو المختبر. ما يصح فيه يصبح منهجا تطبقه المجموعة على أي مشروع يريد أن يبيع دخلا لا مساحة</p>
+  <div class="layers">
+    <div class="layer"><h3>المنتج بالمفاتيح لا بالأمتار</h3><p>يصمم المخطط من البداية لإيراد الليلة: وحدات بمفتاحين ومساحات تناسب الشرائح الثلاث (استوديو للأعمال وجناح للأزواج ووحدة كاملة للعائلة)</p></div>
+    <div class="layer"><h3>المشغل والعلامة</h3><p>مشغل مرخص للمبنى كاملا بعقد فيه مؤشرات أداء وحق تغيير. علامة ضيافة واحدة للمجموعة بمعيار ثابت عبر كل المشاريع</p></div>
+    <div class="layer"><h3>الترخيص أولا</h3><p>ترخيص وافي ثم تصنيف الشقق المخدومة درجة أولى ثم تسجيل المنصة الوطنية. يكتب المسار في أول صفحة من أي عرض</p></div>
+    <div class="layer"><h3>هيكل الدخل</h3><p>تجميع الإيرادات بين كل الملاك مع خيار دخل ثابت في أول سنتين يغطيه المطور من هامشه ثم انتقال للحصة المتغيرة. لا عوائد «تصل إلى»</p></div>
+    <div class="layer"><h3>الشفافية الحية</h3><p>تطبيق مالك ولوحة أداء شهرية: إشغال وسعر ليلة وصاف لكل وحدة. ما يقاس ينشر وما ينشر يبيع المشروع التالي</p></div>
+    <div class="layer"><h3>المخرج</h3><p>سوق إعادة بيع داخلي بسجل دخل موثق وأولوية للملاك وتقييم سنوي مستقل للوحدة</p></div>
+    <div class="layer"><h3>الانتماء</h3><p>ليال مجانية للمالك في محفظة المجموعة وأمسيات ملاك ودائرة «الملاك المؤسسون» للدفعة الأولى بامتيازات دائمة</p></div>
+  </div>
+  <div class="note">بوابة قرار لأي مشروع فندقي جديد قبل الإطلاق: هل يتجاوز صافي السيناريو الحذر 4%؟ هل المشغل مسمى؟ هل رقم الترخيص منشور؟ هل الاسم يطابق المخطط؟ هل يوجد مخرج؟ خمس إجابات بنعم أو لا يُطلق</div>
+</div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+<div class="wrap">
+  <span class="eyebrow">09 · خطة 90 يوما لذا ريفر</span>
+  <h2>من 4 وحدات إلى زخم بيع</h2>
+  <div class="tl">
+    <div><b>الأسبوعان 1 و2 · الحقيقة</b>توحيد الهوية في كل المواد · نشر رقم وافي ونسبة الإنجاز · قرار الاسم «أجنحة» أو «مفتاحان» · تسمية المشغل</div>
+    <div><b>الأسابيع 3 إلى 6 · الأرقام</b>نموذج دخل بثلاثة سيناريوهات على الموقع · حاسبة المستثمر · ثلاث مجموعات بدل 76 مخططا · دراسة معمارية للمفتاحين على أول 40 وحدة</div>
+    <div><b>الأسابيع 7 إلى 10 · التجربة</b>وحدة عرض مؤثثة أو جولة افتراضية للممر المائي · أمسية مستثمرين صغيرة بأرقام مفتوحة · خطة مستأجري الأرضي</div>
+    <div><b>الأسابيع 11 إلى 13 · الزخم</b>دائرة «الملاك المؤسسون» لأول 40 مشتريا · حملة «سفير» للمسوقين بنموذج واضح · أول اتفاقيتي إقامة مؤسسية</div>
+  </div>
+  <h3>مؤشرات المتابعة</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>المؤشر</th><th>اليوم</th><th>هدف 90 يوما (مقترح)</th></tr>
+    <tr><td>الوحدات المباعة</td><td class="n">4</td><td class="n">40</td></tr>
+    <tr><td>زمن الرد على طلب الاهتمام</td><td class="n">خلال يوم عمل</td><td class="n">أقل من ساعة</td></tr>
+    <tr><td>نسبة الزيارة إلى حجز</td><td class="n">غير معروفة</td><td class="n">تقاس أسبوعيا</td></tr>
+    <tr><td>عرض الدخل المتوقع للمشتري</td><td class="n">لا يوجد</td><td class="n">في كل محادثة</td></tr>
+  </table></div>
+</div>
+</section>
+
+<!-- VALUE -->
+<section id="value">
+<div class="wrap">
+  <span class="eyebrow">10 · القيمة لكل طرف</span>
+  <h2>حين يربح الجميع يبيع المشروع نفسه</h2>
+  <div class="parties">
+    <div><b>سداسيات</b><p>سرعة بيع دون خصم وتدفق نقدي أسرع وعلامة ضيافة تضاعف قيمة المحفظة وتبيع المشاريع القادمة</p></div>
+    <div><b>المستثمر</b><p>دخل مفهوم وموثق وأصل يدار عنه ومخرج واضح وليال يستخدمها</p></div>
+    <div><b>النزيل</b><p>وحدة تناسب حاجته من استوديو إلى وحدة عائلية بخدمة فندقية وسعر منطقي</p></div>
+    <div><b>المشغل</b><p>مبنى صمم للتشغيل من البداية ومخزون مفاتيح أكبر من نفس الأمتار</p></div>
+    <div><b>المسوقون</b><p>منتج يشرح نفسه بالأرقام وعمولة أسرع ودورة بيع أقصر</p></div>
+    <div><b>الحي والمدينة</b><p>منشأة مرخصة درجة أولى وخدمات في الأرضي تحيي الشارع وتدعم مستهدفات الضيافة</p></div>
+  </div>
+  <div class="plate" style="margin-top:40px">
+    <h3>أين تقف كُن</h3>
+    <p>هذه القراءة نموذج لما نفعله: نكشف ما لا يظهر من أول نظرة ثم نربط المنتج بالسوق وبالمستثمر وبالمشغل حتى يعمل كل جزء لصالح الآخر. ما بعد القراءة من إعادة صياغة الوحدة والقصة والأرقام وبناء نموذج التملك الفندقي للمجموعة يمكن أن نقوده معكم ويقدّر بقيمته بعد أن تروا أثره</p>
+  </div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+<div class="wrap">
+  <span class="eyebrow">11 · المصادر والأسئلة المفتوحة</span>
+  <h2>ما بنينا عليه وما ينقصنا</h2>
+  <h3>المصادر</h3>
+  <ul class="src">
+    <li>صفحة المشروع: <a href="https://sodasyat.sa/projects/the-river">sodasyat.sa/projects/the-river</a> (الأسعار والمخططات والمتاح كما في 31 ديسمبر 2026)</li>
+    <li>بروشور ذا ريفر من موقع سداسيات (15 صفحة)</li>
+    <li>صفحات سداسيات: <a href="https://sodasyat.sa/about">من نحن</a> · <a href="https://sodasyat.sa/projects">المشاريع</a> · لوفتيك وبوتيك 1 و2 ووايت تاور</li>
+    <li>وزارة السياحة · <a href="https://cdn.mt.gov.sa/mtweb/prod/uploads/20260413_Eng_Q1_Hospitality_Report_Final_2_8043fa7de9.pdf">أداء قطاع الضيافة الربع الأول 2026</a></li>
+    <li><a href="https://www.clarixconsult.com/hospitality-radar">Clarix Hospitality Radar</a> (إشغال الشقق المخدومة في جدة الربع الثاني · غير متحقق من الأصل)</li>
+    <li><a href="https://raghdan.sa/ar/market/جدة/السلامة/">رغدان</a> متوسط سعر المتر في حي السلامة 2026</li>
+    <li>معايير ترخيص وتصنيف الشقق المخدومة · <a href="https://amlak.net.sa/106815/">أملاك</a> · <a href="https://istitlaa.ncc.gov.sa/ar/Tourism/MT/Classificationsrequirementsforservicedapartments/pages/default.aspx">منصة استطلاع</a></li>
+    <li>لائحة وحدة الضيافة الخاصة · وزارة السياحة سبتمبر 2026 (قراءة سابقة لكُن · يتحقق منها محام)</li>
+  </ul>
+  <h3>أسئلة نحتاج إجاباتها من سداسيات</h3>
+  <ul class="dots">
+    <li>هل رقم المباع على الموقع محدث؟ ومتى أطلق المشروع؟</li>
+    <li>من المشغل المقصود وما هيكل رسومه؟ وهل يوجد دخل ثابت في السنوات الأولى؟</li>
+    <li>رقم ترخيص وافي وموعد التسليم المتوقع</li>
+    <li>ما خطة المحلات في الأرضي؟ وهل هي مملوكة للمطور أم تباع؟</li>
+    <li>أداء فعلي لوايت تاور أو لوفتيك بعد التشغيل (إشغال وسعر ليلة) ليكون دليلا</li>
+    <li>هل تسمح الأنظمة الإنشائية بتحويل وحدات إلى مفتاحين في الأدوار قيد التنفيذ؟</li>
+  </ul>
+  <p class="small">كل الأرقام التشغيلية في هذه القراءة افتراضات للنقاش مبنية على بيانات منشورة وليست وعدا بعائد. لم تُستخدم أي معلومة غير منشورة عن سداسيات</p>
+</div>
+</section>
+
+<footer><div class="wrap"><b>كُن</b><p style="margin-top:10px">Any challenge...Any way...Anywhere…We'll be there</p><p>قراءة خاصة أعدت في 31 ديسمبر 2026</p></div></footer>
+
+<script>
+(function(){
+  var m=1,f=function(n){return Math.round(n).toLocaleString('en-US')};
+  var P=document.getElementById('P'),A=document.getElementById('A'),O=document.getElementById('O');
+  function run(){
+    var p=+P.value,a=+A.value,o=+O.value/100,rev,net,cap=p;
+    if(m===1){rev=a*365*o;net=rev*0.67-14000}
+    else{var o2=Math.min(o+0.04,0.95);rev=a*1.70*365*o2;net=rev*0.67-20000;cap=p+35000}
+    document.getElementById('vP').textContent=f(p)+' ريال';
+    document.getElementById('vA').textContent=a+' ريال';
+    document.getElementById('vO').textContent=Math.round(o*100)+'%';
+    document.getElementById('oR').textContent=f(rev);
+    document.getElementById('oN').textContent=f(net);
+    document.getElementById('oY').textContent=(net/cap*100).toFixed(1)+'%';
+  }
+  [P,A,O].forEach(function(e){e.addEventListener('input',run)});
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.seg button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');m=+b.dataset.m;run()})});
+  run();
+})();
+</script>
+</body>
+</html>
