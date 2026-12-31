@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3eee4">
+<meta name="theme-color" content="#03191c">
 <title>شيفرة كُن · في القيمة والضغط والإنسان</title>
 <meta name="description" content="كتاب كُن الحي · وجه واحد كل يوم في القيمة والضغط والإنسان · بالعربية والإنجليزية · اسأل الكتاب">
 <meta property="og:title" content="شيفرة كُن · The KON Code">
@@ -18,13 +18,13 @@
 <link rel="preload" href="fonts/ibmplexsansarabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>:root{
- --paper:#f3eee4;--paper2:#ebe4d6;--ink:#10292c;--ink2:#41585a;--mute:#6d7c7b;--line:rgba(16,41,44,.14);--line2:rgba(16,41,44,.08);
- --acc:#a8512b;--accs:rgba(168,81,43,.12);--sel:rgba(168,81,43,.22);
+ --paper:#041e21;--paper2:#052226;--ink:#e1ddcd;--ink2:#a7b9af;--mute:#6c8c86;--line:rgba(225,221,205,0.14);--line2:rgba(225,221,205,0.08);
+ --acc:#c4a567;--accs:rgba(196,165,103,0.12);--sel:rgba(196,165,103,0.22);
  --serif:'Markazi Text','Noto Naskh Arabic',Georgia,serif;--sans:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
  --fs:1.32rem;--lh:1.7;--bar:64px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
  color-scheme:light;
 }
-html[data-theme=night]{--paper:#0c1517;--paper2:#122023;--ink:#e9e2d4;--ink2:#b9b3a6;--mute:#8d9592;--line:rgba(233,226,212,.16);--line2:rgba(233,226,212,.08);--acc:#d88a5f;--accs:rgba(216,138,95,.14);--sel:rgba(216,138,95,.28);color-scheme:dark}
+html[data-theme=night]{--paper:#ece5d5;--paper2:#e5dfcf;--ink:#052327;--ink2:#174549;--mute:#386463;--line:rgba(5,35,39,0.16);--line2:rgba(5,35,39,0.08);--acc:#8f7238;--accs:rgba(143,114,56,0.14);--sel:rgba(143,114,56,0.28);color-scheme:dark}
 html[data-size=s]{--fs:1.16rem}html[data-size=l]{--fs:1.52rem}html[data-size=xl]{--fs:1.74rem}
 html[lang=en]{--lh:1.6}
 *{box-sizing:border-box}
@@ -190,7 +190,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 /* sheets */
 .sheet{position:fixed;inset:0;z-index:50;display:none}
 .sheet.open{display:block}
-.sheet .bg{position:absolute;inset:0;background:rgba(6,14,15,.42)}
+.sheet .bg{position:absolute;inset:0;background:rgba(240,234,218,0.42)}
 .sheet .card{position:absolute;inset-inline:0;bottom:0;max-height:88svh;overflow:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:1.2rem 1.3rem calc(1.4rem + var(--safe-b));width:min(100%,40rem);margin-inline:auto;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.sheet .card{animation:none}}
@@ -224,10 +224,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .empty{color:var(--mute);padding:1.5rem 0;max-width:34rem}
 
 /* selection pill */
-.pill{position:fixed;z-index:60;display:none;gap:2px;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pill{position:fixed;z-index:60;display:none;gap:2px;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px;box-shadow:0 8px 24px rgba(246,240,226,0.18)}
 .pill.on{display:flex}
 .pill button{padding:.5rem .85rem;border-radius:999px;font-size:13.5px;font-weight:600}
-.pill button:hover{background:rgba(255,255,255,.12)}
+.pill button:hover{background:rgba(2,22,26,0.12)}
 .toast{position:fixed;inset-inline:0;bottom:calc(90px + var(--safe-b));margin-inline:auto;width:max-content;max-width:90vw;z-index:70;background:var(--ink);color:var(--paper);padding:.6rem 1.1rem;border-radius:999px;font-size:14px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 
@@ -237,7 +237,37 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .trn{font-size:12.5px;color:var(--mute);margin-bottom:.8rem}
 </style>
 <script>try{var s=JSON.parse(localStorage.getItem('kon-code-v1')||'{}');var th=s.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper');document.documentElement.dataset.theme=th;if(s.size)document.documentElement.dataset.size=s.size;if(s.lang&&s.lang!=='ar'){document.documentElement.dir=['ur','fa'].indexOf(s.lang)>-1?'rtl':'ltr'}}catch(e){}</script>
-</head>
+<meta name="kon-royal" content="v1"><style id="kon-royal">/* KON Royal layer v1 (2026-12-31): one look for every KON page.
+   Fonts and palette from the live kon-unlimited.com royal teal theme. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+:root{color-scheme:dark;--kr-bg:#03191c;--kr-deep:#021417;--kr-ink:#f2ecdd;--kr-dim:#b9c6bc;--kr-faint:#7d968e;--kr-teal:#74baad;--kr-gold:#c6a769;--kr-gold-hi:#e6d09c;--kr-line:rgba(242,236,221,.12)}
+html{background:var(--kr-bg);-webkit-text-size-adjust:100%}
+html body{
+  background-color:var(--kr-bg);
+  background-image:
+    radial-gradient(80rem 56rem at 86% -18%,rgba(14,122,112,.26),transparent 64%),
+    radial-gradient(60rem 50rem at -14% 38%,rgba(8,78,76,.30),transparent 62%),
+    radial-gradient(50rem 40rem at 50% 118%,rgba(198,167,105,.06),transparent 60%)!important;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  font-feature-settings:"kern" 1;
+}
+html body,html body :is(p,li,dd,dt,td,th,a,span,div,label,input,select,textarea,button,small,strong,em,b,blockquote,figcaption,summary,caption,legend,option):not([class*="icon"]):not([class*="material"]):not(code):not(pre):not(kbd){
+  font-family:"IBM Plex Sans Arabic","Instrument Serif",system-ui,-apple-system,sans-serif!important}
+html body :is(h1,h2):not([class*="icon"]){
+  font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;text-wrap:balance}
+html body :is(h3,h4,h5){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.55!important}
+html body :is(p,li,dd,blockquote){line-height:1.9}
+html body :is(p,li,dd,td,blockquote,summary){font-size:max(1em,15px)}
+html body :is(small,figcaption,.small,.muted,.mute,.note,.hint,.meta,.sub,.tag,.chip,.pill){font-size:max(.86em,13.5px)}
+html body :is(table){border-collapse:collapse}
+html body :is(th){color:var(--kr-gold)}
+html body hr{border:0;border-top:1px solid var(--kr-line)}
+html body a:focus-visible,html body button:focus-visible,html body input:focus-visible{outline:2px solid var(--kr-gold);outline-offset:2px}
+::selection{background:rgba(198,167,105,.85);color:#03191c}
+html{scrollbar-color:rgba(198,167,105,.35) transparent}
+@media (max-width:560px){html body{font-size:max(1em,16.5px)}}
+</style></head>
 <body>
 <div id="app"><noscript>شيفرة كُن يحتاج تفعيل جافاسكربت</noscript></div>
 <script>/* شيفرة كُن · The KON Code · book meta. Chapter files c1..c6 push into BOOK.ch, then BOOK_ORDER sorts them. */
@@ -279,7 +309,7 @@ const BOOK_VEIN={carbon:0,pearl:1,redberyl:1,moldavite:1,painite:1,blackopal:1,a
 
 /* شيفرة كُن · prologue + human chapters (part 1) */
 BOOK.ch.push(
-{id:'carbon',n:0,vein:0,color:'#2b2a28',ink:'#5d5a55',
+{id:'carbon',n:0,vein:0,color:'#d6d5c7',ink:'#96ada3',
  stone:{ar:'الكربون',en:'Carbon'},
  title:{ar:'العنصر نفسه والظروف مختلفة',en:'Same element, different conditions'},
  line:{ar:'الفحم والألماس من عنصر واحد. الفرق في الظروف التي مرا بها، لا في المادة التي بدآ منها',en:'Coal and diamond are one element. What separates them is the conditions they went through, not the material they started with'},
@@ -351,7 +381,7 @@ That is why this book is built to be read one facet a day. Seven minutes. The ri
 Question of the day: what do you own right now that you see as coal, and that might be a diamond under different conditions?`}}
  ]},
 
-{id:'painite',n:1,vein:1,color:'#8a3b2a',ink:'#b5654d',
+{id:'painite',n:1,vein:1,color:'#ce897c',ink:'#b85744',
  stone:{ar:'البينيت',en:'Painite'},
  title:{ar:'المواهب المدفونة',en:'Buried talent'},
  line:{ar:'أندر ما على هذا الكوكب إنسان يعرف ما بداخله',en:'The rarest thing on this planet is a person who knows what is inside them'},
@@ -414,7 +444,7 @@ Where all three circles meet is the talent of yours that is worth money. If they
 Question of the day: who in your life or team do you treat as coal, who may be rarer than painite?`}}
  ]},
 
-{id:'alexandrite',n:2,vein:1,color:'#2f6b55',ink:'#9c3a52',ink2:'#9c3a52',
+{id:'alexandrite',n:2,vein:1,color:'#98ccc2',ink:'#c57363',ink2:'#c57363',
  stone:{ar:'الألكسندريت',en:'Alexandrite'},
  title:{ar:'اقلب ضعفك',en:'Turn your weakness'},
  line:{ar:'لا تغير الحجر. غير الضوء الذي ينظر به الناس إليه',en:'Do not change the stone. Change the light people see it in'},
@@ -487,7 +517,7 @@ One of the three rewrites will be stronger than anything you have ever said abou
 Question of the day: what does your team apologise to customers for, that it could be proud of if it saw it in another light?`}}
  ]},
 
-{id:'redberyl',n:3,vein:1,color:'#a3243f',ink:'#cf6b80',
+{id:'redberyl',n:3,vein:1,color:'#c97d6e',ink:'#8f4435',
  stone:{ar:'البيريل الأحمر',en:'Red beryl'},
  title:{ar:'قيمتك تصنعها أنت',en:'You make your own worth'},
  line:{ar:'الناس يقدرون الألماس أكثر مما يقدرون أنفسهم. ابدأ من هنا',en:'People value diamonds more than they value themselves. Start there'},
@@ -551,7 +581,7 @@ Question of the day: what price do you sell your time at now, and what price doe
 
 /* Vein 2 (القيمة / Value) */
 BOOK.ch.push(
-{id:'musgravite',n:4,vein:2,color:'#5b5566',ink:'#8c82a0',
+{id:'musgravite',n:4,vein:2,color:'#90a89f',ink:'#386463',
  stone:{ar:'المسغرافيت',en:'Musgravite'},
  title:{ar:'الدافع أولا',en:'The payer first'},
  line:{ar:'المال موجود قبلك. مهمتك أن تجد مجراه، وتعرف من يقف عنده، وتسأله ماذا يريد مقابل ما يدفعه',en:'The money exists before you. Your job is to find where it flows, who stands beside it, and ask what they want in return for paying'},
@@ -633,7 +663,7 @@ The blamed moves faster than the budget owner because they see the risk with the
 Question of the day: which of the seven rivers is closest to you, and who stands beside it right now?`}}
  ]},
 
-{id:'benitoite',n:5,vein:2,color:'#2f5fa8',ink:'#6f9be0',
+{id:'benitoite',n:5,vein:2,color:'#6fb8a9',ink:'#3a7569',
  stone:{ar:'البنيتويت',en:'Benitoite'},
  title:{ar:'القيمة التي لا تظهر من أول نظرة',en:'Value that does not show at first glance'},
  line:{ar:'مو كل قيمة تبان من أول نظرة. بعضها يحتاج ضوءا لا يحمله إلا من يعرف أين يوجهه',en:'Not all value shows at first glance. Some of it needs a light that only those who know where to aim can carry'},
@@ -703,7 +733,7 @@ Write the result in three lines, each with a gap and its consequence, in numbers
 Question of the day: what is leaking from your work right now without anyone writing about it?`}}
  ]},
 
-{id:'paraiba',n:6,vein:2,color:'#19b3b8',ink:'#5fd4d2',
+{id:'paraiba',n:6,vein:2,color:'#73baac',ink:'#43887a',
  stone:{ar:'تورمالين البارايبا',en:'Paraíba tourmaline'},
  title:{ar:'الهالة',en:'The aura'},
  line:{ar:'كل مكان له هالة، وكل علامة لها رائحة. الناس لا يتذكرون ما قلت، يتذكرون ما شعروا به',en:'Every place has an aura, every brand has a scent. People do not remember what you said, they remember what they felt'},
@@ -801,7 +831,7 @@ Question of the day: what single moment do your customers remember about you, an
 
 /* Vein 3 (التشغيل / Operations) */
 BOOK.ch.push(
-{id:'taaffeite',n:7,vein:3,color:'#9d6f9a',ink:'#c49ac1',
+{id:'taaffeite',n:7,vein:3,color:'#50a292',ink:'#397468',
  stone:{ar:'التافيت',en:'Taaffeite'},
  title:{ar:'الكنز الذي في يدك',en:'The treasure already in your hands'},
  line:{ar:'قبل أن تبحث عن مورد جديد، افتح الصندوق الذي تملكه. أغلب القيمة نائمة في أصول مدفوعة الثمن',en:'Before you look for a new resource, open the box you already own. Most value sleeps inside assets already paid for'},
@@ -864,7 +894,7 @@ Pick the costliest one with the clearest demand and design a two-week trial for 
 Question of the day: what is in your hands right now that everyone takes for an ordinary stone?`}}
  ]},
 
-{id:'grandidierite',n:8,vein:3,color:'#3f8a88',ink:'#79b7b3',
+{id:'grandidierite',n:8,vein:3,color:'#78bdaf',ink:'#448a7c',
  stone:{ar:'الغرانديدييريت',en:'Grandidierite'},
  title:{ar:'النظام الذي يعمل بدونك',en:'The system that runs without you'},
  line:{ar:'الشركة التي تحتاج صاحبها في كل قرار ليست شركة. هي وظيفة متعبة باسم تجاري',en:'A company that needs its owner for every decision is not a company. It is an exhausting job with a trade name'},
@@ -939,7 +969,7 @@ If the process does not fit on one page, it is not one process. Split it.
 Question of the day: which decision do you make yourself every day that a system could make?`}}
  ]},
 
-{id:'jadeite',n:9,vein:3,color:'#2e7d4f',ink:'#6dbb8a',
+{id:'jadeite',n:9,vein:3,color:'#8cc7bb',ink:'#478f81',
  stone:{ar:'الجاديت',en:'Jadeite'},
  title:{ar:'الفريق الذي لا ينكسر',en:'The team that does not break'},
  line:{ar:'القوة ليست في صلابة كل فرد، بل في الطريقة التي تتشابك بها الأيدي',en:'Strength is not in how hard each individual is, but in how the hands interlock'},
@@ -1001,7 +1031,7 @@ Question of the day: what mistake is your team afraid to tell you about right no
 
 /* شيفرة كُن · human chapters (part 2): fail, storm, nobody wins alone */
 BOOK.ch.push(
-{id:'pearl',n:1,vein:1,color:'#d8cfc0',ink:'#8f8573',
+{id:'pearl',n:1,vein:1,color:'#0a2e33',ink:'#557a76',
  stone:{ar:'اللؤلؤ الطبيعي',en:'Natural pearl'},
  title:{ar:'كُن فاشلا',en:'Dare to fail'},
  line:{ar:'لكي تفشل، لا بد أنك فعلت شيئا. الفشل دليل على أنك تحركت',en:'To fail, you must have done something. Failure is proof that you moved'},
@@ -1059,7 +1089,7 @@ You will notice each failure you wrote has become a layer, and that the three la
 Fail today, and reach tomorrow what nobody expected.`}}
  ]},
 
-{id:'moldavite',n:3,vein:1,color:'#4f6b2a',ink:'#93b25a',
+{id:'moldavite',n:3,vein:1,color:'#9ecbb4',ink:'#559d79',
  stone:{ar:'المولدافيت',en:'Moldavite'},
  title:{ar:'العاصفة',en:'The storm'},
  line:{ar:'بين العاطفة والمنطق معركة لا تنتهي. والقرار الجيد يولد حين تهدأ العاصفة وتسمع الصوتين معا',en:'Emotion and logic fight a battle that never ends. A good decision is born when the storm calms and you can hear both voices'},
@@ -1121,7 +1151,7 @@ Then write one sentence at the bottom that both halves agree on. That sentence i
 Question of the day: which decision in your life is being driven by only one voice right now?`}}
  ]},
 
-{id:'blackopal',n:5,vein:1,color:'#1c2340',ink:'#5aa0c8',
+{id:'blackopal',n:5,vein:1,color:'#d1d2c5',ink:'#499384',
  stone:{ar:'الأوبال الأسود',en:'Black opal'},
  title:{ar:'لا أحد يربح وحده',en:'Nobody wins alone'},
  line:{ar:'صفقة يربح فيها طرف واحد، يخسر فيها الجميع لاحقا. إما أن نربح معا، أو لا نبدأ',en:'A deal where one side wins is a deal where everyone loses later. We win together, or we do not begin'},
@@ -1193,7 +1223,7 @@ Question of the day: which two people in your life would each gain from knowing 
 
 /* شيفرة كُن · Money vein */
 BOOK.ch.push(
-{id:'rhodium',n:13,vein:4,color:'#8d9399',ink:'#c3c8cc',
+{id:'rhodium',n:13,vein:4,color:'#366261',ink:'#0b3237',
  stone:{ar:'الروديوم',en:'Rhodium'},
  title:{ar:'المال الذي يحرك ولا يُستهلك',en:'Money that moves things without being used up'},
  line:{ar:'المال مثل المحفز: لا يُقاس بكميته، بل بما يحركه. والوقت أغلى منه',en:'Money is like a catalyst: measured not by how much there is, but by what it sets in motion. And time is worth more'},
@@ -1259,7 +1289,7 @@ The deeper effect is psychological: when the client sets the price, they become 
 Question of the day: if you had to let clients set your price after seeing the result, would your price go up or down?`}}
  ]},
 
-{id:'tanzanite',n:14,vein:4,color:'#3b3f9e',ink:'#7f7fd6',
+{id:'tanzanite',n:14,vein:4,color:'#6eb7a9',ink:'#397468',
  stone:{ar:'التنزانيت',en:'Tanzanite'},
  title:{ar:'احم ما لا يعوض',en:'Protect what cannot be replaced'},
  line:{ar:'أعلى عائد ممكن بأقل مخاطرة ممكنة. وكل فرصة لا تنجو من الأسوأ ليست فرصة',en:'The highest return possible at the lowest risk possible. And an opportunity that cannot survive the worst is not an opportunity'},
@@ -1323,7 +1353,7 @@ Prepare it this week. Good protection is invisible, until it saves everything.
 Question of the day: what is the tanzanite in your work, the thing that has no second source?`}}
  ]},
 
-{id:'iridium',n:15,vein:4,color:'#3a3d42',ink:'#9aa1aa',
+{id:'iridium',n:15,vein:4,color:'#bdc8be',ink:'#235255',
  stone:{ar:'الإيريديوم',en:'Iridium'},
  title:{ar:'التوقيت والأنظمة',en:'Timing and regulation'},
  line:{ar:'كل نظام جديد يصنع سوقا جديدا. من يقرأ القرار يوم صدوره يسبق من يقرؤه يوم تطبيقه بسنة',en:'Every new regulation creates a new market. Whoever reads the decision the day it is issued is a year ahead of whoever reads it the day it applies'},
@@ -1387,7 +1417,7 @@ Question of the day: which decision issued this year did everyone treat as ordin
 
 /* شيفرة كُن · Reach vein + diamond */
 BOOK.ch.push(
-{id:'ruby',n:16,vein:5,color:'#9b1028',ink:'#e0475f',
+{id:'ruby',n:16,vein:5,color:'#d18f82',ink:'#9d4b3a',
  stone:{ar:'ياقوت دم الحمام',en:"Pigeon's blood ruby"},
  title:{ar:'علاقات حقيقية مع أناس حقيقيين',en:'Real connections with real people'},
  line:{ar:'الثقة تُبنى بالفعل، وتُحفظ بالوفاء. وكل تفاوض جيد يبدأ قبل أن يجلس الطرفان',en:'Trust is built by what you do and kept by loyalty. And every good negotiation begins before the two sides sit down'},
@@ -1450,7 +1480,7 @@ If the ask is more recent than the gift for most names, your balance is falling.
 Question of the day: who trusts you more than you currently deserve, and how will you earn it?`}}
  ]},
 
-{id:'padparadscha',n:17,vein:5,color:'#e2876a',ink:'#f2b29a',
+{id:'padparadscha',n:17,vein:5,color:'#823e30',ink:'#7d6331',
  stone:{ar:'البادبارادشا',en:'Padparadscha'},
  title:{ar:'البداية هي النهاية',en:'The beginning is the end'},
  line:{ar:'ابدأ من النهاية التي تريدها، ثم امش إلى الوراء خطوة خطوة حتى تصل إلى خطوة اليوم',en:'Start from the end you want, then walk backwards step by step until you reach today’s step'},
@@ -1515,7 +1545,7 @@ Then start that step before the day ends. Five minutes is enough.
 Question of the day: if the beginning is the end, which end deserves a beginning today?`}}
  ]},
 
-{id:'diamond',n:18,vein:6,color:'#d9e4ea',ink:'#7a96a6',
+{id:'diamond',n:18,vein:6,color:'#052226',ink:'#499586',
  stone:{ar:'الألماس',en:'Diamond'},
  title:{ar:'من هنا إلى ما لا نهاية',en:'From here to infinity'},
  line:{ar:'الضغط الصحيح، بالجرعة الصحيحة، كل يوم. هكذا يصير الكربون ألماسا',en:'The right pressure, in the right dose, every day. That is how carbon becomes diamond'},
@@ -1642,7 +1672,7 @@ function gem(c,size,opts={}){
  const P=p=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
  const fill=tri.map((tr,k)=>{const g=Math.floor(k/per);const on=all||S.read[c.id+':'+g];return `<polygon points="${P(tr)}" fill="${on?c.color:'none'}" opacity="${on?(.55+((k*37)%40)/100).toFixed(2):1}"/>`}).join('');
  const tableOn=all||done===n;
- const ink=c.ink||'#0f2f33';
+ const ink=c.ink||'#dfdacc';
  const lines=tri.map(tr=>`<polygon points="${P(tr)}"/>`).join('');
  return `<svg viewBox="-4 -4 108 108" width="${size||100}" height="${size||100}" role="img" aria-label="${esc(t(c.stone))}">
  <g style="mix-blend-mode:multiply">${fill}<polygon points="${P(ins)}" fill="${tableOn?c.color:'none'}" opacity=".9"/></g>
@@ -1685,7 +1715,7 @@ function applyPrefs(){
  document.documentElement.dir=dirOf();
  const th=S.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'paper');
  document.documentElement.dataset.theme=th;document.documentElement.dataset.size=S.size||'m';
- $('meta[name=theme-color]').content=th==='night'?'#0c1517':'#f3eee4';
+ $('meta[name=theme-color]').content=th==='night'?'#ece5d5':'#041e21';
  document.title=t(BOOK.name)+' · '+t(BOOK.sub);
 }
 function shell(active,inner){
@@ -1895,8 +1925,8 @@ async function quoteCard(text,c){
  await (document.fonts&&document.fonts.ready);
  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
  const night=document.documentElement.dataset.theme==='night';
- g.fillStyle=night?'#0c1517':'#f3eee4';g.fillRect(0,0,W,H);
- const ink=night?'#e9e2d4':'#10292c';const rtl=/[\u0600-\u06FF]/.test(text);
+ g.fillStyle=night?'#ece5d5':'#041e21';g.fillRect(0,0,W,H);
+ const ink=night?'#052327':'#e1ddcd';const rtl=/[\u0600-\u06FF]/.test(text);
  // stone
  const img=new Image();const svg=gem(c,300,{full:true}).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/var\(--ink\)/g,ink);
  await new Promise(r=>{img.onload=r;img.onerror=r;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
@@ -1905,8 +1935,8 @@ async function quoteCard(text,c){
  const fs=text.length>160?54:text.length>90?62:72;g.font=`600 ${fs}px "Markazi Text", serif`;
  const words=text.split(/\s+/),lines=[];let line='';for(const w of words){const tt=line?line+' '+w:w;if(g.measureText(tt).width>W-200&&line){lines.push(line);line=w}else line=tt}if(line)lines.push(line);
  const lh=fs*1.45,y0=Math.max(430,(H-lines.length*lh)/2+40);lines.slice(0,12).forEach((l,i)=>g.fillText(l,W/2,y0+i*lh));
- g.font='500 34px "Markazi Text", serif';g.fillStyle=night?'#b9b3a6':'#41585a';g.fillText(t(c.stone)+' · '+t(BOOK.name),W/2,H-150);
- g.font='400 26px "IBM Plex Sans Arabic", sans-serif';g.fillStyle='#a8512b';g.fillText(location.host+'/book',W/2,H-95);
+ g.font='500 34px "Markazi Text", serif';g.fillStyle=night?'#174549':'#a7b9af';g.fillText(t(c.stone)+' · '+t(BOOK.name),W/2,H-150);
+ g.font='400 26px "IBM Plex Sans Arabic", sans-serif';g.fillStyle='#c4a567';g.fillText(location.host+'/book',W/2,H-95);
  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'kon-code.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:t(BOOK.name)});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kon-code.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
