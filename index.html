@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#03241b">
+<meta name="theme-color" content="#03191c">
 <title>ترجمان كُن · لا تدخل أي طاولة وحدك</title>
 <meta name="description" content="ترجمان كُن يجلس في صفك قبل الاجتماع وأثناءه وبعده  لغة وثقافة ومعلومة وأرقام وعقد  حتى تدخل كل صفقة وأنت ترى كل شيء">
 <meta property="og:title" content="ترجمان كُن · لا تدخل أي طاولة وحدك">
@@ -15,20 +15,20 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Zain:wght@400;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --em:#06402e; --em2:#075238; --em3:#0a5e42; --night:#03261b;
-  --line:rgba(211,180,111,.18); --line2:rgba(236,226,200,.09);
-  --ivory:#eee6d2; --sage:#a9bfb2; --gold:#d3b46f; --champ:#ecdcae; --jade:#2fbf8a;
+  --em:#062428; --em2:#082a2f; --em3:#0a2f34; --night:#041e22;
+  --line:rgba(202,175,120,0.18); --line2:rgba(232,220,196,0.09);
+  --ivory:#e0dccd; --sage:#abbcb2; --gold:#caaf78; --champ:#e3d4b7; --jade:#4f9f8f;
   --w:min(1120px, 90vw); --sec:clamp(96px,16vh,180px);
   --serif:"Zain","IBM Plex Sans Arabic",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
 body{color:var(--ivory);font:300 17.5px/1.95 "IBM Plex Sans Arabic",system-ui,sans-serif;
-  background:#063f2c}
+  background:#062428}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(90% 60% at 85% 0%,#13805b 0%,transparent 60%),
-             radial-gradient(70% 50% at 0% 60%,#0a5c41 0%,transparent 65%),
-             linear-gradient(180deg,#0b5a3f 0%,#074430 55%,#05341f 100%)}
+  background:radial-gradient(90% 60% at 85% 0%,#397468 0%,transparent 60%),
+             radial-gradient(70% 50% at 0% 60%,#0a2e33 0%,transparent 65%),
+             linear-gradient(180deg,#092e33 0%,#06252a 55%,#052125 100%)}
 ::selection{background:var(--gold);color:var(--night)}
 a{color:inherit}
 .wrap{width:var(--w);margin-inline:auto}
@@ -43,14 +43,14 @@ section{padding:var(--sec) 0 0}
 
 /* header */
 header.top{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-header.top.on{background:rgba(4,50,34,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line2)}
+header.top.on{background:rgba(5,33,37,0.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line2)}
 header .bar{width:var(--w);margin:auto;display:flex;align-items:center;justify-content:space-between;height:68px}
 .mark{display:flex;align-items:baseline;gap:.7rem;text-decoration:none}
 .mark b{font-family:var(--serif);font-size:1.9rem;font-weight:800;color:var(--champ);line-height:1}
 .mark span{color:var(--sage);font-size:.95rem}
 .btn{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;cursor:pointer;border:0;font:500 1rem "IBM Plex Sans Arabic",sans-serif;
-  color:#1c1606;background:linear-gradient(180deg,#ecdcae,#c9a75e);padding:.75rem 1.4rem;border-radius:999px;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 30px -12px rgba(211,180,111,.55);transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 16px 36px -12px rgba(211,180,111,.7)}
+  color:#041d20;background:linear-gradient(180deg,#e3d4b7,#c3a364);padding:.75rem 1.4rem;border-radius:999px;box-shadow:0 1px 0 rgba(246,240,226,0.35) inset,0 10px 30px -12px rgba(202,175,120,0.55);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(246,240,226,0.35) inset,0 16px 36px -12px rgba(202,175,120,0.7)}
 .btn.ghost{background:none;color:var(--champ);box-shadow:none;border:1px solid var(--line);padding:.7rem 1.3rem}
 header .btn{padding:.55rem 1.1rem;font-size:.95rem}
 
@@ -89,7 +89,7 @@ header .btn{padding:.55rem 1.1rem;font-size:.95rem}
 
 /* stages */
 .stages{margin-top:3.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.stage{background:linear-gradient(180deg,rgba(7,58,43,.92),rgba(3,36,27,.96));padding:2rem 1.6rem 2.2rem}
+.stage{background:linear-gradient(180deg,rgba(5,35,39,0.92),rgba(4,30,33,0.96));padding:2rem 1.6rem 2.2rem}
 .stage .when{color:var(--jade);font-size:.92rem}
 .stage h3{margin:.4rem 0 1rem;font-size:1.6rem}
 .stage ul{list-style:none}
@@ -108,8 +108,8 @@ header .btn{padding:.55rem 1.1rem;font-size:.95rem}
 
 /* powers */
 .powers{margin-top:3.2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line2);border-block:1px solid var(--line2)}
-.power{background:linear-gradient(180deg,#05392a,#042f22);padding:1.6rem 1.4rem 1.7rem;transition:background .4s}
-.power:hover{background:linear-gradient(180deg,#08503a,#05392a)}
+.power{background:linear-gradient(180deg,#052327,#052024);padding:1.6rem 1.4rem 1.7rem;transition:background .4s}
+.power:hover{background:linear-gradient(180deg,#082a2e,#052327)}
 .power b{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--champ);display:block}
 .power span{color:var(--sage);font-size:.99rem}
 .power.lead{grid-column:1/-1;padding:2.2rem 1.6rem}
@@ -124,8 +124,8 @@ header .btn{padding:.55rem 1.1rem;font-size:.95rem}
 .seg{display:flex;gap:.3rem;flex-shrink:0}
 .seg button{font:400 .92rem "IBM Plex Sans Arabic",sans-serif;color:var(--sage);background:none;border:1px solid var(--line2);border-radius:999px;padding:.4rem .9rem;cursor:pointer;transition:all .25s;min-height:38px}
 .seg button:hover{border-color:var(--line);color:var(--ivory)}
-.seg button.on{background:var(--jade);border-color:var(--jade);color:#02170f;font-weight:500}
-.dial{position:sticky;top:96px;border:1px solid var(--line);border-radius:22px;padding:2rem 1.7rem;background:linear-gradient(180deg,rgba(7,58,43,.9),rgba(2,23,16,.95))}
+.seg button.on{background:var(--jade);border-color:var(--jade);color:#031b1e;font-weight:500}
+.dial{position:sticky;top:96px;border:1px solid var(--line);border-radius:22px;padding:2rem 1.7rem;background:linear-gradient(180deg,rgba(5,35,39,0.9),rgba(3,27,30,0.95))}
 .dial .pct{font-family:"Instrument Serif",serif;font-size:5rem;line-height:1;color:var(--champ);direction:ltr;text-align:right}
 .dial .meter{height:3px;background:var(--line2);border-radius:3px;margin:1.2rem 0}
 .dial .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--jade));border-radius:3px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
@@ -151,7 +151,7 @@ header .btn{padding:.55rem 1.1rem;font-size:.95rem}
 .bounds span{color:var(--sage);font-size:1rem}
 
 /* value */
-.value{border:1px solid var(--line);border-radius:28px;padding:clamp(2.2rem,6vw,4.5rem);background:radial-gradient(80% 120% at 100% 0%,rgba(47,191,138,.12),transparent 60%),linear-gradient(180deg,rgba(7,58,43,.7),rgba(2,23,16,.7));display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.value{border:1px solid var(--line);border-radius:28px;padding:clamp(2.2rem,6vw,4.5rem);background:radial-gradient(80% 120% at 100% 0%,rgba(79,159,143,0.12),transparent 60%),linear-gradient(180deg,rgba(5,35,39,0.7),rgba(3,27,30,0.7));display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .value .amount{border:1px dashed var(--line);border-radius:999px;padding:1rem 1.6rem;color:var(--sage);display:flex;justify-content:space-between;align-items:center;font-size:1rem}
 .value .amount i{font-style:normal;font-family:"Instrument Serif",serif;font-size:1.6rem;color:var(--champ);direction:ltr}
 .value ol{list-style:none;margin-top:1.2rem;counter-reset:v}
@@ -168,25 +168,25 @@ header .btn{padding:.55rem 1.1rem;font-size:.95rem}
 form{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
 label{display:block;font-size:.95rem;color:var(--sage)}
 label.full{grid-column:1/-1}
-input,select,textarea{display:block;width:100%;margin-top:.4rem;font:400 1.02rem "IBM Plex Sans Arabic",sans-serif;color:var(--ivory);background:rgba(2,23,16,.55);border:1px solid var(--line2);border-radius:14px;padding:.85rem 1rem;transition:border-color .25s,background .25s;-webkit-appearance:none;appearance:none}
+input,select,textarea{display:block;width:100%;margin-top:.4rem;font:400 1.02rem "IBM Plex Sans Arabic",sans-serif;color:var(--ivory);background:rgba(3,27,30,0.55);border:1px solid var(--line2);border-radius:14px;padding:.85rem 1rem;transition:border-color .25s,background .25s;-webkit-appearance:none;appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:18px 52%,12px 52%;background-size:6px 6px;background-repeat:no-repeat}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:rgba(7,58,43,.6)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:rgba(5,35,39,0.6)}
 textarea{min-height:120px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
 .chips button{font:400 .95rem "IBM Plex Sans Arabic";color:var(--sage);background:none;border:1px solid var(--line2);border-radius:999px;padding:.45rem .95rem;cursor:pointer;min-height:40px}
-.chips button.on{border-color:var(--gold);color:var(--champ);background:rgba(211,180,111,.08)}
+.chips button.on{border-color:var(--gold);color:var(--champ);background:rgba(202,175,120,0.08)}
 .hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 .sent{grid-column:1/-1;border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.5rem;display:none}
 .sent b{font-family:var(--serif);font-size:1.5rem;font-weight:700;display:block;color:var(--champ)}
 .note{color:var(--sage);font-size:.92rem;grid-column:1/-1}
-.err{color:#e4a48c}
+.err{color:#d7c299}
 
 footer{margin-top:var(--sec);padding:4rem 0 3rem;border-top:1px solid var(--line2)}
 footer .f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;align-items:end}
 footer .slogan{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--champ);direction:ltr}
 footer .small{color:var(--sage);font-size:.92rem}
 footer .kon{font-family:var(--serif);font-weight:800;font-size:clamp(5rem,18vw,12rem);line-height:.9;
-  background:linear-gradient(120deg,#0d5a42,#2fbf8a 40%,#ecdcae 55%,#0d5a42 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.55;margin-top:2rem}
+  background:linear-gradient(120deg,#0a2f34,#4f9f8f 40%,#e3d4b7 55%,#0a2f34 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.55;margin-top:2rem}
 @media (prefers-reduced-motion:no-preference){ footer .kon{animation:sheen 12s ease-in-out infinite} }
 @keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
 
@@ -215,7 +215,37 @@ footer .kon{font-family:var(--serif);font-weight:800;font-size:clamp(5rem,18vw,1
   .power b{font-size:1.3rem}
 }
 </style>
-</head>
+<meta name="kon-royal" content="v1"><style id="kon-royal">/* KON Royal layer v1 (2026-12-31): one look for every KON page.
+   Fonts and palette from the live kon-unlimited.com royal teal theme. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+:root{color-scheme:dark;--kr-bg:#03191c;--kr-deep:#021417;--kr-ink:#f2ecdd;--kr-dim:#b9c6bc;--kr-faint:#7d968e;--kr-teal:#74baad;--kr-gold:#c6a769;--kr-gold-hi:#e6d09c;--kr-line:rgba(242,236,221,.12)}
+html{background:var(--kr-bg);-webkit-text-size-adjust:100%}
+html body{
+  background-color:var(--kr-bg);
+  background-image:
+    radial-gradient(80rem 56rem at 86% -18%,rgba(14,122,112,.26),transparent 64%),
+    radial-gradient(60rem 50rem at -14% 38%,rgba(8,78,76,.30),transparent 62%),
+    radial-gradient(50rem 40rem at 50% 118%,rgba(198,167,105,.06),transparent 60%)!important;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  font-feature-settings:"kern" 1;
+}
+html body,html body :is(p,li,dd,dt,td,th,a,span,div,label,input,select,textarea,button,small,strong,em,b,blockquote,figcaption,summary,caption,legend,option):not([class*="icon"]):not([class*="material"]):not(code):not(pre):not(kbd){
+  font-family:"IBM Plex Sans Arabic","Instrument Serif",system-ui,-apple-system,sans-serif!important}
+html body :is(h1,h2):not([class*="icon"]){
+  font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;text-wrap:balance}
+html body :is(h3,h4,h5){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.55!important}
+html body :is(p,li,dd,blockquote){line-height:1.9}
+html body :is(p,li,dd,td,blockquote,summary){font-size:max(1em,15px)}
+html body :is(small,figcaption,.small,.muted,.mute,.note,.hint,.meta,.sub,.tag,.chip,.pill){font-size:max(.86em,13.5px)}
+html body :is(table){border-collapse:collapse}
+html body :is(th){color:var(--kr-gold)}
+html body hr{border:0;border-top:1px solid var(--kr-line)}
+html body a:focus-visible,html body button:focus-visible,html body input:focus-visible{outline:2px solid var(--kr-gold);outline-offset:2px}
+::selection{background:rgba(198,167,105,.85);color:#03191c}
+html{scrollbar-color:rgba(198,167,105,.35) transparent}
+@media (max-width:560px){html body{font-size:max(1em,16.5px)}}
+</style></head>
 <body>
 
 <header class="top" id="top">
@@ -228,7 +258,7 @@ footer .kon{font-family:var(--serif);font-weight:800;font-size:clamp(5rem,18vw,1
 <main>
 <section class="hero" aria-label="ترجمان كُن">
   <svg class="bridge" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2fbf8a" stop-opacity="0"/><stop offset=".5" stop-color="#ecdcae"/><stop offset="1" stop-color="#2fbf8a" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4f9f8f" stop-opacity="0"/><stop offset=".5" stop-color="#e3d4b7"/><stop offset="1" stop-color="#4f9f8f" stop-opacity="0"/></linearGradient></defs>
     <path class="p1" d="M-20 500 C 360 500, 470 330, 720 330 S 1080 500, 1460 500"/>
     <path class="p2" d="M-20 515 C 380 515, 500 390, 720 390 S 1060 515, 1460 515"/>
     <circle cx="720" cy="330" r="2.4"/>
