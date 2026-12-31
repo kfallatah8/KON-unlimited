@@ -15,6 +15,14 @@
   },
   "rewrites": [
     {
+      "source": "/articulate/",
+      "destination": "https://kon-articulate.vercel.app/"
+    },
+    {
+      "source": "/articulate/:path*",
+      "destination": "https://kon-articulate.vercel.app/:path*"
+    },
+    {
       "source": "/academy/",
       "destination": "https://kon-academy.vercel.app/"
     },
@@ -66,6 +74,11 @@
     {
       "source": "/academy",
       "destination": "/academy/",
+      "permanent": false
+    },
+    {
+      "source": "/articulate",
+      "destination": "/articulate/",
       "permanent": false
     }
   ]
