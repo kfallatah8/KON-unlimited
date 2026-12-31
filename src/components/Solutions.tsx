@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { apps } from '../content/apps'
 import { contact as inbox, type IconId } from '../content/site'
-import { reqCopy, solCopy, solSectors, type Extra, type Pick, type SolSector, type ToolId } from '../content/solutions'
+import { reqCopy, solCopy, solSectors, type Extra, type Pick, type Product, type SolSector, type ToolId } from '../content/solutions'
 import { useContent } from '../content/useContent'
 import { startOnboarding, useStore } from '../state/store'
 import { lenis } from './SmoothScroll'
@@ -186,6 +186,31 @@ function ExtraCard({ x, onRequest }: { x: Extra; onRequest: (title: string) => v
   )
 }
 
+/** KON's own software for this sector: opens in its own site, no request form needed. */
+function ProductCard({ p, compact }: { p: Product; compact?: boolean }) {
+  const lang = useStore((s) => s.lang)
+  const track = () => { if (isPostHogConfigured) posthog.capture('product_opened', { product: p.id, from: compact ? 'tool' : 'sector' }) }
+  if (compact) {
+    return (
+      <div className="sol-next sol-next-kon sol-product-next">
+        <div className="sn-text"><span className="sn-k">{p.tag[lang]}</span><p>{(p.afterLine ?? p.line)[lang]}</p><strong>{p.name[lang]}</strong></div>
+        <a className="btn btn-primary" href={p.href} target="_blank" rel="noopener" onClick={track}><span>{p.cta[lang]}</span></a>
+      </div>
+    )
+  }
+  return (
+    <section className="sol-product" aria-label={p.name[lang]}>
+      <div className="sol-product-text">
+        <span className="sol-product-tag"><GemMark className="sol-extra-gem" />{p.tag[lang]}</span>
+        <h3>{p.name[lang]}</h3>
+        <p>{p.line[lang]}</p>
+        <ul>{p.points.map((x) => <li key={x.en}>{x[lang]}</li>)}</ul>
+      </div>
+      <a className="btn btn-primary" href={p.href} target="_blank" rel="noopener" onClick={track}><span>{p.cta[lang]}</span></a>
+    </section>
+  )
+}
+
 function SectorPanel({ sec, onRequest }: { sec: SolSector; onRequest: (r: Req) => void }) {
   const lang = useStore((s) => s.lang)
   const s = solCopy[lang]
@@ -206,6 +231,7 @@ function SectorPanel({ sec, onRequest }: { sec: SolSector; onRequest: (r: Req) =
   return (
     <div className="sol-panel glass" id="sol-panel" role="tabpanel" aria-labelledby={`sol-s-${sec.id}`}>
       <p className="sol-hook">{sec.hook[lang]}</p>
+      {sec.product && <ProductCard p={sec.product} />}
       <div className="sol-subtabs" role="tablist" aria-label={sector}>
         {tabs.map(([id, label, n]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'is-on' : ''} onClick={() => setTab(id)}>
@@ -242,6 +268,7 @@ function SectorPanel({ sec, onRequest }: { sec: SolSector; onRequest: (r: Req) =
               <button type="button" className="btn btn-primary" onClick={() => onRequest({ title: `${s.konTitle}: ${toolMeta[tool].name[lang]}`, sector, kind: 'service', result: summary.current })}><span>{s.konCta}</span></button>
             </div>
           )}
+          {sec.product?.after === tool && <ProductCard p={sec.product} compact />}
           {nextPick && (
             <div className="sol-next">
               <div className="sn-text"><span className="sn-k">{lang === 'ar' ? 'الحل المقترح' : 'Suggested next'}</span><p>{s.nextLabel}</p><strong>{nextPick.title[lang]}</strong></div>
