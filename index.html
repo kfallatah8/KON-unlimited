@@ -282,6 +282,18 @@ html body a:focus-visible,html body button:focus-visible,html body input:focus-v
 ::selection{background:rgba(198,167,105,.85);color:#03191c}
 html{scrollbar-color:rgba(198,167,105,.35) transparent}
 @media (max-width:560px){html body{font-size:max(1em,16.5px)}}
+.sortrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 10px}.sortrow .note{margin:0;font-size:15px}
+.kx{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:18px 0 6px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(198,167,105,.05)}
+.kxs{display:flex;flex-direction:column;align-items:center;min-width:82px}.kxs b{font-family:'Noto Naskh Arabic',serif;font-size:40px;line-height:1;color:var(--gold)}.kxs span{font-size:14px;color:var(--ink2);margin-top:6px;text-align:center}
+.kxb{display:grid;gap:12px}.kxb>div{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:10px;font-size:15px;color:var(--ink2)}.kxb i{display:block;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--w),rgba(242,236,221,.1) var(--w))}.kxb b{color:var(--ink);text-align:left}
+details.all{margin:20px 0 0;border-top:1px solid var(--line)}details.all>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;margin-top:18px;border:1px solid rgba(198,167,105,.45);border-radius:14px;color:var(--gold);font-size:17px;font-weight:600;min-height:52px}
+details.all>summary::-webkit-details-marker{display:none}details.all>summary small{font-size:14px;color:var(--ink2);font-weight:400}details.all>summary::after{content:'＋';font-size:20px}details.all[open]>summary::after{content:'－'}
+.blk{margin:22px 0 4px;padding:20px clamp(16px,4vw,24px);border:1px solid var(--line);border-radius:16px;background:rgba(3,24,27,.35)}.bt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:17px;color:var(--ink);margin-bottom:10px}
+.bt .ok,.bt .wr,.tg .wr{font-size:14px;font-weight:400;padding:3px 12px;border-radius:999px;border:1px solid}.bt .ok{color:var(--kr-teal);border-color:rgba(116,186,173,.45)}.bt .wr,.tg .wr{color:#e6b98a;border-color:rgba(230,185,138,.45)}
+.gmn{font-size:18px;margin:2px 0 8px}.gmr{display:flex;gap:10px;align-items:baseline;font-size:16px;color:var(--ink2);margin-bottom:8px}.gmr b{font-size:22px;color:var(--ink)}.stars{color:var(--gold);letter-spacing:2px}
+ol.gaps{margin:4px 0 0;padding-inline-start:22px;display:grid;gap:12px;font-size:16px;line-height:1.8;color:var(--ink2)}ol.gaps li::marker{color:var(--gold);font-weight:600}
+.nb .wide{grid-column:1/-1}
+@media(max-width:560px){.kx{grid-template-columns:1fr}.kxs{flex-direction:row;gap:12px;justify-content:flex-start}.kxs b{font-size:34px}.kxb>div{grid-template-columns:88px 1fr 30px}details.all>summary small{display:none}}
 </style></head>
 <body>
 <header class="top"><div class="wrap">
@@ -309,11 +321,27 @@ html{scrollbar-color:rgba(198,167,105,.35) transparent}
  <div class="facts" id="yougov"></div>
 </section>
 
+<section id="daily">
+ <h2>التقرير اليومي</h2>
+ <p class="lede" id="dLede"></p>
+ <div class="facts" id="dFacts"></div>
+ <h3>أول من نبدأ بهم اليوم</h3>
+ <p class="note">الأكبر إنفاقا والأكثر ثغرات معا · كل بطاقة تفتح على كل ما نعرفه عنه</p>
+ <div class="nl" id="dTop"></div>
+ <h3 id="dNewH">جديد اليوم في الخريطة</h3>
+ <div class="nl" id="dNew"></div>
+ <button class="morebtn" id="dMore" type="button">اعرض المزيد</button>
+ <h3>القطاعات اليوم</h3>
+ <div class="facts" id="dSec"></div>
+ <p class="note" id="dHow"></p>
+</section>
+
 <section id="spend">
  <h2>ينفقون كثيرا ويصلون قليلا</h2>
- <p class="lede">كل القطاعات وكل معلن في الخريطة · رتبنا المعلنين حسب إعلاناتهم التي تضع عليها ميتا علامة «عدد مرات ظهور منخفض» وما زالت تعمل منذ مدة طويلة · في الأعلى من ترك إعلانات لا يراها أحد تعمل 90 يوما أو أكثر · ثم 30 يوما · ولكل معلن أقدم إعلان لديه لا يصل بنصه وزره ووجهته ورابطه المباشر · مع موقعه وحساباته وتواصله المنشور · قراءة 30 ديسمبر 2026</p>
+ <p class="lede">كل القطاعات وكل معلن في الخريطة · رتبنا المعلنين حسب إعلاناتهم التي تضع عليها ميتا علامة «عدد مرات ظهور منخفض» وما زالت تعمل منذ مدة طويلة · في الأعلى من ترك إعلانات لا يراها أحد تعمل 90 يوما أو أكثر · ثم 30 يوما · ولكل معلن أقدم إعلان لديه لا يصل بنصه وزره ووجهته ورابطه المباشر · مع موقعه وحساباته وتواصله المنشور وصفحته في خرائط Google · اضغط «كل شيء عنه» في أي بطاقة لترى كل ما نعرفه · الترتيب الأول يجمع حجم الإنفاق وحجم الثغرات معا · قراءة 31 ديسمبر 2026 · تتجدد كل يوم</p>
  <figure class="fig" data-picture id="sFig" aria-label="عدد المعلنين الذين تركوا إعلانات بعلامة الظهور المنخفض تعمل"></figure>
  <div class="facts" id="sIns"></div>
+ <div class="sortrow"><span class="note">الترتيب</span><div class="chips" id="sSort"></div></div>
  <div class="chips" id="sChips"></div>
  <div class="note" id="scount"></div>
  <div class="nl" id="sList"></div>
@@ -478,6 +506,8 @@ html{scrollbar-color:rgba(198,167,105,.35) transparent}
 <script src="ads.js"></script>
 <script src="need.js"></script>
 <script src="low.js"></script>
+<script src="gm.js"></script>
+<script src="daily.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -498,11 +528,11 @@ const R=(window.A||[]).map(r=>{const o={n:r[0],s:SECS[r[1]],a:r[2],L:r[3],l90:r[
 const QN={0:"نشط",1:"رابح ثابت",2:"متجدد سريع",3:"صغير ثابت",4:"تجريبي"};
 const libUrl=pid=>`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=SA&view_all_page_id=${pid}`;
 // tabs
-const T=[["spend","ينفقون كثيرا ويصلون قليلا"],["need","من يحتاجنا أكثر"],["list","القائمة الكاملة"],["ads","الإعلانات"],["an","تحليل الإعلانات"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["goog","قوقل ويوتيوب"],["sum","الخلاصة والسوق"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
+const T=[["daily","التقرير اليومي"],["spend","ينفقون كثيرا ويصلون قليلا"],["need","من يحتاجنا أكثر"],["list","القائمة الكاملة"],["ads","الإعلانات"],["an","تحليل الإعلانات"],["pay","من ينفق أكثر"],["long","الأطول نفسا"],["goog","قوقل ويوتيوب"],["sum","الخلاصة والسوق"],["mil","المليون"],["fw","مناهج كُن"],["ideas","أفكار وبمن نبدأ"],["src","المنهجية"]];
 $('#tabs').innerHTML=T.map(([i,t])=>`<a href="#${i}" data-t="${i}">${t}</a>`).join('');
 const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===id));};
-window.addEventListener('hashchange',()=>{show(location.hash.slice(1)||'spend');window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})});
-show(location.hash.slice(1)||'spend');
+window.addEventListener('hashchange',()=>{show(location.hash.slice(1)||'daily');window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})});
+show(location.hash.slice(1)||'daily');
 // KPIs
 const totAds=R.reduce((s,r)=>s+r.a,0), secs=[...new Set(R.map(r=>r.s))];
 const GG=window.G||[];const reN=R.filter(r=>r.s==="Real estate").length, invN=R.filter(r=>r.s==="Investment & wealth"||r.s==="Banks"||r.s==="Fintech & BNPL").length;
@@ -729,7 +759,7 @@ const ctBox2=(c,pu,pid)=>{const o=[];const A=v=>Array.isArray(v)?v:v?String(v).s
  const srcT=c.src==='ads'?`إعلاناتهم نفسها في مكتبة ميتا · تكرر في ${c.adn||2} ${(c.adn||2)<=10?'إعلانات':'إعلانا'} منها`:c.src==='both2'?`موقعهم الرسمي ${esc(c.w||'')} وإعلاناتهم نفسها في مكتبة ميتا`:c.src==='app'?`صفحة تطبيقهم الرسمية في ${st}`:c.src==='both'?`موقعهم الرسمي ${esc(c.w||'')} وصفحة تطبيقهم في ${st}`:`موقعهم الرسمي ${esc(c.w||'')}`;
  const lg=c.lg?`<span class="note">الاسم المسجل ${esc(c.lg)}${c.ad?' · العنوان المسجل '+esc(c.ad):''}</span>`:'';
  return o.join('')+lg+(has?`<span class="note">المصدر ${srcT} · لم نخمن أي رقم أو بريد</span>`:(pid?chip('https://m.me/'+pid,'راسلهم في ماسنجر','p'):'')+'<span class="note">لم نجد هاتفا أو بريدا منشورا في موقعهم أو إعلاناتهم · لم نحصل · القناة المؤكدة هي رسائل صفحتهم نفسها</span>')};
-const oldAd=o=>!o.id?'':`<div class="old"><b>أقدم إعلان لديه بعلامة الظهور المنخفض</b><div class="tg"><span>يعمل منذ ${fmt(+o.d)} يوما</span><span>وصل إلى ${o.it==='<100'?'أقل من 100 شخص':'100 إلى 999 شخصا'}</span>${o.fmt?`<span>${FMN[o.fmt]||esc(o.fmt)}</span>`:''}${o.cta?`<span>زر ${esc(CTAN[o.cta]||o.cta)}</span>`:''}</div>${o.tx&&!/\{\{/.test(o.tx)?`<blockquote dir="auto">«${esc(o.tx)}${o.tx.length>=149?'…':''}»</blockquote>`:''}${adRead(o)?`<p class="note">${adRead(o)}</p>`:''}<div class="note">${o.h&&!/(^|\.)(fb\.me|fb\.com|facebook\.com|instagram\.com|whatsapp\.com|wa\.me)$/.test(o.h)?`يذهب إلى ${esc(o.h)} · `:/whatsapp|wa\.me/.test(o.h||'')?'يفتح محادثة واتساب · ':''}يظهر في ${(o.pl||'').split('/').map(x=>PLN[x]||x).join(' و')}</div><div class="ccs">${chip('https://www.facebook.com/ads/library/?id='+b2d(o.id),'شاهد هذا الإعلان في مكتبة ميتا','ad')}</div></div>`;
+const oldAd=(o,pid)=>!(o.id||o.d)?'':`<div class="old"><b>أقدم إعلان لديه بعلامة الظهور المنخفض</b><div class="tg"><span>يعمل منذ ${fmt(+o.d)} يوما</span><span>وصل إلى ${o.it==='<100'?'أقل من 100 شخص':'100 إلى 999 شخصا'}</span>${o.fmt?`<span>${FMN[o.fmt]||esc(o.fmt)}</span>`:''}${o.cta?`<span>زر ${esc(CTAN[o.cta]||o.cta)}</span>`:''}</div>${o.tx&&!/\{\{/.test(o.tx)?`<blockquote dir="auto">«${esc(o.tx)}${o.tx.length>=149?'…':''}»</blockquote>`:''}${adRead(o)?`<p class="note">${adRead(o)}</p>`:''}<div class="note">${o.h&&!/(^|\.)(fb\.me|fb\.com|facebook\.com|instagram\.com|whatsapp\.com|wa\.me)$/.test(o.h)?`يذهب إلى ${esc(o.h)} · `:/whatsapp|wa\.me/.test(o.h||'')?'يفتح محادثة واتساب · ':''}يظهر في ${(o.pl||'').split('/').map(x=>PLN[x]||x).join(' و')}</div><div class="ccs">${o.id?chip('https://www.facebook.com/ads/library/?id='+b2d(o.id),'شاهد هذا الإعلان في مكتبة ميتا','ad'):chip(libUrl(pid),'شاهد إعلاناته في مكتبة ميتا','ad')}</div></div>`;
 const sband=a=>a>=600?'3 مليون+':a>=200?'1 إلى 3 مليون':a>=50?'250 ألف إلى مليون':a>=10?'50 إلى 250 ألف':'أقل من 50 ألف';
 const pc=v=>Math.round(v*100);
 const lv=n=>n.o90>=5||n.o30>=20?['حاد','t1']:n.o30>=5?['واضح','t2']:n.o30>=1?['متوسط','t3']:['جديد','t4'];
@@ -738,20 +768,79 @@ const read=n=>{
  const b=n.o90>=5?'إعلان يبقى شهورا ولا يراه أحد غالبا نسي في الحساب أو بقي خوفا من إيقافه · ميزانيته صغيرة كل يوم لكنها تتراكم · ومن يدير الحساب لا يرى المشكلة لأن تقارير الأداء تعرض الإعلانات الناجحة أولا':n.o30>=5?'تركها تعمل شهرا كاملا دون أن تصل يعني أن أحدا لا يراجع الإعلانات بعد إطلاقها · الحساب يدار بالإطلاق لا بالمتابعة':n.o30>=1?'أغلب إعلاناته المنخفضة جديدة لكن بعضها تجاوز الشهر · بداية عادية قد تكبر إذا لم يراجع الحساب':'إعلاناته المنخفضة كلها حديثة · يطلق ويبدل بسرعة ولا يترك للإعلان وقتا ليتعلم · وهذا يرفع تكلفة كل نتيجة';
  const c=n.o30?`قائمة بإعلاناته التي تعمل منذ شهر أو أكثر بعلامة الظهور المنخفض من مكتبة ميتا نفسها · وأقدمها عمره ${fmt(n.mx)} يوما · مع ما نقترح إيقافه ودمجه`:'قائمة بإعلاناته المنخفضة الظهور من مكتبة ميتا نفسها · ولماذا لا تأخذ وقتها لتصل';
  return [a,b,c,'تتوقف ميزانية تتسرب كل يوم على إعلانات لا يراها أحد · وتتركز على ما يعمل · ويعرف الفريق ماذا يراجع بعد الإطلاق','يرى العميل رسالة واحدة واضحة تتكرر أمامه حتى يثق بها · بدل نسخ منسية لا تصله']};
+const GM=window.GMX||{};
+const ctOf=b=>(XW[b]||{}).c||CT[b]||{};
+const hasC=c=>!!(c.tel||c.wa||c.wad||c.em);
+SR.forEach(n=>{const b=n.r.b;const g=GM[b];const nx=NIDX[b];
+ const sp=Math.min(1,Math.log10(n.n+1)/Math.log10(1300));
+ let gp=40*n.sh+25*Math.min(n.o90,30)/30+15*Math.min(n.o30,60)/60;
+ if(g&&g[0]==='d'){if(g[5]&&g[5]<3.5&&g[6]>=20)gp+=10;gp+=Math.min(g[10]||0,5)*2}
+ if(nx)gp+=Math.min(10,nx[1]/8);
+ if(!ctOf(b).w)gp+=4;
+ n.gp=Math.min(100,Math.round(gp));n.sp=Math.round(sp*100);n.sc=Math.round(.55*n.sp+.45*n.gp);n.g=g;n.nx=nx});
+const ORD={sc:(p,q)=>q.sc-p.sc||p.i-q.i,n:(p,q)=>q.n-p.n||p.i-q.i,w:(p,q)=>p.i-q.i};
+let sord='sc';
+$('#sSort').innerHTML=[['sc','الأسهل والأكبر'],['n','الأكبر إنفاقا'],['w','الأشد إهدارا']].map(([k,t],j)=>`<button class="chip${j?'':' on'}" data-o="${k}">${t}</button>`).join('');
+const st=s=>'★'.repeat(Math.round(s))+'☆'.repeat(5-Math.round(s));
+const mapsBox=n=>{const g=n.g;const r=n.r;
+ if(!g)return `<div class="blk"><b class="bt">في خرائط Google</b><p class="note">لم نجد له صفحة مؤكدة في خرائط Google بموقعه أو باسمه · غيابها نفسه ثغرة لمن يبحث عنه قبل الشراء</p><div class="ccs">${chip('https://www.google.com/maps/search/'+encodeURIComponent(r.n),'ابحث عنه في الخرائط')}</div></div>`;
+ const [m,nm,tel,web,addr,rt,rv,cat,cid,br,low]=g;
+ const lab=m==='d'?'<span class="ok">مطابق بموقعه الرسمي</span>':'<span class="wr">مطابق بالاسم · تحقق قبل الاتصال</span>';
+ const tl=tel?tel.replace(/\D/g,''):'';
+ return `<div class="blk gm"><b class="bt">في خرائط Google ${lab}</b><div class="gmn">${esc(nm)}</div>
+ ${rt?`<div class="gmr"><span class="stars" aria-hidden="true">${st(rt)}</span><b>${rt}</b><span>من ${fmt(rv)} مراجعة</span></div>`:'<div class="note">بلا تقييم بعد</div>'}
+ <div class="tg">${cat?`<span>${esc(cat)}</span>`:''}${br>1?`<span>${fmt(br)} فروع ظهرت لنا</span>`:''}${low?`<span class="wr">${fmt(low)} ${low>2?'فروع':'فرع'} تقييمه أقل من 3.5</span>`:''}</div>
+ ${addr?`<p class="note">${esc(addr)}</p>`:''}
+ <div class="ccs">${tl?chip('tel:'+(tl.startsWith('05')?'+966'+tl.slice(1):tl),'هاتفه في الخرائط '+tel,'p'):''}${web?chip('https://'+web.replace(/^https?:\/\//,''),web.replace(/^https?:\/\//,'').split('/')[0],'w'):''}${cid?chip('https://www.google.com/maps?cid='+cid,'افتح صفحته في الخرائط'):''}</div>
+ <p class="note">المصدر خرائط Google · قراءة 31 ديسمبر 2026${m==='d'?'':' · الاسم يطابق لكن الموقع لم يطابق فلا نعده تواصلا مؤكدا'}</p></div>`};
+const gapsOf=n=>{const g=n.g,o=XW[n.r.b]||{},c=ctOf(n.r.b),G=[];
+ G.push(`${pc(n.sh)}٪ من إعلاناته الحية لا تصل لأكثر من ألف شخص بحسب ميتا نفسها`);
+ if(n.o90)G.push(`${fmt(n.o90)} ${n.o90>2&&n.o90<11?'إعلانات':'إعلانا'} بلا وصول تعمل منذ 90 يوما أو أكثر · ميزانية تتسرب كل يوم دون أن يلاحظ أحد`);
+ else if(n.o30)G.push(`${fmt(n.o30)} ${n.o30>2&&n.o30<11?'إعلانات':'إعلانا'} بلا وصول تعمل منذ 30 يوما أو أكثر · لا أحد يراجع بعد الإطلاق`);
+ if(g&&g[0]==='d'&&g[5]&&g[5]<3.5&&g[6]>=20)G.push(`تقييمه في خرائط Google ${g[5]} من ${fmt(g[6])} مراجعة · العميل الذي يكتب مراجعة غاضبة غالبا حاول قبلها أن يصل إليهم ولم يجد من يرد · والإعلان يرسل عملاء جددا إلى التجربة نفسها`);
+ if(g&&g[0]==='d'&&g[10])G.push(`${g[10]==1?'فرع واحد من فروعه تقييمه':fmt(g[10])+(g[10]<11?' فروع':' فرعا')+' تقييمها'} أقل من 3.5 في الخرائط · التجربة تختلف من فرع لآخر`);
+ if(n.nx&&typeof NRS!=='undefined')(n.nx[2]+n.nx[3]).split('').filter(k=>NRS[k]).sort((a,b)=>NRS[b][1]-NRS[a][1]).slice(0,4).forEach(k=>G.push(NRS[k][0]+' · '+NRS[k][2]));
+ if(!c.w)G.push('إعلاناته لا تقود إلى موقع يملكه · كل عميل يمر عبر واتساب أو صفحة في منصة فلا يبقى له أثر يقاس ولا جمهور يعاد استهدافه');
+ if(!hasC(c))G.push('لا هاتف ولا بريد منشور في موقعه أو إعلاناته · من يريد التعاقد معه لا يجد بابا واضحا');
+ if(/WhatsApp|message/i.test(o.cta||''))G.push('البيع كله يعتمد على سرعة الرد في المحادثة · وهذا لا يظهر في أي تقرير إعلانات');
+ return [...new Set(G)].slice(0,7)};
+const part=n=>n.sp>=60&&n.gp>=45?'إنفاق كبير وثغرات في أكثر من مكان معا · الإصلاح هنا ليس حملة واحدة بل قسم خارجي يمسك الإعلان والصفحة والرد والقياس كل يوم ويرفع لهم تقريرا واضحا':n.sp>=60?'إنفاقه كبير وحسابه منظم نسبيا · الدخول من مراجعة مستقلة تكشف ما يتسرب ثم شراكة تمسك المتابعة اليومية':n.gp>=45?'حجمه أصغر لكن ثغراته واضحة · أسرع الأهداف للتوقيع لأن الخسارة ظاهرة له من أول لقاء':'بداية مناسبة بقراءة مجانية لإعلاناته ثم يقرر هو';
+function card(n,i){const r=n.r;const [tw,tc]=lv(n);const p=read(n);const o=XW[r.b]||{};const ct=ctOf(r.b);const G=gapsOf(n);
+ const li=ct.li?'':chip('https://www.linkedin.com/search/results/companies/?keywords='+encodeURIComponent(r.n.replace(/[^\p{L}\p{N} ]/gu,' ').trim()),'ابحث عنه في لينكدإن');
+ return `<article class="nd"><div class="nh"><span class="nr">${i+1}</span><div class="nn"><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}${o.fl?` · ${fmt(o.fl)} متابع للصفحة`:''}${r.nw?' · <span class="nwt">جديد في الخريطة</span>':''}</div></div><span class="ns ${tc}">${tw}</span></div>
+  <div class="kx"><div class="kxs"><b>${n.sc}</b><span>هدف كُن من 100</span></div><div class="kxb"><div><span>حجم الإنفاق</span><i style="--w:${n.sp}%"></i><b>${n.sp}</b></div><div><span>حجم الثغرات</span><i style="--w:${n.gp}%"></i><b>${n.gp}</b></div></div></div>
+  <p class="hl"><b>${fmt(n.lo)} من ${fmt(n.n)}</b> من إعلاناته الحية لا تصل${n.o90?` · <b>${fmt(n.o90)}</b> منها تعمل منذ 90 يوما أو أكثر`:n.o30?` · <b>${fmt(n.o30)}</b> منها تعمل منذ 30 يوما أو أكثر`:''}${n.g&&n.g[0]==='d'&&n.g[5]?` · <b>${n.g[5]}★</b> في خرائط Google`:''}</p><div class="bar" aria-hidden="true"><i style="width:${Math.max(2,pc(n.sh))}%"></i></div><div class="sm"><div><b>${pc(n.sh)}٪</b>من إعلاناته بعلامة الظهور المنخفض</div><div><b>${fmt(n.o30)}</b>منها تعمل 30 يوما أو أكثر</div><div><b>${fmt(n.o90)}</b>منها تعمل 90 يوما أو أكثر</div><div><b>${fmt(n.mx)}</b>يوما عمر أقدمها</div><div><b>${fmt(n.av)}</b>يوما متوسط عمرها</div><div><b>${sband(n.n)}</b>ريال شهريا · تقدير كُن</div></div>
+  <details class="all"><summary><span>كل شيء عنه</span><small>الخرائط والتواصل والثغرات والإعلان</small></summary>
+  ${mapsBox(n)}
+  <div class="blk"><b class="bt">التواصل</b><div class="ccs">${chip(libUrl(r.pid),'كل إعلاناته في مكتبة ميتا','ad')}${ctBox2(ct,o.pu,r.pid)}${li}</div></div>
+  <div class="blk"><b class="bt">الثغرات التي رأيناها</b><ol class="gaps">${G.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+  ${oldAd(o,r.pid)}
+  <div class="nb"><p><b>القراءة النفسية</b>${p[1]}</p><p><b>أول ما نريه لهم</b>${p[2]}</p><p><b>القيمة لهم</b>${p[3]}</p><p><b>القيمة لعملائهم</b>${p[4]}</p><p class="wide"><b>زاوية الشراكة</b>${part(n)}</p></div>
+  </details></article>`}
 let ssec='all',sshow=60;
 $('#sChips').innerHTML=nsecs.map(([k,t])=>`<button class="chip${k==='all'?' on':''}" data-s="${k}">${t}</button>`).join('');
 const sIn=n=>ssec==='all'||(ssec==='fin'?FINS.includes(n.r.s):ssec==='oth'?!['Real estate','Clinics & aesthetics'].includes(n.r.s)&&!FINS.includes(n.r.s):n.r.s===ssec);
-function sdraw(){const L=SR.filter(sIn);const t=[0,0];L.forEach(n=>{if(n.o90>0)t[0]++;if(n.o30>0)t[1]++});
+function sdraw(){const L=SR.filter(sIn).sort(ORD[sord]);const t=[0,0];L.forEach(n=>{if(n.o90>0)t[0]++;if(n.o30>0)t[1]++});
  $('#scount').textContent=`${fmt(L.length)} معلن لديه إعلان واحد على الأقل بعلامة الظهور المنخفض · منهم ${fmt(t[1])} تركوه يعمل 30 يوما أو أكثر · و${fmt(t[0])} 90 يوما أو أكثر · نعرض أعلى ${fmt(Math.min(sshow,L.length))}`;
- $('#sList').innerHTML=L.slice(0,sshow).map((n,i)=>{const r=n.r;const [tw,tc]=lv(n);const p=read(n);const o=XW[r.b]||{};const ct=o.c||CT[r.b]||{};
-  return `<article class="nd"><div class="nh"><span class="nr">${i+1}</span><div class="nn"><a class="nm" href="${libUrl(r.pid)}" target="_blank" rel="noopener">${esc(r.n)}</a><div class="sc">${sar(r.s)}${o.fl?` · ${fmt(o.fl)} متابع للصفحة`:''}${r.nw?' · <span class="nwt">جديد في الخريطة</span>':''}</div></div><span class="ns ${tc}">${tw}</span></div>
-  <p class="hl"><b>${fmt(n.lo)} من ${fmt(n.n)}</b> من إعلاناته الحية لا تصل${n.o90?` · <b>${fmt(n.o90)}</b> منها تعمل منذ 90 يوما أو أكثر`:n.o30?` · <b>${fmt(n.o30)}</b> منها تعمل منذ 30 يوما أو أكثر`:''}</p><div class="bar" aria-hidden="true"><i style="width:${Math.max(2,pc(n.sh))}%"></i></div><div class="sm"><div><b>${pc(n.sh)}٪</b>من إعلاناته بعلامة الظهور المنخفض</div><div><b>${fmt(n.o30)}</b>منها تعمل 30 يوما أو أكثر</div><div><b>${fmt(n.o90)}</b>منها تعمل 90 يوما أو أكثر</div><div><b>${fmt(n.mx)}</b>يوما عمر أقدمها</div><div><b>${fmt(n.av)}</b>يوما متوسط عمرها</div><div><b>${sband(n.n)}</b>ريال شهريا · تقدير كُن</div></div>
-  ${oldAd(o)}
-  <div class="nb"><p><b>القراءة النفسية</b>${p[1]}</p><p><b>أول ما نريه لهم</b>${p[2]}</p><p><b>القيمة لهم</b>${p[3]}</p><p><b>القيمة لعملائهم</b>${p[4]}</p></div>
-  <div class="ccs">${chip(libUrl(r.pid),'كل إعلاناته في مكتبة ميتا','ad')}${ctBox2(ct,o.pu,r.pid)}</div></article>`}).join('');
+ $('#sList').innerHTML=L.slice(0,sshow).map(card).join('');
  $('#sMore').hidden=sshow>=L.length}
 $('#sChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;ssec=b.dataset.s;sshow=60;$('#sChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));sdraw()});
 $('#sMore').addEventListener('click',()=>{sshow+=60;sdraw()});
+$('#sSort').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;sord=b.dataset.o;sshow=60;$('#sSort').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));sdraw()});
+// daily report
+{const D=window.DAILY||{runs:[]};const run=D.runs[D.runs.length-1]||{d:'',add:[]};const AD=new Set(run.add||[]);
+ const dd=s=>{if(!s)return '';const [y,m,d]=s.split('-');return `${+d} ${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m-1]} ${y}`};
+ const NW=SR.filter(n=>AD.has(n.r.b)).sort(ORD.sc);const TOP=[...SR].sort(ORD.sc).slice(0,10);const N0=window.LWN||[];
+ $('#dLede').textContent=`تقرير ${dd(run.d)} · راجعنا اليوم إعلانات ميتا الحية في كل القطاعات · وأضفنا ${fmt(NW.length)} معلنا جديدا لديهم إعلانات لا تصل · ثم رتبنا الجميع بحجم الإنفاق وحجم الثغرات معا · كل بطاقة فيها صفحته في خرائط Google وتواصله المؤكد ومصدره`;
+ const hi=SR.filter(n=>n.sc>=50).length;
+ $('#dFacts').innerHTML=[[fmt(N0[0]),'معلنا قرأنا إعلاناتهم كلها'],[fmt(N0[1]),'إعلانا حيا قرأناه واحدا واحدا'],[fmt(N0[3]),'معلنا لديه إعلانات بعلامة الظهور المنخفض'],[fmt(NW.length),'معلنا جديدا أضيف اليوم'],[fmt(hi),'هدفا درجته 50 أو أكثر'],[fmt(SR.filter(n=>n.g&&n.g[0]==='d').length),'معلنا طابقنا صفحته في الخرائط بموقعه']].map(([v,t])=>`<div class="fact"><b>${v}</b><span>${t}</span></div>`).join('');
+ $('#dTop').innerHTML=TOP.map(card).join('');
+ let dshow=20;const dn=()=>{$('#dNew').innerHTML=NW.slice(0,dshow).map(card).join('');$('#dMore').hidden=dshow>=NW.length};dn();
+ $('#dNewH').textContent=`جديد اليوم في الخريطة · ${fmt(NW.length)} معلنا`;
+ $('#dMore').addEventListener('click',()=>{dshow+=20;dn()});
+ const SC={};SR.forEach(n=>{const s=n.r.s||'Other';(SC[s]=SC[s]||[]).push(n)});
+ $('#dSec').innerHTML=Object.entries(SC).sort((a,b)=>b[1].length-a[1].length).slice(0,12).map(([s,L])=>{const t=[...L].sort(ORD.sc)[0];return `<div class="fact"><b>${fmt(L.length)}</b><span>${sar(s)} · أولهم ${esc(t.r.n)}</span></div>`}).join('');
+ $('#dHow').textContent='كيف نحسب «هدف كُن» · نصفه تقريبا حجم الإنفاق من عدد إعلاناته الحية · ونصفه حجم الثغرات من حصة إعلاناته التي لا تصل وعمرها وتقييمه وفروعه في خرائط Google وما رأيناه في موقعه وإعلاناته · الإنفاق تقدير كُن لأن ميتا لا تنشره للإعلانات التجارية في السعودية · التقرير يتجدد كل صباح'}
 const N=window.LWN||[0,0,0,0,0,0,0,0];
 {const _f=[[N[3],'معلن لديه إعلان واحد على الأقل بالعلامة',''],[N[4],'تركوها تعمل 30 يوما أو أكثر',''],[N[5],'تركوها تعمل 90 يوما أو أكثر','hot']];const _m=N[3]||1;
 $('#sFig').innerHTML=`<h3>من أصل ${fmt(N[0])} معلن قرأنا إعلاناتهم</h3><p class="note">كل شريط على المقياس نفسه من الصفر · العدد بالمعلنين لا بالإعلانات</p>`+_f.map(([v,t,c])=>`<div class="fr ${c}"><div class="ft"><span>${t}</span><b>${fmt(v)}</b></div><div class="fb" aria-hidden="true"><i style="width:${Math.max(1.5,100*v/_m)}%"></i></div></div>`).join('');}
