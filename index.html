@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0d0f0e">
+<meta name="theme-color" content="#03191c">
 <title>مشاريع 88 من كُن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d0f0e;--ink2:#151816;--line:#2a2e2b;--ivory:#efe9dc;--mute:#a39d8f;--brass:#c3a36b;--brass2:#8a7149;--teal:#4f8f86}
+:root{--ink:#041b1f;--ink2:#041f23;--line:#082a2e;--ivory:#e5e0d0;--mute:#829d96;--brass:#c5a669;--brass2:#98793b;--teal:#499586}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--ink);color:var(--ivory);font:400 16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh}
@@ -24,23 +24,23 @@ h1 span{color:var(--brass)}
 .bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass2),var(--brass));width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
 .meter b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tools{position:sticky;top:0;z-index:5;background:rgba(13,15,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid var(--line)}
+.tools{position:sticky;top:0;z-index:5;background:rgba(4,27,31,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid var(--line)}
 .search{width:100%;background:var(--ink2);border:1px solid var(--line);color:var(--ivory);border-radius:12px;padding:12px 14px;font:inherit;outline:none}
 .search:focus{border-color:var(--brass2)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-top:12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:none;color:var(--mute);border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
-.chip.on{border-color:var(--brass);color:var(--ivory);background:rgba(195,163,107,.1)}
+.chip.on{border-color:var(--brass);color:var(--ivory);background:rgba(197,166,105,0.1)}
 .list{padding:18px 0 80px;display:grid;gap:12px}
 .card{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-decoration:none;transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--brass2);transform:translateY(-1px)}
 .num{font-family:Amiri,serif;font-size:28px;color:var(--brass);line-height:1;text-align:center;padding-top:4px}
 .card h3{font-size:19px;font-weight:600;line-height:1.4}
 .card h3 small{font-weight:400;color:var(--mute);font-size:13px;margin-inline-start:6px;direction:ltr;unicode-bidi:isolate}
-.card p{color:#cfc8b8;font-size:15px;margin-top:4px}
+.card p{color:#c0cabf;font-size:15px;margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}
-.tag.deep{border-color:var(--teal);color:#9fd1c9}
+.tag.deep{border-color:var(--teal);color:#a0d0c6}
 .empty-slot{border:1px dashed var(--line);border-radius:16px;padding:16px 18px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between}
 /* detail */
 #detail{display:none}
@@ -62,7 +62,7 @@ body.d #home{display:none}
 .sec ul{list-style:none;display:grid;gap:8px}
 .sec li{position:relative;padding-inline-start:18px}
 .sec li:before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--brass2)}
-.step{background:linear-gradient(135deg,rgba(195,163,107,.12),rgba(79,143,134,.08));border:1px solid var(--brass2);border-radius:16px;padding:18px;font-size:17px}
+.step{background:linear-gradient(135deg,rgba(197,166,105,0.12),rgba(73,149,134,0.08));border:1px solid var(--brass2);border-radius:16px;padding:18px;font-size:17px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;padding:26px 0 70px}
 .btn{border:1px solid var(--brass);background:none;color:var(--ivory);border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}
 .btn.ghost{border-color:var(--line);color:var(--mute)}
@@ -71,10 +71,40 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ivory);color:var(--ink);padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;font-size:14px}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:520px){.facts{grid-template-columns:1fr 1fr}.card{grid-template-columns:40px 1fr;padding:16px}.num{font-size:24px}}
-@media print{.tools,.actions,.back,footer{display:none}body{background:#fff;color:#111}.card,.fact{background:#fff}.sec{opacity:1;transform:none;animation:none}}
+@media print{.tools,.actions,.back,footer{display:none}body{background:#f6f0e2;color:#041d20}.card,.fact{background:#f6f0e2}.sec{opacity:1;transform:none;animation:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sec{opacity:1;transform:none}}
 </style>
-</head>
+<meta name="kon-royal" content="v1"><style id="kon-royal">/* KON Royal layer v1 (2026-12-31): one look for every KON page.
+   Fonts and palette from the live kon-unlimited.com royal teal theme. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+:root{color-scheme:dark;--kr-bg:#03191c;--kr-deep:#021417;--kr-ink:#f2ecdd;--kr-dim:#b9c6bc;--kr-faint:#7d968e;--kr-teal:#74baad;--kr-gold:#c6a769;--kr-gold-hi:#e6d09c;--kr-line:rgba(242,236,221,.12)}
+html{background:var(--kr-bg);-webkit-text-size-adjust:100%}
+html body{
+  background-color:var(--kr-bg);
+  background-image:
+    radial-gradient(80rem 56rem at 86% -18%,rgba(14,122,112,.26),transparent 64%),
+    radial-gradient(60rem 50rem at -14% 38%,rgba(8,78,76,.30),transparent 62%),
+    radial-gradient(50rem 40rem at 50% 118%,rgba(198,167,105,.06),transparent 60%)!important;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  font-feature-settings:"kern" 1;
+}
+html body,html body :is(p,li,dd,dt,td,th,a,span,div,label,input,select,textarea,button,small,strong,em,b,blockquote,figcaption,summary,caption,legend,option):not([class*="icon"]):not([class*="material"]):not(code):not(pre):not(kbd){
+  font-family:"IBM Plex Sans Arabic","Instrument Serif",system-ui,-apple-system,sans-serif!important}
+html body :is(h1,h2):not([class*="icon"]){
+  font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;text-wrap:balance}
+html body :is(h3,h4,h5){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.55!important}
+html body :is(p,li,dd,blockquote){line-height:1.9}
+html body :is(p,li,dd,td,blockquote,summary){font-size:max(1em,15px)}
+html body :is(small,figcaption,.small,.muted,.mute,.note,.hint,.meta,.sub,.tag,.chip,.pill){font-size:max(.86em,13.5px)}
+html body :is(table){border-collapse:collapse}
+html body :is(th){color:var(--kr-gold)}
+html body hr{border:0;border-top:1px solid var(--kr-line)}
+html body a:focus-visible,html body button:focus-visible,html body input:focus-visible{outline:2px solid var(--kr-gold);outline-offset:2px}
+::selection{background:rgba(198,167,105,.85);color:#03191c}
+html{scrollbar-color:rgba(198,167,105,.35) transparent}
+@media (max-width:560px){html body{font-size:max(1em,16.5px)}}
+</style></head>
 <body>
 <main id="home">
   <div class="wrap">
