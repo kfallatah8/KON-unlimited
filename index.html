@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b1416">
+<meta name="theme-color" content="#03191c">
 <title>حملة كُن الأولى · 8 مفاهيم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0b1416;--ink2:#0f1d20;--ink3:#14272b;--line:rgba(198,179,134,.18);--line2:rgba(239,233,220,.08);
-  --sage:#8cc9bd;--brass:#c6b386;--brass2:#e3d3a6;--ivory:#efe9dc;--mute:#9fb0ad;--dim:#6d817e;
-  --red:#d98b7a;--ok:#9fd3a8;
+  --ink:#041c20;--ink2:#041f23;--ink3:#052327;--line:rgba(205,179,127,0.18);--line2:rgba(229,224,208,0.08);
+  --sage:#8ec7bc;--brass:#cdb37f;--brass2:#decdab;--ivory:#e5e0d0;--mute:#99aea5;--dim:#48706e;
+  --red:#d18f82;--ok:#a4ceb9;
   --r:18px;--r2:12px;
   --f:"IBM Plex Sans Arabic",system-ui,sans-serif;--d:"Amiri",serif;--e:"Cormorant Garamond",serif;
 }
@@ -21,8 +21,8 @@
 html{background:var(--ink);color:var(--ivory);font-family:var(--f);font-weight:400;-webkit-text-size-adjust:100%}
 body{line-height:1.85;font-size:16px;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
- radial-gradient(60vw 50vh at 85% -10%,rgba(140,201,189,.10),transparent 70%),
- radial-gradient(50vw 40vh at 0% 30%,rgba(198,179,134,.07),transparent 70%);z-index:0}
+ radial-gradient(60vw 50vh at 85% -10%,rgba(142,199,188,0.1),transparent 70%),
+ radial-gradient(50vw 40vh at 0% 30%,rgba(205,179,127,0.07),transparent 70%);z-index:0}
 main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px 120px}
 a{color:var(--sage)}
 h1,h2,h3{font-weight:500;line-height:1.35}
@@ -33,11 +33,11 @@ h1,h2,h3{font-weight:500;line-height:1.35}
 .hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
 .hero h1{font-family:var(--d);font-size:clamp(2.2rem,6vw,3.6rem);font-weight:400;margin:10px 0 14px}
 .hero h1 b{color:var(--brass);font-weight:400}
-.hero p.lede{max-width:760px;color:#d7d2c6;font-size:17.5px}
+.hero p.lede{max-width:760px;color:#ced0c4;font-size:17.5px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .pill{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--mute)}
 /* nav */
-nav.toc{position:sticky;top:0;z-index:20;background:rgba(11,20,22,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2);margin:0 -20px;padding:10px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(4,28,32,0.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2);margin:0 -20px;padding:10px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 nav.toc::-webkit-scrollbar{display:none}
 nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--mute);font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid transparent}
 nav.toc a:hover,nav.toc a.on{color:var(--ivory);border-color:var(--line)}
@@ -47,16 +47,16 @@ section>p.sub{color:var(--mute);max-width:760px;margin-bottom:26px}
 .grid{display:grid;gap:14px}
 .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.card{background:linear-gradient(180deg,rgba(20,39,43,.75),rgba(15,29,32,.75));border:1px solid var(--line2);border-radius:var(--r);padding:22px}
+.card{background:linear-gradient(180deg,rgba(5,35,39,0.75),rgba(4,31,35,0.75));border:1px solid var(--line2);border-radius:var(--r);padding:22px}
 .card h3{font-size:17px;margin-bottom:6px;color:var(--ivory)}
-.card p,.card li{color:#cfd6d3;font-size:15px}
+.card p,.card li{color:#d2d3c6;font-size:15px}
 .card ul{list-style:none}
 .card li{padding:5px 0;border-bottom:1px dashed var(--line2)}
 .card li:last-child{border:0}
 .num{font-family:var(--e);font-size:34px;color:var(--brass);line-height:1}
 /* ladder */
 .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;counter-reset:s}
-.step{position:relative;border:1px solid var(--line);border-radius:var(--r2);padding:16px 16px 14px;background:rgba(15,29,32,.6)}
+.step{position:relative;border:1px solid var(--line);border-radius:var(--r2);padding:16px 16px 14px;background:rgba(4,31,35,0.6)}
 .step::before{counter-increment:s;content:counter(s);position:absolute;top:-11px;right:14px;background:var(--ink);color:var(--brass);font-family:var(--e);font-size:18px;padding:0 8px}
 .step b{display:block;color:var(--ivory);font-weight:500}
 .step span{font-size:13.5px;color:var(--mute)}
@@ -65,10 +65,10 @@ section>p.sub{color:var(--mute);max-width:760px;margin-bottom:26px}
 .tbl th,.tbl td{padding:11px 10px;border-bottom:1px solid var(--line2);text-align:right;vertical-align:top}
 .tbl th{color:var(--brass);font-weight:500;font-size:13px}
 .tbl td.c{text-align:center}
-.tblwrap{overflow-x:auto;border:1px solid var(--line2);border-radius:var(--r);background:rgba(15,29,32,.55)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line2);border-radius:var(--r);background:rgba(4,31,35,0.55)}
 .dots{letter-spacing:2px;color:var(--brass)}
 .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
-.tag.now{color:var(--ok);border-color:rgba(159,211,168,.35)}
+.tag.now{color:var(--ok);border-color:rgba(164,206,185,0.35)}
 .tag.p2{color:var(--mute)}
 .tag.film{color:var(--brass2)}
 /* concept */
@@ -77,38 +77,38 @@ section>p.sub{color:var(--mute);max-width:760px;margin-bottom:26px}
 .chead .n{font-family:var(--e);font-size:46px;color:var(--brass);line-height:1}
 .chead h2{font-family:var(--d);font-size:clamp(1.6rem,4.2vw,2.3rem);font-weight:400}
 .chead .en{font-family:var(--e);font-size:18px;color:var(--mute);direction:ltr}
-.cwhy{color:#d7d2c6;max-width:820px;margin:4px 0 22px;font-size:16.5px}
+.cwhy{color:#ced0c4;max-width:820px;margin:4px 0 22px;font-size:16.5px}
 .cbody{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:26px;align-items:start}
 @media(max-width:860px){.cbody{grid-template-columns:1fr}}
 /* ad mockup */
-.phone{position:sticky;top:70px;background:#000;border-radius:34px;padding:10px;border:1px solid #222;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(198,179,134,.08)}
+.phone{position:sticky;top:70px;background:#02161a;border-radius:34px;padding:10px;border:1px solid #062428;box-shadow:0 30px 80px rgba(2,22,26,0.5),0 0 0 1px rgba(205,179,127,0.08)}
 @media(max-width:860px){.phone{position:relative;top:0;max-width:390px;margin:0 auto}}
-.feed{background:#0d0f10;border-radius:26px;overflow:hidden;font-size:13.5px;color:#e9e9e9}
+.feed{background:#041c1f;border-radius:26px;overflow:hidden;font-size:13.5px;color:#e9e2d2}
 .fhead{display:flex;align-items:center;gap:9px;padding:12px 13px 8px}
-.av{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a4d50,#0b1416);border:1px solid rgba(198,179,134,.5);display:grid;place-items:center;font-family:var(--d);color:var(--brass);font-size:16px}
+.av{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#397468,#041c20);border:1px solid rgba(205,179,127,0.5);display:grid;place-items:center;font-family:var(--d);color:var(--brass);font-size:16px}
 .fhead b{display:block;font-weight:500;font-size:13.5px}
-.fhead small{color:#8a8f90;font-size:11.5px}
-.ftext{padding:0 13px 10px;line-height:1.75;color:#dadada;white-space:pre-line;max-height:7.2em;overflow:hidden;position:relative}
-.ftext::after{content:"... المزيد";position:absolute;left:13px;bottom:0;background:#0d0f10;color:#8a8f90;padding-right:6px}
-.art{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0b1416}
+.fhead small{color:#708f89;font-size:11.5px}
+.ftext{padding:0 13px 10px;line-height:1.75;color:#dbd8c9;white-space:pre-line;max-height:7.2em;overflow:hidden;position:relative}
+.ftext::after{content:"... المزيد";position:absolute;left:13px;bottom:0;background:#041c1f;color:#708f89;padding-right:6px}
+.art{position:relative;aspect-ratio:4/5;overflow:hidden;background:#041c20}
 .art svg.bg{position:absolute;inset:0;width:100%;height:100%}
-.art .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 20px 20px;background:linear-gradient(0deg,rgba(6,12,13,.92) 0%,rgba(6,12,13,.55) 32%,transparent 58%)}
-.art .ov.top{justify-content:flex-start;background:linear-gradient(180deg,rgba(6,12,13,.9) 0%,rgba(6,12,13,.4) 34%,transparent 60%)}
+.art .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 20px 20px;background:linear-gradient(0deg,rgba(3,25,28,0.92) 0%,rgba(3,25,28,0.55) 32%,transparent 58%)}
+.art .ov.top{justify-content:flex-start;background:linear-gradient(180deg,rgba(3,25,28,0.9) 0%,rgba(3,25,28,0.4) 34%,transparent 60%)}
 .art .hl{font-family:var(--d);font-size:27px;line-height:1.35;color:var(--ivory)}
 .art .hl em{font-style:normal;color:var(--brass2)}
-.art .sl{font-size:12.5px;color:#cfd2c9;margin-top:6px;letter-spacing:.01em}
+.art .sl{font-size:12.5px;color:#ccd0c3;margin-top:6px;letter-spacing:.01em}
 .art .mark{position:absolute;top:16px;left:18px;font-family:var(--d);color:var(--brass);font-size:20px;opacity:.9}
-.art .chip{position:absolute;top:16px;right:16px;font-size:10.5px;color:var(--brass2);border:1px solid rgba(227,211,166,.4);border-radius:999px;padding:2px 9px;background:rgba(0,0,0,.25)}
+.art .chip{position:absolute;top:16px;right:16px;font-size:10.5px;color:var(--brass2);border:1px solid rgba(222,205,171,0.4);border-radius:999px;padding:2px 9px;background:rgba(2,22,26,0.25)}
 .art .play{position:absolute;inset:0;display:grid;place-items:center}
-.art .play i{width:58px;height:58px;border-radius:50%;border:1px solid rgba(239,233,220,.6);display:grid;place-items:center;background:rgba(0,0,0,.25);backdrop-filter:blur(4px)}
-.art .sub{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:15px;color:#fff;padding:0 22px}
-.art .sub span{background:rgba(0,0,0,.55);padding:3px 8px;border-radius:6px;line-height:2}
-.fcta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#151819;border-top:1px solid #1e2223}
+.art .play i{width:58px;height:58px;border-radius:50%;border:1px solid rgba(229,224,208,0.6);display:grid;place-items:center;background:rgba(2,22,26,0.25);backdrop-filter:blur(4px)}
+.art .sub{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:15px;color:#f6f0e2;padding:0 22px}
+.art .sub span{background:rgba(2,22,26,0.55);padding:3px 8px;border-radius:6px;line-height:2}
+.fcta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#041f23;border-top:1px solid #052327}
 .fcta div{min-width:0}
-.fcta small{display:block;color:#8a8f90;font-size:11px}
+.fcta small{display:block;color:#708f89;font-size:11px}
 .fcta b{display:block;font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fcta button{flex:0 0 auto;font:inherit;font-size:13px;border:0;border-radius:8px;padding:8px 13px;background:#2b3133;color:#fff}
-.freact{display:flex;gap:16px;padding:9px 13px 13px;color:#7d8384;font-size:12px}
+.fcta button{flex:0 0 auto;font:inherit;font-size:13px;border:0;border-radius:8px;padding:8px 13px;background:#082c31;color:#f6f0e2}
+.freact{display:flex;gap:16px;padding:9px 13px 13px;color:#597e7a;font-size:12px}
 .fmt{display:flex;gap:6px;justify-content:center;margin-top:10px}
 .fmt span{font-size:11.5px;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:2px 9px}
 /* tabs */
@@ -118,9 +118,9 @@ section>p.sub{color:var(--mute);max-width:760px;margin-bottom:26px}
 .pane{display:none}
 .pane.on{display:block;animation:fd .35s ease}
 @keyframes fd{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.blk{border:1px solid var(--line2);border-radius:var(--r2);padding:16px 18px;margin-bottom:12px;background:rgba(15,29,32,.55)}
+.blk{border:1px solid var(--line2);border-radius:var(--r2);padding:16px 18px;margin-bottom:12px;background:rgba(4,31,35,0.55)}
 .blk h4{font-size:13px;color:var(--brass);font-weight:500;margin-bottom:6px;letter-spacing:.02em}
-.blk p,.blk li{font-size:15px;color:#d5dbd8}
+.blk p,.blk li{font-size:15px;color:#d9d6c8}
 .blk ul{list-style:none}
 .blk li{padding:4px 0;padding-right:16px;position:relative}
 .blk li::before{content:"";position:absolute;right:0;top:15px;width:6px;height:1px;background:var(--brass)}
@@ -131,23 +131,23 @@ section>p.sub{color:var(--mute);max-width:760px;margin-bottom:26px}
 .hooks.en li{font-family:var(--e);direction:ltr;text-align:left;padding:8px 0 8px 16px}
 .hooks.en li::before{right:auto;left:0}
 .veq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.veq div{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:14px;color:#d5dbd8}
+.veq div{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:14px;color:#d9d6c8}
 .veq b{display:block;font-size:11.5px;color:var(--sage);font-weight:500}
 .script{font-size:15px}
 .script div{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line2)}
 .script div:last-child{border:0}
 .script span{color:var(--brass);font-family:var(--e);font-size:15px;direction:ltr;text-align:left}
-.prompt{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#bcc7c4;background:#0a1214;border:1px solid var(--line2);border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.6}
+.prompt{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#bec8be;background:#041c1f;border:1px solid var(--line2);border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.6}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
-.flow span{border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--ivory);background:rgba(11,20,22,.6)}
+.flow span{border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--ivory);background:rgba(4,28,32,0.6)}
 .flow i{color:var(--brass);font-style:normal}
 /* calc */
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
 .calc label{display:block;font-size:12px;color:var(--mute)}
-.calc input{width:100%;font:inherit;font-size:15px;color:var(--ivory);background:#0a1214;border:1px solid var(--line2);border-radius:8px;padding:7px 9px;direction:ltr;text-align:left}
+.calc input{width:100%;font:inherit;font-size:15px;color:var(--ivory);background:#041c1f;border:1px solid var(--line2);border-radius:8px;padding:7px 9px;direction:ltr;text-align:left}
 .calc input:focus{outline:none;border-color:var(--brass)}
 .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
-.out div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(11,20,22,.55)}
+.out div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(4,28,32,0.55)}
 .out small{display:block;font-size:11.5px;color:var(--mute)}
 .out b{font-family:var(--e);font-size:24px;font-weight:600;color:var(--ivory);direction:ltr;display:block;text-align:right}
 .out div.hi{border-color:var(--brass)}
@@ -157,7 +157,7 @@ section>p.sub{color:var(--mute);max-width:760px;margin-bottom:26px}
 .score span b{color:var(--brass);font-weight:500;letter-spacing:1px}
 /* plan */
 .weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.rule{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line2);font-size:15px;color:#d5dbd8}
+.rule{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line2);font-size:15px;color:#d9d6c8}
 .rule:last-child{border:0}
 .rule b{flex:0 0 auto;color:var(--brass);font-weight:500;min-width:96px}
 .bar{height:8px;border-radius:99px;background:var(--ink3);overflow:hidden;margin-top:6px}
@@ -166,7 +166,37 @@ footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);color:v
 .ask li{padding:9px 0}
 .ask li b{color:var(--brass2);font-weight:500}
 </style>
-</head>
+<meta name="kon-royal" content="v1"><style id="kon-royal">/* KON Royal layer v1 (2026-12-31): one look for every KON page.
+   Fonts and palette from the live kon-unlimited.com royal teal theme. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+:root{color-scheme:dark;--kr-bg:#03191c;--kr-deep:#021417;--kr-ink:#f2ecdd;--kr-dim:#b9c6bc;--kr-faint:#7d968e;--kr-teal:#74baad;--kr-gold:#c6a769;--kr-gold-hi:#e6d09c;--kr-line:rgba(242,236,221,.12)}
+html{background:var(--kr-bg);-webkit-text-size-adjust:100%}
+html body{
+  background-color:var(--kr-bg);
+  background-image:
+    radial-gradient(80rem 56rem at 86% -18%,rgba(14,122,112,.26),transparent 64%),
+    radial-gradient(60rem 50rem at -14% 38%,rgba(8,78,76,.30),transparent 62%),
+    radial-gradient(50rem 40rem at 50% 118%,rgba(198,167,105,.06),transparent 60%)!important;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  font-feature-settings:"kern" 1;
+}
+html body,html body :is(p,li,dd,dt,td,th,a,span,div,label,input,select,textarea,button,small,strong,em,b,blockquote,figcaption,summary,caption,legend,option):not([class*="icon"]):not([class*="material"]):not(code):not(pre):not(kbd){
+  font-family:"IBM Plex Sans Arabic","Instrument Serif",system-ui,-apple-system,sans-serif!important}
+html body :is(h1,h2):not([class*="icon"]){
+  font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;text-wrap:balance}
+html body :is(h3,h4,h5){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.55!important}
+html body :is(p,li,dd,blockquote){line-height:1.9}
+html body :is(p,li,dd,td,blockquote,summary){font-size:max(1em,15px)}
+html body :is(small,figcaption,.small,.muted,.mute,.note,.hint,.meta,.sub,.tag,.chip,.pill){font-size:max(.86em,13.5px)}
+html body :is(table){border-collapse:collapse}
+html body :is(th){color:var(--kr-gold)}
+html body hr{border:0;border-top:1px solid var(--kr-line)}
+html body a:focus-visible,html body button:focus-visible,html body input:focus-visible{outline:2px solid var(--kr-gold);outline-offset:2px}
+::selection{background:rgba(198,167,105,.85);color:#03191c}
+html{scrollbar-color:rgba(198,167,105,.35) transparent}
+@media (max-width:560px){html body{font-size:max(1em,16.5px)}}
+</style></head>
 <body>
 <main>
 
@@ -322,14 +352,14 @@ footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);color:v
 
 <script>
 const ART = {
- org:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ga" cx="50%" cy="58%" r="38%"><stop offset="0" stop-color="#e3d3a6" stop-opacity=".55"/><stop offset=".45" stop-color="#c6b386" stop-opacity=".14"/><stop offset="1" stop-color="#0b1416" stop-opacity="0"/></radialGradient><linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10292c"/><stop offset="1" stop-color="#070d0e"/></linearGradient></defs><rect width="400" height="500" fill="url(#gbg)"/><rect width="400" height="500" fill="url(#ga)"/><g stroke="#c6b386" stroke-opacity=".55" fill="none" stroke-width="1"><rect x="160" y="60" width="80" height="34" rx="4"/><path d="M200 94v36M70 130h260M70 130v34M160 130v34M240 130v34M330 130v34"/><rect x="34" y="164" width="72" height="30" rx="4"/><rect x="124" y="164" width="72" height="30" rx="4"/><rect x="294" y="164" width="72" height="30" rx="4"/><path d="M240 194v56"/></g><rect x="194" y="164" width="92" height="30" rx="4" fill="none" stroke="#e3d3a6" stroke-dasharray="4 4" stroke-width="1.3"/><rect x="150" y="250" width="180" height="70" rx="6" fill="#e3d3a6" fill-opacity=".12" stroke="#e3d3a6" stroke-width="1.4"/><text x="240" y="292" fill="#efe9dc" font-family="Amiri" font-size="22" text-anchor="middle">قسم التطوير</text><g fill="#c6b386" fill-opacity=".5" font-family="IBM Plex Sans Arabic" font-size="11" text-anchor="middle"><text x="200" y="82">الإدارة</text><text x="70" y="183">المالية</text><text x="160" y="183">التشغيل</text><text x="330" y="183">الموارد</text></g></svg>`,
- ledger:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe9dc"/><stop offset="1" stop-color="#d9d0bc"/></linearGradient></defs><rect width="400" height="500" fill="#0c1a1c"/><g transform="rotate(-6 200 250)"><rect x="40" y="40" width="320" height="400" fill="url(#lp)"/><g stroke="#8c7f62" stroke-opacity=".35"><path d="M40 92h320M40 132h320M40 172h320M40 212h320M40 252h320M40 292h320M40 332h320M40 372h320M270 40v400"/></g><rect x="40" y="212" width="320" height="40" fill="#c6b386" fill-opacity=".55"/><g font-family="IBM Plex Sans Arabic" font-size="13" fill="#3a3326" text-anchor="end"><text x="258" y="117">الرواتب</text><text x="258" y="157">التسويق</text><text x="258" y="197">التشغيل</text><text x="258" y="237" font-weight="600" fill="#1d1a12">تطوير الأعمال</text><text x="258" y="277">التقنية</text><text x="258" y="317">احتياطي</text></g><g font-family="Cormorant Garamond" font-size="15" fill="#3a3326"><text x="288" y="117">—</text><text x="288" y="157">—</text><text x="288" y="197">—</text><text x="284" y="237" font-weight="600">2027</text><text x="288" y="277">—</text></g><text x="200" y="74" font-family="Amiri" font-size="20" fill="#2c271c" text-anchor="middle">ميزانية 2027</text></g><path d="M300 470 L392 360" stroke="#1d1a12" stroke-width="7" stroke-linecap="round"/><path d="M300 470 L312 456" stroke="#c6b386" stroke-width="7" stroke-linecap="round"/></svg>`,
- seal:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="sl" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1a3337"/><stop offset="1" stop-color="#060b0c"/></radialGradient><radialGradient id="wx" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e3d3a6"/><stop offset=".6" stop-color="#a8935f"/><stop offset="1" stop-color="#6e5d36"/></radialGradient></defs><rect width="400" height="500" fill="url(#sl)"/><g transform="translate(200 210) rotate(-4)"><rect x="-140" y="-92" width="280" height="184" rx="3" fill="#efe9dc"/><path d="M-140 -92 L0 18 L140 -92" fill="#e4dccb" stroke="#cfc4ac"/><circle cx="0" cy="18" r="34" fill="url(#wx)"/><circle cx="0" cy="18" r="25" fill="none" stroke="#5d4f2d" stroke-opacity=".5"/><text x="0" y="29" font-family="Amiri" font-size="26" fill="#4a3f24" text-anchor="middle">كُن</text></g><text x="200" y="350" font-family="IBM Plex Sans Arabic" font-size="12" fill="#c6b386" fill-opacity=".8" text-anchor="middle" letter-spacing="2">شركتان كل شهر</text></svg>`,
- leak:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="lm" cx="55%" cy="30%" r="55%"><stop offset="0" stop-color="#e3d3a6" stop-opacity=".35"/><stop offset="1" stop-color="#0b1416" stop-opacity="0"/></radialGradient><linearGradient id="dr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d3a6"/><stop offset="1" stop-color="#c6b386" stop-opacity="0"/></linearGradient></defs><rect width="400" height="500" fill="#091112"/><rect width="400" height="500" fill="url(#lm)"/><g stroke="#8cc9bd" stroke-opacity=".22">${Array.from({length:9},(_,i)=>`<path d="M30 ${60+i*34}h340"/>`).join('')}${Array.from({length:6},(_,i)=>`<path d="M${30+i*68} 60v272"/>`).join('')}</g><g font-family="Cormorant Garamond" font-size="14" fill="#8cc9bd" fill-opacity=".55">${Array.from({length:8},(_,r)=>Array.from({length:5},(_,c)=>`<text x="${44+c*68}" y="${82+r*34}">${(((r+1)*(c+3)*7919)%90000+10000).toLocaleString('en')}</text>`).join('')).join('')}</g><rect x="166" y="162" width="68" height="34" fill="#e3d3a6" fill-opacity=".14" stroke="#e3d3a6"/><rect x="234" y="230" width="68" height="34" fill="#e3d3a6" fill-opacity=".14" stroke="#e3d3a6"/><rect x="98" y="264" width="68" height="34" fill="#e3d3a6" fill-opacity=".14" stroke="#e3d3a6"/><g fill="url(#dr)"><path d="M200 196 q-5 18 0 30 q5 -12 0 -30z"/><ellipse cx="200" cy="244" rx="3.5" ry="5"/><path d="M268 264 q-5 18 0 30 q5 -12 0 -30z"/><ellipse cx="268" cy="312" rx="3.5" ry="5"/><path d="M132 298 q-5 18 0 30 q5 -12 0 -30z"/><ellipse cx="132" cy="346" rx="3.5" ry="5"/></g></svg>`,
- sleep:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#0a1415"/><rect x="95" y="30" width="210" height="420" rx="30" fill="#0f1d20" stroke="#c6b386" stroke-opacity=".35"/>${Array.from({length:9},(_,i)=>{const lit=[2,5,7].includes(i);return `<g transform="translate(0 ${80+i*38})"><circle cx="275" cy="0" r="12" fill="${lit?'#c6b386':'#1d3236'}" fill-opacity="${lit?.9:1}"/><rect x="128" y="-7" width="${100-(i%3)*18}" height="6" rx="3" fill="#efe9dc" fill-opacity="${lit?.75:.16}"/><rect x="148" y="3" width="${70-(i%2)*14}" height="4" rx="2" fill="#efe9dc" fill-opacity="${lit?.35:.08}"/>${lit?'<circle cx="275" cy="0" r="20" fill="none" stroke="#e3d3a6" stroke-opacity=".35"/>':'<path d="M120 -4a6 6 0 1 0 6 8a5 5 0 1 1 -6 -8z" fill="#8cc9bd" fill-opacity=".45"/>'}</g>`}).join('')}</svg>`,
- film:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="lamp" cx="70%" cy="40%" r="55%"><stop offset="0" stop-color="#e3c98f" stop-opacity=".55"/><stop offset=".5" stop-color="#7a6434" stop-opacity=".18"/><stop offset="1" stop-color="#050909" stop-opacity="0"/></radialGradient></defs><rect width="400" height="500" fill="#050909"/><rect width="400" height="500" fill="url(#lamp)"/><path d="M310 150 l-26 46 h52z" fill="#2a2416" stroke="#c6b386" stroke-opacity=".5"/><path d="M310 196 v70 M290 266 h40" stroke="#c6b386" stroke-opacity=".45" stroke-width="2"/><ellipse cx="150" cy="210" rx="52" ry="62" fill="#0e1516"/><path d="M50 500 q20 -170 100 -190 q80 20 100 190z" fill="#0e1516"/><path d="M196 190 q10 30 2 60" stroke="#c6b386" stroke-opacity=".25" fill="none" stroke-width="3"/><rect x="0" y="380" width="400" height="120" fill="#000" fill-opacity=".2"/></svg>`,
- crescent:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="cg" cx="50%" cy="38%" r="50%"><stop offset="0" stop-color="#1b3a3e"/><stop offset="1" stop-color="#060c0d"/></radialGradient><linearGradient id="cl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c6b386" stop-opacity=".1"/><stop offset="1" stop-color="#e3d3a6"/></linearGradient></defs><rect width="400" height="500" fill="url(#cg)"/>${Array.from({length:28},(_,i)=>`<circle cx="${(i*137)%400}" cy="${(i*89)%300}" r="${i%4?0.8:1.4}" fill="#efe9dc" fill-opacity="${.2+(i%5)/10}"/>`).join('')}<path d="M60 330 C120 320 170 300 205 250 C240 200 250 150 236 100" stroke="url(#cl)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M236 100 C300 130 320 230 270 290 C230 335 150 345 60 330" stroke="#e3d3a6" stroke-opacity=".18" fill="none"/><g fill="#e3d3a6">${[[60,330],[120,322],[170,298],[205,250],[232,180],[236,100]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"/>`).join('')}</g><g stroke="#c6b386" stroke-opacity=".5" fill="none"><path d="M330 60 v26"/><path d="M318 86 h24 l-4 34 h-16z" fill="#c6b386" fill-opacity=".12"/></g></svg>`,
- door:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="dl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3d3a6" stop-opacity=".0"/><stop offset="1" stop-color="#e3d3a6" stop-opacity=".55"/></linearGradient></defs><rect width="400" height="500" fill="#081011"/><g stroke="#c6b386" stroke-opacity=".45" fill="none"><path d="M0 330 h400"/><path d="M30 330 v-60 h30 v60 M70 330 v-110 h22 v110 M100 330 v-80 h40 v80 M150 330 v-150 l14 -40 l14 40 v150 M196 330 v-95 h28 v95 M236 330 v-200 q14 -30 28 0 v200 M276 330 v-70 h34 v70 M318 330 v-120 h24 v120 M350 330 v-60 h30 v60"/></g><rect x="160" y="350" width="80" height="140" fill="#0f1d20" stroke="#c6b386" stroke-opacity=".7"/><path d="M240 350 L290 340 L290 500 L240 490z" fill="url(#dl)"/><path d="M160 490 L240 490 L330 500 L70 500z" fill="#e3d3a6" fill-opacity=".08"/></svg>`
+ org:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ga" cx="50%" cy="58%" r="38%"><stop offset="0" stop-color="#decdab" stop-opacity=".55"/><stop offset=".45" stop-color="#cdb37f" stop-opacity=".14"/><stop offset="1" stop-color="#041d20" stop-opacity="0"/></radialGradient><linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#041f22"/><stop offset="1" stop-color="#041c20"/></linearGradient></defs><rect width="400" height="500" fill="url(#gbg)"/><rect width="400" height="500" fill="url(#ga)"/><g stroke="#cdb37f" stroke-opacity=".55" fill="none" stroke-width="1"><rect x="160" y="60" width="80" height="34" rx="4"/><path d="M200 94v36M70 130h260M70 130v34M160 130v34M240 130v34M330 130v34"/><rect x="34" y="164" width="72" height="30" rx="4"/><rect x="124" y="164" width="72" height="30" rx="4"/><rect x="294" y="164" width="72" height="30" rx="4"/><path d="M240 194v56"/></g><rect x="194" y="164" width="92" height="30" rx="4" fill="none" stroke="#decdab" stroke-dasharray="4 4" stroke-width="1.3"/><rect x="150" y="250" width="180" height="70" rx="6" fill="#decdab" fill-opacity=".12" stroke="#decdab" stroke-width="1.4"/><text x="240" y="292" fill="#dbd8ca" font-family="Amiri" font-size="22" text-anchor="middle">قسم التطوير</text><g fill="#cdb37f" fill-opacity=".5" font-family="IBM Plex Sans Arabic" font-size="11" text-anchor="middle"><text x="200" y="82">الإدارة</text><text x="70" y="183">المالية</text><text x="160" y="183">التشغيل</text><text x="330" y="183">الموارد</text></g></svg>`,
+ ledger:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbd8ca"/><stop offset="1" stop-color="#c6ccc1"/></linearGradient></defs><rect width="400" height="500" fill="#041d21"/><g transform="rotate(-6 200 250)"><rect x="40" y="40" width="320" height="400" fill="url(#lp)"/><g stroke="#ab8843" stroke-opacity=".35"><path d="M40 92h320M40 132h320M40 172h320M40 212h320M40 252h320M40 292h320M40 332h320M40 372h320M270 40v400"/></g><rect x="40" y="212" width="320" height="40" fill="#cdb37f" fill-opacity=".55"/><g font-family="IBM Plex Sans Arabic" font-size="13" fill="#052226" text-anchor="end"><text x="258" y="117">الرواتب</text><text x="258" y="157">التسويق</text><text x="258" y="197">التشغيل</text><text x="258" y="237" font-weight="600" fill="#041e21">تطوير الأعمال</text><text x="258" y="277">التقنية</text><text x="258" y="317">احتياطي</text></g><g font-family="Cormorant Garamond" font-size="15" fill="#052226"><text x="288" y="117">—</text><text x="288" y="157">—</text><text x="288" y="197">—</text><text x="284" y="237" font-weight="600">2027</text><text x="288" y="277">—</text></g><text x="200" y="74" font-family="Amiri" font-size="20" fill="#041f23" text-anchor="middle">ميزانية 2027</text></g><path d="M300 470 L392 360" stroke="#041e21" stroke-width="7" stroke-linecap="round"/><path d="M300 470 L312 456" stroke="#cdb37f" stroke-width="7" stroke-linecap="round"/></svg>`,
+ seal:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="sl" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#052024"/><stop offset="1" stop-color="#041c1f"/></radialGradient><radialGradient id="wx" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#decdab"/><stop offset=".6" stop-color="#ba964d"/><stop offset="1" stop-color="#7d6431"/></radialGradient></defs><rect width="400" height="500" fill="url(#sl)"/><g transform="translate(200 210) rotate(-4)"><rect x="-140" y="-92" width="280" height="184" rx="3" fill="#dbd8ca"/><path d="M-140 -92 L0 18 L140 -92" fill="#d0d2c5" stroke="#bbc7bd"/><circle cx="0" cy="18" r="34" fill="url(#wx)"/><circle cx="0" cy="18" r="25" fill="none" stroke="#7d6431" stroke-opacity=".5"/><text x="0" y="29" font-family="Amiri" font-size="26" fill="#052327" text-anchor="middle">كُن</text></g><text x="200" y="350" font-family="IBM Plex Sans Arabic" font-size="12" fill="#cdb37f" fill-opacity=".8" text-anchor="middle" letter-spacing="2">شركتان كل شهر</text></svg>`,
+ leak:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="lm" cx="55%" cy="30%" r="55%"><stop offset="0" stop-color="#decdab" stop-opacity=".35"/><stop offset="1" stop-color="#041d20" stop-opacity="0"/></radialGradient><linearGradient id="dr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#decdab"/><stop offset="1" stop-color="#cdb37f" stop-opacity="0"/></linearGradient></defs><rect width="400" height="500" fill="#041c20"/><rect width="400" height="500" fill="url(#lm)"/><g stroke="#8ec7bc" stroke-opacity=".22">${Array.from({length:9},(_,i)=>`<path d="M30 ${60+i*34}h340"/>`).join('')}${Array.from({length:6},(_,i)=>`<path d="M${30+i*68} 60v272"/>`).join('')}</g><g font-family="Cormorant Garamond" font-size="14" fill="#8ec7bc" fill-opacity=".55">${Array.from({length:8},(_,r)=>Array.from({length:5},(_,c)=>`<text x="${44+c*68}" y="${82+r*34}">${(((r+1)*(c+3)*7919)%90000+10000).toLocaleString('en')}</text>`).join('')).join('')}</g><rect x="166" y="162" width="68" height="34" fill="#decdab" fill-opacity=".14" stroke="#decdab"/><rect x="234" y="230" width="68" height="34" fill="#decdab" fill-opacity=".14" stroke="#decdab"/><rect x="98" y="264" width="68" height="34" fill="#decdab" fill-opacity=".14" stroke="#decdab"/><g fill="url(#dr)"><path d="M200 196 q-5 18 0 30 q5 -12 0 -30z"/><ellipse cx="200" cy="244" rx="3.5" ry="5"/><path d="M268 264 q-5 18 0 30 q5 -12 0 -30z"/><ellipse cx="268" cy="312" rx="3.5" ry="5"/><path d="M132 298 q-5 18 0 30 q5 -12 0 -30z"/><ellipse cx="132" cy="346" rx="3.5" ry="5"/></g></svg>`,
+ sleep:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#041d20"/><rect x="95" y="30" width="210" height="420" rx="30" fill="#041e21" stroke="#cdb37f" stroke-opacity=".35"/>${Array.from({length:9},(_,i)=>{const lit=[2,5,7].includes(i);return `<g transform="translate(0 ${80+i*38})"><circle cx="275" cy="0" r="12" fill="${lit?'#cdb37f':'#052024'}" fill-opacity="${lit?.9:1}"/><rect x="128" y="-7" width="${100-(i%3)*18}" height="6" rx="3" fill="#dbd8ca" fill-opacity="${lit?.75:.16}"/><rect x="148" y="3" width="${70-(i%2)*14}" height="4" rx="2" fill="#dbd8ca" fill-opacity="${lit?.35:.08}"/>${lit?'<circle cx="275" cy="0" r="20" fill="none" stroke="#decdab" stroke-opacity=".35"/>':'<path d="M120 -4a6 6 0 1 0 6 8a5 5 0 1 1 -6 -8z" fill="#8ec7bc" fill-opacity=".45"/>'}</g>`}).join('')}</svg>`,
+ film:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="lamp" cx="70%" cy="40%" r="55%"><stop offset="0" stop-color="#d8c39a" stop-opacity=".55"/><stop offset=".5" stop-color="#7d6431" stop-opacity=".18"/><stop offset="1" stop-color="#041c1f" stop-opacity="0"/></radialGradient></defs><rect width="400" height="500" fill="#041c1f"/><rect width="400" height="500" fill="url(#lamp)"/><path d="M310 150 l-26 46 h52z" fill="#041f22" stroke="#cdb37f" stroke-opacity=".5"/><path d="M310 196 v70 M290 266 h40" stroke="#cdb37f" stroke-opacity=".45" stroke-width="2"/><ellipse cx="150" cy="210" rx="52" ry="62" fill="#041d20"/><path d="M50 500 q20 -170 100 -190 q80 20 100 190z" fill="#041d20"/><path d="M196 190 q10 30 2 60" stroke="#cdb37f" stroke-opacity=".25" fill="none" stroke-width="3"/><rect x="0" y="380" width="400" height="120" fill="#041b1f" fill-opacity=".2"/></svg>`,
+ crescent:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="cg" cx="50%" cy="38%" r="50%"><stop offset="0" stop-color="#052125"/><stop offset="1" stop-color="#041c1f"/></radialGradient><linearGradient id="cl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#cdb37f" stop-opacity=".1"/><stop offset="1" stop-color="#decdab"/></linearGradient></defs><rect width="400" height="500" fill="url(#cg)"/>${Array.from({length:28},(_,i)=>`<circle cx="${(i*137)%400}" cy="${(i*89)%300}" r="${i%4?0.8:1.4}" fill="#dbd8ca" fill-opacity="${.2+(i%5)/10}"/>`).join('')}<path d="M60 330 C120 320 170 300 205 250 C240 200 250 150 236 100" stroke="url(#cl)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M236 100 C300 130 320 230 270 290 C230 335 150 345 60 330" stroke="#decdab" stroke-opacity=".18" fill="none"/><g fill="#decdab">${[[60,330],[120,322],[170,298],[205,250],[232,180],[236,100]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"/>`).join('')}</g><g stroke="#cdb37f" stroke-opacity=".5" fill="none"><path d="M330 60 v26"/><path d="M318 86 h24 l-4 34 h-16z" fill="#cdb37f" fill-opacity=".12"/></g></svg>`,
+ door:`<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="dl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#decdab" stop-opacity=".0"/><stop offset="1" stop-color="#decdab" stop-opacity=".55"/></linearGradient></defs><rect width="400" height="500" fill="#041c20"/><g stroke="#cdb37f" stroke-opacity=".45" fill="none"><path d="M0 330 h400"/><path d="M30 330 v-60 h30 v60 M70 330 v-110 h22 v110 M100 330 v-80 h40 v80 M150 330 v-150 l14 -40 l14 40 v150 M196 330 v-95 h28 v95 M236 330 v-200 q14 -30 28 0 v200 M276 330 v-70 h34 v70 M318 330 v-120 h24 v120 M350 330 v-60 h30 v60"/></g><rect x="160" y="350" width="80" height="140" fill="#041e21" stroke="#cdb37f" stroke-opacity=".7"/><path d="M240 350 L290 340 L290 500 L240 490z" fill="url(#dl)"/><path d="M160 490 L240 490 L330 500 L70 500z" fill="#decdab" fill-opacity=".08"/></svg>`
 };
 
 const C = [
@@ -522,7 +552,7 @@ document.getElementById('rankBody').innerHTML = C.map(c=>`<tr><td class="num" st
 // concepts
 function adMock(c){
   const isFilm = c.art==='film';
-  const ov = isFilm ? `<div class="play"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M17 10 1 19V1z" fill="#efe9dc"/></svg></i></div><div class="sub"><span>${c.sub}</span></div>`
+  const ov = isFilm ? `<div class="play"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M17 10 1 19V1z" fill="#dbd8ca"/></svg></i></div><div class="sub"><span>${c.sub}</span></div>`
     : `<div class="ov"><div class="hl">${c.hl}</div><div class="sl">${c.sl}</div></div>`;
   return `<div class="phone"><div class="feed">
    <div class="fhead"><div class="av">كُن</div><div><b>KON Unlimited · كُن</b><small>${c.en===true?'Sponsored':'ممول'}</small></div></div>
