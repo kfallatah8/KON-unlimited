@@ -99,7 +99,7 @@ export const SCENES = {
     ar: `<g class="pop"><path class="a" d="M112 300 h76 l-8 120 h-60 Z"/><clipPath id="cg"><path d="M112 300 h76 l-8 120 h-60 Z"/></clipPath>
          <rect class="fillup" clip-path="url(#cg)" x="100" y="300" width="100" height="120"/></g>
          ${[0, 1, 2].map(i => `<path class="a dropf" style="--i:${i}" d="M${132 + i * 18} 240 c0 -10 7 -18 7 -18 s7 8 7 18 a7 7 0 0 1 -14 0 Z"/>`).join('')}
-         <g class="tag" style="--d:1.4s"><rect x="84" y="488" width="132" height="30" rx="15"/>${T(150, 508, 'وش يصنع ريالك', 'tl')}</g>`
+         <g class="tag" style="--d:1.4s"><rect x="84" y="488" width="132" height="30" rx="15"/>${T(150, 508, 'أثر تبرعك', 'tl')}</g>`
   },
   cards: {
     target: [40, 250, 220, 122],

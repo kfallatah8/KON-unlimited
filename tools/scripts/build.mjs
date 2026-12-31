@@ -27,3 +27,11 @@ if (fs.existsSync('src/studio.js')) await esbuild.build({ ...common, entryPoints
 if (fs.existsSync('src/home.js')) await esbuild.build({ ...common, entryPoints: { home: 'src/home.js' }, outdir: 'public' });
 if (fs.existsSync('src/solution.js')) await esbuild.build({ ...common, entryPoints: { s: 'src/solution.js' }, outdir: 'public/solution' });
 console.log('built');
+// revamp 2026-12-31: one flagship landing at / (src/landing.*); /solution redirects to it
+if (fs.existsSync('src/landing.js')) {
+  await esbuild.build({ ...common, entryPoints: { l: 'src/landing.js' }, outdir: 'public' });
+  const css = fs.readFileSync('src/scene.css', 'utf8') + '\n' + fs.readFileSync('src/landing.css', 'utf8');
+  fs.writeFileSync('public/landing.css', (await esbuild.transform(css, { loader: 'css', minify: true })).code);
+  fs.copyFileSync('src/landing.html', 'public/index.html');
+  console.log('landing built');
+}

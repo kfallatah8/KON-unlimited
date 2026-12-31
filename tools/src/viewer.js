@@ -1,4 +1,4 @@
-// «عِيان» public viewer: image tracking, face try-on, place in room
+// «عيان» public viewer: image tracking, face try-on, place in room
 import { icon, ACTION_ICON } from './icons.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -73,7 +73,7 @@ function brandRow() {
   const b = X.brand;
   return `<div class="brandRow">${b.logo ? `<img src="${esc(safeUrl(b.logo))}" alt="">` : '<span class="brandDot"></span>'}<span>${esc(b.name || '')}</span></div>`;
 }
-function credit() { return X.brand.whiteLabel ? '' : `<a class="credit" href="/" target="_blank" rel="noopener">صُنعت على منصة كُن</a>`; }
+function credit() { return X.brand.whiteLabel ? '' : `<a class="credit" href="/" target="_blank" rel="noopener">صنعت على منصة كُن</a>`; }
 
 function actionHref(a) {
   const v = (a.value || '').trim(); const digits = v.replace(/[^\d]/g, '');
@@ -142,15 +142,15 @@ function intro() {
     : X.type === 'face' && X.layers?.find(l => l.kind === 'image' && l.src)
     ? `<div class="faceArt"><img src="${esc(safeUrl(X.layers.find(l => l.kind === 'image' && l.src).src))}" alt=""></div>`
     : `<div class="mark">${X.brand.logo ? `<img src="${esc(safeUrl(X.brand.logo))}" alt="">` : icon('face', 40)}</div>`;
-  const verb = X.type === 'face' ? 'جرّبها على وجهك' : 'ابدأ التجربة';
-  const lede = X.intro || (X.type === 'face' ? 'شغّل الكاميرا الأمامية وشاهد القطعة عليك مباشرة' : 'وجّه الكاميرا نحو الصورة وشاهدها تتحرك أمامك');
+  const verb = X.type === 'face' ? 'جربها على وجهك' : 'ابدأ التجربة';
+  const lede = X.intro || (X.type === 'face' ? 'شغل الكاميرا الأمامية وشاهد القطعة عليك مباشرة' : 'وجه الكاميرا نحو الصورة وشاهدها تتحرك أمامك');
   const el = h(`<div id="intro" class="layer"><div class="introArt">${art}</div><div class="sheet">${brandRow()}<h1>${esc(X.title)}</h1><p class="lede">${esc(lede)}</p>
     <button class="cta" id="go">${icon(X.type === 'face' ? 'face' : 'camera', 22)}<span>${verb}</span></button>
     <p class="fine">${icon('eye', 14)}<span>الكاميرا تعمل داخل جهازك ولا نحفظ أي صورة</span></p>${credit()}</div></div>`);
   document.body.append(el);
   if (!MOBILE && X.type === 'image') {
     // desktop: offer phone handoff but still allow webcam
-    const q = h(`<div class="qrBox"><img alt=""><p><b>أفضل تجربة على الجوال</b>امسح الرمز بكاميرا جوالك ثم وجّهه نحو الصورة</p></div>`);
+    const q = h(`<div class="qrBox"><img alt=""><p><b>أفضل تجربة على الجوال</b>امسح الرمز بكاميرا جوالك ثم وجهه نحو الصورة</p></div>`);
     import('./qr.js').then(m => { q.querySelector('img').src = m.qrDataUrl(location.href.split('?')[0] + '?s=desk'); });
     el.querySelector('.sheet').insertBefore(q, el.querySelector('#go'));
   }
@@ -167,7 +167,7 @@ function intro() {
     window.__ayanCam = cam;
     mod?.unlock(); // must run inside the tap so video sound is allowed on iPhone
     T.mark('start'); T.send();
-    const btn = $('#go'); btn.disabled = true; btn.querySelector('span').textContent = 'نجهّز الكاميرا';
+    const btn = $('#go'); btn.disabled = true; btn.querySelector('span').textContent = 'نجهز الكاميرا';
     try {
       const m = await engine; const ready = await prep;
       await m.run(X, { stage, ready, T, ui: buildHud(), onIntroDone: () => { el.classList.add('out'); setTimeout(() => el.remove(), 500); } });
@@ -182,7 +182,7 @@ function intro() {
 function cameraHelp(e) {
   const denied = /NotAllowed|Permission|denied/i.test(String(e?.name || e?.message || e));
   T.mark(denied ? 'cam_denied' : 'cam_error'); T.send();
-  const how = IOS ? 'افتح الإعدادات ثم سفاري ثم الكاميرا واختر سماح ثم ارجع وحدّث الصفحة' : 'اضغط على رمز القفل بجانب الرابط واسمح بالكاميرا ثم حدّث الصفحة';
+  const how = IOS ? 'افتح الإعدادات ثم سفاري ثم الكاميرا واختر سماح ثم ارجع وحدث الصفحة' : 'اضغط على رمز القفل بجانب الرابط واسمح بالكاميرا ثم حدث الصفحة';
   const p = h(`<div class="panel"><div class="box"><h2>${denied ? 'نحتاج إذن الكاميرا' : 'تعذر تشغيل الكاميرا'}</h2><p>${denied ? how : 'افتح الرابط في سفاري أو كروم مباشرة وليس داخل تطبيق آخر ثم حاول مرة أخرى'}</p><button class="cta" onclick="location.reload()">حاول مرة أخرى</button></div></div>`);
   document.body.append(p);
 }
@@ -192,7 +192,7 @@ function buildHud() {
   const hud = h(`<div id="hud" class="layer">
     <div class="top"><div class="chip">${X.brand.logo ? `<img src="${esc(safeUrl(X.brand.logo))}" alt="">` : '<span class="brandDot"></span>'}<span>${esc(X.brand.name || X.title)}</span></div>
       <div class="tools">${X.layers?.some(l => l.kind === 'video') ? `<button class="iconBtn" id="snd" aria-label="الصوت">${icon('soundOff', 20)}</button>` : ''}${X.settings?.capture !== false ? `<button class="iconBtn" id="cap" aria-label="صورة">${icon('camera', 20)}</button>` : ''}</div></div>
-    <div class="mid"><div class="reticle scan">${X.type === 'image' && X.target?.img ? `<img src="${esc(safeUrl(X.target.img))}" alt="">` : ''}<i></i><i></i><i></i><i></i><span class="hint">${esc(X.hint || (X.type === 'face' ? 'انظر إلى الكاميرا' : 'وجّه الكاميرا نحو الصورة'))}</span></div></div>
+    <div class="mid"><div class="reticle scan">${X.type === 'image' && X.target?.img ? `<img src="${esc(safeUrl(X.target.img))}" alt="">` : ''}<i></i><i></i><i></i><i></i><span class="hint">${esc(X.hint || (X.type === 'face' ? 'انظر إلى الكاميرا' : 'وجه الكاميرا نحو الصورة'))}</span></div></div>
     <div class="bottom"><div class="dock" id="acts"></div>${credit()}</div></div>`);
   if (X.type === 'face') hud.querySelector('.reticle').style.setProperty('--ar', 0.78);
   document.body.append(hud);
@@ -230,7 +230,7 @@ async function place() {
     <div class="bottom">
       ${variants.length ? `<div class="variants">${variants.map((v, i) => `<button data-v="${i}" class="${i === 0 ? 'on' : ''}">${esc(v.name)}</button>`).join('')}</div>` : ''}
       <button class="arBtn" id="ar">${icon('ar', 22)}<span>شاهدها في مكانك</span></button>
-      ${P.note ? `<p class="note">${esc(P.note)}</p>` : `<p class="note">${P.scale === 'auto' ? 'حرّك الجوال ببطء حتى يظهر المجسم' : 'بالحجم الحقيقي في مساحتك'}</p>`}
+      ${P.note ? `<p class="note">${esc(P.note)}</p>` : `<p class="note">${P.scale === 'auto' ? 'حرك الجوال ببطء حتى يظهر المجسم' : 'بالحجم الحقيقي في مساحتك'}</p>`}
       <div class="dock on" id="acts"></div>${credit()}</div></div>`);
   document.body.append(ui);
   renderDock(ui.querySelector('#acts'));

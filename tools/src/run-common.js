@@ -111,7 +111,7 @@ export function ensureCameraPlaying(video, T) {
     const b = document.createElement('button');
     b.textContent = 'اضغط هنا لتشغيل الكاميرا';
     b.style.cssText = 'position:fixed;inset:0;z-index:60;background:rgba(1,13,15,.72);color:#F3EEE4;font:500 18px "Readex Pro",sans-serif;border:0';
-    b.onclick = () => { video.muted = true; video.play().then(() => { b.remove(); T?.mark?.('cam_live'); }).catch(e => { T?.fail?.('cam_tap', e); b.textContent = 'تعذر تشغيل الكاميرا أغلق وضع توفير الطاقة ثم حدّث الصفحة'; }); };
+    b.onclick = () => { video.muted = true; video.play().then(() => { b.remove(); T?.mark?.('cam_live'); }).catch(e => { T?.fail?.('cam_tap', e); b.textContent = 'تعذر تشغيل الكاميرا أغلق وضع توفير الطاقة ثم حدث الصفحة'; }); };
     document.body.append(b);
   }, 1800);
 }

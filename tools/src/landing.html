@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عيان من كُن · الواقع المعزز بالعربي</title>
+<meta name="description" content="يوجه عميلك كاميرا جواله نحو بطاقتك أو قائمتك أو منتجك فيرى الفيديو والمجسم فوقها ثم يتواصل معك بضغطة واحدة بلا تطبيق">
+<meta name="theme-color" content="#04262a">
+<meta property="og:title" content="عيان من كُن · ليس الخبر كالعيان">
+<meta property="og:description" content="تجربة واقع معزز تفتح من كاميرا الجوال بلا تطبيق">
+<meta property="og:image" content="/demo/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+
+<header class="bar" id="hd">
+  <a class="lock" href="#top" aria-label="عيان من كُن"><b>عيان</b><span>من كُن</span></a>
+  <nav class="menu" aria-label="أقسام الصفحة">
+    <a href="#try">التجارب</a><a href="#sectors">القطاعات</a><a href="#numbers">النتائج</a><a href="#faq-s">الأسئلة</a>
+    <a class="pill" href="#start">اطلب تجربتك</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1 opening: the printed card and what the camera adds to it -->
+<section class="hero">
+  <div class="hero-t">
+    <p class="kick">الواقع المعزز من كُن</p>
+    <h1>ليس الخبر<span>كالعيان</span></h1>
+    <p class="lede">يوجه عميلك كاميرا جواله نحو بطاقتك أو قائمتك أو منتجك فيرى الفيديو والمجسم فوقها مباشرة ثم يتواصل معك بضغطة واحدة بلا أي تطبيق</p>
+    <div class="acts">
+      <a class="btn" href="#try">جرب التجربة الآن</a>
+      <a class="ghost" href="#journey">كيف تعمل</a>
+    </div>
+    <p class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 4 7v5c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V7l-8-4Z"/></svg>الكاميرا تعمل داخل جوال العميل ولا تحفظ أي صورة</p>
+  </div>
+
+  <div class="stage" id="stage" aria-label="مثال حي لبطاقة كُن تحت كاميرا الجوال">
+    <div class="handset">
+      <div class="lens">
+        <div class="desk"></div>
+        <div class="plane" id="plane">
+          <img class="card" src="/demo/card.jpg" alt="بطاقة أعمال كُن" width="1620" height="900">
+          <div class="screen"><video src="/demo/card.mp4" poster="/demo/card.jpg" muted playsinline loop preload="none"></video></div>
+        </div>
+        <div class="ret" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="status" aria-hidden="true"><span class="dot"></span><span id="stx">ابحث عن البطاقة</span></div>
+        <div class="dock" aria-hidden="true"><span>احفظ الرقم</span><span class="wa">واتساب</span></div>
+      </div>
+    </div>
+    <p class="cap">البطاقة المطبوعة كما هي <b>وفوقها ما تضيفه كاميرا الجوال</b></p>
+  </div>
+</section>
+
+<!-- 2 plain definition -->
+<section class="sec def-s">
+  <p class="def rv">الواقع المعزز يعني <b>محتوى رقميا يظهر فوق العالم الحقيقي</b> من كاميرا الجوال <span>فيديو فوق بطاقة أو قطعة أثاث في مجلسك أو نظارة على وجهك</span> وعندنا يعمل من رابط أو رمز بلا أي تطبيق</p>
+</section>
+
+<!-- 3 live demos in one stage -->
+<section class="sec" id="try">
+  <h2 class="rv">ثلاث طرق يرى بها عميلك <span>ما تريد أن يراه</span></h2>
+  <div class="ways">
+    <div class="wstage rv" id="wstage" data-k="image">
+      <div class="wv wv-image"><div class="flat"><img src="/demo/card.jpg" alt="بطاقة كُن" loading="lazy"><video data-auto src="/demo/card.mp4" muted playsinline loop preload="none"></video></div></div>
+      <div class="wv wv-place"><div id="mvMain" data-mv="majlis-chair"></div>
+        <div id="mvPick" role="group" aria-label="اختر القطعة">
+          <button class="on" data-k="majlis-chair" aria-pressed="true"><img src="/demo/chair.webp" alt="" loading="lazy"><span>كرسي المجلس</span></button>
+          <button data-k="carrot-cake" aria-pressed="false"><img src="/demo/cake.webp" alt="" loading="lazy"><span>كيكة الجزر</span></button>
+          <button data-k="ramadan-lantern" aria-pressed="false"><img src="/demo/lantern.webp" alt="" loading="lazy"><span>فانوس رمضان</span></button>
+        </div>
+      </div>
+      <div class="wv wv-face"><div class="face"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M100 18c-44 0-70 34-70 84 0 52 30 110 70 120 40-10 70-68 70-120 0-50-26-84-70-84Z"/><path d="M62 150c12 10 64 10 76 0M86 186c8 5 20 5 28 0"/><path d="M100 104v34"/></svg><img src="/demo/glasses.png" alt="نظارة بإطار ذهبي" loading="lazy"></div></div>
+      <p class="hint" id="whint">فيديو يعمل فوق البطاقة المطبوعة</p>
+    </div>
+    <div class="wlist" role="tablist" aria-label="طرق الواقع المعزز">
+      <button role="tab" class="on" aria-selected="true" data-w="image" data-hint="فيديو يعمل فوق البطاقة المطبوعة">
+        <b>المطبوع يتكلم</b>
+        <span>بطاقة أو قائمة أو ملصق أو عبوة يوجه العميل الكاميرا نحوها فيظهر فوقها فيديو أو مجسم وأزرار تواصل وطلب</span>
+      </button>
+      <button role="tab" aria-selected="false" data-w="place" data-hint="أدر القطعة بإصبعك ثم ضعها في مكانك">
+        <b>بمقاسه الحقيقي في مكانك</b>
+        <span>كرسي أو طبق أو فانوس يظهر على أرض العميل أو طاولته بحجمه الصحيح فيدور حوله ويقرر وهو مطمئن</span>
+      </button>
+      <button role="tab" aria-selected="false" data-w="face" data-hint="تتبع ملامح الوجه من الكاميرا الأمامية">
+        <b>يجربها على نفسه</b>
+        <span>نظارة أو لون أو إطار حملة يتبع ملامح الوجه ويلتقط العميل صورته ويرسلها لمن يستشيره</span>
+      </button>
+      <a class="btn" id="wgo" data-demo="kon-card" href="/x/kon-card?s=page">افتح البطاقة الحية</a>
+      <p class="small">على الكمبيوتر يظهر رمز تمسحه بجوالك وتكمل التجربة عليه</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 the customer's three touches -->
+<section class="sec" id="journey">
+  <h2 class="rv">ثلاث لمسات <span>ولا شيء يحمل على جواله</span></h2>
+  <ol class="path rv">
+    <li><b>يمسح الرمز</b><span>من بطاقتك أو قائمتك أو إعلانك أو رابط في رسالة</span></li>
+    <li><b>يوجه الكاميرا</b><span>نحو المطبوع أو الأرض أو وجهه فيظهر المحتوى في مكانه</span></li>
+    <li><b>يتواصل ويطلب</b><span>واتساب أو اتصال أو حجز أو حفظ رقمك بضغطة من داخل التجربة</span></li>
+  </ol>
+</section>
+
+<!-- 5 what changes in the business -->
+<section class="sec">
+  <h2 class="rv">لا يحتاج عميلك أن يتخيل <span>فيقرر أسرع</span></h2>
+  <p class="lede rv" style="margin-top:-18px;margin-bottom:54px">التردد أغلى ما في البيع والواقع المعزز يزيل سببه من مكانه الحجم والشكل والإحساس</p>
+  <div class="ledger">
+    <div class="rv"><h3>تردد أقل</h3><p>يرى المقاس والشكل في مكانه بدل أن يسأل وينتظر ويؤجل</p></div>
+    <div class="rv"><h3>إرجاع أقل</h3><p>من جرب قبل أن يشتري يستلم ما توقعه</p></div>
+    <div class="rv"><h3>مطبوع لا يرمى</h3><p>تصبح للبطاقة والعبوة والقائمة سبب يعود إليه العميل</p></div>
+    <div class="rv"><h3>كل مسح رقم تعرفه</h3><p>كم شخصا فتح ومن أي مدينة وكم بقي وعلى أي زر ضغط</p></div>
+    <div class="rv"><h3>تنتشر وحدها</h3><p>التجربة التي تستحق التصوير يصورها الناس ويرسلونها</p></div>
+    <div class="rv"><h3>حضور يسبق المنافس</h3><p>أول اسم في قطاعه يقدم التجربة هو الاسم الذي يحفظ</p></div>
+  </div>
+</section>
+
+<!-- 6 sectors -->
+<section class="sec" id="sectors">
+  <h2 class="rv">اختر قطاعك <span>وانظر ماذا يرى عميلك</span></h2>
+  <div class="sgrid">
+    <div id="secList" role="tablist" aria-label="القطاعات"></div>
+    <div class="sphone">
+      <div class="phone"><div class="scr" id="secScreen"></div><div class="chipui"><span id="secChip"></span></div><div class="camtop"><span><i></i>الكاميرا</span><span>كُن</span></div></div>
+      <p class="swipe">اسحب على الشاشة للقطاع التالي</p>
+    </div>
+    <div id="secBody" aria-live="polite"></div>
+  </div>
+  <p class="small rv" style="margin-top:34px">أمثلة توضيحية لأفكار نبنيها ونفصل كل فكرة على منتجك وهويتك وجمهورك</p>
+</section>
+
+<!-- 7 the numbers the owner sees -->
+<section class="sec" id="numbers">
+  <div class="split">
+    <div>
+      <h2 class="rv">تعرف ما الذي نجح <span>من أول أسبوع</span></h2>
+      <p class="lede rv">لكل رابط لوحة تعرض من فتح التجربة ومن وجد الصورة وكم بقي وأي زر ضغط ومن أي مدينة ومن أي مصدر جاء البوستر أو البطاقة أو الإعلان</p>
+      <p class="lede rv">وبيانات من يترك رقمه محفوظة ومشفرة ويمكنك تنزيلها متى شئت</p>
+    </div>
+    <figure class="board rv" aria-label="مثال توضيحي للوحة النتائج">
+      <figcaption>مثال توضيحي · بطاقة المعرض · آخر سبعة أيام</figcaption>
+      <dl class="kpis">
+        <div><dt>فتح التجربة</dt><dd data-n="1284">1284</dd></div>
+        <div><dt>وجد البطاقة</dt><dd data-n="1031">1031</dd></div>
+        <div><dt>متوسط البقاء</dt><dd><span data-n="38">38</span> ثانية</dd></div>
+        <div><dt>ضغط واتساب</dt><dd data-n="167">167</dd></div>
+      </dl>
+      <div class="bars" role="img" aria-label="المشاهدات حسب المدينة">
+        <p>حسب المدينة</p>
+        <div><span>جدة</span><i style="--w:100%"></i><b>612</b></div>
+        <div><span>الرياض</span><i style="--w:58%"></i><b>355</b></div>
+        <div><span>مكة المكرمة</span><i style="--w:27%"></i><b>164</b></div>
+        <div><span>الدمام</span><i style="--w:19%"></i><b>118</b></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 8 seasons -->
+<section class="sec" id="seasons-s">
+  <h2 class="rv">أقوى وقت للتجربة <span>حين يبحث الناس عن الجديد</span></h2>
+  <p class="lede rv" style="margin-top:-18px;margin-bottom:40px">تجربة واحدة تتجدد كل موسم بمحتوى جديد على نفس الرمز المطبوع</p>
+  <ul id="seasons"></ul>
+</section>
+
+<!-- 9 difference -->
+<section class="sec">
+  <h2 class="rv">ما تجده هنا <span>ولا تجده في المنصات العالمية المعتادة</span></h2>
+  <div class="cmp rv" role="table" aria-label="مقارنة">
+    <div class="hd" role="row"><span role="columnheader"></span><span role="columnheader">عيان من كُن</span><span role="columnheader">المنصات المعتادة</span></div>
+    <div role="row"><span role="rowheader">اللغة</span><span role="cell">عربية كاملة للعميل ولفريقك</span><span role="cell">إنجليزية غالبا</span></div>
+    <div role="row"><span role="rowheader">بعد المشاهدة</span><span role="cell">واتساب وحجز وحفظ رقم ونموذج يصلك فورا</span><span role="cell">روابط عامة</span></div>
+    <div role="row"><span role="rowheader">الهوية</span><span role="cell">باسمك ورابطك من البداية</span><span role="cell">اسم المنصة يظهر إلا في الباقات العليا</span></div>
+    <div role="row"><span role="rowheader">المشاهدات</span><span role="cell">لا تتوقف حملتك عند سقف</span><span role="cell">سقف سنوي للمشاهدات</span></div>
+    <div role="row"><span role="rowheader">من يساعدك</span><span role="cell">فريق كُن يبني معك الفكرة والتجربة الأولى</span><span role="cell">مقالات مساعدة</span></div>
+  </div>
+</section>
+
+<!-- 10 what you receive -->
+<section class="sec" id="get">
+  <h2 class="rv">من الفكرة <span>إلى أول عميل يمسح</span></h2>
+  <div class="ledger">
+    <div class="rv"><h3>الفكرة والسيناريو</h3><p>أين تظهر التجربة وماذا يرى العميل وعلى ماذا يضغط</p></div>
+    <div class="rv"><h3>المحتوى</h3><p>فيديو قصير أو مجسم ثلاثي الأبعاد من صور منتجك أو ملفاته</p></div>
+    <div class="rv"><h3>الرابط والرمز</h3><p>رابط ثابت ورمز جاهز للطباعة بأحجام مختلفة</p></div>
+    <div class="rv"><h3>تصميم المطبوعات</h3><p>البطاقة أو الملصق أو العبوة مصممة لتمسح بسهولة</p></div>
+    <div class="rv"><h3>لوحة القياس</h3><p>تعرف أي مطبوع يعمل وأي واحد يحتاج تعديلا</p></div>
+    <div class="rv"><h3>التحديث في كل موسم</h3><p>محتوى جديد على نفس الرمز بلا إعادة طباعة</p></div>
+  </div>
+</section>
+
+<!-- 11 questions -->
+<section class="sec" id="faq-s">
+  <h2 class="rv">أسئلة قبل أن تسأل</h2>
+  <div id="faq" class="rv">
+    <details><summary>هل يحتاج العميل إلى تنزيل تطبيق</summary><p>لا تفتح التجربة من رابط أو رمز في المتصفح مباشرة على آيفون وأندرويد</p></details>
+    <details><summary>ماذا أجهز من جهتي</summary><p>صور منتجك أو ملفاته إن وجدت وفيديو إن كان لديك وإن لم يكن لديك شيء نجهز المحتوى معك من البداية</p></details>
+    <details><summary>هل أستطيع تعديل التجربة بعد الطباعة</summary><p>نعم الرمز المطبوع ثابت والمحتوى خلفه تغيره متى شئت بلا إعادة طباعة</p></details>
+    <details><summary>هل تعمل على كل الجوالات</summary><p>تعمل على أغلب الجوالات الحديثة ووضع في مكانك يستخدم عارض الواقع المعزز الأصلي في آيفون وأندرويد والجهاز الذي لا يدعمه يعرض المجسم ثلاثي الأبعاد بدل الكاميرا</p></details>
+    <details><summary>أين تذهب صور الكاميرا</summary><p>لا تذهب إلى أي مكان الكاميرا تعمل داخل جوال العميل ولا نرفع أو نحفظ أي صورة وما نحفظه أرقام الاستخدام فقط</p></details>
+    <details><summary>كم تستغرق التجربة الأولى</summary><p>يعتمد ذلك على المحتوى فالبطاقة أسرع من مجسم منتج معقد ونحدد الموعد معك في أول جلسة بعد أن نرى المواد</p></details>
+    <details><summary>هل تعملون مع وكالتي أو فريقي</summary><p>بالتأكيد نسلم فريقك الاستوديو ليكمل عليه أو نعمل معهم على الفكرة والمحتوى</p></details>
+  </div>
+</section>
+
+<!-- 12 close -->
+<section class="sec end" id="start">
+  <h2 class="rv">أرنا منتجك <span>ونعود إليك بتجربة تراها على جوالك</span></h2>
+  <p class="lede rv">أرسل صورة بطاقتك أو قائمتك أو منتجك ونقترح عليك أنسب تجربة لعملائك</p>
+  <div class="acts rv">
+    <a class="btn" href="https://wa.me/966562399592?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%88%D8%A7%D9%82%D8%B9%20%D9%85%D8%B9%D8%B2%D8%B2%20%D8%B9%D9%84%D9%89%20%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener">تحدث معنا على واتساب</a>
+    <a class="ghost" href="/studio">دخول الاستوديو</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span><b>عيان</b> منصة من كُن</span>
+  <a href="https://kon-unlimited.com" target="_blank" rel="noopener">kon-unlimited.com</a>
+</footer>
+
+<div id="md" role="dialog" aria-modal="true" aria-label="افتح التجربة من جوالك"><div class="box">
+  <button id="mx" aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="qr"><img id="mq" alt="رمز التجربة"></div>
+  <div>
+    <h3 id="mt">افتحها من جوالك</h3>
+    <p id="mp"></p>
+    <img id="mi" src="/demo/card.jpg" alt="البطاقة" style="display:none">
+    <a id="mo" href="#" target="_blank" rel="noopener">أو افتح الرابط على هذا الجهاز</a>
+  </div>
+</div></div>
+
+<script type="module" src="/l.js"></script>
+</body>
+</html>
