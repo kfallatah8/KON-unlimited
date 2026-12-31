@@ -5,229 +5,105 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>كُن للشركات والصناديق الاستثمارية</title>
-<meta name="description" content="نحمي رأس المال أولاً ثم ننميه">
+<meta name="description" content="نحمي رأس المال أولا ثم ننميه">
 <meta name="theme-color" content="#03191c">
+<meta name="kon-royal" content="v2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#041c1f;--ink2:#041f22;--line:#07292e;--ivory:#e6e0d0;--mute:#8ba49c;--brass:#c3a465}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--ivory);font:400 16px/1.9 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.w{max-width:920px;margin:0 auto;padding:0 22px}
-.k{color:var(--brass);font-size:13px;font-weight:500;letter-spacing:.04em}
-h1{font:700 clamp(34px,8.5vw,62px)/1.25 Amiri,serif;margin:10px 0 14px}
-h2{font:700 clamp(26px,5.5vw,36px)/1.35 Amiri,serif;margin:6px 0 10px}
-h3{font:700 24px/1.4 Amiri,serif;margin-bottom:6px}
-p{color:#cfd1c4}
-.lead{font-size:18px;color:#dbd8ca;max-width:640px}
-header{padding:70px 0 54px;border-bottom:1px solid var(--line)}
-.promise{display:inline-block;margin-top:22px;border:1px solid var(--brass);color:var(--brass);padding:6px 14px;font-size:15px}
-.cta{display:inline-block;margin-top:26px;background:var(--brass);color:var(--ink);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:2px;border:0;font-family:inherit;font-size:16px;cursor:pointer}
-.ghost{background:none;color:var(--brass);border:1px solid var(--brass);margin-inline-start:8px}
-section{padding:56px 0;border-bottom:1px solid var(--line)}
-.trio{display:grid;gap:12px;margin-top:22px}
-@media(min-width:760px){.trio{grid-template-columns:repeat(3,1fr)}}
-.svc{border:1px solid var(--line);background:var(--ink2);padding:22px 20px;display:flex;flex-direction:column}
-.num{font:700 46px/1 Amiri,serif;color:var(--brass);opacity:.85}
-.svc .tag{font-size:13px;color:var(--mute);margin:4px 0 12px}
-.svc dl{margin-top:8px}
-.svc dt{font-size:12px;color:var(--brass);margin-top:12px;font-weight:500}
-.svc dd{font-size:14.5px;color:#cfd1c4}
-ul.l{list-style:none}
-ul.l li{position:relative;padding-inline-start:16px;margin:5px 0;font-size:14.5px;color:#cfd1c4}
-ul.l li::before{content:"";position:absolute;inset-inline-start:0;top:.85em;width:6px;height:1px;background:var(--brass)}
-.shields{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
-.sh{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
-.sh b{font:700 22px Amiri,serif;color:var(--brass)}
-.sh strong{display:block;font-weight:600}
-.sh span{font-size:14px;color:var(--mute)}
-.steps{display:grid;gap:10px;margin-top:18px;counter-reset:s}
-@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
-.st{border-top:2px solid var(--brass);padding-top:12px}
-.st small{color:var(--brass);font-size:12px}
-.st strong{display:block;margin:2px 0}
-.st span{font-size:14px;color:var(--mute)}
-.models{display:grid;gap:10px;margin-top:18px}
-@media(min-width:760px){.models{grid-template-columns:repeat(3,1fr)}}
-.m{border:1px solid var(--line);padding:18px}
-.m strong{font:700 21px Amiri,serif;display:block;margin-bottom:4px}
-.m span{font-size:14px;color:var(--mute)}
-.case{border-inline-start:2px solid var(--brass);padding:4px 16px;margin-top:20px}
-.case small{color:var(--brass);font-size:12px}
-.never{display:grid;gap:8px;margin-top:16px}
-@media(min-width:760px){.never{grid-template-columns:1fr 1fr}}
-.never div{border:1px solid var(--line);padding:12px 14px;font-size:14.5px}
-.never div::before{content:"لا ";color:var(--brass);font-weight:600}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pick label{border:1px solid var(--line);padding:9px 14px;cursor:pointer;font-size:14.5px;user-select:none}
-.pick input{display:none}
-.pick input:checked+span{color:var(--brass)}
-.pick label:has(input:checked){border-color:var(--brass)}
-.fld{display:grid;gap:8px;margin-top:14px;max-width:520px}
-.fld input{background:var(--ink2);border:1px solid var(--line);color:var(--ivory);padding:11px 12px;font:15px "IBM Plex Sans Arabic";border-radius:2px}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
-footer{padding:36px 0 90px;color:var(--mute);font-size:13px}
-.dock{position:fixed;bottom:14px;inset-inline:14px;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .3s}
-.dock.on{opacity:1}
-.dock a{pointer-events:auto;background:var(--brass);color:var(--ink);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:2px;box-shadow:0 6px 24px rgba(4,27,31,0.533)}
-@media print{.dock,.cta,.pick,.fld,#go{display:none!important}section{padding:30px 0;break-inside:avoid}}
-</style>
-<meta name="kon-royal" content="v1"><style id="kon-royal">/* KON Royal layer v1 (2026-12-31): one look for every KON page.
-   Fonts and palette from the live kon-unlimited.com royal teal theme. */
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
-:root{color-scheme:dark;--kr-bg:#03191c;--kr-deep:#021417;--kr-ink:#f2ecdd;--kr-dim:#b9c6bc;--kr-faint:#7d968e;--kr-teal:#74baad;--kr-gold:#c6a769;--kr-gold-hi:#e6d09c;--kr-line:rgba(242,236,221,.12)}
-html{background:var(--kr-bg);-webkit-text-size-adjust:100%}
-html body{
-  background-color:var(--kr-bg);
-  background-image:
-    radial-gradient(80rem 56rem at 86% -18%,rgba(14,122,112,.26),transparent 64%),
-    radial-gradient(60rem 50rem at -14% 38%,rgba(8,78,76,.30),transparent 62%),
-    radial-gradient(50rem 40rem at 50% 118%,rgba(198,167,105,.06),transparent 60%)!important;
-  background-attachment:fixed;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
-  font-feature-settings:"kern" 1;
-}
-html body,html body :is(p,li,dd,dt,td,th,a,span,div,label,input,select,textarea,button,small,strong,em,b,blockquote,figcaption,summary,caption,legend,option):not([class*="icon"]):not([class*="material"]):not(code):not(pre):not(kbd){
-  font-family:"IBM Plex Sans Arabic","Instrument Serif",system-ui,-apple-system,sans-serif!important}
-html body :is(h1,h2):not([class*="icon"]){
-  font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;text-wrap:balance}
-html body :is(h3,h4,h5){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.55!important}
-html body :is(p,li,dd,blockquote){line-height:1.9}
-html body :is(p,li,dd,td,blockquote,summary){font-size:max(1em,15px)}
-html body :is(small,figcaption,.small,.muted,.mute,.note,.hint,.meta,.sub,.tag,.chip,.pill){font-size:max(.86em,13.5px)}
-html body :is(table){border-collapse:collapse}
-html body :is(th){color:var(--kr-gold)}
-html body hr{border:0;border-top:1px solid var(--kr-line)}
-html body a:focus-visible,html body button:focus-visible,html body input:focus-visible{outline:2px solid var(--kr-gold);outline-offset:2px}
-::selection{background:rgba(198,167,105,.85);color:#03191c}
-html{scrollbar-color:rgba(198,167,105,.35) transparent}
-@media (max-width:560px){html body{font-size:max(1em,16.5px)}}
-</style></head>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ed.css">
+</head>
 <body>
-
-<header><div class="w">
-  <div class="k">كُن للشركات والصناديق الاستثمارية</div>
-  <h1>استثماراتكم القائمة<br>والفرص التي تصلكم<br>والفرص التي لم تروها بعد</h1>
-  <p class="lead">نساعد المستثمرين على تقليل المخاطر ورفع الربحية والعوائد لاستثماراتهم القائمة وندرس الفرص التي تُعرض عليهم ونقدم لهم فرصاً مدروسة بنموذج عملها واستراتيجيتها الكاملة للنمو والاستدامة</p>
-  <div class="promise">نحمي رأس المال أولاً ثم ننميه</div><br>
-  <a class="cta" href="#start">اطلبوا قراءة أولى دون مقابل</a>
-</div></header>
-
-<section><div class="w">
-  <div class="k">ثلاث خدمات</div>
-  <h2>من يملك اليوم ومن يُعرض عليه ومن يبحث</h2>
-  <div class="trio">
-    <div class="svc">
-      <div class="num">١</div>
-      <h3>ما تملكونه اليوم</h3>
-      <div class="tag">أملاك وعقارات وشركات تقنية وشركات في مختلف القطاعات</div>
-      <dl>
-        <dt>ما نفعله</dt><dd>نقرأ كل أصل ونجد أين يتسرب العائد وأين يختبئ الخطر ثم نضع له أفضل استخدام ودخلاً إضافياً من الأصل نفسه</dd>
-        <dt>ما تحصلون عليه</dt><dd>خريطة للمحفظة وخطة ٩٠ يوماً لكل أصل ولوحة متابعة شهرية بمؤشرات وإنذار مبكر</dd>
-        <dt>ما نحتاجه منكم</dt><dd>قائمة الأصول وأرقام آخر ١٢ شهراً ومسؤول تواصل واحد</dd>
-      </dl>
-    </div>
-    <div class="svc">
-      <div class="num">٢</div>
-      <h3>ما يُعرض عليكم</h3>
-      <div class="tag">كل فرصة تمر على حصانة كُن قبل أن يتحرك ريال</div>
-      <dl>
-        <dt>ما نفعله</dt><dd>نتحقق من كل معلومة من مصدرها ونختبر الأرقام في أسوأ سنة ونختار أفضل نموذج عمل ونصمم هيكلاً يحمي رأس المال ونكتب الخروج قبل الدخول</dd>
-        <dt>ما تحصلون عليه</dt><dd>تقرير قرار من ١٣ قسماً يبدأ بالحكم وأقصى خسارة ممكنة بالريال مع الخطة ب والخطة ج</dd>
-        <dt>ما نحتاجه منكم</dt><dd>العرض كما وصلكم ومصدره وحدود المخاطرة والمبلغ المتاح</dd>
-      </dl>
-    </div>
-    <div class="svc">
-      <div class="num">٣</div>
-      <h3>ما نجلبه لكم</h3>
-      <div class="tag">فرص نكتشفها قبل أن تزدحم</div>
-      <dl>
-        <dt>ما نفعله</dt><dd>نقدم الفرصة جاهزة بنموذج عملها واستراتيجيتها الكاملة ونثبت الطلب عليها قبل رأس المال ونشبكها بالتمويل والفريق والتوقيت</dd>
-        <dt>ما تحصلون عليه</dt><dd>ملف فرصة كامل بأرقام تحت الضغط وهيكل على مراحل وخطة خروج مكتوبة</dd>
-        <dt>ما نحتاجه منكم</dt><dd>القطاعات والمدن وحجم التذكرة والمدة والعائد المستهدف وحدود المخاطرة</dd>
-      </dl>
-    </div>
-  </div>
-  <div class="case">
-    <small>مثال من عملنا · تحليل داخلي ديسمبر ٢٠٢٦</small>
-    <p>وصلنا عرض أرض كبيرة على طريق رئيسي في جدة بقيمة تقارب ثلاثة مليارات ريال وبسعر يبدو فرصة نادرة · خلال ساعات تبين أن الملكية والسعر يتعارضان مع المصادر الرسمية فأوقفناه قبل أي التزام وحولناه إلى فرصة شراكة مع المالك الفعلي</p>
-  </div>
+<div class="room" aria-hidden="true"></div>
+<header class="bar"><a class="lock" href="#top"><b>كُن</b><span>للشركات والصناديق</span></a>
+<nav class="menu"><a href="#svc">الخدمات</a><a href="#imm">حصانة كُن</a><a href="#how">طريقة العمل</a><a href="#never">حدودنا</a><a class="pill" href="#start">قراءة أولى</a></nav></header>
+<main id="top">
+<section class="hero"><div class="htxt">
+ <p class="kick">كُن للشركات والصناديق الاستثمارية</p>
+ <h1>استثماراتكم القائمة والفرص التي تصلكم <span>والفرص التي لم تروها بعد</span></h1>
+ <p class="lede">نقلل المخاطر ونرفع العائد لما تملكونه وندرس ما يعرض عليكم ونقدم لكم فرصا مدروسة بنموذج عملها واستراتيجيتها الكاملة</p>
+ <div class="acts"><a class="btn" href="#start">اطلبوا قراءة أولى دون مقابل</a><a class="ghost" href="#svc">الخدمات الثلاث</a></div>
 </div></section>
 
-<section><div class="w">
-  <div class="k">حصانة كُن · نظام حماية المستثمر</div>
-  <h2>سبع حصانات قبل أي قرار</h2>
-  <div class="shields">
-    <div class="sh"><b>١</b><div><strong>اقرأ الإنسان قبل الصفقة</strong><span>نقرأ تحيزات القرار ودوافع الطرف الآخر قبل الأرقام</span></div></div>
-    <div class="sh"><b>٢</b><div><strong>الحقيقة قبل الحماس</strong><span>كل معلومة موثقة من مصدرها أو معلنة غير موثقة</span></div></div>
-    <div class="sh"><b>٣</b><div><strong>الطلب قبل الريال</strong><span>نثبت أن هناك من سيدفع قبل أن يدفع المستثمر</span></div></div>
-    <div class="sh"><b>٤</b><div><strong>الأرقام تحت الضغط</strong><span>نختبر كل فرصة في أسوأ سنة لا في أفضلها</span></div></div>
-    <div class="sh"><b>٥</b><div><strong>هيكل يحمي رأس المال</strong><span>دفعات على مراحل والمستثمر أولاً في العائد</span></div></div>
-    <div class="sh"><b>٦</b><div><strong>عين لا تنام</strong><span>مؤشرات حية وإنذار مبكر وتقارير منتظمة</span></div></div>
-    <div class="sh"><b>٧</b><div><strong>المخرج قبل المدخل</strong><span>الخطة ب والخطة ج مكتوبة قبل التوقيع</span></div></div>
-  </div>
-  <a class="cta ghost" style="margin-inline-start:0" href="https://kon-immunity.vercel.app">النظام كاملاً</a>
-</div></section>
+<section class="truth rv"><blockquote>نحمي رأس المال أولا <span>ثم ننميه</span></blockquote></section>
 
-<section><div class="w">
-  <div class="k">كيف نعمل</div>
-  <h2>أربع خطوات واضحة</h2>
-  <div class="steps">
-    <div class="st"><small>١</small><strong>جلسة تعرف</strong><span>٣٠ دقيقة عن أهدافكم وحدود المخاطرة لديكم</span></div>
-    <div class="st"><small>٢</small><strong>قراءة أولى دون مقابل</strong><span>لفرصة واحدة أو أصل واحد خلال ١٠ أيام عمل</span></div>
-    <div class="st"><small>٣</small><strong>نطاق ومؤشرات</strong><span>نتفق على ما يُقاس وكيف ومتى</span></div>
-    <div class="st"><small>٤</small><strong>تنفيذ ومتابعة</strong><span>تقارير منتظمة وقرارات في وقتها</span></div>
-  </div>
-</div></section>
+<section class="sec" id="svc">
+ <h2 class="rv">من يملك اليوم ومن يعرض عليه ومن يبحث<span>ثلاث خدمات لكل منها ما نفعله وما تحصلون عليه وما نحتاجه منكم</span></h2>
+ <ol class="rows">
+  <li class="rv"><div class="n">١</div><div><h3>ما تملكونه اليوم</h3><p class="tag">أملاك وعقارات وشركات تقنية وشركات في مختلف القطاعات</p></div>
+   <dl class="facts"><dt>ما نفعله</dt><dd>نقرأ كل أصل ونجد أين يتسرب العائد وأين يختبئ الخطر ثم نضع له أفضل استخدام ودخلا إضافيا من الأصل نفسه</dd><dt>ما تحصلون عليه</dt><dd>خريطة للمحفظة وخطة ٩٠ يوما لكل أصل ولوحة متابعة شهرية بمؤشرات وإنذار مبكر</dd><dt>ما نحتاجه منكم</dt><dd>قائمة الأصول وأرقام آخر ١٢ شهرا ومسؤول تواصل واحد</dd></dl></li>
+  <li class="rv"><div class="n">٢</div><div><h3>ما يعرض عليكم</h3><p class="tag">كل فرصة تمر على حصانة كُن قبل أن يتحرك ريال</p></div>
+   <dl class="facts"><dt>ما نفعله</dt><dd>نتحقق من كل معلومة من مصدرها ونختبر الأرقام في أسوأ سنة ونختار أفضل نموذج عمل ونصمم هيكلا يحمي رأس المال ونكتب الخروج قبل الدخول</dd><dt>ما تحصلون عليه</dt><dd>تقرير قرار من ١٣ قسما يبدأ بالحكم وأقصى خسارة ممكنة بالريال مع الخطة ب والخطة ج</dd><dt>ما نحتاجه منكم</dt><dd>العرض كما وصلكم ومصدره وحدود المخاطرة والمبلغ المتاح</dd></dl></li>
+  <li class="rv"><div class="n">٣</div><div><h3>ما نجلبه لكم</h3><p class="tag">فرص نكتشفها قبل أن تزدحم</p></div>
+   <dl class="facts"><dt>ما نفعله</dt><dd>نقدم الفرصة جاهزة بنموذج عملها واستراتيجيتها الكاملة ونثبت الطلب عليها قبل رأس المال ونشبكها بالتمويل والفريق والتوقيت</dd><dt>ما تحصلون عليه</dt><dd>ملف فرصة كامل بأرقام تحت الضغط وهيكل على مراحل وخطة خروج مكتوبة</dd><dt>ما نحتاجه منكم</dt><dd>القطاعات والمدن وحجم التذكرة والمدة والعائد المستهدف وحدود المخاطرة</dd></dl></li>
+ </ol>
+ <div class="case rv"><small>مثال من عملنا<br>تحليل داخلي ديسمبر ٢٠٢٦</small><p>وصلنا عرض أرض كبيرة على طريق رئيسي في جدة بقيمة تقارب ثلاثة مليارات ريال وبسعر يبدو فرصة نادرة وخلال ساعات تبين أن الملكية والسعر يتعارضان مع المصادر الرسمية فأوقفناه قبل أي التزام وحولناه إلى فرصة شراكة مع المالك الفعلي</p></div>
+</section>
 
-<section><div class="w">
-  <div class="k">نماذج التعاون</div>
-  <h2>اختاروا ما يناسب طريقة عملكم</h2>
-  <div class="models">
-    <div class="m"><strong>شراكة استراتيجية</strong><span>إدارة تطوير أعمال خارجية لمحفظتكم باشتراك شهري</span></div>
-    <div class="m"><strong>تقرير فرصة</strong><span>لكل عرض يصلكم تقرير حصانة كُن كامل قبل أن تقرروا</span></div>
-    <div class="m"><strong>شراكة بالنتيجة</strong><span>أجرنا من النتيجة · أتعاب مرتبطة بالأثر المقاس</span></div>
-  </div>
-  <p class="note">التفاصيل والأتعاب تتحدد بعد جلسة التعرف حسب حجم المحفظة ونطاق العمل</p>
-</div></section>
+<section class="sec" id="imm">
+ <p class="kick rv">حصانة كُن · نظام حماية المستثمر</p>
+ <h2 class="rv">سبع حصانات قبل أي قرار</h2>
+ <ol class="gaps">
+  <li class="rv"><b>اقرأ الإنسان قبل الصفقة</b><span>نقرأ تحيزات القرار ودوافع الطرف الآخر قبل الأرقام</span></li>
+  <li class="rv"><b>الحقيقة قبل الحماس</b><span>كل معلومة موثقة من مصدرها أو معلنة غير موثقة</span></li>
+  <li class="rv"><b>الطلب قبل الريال</b><span>نثبت أن هناك من سيدفع قبل أن يدفع المستثمر</span></li>
+  <li class="rv"><b>الأرقام تحت الضغط</b><span>نختبر كل فرصة في أسوأ سنة لا في أفضلها</span></li>
+  <li class="rv"><b>هيكل يحمي رأس المال</b><span>دفعات على مراحل والمستثمر أولا في العائد</span></li>
+  <li class="rv"><b>عين لا تنام</b><span>مؤشرات حية وإنذار مبكر وتقارير منتظمة</span></li>
+  <li class="rv"><b>المخرج قبل المدخل</b><span>الخطة ب والخطة ج مكتوبة قبل التوقيع</span></li>
+ </ol>
+ <div class="demo rv"><a href="https://kon-immunity.vercel.app">النظام كاملا</a><span>حصانة كُن</span></div>
+</section>
 
-<section><div class="w">
-  <div class="k">حدودنا</div>
-  <h2>ما لا نفعله أبداً</h2>
-  <div class="never">
-    <div>نعد بعوائد مضمونة · نعرض العوائد كسيناريوهات</div>
-    <div>نقدم توصيات في الأوراق المالية</div>
-    <div>ندير أموالاً أو نجمعها من الجمهور · أي استثمار جماعي عبر جهة مرخصة من هيئة السوق المالية</div>
-    <div>نعرض عليكم فرصة لم نتحقق من ملكيتها وتفويضها</div>
-  </div>
-</div></section>
+<section class="sec" id="how">
+ <h2 class="rv">أربع خطوات واضحة</h2>
+ <ol class="days rv">
+  <li><i>١</i><b>جلسة تعرف</b>٣٠ دقيقة عن أهدافكم وحدود المخاطرة لديكم</li>
+  <li><i>٢</i><b>قراءة أولى دون مقابل</b>لفرصة واحدة أو أصل واحد خلال ١٠ أيام عمل</li>
+  <li><i>٣</i><b>نطاق ومؤشرات</b>نتفق على ما يقاس وكيف ومتى</li>
+  <li><i>٤</i><b>تنفيذ ومتابعة</b>تقارير منتظمة وقرارات في وقتها</li>
+ </ol>
+</section>
 
-<section id="start"><div class="w">
-  <div class="k">ابدؤوا هنا</div>
-  <h2>ما الذي يهمكم أولاً</h2>
-  <div class="pick" id="pick">
-    <label><input type="checkbox" value="رفع عوائد استثماراتنا القائمة وتقليل مخاطرها"><span>استثماراتنا القائمة</span></label>
-    <label><input type="checkbox" value="دراسة فرصة عُرضت علينا"><span>فرصة عُرضت علينا</span></label>
-    <label><input type="checkbox" value="فرص مدروسة جديدة"><span>فرص جديدة مدروسة</span></label>
-  </div>
-  <div class="fld">
-    <input id="co" placeholder="اسم الشركة أو الصندوق" autocomplete="organization">
-    <input id="nm" placeholder="الاسم والمنصب" autocomplete="name">
-  </div>
-  <button class="cta" id="go">أرسلوا عبر واتساب</button>
-  <a class="cta ghost" id="mail" href="#">أو عبر البريد</a>
-  <p class="note">لا نحفظ أي بيانات في هذه الصفحة · الرسالة تُفتح في تطبيقكم لترسلوها بأنفسكم</p>
-</div></section>
+<section class="sec">
+ <h2 class="rv">اختاروا ما يناسب طريقة عملكم</h2>
+ <ol class="doors rv">
+  <li><h3>شراكة استراتيجية</h3><p>إدارة تطوير أعمال خارجية لمحفظتكم باشتراك شهري</p></li>
+  <li><h3>تقرير فرصة</h3><p>لكل عرض يصلكم تقرير حصانة كُن كامل قبل أن تقرروا</p></li>
+  <li><h3>شراكة بالنتيجة</h3><p>أجرنا من النتيجة وأتعاب مرتبطة بالأثر المقاس</p></li>
+ </ol>
+ <p class="note rv">التفاصيل والأتعاب تتحدد بعد جلسة التعرف حسب حجم المحفظة ونطاق العمل</p>
+</section>
 
-<footer><div class="w">
-  <p>كُن KON Unlimited · شركة كون أنليميتيد</p>
-  <p>Any challenge...Any way...Anywhere…We'll be there</p>
-</div></footer>
+<section class="sec" id="never">
+ <h2 class="rv">ما لا نفعله أبدا</h2>
+ <ul class="never">
+  <li class="rv"><div>نعد بعوائد مضمونة<small>نعرض العوائد كسيناريوهات</small></div></li>
+  <li class="rv"><div>نقدم توصيات في الأوراق المالية</div></li>
+  <li class="rv"><div>ندير أموالا أو نجمعها من الجمهور<small>أي استثمار جماعي عبر جهة مرخصة من هيئة السوق المالية</small></div></li>
+  <li class="rv"><div>نعرض عليكم فرصة لم نتحقق من ملكيتها وتفويضها</div></li>
+ </ul>
+</section>
 
+<section class="sec start" id="start">
+ <p class="kick rv">ابدؤوا هنا</p>
+ <h2 class="rv">ما الذي يهمكم أولا</h2>
+ <div class="go rv">
+  <fieldset><legend>اختاروا واحدا أو أكثر</legend><div class="chips" id="pick">
+   <label><input type="checkbox" value="رفع عوائد استثماراتنا القائمة وتقليل مخاطرها"><span>استثماراتنا القائمة</span></label>
+   <label><input type="checkbox" value="دراسة فرصة عرضت علينا"><span>فرصة عرضت علينا</span></label>
+   <label><input type="checkbox" value="فرص مدروسة جديدة"><span>فرص جديدة مدروسة</span></label>
+  </div></fieldset>
+  <label class="f"><span>اسم الشركة أو الصندوق</span><input id="co" autocomplete="organization"></label>
+  <label class="f"><span>الاسم والمنصب</span><input id="nm" autocomplete="name"></label>
+  <div class="acts" style="margin-top:6px"><button class="btn" id="go">أرسلوا عبر واتساب</button><a class="ghost" id="mail" href="#">أو عبر البريد</a></div>
+  <p class="fine">لا نحفظ أي بيانات في هذه الصفحة والرسالة تفتح في تطبيقكم لترسلوها بأنفسكم</p>
+ </div>
+</section>
+</main>
+<footer class="fend2"><b>كُن</b><span>KON Unlimited · شركة كون أنليميتيد</span><span class="ltr">Any challenge… Any way… Anywhere… We'll be there</span></footer>
 <div class="dock" id="dock"><a href="#start">قراءة أولى دون مقابل</a></div>
-
 <script>
+
 const $=id=>document.getElementById(id);
 const P=new URLSearchParams(location.search).get("c");if(P){$("co").value=P;document.title="كُن × "+P}
 function msg(){const s=[...document.querySelectorAll("#pick input:checked")].map(i=>i.value);
@@ -235,6 +111,8 @@ return "السلام عليكم ورحمة الله\nمعكم "+($("nm").value||
 $("go").onclick=()=>{location.href="https://wa.me/966562399592?text="+encodeURIComponent(msg())};
 $("mail").onclick=e=>{e.preventDefault();location.href="mailto:?subject="+encodeURIComponent("طلب قراءة أولى من كُن")+"&body="+encodeURIComponent(msg())};
 const d=$("dock"),st=$("start");addEventListener("scroll",()=>{const y=scrollY,t=st.offsetTop-innerHeight;d.classList.toggle("on",y>500&&y<t)},{passive:true});
+
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});document.querySelectorAll(".rv").forEach(n=>io.observe(n))})();
 </script>
 </body>
 </html>
