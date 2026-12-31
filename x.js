@@ -124,6 +124,7 @@
       <section class="x-see">
         <button type="button" class="x-seeb" id="v3Btn">${sv(IC.cube, 22)}<span><b>شوفها مبنية</b><small>فيلا على أرضك بالأبعاد الحقيقية</small></span></button>
         <button type="button" class="x-seeb" id="v3SceneBtn">${sv(IC.city, 22)}<span><b>شوف الحي حولها</b><small>الجيران والشوارع والحدائق</small></span></button>
+        <button type="button" class="x-seeb x-real" id="realBtn" data-p="${p.id}" data-a="${p.area}"><span class="x-real-pic" aria-hidden="true"></span><span><b>شوفها واقعية</b><small>من المجسم إلى حجر وخشب وضوء غروب مع فيلم وصور</small></span></button>
       </section>
       <details class="x-acc"><summary>كل التفاصيل</summary><div class="grid2">
         ${row('عرض الشارع', p.fronts.map(f => `${f.side} ${N(f.w)}م`).join(' · '))}${row('الأدوار المسموحة', p.floors)}${row('طبيعة الأرض', `${p.terrain} · منسوب ${N(p.elev)}م`)}${row('التربة', p.soil)}

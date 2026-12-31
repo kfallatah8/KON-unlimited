@@ -1,5 +1,5 @@
 /* أطلس كُن — تحميل فوري في الزيارات التالية. الصفحة نفسها دائماً من الشبكة أولاً، فلا تعلق نسخة قديمة. */
-const C = 'atlas-v3', T = 'atlas-tiles-1', MAXT = 1200;
+const C = 'atlas-v4', T = 'atlas-tiles-1', MAXT = 1200;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== T).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
@@ -8,7 +8,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(T).then(async c => { const hit = await c.match(r); if (hit) return hit; const res = await fetch(r); if (res.ok || res.type === 'opaque') { c.put(r, res.clone()); c.keys().then(k => { for (let i = 0; i < k.length - MAXT; i++) c.delete(k[i]); }); } return res; }));
     return;
   }
-  if (u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
+  if (u.origin !== location.origin || u.pathname.startsWith('/api/') || u.pathname.endsWith('.mp4') || r.headers.has('range')) return;
   const put = res => { if (res && res.ok && res.type === 'basic') { const c = res.clone(); caches.open(C).then(x => x.put(r, c)); } return res; };
   if (r.mode === 'navigate') { e.respondWith(fetch(r).then(put).catch(() => caches.match(r).then(m => m || caches.match('/')))); return; }
   const pinned = u.search.includes('v=') || u.pathname.startsWith('/vendor/');

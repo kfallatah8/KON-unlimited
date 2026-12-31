@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#021a1d">
+<title>شاهدها واقعية · أطلس كُن</title>
+<meta name="description" content="من المجسم إلى الواقع قبل أن تبني">
+<meta property="og:title" content="بيتك قبل أن يبنى · أطلس كُن">
+<meta property="og:description" content="شاهد الفيلا على أرضك واقعية قبل أي قرار">
+<meta property="og:image" content="media/og.jpg">
+<link rel="preload" href="../fonts/naskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-arabic-00b30d.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-00b30d.woff2) format('woff2')}
+@font-face{font-family:'Plex';font-weight:500 700;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-32d758.woff2) format('woff2')}
+@font-face{font-family:'KNaskh';font-weight:400 700;font-display:swap;src:url(../fonts/naskh-arabic.woff2) format('woff2')}
+:root{--abyss:#021a1d;--ink:#04262a;--ink2:#063238;--line:rgba(236,227,204,.12);--line2:rgba(220,198,148,.3);--gold:#dcc694;--gold-hi:#f1e3bb;--txt:#f2faf7;--mut:#c9e0db;--mut2:#93b8b0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--abyss);color:var(--txt);font:400 17px/1.75 'Plex',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(120% 60% at 50% 0%,#0a3a3d 0%,var(--abyss) 60%) fixed}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;max-width:1080px;margin:0 auto}
+.brand{font:600 20px/1 'KNaskh',serif;color:var(--gold-hi);text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand small{font:400 14px 'Plex';color:var(--mut2)}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(3,30,33,.7);color:var(--gold-hi);font-size:22px;cursor:pointer;display:none}
+body.inframe .x{display:grid;place-items:center}
+.hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:8px 0 40px}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;gap:56px;padding:30px 0 70px}}
+.eyebrow{color:var(--gold);font-size:15px;letter-spacing:.3px}
+h1{font:600 clamp(40px,8vw,64px)/1.25 'KNaskh',serif;color:var(--gold-hi);margin:10px 0 14px}
+.lead{color:var(--mut);font-size:18.5px;max-width:30em}
+.plotline{margin-top:18px;display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:8px 16px;color:var(--gold-hi);font-size:15.5px}
+.plotline[hidden]{display:none}
+.film{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 90px -40px #000;aspect-ratio:9/16;max-height:78vh;margin:0 auto;width:min(100%,440px);background:#031c1f}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film button{position:absolute;inset-inline-start:14px;bottom:14px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(2,26,29,.75);color:var(--gold-hi);font:500 14px 'Plex';cursor:pointer;backdrop-filter:blur(6px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{height:54px;padding:0 26px;border-radius:999px;border:0;font:600 17px 'Plex';cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.p{background:var(--gold-hi);color:#04262a;box-shadow:0 14px 32px -16px rgba(241,227,187,.6)}
+.btn.o{background:transparent;color:var(--gold-hi);border:1px solid var(--line2)}
+section.block{padding:54px 0;border-top:1px solid var(--line)}
+h2{font:600 clamp(30px,5vw,42px)/1.35 'KNaskh',serif;color:var(--gold-hi);margin-bottom:10px}
+.sub{color:var(--mut2);font-size:17px;margin-bottom:28px;max-width:36em}
+.grid{display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.grid{grid-template-columns:1fr 1fr 1fr}}
+figure.cmp{margin:0}
+.cmpbox{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#031c1f}
+.cmpbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmpbox .after{clip-path:inset(0 0 0 var(--cut,50%))}
+.cmpbox .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:var(--gold);transform:translateX(-1px)}
+.cmpbox .knob{position:absolute;top:50%;left:var(--cut,50%);width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);background:var(--gold-hi);color:#04262a;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.tag{position:absolute;top:14px;padding:5px 12px;border-radius:999px;background:rgba(2,26,29,.72);font-size:14px;color:var(--gold-hi);backdrop-filter:blur(4px)}
+.tag.l{left:14px}.tag.r{right:14px}
+figcaption{padding:14px 4px 0}
+figcaption b{font:600 22px 'KNaskh',serif;color:var(--gold-hi);display:block}
+figcaption span{color:var(--mut2);font-size:16px}
+.steps{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{padding:24px 0;border-top:1px solid var(--line2)}
+.step i{font:400 34px 'KNaskh',serif;color:var(--gold);font-style:normal}
+.step b{display:block;font:600 21px 'KNaskh',serif;color:var(--gold-hi);margin:6px 0}
+.step p{color:var(--mut);font-size:16.5px}
+.note{color:var(--mut2);font-size:15px;margin-top:22px}
+footer{padding:40px 22px 60px;text-align:center;color:var(--mut2);font-size:15px}
+@media(prefers-reduced-motion:reduce){.film video{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" id="home">أطلس كُن <small>شاهدها واقعية</small></a>
+  <button class="x" id="closeBtn" aria-label="رجوع للقطعة">×</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">من المجسم إلى الواقع</div>
+      <h1>بيتك قبل أن يبنى</h1>
+      <p class="lead">أغلب القرارات العقارية تتعثر عند سؤال واحد لا يقوله أحد بصوت عال<br>كيف سيبدو فعلا<br>هنا تراه حجرا وخشبا وضوء غروب قبل أي التزام</p>
+      <div class="plotline" id="plotline" hidden></div>
+      <div class="cta">
+        <button class="btn p" id="askBtn" type="button">اطلب تصورك الواقعي</button>
+        <a class="btn o" href="#compare">قارن بنفسك</a>
+      </div>
+    </div>
+    <div class="film">
+      <video id="film" src="media/film-720.mp4" poster="media/poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="فيلم يتحول فيه المجسم إلى فيلا واقعية"></video>
+      <button type="button" id="playBtn">إيقاف</button>
+    </div>
+  </section>
+
+  <section class="block" id="compare">
+    <h2>اسحب وشاهد الفرق</h2>
+    <p class="sub">كل صورة نصفها مجسم ونصفها كما ستراها على أرضك<br>نفس الأبعاد ونفس زاوية الشمس</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="block">
+    <h2>كيف نصنعها</h2>
+    <div class="steps">
+      <div class="step"><i>١</i><b>أبعاد أرضك الحقيقية</b><p>نبدأ من القطعة نفسها في أطلس بمساحتها وواجهتها وارتداداتها المسموحة</p></div>
+      <div class="step"><i>٢</i><b>مجسم دقيق</b><p>كتلة الفيلا كما يسمح بها النظام لترى الحجم قبل التفاصيل</p></div>
+      <div class="step"><i>٣</i><b>الواقع بالمواد والضوء</b><p>حجر وخشب وزجاج وشمس جدة الحقيقية في وقتها مع صور وفيلم جاهزة للعرض والتسويق</p></div>
+    </div>
+    <p class="note">الصور تصور توضيحي لفيلا نموذجية<br>التصميم النهائي يعتمد على مخططك واشتراطات البلدية</p>
+  </section>
+</main>
+<footer>أطلس كُن<br>منظومة كُن للعقار</footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), pid=q.get('p'), area=q.get('a'), inframe=window.parent!==window;
+  if(inframe) document.body.classList.add('inframe');
+  var ar=function(s){return String(s)};
+  if(pid){var pl=document.getElementById('plotline');pl.hidden=false;pl.textContent='تصور لفيلا على قطعة '+ar(pid)+(area?' بمساحة '+Math.round(+area)+' م²':'');}
+  var shots=[['hero','الواجهة','أول ما يراه ضيفك وأول ما يحكم عليه المشتري'],['mash','المشربية','خصوصية بلغة جدة القديمة وضوء ناعم في الداخل'],['door','المدخل','باب يقول من يسكن هنا قبل أن يفتح'],['pool','المسبح','انعكاس الواجهة على الماء وقت الغروب'],['fins','الكاسرات','ظل طبيعي يخفف حرارة الواجهة الغربية']];
+  var g=document.getElementById('grid');
+  shots.forEach(function(s){
+    var f=document.createElement('figure');f.className='cmp';
+    f.innerHTML='<div class="cmpbox" style="--cut:50%"><img src="media/'+s[0]+'-clay.webp" alt="'+s[1]+' مجسم" loading="lazy" decoding="async"><img class="after" src="media/'+s[0]+'-real.webp" alt="'+s[1]+' واقعية" loading="lazy" decoding="async"><span class="tag l">مجسم</span><span class="tag r">واقعية</span><div class="bar"></div><div class="knob" aria-hidden="true">⇆</div></div><figcaption><b>'+s[1]+'</b><span>'+s[2]+'</span></figcaption>';
+    g.appendChild(f);
+    var box=f.firstChild, drag=false;
+    function set(x){var r=box.getBoundingClientRect();var c=Math.min(100,Math.max(0,(x-r.left)/r.width*100));box.style.setProperty('--cut',c+'%');}
+    box.addEventListener('pointerdown',function(e){drag=true;box.setPointerCapture(e.pointerId);set(e.clientX)});
+    box.addEventListener('pointermove',function(e){if(drag)set(e.clientX)});
+    box.addEventListener('pointerup',function(){drag=false});box.addEventListener('pointercancel',function(){drag=false});
+  });
+  var v=document.getElementById('film'),pb=document.getElementById('playBtn');
+  pb.onclick=function(){if(v.paused){v.play();pb.textContent='إيقاف'}else{v.pause();pb.textContent='تشغيل'}};
+  v.addEventListener('pause',function(){pb.textContent='تشغيل'});v.addEventListener('play',function(){pb.textContent='إيقاف'});
+  document.getElementById('askBtn').onclick=function(){
+    try{window.posthog&&posthog.capture('reality_request',{plot:pid})}catch(e){}
+    if(inframe){parent.postMessage({kon:'reality-lead',p:pid},'*');return}
+    location.href=pid?('/p/'+encodeURIComponent(pid)):'/?ask=reality';
+  };
+  document.getElementById('closeBtn').onclick=function(){parent.postMessage({kon:'reality-close'},'*')};
+  if(inframe) document.getElementById('home').addEventListener('click',function(e){e.preventDefault();parent.postMessage({kon:'reality-close'},'*')});
+})();
+</script>
+</body>
+</html>
