@@ -5,9 +5,11 @@ import { Sectors } from './Sectors'
 import { Onboard } from './Onboard'
 import { sendLead } from '../lib/lead'
 import { startSilk } from './Silk'
-import { Seq } from './Parts'
+import { Steps } from './Parts'
 import { Chapter, Lines, Title } from './Kit'
+import { WhoPage } from './Who'
 import { Home } from './Home'
+import { DeptPage, DEPTS } from './Depts'
 import { ar as plural, CASE_IDS, childrenOf, forest, HUE, Leaf, MARK, Network, onwardOf, X, type Node } from './Forest'
 
 const readLang = (): Lang => {
@@ -95,10 +97,35 @@ function usePage(lang: Lang, view: string) {
   }, [])
 }
 
-function Header({ c, lang, setLang }: { c: Copy; lang: Lang; setLang: (l: Lang) => void }) {
+function Header({ c, lang, setLang, here }: { c: Copy; lang: Lang; setLang: (l: Lang) => void; here: string }) {
+  const [open, setOpen] = useState(false)
+  const links = lang === 'ar'
+    ? [['#/who', 'من نحن'], ['#/begin', 'كيف نعمل'], ['#/doors', 'القطاعات'], ['#/cases', 'أعمالنا']]
+    : [['#/who', 'About'], ['#/begin', 'How we work'], ['#/doors', 'Sectors'], ['#/cases', 'Work']]
+  const depts: string[][] = [...DEPTS[lang].map((d) => [`#/${d.id}`, d.menu, d.t[1]]), ['#/partner', lang === 'ar' ? 'الشراكات' : 'Partnerships', lang === 'ar' ? 'من تعمل معه لتكبرا معا' : 'Who you work with to grow together']]
+  const [dd, setDd] = useState(false)
+  const ddRef = useRef<HTMLSpanElement>(null)
+  useEffect(() => { setDd(false) }, [here])
+  useEffect(() => {
+    if (!dd) return
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { setDd(false); ddRef.current?.querySelector('button')?.focus() } }
+    const c = (e: MouseEvent) => { if (!ddRef.current?.contains(e.target as Element)) setDd(false) }
+    addEventListener('keydown', k); addEventListener('click', c)
+    return () => { removeEventListener('keydown', k); removeEventListener('click', c) }
+  }, [dd])
+  const top = here.split('/')[0]
+  useEffect(() => { setOpen(false) }, [here])
+  useEffect(() => {
+    if (!open) return
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    addEventListener('keydown', k); document.documentElement.classList.add('is-menu')
+    document.querySelector<HTMLAnchorElement>('#jh-sheet a')?.focus()
+    return () => { removeEventListener('keydown', k); document.documentElement.classList.remove('is-menu') }
+  }, [open])
+  const cur = (h: string) => (h.slice(2) === top ? 'page' : undefined)
   return (
-    <header className="jh">
-      <a className="jh-logo" href="#top" aria-label="KON Unlimited">
+    <header className={`jh${open ? ' is-open' : ''}`}>
+      <a className="jh-logo" href="#/" aria-label="KON Unlimited">
         <b>كُن</b>
         <span className="jh-for" aria-label={lang === 'ar' ? 'لحلول الأعمال وللبحث والتطوير' : 'Business Solutions, Research and Development'}>
           <i aria-hidden="true">{lang === 'ar' ? 'لحلول الأعمال' : 'Business Solutions'}</i>
@@ -106,28 +133,42 @@ function Header({ c, lang, setLang }: { c: Copy; lang: Lang; setLang: (l: Lang) 
         </span>
       </a>
       <nav className="jh-nav" aria-label={lang === 'ar' ? 'رئيسي' : 'Main'}>
+        <span className="jh-links">
+          {links.map(([h, t]) => <a key={h} href={h} aria-current={cur(h)}>{t}</a>)}
+          <span className="jh-dd" ref={ddRef}>
+            <button type="button" aria-expanded={dd} aria-controls="jh-dd" aria-current={depts.some(([h]) => cur(h)) ? 'page' : undefined} onClick={() => setDd(!dd)}>
+              {lang === 'ar' ? 'الأقسام' : 'Departments'}<i aria-hidden="true" />
+            </button>
+            <span className="jh-dd-p" id="jh-dd" hidden={!dd}>
+              {depts.map(([h, t, s]) => <a key={h} href={h} aria-current={cur(h)}><b>{t}</b><span>{s}</span></a>)}
+            </span>
+          </span>
+        </span>
         <button type="button" className="jh-lang" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label={c.meta.switchLabel}>{c.meta.switchTo}</button>
         <a className="jh-start" href="#start">{c.meta.start}</a>
+        <button type="button" className="jh-menu" aria-expanded={open} aria-controls="jh-sheet" onClick={() => setOpen(!open)}>
+          <span>{open ? (lang === 'ar' ? 'إغلاق' : 'Close') : (lang === 'ar' ? 'القائمة' : 'Menu')}</span><i aria-hidden="true" />
+        </button>
       </nav>
+      <div className="jh-sheet" id="jh-sheet" hidden={!open}>
+        <ul>
+          <li><a href="#/" aria-current={top === '' ? 'page' : undefined}>{lang === 'ar' ? 'الرئيسية' : 'Home'}</a></li>
+          {links.map(([h, t]) => <li key={h}><a href={h} aria-current={cur(h)}>{t}</a></li>)}
+          <li><a href="#/own">{lang === 'ar' ? 'أنظمتنا الجاهزة' : 'Ready systems'}</a></li>
+          <li><a href="#/price">{lang === 'ar' ? 'كيف نتفق على القيمة' : 'How we agree on value'}</a></li>
+          <li><a href="#/team">{lang === 'ar' ? 'الفريق' : 'Team'}</a></li>
+        </ul>
+        <div className="jh-sheet-d">
+          <p className="lab">{lang === 'ar' ? 'أقسام كُن' : 'KON departments'}</p>
+          <ul>{depts.map(([h, t]) => <li key={h}><a href={h} aria-current={cur(h)}>{t}</a></li>)}</ul>
+        </div>
+        <a className="btn is-solid" href="#start" onClick={() => setOpen(false)}>{c.meta.start}</a>
+      </div>
       <div className="jp" aria-hidden="true"><i /></div>
     </header>
   )
 }
 
-function Who({ c }: { c: Copy }) {
-  const w = c.who
-  return (
-    <Chapter n="01" id="who" q={w.q} ask={c.ask} title={w.title} lede={w.lede}>
-      <div className="pillars" data-r>
-        <ul>
-          {w.pillars.map((r, i) => (
-            <li key={i}><h3>{r.k}</h3><p>{r.b}</p></li>
-          ))}
-        </ul>
-      </div>
-    </Chapter>
-  )
-}
 
 function Need({ c }: { c: Copy }) {
   const n = c.need
@@ -155,7 +196,7 @@ function Begin({ c }: { c: Copy }) {
   const b = c.begin
   return (
     <Chapter n="04" id="begin" q={b.q} title={b.title} lede={b.lede}>
-      <Seq steps={b.steps} label={b.q} prev={c.doors.prev} next={c.doors.next} />
+      <Steps steps={b.steps} />
       <div className="reads">
         <figure className="begin-stone" data-r>
           <GemSlot mode="interactive" label={c.hero.gem} />
@@ -249,7 +290,7 @@ function Price({ c }: { c: Copy }) {
   const p = c.price
   return (
     <Chapter n="05" id="price" q={p.q} title={p.title} lede={p.lede}>
-      <Seq gold steps={p.steps} label={p.q} prev={c.doors.prev} next={c.doors.next} last={
+      <Steps gold steps={p.steps} last={
         <div className="blank" aria-hidden="true">
           <span className="blank-line"><i /></span>
           <span className="blank-cur">{c === copy.en ? 'SAR' : 'ريال'}</span>
@@ -341,17 +382,17 @@ function Partner({ c, lang }: { c: Copy; lang: Lang }) {
   )
 }
 
-function Founder({ c }: { c: Copy }) {
+function Founder({ c, page }: { c: Copy; page?: boolean }) {
   const f = c.founder
   return (
     <section className="ch founder" id="founder" aria-label={f.k}>
       <div className="wrap">
-        <p className="lab" data-r>{f.k}</p>
+        {page ? <h1 className="ttl founder-h1" data-r>{f.k}</h1> : <p className="lab" data-r>{f.k}</p>}
         <div className="founder-t">
           {f.paragraphs.map((p, i) => <p key={i} data-r>{p}</p>)}
         </div>
         <p className="punch" data-r>{f.punch}</p>
-        <p className="sign" data-r><b>{f.name}</b><span>{f.role}</span><span>{f.roleSub}</span></p>
+        <p className="sign" data-r><b>{f.name}</b><span>{f.role}</span>{f.roleSub && <span>{f.roleSub}</span>}</p>
       </div>
     </section>
   )
@@ -476,10 +517,16 @@ function Onward({ path, nodes, c, lang }: { path: string; nodes: Node[]; c: Copy
             <ul><Rows rows={next} /></ul>
           </>
         )}
-        <p className="onward-end" data-r>
-          <a className="btn" href="#start">{c.meta.start}</a>
-          <a className="go is-back" href="#/all">{x.all}<i aria-hidden="true" /></a>
-        </p>
+        <div className="onward-end" data-r>
+          <div className="oe-t">
+            <h2 className="sx-h2 is-s">{c.start.title.join(' ')}</h2>
+            <p>{c.start.lede}</p>
+          </div>
+          <p className="oe-go">
+            <a className="btn is-solid" href="#start">{c.meta.start}</a>
+            <a className="go is-back" href="#/all">{x.all}<i aria-hidden="true" /></a>
+          </p>
+        </div>
       </div>
     </nav>
   )
@@ -512,15 +559,17 @@ export default function Journey() {
     if (route.anchor) document.getElementById(route.anchor)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })
   }, [here, route.anchor])
   const page: Record<string, React.ReactNode> = {
-    who: <Who c={c} />, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
+    who: <WhoPage c={c} lang={lang} />, doors: <Doors c={c} lang={lang} />, need: <Need c={c} />, begin: <Begin c={c} />, price: <Price c={c} />,
     cases: <Cases c={c} lang={lang} />, own: <Own c={c} />, team: <Team c={c} />, partner: <Partner c={c} lang={lang} />,
+    lab: <DeptPage id="lab" lang={lang} />, knowledge: <DeptPage id="knowledge" lang={lang} />,
+    talent: <DeptPage id="talent" lang={lang} />, community: <DeptPage id="community" lang={lang} />,
   }
   const sub = here.includes('/')
   const x = X(lang)
   return (
     <div className="jr" key={lang}>
       <a className="skip" href="#what">{c.meta.skip}</a>
-      <Header c={c} lang={lang} setLang={setLang} />
+      <Header c={c} lang={lang} setLang={setLang} here={here === 'all' ? 'all' : here} />
       {here ? (
         <main className="layer" key={here}>
           <p className="layer-back">
@@ -528,7 +577,7 @@ export default function Journey() {
               ? <a className="go is-back" href={`#/${top}`}>{index[at]?.q}<i aria-hidden="true" /></a>
               : <a className="go is-back" href={here === 'all' ? '#top' : '#/all'}>{here === 'all' ? x.back : x.all}<i aria-hidden="true" /></a>}
           </p>
-          {here === 'all' ? <All nodes={nodes} lang={lang} /> : sub ? <Leaf path={here} c={c} lang={lang} founder={<Founder c={c} />} /> : page[here]}
+          {here === 'all' ? <All nodes={nodes} lang={lang} /> : sub ? <Leaf path={here} c={c} lang={lang} founder={<Founder c={c} page />} /> : page[here]}
           {here !== 'all' && <Onward path={here} nodes={nodes} c={c} lang={lang} />}
         </main>
       ) : (

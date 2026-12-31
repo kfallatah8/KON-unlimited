@@ -29,7 +29,7 @@ export function Chapter({ n, id, q, title, lede, ask, children, wide }: {
             {ask && <span className="ch-ask">{ask}</span>}
             <span className="ch-qt">{q}</span>
           </p>
-          <Title lines={title} id={`${id}-t`} />
+          <Title lines={title} id={`${id}-t`} as="h1" />
           {lede && <p className="lede" data-r><Lines t={lede} /></p>}
         </header>
         {children}

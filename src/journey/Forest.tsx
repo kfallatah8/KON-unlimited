@@ -1,6 +1,8 @@
 import type React from 'react'
 import { breathe, type Copy, type Lang } from './content'
 import { Chapter, Lines } from './Kit'
+import DOORS from './data/doors.json'
+import { DEPTS } from './Depts'
 
 /**
  * The forest (khalid 2026-12-22 16:46Z): the home stays short and proves nothing, and the depth
@@ -13,6 +15,7 @@ import { Chapter, Lines } from './Kit'
 export interface Node { path: string; top: string; n: string; q: string; title: string }
 
 const TOPS = ['who', 'doors', 'need', 'begin', 'price', 'cases', 'own', 'team', 'partner'] as const
+type Door = { t: string[]; lede: string; mind: string[]; gains: string[][]; after: string[] }
 export const CASE_IDS = ['telkomsel', 'gamesclub', 'rosella']
 
 // What each sector is truly tied to: KON's own systems and platforms, a story, a senior lead.
@@ -52,19 +55,20 @@ const xs = {
   ar: breathe({
     inside: 'في الداخل', from: 'ومن هنا', all: 'كل كُن', back: 'رجوع',
     creedK: ['نتفق', 'ونرى', 'فنعمل هكذا'],
-    creed: ['أنت أعرف الناس بعملك\nومن في الداخل لا يرى كل شيء', 'وراء كل رقم قرار\nووراء كل قرار إنسان', 'نسلّمك العمل أولا\nثم تقدّر أنت قيمته'],
+    creed: ['أنت أعرف الناس بعملك\nومن في الداخل لا يرى كل شيء', 'وراء كل رقم قرار\nووراء كل قرار إنسان', 'نسلمك العمل أولا\nثم تقدر أنت قيمته'],
     allT: ['كل ما في كُن', 'في صفحة واحدة'], allL: 'ادخل من أي باب\nوتضاف صفحات جديدة باستمرار',
     founderQ: 'كلمة المؤسس', founderT: 'من يقف وراء كُن',
     measuresQ: 'مؤشرات كُن', measuresT: ['ما نقرؤه معك', 'وما نضيفه نحن'],
     questionsQ: 'أسئلة القيمة', questionsT: ['ما قد تسأله', 'عن القيمة'],
     trustQ: 'الضمانات',
-    sectorK: 'قطاعه', teamK: 'من معك فيه', fullGo: 'الصفحة الكاملة للقطاع', openGo: 'افتحه وجرّبه', story: 'اقرأ القصة',
+    gainsK: 'ما نحله لك', mindK: 'من علم النفس', afterK: 'بعد 90 يوما بين يديك',
+    sectorK: 'قطاعه', teamK: 'من معك فيه', fullGo: 'الصفحة الكاملة للقطاع', openGo: 'افتحه وجربه', story: 'اقرأ القصة',
     netK: 'من شبكتنا',
     net: { digetpay: 'الشريك المالي', telkomsel: 'دخول السوق السعودي', gamesclub: 'التشغيل والضيافة' } as Record<string, string>,
     dpQ: 'الشريك المالي', dpName: 'دجيت باي', dpT: ['حلولنا المالية', 'تمر عبر دجيت باي'],
     dpL: 'منصة دفع وإدارة أموال في السعودية\nومن خلالها نقدم لعملائنا الحلول المالية',
     dpK: 'ما يصل إليه عميلنا عبرها',
-    dpGives: ['حساب أعمال تتابع منه المبيعات والتسويات', 'أجهزة نقاط بيع للمطاعم والمتاجر', 'دفع إلكتروني يركّب في موقعك أو نظامك'],
+    dpGives: ['حساب أعمال تتابع منه المبيعات والتسويات', 'أجهزة نقاط بيع للمطاعم والمتاجر', 'دفع إلكتروني يركب في موقعك أو نظامك'],
     dpGo: 'موقع دجيت باي',
   }),
   en: {
@@ -76,6 +80,7 @@ const xs = {
     measuresQ: 'KON measures', measuresT: ['What we read with you', 'and what we add'],
     questionsQ: 'Questions on value', questionsT: ['What you may ask', 'about value'],
     trustQ: 'Assurances',
+    gainsK: 'What we solve', mindK: 'From psychology', afterK: 'In your hands after 90 days',
     sectorK: 'Its sector', teamK: 'With you on this', fullGo: 'The full sector page', openGo: 'Open and try it', story: 'Read the story',
     netK: 'From our network',
     net: { digetpay: 'Financial partner', telkomsel: 'Saudi market entry', gamesclub: 'Operations and hospitality' } as Record<string, string>,
@@ -111,6 +116,7 @@ export function forest(c: Copy, lang: Lang): Node[] {
     if (id === 'own') [...c.own.ventures, ...c.own.systems].forEach((b) => kid(b.id, b.x, b.line))
     if (id === 'partner') kid('digetpay', x.dpName, one(x.dpT, lang))
   })
+  DEPTS[lang].forEach((d, i) => out.push({ path: d.id, top: d.id, n: String(TOPS.length + i + 1).padStart(2, '0'), q: d.q, title: d.t.join(' ') }))
   return out
 }
 
@@ -122,6 +128,8 @@ const NEXT: Record<string, string[]> = {
   'who/founder': ['team', 'begin', 'partner'], 'begin/measures': ['price/trust', 'cases', 'price'],
   'price/questions': ['price/trust', 'begin/measures', 'cases'], 'price/trust': ['price/questions', 'cases', 'team'],
   'partner/digetpay': ['partner', 'own/sign', 'doors/retail'],
+  lab: ['knowledge', 'begin/measures', 'cases'], knowledge: ['lab', 'community', 'doors'],
+  talent: ['community', 'team', 'who'], community: ['talent', 'knowledge', 'partner'],
 }
 
 /** Where a page leads: only pages it is really tied to, then the nearest general ones. */
@@ -169,7 +177,7 @@ export function Network({ lang, only, bare }: { lang: Lang; only?: string; bare?
         {list.map((p) => (
           <li key={p.id}>
             <a href={only ? undefined : p.href} className={p.keep ? 'is-keep' : undefined}>
-              <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className={`net-${p.id}`} />
+              <img src={p.src} alt={p.alt} width={p.w} height={p.h} decoding="async" className={`net-${p.id}`} />
               {!only && <span>{x.net[p.id]}</span>}
             </a>
           </li>
@@ -201,13 +209,33 @@ export function Leaf({ path, c, lang, founder }: { path: string; c: Copy; lang: 
     if (!d) return null
     const m = SECTOR[id]?.team
     const lead = m === undefined ? null : c.team.members[m]
+    const r = (DOORS as Record<Lang, Record<string, Door>>)[lang][id]
+    if (!r) {
+      return (
+        <Chapter n={n} id="leaf" q={parent} title={[d.n]} lede={d.line}>
+          {lead && <Facts rows={[{ k: x.teamK, b: <><b>{lead.name}</b><span>{lead.b}</span></> }]} />}
+          <p className="leaf-go" data-r><a className="btn" href="#start">{c.doors.tailGo}</a></p>
+        </Chapter>
+      )
+    }
     return (
-      <Chapter n={n} id="leaf" q={parent} title={[d.n]} lede={d.line}>
-        {lead && <Facts rows={[{ k: x.teamK, b: <><b>{lead.name}</b><span>{lead.b}</span></> }]} />}
-        <p className="leaf-go" data-r>
-          <a className="btn" href="#start">{c.doors.tailGo}</a>
-          <a className="go" href={`/site.html#/${d.id}`}>{x.fullGo}<i aria-hidden="true" /></a>
-        </p>
+      <Chapter n={n} id="leaf" q={d.n} title={r.t} lede={r.lede}>
+        <div className="door">
+          <section className="door-gains" aria-label={x.gainsK} data-r>
+            <h2 className="sx-h2 is-s">{x.gainsK}</h2>
+            <ul>{r.gains.map(([t, b], i) => <li key={i}><h3>{t}</h3><p>{b}</p></li>)}</ul>
+          </section>
+          <figure className="door-mind" data-r>
+            <p className="lab">{x.mindK}</p>
+            <blockquote><b>{r.mind[0]}</b><span>{r.mind[1]}</span></blockquote>
+          </figure>
+          <section className="door-after" aria-label={x.afterK} data-r>
+            <h2 className="sx-h2 is-s">{x.afterK}</h2>
+            <ul>{r.after.map((a, i) => <li key={i}>{a}</li>)}</ul>
+          </section>
+          {lead && <Facts rows={[{ k: x.teamK, b: <><b>{lead.name}</b><span>{lead.b}</span></> }]} />}
+          <p className="leaf-go" data-r><a className="btn" href="#start">{c.doors.tailGo}</a></p>
+        </div>
       </Chapter>
     )
   }
