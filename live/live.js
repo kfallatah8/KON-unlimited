@@ -34,9 +34,9 @@ function score(e){
 function ranked(){ return D.ex.map(score).sort((a,b)=>b.s-a.s); }
 function exCard(r, extra){
   const e=r.e, hall=D.halls.find(h=>h.id===e.hall);
-  return `<a class="ex" href="#booth/${e.id}">
-    <div class="h"><b>${esc(e.n)}</b><span class="live" style="font-size:14px"><i></i>${e.visitors} هنا</span></div>
-    <div class="why">${r.why.length?`<em>${esc(r.why[0])}</em>${r.why.slice(1).map(w=>" · "+esc(w)).join("")}`:esc(e.pitch)}</div>
+  return `<a class="pick" href="#booth/${e.id}">
+    <div class="h"><b>${esc(e.n)}</b><span class="live"><i></i>${e.visitors} هنا</span></div>
+    <div class="why">${r.why.length?`${esc(r.why[0])}${r.why.slice(1).map(w=>`<span> · ${esc(w)}</span>`).join("")}`:`<span>${esc(e.pitch)}</span>`}</div>
     <div class="meta"><span>${esc(hall.t)}</span><span>${esc(e.area)}</span><span>${esc(e.rating)}</span></div>${extra||""}</a>`;
 }
 
@@ -47,9 +47,9 @@ function stageArt(cv){
   fit(); addEventListener("resize",fit);
   function draw(){
     const w=cv.clientWidth,h=cv.clientHeight; t+=.012;
-    ctx.fillStyle="#011012"; ctx.fillRect(0,0,w,h);
+    ctx.fillStyle="#010d0f"; ctx.fillRect(0,0,w,h);
     const g=ctx.createRadialGradient(w*.5+Math.sin(t)*w*.08,-h*.2,10,w*.5,h*.3,h*1.3);
-    g.addColorStop(0,"rgba(230,208,156,.40)"); g.addColorStop(.35,"rgba(116,186,173,.16)"); g.addColorStop(1,"rgba(1,16,18,0)");
+    g.addColorStop(0,"rgba(230,208,156,.34)"); g.addColorStop(.35,"rgba(30,112,106,.20)"); g.addColorStop(1,"rgba(1,16,18,0)");
     ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
     // podium
     ctx.fillStyle="rgba(242,236,221,.06)"; ctx.fillRect(w*.38,h*.62,w*.24,h*.38);
@@ -98,7 +98,22 @@ function renderEnter(){
   $("#goIn").onclick=()=>{save();enterDone();};
   $("#skipBudget").onclick=()=>{S.budget=null;save();enterDone();};
 }
-function enterDone(){ toast("أهلا بك رتبنا لك المعرض حسب هدفك"); location.hash="lobby"; }
+function enterDone(){
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(RM){ location.hash="lobby"; toast("رتبنا القاعة حسب هدفك"); return; }
+  const v=$("#veil"), svg=$("#veilSvg"), C=110, R=88, top=ranked().slice(0,3).map(r=>r.e.id);
+  let h='<circle cx="110" cy="110" r="100" class="ring" stroke-dasharray="2 6"/><circle cx="110" cy="110" r="88" class="ring"/><circle cx="110" cy="110" r="14" fill="rgb(198 167 105 / .22)" stroke="#c6a769"/>';
+  D.ex.forEach((e,i)=>{const a=-Math.PI/2+i/D.ex.length*6.283, x=C+Math.cos(a)*R, y=C+Math.sin(a)*R;
+    if(top.includes(e.id)) h+=`<path class="th" data-id="${e.id}" d="M110 110 Q${(C+x)/2+Math.sin(a)*20} ${(C+y)/2-Math.cos(a)*20} ${x} ${y}"/>`;
+    h+=`<circle class="n" data-id="${e.id}" cx="${x}" cy="${y}" r="5"/>`;});
+  svg.innerHTML=h; v.classList.add("on");
+  const T=$("#veilT"), Sx=$("#veilS");
+  T.textContent="نقرأ القاعة لأجلك"; Sx.textContent=D.ex.length+" أجنحة في "+D.halls.length+" قاعات";
+  const ns=[...svg.querySelectorAll(".n")]; let k=0;
+  const sweep=setInterval(()=>{ns.forEach(n=>n.classList.remove("hit")); ns[k%ns.length].classList.add("hit"); k++;},90);
+  setTimeout(()=>{clearInterval(sweep); ns.forEach(n=>n.classList.toggle("hit",top.includes(n.dataset.id))); svg.querySelectorAll(".th").forEach((t,i)=>setTimeout(()=>t.classList.add("on"),i*160)); T.textContent="وجدنا ثلاثة تناسبك"; Sx.textContent="من أصل "+D.ex.length+" ومع كل واحد سبب اختياره";},1300);
+  setTimeout(()=>{location.hash="lobby"; v.classList.remove("on");},2700);
+}
 
 /* lobby */
 let lobbyArt=false;
@@ -108,9 +123,7 @@ function renderLobby(){
   const cur=currentSession(), i=D.sessions.indexOf(cur), nx=D.sessions[i+1];
   $("#nowTitle").textContent=cur.title; $("#nowNext").textContent=nx?("بعدها "+fmtT(nx.t)+" · "+nx.title):"";
   if(!lobbyArt){stageArt($("#lobbyCanvas"));lobbyArt=true;}
-  $("#nowCard").onclick=()=>location.hash="stage";
-  $("#nowCard").onkeydown=e=>{if(e.key==="Enter")location.hash="stage"};
-  const top=ranked().slice(0,3);
+    const top=ranked().slice(0,3);
   $("#matchList").innerHTML=top.map(r=>exCard(r)).join("");
   $("#matchWhy").textContent="ثلاثة أجنحة من أصل "+D.ex.length+" هي الأقرب لهدفك";
   renderProgress($("#progressBox"));
@@ -126,11 +139,11 @@ function steps(){
   ];
 }
 function renderProgress(el){
-  const st=steps(), done=st.filter(s=>s[1]).length;
-  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><h3>زيارتك</h3><span class="gold num">${done} من ${st.length}</span></div>
-  <div class="meter"><b style="width:${done/st.length*100}%"></b></div>
-  <ol>${st.map(s=>`<li class="${s[1]?"done":""}"><i>${s[1]?"✓":""}</i>${esc(s[0])}</li>`).join("")}</ol>
-  ${done<st.length?`<p class="muted" style="font-size:15px;margin-top:10px">${S.meetings.length?"":"الزائر الذي يحجز لقاء واحدا يخرج غالبا بخطوة واضحة"}</p>`:`<a class="btn primary block" style="margin-top:14px" href="#me">اعرض خلاصة زيارتك</a>`}`;
+  const st=steps(), done=st.filter(s=>s[1]).length, C=2*Math.PI*42, off=C*(1-done/st.length);
+  el.innerHTML=`<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="42" class="ring"/><circle cx="48" cy="48" r="42" class="ring-gold" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 48 48)"/><text x="48" y="50" class="lbl">${done}/${st.length}</text></svg>
+  <h3>زيارتك<small>${done<st.length?"كل خطوة تقربك من قرار واضح":"اكتملت زيارتك"}</small></h3>
+  <ol>${st.map(s=>`<li class="${s[1]?"done":""}">${esc(s[0])}</li>`).join("")}</ol>
+  ${done<st.length?(S.meetings.length?"":`<p class="nudge">من يحجز لقاء واحدا يخرج غالبا بخطوة واضحة لا بقائمة أسماء</p>`):`<a class="btn block" href="#me">اعرض خلاصة زيارتك</a>`}`;
 }
 
 /* stage */
@@ -153,13 +166,13 @@ function renderStage(){
     opts.forEach((o,i)=>{const v=base[i]+(S.poll===i?1:0), p=Math.round(v/tot*100); const b=document.createElement("button"); b.className="opt"; b.innerHTML=`<s style="width:${S.poll!==null?p:0}%"></s><span><b style="font-weight:${S.poll===i?700:500}">${o}</b>${S.poll!==null?`<span class="num">${p}%</span>`:""}</span>`; b.onclick=()=>{S.poll=i;save();drawPoll();}; $("#poll").appendChild(b);});
   };
   drawPoll();
-  $("#agenda").innerHTML=D.sessions.map(s=>`<div class="slotrow"><time class="num">${fmtT(s.t)}</time><div><b style="font-weight:600">${esc(s.title)}</b><div class="muted" style="font-size:15px">${esc(s.who)}</div></div></div>`).join("");
+  $("#agenda").innerHTML=D.sessions.map(s=>`<div class="slotrow"><time class="num">${fmtT(s.t)}</time><div><b>${esc(s.title)}</b><div class="faint">${esc(s.who)}</div></div></div>`).join("");
 }
 function renderQA(){
   const list=D.questions.concat(S.asked.map(q=>({q,v:0,mine:true})));
   list.forEach((x,i)=>x.k=i);
   const vs=list.map(x=>({...x,v:x.v+(S.votes.includes(x.q)?1:0)})).sort((a,b)=>b.v-a.v);
-  $("#qa").innerHTML=vs.map(x=>`<div class="q"><p>${esc(x.q)}${x.mine?' <span class="muted" style="font-size:14px">سؤالك</span>':""}</p><button class="vote num ${S.votes.includes(x.q)?"on":""}" data-q="${esc(x.q)}" aria-label="صوت لهذا السؤال">▲ ${x.v}</button></div>`).join("");
+  $("#qa").innerHTML=vs.map(x=>`<div class="q"><p>${esc(x.q)}${x.mine?' <small>سؤالك</small>':""}</p><button class="vote num ${S.votes.includes(x.q)?"on":""}" data-q="${esc(x.q)}" aria-label="صوت لهذا السؤال">▲ ${x.v}</button></div>`).join("");
   $$("#qa .vote").forEach(b=>b.onclick=()=>{const q=b.dataset.q; S.votes=S.votes.includes(q)?S.votes.filter(x=>x!==q):S.votes.concat(q); save(); renderQA();});
 }
 $("#askForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#askIn").value.trim();if(v.length<4){toast("اكتب السؤال كاملا");return;}S.asked.push(v);save();$("#askIn").value="";renderQA();toast("وصل سؤالك للمتحدث");});
@@ -175,8 +188,8 @@ function renderHalls(){
     if(hallFilter==="mine") items=items.filter(r=>S.intent&&r.e.tags.includes(S.intent));
     if(hallFilter==="staff") items=items.filter(r=>r.e.staff>0);
     if(!items.length) return "";
-    return `<div class="hall"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p><div class="match">${items.map(r=>exCard(r)).join("")}</div></div>`;
-  }).join("") || `<p class="muted" style="margin-top:30px">لا يوجد جناح بهذا الشرط الآن<br><button class="btn small" style="margin-top:12px" onclick="location.hash='halls'">اعرض الكل</button></p>`;
+    return `<div class="hall"><h2>${esc(h.t)}</h2><p class="sub">${esc(h.d)}</p><div class="picks plain">${items.map(r=>exCard(r)).join("")}</div></div>`;
+  }).join("") || `<p class="empty" style="margin-top:30px">لا يوجد جناح بهذا الشرط الآن</p>`;
 }
 
 /* booth */
@@ -192,30 +205,30 @@ function renderBooth(id){
   const mine=S.meetings.find(m=>m.ex===id);
   const sl=slotsFor(e), left=sl.filter(s=>!s.taken).length;
   $("#v-booth").innerHTML=`
-  <a href="#halls" class="muted" style="font-size:15.5px;text-decoration:none">← ${esc(hall.t)}</a>
-  <div class="bhero" style="margin-top:10px">
+  <a href="#halls" class="back">→ ${esc(hall.t)}</a>
+  <div class="bhead">
     <span class="live"><i></i>${e.staff} ممثل متصل · ${e.visitors} زائر في الجناح</span>
     <h1>${esc(e.n)}</h1><p>${esc(e.pitch)}</p>
-    <p class="muted" style="font-size:15px;margin-top:8px">${esc(e.area)} · ${esc(e.rating)}</p>
-    ${r.why.length?`<p class="gold" style="font-size:15.5px;margin-top:10px">لماذا اخترناه لك: ${r.why.map(esc).join(" · ")}</p>`:""}
+    <p class="faint">${esc(e.area)} · ${esc(e.rating)}</p>
+    ${r.why.length?`<p class="why">اخترناه لك لأنه ${r.why.map(esc).join(" · ")}</p>`:""}
   </div>
-  <div class="sec"><h2>المعروض</h2><p class="muted">احفظ ما يعجبك في حقيبتك وارجع له بعد المعرض</p>
+  <div class="sec"><h2>المعروض</h2><p class="sub">احفظ ما يعجبك في حقيبتك وارجع له بعد المعرض</p>
     <div class="units">${e.units.map((u,i)=>{const k=id+":"+i, on=S.saved.includes(k);return `<div class="unit"><div><b>${esc(u[0])}</b><span>${esc(u[1])} · ${esc(u[2])}</span></div><button class="save ${on?"on":""}" data-k="${k}" aria-pressed="${on}">${on?"محفوظ":"احفظ"}</button></div>`}).join("")}</div>
   </div>
   <div class="sec" id="meetSec">${mine?ticketHTML(mine):`
-    <h2>لقاء خاص 15 دقيقة</h2>
-    <p class="muted">مكالمة فيديو مع ممثل ${esc(e.n)} داخل المعرض · ${left} مواعيد متبقية اليوم</p>
+    <h2>لقاء خاص خمس عشرة دقيقة</h2>
+    <p class="sub">مكالمة فيديو مع ممثل ${esc(e.n)} داخل القاعة · <span class="left">${left} مواعيد متبقية اليوم</span></p>
     <div class="slots" id="slots">${sl.map((s,i)=>`<button class="slot num" data-i="${i}" ${s.taken?"disabled aria-label='محجوز'":""} aria-pressed="false">${fmtT(s.t)}</button>`).join("")}</div>
     <form class="form" id="bookForm" hidden>
       <input class="field" id="bName" placeholder="الاسم" autocomplete="name" value="${esc(S.name)}" aria-label="الاسم">
       <input class="field num" id="bMob" placeholder="رقم الجوال 05xxxxxxxx" inputmode="tel" autocomplete="tel" value="${esc(S.mobile)}" aria-label="رقم الجوال" dir="ltr" style="text-align:right">
-      <p class="muted" style="font-size:14.5px">نرسل لك تذكيرا قبل اللقاء بعشر دقائق ولا نشارك رقمك إلا مع هذا العارض</p>
+      <p class="note" style="margin-top:10px">نذكرك قبل اللقاء بعشر دقائق ولا نشارك رقمك إلا مع هذا العارض</p>
       <p class="err" id="bErr" role="alert"></p>
-      <button class="btn primary block" id="bookBtn">أكد اللقاء</button>
+      <button class="btn block" id="bookBtn">أكد اللقاء</button>
     </form>`}
   </div>
   <div class="sec"><h2>اسأل الجناح</h2>
-    <div class="chat" id="bChat"><div class="msg them">أهلا بك في ${esc(e.n)} كيف أقدر أساعدك</div></div>
+    <div class="chat" id="bChat" style="margin-top:16px"><div class="msg them">أهلا بك في ${esc(e.n)} كيف أقدر أساعدك</div></div>
     <div class="sugs">${["هل يوجد خصم لحضور المعرض","ما موعد التسليم","هل يقبلون التمويل"].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join("")}</div>
   </div>`;
   $$("#v-booth .save").forEach(b=>b.onclick=()=>{const k=b.dataset.k,on=S.saved.includes(k);S.saved=on?S.saved.filter(x=>x!==k):S.saved.concat(k);save();b.classList.toggle("on",!on);b.textContent=on?"احفظ":"محفوظ";b.setAttribute("aria-pressed",!on);if(!on)toast("أضيف إلى حقيبتك");});
@@ -232,15 +245,15 @@ function renderBooth(id){
   };
   if(mine) wireTicket(mine);
   const answers={"هل يوجد خصم لحضور المعرض":"نعم للحجز خلال أيام المعرض سعر خاص يوضحه الممثل في اللقاء","ما موعد التسليم":"التسليم المذكور في العقد وضمان وافي يحمي دفعاتك","هل يقبلون التمويل":"نعم ونعمل مع جناح تمويل ميسر في قاعة الخدمات"};
-  $$("#v-booth .sugs .chip").forEach(b=>b.onclick=()=>{const c=$("#bChat");c.insertAdjacentHTML("beforeend",`<div class="msg me">${esc(b.dataset.q)}</div>`);setTimeout(()=>c.insertAdjacentHTML("beforeend",`<div class="msg them">${esc(answers[b.dataset.q])}<br><span class="muted" style="font-size:14px">رد تجريبي</span></div>`),700);b.remove();});
+  $$("#v-booth .sugs .chip").forEach(b=>b.onclick=()=>{const c=$("#bChat");c.insertAdjacentHTML("beforeend",`<div class="msg me">${esc(b.dataset.q)}</div>`);setTimeout(()=>c.insertAdjacentHTML("beforeend",`<div class="msg them">${esc(answers[b.dataset.q])}<br><span class="demo">رد تجريبي</span></div>`),700);b.remove();});
 }
 function ticketHTML(m){
   const e=byId(m.ex), t=new Date(m.t);
-  return `<div class="ticket"><span class="muted" style="font-size:14.5px">لقاؤك مؤكد</span><h3>${esc(e.n)}</h3>
-  <div class="tr"><span class="muted">الموعد</span><b class="num">${fmtT(t)}</b></div>
-  <div class="tr"><span class="muted">المدة</span><b>15 دقيقة فيديو</b></div>
-  <div class="tr"><span class="muted">رمز اللقاء</span><b class="num" dir="ltr">${m.code}</b></div>
-  <div class="acts"><button class="btn small" data-ics>أضف للتقويم</button><a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("لقائي مع "+e.n+" في مدار العقار الساعة "+fmtT(t)+" رمز "+m.code)}">أرسله لنفسي</a></div></div>`;
+  return `<div class="ticket"><i class="notch a"></i><i class="notch b"></i><p class="eyebrow">لقاؤك مؤكد</p><h3>${esc(e.n)}</h3>
+  <div class="tr"><span class="faint">الموعد</span><b class="num">${fmtT(t)}</b></div>
+  <div class="tr"><span class="faint">المدة</span><b>خمس عشرة دقيقة فيديو</b></div>
+  <div class="tr"><span class="faint">رمز اللقاء</span><b class="code" dir="ltr">${m.code}</b></div>
+  <div class="acts"><button class="btn sm line" data-ics>أضف للتقويم</button><a class="btn sm line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("لقائي مع "+e.n+" في مدار العقار الساعة "+fmtT(t)+" رمز "+m.code)}">أرسله لنفسي</a></div></div>`;
 }
 function wireTicket(m){
   const b=$("[data-ics]"); if(!b) return;
@@ -257,17 +270,18 @@ function renderMe(){
   const next = S.meetings.length ? "احضر لقاءك واطلب من الممثل عرض السعر مكتوبا" : saved.length ? "احجز لقاء 15 دقيقة مع "+saved[0].e.n+" قبل أن تمتلئ المواعيد" : "افتح المرشد واكتب ما تبحث عنه بكلماتك";
   $("#v-me").innerHTML=`
   <div class="recap">
-    <span class="muted" style="font-size:15px">خلاصة زيارتك حتى الآن</span>
-    <h2>${intent?esc(intent.t):"زيارتك"}</h2>
-    <p class="soft" style="margin-top:6px">${S.budget!==null?"ميزانية "+esc(D.budgets[S.budget])+" · ":""}${S.visited.length} أجنحة · ${saved.length} محفوظ · ${S.meetings.length} لقاء</p>
-    <p style="margin-top:14px"><b class="gold">خطوتك التالية</b><br>${esc(next)}</p>
+    <p class="eyebrow">خلاصة زيارتك حتى الآن</p>
+    <h1>${intent?esc(intent.t):"زيارتك"}</h1>
+    <p>${S.budget!==null?"ميزانية "+esc(D.budgets[S.budget]):"بلا ميزانية محددة"}</p>
+    <div class="ledger three me"><div><b class="num">${S.visited.length}</b><span>أجنحة زرتها</span></div><div><b class="num">${saved.length}</b><span>في حقيبتك</span></div><div><b class="num">${S.meetings.length}</b><span>لقاء محجوز</span></div></div>
+    <div class="nextstep"><small>خطوتك التالية</small><p>${esc(next)}</p></div>
   </div>
-  <div class="sec progress" id="meProg"></div>
-  <div class="sec"><h2>لقاءاتي</h2>${S.meetings.length?S.meetings.map(m=>{const e=byId(m.ex);return `<div class="slotrow"><time class="num">${fmtT(new Date(m.t))}</time><div><b style="font-weight:600">${esc(e.n)}</b><div class="muted" style="font-size:15px" dir="ltr" >${m.code}</div></div></div>`}).join(""):`<p class="muted">لم تحجز لقاء بعد</p>`}</div>
-  <div class="sec"><h2>حقيبتي</h2>${saved.length?saved.map(s=>`<a class="unit" style="text-decoration:none;margin-top:10px" href="#booth/${s.e.id}"><div><b>${esc(s.u[0])}</b><span>${esc(s.e.n)} · ${esc(s.u[2])}</span></div></a>`).join(""):`<p class="muted">احفظ وحدات من الأجنحة لتجدها هنا بعد المعرض</p>`}</div>
-  <div class="sec"><h2>بعد المعرض</h2><p class="soft">القاعة تبقى مفتوحة طوال السنة وحقيبتك محفوظة على هذا الجهاز<br>نرسل لك ملخص زيارتك بعد انتهاء اليوم إن أردت</p>
-    <a class="btn block" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("خلاصة زيارتي لمدار العقار: "+S.visited.length+" أجنحة و"+saved.length+" وحدات محفوظة و"+S.meetings.length+" لقاء")}">أرسل الخلاصة لنفسي</a>
-    <button class="btn block" style="margin-top:10px" id="resetBtn">ابدأ زيارة جديدة</button></div>`;
+  <div class="sec journey" id="meProg"></div>
+  <div class="sec"><h2>لقاءاتي</h2><div style="border-top:1px solid var(--line);margin-top:14px">${S.meetings.length?S.meetings.map(m=>{const e=byId(m.ex);return `<a class="slotrow" href="#booth/${e.id}"><time class="num">${fmtT(new Date(m.t))}</time><div><b>${esc(e.n)}</b><div class="faint code" dir="ltr" style="text-align:right">${m.code}</div></div></a>`}).join(""):`<p class="empty">لم تحجز لقاء بعد</p>`}</div></div>
+  <div class="sec"><h2>حقيبتي</h2><div class="units" style="margin-top:14px">${saved.length?saved.map(s=>`<a class="unit" href="#booth/${s.e.id}"><div><b>${esc(s.u[0])}</b><span>${esc(s.e.n)} · ${esc(s.u[2])}</span></div><span class="gold">←</span></a>`).join(""):`<p class="empty">احفظ وحدات من الأجنحة لتجدها هنا بعد المعرض</p>`}</div></div>
+  <div class="sec"><h2>بعد المعرض</h2><p class="sub">القاعة تبقى مفتوحة طوال السنة وحقيبتك محفوظة على هذا الجهاز</p>
+    <div class="me-acts"><a class="btn block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("خلاصة زيارتي لمدار العقار: "+S.visited.length+" أجنحة و"+saved.length+" وحدات محفوظة و"+S.meetings.length+" لقاء")}">أرسل الخلاصة لنفسي</a>
+    <button class="ghost" id="resetBtn" style="justify-self:center">ابدأ زيارة جديدة</button></div></div>`;
   renderProgress($("#meProg"));
   $("#resetBtn").onclick=()=>{localStorage.removeItem(KEY);location.hash="enter";location.reload();};
 }
@@ -302,15 +316,15 @@ function ask(q){
       if(/تاجير|ايجار/.test(t)&&/التأجير/.test(e.pitch)){s+=2;why.push("مصمم للتأجير القصير");}
       return {e,s,why};}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3);
     if(!list.length){say("them","لم أفهم طلبك تماما جرب مثلا <b>شقة بثلاث غرف في شمال جدة</b> أو <b>أبغى تمويل</b>");return;}
-    say("them","هذه أقرب ثلاثة أجنحة لطلبك<div style='display:grid;gap:8px;margin-top:10px'>"+list.map(x=>`<a class="ex" style="padding:12px 14px" href="#booth/${x.e.id}"><b style="font-size:16.5px">${esc(x.e.n)}</b><div class="why" style="margin-top:2px">${x.why.map(esc).join(" · ")}</div></a>`).join("")+"</div>");
-    $$("#gChat a.ex").forEach(a=>a.onclick=()=>closeGuide());
+    say("them","هذه أقرب ثلاثة أجنحة لطلبك<div class='picks'>"+list.map(x=>`<a class="pick" href="#booth/${x.e.id}"><div class="h"><b>${esc(x.e.n)}</b></div><div class="why">${x.why.map(esc).join(" · ")}</div></a>`).join("")+"</div>");
+    $$("#gChat a.pick").forEach(a=>a.onclick=()=>closeGuide());
     if(intent&&!S.intent){S.intent=intent;save();}
   },550);
 }
 
 /* low data */
-function applyLow(){document.body.classList.toggle("lowdata",S.low);$("#lowBtn").setAttribute("aria-pressed",S.low);$("#lowBtn").style.borderColor=S.low?"var(--color-accent)":"";}
-$("#lowBtn").onclick=()=>{S.low=!S.low;save();applyLow();toast(S.low?"وضع الشبكة الضعيفة الصوت والنص فقط":"عاد العرض الكامل");};
+function applyLow(){document.body.classList.toggle("lowdata",S.low);$("#lowBtn").setAttribute("aria-pressed",S.low);}
+$("#lowBtn").onclick=()=>{S.low=!S.low;save();applyLow();toast(S.low?"وضع الشبكة الضعيفة · الصوت والنص فقط":"عاد العرض الكامل");};
 applyLow();
 tick(); route();
 })();

@@ -8,123 +8,156 @@
 <title>مدار · غرفة النتائج</title>
 <link rel="stylesheet" href="../k.css">
 <style>
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--page-pad);background:rgb(3 25 28 / .86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line)}
-.bar nav{display:flex;gap:18px;font-size:15.5px;overflow-x:auto}
-.bar nav a{text-decoration:none;color:var(--color-text-secondary);white-space:nowrap}
-.bar nav a[aria-current]{color:var(--color-accent-strong)}
-main{padding-block:28px 90px}
-.north{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1px;background:var(--color-line);border:1px solid var(--color-line);border-radius:var(--radius-m);overflow:hidden;margin-top:22px}
-.north>div{background:var(--color-bg-page);padding:20px 22px}
-.north .big b{font-size:clamp(44px,5vw,68px)}
-.north small{display:block;color:var(--color-text-muted);font-size:14.5px;line-height:1.5;margin-top:4px}
-.sec{margin-top:52px}
-.sec h2{font-size:clamp(26px,2.6vw,34px)}
-.sec .lead{color:var(--color-text-muted);font-size:16.5px;margin-top:2px;margin-bottom:18px;max-width:760px}
-.funnel{display:grid;gap:10px}
-.fs{display:grid;grid-template-columns:200px 1fr 90px 210px;gap:16px;align-items:center;font-size:16.5px}
-.fs .track{height:34px;border-radius:var(--radius-s);background:rgb(242 236 221 / .05);overflow:hidden}
-.fs .track b{display:block;height:100%;background:linear-gradient(90deg,rgb(116 186 173 / .55),rgb(116 186 173 / .25));transition:width var(--dur-l) var(--ease-out)}
-.fs.worst .track b{background:linear-gradient(90deg,rgb(199 119 79 / .75),rgb(199 119 79 / .35))}
-.fs .conv{font-size:15px;color:var(--color-text-muted)}
-.fs.worst .conv{color:var(--color-live);font-weight:600}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.hyp{display:grid;gap:12px}
-.h1{padding:18px 20px;border-radius:var(--radius-m);border:1px solid var(--color-line)}
-.h1 .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.h1 b{font-size:17.5px}
-.conf{font-size:14px;padding:2px 12px;border-radius:var(--radius-pill);border:1px solid var(--color-line-strong);white-space:nowrap}
-.conf.hi{border-color:var(--color-live);color:var(--color-live)}
-.h1 p{font-size:16px;color:var(--color-text-secondary);margin-top:6px}
-.h1 .fix{margin-top:10px;font-size:15.5px}
-.h1 .fix span{color:var(--color-accent-strong)}
-.alerts{display:grid;gap:10px}
-.al{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:var(--radius-m);border:1px solid var(--color-line);animation:in .4s var(--ease-out)}
-@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.al.hi{border-color:rgb(199 119 79 / .6)}
-.al time{font-size:14px;color:var(--color-text-muted)}
-.al p{font-size:16px;line-height:1.6}
-.halls{display:grid;gap:14px}
-.hr{display:grid;grid-template-columns:220px 1fr 120px;gap:16px;align-items:center;font-size:16px}
-.hr .meter{height:12px}
-svg.curve{width:100%;height:220px}
-table{width:100%;border-collapse:collapse;font-size:16px}
-th,td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--color-line)}
-th{font-weight:500;color:var(--color-text-muted);font-size:14.5px}
-td.ok{color:var(--color-positive)}td.warn{color:var(--color-live)}
+main{padding-block:44px 120px}
+.title h1{font-size:clamp(44px,5.6vw,84px);margin-top:12px}
+.title p{color:var(--dim);margin-top:4px}
+.north{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;margin-top:48px;padding:40px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--line)}
+.star{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.star svg{width:min(210px,38vw);height:auto}
+.star .lbl{font-size:13px;fill:var(--faint);text-anchor:middle}
+.star b{display:block;font-family:var(--naskh);font-size:clamp(72px,8vw,124px);line-height:1;color:var(--gold-hi);font-weight:600;font-variant-numeric:tabular-nums}
+.star span{display:block;font-size:19px;margin-top:14px}
+.star small{display:block;font-size:15.5px;color:var(--faint);margin-top:4px}
+.north .ledger{--n:1;border:0}
+.north .ledger>*{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);border-inline-start:0!important;padding-inline-start:0!important}
+.north .ledger>*:last-child{border-bottom:0}
+.north .stat b{font-size:clamp(34px,3vw,46px)}
+.north .stat span{margin-top:0}
+.sec{margin-top:clamp(90px,12vh,130px)}
+.sec h2{font-size:clamp(32px,3.4vw,50px)}
+.sec .lead{color:var(--faint);font-size:17px;margin-top:10px;margin-bottom:30px;max-width:64ch}
+.funnel{border-top:1px solid var(--line)}
+.fs{display:grid;grid-template-columns:210px minmax(0,1fr) 100px 250px;gap:22px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:17px}
+.fs .track{position:relative;height:8px;background:rgb(242 236 221 / .06)}
+.fs .track b{position:absolute;inset-block:0;inset-inline-start:0;background:linear-gradient(90deg,var(--gold),var(--gold-hi));transition:width 1s var(--e)}
+.fs .track i{position:absolute;top:-7px;width:1px;height:22px;background:var(--ink);opacity:.55}
+.fs .n{font-family:var(--naskh);font-size:24px;font-weight:600}
+.fs .conv{font-size:15px;color:var(--faint)}
+.fs.worst .lbl,.fs.worst .conv,.fs.worst .n{color:var(--live)}
+.fs.worst .track b{background:var(--live)}
+.legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:var(--faint)}
+.legend span{display:inline-flex;align-items:center;gap:10px}
+.legend i{display:inline-block;width:1px;height:16px;background:var(--ink);opacity:.55}
+.legend em{display:inline-block;width:20px;height:6px;background:var(--live)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,84px)}
+.two h2{font-size:clamp(28px,2.6vw,38px)}
+.hyp{list-style:none;counter-reset:h;border-top:1px solid var(--line)}
+.hyp li{counter-increment:h;display:grid;grid-template-columns:34px 1fr;gap:2px 16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.hyp li::before{content:counter(h,arabic-indic);grid-row:1/5;font-family:var(--naskh);font-size:28px;color:var(--gold);line-height:1.2}
+.hyp b{font-family:var(--naskh);font-size:22px;font-weight:600;line-height:1.5}
+.conf{font-size:14.5px;color:var(--faint)}
+.conf.hi{color:var(--live)}
+.hyp p{font-size:16.5px;color:var(--dim);margin-top:6px}
+.hyp .fix{margin-top:10px;font-size:16px;padding-inline-start:14px;border-inline-start:1px solid var(--gold)}
+.hyp .fix span{color:var(--gold-hi)}
+.alerts{border-top:1px solid var(--line)}
+.al{display:grid;grid-template-columns:70px 1fr;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line);animation:in .6s var(--e)}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.al time{font-size:15px;color:var(--faint);padding-top:3px}
+.al p{font-size:17px;line-height:1.7}
+.al.hi p::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-inline-end:10px;transform:translateY(-2px)}
+.al .btn,.al .done{grid-column:2;justify-self:start;margin-top:8px}
+.al .done{font-size:15px;color:var(--good)}
+.halls{border-top:1px solid var(--line)}
+.hr{display:grid;grid-template-columns:260px minmax(0,1fr) 170px;gap:22px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:17px}
+.hr .n{text-align:end;color:var(--dim)}
+.hr.over .n{color:var(--live)}
+.hr.over .meter b{background:var(--live)}
+svg.curve{width:100%;height:240px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:start;padding:15px 10px;border-bottom:1px solid var(--line)}
+thead th{font-weight:500;color:var(--faint);font-size:15px;border-top:1px solid var(--line2)}
+td.ok{color:var(--good)}td.warn{color:var(--live)}
+td .num,td.num{font-variant-numeric:tabular-nums}
 .cohort td{text-align:center}
 .cohort td:first-child,.cohort th:first-child{text-align:start}
-.cell{display:inline-block;min-width:58px;padding:4px 8px;border-radius:var(--radius-s)}
-.exp li{margin-top:12px;margin-inline-start:20px}
-@media (max-width:980px){.north{grid-template-columns:1fr 1fr}.north .big{grid-column:1/-1}.two{grid-template-columns:1fr}.fs{grid-template-columns:1fr 70px;gap:6px 12px}.fs .track{grid-column:1/-1;order:3}.fs .lbl{order:1}.fs .n{order:2;text-align:end}.fs .conv{order:4;grid-column:1/-1}.hr{grid-template-columns:1fr auto}.hr .meter{grid-column:1/-1}.wide{overflow-x:auto}}
+.cohort th{text-align:center}
+.cell{display:inline-block;min-width:70px;padding:6px 10px}
+.exp{list-style:none;counter-reset:x;border-top:1px solid var(--line)}
+.exp li{counter-increment:x;display:flex;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+.exp li::before{content:counter(x,arabic-indic);font-family:var(--naskh);font-size:26px;color:var(--gold);min-width:22px}
+.wide{overflow-x:auto}
+.foot-note{font-size:15.5px;color:var(--faint);margin-top:16px;max-width:70ch}
+@media (max-width:1080px){.fs{grid-template-columns:170px minmax(0,1fr) 80px}.fs .conv{grid-column:1/-1}.hr{grid-template-columns:1fr 150px}.hr .meter{grid-column:1/-1;order:3}}
+@media (max-width:980px){.north,.two{grid-template-columns:1fr}}
+@media (max-width:640px){.star{grid-template-columns:1fr}.fs{grid-template-columns:1fr auto;gap:8px 14px}.fs .track{grid-column:1/-1;order:3}.fs .conv{order:4}.north .ledger>*{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="room"></div>
+<div class="room"></div><div class="grain"></div>
 <header class="bar">
-  <a class="lock" href="../"><b>مدار</b><span>من كُن</span></a>
-  <nav><a href="../live/">الزائر</a><a href="../booth/">العارض</a><a href="../control/" aria-current="page">المنظم</a></nav>
+  <a class="lock" href="../"><b>مدار</b><span>غرفة النتائج</span></a>
+  <nav aria-label="الوجوه"><a href="../live/">الزائر</a><a href="../booth/">العارض</a><a href="../control/" aria-current="page">المنظم</a></nav>
 </header>
 <main class="wrap">
-  <span class="demo-tag">عرض تجريبي ببيانات مثال</span>
-  <h1 style="font-size:clamp(32px,4vw,52px);margin-top:10px">غرفة النتائج</h1>
-  <p class="soft">مدار العقار · اليوم الثاني · <span class="live"><i></i><span id="clock"></span></span></p>
+  <div class="title">
+    <span class="demo">عرض تجريبي ببيانات مثال</span>
+    <h1>غرفة النتائج</h1>
+    <p>مدار العقار · اليوم الثاني · <span class="live"><i></i><span id="clock"></span></span></p>
+  </div>
 
   <div class="north">
-    <div class="stat big"><b class="num" id="nHeld">0</b><span>لقاء تم بين زائر جاد وعارض</span><small>رقم المعرض الوحيد الذي نلتزم به</small></div>
-    <div class="stat"><b class="num" id="nIn">0</b><span>داخل المعرض الآن</span><small id="nPeak">ذروة اليوم</small></div>
-    <div class="stat"><b class="num" id="nPipe">0</b><span>مليون قيمة فرص جادة</span><small>من نتائج يسجلها العارض بعد اللقاء</small></div>
-    <div class="stat"><b class="num" id="nCost">0</b><span>ريال تكلفة اللقاء الواحد</span><small>تكلفة التشغيل ÷ اللقاءات التي تمت</small></div>
+    <div class="star">
+      <svg viewBox="0 0 210 210" aria-hidden="true"><circle cx="105" cy="105" r="94" class="ring"/><circle cx="105" cy="105" r="80" class="ring" stroke-dasharray="2 6"/><circle id="sRing" cx="105" cy="105" r="94" class="ring-gold" stroke-width="3" transform="rotate(-90 105 105)"/><text x="105" y="100" class="lbl" id="sPct" style="font-size:30px;fill:#e6d09c;font-family:'Noto Naskh Arabic'">0%</text><text x="105" y="132" class="lbl">من وعد المعرض</text></svg>
+      <div><b class="num" id="nHeld">0</b><span>لقاء تم بين زائر جاد وعارض</span><small>الرقم الوحيد الذي نلتزم به · الوعد 520 لقاء في ثلاثة أيام</small></div>
+    </div>
+    <div class="ledger">
+      <div class="stat"><b class="num" id="nIn">0</b><span>في القاعة الآن<small id="nPeak">ذروة اليوم</small></span></div>
+      <div class="stat"><b class="num" id="nPipe">0</b><span>مليون قيمة الفرص الجادة<small>من نتائج يسجلها العارض بعد اللقاء</small></span></div>
+      <div class="stat"><b class="num" id="nCost">0</b><span>ريال تكلفة اللقاء الواحد<small>تكلفة التشغيل مقسومة على اللقاءات التي تمت</small></span></div>
+    </div>
   </div>
 
   <section class="sec">
     <h2>أين يتسرب الزوار</h2>
-    <p class="lead">كل خطوة محسوبة من الخطوة التي قبلها · الأحمر هو أكبر تسرب الآن وعنده نبدأ</p>
+    <p class="lead">كل خطوة محسوبة من التي قبلها ومقارنة بهدفها · النحاسي هو أكبر فجوة الآن ومنه نبدأ</p>
     <div class="funnel" id="funnel"></div>
+    <div class="legend"><span><i></i>الهدف</span><span><em></em>أكبر فجوة</span></div>
   </section>
 
   <section class="sec two">
     <div>
       <h2>لماذا يحدث التسرب</h2>
-      <p class="lead">فرضيات مرتبة حسب قوة الدليل في بيانات اليوم مع الإجراء المقترح لكل واحدة</p>
-      <div class="hyp" id="hyp"></div>
+      <p class="lead">فرضيات مرتبة حسب قوة الدليل في بيانات اليوم ومع كل واحدة إجراؤها</p>
+      <ol class="hyp" id="hyp"></ol>
     </div>
     <div>
       <h2>تنبيهات تحتاج قرارا</h2>
-      <p class="lead">يكتبها النظام عندما يرى خللا يمكن إصلاحه خلال دقائق</p>
+      <p class="lead">يكتبها النظام حين يرى خللا يمكن إصلاحه خلال دقائق</p>
       <div class="alerts" id="alerts"></div>
     </div>
   </section>
 
   <section class="sec">
     <h2>القاعات الآن</h2>
-    <p class="lead">الزوار مقابل الممثلين المتصلين · القاعة التي يزيد فيها الزوار على قدرة الممثلين تخسر لقاءات</p>
+    <p class="lead">الزوار مقابل الممثلين المتصلين · القاعة التي يزيد فيها الزوار على قدرة ممثليها تخسر لقاءات</p>
     <div class="halls" id="halls"></div>
   </section>
 
   <section class="sec two">
     <div>
       <h2>من بقي حتى آخر الجلسة</h2>
-      <p class="lead">نسبة المشاهدين دقيقة بدقيقة في جلسة الإطلاق · الهبوط عند الدقيقة 12 بدأ مع عرض الشرائح الطويلة</p>
+      <p class="lead">نسبة المشاهدين دقيقة بدقيقة في جلسة الإطلاق · الهبوط عند الدقيقة 12 بدأ مع الشرائح الطويلة</p>
       <svg class="curve" id="curve" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="منحنى بقاء المشاهدين"></svg>
-      <div style="display:flex;justify-content:space-between;font-size:14px" class="muted"><span>الدقيقة 0</span><span>الدقيقة 30</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14.5px;margin-top:8px" class="faint"><span>الدقيقة 0</span><span>الدقيقة 30</span></div>
     </div>
     <div>
-      <h2>العارضون والالتزام</h2>
-      <p class="lead">اللقاءات التي تمت مقابل ما التزمنا به لكل جناح</p>
-      <div class="wide"><table><thead><tr><th>الجناح</th><th>تمت</th><th>الالتزام</th><th>الحالة</th></tr></thead><tbody id="league"></tbody></table></div>
+      <h2>العارضون والوعد</h2>
+      <p class="lead">اللقاءات التي تمت مقابل ما وعدنا به كل جناح</p>
+      <div class="wide"><table><thead><tr><th>الجناح</th><th>تمت</th><th>الوعد</th><th>الحالة</th></tr></thead><tbody id="league"></tbody></table></div>
     </div>
   </section>
 
   <section class="sec">
     <h2>هل يعود الزوار بعد المعرض</h2>
-    <p class="lead">القاعة تبقى مفتوحة طوال السنة · كل صف دفعة زوار حسب أسبوع دخولهم ونسبة من عاد منهم بعد يوم وأسبوع وشهر</p>
-    <div class="wide"><table class="cohort"><thead><tr><th>الدفعة</th><th>عدد الزوار</th><th>عاد بعد يوم</th><th>بعد أسبوع</th><th>بعد شهر</th></tr></thead><tbody id="cohort"></tbody></table></div>
-    <p class="muted" style="font-size:15px;margin-top:12px">الدفعة التي حجزت لقاء تعود بعد شهر بنسبة أعلى بكثير لكن هذا ارتباط وليس سببا مؤكدا · نختبره بتجربة قبل أن نبني عليه</p>
+    <p class="lead">القاعة تبقى مفتوحة طوال السنة · كل صف دفعة زوار حسب وقت دخولهم ونسبة من عاد منهم بعد يوم وأسبوع وشهر</p>
+    <div class="wide"><table class="cohort"><thead><tr><th>الدفعة</th><th>عدد الزوار</th><th>بعد يوم</th><th>بعد أسبوع</th><th>بعد شهر</th></tr></thead><tbody id="cohort"></tbody></table></div>
+    <p class="foot-note">الدفعة التي حجزت لقاء تعود بعد شهر بنسبة أعلى بكثير · هذا ارتباط وليس سببا مؤكدا ونختبره بتجربة قبل أن نبني عليه</p>
   </section>
 
   <section class="sec">
     <h2>التجارب الجارية</h2>
-    <p class="lead">كل تجربة لها مقياس واحد ومدة محددة ونتيجة تقرر ما نبقيه</p>
+    <p class="lead">لكل تجربة مقياس واحد ومدة محددة ونتيجة تقرر ما نبقيه</p>
     <ol class="exp" id="exp"></ol>
   </section>
 </main>
@@ -146,10 +179,11 @@ function draw(){
   $("#clock").textContent="آخر تحديث "+fmt(new Date());
   $("#nHeld").textContent=M.held; $("#nIn").textContent=M.inNow.toLocaleString("en"); $("#nPeak").textContent="ذروة اليوم "+M.peak.toLocaleString("en");
   $("#nPipe").textContent=M.pipe.toFixed(1); $("#nCost").textContent=Math.round(M.cost/M.held);
+  const SC=2*Math.PI*94, pr=Math.min(1,M.held/520), sr=$("#sRing"); sr.setAttribute("stroke-dasharray",SC.toFixed(1)); sr.setAttribute("stroke-dashoffset",(SC*(1-pr)).toFixed(1)); $("#sPct").innerHTML='<bdi dir="ltr">'+Math.round(pr*100)+'%</bdi>';
   const st=[["دخل المعرض",M.entered],["حدد هدفه",M.intent],["زار جناحا مناسبا",M.booth],["حجز لقاء",M.booked],["حضر اللقاء",M.held],["فرصة جادة",M.serious]];
   const target=[1,.8,.7,.15,.8,.3]; const conv=st.map((s,i)=>i?s[1]/st[i-1][1]:1);
   let worst=1,wv=9; conv.forEach((c,i)=>{if(!i)return; const g=c/target[i]; if(g<wv){wv=g;worst=i;}});
-  $("#funnel").innerHTML=st.map((s,i)=>`<div class="fs ${i===worst?"worst":""}"><span class="lbl">${s[0]}</span><div class="track"><b style="width:${Math.max(1.5,s[1]/M.entered*100)}%"></b></div><b class="n num">${s[1].toLocaleString("en")}</b><span class="conv num">${i?Math.round(conv[i]*1000)/10+"% من السابق · الهدف "+Math.round(target[i]*100)+"%":"البداية"}</span></div>`).join("");
+  $("#funnel").innerHTML=st.map((s,i)=>`<div class="fs ${i===worst?"worst":""}"><span class="lbl">${s[0]}</span><div class="track"><b style="width:${Math.max(.6,s[1]/M.entered*100)}%"></b>${i?`<i style="inset-inline-start:${(st[i-1][1]/M.entered*target[i]*100).toFixed(2)}%"></i>`:""}</div><b class="n num">${s[1].toLocaleString("en")}</b><span class="conv num">${i?'<bdi dir="ltr">'+Math.round(conv[i]*1000)/10+'%</bdi> من السابق · الهدف <bdi dir="ltr">'+Math.round(target[i]*100)+'%</bdi>'+(i===worst?" · أكبر فجوة":""):"نقطة البداية"}</span></div>`).join("");
 }
 const hyps=[
  {t:"الزائر يدخل الجناح ولا يجد سببا ليحجز",c:"قوي",hi:1,p:"64% من زوار الأجنحة لم يضغطوا أي وحدة · الأجنحة التي تعرض السعر في أول سطر تحجز أكثر بمرتين",f:"نطلب من كل جناح سعر بداية واضحا وموعدين قريبين في أعلى الصفحة"},
@@ -157,7 +191,7 @@ const hyps=[
  {t:"قاعة الأراضي ينقصها ممثلون",c:"متوسط",p:"الزوار فيها ضعف قدرة الممثلين المتصلين ومتوسط انتظار الرد في المحادثة 6 دقائق",f:"نطلب ممثلا إضافيا من جناحين ونفعل الرد الآلي الأول"},
  {t:"زوار جاؤوا للتعرف فقط",c:"ضعيف",p:"18% اختاروا أتعرف على السوق ونسبة حجزهم منخفضة كما هو متوقع · هذا ليس خللا بل شريحة مختلفة",f:"نرسلهم لجلسات المسرح وللقاعة الدائمة بدل الضغط عليهم بالحجز"}
 ];
-$("#hyp").innerHTML=hyps.map(h=>`<div class="h1"><div class="top"><b>${esc(h.t)}</b><span class="conf ${h.hi?"hi":""}">دليل ${h.c}</span></div><p>${esc(h.p)}</p><div class="fix"><span>الإجراء</span> ${esc(h.f)}</div></div>`).join("");
+$("#hyp").innerHTML=hyps.map(h=>`<li><b>${esc(h.t)}</b><span class="conf ${h.hi?"hi":""}">دليل ${h.c}</span><p>${esc(h.p)}</p><div class="fix"><span>الإجراء</span> ${esc(h.f)}</div></li>`).join("");
 const alertPool=[
  {t:"جناح شركاء الأرض عليه 34 زائرا ولا يوجد ممثل متصل",a:"اتصل بالعارض",hi:1},
  {t:"الصوت في المسرح الرئيسي متأخر ثانيتين عن الصورة لدى 9% من المشاهدين",a:"حول للبث الاحتياطي",hi:1},
@@ -168,21 +202,21 @@ const alertPool=[
 ];
 let al=alertPool.slice(0,3).map(x=>({...x,time:new Date(Date.now()-Math.random()*9e5)}));let ai=3;
 function drawAlerts(){
-  $("#alerts").innerHTML=al.map((x,i)=>`<div class="al ${x.hi?"hi":""}"><time class="num">${fmt(x.time)}</time><p>${esc(x.t)}</p>${x.done?`<span class="muted" style="font-size:14.5px">تم</span>`:`<button class="btn small" data-a="${i}">${esc(x.a)}</button>`}</div>`).join("");
+  $("#alerts").innerHTML=al.map((x,i)=>`<div class="al ${x.hi?"hi":""}"><time class="num">${fmt(x.time)}</time><p>${esc(x.t)}</p>${x.done?`<span class="done">تم الإجراء</span>`:`<button class="btn sm line" data-a="${i}">${esc(x.a)}</button>`}</div>`).join("");
   document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{al[b.dataset.a].done=true;drawAlerts();toast("سجلنا الإجراء ووقته لمراجعة ما بعد المعرض");});
 }
 setInterval(()=>{al.unshift({...alertPool[ai%alertPool.length],time:new Date()});ai++;if(al.length>5)al.pop();drawAlerts();},16000);
 const halls=[["قاعة البيع على الخارطة",842,5],["قاعة الوحدات الجاهزة",511,3],["قاعة الأراضي والمخططات",396,3],["قاعة التمويل والخدمات",163,5]];
-function drawHalls(){$("#halls").innerHTML=halls.map(h=>{const per=Math.round(h[1]/h[2]);const over=per>100;return `<div class="hr"><span>${h[0]}</span><div class="meter"><b style="width:${Math.min(100,per/2)}%;${over?"background:var(--color-live)":""}"></b></div><span class="num ${over?"":"soft"}" style="${over?"color:var(--color-live)":""}">${per} زائر لكل ممثل</span></div>`}).join("");}
+function drawHalls(){$("#halls").innerHTML=halls.map(h=>{const per=Math.round(h[1]/h[2]);const over=per>100;return `<div class="hr ${over?"over":""}"><span>${h[0]}</span><div class="meter"><b style="width:${Math.min(100,per/2)}%"></b><i style="inset-inline-start:50%"></i></div><span class="n num">${per} زائر لكل ممثل${over?" · فوق القدرة":""}</span></div>`}).join("");}
 // retention curve
 (function(){const pts=[];let v=100;for(let m=0;m<=30;m++){if(m>0)v-= m<3?4: m===12?9: m===13?6: m>25?2.2:1.1; pts.push([m*20,220-v*2]);}
  const d=pts.map((p,i)=>(i?"L":"M")+p[0]+","+p[1].toFixed(1)).join(" ");
- $("#curve").innerHTML=`<line x1="0" y1="20" x2="600" y2="20" stroke="rgba(242,236,221,.12)"/><line x1="0" y1="120" x2="600" y2="120" stroke="rgba(242,236,221,.12)"/><path d="${d} L600,220 L0,220Z" fill="rgba(116,186,173,.12)"/><path d="${d}" fill="none" stroke="#c6a769" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="240" cy="${pts[12][1]}" r="5" fill="#c7774f"/><text x="250" y="${pts[12][1]-10}" fill="#c7774f" font-size="14" font-family="IBM Plex Sans Arabic">هبوط 9 نقاط</text><text x="596" y="${pts[30][1]-10}" text-anchor="end" fill="#e6d09c" font-size="14" font-family="IBM Plex Sans Arabic">${Math.round((220-pts[30][1])/2)}% بقوا للنهاية</text>`;})();
+ $("#curve").innerHTML=`<line x1="0" y1="20" x2="600" y2="20" stroke="rgba(242,236,221,.12)"/><line x1="0" y1="120" x2="600" y2="120" stroke="rgba(242,236,221,.12)"/><path d="${d} L600,220 L0,220Z" fill="rgba(198,167,105,.08)"/><path d="${d}" fill="none" stroke="#c6a769" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="240" cy="${pts[12][1]}" r="5" fill="#d08a63"/><text x="250" y="${pts[12][1]-10}" fill="#d08a63" font-size="14" font-family="IBM Plex Sans Arabic">هبوط 9 نقاط</text><text x="596" y="${pts[30][1]-10}" text-anchor="end" fill="#e6d09c" font-size="14" font-family="IBM Plex Sans Arabic">${Math.round((220-pts[30][1])/2)}% بقوا للنهاية</text>`;})();
 const league=[["دار الساحل",22,25],["تمويل ميسر",31,25],["روضة المروة",19,20],["مخطط الأفق",14,20],["مرسى العروس",11,20],["فلل النخيل",9,15],["مكتب القيمة",4,10],["شركاء الأرض",2,10]];
 $("#league").innerHTML=league.map(l=>{const r=l[1]/l[2];return `<tr><td>${l[0]}</td><td class="num">${l[1]}</td><td class="num">${l[2]}</td><td class="${r>=1?"ok":r<.5?"warn":""}">${r>=1?"تحقق":r<.5?"يحتاج تدخلا اليوم":"في الطريق"}</td></tr>`}).join("");
 const coh=[["أسبوع ما قبل المعرض",2140,31,18,11],["اليوم الأول",4380,38,22,13],["اليوم الثاني",3320,41,24,"—"],["من حجز لقاء",612,57,39,27]];
-const shade=v=>typeof v!=="number"?"":`background:rgba(198,167,105,${(v/70).toFixed(2)})`;
-$("#cohort").innerHTML=coh.map(c=>`<tr><td>${c[0]}</td><td class="num">${c[1].toLocaleString("en")}</td>${c.slice(2).map(v=>`<td><span class="cell num" style="${shade(v)}">${typeof v==="number"?v+"%":v}</span></td>`).join("")}</tr>`).join("");
+const shade=v=>typeof v!=="number"?"":`background:rgba(198,167,105,${(v/90).toFixed(2)});color:${v>45?"#021316":"inherit"}`;
+$("#cohort").innerHTML=coh.map(c=>`<tr><td>${c[0]}</td><td class="num">${c[1].toLocaleString("en")}</td>${c.slice(2).map(v=>`<td><span class="cell num" style="${shade(v)}">${typeof v==="number"?'<bdi dir="ltr">'+v+'%</bdi>':v}</span></td>`).join("")}</tr>`).join("");
 $("#exp").innerHTML=[
  "سعر البداية في أول سطر من الجناح مقابل بدونه · المقياس نسبة الحجز من زوار الجناح · ثلاث ساعات لكل نسخة",
  "موعد خلال 30 دقيقة مقابل أول موعد متاح · المقياس نسبة حضور اللقاء",

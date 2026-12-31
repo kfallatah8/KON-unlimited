@@ -8,81 +8,94 @@
 <title>مدار · لوحة العارض</title>
 <link rel="stylesheet" href="../k.css">
 <style>
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--page-pad);background:rgb(3 25 28 / .86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line)}
-.bar nav{display:flex;gap:18px;font-size:15.5px;overflow-x:auto}
-.bar nav a{text-decoration:none;color:var(--color-text-secondary);white-space:nowrap}
-.bar nav a[aria-current]{color:var(--color-accent-strong)}
-main{padding-block:28px 80px}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
-.head h1{font-size:clamp(30px,3.6vw,44px)}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--color-line);border:1px solid var(--color-line);border-radius:var(--radius-m);overflow:hidden;margin-top:24px}
-.kpis>div{background:var(--color-bg-page);padding:18px 20px}
-.kpis small{display:block;font-size:14.5px;color:var(--color-text-muted);margin-top:4px;line-height:1.5}
-.promise{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:18px 20px;border-radius:var(--radius-m);border:1px solid var(--color-accent)}
-.promise .meter{grid-column:1/-1}
-.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:34px}
-h2.t{font-size:26px;margin-bottom:4px}
-.lead{font-size:16px;color:var(--color-text-muted);margin-bottom:14px}
-.hot{display:grid;gap:12px}
-.v{padding:16px 18px;border-radius:var(--radius-m);border:1px solid var(--color-line);background:var(--panel-bg);animation:in .5s var(--ease-out)}
-@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.v .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.v .h b{font-size:17.5px}
-.score{font-weight:700;color:var(--color-accent-strong)}
-.sig{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px;color:var(--color-text-secondary)}
-.sig span::before{content:"· ";color:var(--color-accent)}
-.open{margin-top:10px;font-size:15.5px;padding:10px 14px;border-radius:var(--radius-s);background:rgb(242 236 221 / .05)}
-.open em{font-style:normal;color:var(--color-text-muted);font-size:14px;display:block}
-.v .acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.mt{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--color-line)}
-.mt time{color:var(--color-accent-strong);font-weight:600}
+main{padding-block:44px 110px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:34px}
+.head h1{font-size:clamp(40px,5vw,72px);margin-top:12px}
+.head p{color:var(--dim);margin-top:6px}
+.ledger.k{--n:5}
+.ledger.k .stat b{font-size:clamp(36px,3.4vw,52px)}
+.promise{margin-top:56px;display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:center;padding:34px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--line)}
+.promise svg{width:150px;height:150px}
+.promise .pv{font-family:var(--naskh);font-size:34px;fill:var(--gold-hi);text-anchor:middle;dominant-baseline:central}
+.promise .pl{font-size:13px;fill:var(--faint);text-anchor:middle}
+.promise h2{font-size:clamp(26px,2.4vw,34px)}
+.promise p{color:var(--dim);margin-top:8px;max-width:58ch}
+.promise small{display:block;color:var(--faint);font-size:15.5px;margin-top:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);margin-top:84px}
+h2.t{font-size:clamp(28px,2.6vw,38px)}
+.lead{font-size:16.5px;color:var(--faint);margin:8px 0 22px;max-width:56ch}
+.hot{border-top:1px solid var(--line)}
+.v{display:grid;grid-template-columns:64px 1fr;gap:4px 20px;padding:24px 0;border-bottom:1px solid var(--line);animation:in .8s var(--e)}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.v svg{grid-row:1/5;width:64px;height:64px}
+.v .sc{font-family:var(--naskh);font-size:22px;fill:var(--gold-hi);text-anchor:middle;dominant-baseline:central}
+.v .h b{font-family:var(--naskh);font-size:23px;font-weight:600;line-height:1.5}
+.v .h span{font-size:14.5px;color:var(--faint);margin-inline-start:12px}
+.sig{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15.5px;color:var(--dim)}
+.sig span{display:inline-flex;align-items:baseline;gap:8px}
+.sig span::before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg) translateY(-2px)}
+.open{margin-top:10px;font-size:16.5px;padding-inline-start:16px;border-inline-start:1px solid var(--gold);color:var(--ink)}
+.open em{font-style:normal;color:var(--gold);font-size:14.5px;display:block}
+.v .acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.out{font-size:15.5px;color:var(--good)}
+#meetings{border-top:1px solid var(--line)}
+.mt{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.mt time{color:var(--gold);font-variant-numeric:tabular-nums;padding-top:2px}
+.mt b{font-family:var(--naskh);font-size:21px;font-weight:600}
 .mt .o{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.out{font-size:15px;color:var(--color-positive)}
-.sugg{margin-top:28px;padding:20px;border-radius:var(--radius-m);border:1px solid var(--color-line);background:radial-gradient(24rem 14rem at 0 0,rgb(198 167 105 / .12),transparent 70%)}
-.sugg li{margin-top:10px;margin-inline-start:20px;font-size:16.5px}
-.units{margin-top:28px}
-.ur{display:grid;grid-template-columns:1fr 70px 70px;gap:10px;padding:12px 0;border-bottom:1px solid var(--color-line);font-size:16px}
-.ur.h{color:var(--color-text-muted);font-size:14.5px}
-@media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.kpis>div:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+.mt .o .chip{min-height:42px;font-size:15px;padding:0 14px}
+.mt.past time{color:var(--faint)}
+.sugg{margin-top:56px}
+.sugg h3{font-size:26px}
+.sugg ol{list-style:none;counter-reset:s;margin-top:14px;border-top:1px solid var(--line)}
+.sugg li{counter-increment:s;display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--dim)}
+.sugg li::before{content:counter(s,arabic-indic);font-family:var(--naskh);font-size:24px;color:var(--gold);min-width:20px}
+.units{margin-top:56px}
+.units h3{font-size:26px;margin-bottom:12px}
+.ur{display:grid;grid-template-columns:1fr 80px 80px;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
+.ur b{font-family:var(--naskh);font-size:22px;color:var(--gold-hi);font-weight:600}
+.ur.h{color:var(--faint);font-size:15px;border-top:1px solid var(--line2)}
+@media (max-width:1080px){.ledger.k{--n:3}.ledger.k>*:nth-child(4){border-inline-start:0;padding-inline-start:0}.ledger.k>*:nth-child(n+4){border-top:1px solid var(--line)}}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+@media (max-width:640px){.ledger.k{--n:2}.ledger.k>*{border-inline-start:0!important;padding-inline-start:0!important}.ledger.k>*:nth-child(even){padding-inline-start:20px!important;border-inline-start:1px solid var(--line)!important}.ledger.k>*:nth-child(n+3){border-top:1px solid var(--line)}.promise{grid-template-columns:1fr}.promise svg{width:130px;height:130px}}
 </style>
 </head>
 <body>
-<div class="room"></div>
+<div class="room"></div><div class="grain"></div>
 <header class="bar">
-  <a class="lock" href="../"><b>مدار</b><span>من كُن</span></a>
-  <nav><a href="../live/">الزائر</a><a href="../booth/" aria-current="page">العارض</a><a href="../control/">المنظم</a></nav>
+  <a class="lock" href="../"><b>مدار</b><span>لوحة العارض</span></a>
+  <nav aria-label="الوجوه"><a href="../live/">الزائر</a><a href="../booth/" aria-current="page">العارض</a><a href="../control/">المنظم</a></nav>
 </header>
 <main class="wrap">
   <div class="head">
-    <div><span class="demo-tag">عرض تجريبي ببيانات مثال</span><h1 style="margin-top:10px">جناح دار الساحل</h1><p class="soft">مدار العقار · قاعة البيع على الخارطة</p></div>
+    <div><span class="demo">عرض تجريبي ببيانات مثال</span><h1>جناح دار الساحل</h1><p>مدار العقار · قاعة البيع على الخارطة</p></div>
     <span class="live"><i></i><span id="online">3 ممثلين متصلين</span></span>
   </div>
 
-  <div class="kpis">
+  <div class="ledger k">
     <div class="stat"><b class="num" id="kV">0</b><span>زاروا الجناح</span><small>منذ الافتتاح</small></div>
     <div class="stat"><b class="num" id="kI">0</b><span>نية واضحة</span><small>حفظ أو سأل أو شاهد الإطلاق</small></div>
-    <div class="stat"><b class="num" id="kB">0</b><span>لقاء محجوز</span><small>15 دقيقة فيديو</small></div>
+    <div class="stat"><b class="num" id="kB">0</b><span>لقاء محجوز</span><small>خمس عشرة دقيقة فيديو</small></div>
     <div class="stat"><b class="num" id="kH">0</b><span>لقاء تم</span><small>حضر الطرفان</small></div>
-    <div class="stat"><b class="num" id="kP">0</b><span>قيمة الفرص الجادة</span><small>مليون ريال من لقاءات وسمتها جادة</small></div>
+    <div class="stat"><b class="num" id="kP">0</b><span>مليون قيمة الفرص الجادة</span><small>من لقاءات وسمتها جادة</small></div>
   </div>
 
   <div class="promise">
-    <div><b>التزام مدار لجناحك</b><div class="muted" style="font-size:15.5px">25 لقاء مؤكدا مع زوار حددوا نية الشراء خلال أيام المعرض</div></div>
-    <b class="gold num" id="pTxt" style="font-size:24px">0 من 25</b>
-    <div class="meter"><b id="pBar" style="width:0"></b></div>
+    <svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" class="ring"/><circle id="pRing" cx="75" cy="75" r="66" class="ring-gold" stroke-width="3" transform="rotate(-90 75 75)"/><text x="75" y="70" class="pv num" id="pTxt">0</text><text x="75" y="102" class="pl">من 25</text></svg>
+    <div><h2>وعد مدار لجناحك</h2><p>خمسة وعشرون لقاء مؤكدا مع زوار حددوا نية الشراء خلال أيام المعرض · ما لم يتحقق يحسب في صالحك</p><small id="pPace">على هذا الإيقاع تصل للوعد قبل نهاية اليوم الثالث</small></div>
   </div>
 
   <div class="grid">
     <section>
-      <h2 class="t">ساخن الآن</h2>
-      <p class="lead">زوار في جناحك الآن مرتبون حسب قوة النية · الاسم يظهر فقط بعد أن يحجز الزائر بنفسه</p>
+      <h2 class="t">في جناحك الآن</h2>
+      <p class="lead">مرتبون حسب قوة النية · الاسم يظهر فقط بعد أن يحجز الزائر بنفسه</p>
       <div class="hot" id="hot"></div>
     </section>
     <section>
       <h2 class="t">لقاءات اليوم</h2>
       <p class="lead">بعد كل لقاء اختر نتيجته بضغطة واحدة · هذه النتائج هي ما يقاس به المعرض</p>
       <div id="meetings"></div>
-      <div class="sugg"><h3>ماذا نقترح الآن</h3><ul id="sugg"></ul></div>
+      <div class="sugg"><h3>ما نقترحه الآن</h3><ol id="sugg"></ol></div>
       <div class="units"><h3>أي وحدة تجذب</h3>
         <div class="ur h"><span>الوحدة</span><span>حفظ</span><span>لقاء</span></div>
         <div id="units"></div>
@@ -106,10 +119,12 @@ function mk(){const n=2+Math.floor(Math.random()*3), s=[...sigs].sort(()=>Math.r
 for(let i=0;i<4;i++) hot.push(mk());
 function drawHot(){
   hot.sort((a,b)=>b.sc-a.sc);
-  $("#hot").innerHTML=hot.slice(0,6).map(v=>`<div class="v"><div class="h"><b>زائر من ${esc(v.place)}</b><span class="score num">${v.sc}</span></div>
+  const RC=2*Math.PI*28;
+  $("#hot").innerHTML=hot.slice(0,6).map(v=>`<div class="v"><svg viewBox="0 0 64 64" aria-label="قوة النية ${v.sc}"><circle cx="32" cy="32" r="28" class="ring"/><circle cx="32" cy="32" r="28" class="ring-gold" stroke-width="2" stroke-dasharray="${RC.toFixed(1)}" stroke-dashoffset="${(RC*(1-v.sc/100)).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="33" class="sc num">${v.sc}</text></svg>
+  <div class="h"><b>زائر من ${esc(v.place)}</b><span>منذ ${v.mins} د</span></div>
   <div class="sig">${v.s.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
   <div class="open"><em>أول جملة مقترحة</em>${esc(v.op)}</div>
-  <div class="acts">${v.st==="new"?`<button class="btn small primary" data-inv="${v.id}">ادعه للقاء الآن</button><button class="btn small" data-chat="${v.id}">رحب به في المحادثة</button>`:`<span class="out">${v.st==="inv"?"أرسلت الدعوة بانتظار ضغطة الزائر":"رحبت به في المحادثة"}</span>`}</div></div>`).join("");
+  <div class="acts">${v.st==="new"?`<button class="btn sm" data-inv="${v.id}">ادعه للقاء الآن</button><button class="btn sm line" data-chat="${v.id}">رحب به في المحادثة</button>`:`<span class="out">${v.st==="inv"?"أرسلت الدعوة · بانتظار ضغطة الزائر":"رحبت به في المحادثة"}</span>`}</div></div>`).join("");
   document.querySelectorAll("[data-inv]").forEach(b=>b.onclick=()=>{const v=hot.find(x=>x.id==b.dataset.inv);v.st="inv";drawHot();toast("أرسلنا للزائر دعوة بموعدين قريبين");setTimeout(()=>{if(Math.random()<.6){K.b++;addMeeting("زائر من "+v.place);hot=hot.filter(x=>x!==v);drawHot();draw();toast("الزائر قبل الدعوة وحجز لقاء");}},4500);});
   document.querySelectorAll("[data-chat]").forEach(b=>b.onclick=()=>{hot.find(x=>x.id==b.dataset.chat).st="chat";drawHot();});
 }
@@ -119,13 +134,14 @@ for(let i=-3;i<6;i++){mts.push({t:new Date(base.getTime()+i*15*60000),n:names[(i
 function addMeeting(n){const last=mts[mts.length-1].t;mts.push({t:new Date(last.getTime()+15*60000),n,out:null,past:false});drawM();}
 const OUT={serious:["فرصة جادة",.35],follow:["متابعة لاحقا",0],no:["غير مناسب",0]};
 function drawM(){
-  $("#meetings").innerHTML=mts.slice(-7).map((m,i)=>{const k=mts.indexOf(m);return `<div class="mt"><time class="num">${fmt(m.t)}</time><div><b>${esc(m.n)}</b>${m.out?`<div class="out">${OUT[m.out][0]}</div>`:m.past?`<div class="o">${Object.keys(OUT).map(o=>`<button class="chip" data-m="${k}" data-o="${o}">${OUT[o][0]}</button>`).join("")}</div>`:`<div class="o"><button class="btn small" data-join="${k}">${Math.abs(m.t-new Date())<15*60000?"ادخل اللقاء":"بانتظار الموعد"}</button></div>`}</div></div>`}).join("");
+  $("#meetings").innerHTML=mts.slice(-7).map((m,i)=>{const k=mts.indexOf(m);return `<div class="mt ${m.past?"past":""}"><time class="num">${fmt(m.t)}</time><div><b>${esc(m.n)}</b>${m.out?`<div class="out">${OUT[m.out][0]}</div>`:m.past?`<div class="o">${Object.keys(OUT).map(o=>`<button class="chip" data-m="${k}" data-o="${o}">${OUT[o][0]}</button>`).join("")}</div>`:`<div class="o"><button class="btn sm line" data-join="${k}">${Math.abs(m.t-new Date())<15*60000?"ادخل اللقاء":"بانتظار الموعد"}</button></div>`}</div></div>`}).join("");
   document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const m=mts[b.dataset.m];m.out=b.dataset.o;K.h++;K.p+=OUT[m.out][1]*3.2;drawM();draw();toast("سجلنا النتيجة وانعكست على غرفة النتائج");});
   document.querySelectorAll("[data-join]").forEach(b=>b.onclick=()=>{const m=mts[b.dataset.join];m.past=true;drawM();toast("في المنتج الحقيقي تفتح مكالمة الفيديو هنا");});
 }
 function draw(){
   $("#kV").textContent=K.v;$("#kI").textContent=K.i;$("#kB").textContent=K.b;$("#kH").textContent=K.h;$("#kP").textContent=K.p.toFixed(1);
-  const c=K.h; $("#pTxt").textContent=c+" من 25"; $("#pBar").style.width=Math.min(100,c/25*100)+"%";
+  const c=K.h, PC=2*Math.PI*66, pr=$("#pRing"); $("#pTxt").textContent=c; pr.setAttribute("stroke-dasharray",PC.toFixed(1)); pr.setAttribute("stroke-dashoffset",(PC*(1-Math.min(1,c/25))).toFixed(1));
+  $("#pPace").textContent=c>=25?"تحقق الوعد · كل لقاء بعده قيمة إضافية":"تبقى "+(25-c)+" لقاء · على الإيقاع الحالي تصل للوعد قبل نهاية اليوم الثالث";
   const s=[];
   s.push(`${Math.max(12,Math.round(K.i*.3))} زائرا حفظوا وحدة ولم يحجزوا افتح أربعة مواعيد إضافية في الساعة القادمة`);
   if(K.v/Math.max(1,K.i)>3) s.push("ثلثا الزوار يغادرون بعد أقل من دقيقة ضع سعر البداية في أول سطر من الجناح");
