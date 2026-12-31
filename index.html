@@ -1,670 +1,336 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#03191c">
-<title>الغزالي العقارية · قراءة كُن</title>
-<meta name="description" content="قراءة خاصة أعدتها كُن لإدارة الغزالي العقارية">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#03191c">
+<title>الغزالي العقارية · كل وحدة لها صاحب · قراءة كُن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#03191c;--bg2:#062327;--ink:#f2ecdd;--mute:#a9b3ad;--dim:#6f807d;--line:rgba(242,236,221,.14);--gold:#c6a769;--gold2:#e3cf9f;--paper:#f3eee3;--pink:#0d2b2d}
+<style>:root{--bg:#03191c;--bg2:#062327;--ink:#f2ecdd;--mute:#b4bcb6;--dim:#7f8f8c;--line:rgba(242,236,221,.14);--gold:#c6a769;--gold2:#e3cf9f;--paper:#f3eee3;--pink:#0d2b2d;--cop:#8a5a2b}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 18px/1.95 "IBM Plex Sans Arabic",system-ui,sans-serif;text-rendering:optimizeLegibility}
-h1,h2,h3,.serif{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.45;letter-spacing:0}
-.w{width:min(1120px,100% - 44px);margin-inline:auto}
-.slide{min-height:100svh;padding:clamp(72px,11vh,120px) 0 clamp(56px,9vh,96px);display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);position:relative}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:18px;line-height:1.85;font-weight:400}
+bdi{unicode-bidi:isolate}
+.prog{position:fixed;top:0;inset-inline:0;height:2px;z-index:9;background:transparent}.prog i{display:block;height:100%;width:0;background:var(--gold);margin-inline-start:auto}
+.count{position:fixed;bottom:18px;inset-inline-start:22px;font-size:15px;color:var(--dim);z-index:9;letter-spacing:.08em}
+.slide{min-height:100vh;display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative}
+.slide .in{width:100%;max-width:1180px;margin:0 auto;padding:110px 56px}
 .slide.paper{background:var(--paper);color:var(--pink)}
-.paper .mute{color:#4c615f}.paper .kick{color:#8a5a2b}.paper{--line:rgba(13,43,45,.16)}
-.kick{color:var(--gold);font-size:16px;font-weight:500;margin-bottom:18px}
-h1{font-size:clamp(46px,8.4vw,112px);line-height:1.22}
-h2{font-size:clamp(32px,5.2vw,64px);max-width:20ch;margin-bottom:26px}
-h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
-.lead{font-size:clamp(20px,2.2vw,26px);line-height:1.85;max-width:36ch;color:var(--mute)}
-.mute{color:var(--mute)}
-p{max-width:62ch}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,3vw,44px)}
-.rule>*{border-top:1px solid var(--line);padding-top:18px}
-/* cover */
-.cover{justify-content:space-between;padding-top:34px;background:radial-gradient(120% 80% at 85% 0%,#0b3236 0%,var(--bg) 55%)}
-.cover .mark{font-family:"Noto Naskh Arabic",serif;font-size:34px;color:var(--gold)}
-.cover .meta{display:flex;flex-wrap:wrap;gap:6px 34px;color:var(--dim);font-size:15px;border-top:1px solid var(--line);padding-top:18px}
-.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);text-decoration:none;padding:12px 22px;font-size:16px;margin-top:30px}
-/* big number */
-.hero-num{font-family:"Noto Naskh Arabic",serif;font-size:clamp(84px,17vw,220px);line-height:1;color:var(--gold);font-weight:600}
-.hero-num small{font-size:.32em;color:var(--ink);margin-inline-start:.2em}
-/* data pictures */
-figure{margin:22px 0 0}
-figcaption{font-size:15px;color:var(--dim);margin-top:14px}
-.paper figcaption{color:#5c6f6d}
-.bars{display:grid;gap:14px}
-.bar{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:16px;font-size:16px}
-.bar .tr{position:relative;height:30px;display:flex}
-.bar .s{background:rgba(13,43,45,.16)}
-.bar .a{background:#0d2b2d}
-.bar.hi .a{background:#a8512b}
-.bar .lab{position:absolute;inset-inline-start:calc(var(--t) + 10px);top:2px;white-space:nowrap;font-size:15px;font-variant-numeric:tabular-nums}
-.bar.hi .lab b{color:#a8512b}
-.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,40px);align-items:end;height:340px;border-bottom:1px solid var(--line);margin-top:10px}
-.ladder div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.ladder i{display:block;background:rgba(242,236,221,.2);width:100%}
-.ladder .on i{background:var(--gold)}
-.ladder b{font-family:"Noto Naskh Arabic",serif;font-size:clamp(34px,4.6vw,56px);line-height:1.1;font-weight:600}
-.ladder .on b{color:var(--gold)}
-.ladder span{font-size:15px;color:var(--mute);margin-bottom:10px}
-.ladlab{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,40px);font-size:15px;color:var(--mute);margin-top:10px}
-.ruler{position:relative;height:150px;margin:20px 0 6px}
-.ruler .ax{position:absolute;inset-inline:0;top:74px;height:1px;background:var(--line)}
-.ruler .tk{position:absolute;top:66px;width:1px;height:16px;background:var(--dim)}
-.ruler .tkl{position:absolute;top:88px;font-size:14px;color:var(--dim);transform:translateX(50%);font-variant-numeric:tabular-nums}
-.ruler .span{position:absolute;top:66px;height:16px}
-.ruler .span.r{background:var(--gold)}
-.ruler .span.s{background:rgba(242,236,221,.45)}
-.ruler .nm{position:absolute;top:18px;font-size:15px;white-space:nowrap;transform:translateX(50%)}
-.ruler .avg{position:absolute;top:44px;height:58px;width:2px;background:var(--ink)}
-.ruler .avgl{position:absolute;top:110px;font-size:15px;white-space:nowrap;transform:translateX(50%)}
-/* lists */
-.items{list-style:none;border-top:1px solid var(--line)}
-.items li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 40px;padding:22px 0;border-bottom:1px solid var(--line)}
-.items h3{margin:0}
-.items .why{color:var(--mute);font-size:17px}
-.items .why em{font-style:normal;color:var(--gold)}
-.paper .items .why em{color:#8a5a2b}
-.psy{display:block;font-size:15px;color:var(--dim);margin-top:4px}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--gold);font-size:24px;line-height:1}
-details[open] summary:after{content:"−"}
-details .body{padding:0 0 22px;color:var(--mute);font-size:17px}
-.swot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.swot>div{padding:24px 0 20px;border-bottom:1px solid var(--line)}
-.swot>div:nth-child(odd){padding-inline-end:clamp(18px,3vw,44px);border-inline-end:1px solid var(--line)}
-.swot>div:nth-child(even){padding-inline-start:clamp(18px,3vw,44px)}
-.swot ul{list-style:none;font-size:17px;color:var(--mute)}
-.swot li{padding:5px 0}
-.swot h3{color:var(--gold)}
-/* kpi */
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(24px,4vw,60px);border-top:1px solid var(--line)}
-.kpi{padding:22px 0;border-bottom:1px solid var(--line)}
-.kpi .code{font-size:14px;color:var(--gold);letter-spacing:.04em;font-family:"IBM Plex Sans Arabic";font-weight:500}
-.kpi h3{margin:4px 0 6px}
-.kpi p{font-size:16px;color:var(--mute)}
-.kpi .f{font-size:15px;color:var(--dim);margin-top:6px;display:block}
-.okr{border-top:1px solid var(--line);padding:26px 0}
-.okr h3{font-size:clamp(22px,2.6vw,30px)}
-.krs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px clamp(20px,3vw,40px);margin-top:14px}
-.krs div{font-size:16px;color:var(--mute)}
-.krs b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:2px}
-.krs b:before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);margin-inline-end:8px;vertical-align:middle}
-/* lens */
-.lens{list-style:none;border-top:1px solid var(--line)}
-.lens li{display:grid;grid-template-columns:170px 1fr 220px;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
-.lens b{font-family:"Noto Naskh Arabic",serif;font-size:21px;font-weight:600}
-.lens .m{position:relative;height:10px;background:rgba(242,236,221,.1)}
-.lens .m i{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(242,236,221,.45)}
-.lens .m u{position:absolute;top:-6px;width:2px;height:22px;background:var(--gold)}
-.lens .q{color:var(--mute);font-size:15px}
-/* split 80/20 */
-.split{display:flex;height:64px;margin:26px 0 10px}
-.split .a{flex:8;background:var(--gold);color:var(--bg);display:flex;align-items:center;padding-inline:18px;font-weight:600}
-.split .b{flex:2;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:600}
-.year{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--gold);margin-top:10px}
-.year div{padding:20px clamp(10px,1.6vw,22px) 18px 0;border-inline-start:1px solid var(--line)}
-.year div:first-child{border-inline-start:0}
-.year .qn{color:var(--gold);font-size:15px}
-.year h3{font-size:22px;margin:4px 0 8px}
-.year p{font-size:16px;color:var(--mute)}
-.qs{list-style:none;counter-reset:q;border-top:1px solid var(--line)}
-.qs li{counter-increment:q;display:grid;grid-template-columns:54px 1fr;gap:0 10px;padding:20px 0;border-bottom:1px solid var(--line)}
-.qs li:before{content:counter(q);font-family:"Noto Naskh Arabic",serif;font-size:24px;color:var(--gold);line-height:1.5}
-.qs b{font-family:"Noto Naskh Arabic",serif;font-weight:600;font-size:clamp(19px,2vw,23px);line-height:1.75;display:block}
-.qs span{color:var(--dim);font-size:15px;display:block;margin-top:4px}
-.qhead{color:var(--gold);font-size:16px;margin:34px 0 8px}
-.close{background:radial-gradient(100% 70% at 15% 100%,#0b3236 0%,var(--bg) 60%)}
-.sig{font-family:"Noto Naskh Arabic",serif;font-size:26px;color:var(--gold);margin-top:34px}
-.slogan{direction:ltr;text-align:right;color:var(--dim);font-size:16px;margin-top:10px}
-.foot{color:var(--dim);font-size:14px;padding:30px 0 50px}
-.foot a{color:var(--mute)}
-
-.num,.hero-num,.ladder b,h3{font-variant-numeric:lining-nums tabular-nums}
-.kick .n{display:inline-block;min-width:2.4em;color:var(--dim);font-variant-numeric:tabular-nums}
-.paper .kick .n{color:#8b9b98}
-.src{font-size:14px;color:var(--dim);margin-top:30px;padding-top:12px;border-top:1px solid var(--line);max-width:none}
-.paper .src{color:#5c6f6d}
-.toc{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin-top:34px;font-size:16px}
-.toc a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
-.toc a:hover{color:var(--gold);border-color:var(--gold)}
-.toc b{color:var(--gold);font-weight:500;margin-inline-end:8px;font-variant-numeric:tabular-nums}
-.trust{font-size:16px;color:var(--dim);margin-top:18px;max-width:56ch}
-/* meter */
-.meter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:10px}
-.ctl{display:grid;gap:30px}
-.ctl label{display:grid;gap:10px;font-size:17px}
-.ctl .row{display:flex;justify-content:space-between;align-items:baseline}
-.ctl output{font-family:"Noto Naskh Arabic",serif;font-size:28px;color:var(--gold);font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);outline:none;direction:rtl}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);border:6px solid var(--bg);box-shadow:0 0 0 1px var(--gold);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);border:6px solid var(--bg);box-shadow:0 0 0 1px var(--gold);cursor:pointer}
-input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--gold2)}
-.res{border-inline-start:1px solid var(--line);padding-inline-start:clamp(24px,4vw,56px)}
-.res .big{font-family:"Noto Naskh Arabic",serif;font-size:clamp(56px,9vw,120px);line-height:1.05;color:var(--gold);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
-.res .big small{font-size:.3em;color:var(--ink);margin-inline-start:.25em}
-.res .eq{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
-.res .eq b{display:block;font-family:"Noto Naskh Arabic",serif;font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.3}
-.res .eq span{font-size:15px;color:var(--mute)}
-/* first number */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:end;margin-top:10px}
-.duo .k{font-size:16px;color:var(--mute);margin-bottom:6px}
-.duo .v{font-family:"Noto Naskh Arabic",serif;font-weight:600;line-height:1.05;font-size:clamp(60px,10vw,140px);font-variant-numeric:lining-nums tabular-nums}
-.duo .v small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:17px;line-height:1.6;margin-top:10px;color:var(--mute);font-weight:400}
-.duo .old .v{color:var(--ink)}
-.duo .new .v{color:var(--gold)}
-.duo p{font-size:16px;color:var(--mute);margin-top:10px}
-.shot{margin:0;background:#fbfaf7;border:1px solid var(--line);padding:0;overflow:hidden}
-.shot img{display:block;width:100%;height:auto}
-.shotcap{font-size:15px;color:var(--dim);margin-top:10px;line-height:1.7}
-/* evidence */
-.evi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,4vw,56px);margin-top:14px}
-.evi figure{margin:0}
-.evi h3{font-size:clamp(20px,2vw,24px);margin:14px 0 4px}
-.evi p{font-size:16px;color:var(--mute)}
-.evi .tall{grid-row:span 2}
-.evi .dark{background:#14141d}
-/* journey */
-.jr{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);position:relative;margin-top:30px}
-.jr li{padding:26px clamp(8px,1.1vw,16px) 0 clamp(8px,1.1vw,16px);position:relative;border-inline-start:1px solid var(--line)}
-.jr li:first-child{border-inline-start:0}
-.jr li:before{content:"";position:absolute;top:-7px;inset-inline-start:clamp(8px,1.1vw,16px);width:12px;height:12px;border-radius:50%;background:var(--gold)}
-.jr li.q:before{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--dim)}
-.jr .st{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
-.jr h3{font-size:clamp(18px,1.6vw,22px);margin:2px 0 8px}
-.jr p{font-size:15px;color:var(--mute);line-height:1.8}
-.legend{display:flex;gap:28px;font-size:15px;color:var(--mute);margin-top:26px;flex-wrap:wrap}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--gold);margin-inline-end:8px;vertical-align:middle}
-.legend i.q{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dim)}
-@media (max-width:1100px){.jr{grid-template-columns:1fr;border-top:0;border-inline-start:1px solid var(--line);margin-inline-start:6px}
- .jr li{border-inline-start:0;padding:0 26px 26px}
- .jr li:before{top:9px;inset-inline-start:-7px}}
+.cover{background:radial-gradient(120% 90% at 85% 0%,#0b3236 0%,var(--bg) 60%)}
+.kick{font-size:16px;color:var(--gold);letter-spacing:.04em;margin-bottom:34px}
+.lab{display:flex;gap:14px;align-items:center;font-size:15px;color:var(--gold);margin-bottom:26px}
+.lab bdi{font-variant-numeric:tabular-nums;opacity:.8}.lab span{border-inline-start:1px solid currentColor;padding-inline-start:14px}
+.paper .lab{color:var(--cop)}
+.mono{font-family:"Noto Naskh Arabic",serif;font-weight:600;line-height:1.45;letter-spacing:0}
+h1.mono{font-size:clamp(46px,7.4vw,104px);line-height:1.3}
+h2.mono{font-size:clamp(34px,4.8vw,64px);margin-bottom:30px}
+.mono em{font-style:normal;color:var(--gold)}.paper .mono em{color:var(--cop)}
+.lead{font-size:clamp(19px,1.7vw,23px);color:var(--mute);max-width:40ch;margin:10px 0 34px}
+.paper .lead{color:#3c5554}
+.hero-n{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.hero-n div{padding:26px 0 0;padding-inline-end:24px}
+.hero-n b{display:block;font-family:"Noto Naskh Arabic",serif;font-size:clamp(40px,5vw,68px);color:var(--gold);line-height:1.2;font-weight:600}
+.hero-n span{color:var(--mute);font-size:16px}
+.hint{margin-top:56px;font-size:15px;color:var(--dim)}
+.eye{margin:40px 0 10px;padding:4px 0;padding-inline-start:26px;border-inline-start:3px solid var(--gold);max-width:860px}
+.eye small{display:block;font-size:15px;font-weight:500;color:var(--gold);margin-bottom:8px}
+.eye b{display:block;font-family:"Noto Naskh Arabic",serif;font-weight:600;font-size:clamp(25px,2.9vw,37px);line-height:1.75;color:var(--ink)}
+.paper .eye{border-color:var(--cop)}.paper .eye small{color:var(--cop)}.paper .eye b{color:var(--pink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:46px;border-top:1px solid var(--line);padding-top:30px}
+.three b{display:block;font-size:20px;font-weight:600;margin-bottom:10px;color:var(--gold2)}
+.three p{color:var(--mute);font-size:17px}
+.src,.note,.fine{font-size:15px;color:var(--dim);margin-top:34px;max-width:90ch}
+.paper .src{color:#5a6d6b}
+/* wall */
+.wall{display:flex;flex-wrap:wrap;gap:26px 34px;margin:20px 0 10px;align-items:flex-end}
+.wg{display:flex;flex-direction:column;gap:10px}
+.wt{display:flex;gap:6px;align-items:flex-end;height:150px}
+.bt{width:30px;height:100%;border:1px solid rgba(242,236,221,.28);position:relative;display:flex;align-items:flex-end}
+.bt i{display:block;width:100%}
+.bt b{position:absolute;bottom:-26px;inset-inline:0;text-align:center;font-size:15px;color:var(--dim);font-weight:400;direction:ltr}
+.wl{margin-top:22px}.wl b{display:block;font-size:17px;font-weight:600}.wl span{font-size:15px;color:var(--mute)}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:20px}
+.fx{padding:28px 0;border-top:1px solid var(--line)}
+.fx b{display:block;font-family:"Noto Naskh Arabic",serif;font-size:clamp(21px,2vw,26px);line-height:1.7;font-weight:600}
+.fx span{display:block;margin-top:10px;color:var(--gold);font-size:16px}
+.psy{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:20px}
+.psy div{border-top:2px solid var(--gold);padding-top:20px}
+.psy b{font-size:21px;display:block;margin-bottom:10px}.psy p{color:var(--mute);font-size:17px}
+/* engine */
+.eg{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:56px;align-items:center}
+.eng{width:100%;height:auto}
+.er{fill:none;stroke:rgba(198,167,105,.45);stroke-width:1}
+.en{fill:var(--bg2);stroke:var(--gold);stroke-width:1.2}
+.et{fill:var(--ink);font-family:"IBM Plex Sans Arabic";font-size:17px;font-weight:600}
+.ec{fill:var(--gold);font-family:"Noto Naskh Arabic";font-size:34px;font-weight:600}
+.el{list-style:none}.el li{padding:13px 0;border-top:1px solid var(--line)}
+.el b{display:block;font-size:19px;color:var(--gold2)}.el b bdi{color:var(--gold);margin-inline-end:8px}
+.el span{color:var(--mute);font-size:16px}
+/* tables */
+.tw,.mx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.at{width:100%;border-collapse:collapse;font-size:17px;min-width:760px}
+.at th,.at td{text-align:start;padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.at thead th{font-size:15px;color:var(--gold);font-weight:500}
+.at tbody th{font-weight:600;white-space:nowrap}.at td{color:var(--mute)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:10px}
+.mx table{border-collapse:collapse;min-width:820px;width:100%;font-size:16px}
+.mx th,.mx td{padding:11px 8px;border-bottom:1px solid rgba(13,43,45,.14);text-align:center}
+.mx thead th{font-size:15px;color:var(--cop);font-weight:600;vertical-align:bottom}
+.mx tbody th{text-align:start;font-weight:600}.mx tbody th small{display:block;font-size:15px;color:#5a6d6b;font-weight:400}
+.mx td i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--pink)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:56px;margin-top:16px}
+.cards.c3{grid-template-columns:repeat(3,1fr);gap:40px}
+.cc{border-top:1px solid var(--gold);padding-top:26px}
+.tag{display:inline-block;font-size:15px;color:var(--bg);background:var(--a);padding:2px 12px;margin-bottom:12px}
+.cc h3{font-family:"Noto Naskh Arabic",serif;font-size:32px;font-weight:600;line-height:1.4}
+.cm{color:var(--dim);font-size:15px;margin-top:4px}
+.reframe{margin:24px 0;padding:18px 0;border-block:1px solid var(--line)}
+.reframe s{display:block;color:var(--dim);font-size:16px;text-decoration-color:rgba(198,167,105,.7)}
+.reframe b{display:block;font-family:"Noto Naskh Arabic",serif;font-size:clamp(24px,2.4vw,30px);color:var(--gold);line-height:1.6;margin-top:6px}
+.cc dl{display:grid;gap:4px}
+.cc dt{font-size:15px;color:var(--gold);margin-top:14px}
+.cc dd{font-size:17px;color:var(--ink)}
+/* ladder */
+.lad{list-style:none;margin-top:10px}
+.lad li{position:relative;padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 20px}
+.lad li::before{content:"";position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:var(--w);background:linear-gradient(to left,var(--gold),rgba(198,167,105,.15))}
+.lad b{font-size:20px}.lad span{grid-column:1;color:var(--mute);font-size:16px}.lad em{grid-row:1/3;grid-column:2;font-style:normal;color:var(--gold);font-size:15px;align-self:center}
+.chs{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:20px}
+.chn{border-top:2px solid var(--gold);padding-top:18px}
+.chn b{font-family:Georgia,serif;font-size:26px;color:var(--gold);display:block;text-align:right;font-weight:400}
+.chn strong{display:block;font-size:18px;margin:6px 0}.chn p{color:var(--mute);font-size:16px}
+.mds{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 32px;margin-top:20px}
+.md{border-top:1px solid var(--line);padding-top:18px}
+.md b{display:block;font-family:"Noto Naskh Arabic",serif;font-size:23px;color:var(--gold2);font-weight:600;line-height:1.5}
+.md p{color:var(--mute);font-size:16px;margin:8px 0}
+.md ul{list-style:none;font-size:15px}.md li{color:var(--ink);padding-inline-start:14px;position:relative}.md li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:6px;height:1px;background:var(--gold)}
+/* agents */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.agl{list-style:none}.agl li{padding:12px 0;border-top:1px solid var(--line)}
+.agl b{display:block;font-size:19px;color:var(--gold2)}.agl span{color:var(--mute);font-size:16px}
+.cfg{border:1px solid rgba(198,167,105,.45);padding:28px}
+.cfgh{font-size:15px;color:var(--gold);margin-bottom:16px}
+.cfg label{display:block;font-size:15px;color:var(--mute);margin-bottom:14px}
+.cfg select{display:block;width:100%;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px;font:inherit;font-size:17px;border-radius:0}
+.out{margin-top:20px;border-top:1px solid var(--line);padding-top:18px;font-size:17px}
+.out b{display:block;font-family:"Noto Naskh Arabic",serif;font-size:26px;color:var(--gold);line-height:1.6;margin-bottom:8px}
+.out p{color:var(--mute);margin-top:6px}.out p em{font-style:normal;color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:20px}
+.kp div{border-top:2px solid var(--gold);padding-top:18px}.kp b{font-size:19px;display:block}.kp p{color:var(--mute);font-size:16px;margin-top:6px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:20px}
+.tl div{border-top:1px solid var(--gold);padding-top:18px}.tl bdi{font-family:"Noto Naskh Arabic",serif;font-size:42px;color:var(--gold);display:block;line-height:1.2}
+.tl b{font-size:19px;display:block;margin:6px 0}.tl p{color:var(--mute);font-size:17px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:20px}
+.pl b{font-family:"Noto Naskh Arabic",serif;font-size:28px;color:var(--gold);display:block;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.pl ul{list-style:none}.pl li{padding:10px 0;border-bottom:1px solid var(--line);font-size:18px}
+.qs{list-style:none;counter-reset:q;max-width:900px}
+.qs li{counter-increment:q;padding:18px 0;border-top:1px solid var(--line);font-family:"Noto Naskh Arabic",serif;font-size:clamp(21px,2.1vw,27px);display:grid;grid-template-columns:48px 1fr}
+.qs li::before{content:counter(q);color:var(--gold);font-family:"IBM Plex Sans Arabic";font-size:16px;padding-top:8px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:980px){.psy,.kp{grid-template-columns:repeat(2,1fr)}.chs{grid-template-columns:repeat(2,1fr)}.mds{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){
- .meter,.duo,.evi{grid-template-columns:1fr}
- .res{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:24px}
- .evi .tall{grid-row:auto}
- .toc{gap:6px 20px}
-}
-@media print{.meter{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}.duo,.evi,.g2{grid-template-columns:1fr 1fr!important}.g3{grid-template-columns:repeat(3,1fr)!important}.kpis{grid-template-columns:1fr 1fr!important}.krs{grid-template-columns:repeat(3,1fr)!important}.items li{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}.swot{grid-template-columns:1fr 1fr!important}.res{border-inline-start:1px solid var(--line)!important;padding-inline-start:40px!important;border-top:0!important;padding-top:0!important}.evi .tall{grid-row:span 2!important}.jr{grid-template-columns:repeat(7,minmax(0,1fr))!important;border-top:1px solid var(--line)!important;border-inline-start:0!important;margin-inline-start:0!important}.jr li{border-inline-start:1px solid var(--line)!important;padding:26px 12px 0!important}.jr li:first-child{border-inline-start:0!important}.jr li:before{top:-7px!important;inset-inline-start:12px!important}.w{width:1140px!important}}
-@media print{input[type=range]{display:none}.toc a{border:0}.jr li,.evi figure{break-inside:avoid}}
-
-
-.eye{margin:28px 0 36px;padding:4px 0;padding-inline-start:24px;border-inline-start:3px solid var(--gold);max-width:820px}
-.eye small{display:block;font-size:15px;font-weight:500;color:var(--gold);margin-bottom:6px;font-family:"IBM Plex Sans Arabic",sans-serif}
-.eye b{display:block;font-family:"Noto Naskh Arabic",serif;font-weight:600;font-size:clamp(25px,3vw,36px);line-height:1.75;color:var(--ink)}
-.paper .eye{border-color:#8a5a2b}.paper .eye small{color:#8a5a2b}.paper .eye b{color:var(--pink)}
-@media print{.eye{break-inside:avoid}}
-
-/* presenter */
-.prog{position:fixed;top:0;inset-inline:0;height:2px;z-index:9;background:transparent}
-.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
-.count{position:fixed;bottom:16px;inset-inline-start:18px;font-size:14px;color:var(--dim);z-index:9;font-variant-numeric:tabular-nums}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (min-width:1024px) and (min-height:700px){html{scroll-snap-type:y proximity}.slide{scroll-snap-align:start}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-@media (max-width:820px){
- body{font-size:17.5px}
- .g2,.g3,.kpis,.krs{grid-template-columns:1fr}
- .items li{grid-template-columns:1fr}
- .swot{grid-template-columns:1fr}.swot>div:nth-child(odd){border-inline-end:0;padding-inline-end:0}.swot>div:nth-child(even){padding-inline-start:0}
- .lens li{grid-template-columns:1fr;gap:8px}
- .year{grid-template-columns:1fr 1fr}.year div:nth-child(3){border-inline-start:0}
- .bar{grid-template-columns:96px 1fr;gap:10px}
- .ladder{height:260px}
- .count{display:none}
- .slide{min-height:auto}
- .cover{min-height:100svh}
+ body{font-size:17px}.slide .in{padding:84px 22px}
+ .three,.facts,.eg,.ag,.pl,.tl{grid-template-columns:1fr;gap:26px}
+ .hero-n{grid-template-columns:1fr}.hero-n div{border-bottom:1px solid var(--line);padding-bottom:18px}
+ .psy,.kp,.chs,.mds{grid-template-columns:1fr}
+ .eng{max-width:360px;margin:0 auto}
+ .wall{gap:34px 18px}.wt{gap:5px;height:120px}.bt{width:29px}.cards.c3{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr;gap:44px}
 }
 @media print{
- @page{size:1280px 800px;margin:0}
- html{scroll-snap-type:none}
- body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:17px}
- .slide{min-height:800px;break-before:page;border:0;padding:64px 0 48px}
- .slide.long{min-height:auto}
- .rv{opacity:1;transform:none}
- .prog,.count,.btn{display:none}
- details .body{display:block}
- details summary:after{content:""}
- .items li,.kpi,.okr,.qs li,.swot>div,.lens li{break-inside:avoid}
+ .rv{opacity:1!important;transform:none!important}
+ .three{grid-template-columns:repeat(3,1fr)!important}.facts{grid-template-columns:repeat(2,1fr)!important}
+ .psy{grid-template-columns:repeat(4,1fr)!important}.eg{grid-template-columns:400px 1fr!important}
+ .ag,.pl{grid-template-columns:1fr 1fr!important}.tl{grid-template-columns:repeat(3,1fr)!important}
+ .kp,.chs{grid-template-columns:repeat(5,1fr)!important}.mds{grid-template-columns:repeat(4,1fr)!important}
+ .hero-n{grid-template-columns:repeat(3,1fr)!important}.cards{grid-template-columns:repeat(2,1fr)!important}.cards.c3{grid-template-columns:repeat(3,1fr)!important}
+ .slide .in{padding:70px 56px!important}.hint{display:none}
 }
-</style>
-</head>
-<body>
-<div class="prog" aria-hidden="true"><i></i></div>
-<div class="count" aria-hidden="true" dir="ltr"></div>
-
-<!-- 1 -->
-<header class="slide cover">
- <div class="w"><div class="mark">كُن</div></div>
- <div class="w rv">
-  <div class="kick">قراءة خاصة أعدت لإدارة الغزالي العقارية</div>
-  <h1>بيوت جاهزة<br>وقيمة لم تُروَ بعد</h1>
-  <p class="lead" style="margin-top:26px">قرأنا الغزالي كما يقرؤه المشتري والبنك والسوق<br>هذه خلاصة ما رأيناه وما يمكن أن يتحرك خلال عام</p>
-  <p class="trust">كل رقم هنا مأخوذ من موقعكم أو من تقرير سوق منشور ومصدره مكتوب تحته<br>ما هو تقدير مكتوب أنه تقدير</p>
-  <ol class="toc" aria-label="المحتوى">
-   <li><a href="#core"><b>01</b>الأرقام</a></li>
-   <li><a href="#first"><b>02</b>الدليل</a></li>
-   <li><a href="#gaps"><b>03</b>التشخيص</a></li>
-   <li><a href="#lens"><b>04</b>المنهج</a></li>
-   <li><a href="#deal"><b>05</b>الشراكة</a></li>
-  </ol>
-  <a class="btn" href="algazali-kon-reading.pdf">النسخة الكاملة PDF</a>
- </div>
- <div class="w"><div class="meta"><span>كُن · البحث والتطوير وتطوير الأعمال</span><span>31 ديسمبر 2026</span><span>من مصادر عامة منشورة</span></div></div>
-</header>
-
-<!-- 2 -->
-<section class="slide" id="core">
- <div class="w rv">
-  <div class="kick"><span class="n">01</span>الحقيقة في رقم واحد</div>
-  <div class="hero-num">122<small>مليون ريال</small></div>
-  <h2 style="margin-top:28px;max-width:24ch">قيمة الوحدات الجاهزة المتاحة اليوم بأدنى أسعاركم المعلنة</h2><div class="eye"><small>ما يغير الصورة</small><b>كل شهر لا يتحرك فيه المخزون يأخذ من الغزالي نحو 700 ألف ريال دون أن يظهر في أي فاتورة</b></div>
-  <div class="g3 rule" style="margin-top:20px">
-   <div><h3>292 وحدة</h3><p class="mute">متاحة من أصل 762 على موقعكم</p></div>
-   <div><h3>نحو 700 ألف ريال شهريا</h3><p class="mute">كلفة الانتظار التقديرية بافتراض كلفة مال 7% سنويا<br>تُصحح بأرقامكم</p></div>
-   <div><h3>38% أقل</h3><p class="mute">صفقات جدة السكنية في الربع الثالث 2026 مقارنة بالعام السابق</p></div>
-  </div>
-  <p class="src">المصدر: مخزون algazali.sa المحدث 20 ديسمبر 2026 (762 وحدة · 292 متاحة · 74 محجوزة · 396 مباعة) والقيمة مجموع سعر البداية المعلن للوحدات المتاحة · السوق: Cavendish Maxwell عبر TradeArabia</p>
- </div>
-</section>
-
-
-<!-- meter -->
-<section class="slide" id="wait">
- <div class="w rv">
-  <div class="kick"><span class="n">02</span>عداد الانتظار</div>
-  <h2>الانتظار ليس مجانيا وله سعر يمكن حسابه</h2><div class="eye"><small>ما يغير الصورة</small><b>كل يوم انتظار يساوي 23,400 ريال تدفعونها ولا يراها المشتري</b></div>
-  <p class="mute" style="margin-bottom:34px">حركوا الرقمين بأرقامكم الحقيقية<br>الحساب بسيط عمدا: قيمة المتاح × كلفة المال × مدة الانتظار</p>
-  <div class="meter">
-   <div class="ctl">
-    <label for="r"><span class="row"><span>كلفة المال السنوية</span><output id="ro" for="r">7%</output></span><input id="r" type="range" min="3" max="14" step="0.5" value="7" aria-describedby="rn"></label>
-    <label for="m"><span class="row"><span>أشهر حتى يُباع المتاح</span><output id="mo" for="m">12</output></span><input id="m" type="range" min="1" max="36" step="1" value="12"></label>
-    <p id="rn" class="mute" style="font-size:15px">7% افتراض منا يشمل التمويل والفرصة البديلة ولا يشمل الصيانة والرسوم</p>
-   </div>
-   <div class="res" aria-live="polite">
-    <div class="k mute" style="font-size:16px">كلفة الانتظار التقديرية</div>
-    <div class="big"><span id="tot">8.5</span><small>مليون ريال</small></div>
-    <div class="eq">
-     <div><b id="day">23,400</b><span>ريال كل يوم</span></div>
-     <div><b id="disc">7%</b><span>خصم صامت على كل المتاح تدفعونه دون أن يراه المشتري</span></div>
-    </div>
-   </div>
-  </div>
-  <p class="src">تقدير كُن على قيمة 122,058,000 ريال للمتاح بأسعار البداية · يُستبدل بكلفة المال الفعلية وسرعة البيع في جلسة الأرقام</p>
- </div>
-</section>
-
-<!-- 3 -->
-<section class="slide paper" id="stock">
- <div class="w rv">
-  <div class="kick"><span class="n">03</span>أين يقف المخزون</div>
-  <h2>الأحياء الأغلى بيعت والكتلة الباقية في الريان</h2><div class="eye"><small>ما يغير الصورة</small><b>المشتري الأعلى دخلا اشترى وانتهى<br>والباقي أمامكم أسرة شابة تقرر بالقسط لا بالصورة</b></div>
-  <figure data-picture aria-label="الوحدات المباعة والمحجوزة والمتاحة حسب الحي">
-   <div class="bars">
-    <div class="bar hi" style="--t:100%"><span>الريان</span><div class="tr" style="width:100%"><i class="s" style="flex:140"></i><i class="a" style="flex:130"></i></div></div>
-    <div class="bar"><span></span><div style="font-size:15px;margin-top:-10px"><b style="color:#a8512b">130 متاحة</b> من 270 · 45% من كل المتاح لديكم</div></div>
-    <div class="bar"><span>الصفا</span><div class="tr" style="width:74%"><i class="s" style="flex:124"></i><i class="a" style="flex:76"></i></div></div>
-    <div class="bar"><span></span><div style="font-size:15px;margin-top:-10px">76 متاحة من 200</div></div>
-    <div class="bar"><span>السندس</span><div class="tr" style="width:47%"><i class="s" style="flex:124"></i><i class="a" style="flex:4"></i></div></div>
-    <div class="bar"><span></span><div style="font-size:15px;margin-top:-10px">4 متاحة من 128</div></div>
-    <div class="bar"><span>أبحر الشمالية</span><div class="tr" style="width:36%"><i class="s" style="flex:29"></i><i class="a" style="flex:67"></i></div></div>
-    <div class="bar"><span></span><div style="font-size:15px;margin-top:-10px">67 متاحة من 96 · تحت الإنشاء</div></div>
-    <div class="bar"><span>النهضة والسلامة والزهراء والنعيم</span><div class="tr" style="width:25%"><i class="s" style="flex:53"></i><i class="a" style="flex:15"></i></div></div>
-    <div class="bar"><span></span><div style="font-size:15px;margin-top:-10px">15 متاحة من 68 · منها 14 في مشروع النهضة الجديد</div></div>
-   </div>
-   <figcaption>الجزء الملون متاح والفاتح مباع أو محجوز · من مخزون موقعكم المحدث 20 ديسمبر 2026</figcaption>
-  </figure>
-  <p style="margin-top:26px">عميلكم الأعلى دخلا اشترى بسرعة<br>من بقي أمامكم مشتر مختلف تماما: أسرة شابة تقرر بالقسط الشهري والدعم السكني قبل أن تقرر بالصورة</p>
-  <p class="src">المصدر: صفحة المشاريع في algazali.sa · 38 مشروعا · قراءة 20 و31 ديسمبر 2026 دون تغيير في الأرقام</p>
- </div>
-</section>
-
-<!-- 4 -->
-<section class="slide" id="pace">
- <div class="w rv">
-  <div class="kick"><span class="n">04</span>سرعة البيع</div>
-  <h2>المخزون الجديد هو الأكبر والسؤال كم شهرا سيأخذ</h2><div class="eye"><small>ما يغير الصورة</small><b>ستة مشاريع متجاورة بنفس المساحة ونفس السعر تجعل الانتظار يبدو أذكى قرار</b></div>
-  <figure data-picture aria-label="نسبة الوحدات المتاحة حسب جيل المشاريع">
-   <div class="ladder">
-    <div><span>المشاريع 200 إلى 209</span><b>9%</b><i style="height:9%"></i></div>
-    <div><span>المشاريع 210 إلى 225</span><b>35%</b><i style="height:35%"></i></div>
-    <div class="on"><span>المشاريع 226 إلى 238</span><b>82%</b><i style="height:82%"></i></div>
-   </div>
-   <figcaption>نسبة الوحدات التي ما زالت متاحة في كل مجموعة · 11 من 120 · 69 من 198 · 124 من 152</figcaption>
-  </figure>
-  <div class="g2" style="margin-top:34px">
-   <p>جزء من هذه النسبة طبيعي لأن المشاريع الأحدث في بدايتها<br>لكن 124 وحدة جديدة تدخل سوقا تراجعت صفقاته 38% بنفس طريقة البيع السابقة والرقم الذي يحسم الصورة هو كم وحدة تبيعون شهريا اليوم مقارنة بالعام الماضي</p>
-   <p class="mute">وفي الريان ستة مشاريع متجاورة (220 إلى 225) بنفس المساحة تقريبا وبنفس السعر 395 ألفا<br>أمام خيارات متطابقة يؤجل العقل القرار لأن الانتظار يبدو آمنا</p>
-  </div>
-  <p class="src">المصدر: أرقام المتاح والإجمالي لكل مشروع كما تظهر في algazali.sa · المجموعات حسب رقم المشروع</p>
- </div>
-</section>
-
-<!-- 5 -->
-<section class="slide" id="market">
- <div class="w rv">
-  <div class="kick"><span class="n">05</span>السوق من حولكم</div>
-  <h2>الأسعار صامدة والمشتري يفكر أطول</h2><div class="eye"><small>ما يغير الصورة</small><b>الأسعار ارتفعت والصفقات انخفضت <bdi dir="ltr">38%</bdi><br>المشكلة لم تكن السعر بل سبب الشراء اليوم</b></div>
-  <div class="g3 rule">
-   <div><h3><bdi dir="ltr">−38%</bdi></h3><p class="mute">عدد الصفقات السكنية في جدة على أساس سنوي في الربع الثالث 2026 (Cavendish Maxwell)</p></div>
-   <div><h3><bdi dir="ltr">+3.3%</bdi></h3><p class="mute">أسعار الشقق في جدة خلال نفس الفترة<br>السعر لم يكن السبب</p></div>
-   <div><h3><bdi dir="ltr">+6,200</bdi></h3><p class="mute">وحدة جديدة متوقعة قبل نهاية 2026<br>كل شهر يضيف بدائل أمام نفس المشتري</p></div>
-  </div>
-  <figure data-picture aria-label="سعر المتر لدى الغزالي مقارنة بمتوسط جدة" style="margin-top:40px">
-   <h3 style="font-size:20px">أنتم الخيار العادل في جدة ولا تقولون ذلك</h3>
-   <div class="ruler">
-    <div class="ax"></div>
-    <!-- scale 3000..5000 => 0..100% from right (RTL uses inset-inline-start = right) -->
-    <div class="tk" style="right:0"></div><div class="tkl" style="right:0">3,000</div>
-    <div class="tk" style="right:25%"></div><div class="tkl" style="right:25%">3,500</div>
-    <div class="tk" style="right:50%"></div><div class="tkl" style="right:50%">4,000</div>
-    <div class="tk" style="right:75%"></div><div class="tkl" style="right:75%">4,500</div>
-    <div class="tk" style="right:100%"></div><div class="tkl" style="right:100%">5,000</div>
-    <div class="span r" style="right:20.9%;width:25.4%"></div><div class="nm" style="right:33.6%;color:var(--gold)">الغزالي في الريان 3,417 إلى 3,925</div>
-    <div class="span s" style="right:49.6%;width:23.1%;top:70px;height:8px"></div>
-    <div class="avg" style="right:55%"></div><div class="avgl" style="right:55%">متوسط جدة نحو 4,100 (JLL)</div>
-   </div>
-   <figcaption>ريال لكل متر مربع للشقق · الشريط الفاتح نطاق الصفا 3,992 إلى 4,455 · مصادر السوق تختلف في المنهج فنقرؤها كمدى</figcaption>
-  </figure>
-  <p class="src">المصادر: Cavendish Maxwell عن الربع الثالث 2026 عبر TradeArabia · JLL عبر Arab News · Enterprise 7 ديسمبر 2026 · سعر المتر للغزالي = سعر البداية ÷ المساحة المعلنة</p>
- </div>
-</section>
-
-
-<!-- first number -->
-<section class="slide" id="first">
- <div class="w rv">
-  <div class="kick"><span class="n">06</span>أول رقم يراه المشتري</div>
-  <h2 style="max-width:24ch">حاسبتكم تعرض قسطا أكبر بأربع مرات من قسط وحدتكم المعتادة</h2>
-  <div class="duo">
-   <div class="old">
-    <div class="k">ما تعرضه الحاسبة عند فتحها</div>
-    <div class="v">12,463<small>ريال شهريا</small></div>
-    <p>عقار بمليون ونصف وتمويل 100% وربح ثابت على 20 سنة</p>
-   </div>
-   <div class="new">
-    <div class="k">قسط وحدة بسعر البداية الأكثر شيوعا لديكم بنفس منطق الحاسبة</div>
-    <div class="v">3,070<small>ريال شهريا تقريبا</small></div>
-    <p>410 آلاف ودفعة أولى 10% وبنفس النسبة والمدة · تقدير كُن</p>
-   </div>
-  </div>
-  <div class="g2" style="margin-top:44px">
-   <figure class="shot"><img src="ev/inst.jpg" width="752" height="312" alt="لقطة من حاسبة الغزالي: القسط الشهري 12,463 ريالا وإجمالي التمويل 1,500,000"></figure>
-   <div>
-    <p>94% من وحداتكم المتاحة في مشاريع يبدأ سعرها تحت 600 ألف وأعلى سعر بداية معلن لديكم 1.25 مليون<br>ومع ذلك تبدأ الحاسبة بمليون ونصف ويبدأ البحث الذكي بحد أقصى 3 ملايين وتمتد شرائح الميزانية حتى خمسة ملايين فأكثر</p>
-    <p class="mute" style="margin-top:14px">أول رقم يُرى يصبح المرساة التي يقيس بها العقل كل ما بعده</p><div class="eye" style="margin-top:22px"><small>ما يغير الصورة</small><b>الأسرة التي تدفع إيجارا بثلاثة آلاف ترى 12 ألفا فتغلق الصفحة وهي تظن أن الغزالي ليس لها</b></div>
-   </div>
-  </div>
-  <p class="src">لقطة من algazali.sa/financing على مقاس iPhone في 31 ديسمبر 2026 · الوسيط والنسبة من أسعار البداية للمشاريع التي فيها وحدات متاحة · 3,070 = 369,000 × (1 + 4.5% × 20) ÷ 240 مع تكافل بنفس نسبة الحاسبة</p>
- </div>
-</section>
-
-<!-- evidence -->
-<section class="slide long" id="proof">
- <div class="w rv">
-  <div class="kick"><span class="n">07</span>من جوال أي عميل اليوم</div>
-  <h2>خمس لقطات تكفي لتشرح لماذا يتردد المشتري</h2><div class="eye"><small>ما يغير الصورة</small><b>لم نفتح أي نظام داخلي<br>كل هذا يراه أي زائر من جواله الآن</b></div>
-  <p class="mute" style="margin-bottom:30px">لم نفتح أي نظام داخلي<br>هذا ما يراه أي زائر الآن</p>
-  <div class="evi">
-   <figure class="tall"><div class="shot dark"><img src="ev/claim.jpg" width="760" height="618" alt="لقطة: الأداة المالية المعتمدة · متوافقة مع أنظمة ساما"></div>
-    <h3>«الأداة المالية المعتمدة» و«متوافقة مع أنظمة ساما»</h3><p>بينما تقول الرئيسية إن النتائج «تقديرية وليست عرض تمويل»<br>ادعاء الاعتماد يحتاج سندا منشورا أو يُحذف قبل أن يسأل عنه أحد</p></figure>
-   <figure><div class="shot"><img src="ev/staff.jpg" width="760" height="160" alt="لقطة: نسبة الربح السنوية يكتبها الموظف يدويا"></div>
-    <h3>تعليمة للموظف ظاهرة للعميل</h3><p>«يكتبها الموظف يدويًا» تعني للمشتري أن الرقم أمامه غير نهائي</p></figure>
-   <figure><div class="shot"><img src="ev/warn.jpg" width="752" height="204" alt="لقطة: نسبة التمويل الحالية 100% تتجاوز الحد المسموح لدى الراجحي 90%"></div>
-    <h3>الحاسبة تبدأ بتحذير من نفسها</h3><p>الإعداد الافتراضي يتجاوز حد البنك فتظهر رسالة تحذير قبل أن يلمس الزائر أي رقم</p></figure>
-   <figure><div class="shot"><img src="ev/flat.jpg" width="752" height="138" alt="لقطة: إجمالي هامش الربح 1,350,000 ريال"></div>
-    <h3>ربح 1,350,000 على عقار بمليون ونصف</h3><p>طريقة الاحتساب الافتراضية ثابتة فيبدو البيت كأنه سيكلف الضعف</p></figure>
-   <figure><div class="shot dark"><img src="ev/review.jpg" width="760" height="136" alt="لقطة: زر ملاحظة للإدارة في صفحة التقييم"></div>
-    <h3>«ملاحظة للإدارة» في صفحة التقييم</h3><p>زر داخلي في واجهة عامة<br>صغير لكنه يقول إن الموقع لم يُراجع بعين المشتري</p></figure>
-  </div>
-  <p class="src">كل اللقطات من algazali.sa و algazali.sa/financing و algazali.sa/review على مقاس iPhone في 31 ديسمبر 2026 دون أي تعديل</p>
- </div>
-</section>
-
-<!-- journey -->
-<section class="slide" id="journey">
- <div class="w rv">
-  <div class="kick"><span class="n">08</span>رحلة المشتري</div>
-  <h2>سبع محطات من الإعلان إلى المفتاح وأين يتسرب المشتري</h2><div class="eye"><small>ما يغير الصورة</small><b>خمسة من سبعة تسربات تُصلح دون أن تغيروا المنتج أو السعر</b></div>
-  <ol class="jr">
-   <li><span class="st">1</span><h3>الإعلان</h3><p>أربع منصات إعلانية مفعلة <bdi dir="ltr">(Google · Meta · TikTok · Snap)</bdi> ولا يظهر ما يربط الإعلان بالصفقة</p></li>
-   <li><span class="st">2</span><h3>البحث</h3><p>النسخة الأولى من الصفحة التي تلتقطها محركات البحث ومعاينات واتساب تعرض «وحدة متاحة الآن 0»</p></li>
-   <li><span class="st">3</span><h3>الرسالة</h3><p>«أرقى أحياء جدة» و«تعيد تعريف الفخامة» لمشتر سعر بداية وحدته الأكثر شيوعا 410 آلاف</p></li>
-   <li><span class="st">4</span><h3>القسط</h3><p>أول قسط يراه 12,463 ريالا بدل نحو 3 آلاف</p></li>
-   <li class="q"><span class="st">5</span><h3>الاتصال</h3><p>زمن الرد الأول وما يحدث ليلا لا يُرى من الخارج</p></li>
-   <li class="q"><span class="st">6</span><h3>المعاينة والبنك</h3><p>نسبة من عاين ثم حجز ومن رُفض تمويله تُقرأ في الجلسة</p></li>
-   <li><span class="st">7</span><h3>بعد المفتاح</h3><p>لا مجتمع ملاك ولا إحالة ظاهرة مع 396 وحدة مباعة</p></li>
-  </ol>
-  <div class="legend"><span><i></i>تسرب رأيناه من الخارج</span><span><i class="q"></i>يُقاس بأرقامكم في أول أسبوعين</span></div>
-  <p class="lead" style="margin-top:34px;max-width:46ch">خمسة تسربات من سبعة تُصلح دون تغيير المنتج أو السعر<br>لهذا نبدأ منها</p>
-  <p class="src">المصادر: كود algazali.sa قبل التشغيل (curl) · نصوص الصفحات · لقطات 31 ديسمبر 2026</p>
- </div>
-</section>
-
-<!-- 6 -->
-<section class="slide long" id="gaps">
- <div class="w rv">
-  <div class="kick"><span class="n">09</span>التشخيص</div>
-  <h2>ثلاث فجوات تصنع البطء وكلها قابلة للإغلاق</h2><div class="eye"><small>ما يغير الصورة</small><b>المشتري لا يرفض الغزالي<br>يؤجل لأنه لا يجد سببا ليقرر اليوم</b></div>
-  <ul class="items">
-   <li><div><h3>فجوة الرسالة</h3><span class="psy">مبدأ التطابق الذاتي: يشتري الإنسان ما يرى نفسه فيه</span></div><div class="why">الموقع يقول «أرقى أحياء جدة» و«مشاريع تعيد تعريف الفخامة» بينما أغلب المعروض شقة 107 أمتار بـ395 ألفا<br>الأسرة الشابة تقرأ الفخامة على أنها <em>ليست لي</em> فتغادر قبل أن ترى أن القسط يناسبها</div></li>
-   <li><div><h3>فجوة القرار</h3><span class="psy">انحياز البقاء على الوضع وعبء الخيارات المتشابهة</span></div><div class="why">مشاريع متطابقة بأرقام لا بأسماء وتوفر كبير معلن ولا سبب واضح لاختيار اليوم أو لتفضيل مشروع على آخر<br>النتيجة <em>تأجيل طبيعي</em> لا رفض</div></li>
-   <li><div><h3>فجوة الثقة</h3><span class="psy">سهولة المعالجة: ما يبدو مرتبا يُصدَّق أسرع</span></div><div class="why">عبارات داخلية ظاهرة للعميل ورسالتان متعارضتان عن التمويل وفريق بلا وجوه وعنوان هو «جدة» فقط<br>قرار بنصف مليون يبحث عن أي إشارة شك وهنا <em>يجدها مجانا</em></div></li>
-  </ul>
-  <h3 style="margin-top:44px">ما رصدناه بالتفصيل</h3>
-  <p class="mute" style="font-size:16px">عشرة بنود كلها تُرى اليوم من جوال أي عميل · تحقق منها مجددا في 31 ديسمبر 2026</p>
-  <details><summary>عبارات الموظف تظهر للعميل</summary><div class="body">في حاسبة التمويل «نسبة الربح السنوية يكتبها الموظف يدويًا»<br>وفي صفحة التقييم زر «ملاحظة للإدارة»<br>كلاهما يقول للمشتري إن الواجهة لم تُراجع بعينه</div></details>
-  <details><summary>رسالتان متعارضتان عن التمويل</summary><div class="body">الرئيسية تقول «لا نعرض نسب تمويل من عندنا» و«كل النتائج تقديرية وليست عرض تمويل» وصفحة الحاسبة تصف نفسها «الأداة المالية المعتمدة» و«متوافقة مع أنظمة ساما»<br>التناقض في المال أسرع ما يهدم الثقة وادعاء الاعتماد يحتاج سندا منشورا</div></details>
-  <details><summary>الحاسبة تبدأ بأقسى مشهد</summary><div class="body">القيم الافتراضية عقار بمليون ونصف وتمويل 100% يتجاوز حد البنك فتظهر رسالة تحذير وطريقة احتساب ثابتة تُظهر إجمالي ربح 1,350,000 وقسطا شهريا 12,463<br>أول ما يراه المتردد أن بيته سيكلفه الضعف تقريبا</div></details>
-  <details><summary>البحث يخاطب ميزانية غير ميزانية مشتريكم</summary><div class="body">شرائح الميزانية في الرئيسية تبدأ بـ«حتى مليون» وتمتد إلى خمسة ملايين فأكثر والبحث الذكي يبدأ بحد أقصى 3 ملايين<br>أعلى سعر بداية معلن لديكم 1.25 مليون و94% من المتاح تحت 600 ألف<br>مشتريكم الحقيقي يجد كل ميزانيته في الشريحة الأولى والباقي فارغ</div></details>
-  <details><summary>محركات البحث ترى أصفارا</summary><div class="body">الصفحة قبل تشغيل الجافاسكربت تعرض «وحدة متاحة الآن 0» و«0 مشروع»<br>Google ومعاينات الروابط في واتساب لا ترى المخزون فتضيع عبارات مثل «شقق للبيع في الريان»</div></details>
-  <details><summary>عنوانان واسم تجاري مختلف</summary><div class="body">رابط المشاركة الرسمي algazali.com.sa والموقع يعمل على algazali.sa. والواجهة تقول «شركة» بينما السجل التجاري المعروض «مؤسسة عبدالله حسن بن احمد الغزالي العقارية»<br>الأفضل أن يُشرح لا أن يُكتشف</div></details>
-  <details><summary>أربعة أسماء لعلامة واحدة</summary><div class="body">الغزالي · GAZALI · Gazali Residence · ALGAZALI RESIDENCE. كل اسم يبدأ رصيده من الصفر</div></details>
-  <details><summary>بيانات تحتاج مراجعة</summary><div class="body">Gazali Residence أبحر G3 يظهر بمساحة 33 مترا وسعر 269 ألفا (نحو 8,150 للمتر) بينما G4 بمساحة 46 مترا يبدأ من 169 ألفا<br>المشتري الدقيق يرى التناقض قبل أن يرى الوحدة</div></details>
-  <details><summary>الإعلان يُدفع والصفقة لا تُقاس</summary><div class="body">على الموقع وسوم أربع منصات إعلانية <bdi dir="ltr">(Google Ads · Meta · TikTok · Snap)</bdi> والرحلة تنتهي بنموذج «اطلب اتصالا» وواتساب عام<br>لا يُعرف أي إعلان باع وحدة</div></details>
-  <details><summary>لا شيء بعد المفتاح</summary><div class="body">لا مجتمع ملاك ولا إحالة ولا خدمة ما بعد البيع ظاهرة<br>أرخص مشتر قادم هو جار أو قريب لمالك سعيد</div></details>
- </div>
-</section>
-
-<!-- 7 -->
-<section class="slide" id="swot">
- <div class="w rv">
-  <div class="kick"><span class="n">10</span>الصورة كاملة</div>
-  <h2>قوة حقيقية والوقت هو المتغير</h2><div class="eye"><small>ما يغير الصورة</small><b>أقوى ما لديكم وحدة جاهزة للسكن اليوم في سوق يخاف التأخير<br>ولا تتصدر رسالتكم</b></div>
-  <div class="swot">
-   <div><h3>القوة</h3><ul><li>مخزون جاهز للتسليم الفوري في سوق يخشى التأخير</li><li>سعر متر أقل من متوسط جدة في أحياء مطلوبة</li><li>396 وحدة مباعة و8 مشاريع مكتملة البيع</li><li>موقع بمخزون حي وأدوات تمويل ومقارنة متقدمة</li></ul></div>
-   <div><h3>الضعف</h3><ul><li>رسالة فخامة لا تطابق المنتج ولا المشتري</li><li>مشاريع بأرقام بلا أسماء ولا قصص</li><li>تشابه شبه كامل بين مشاريع الريان</li><li>إشارات ثقة ناقصة أو متعارضة</li></ul></div>
-   <div><h3>الفرص</h3><ul><li>التموضع كأوضح طريق لأول بيت في جدة</li><li>برنامج مستثمرين لاستوديوهات أبحر</li><li>396 مالكا كقناة إحالة</li><li>الربوة والسلامة تُطلقان بنظام بيع جديد</li></ul></div>
-   <div><h3>المخاطر</h3><ul><li>استمرار تباطؤ الصفقات مع زيادة المعروض</li><li>الانجرار إلى خصومات تمس الملاك السابقين</li><li>عبارات امتثال قد تُفهم كادعاء رسمي</li><li>تقادم المخزون الجاهز وارتفاع صيانته</li></ul></div>
-  </div>
- </div>
-</section>
-
-<!-- 8 -->
-<section class="slide" id="bets">
- <div class="w rv">
-  <div class="kick"><span class="n">11</span>أين تختبئ القيمة</div>
-  <h2>خمس رهانات مرتبة بالأثر</h2><div class="eye"><small>ما يغير الصورة</small><b>حين يقارن المشتري قسطكم بإيجاره الحالي تربحون المقارنة في الريان قبل أي خصم</b></div>
-  <ul class="items">
-   <li><div><h3>أول بيت بوضوح</h3></div><div class="why">رسالة جديدة تبدأ بالقسط قبل السعر وبالدعم قبل الدفعة<em>القيمة</em> تحويل أعلى للزيارات نفسها دون أي خصم</div></li>
-   <li><div><h3>القسط على كل بطاقة</h3></div><div class="why">الحاسبة تتحول من صفحة منفصلة إلى رقم شهري ظاهر بافتراضات شفافة<em>القيمة</em> المشتري يقارن قسطكم بإيجاره الحالي وهي مقارنة تربحونها في الريان</div></li>
-   <li><div><h3>لكل مشروع شخصية</h3></div><div class="why">اسم وقصة وسبب تفضيل لكل مشروع من مشاريع الريان وترتيب عرض لا يجعلها تتنافس<em>القيمة</em> بيع متوازٍ بدل أن يأكل مشروع من آخر</div></li>
-   <li><div><h3>أبحر للمستثمر</h3></div><div class="why">استوديوهات من 169 ألفا تُقدَّم كمنتج دخل بحاسبة عائد وشريك تشغيل مرخص<em>القيمة</em> جمهور جديد كليا خارج شريحة السكن</div></li>
-   <li><div><h3>دائرة الملاك</h3></div><div class="why">خدمة ومناسبات ومكافأة إحالة مدروسة لمئات الأسر المالكة<em>القيمة</em> أرخص قناة بيع لديكم وتقييمات حقيقية تبني الثقة للمشتري القادم</div></li>
-  </ul>
- </div>
-</section>
-
-<!-- 9 -->
-<section class="slide" id="lens">
- <div class="w rv">
-  <div class="kick"><span class="n">12</span>منهج كُن</div>
-  <h2>ميزان كُن: سبع عدسات تقيس المسافة بين القائم والممكن</h2><div class="eye"><small>ما يغير الصورة</small><b>أكبر مسافة ليست في المنتج بل في الصورة<br>3 من 10 اليوم والممكن 9</b></div>
-  <p class="mute" style="margin-bottom:22px">لا نبدأ بالحل<br>نقيس كل عدسة من 10 الآن وما يمكن أن تصل إليه ثم نعمل على أكبر مسافة أولا<br>هذه قراءة خارجية أولية تكتمل بأرقامكم</p>
-  <ul class="lens">
-   <li><b>المشتري</b><div class="m" aria-label="الآن 4 الممكن 9"><i style="width:40%"></i><u style="right:90%"></u></div><span class="q">الآن 4 · الممكن 9 · الرسالة لا تخاطبه</span></li>
-   <li><b>الأرقام</b><div class="m" aria-label="الآن 5 الممكن 9"><i style="width:50%"></i><u style="right:90%"></u></div><span class="q">الآن 5 · الممكن 9 · كلفة الانتظار غير مرئية</span></li>
-   <li><b>التسربات</b><div class="m" aria-label="الآن 4 الممكن 9"><i style="width:40%"></i><u style="right:90%"></u></div><span class="q">الآن 4 · الممكن 9 · من الإعلان إلى البنك</span></li>
-   <li><b>الصورة</b><div class="m" aria-label="الآن 3 الممكن 9"><i style="width:30%"></i><u style="right:90%"></u></div><span class="q">الآن 3 · الممكن 9 · أكبر مسافة</span></li>
-   <li><b>الآلة</b><div class="m" aria-label="الآن 6 الممكن 9"><i style="width:60%"></i><u style="right:90%"></u></div><span class="q">الآن 6 · الممكن 9 · أدوات قوية تحتاج ربطا</span></li>
-   <li><b>الفريق</b><div class="m" aria-label="غير مقروء من الخارج"><i style="width:0"></i><u style="right:90%"></u></div><span class="q">يُقرأ في الجلسة · النص والحافز وسرعة الرد</span></li>
-   <li><b>التوقيت</b><div class="m" aria-label="الآن 4 الممكن 9"><i style="width:40%"></i><u style="right:90%"></u></div><span class="q">الآن 4 · الممكن 9 · لا سبب لقرار اليوم</span></li>
-  </ul>
-  <div class="g3 rule" style="margin-top:36px">
-   <div><h3>نقرأ</h3><p class="mute">قراءة كهذه تصل قبل أي طلب وتُصحح بأرقامكم الداخلية</p></div>
-   <div><h3>نثبت</h3><p class="mute">مشروع واحد ومؤشر واحد وفرق يُرى خلال أسابيع</p></div>
-   <div><h3>نعمم</h3><p class="mute">ما نجح ينتقل لكل المشاريع ويُبنى نظام يستمر بدوننا</p></div>
-  </div>
- </div>
-</section>
-
-<!-- 10 -->
-<section class="slide" id="kpi">
- <div class="w rv">
-  <div class="kick"><span class="n">13</span>مؤشرات كُن للغزالي</div>
-  <h2>ثمانية أرقام تخبركم بالحقيقة كل أسبوع</h2><div class="eye"><small>ما يغير الصورة</small><b>كلفة العميل المحتمل رقم مريح<br>كلفة المفتاح هي الرقم الذي يقول الحقيقة</b></div>
-  <p class="mute" style="margin-bottom:24px">ليست مؤشرات تسويق<br>كل رقم مربوط بالمال أو بالمشتري أو بالسوق ويبدأ من خط أساس نحدده معا</p>
-  <div class="kpis">
-   <div class="kpi"><span class="code">CoW · كلفة الانتظار</span><h3>كم يكلفنا هذا الشهر</h3><p>قيمة المتاح × كلفة المال ÷ 12 تُعرض لكل مشروع</p></div>
-   <div class="kpi"><span class="code">MoS · أشهر المخزون</span><h3>متى ينتهي المتاح</h3><p>المتاح ÷ متوسط البيع الشهري<br>يكشف المشروع الذي يحتاج تدخلا قبل غيره</p></div>
-   <div class="kpi"><span class="code">CPK · كلفة المفتاح</span><h3>كم دفعنا لكل وحدة بيعت</h3><p>إنفاق الإعلان ÷ الوحدات المباعة فعلا بدل كلفة العميل المحتمل</p></div>
-   <div class="kpi"><span class="code">FRT · زمن الرد الأول</span><h3>كم دقيقة حتى نتصل</h3><p>من لحظة ترك الرقم إلى أول مكالمة ليلا ونهارا</p></div>
-   <div class="kpi"><span class="code">V2R · المعاينة إلى الحجز</span><h3>كم زائرا حجز</h3><p>نسبة من حجز من بين من عاين<br>أدق قياس لصدق الصور والوعد</p></div>
-   <div class="kpi"><span class="code">IC · وضوح القسط</span><h3>كم مشتريا رأى قسطه</h3><p>نسبة زوار المشاريع الذين رأوا رقما شهريا مناسبا لدخلهم</p></div>
-   <div class="kpi"><span class="code">RS · حصة الإحالة</span><h3>كم صفقة جاءت من مالك</h3><p>نسبة المبيعات القادمة من دائرة الملاك ومعارفهم</p></div>
-   <div class="kpi"><span class="code">TS · رصيد الثقة</span><h3>ماذا يقول الملاك علنا</h3><p>تقييمات Google من ملاك موثقين وعددها ومعدل الرد عليها</p></div>
-  </div>
- </div>
-</section>
-
-<!-- 11 -->
-<section class="slide long" id="okr">
- <div class="w rv">
-  <div class="kick"><span class="n">14</span>أهداف العام</div>
-  <h2>أربعة أهداف لكل منها ثلاث نتائج: مال وإنسان وسوق</h2>
-  <p class="mute">هكذا تقيس كُن أي هدف: لا يكتمل حتى يربح فيه المال والناس والسوق معا<br>الأرقام مقترحة وتُعاير بخط الأساس في أول أسبوعين</p>
-  <div class="okr"><h3>تحويل الجاهز إلى سيولة دون كسر السعر</h3><div class="krs"><div><b>مال</b>خفض أشهر المخزون إلى النصف وخفض كلفة الانتظار بنفس النسبة</div><div><b>إنسان</b>زمن رد أول أقل من 5 دقائق لكل طلب</div><div><b>سوق</b>صفر خصومات على الأسعار المعلنة في مشاريع الملاك السابقين</div></div></div>
-  <div class="okr"><h3>علامة واحدة يتذكرها الناس</h3><div class="krs"><div><b>مال</b>خفض كلفة المفتاح مع نمو البحث باسم الغزالي</div><div><b>إنسان</b>إغلاق بنود الثقة العشرة خلال 14 يوما ووجوه حقيقية للفريق</div><div><b>سوق</b>اسم وقصة لكل مشروع واسم واحد للعلامة في كل القنوات</div></div></div>
-  <div class="okr"><h3>آلة بيع تعرف من باع</h3><div class="krs"><div><b>مال</b>كلفة المفتاح محسوبة لكل صفقة ولكل قناة</div><div><b>إنسان</b>نص بيع وحافز يوجهان الفريق إلى ما يحتاج الغزالي بيعه أولا</div><div><b>سوق</b>ظهور المخزون الحقيقي في بحث Google لأحياء جدة</div></div></div>
-  <div class="okr"><h3>أبحر والملاك كمصدري نمو</h3><div class="krs"><div><b>مال</b>بيع أغلب وحدات أبحر قبل التسليم</div><div><b>إنسان</b>دائرة ملاك نشطة بخدمة ومناسبات</div><div><b>سوق</b>حصة إحالة واضحة من المبيعات ورصيد ثقة علني</div></div></div>
- </div>
-</section>
-
-<!-- 12 -->
-<section class="slide" id="ready">
- <div class="w rv">
-  <div class="kick"><span class="n">15</span>قبل أن نلتقي</div>
-  <h2>أغلب العمل جاهز<br>الباقي لا يعرفه إلا أنتم</h2>
-  <div class="split" role="img" aria-label="ثمانون بالمئة جاهز وعشرون بالمئة من الإدارة"><div class="a">جاهز الآن</div><div class="b">منكم</div></div>
-  <div class="g2" style="margin-top:26px">
-   <div><h3>جاهز</h3><p class="mute">خريطة المخزون وكلفة الانتظار · المشتري الحقيقي بثلاث شرائح · الرسالة الجديدة ونصوصها · قائمة إصلاحات الموقع مرتبة بالأثر · شخصيات مشاريع الريان · هيكل برنامج أبحر · دائرة الملاك · المؤشرات والأهداف · أول 14 يوما بالتفصيل</p></div>
-   <div><h3>منكم</h3><p class="mute">سرعة البيع الفعلية · الهوامش والحد الأدنى للسعر · كلفة الإعلان الحالية · ما جُرب من قبل · أهداف 2027 · كيف يعمل فريق المبيعات اليوم</p></div>
-  </div>
-  <p style="margin-top:28px" class="mute">وتُركب عليه أدوات كُن الجاهزة دون استبدال ما لديكم: «مُجسِّم كُن» لجولة ثلاثية الأبعاد على الجوال «أطلس كُن» للمخططات على الخريطة «عيان» للواقع المعزز و«توقيع كُن» للحجز والتوقيع الإلكتروني</p>
- </div>
-</section>
-
-<!-- 13 -->
-<section class="slide" id="deal">
- <div class="w rv">
-  <div class="kick"><span class="n">16</span>الشراكة</div>
-  <h2>كُن قسم تطوير الأعمال الخارجي للغزالي لعام كامل</h2>
-  <p class="lead" style="max-width:44ch">لسنا وكالة تسويق<br>نجلس حيث نرى المنظومة كلها من الأرض إلى ما بعد المفتاح ونُقاس بما يتحرك في المخزون والسمعة</p><div class="eye"><small>ما يغير الصورة</small><b>لا نربح إلا إذا ربحتم<br>وكل شيء باسم الغزالي من اليوم الأول</b></div>
-  <div class="year">
-   <div><span class="qn">الربع الأول</span><h3>تحريك الجاهز</h3><p>إصلاحات الثقة · الرسالة · القسط الظاهر · مشروع الإثبات ثم الريان والصفا</p></div>
-   <div><span class="qn">الربع الثاني</span><h3>العلامة وأبحر</h3><p>اسم واحد وقصص المشاريع · برنامج المستثمرين · آلة القياس</p></div>
-   <div><span class="qn">الربع الثالث</span><h3>الإطلاق الجديد</h3><p>الربوة والسلامة بقائمة اهتمام مسبقة وأولوية للملاك</p></div>
-   <div><span class="qn">الربع الرابع</span><h3>الاستدامة</h3><p>دائرة الملاك · نقل المعرفة للفريق · خطة 2028</p></div>
-  </div>
-  <div class="g3 rule" style="margin-top:36px">
-   <div><h3>بوابة كل 30 يوما</h3><p class="mute">نقيس الفرق مقابل خط أساس متفق عليه ونقرر معا الاستمرار</p></div>
-   <div><h3>التقدير بالقيمة</h3><p class="mute">الإدارة تحدد قيمة العمل بعد رؤية الخطة وفي التنفيذ حصة من النمو فوق خط الأساس<br>لا نربح إلا إذا ربحتم</p></div>
-   <div><h3>كل شيء ملككم</h3><p class="mute">الحسابات والبيانات والموقع باسم الغزالي من اليوم الأول وسرية كاملة للأرقام</p></div>
-  </div>
- </div>
-</section>
-
-<!-- 14 -->
-<section class="slide long" id="questions">
- <div class="w rv">
-  <div class="kick"><span class="n">17</span>لإدارة الغزالي</div>
-  <h2>أسئلة تُكمل الصورة</h2>
-  <p class="mute">لا يُجاب عنها بنعم أو لا<br>كل إجابة تغير شيئا محددا في الخطة</p>
-  <div class="qhead">المال والمخزون</div>
-  <ol class="qs">
-   <li><div><b>كم يكلفكم شهر إضافي لوحدة جاهزة لم تُبع إذا جمعنا التمويل والصيانة والفرصة البديلة؟</b><span>يحدد أين نبدأ وما يستحق الاستعجال</span></div></li>
-   <li><div><b>لو بيع المتاح كله خلال 90 يوما أين ستذهب السيولة؟</b><span>هدف ما بعد البيع يغير طريقة البيع نفسها</span></div></li>
-   <li><div><b>ما الحد الأدنى للسعر الذي لن تنزلوا تحته ولماذا هذا الرقم تحديدا؟</b><span>نصمم أسباب القرار فوق هذا الخط لا تحته</span></div></li>
-  </ol>
-  <div class="qhead">المشتري</div>
-  <ol class="qs" style="counter-reset:q 3">
-   <li><div><b>من آخر عشرين مشتريا: كم استخدم التمويل وكم استفاد من الدعم وكم جاء عن طريق مالك؟</b><span>يرسم المشتري الحقيقي بدل المتخيل</span></div></li>
-   <li><div><b>ما السبب الأكثر تكرارا لمشتر أعجبته الوحدة ثم لم يشتر؟</b><span>هنا أكبر تسرب في الرحلة</span></div></li>
-   <li><div><b>من يتخذ القرار في عائلة المشتري ومن يملك حق الرفض؟</b><span>الرسالة يجب أن تقنع الاثنين</span></div></li>
-  </ol>
-  <div class="qhead">العلامة</div>
-  <ol class="qs" style="counter-reset:q 6">
-   <li><div><b>لو اختفت كلمة «فاخر» من كل موادكم غدا ما الكلمة التي تريدون أن يقولها الناس عنكم؟</b><span>هذه الكلمة هي التموضع الحقيقي</span></div></li>
-   <li><div><b>ما الذي تفعلونه في البناء ولا يراه أحد لكنكم تفخرون به؟</b><span>غالبا هو أقوى دليل لم يُقل بعد</span></div></li>
-  </ol>
-  <div class="qhead">البيع والفريق</div>
-  <ol class="qs" style="counter-reset:q 8">
-   <li><div><b>كم تدفعون في الإعلان لكل وحدة بيعت فعلا لا لكل عميل محتمل؟</b><span>هذا هو الرقم الذي نريد خفضه</span></div></li>
-   <li><div><b>كم دقيقة تمر بين أن يترك عميل رقمه وأن يتصل به أحد؟ وماذا يحدث بعد العاشرة ليلا؟</b><span>سرعة الرد في العقار نصف الإقناع</span></div></li>
-   <li><div><b>هل يُكافأ فريق المبيعات على بيع الأسهل أم على بيع ما يحتاج الغزالي بيعه أولا؟</b><span>الحافز يحدد أي مشروع يُعرض أولا</span></div></li>
-  </ol>
-  <div class="qhead">الأفق</div>
-  <ol class="qs" style="counter-reset:q 11">
-   <li><div><b>من تريدون أن يشتري في أبحر: من يسكن أم من يستثمر؟</b><span>المنتج نفسه يُباع بطريقتين مختلفتين</span></div></li>
-   <li><div><b>ما الذي جربتموه ولم ينجح ولماذا تظنون أنه لم ينجح؟</b><span>حتى لا نسلك نفس الطريق مرتين</span></div></li>
-   <li><div><b>بعد ثلاث سنوات ماذا يجب أن يحدث حتى تقولوا إن هذه الشراكة من أفضل قراراتكم؟</b><span>من هذه الإجابة نبني المؤشرات</span></div></li>
-   <li><div><b>ما المشكلة التي تشغلكم الآن ولم نذكرها هنا؟</b><span>لأن أهم ما في أي منظومة لا يظهر في موقعها</span></div></li>
-  </ol>
- </div>
-</section>
-
-<!-- 15 -->
-<footer class="slide close" id="next">
- <div class="w rv">
-  <div class="kick"><span class="n">18</span>الخطوة التالية</div>
-  <h2>ساعتان مع الإدارة والمبيعات تحول هذه القراءة إلى خطة تعمل</h2>
-  <p class="lead">نخرج منها بمشروع الإثبات وخط الأساس وأول أربعة عشر يوما<br>وكل ما ورد هنا يبقى لكم سواء عملنا معا أم لا</p>
-  <div class="sig">خالد عبدالرحمن · مؤسس كُن</div>
-  <div class="slogan">Any challenge... Any way... Anywhere... We'll be there</div>
- </div>
-</footer>
-<div class="w foot">أُعدت هذه القراءة من مصادر عامة: موقع algazali.sa (مخزون 20 ديسمبر 2026) وتقارير سوق منشورة: <a href="https://tradearabia.com/News/491318/Riyadh-Dammam-home-sales-surge-in-Q3-as-Jeddah-market-slows">TradeArabia عن Cavendish Maxwell</a> · <a href="https://www.arabnews.pk/business/riyadh-residential-sales-reach-49bn-in-q3-up-32-3009952">Arab News</a> · <a href="https://enterpriseam.com/ksa/2026/12/07/saudis-housing-cooldown-is-landing-on-villas-while-apartments-hold-the-market-up/">Enterprise</a>. الأرقام التقديرية موسومة بذلك<br>ليست نصيحة تمويلية</div>
-
-<script>
-(()=>{const s=[...document.querySelectorAll('.slide')],p=document.querySelector('.prog i'),c=document.querySelector('.count');
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
+</style></head><body>
+<div class="prog"><i></i></div><div class="count"></div>
+<main><section class="slide cover" id="top"><div class="in"><p class="kick">قراءة خاصة من كُن لإدارة الغزالي العقارية</p>
+<h1 class="mono">كل وحدة عندكم<br>لها صاحب<br><em>بس ما وصلها للحين</em></h1>
+<p class="lead">ما نحتاج نخفض السعر ولا نبني شي جديد<br>نحتاج نوصل كل عمارة للي يدوّر عليها فعلا</p>
+<div class="hero-n"><div><b><bdi>292</bdi></b><span>وحدة جاهزة تنتظر</span></div><div><b><bdi>122</bdi></b><span>مليون ريال قيمتها بأدنى سعر</span></div><div><b><bdi>7</bdi></b><span>شخصيات مختلفة للعمائر</span></div></div>
+<p class="hint">مرر للأسفل</p></div></section><section class="slide " id="nut"><div class="in"><p class="lab"><bdi>01</bdi><span>الخلاصة</span></p>
+<h2 class="mono">مو مشكلة منتج<br>مشكلة <em>من يشوفه وكيف</em></h2>
+<div class="eye"><small>ما يغير الصورة</small><b>كل عمائركم تنعرض بنفس اللغة لنفس الجمهور<br>والمشترين مختلفين تماما</b></div>
+<div class="three">
+<div><b>نفس العرض لكل الناس</b><p>37 عمارة تتسوق برقم ومساحة وسعر<br>والمشتري يشوف شقة مثل اللي قبلها</p></div>
+<div><b>الطلب موجود في مكان ثاني</b><p>اللي يبون يشترون موجودين اليوم<br>في البنوك وجهات العمل وعقود الإيجار</p></div>
+<div><b>الحل يتكرر</b><p>محرك واحد يقرأ كل عمارة<br>ويلقى صاحبها ويقيس كلفة كل مفتاح</p></div>
+</div></div></section><section class="slide " id="map"><div class="in"><p class="lab"><bdi>02</bdi><span>المحفظة في صورة وحدة</span></p>
+<h2 class="mono">37 عمارة<br>و<em>سبع قصص</em> مختلفة</h2>
+<p class="lead">كل عمود عمارة والجزء الملون هو اللي ما انباع للحين</p>
+<div class="wall"><div class="wg"><div class="wt"><div class="bt" title="مشروع الغزالي 210"><i style="height:18%;background:#c6a769"></i><b>210</b></div><div class="bt" title="مشروع الغزالي 212"><i style="height:36%;background:#c6a769"></i><b>212</b></div><div class="bt" title="مشروع الغزالي 213"><i style="height:23%;background:#c6a769"></i><b>213</b></div><div class="bt" title="مشروع الغزالي 220"><i style="height:32%;background:#c6a769"></i><b>220</b></div><div class="bt" title="مشروع الغزالي 221"><i style="height:23%;background:#c6a769"></i><b>221</b></div><div class="bt" title="مشروع الغزالي 222"><i style="height:36%;background:#c6a769"></i><b>222</b></div><div class="bt" title="مشروع الغزالي 223"><i style="height:32%;background:#c6a769"></i><b>223</b></div><div class="bt" title="مشروع الغزالي 224"><i style="height:41%;background:#c6a769"></i><b>224</b></div><div class="bt" title="مشروع الغزالي 225"><i style="height:73%;background:#c6a769"></i><b>225</b></div></div><div class="wl"><b>جدار الريان</b><span>69 متاحة من 198</span></div></div><div class="wg"><div class="wt"><div class="bt" title="مشروع الغزالي 226"><i style="height:67%;background:#d98a5f"></i><b>226</b></div><div class="bt" title="مشروع الغزالي 227"><i style="height:78%;background:#d98a5f"></i><b>227</b></div><div class="bt" title="مشروع الغزالي 237"><i style="height:94%;background:#d98a5f"></i><b>237</b></div><div class="bt" title="مشروع الغزالي 238"><i style="height:100%;background:#d98a5f"></i><b>238</b></div></div><div class="wl"><b>الريان الجديد</b><span>61 متاحة من 72</span></div></div><div class="wg"><div class="wt"><div class="bt" title="مشروع الغزالي 228"><i style="height:95%;background:#d98a5f"></i><b>228</b></div><div class="bt" title="مشروع الغزالي 230"><i style="height:73%;background:#d98a5f"></i><b>230</b></div><div class="bt" title="مشروع الغزالي 231"><i style="height:67%;background:#d98a5f"></i><b>231</b></div><div class="bt" title="مشروع الغزالي — الصفا"><i style="height:100%;background:#d98a5f"></i><b>ص</b></div></div><div class="wl"><b>الصفا الجديد</b><span>67 متاحة من 80</span></div></div><div class="wg"><div class="wt"><div class="bt" title="مشروع الغزالي 182"><i style="height:14%;background:#8fb3a3"></i><b>182</b></div><div class="bt" title="مشروع الغزالي 206"><i style="height:17%;background:#8fb3a3"></i><b>206</b></div><div class="bt" title="مشروع الغزالي 209"><i style="height:17%;background:#8fb3a3"></i><b>209</b></div><div class="bt" title="مشروع الغزالي 204"><i style="height:9%;background:#8fb3a3"></i><b>204</b></div><div class="bt" title="مشروع الغزالي 203"><i style="height:5%;background:#8fb3a3"></i><b>203</b></div><div class="bt" title="مشروع الغزالي 200"><i style="height:5%;background:#8fb3a3"></i><b>200</b></div><div class="bt" title="مشروع الغزالي 205"><i style="height:6%;background:#8fb3a3"></i><b>205</b></div></div><div class="wl"><b>آخر الوحدات</b><span>14 متاحة من 142</span></div></div><div class="wg"><div class="wt"><div class="bt" title="مشروع الغزالي 229"><i style="height:100%;background:#e3cf9f"></i><b>229</b></div></div><div class="wl"><b>النهضة 229</b><span>14 متاحة من 14</span></div></div><div class="wg"><div class="wt"><div class="bt" title="Gazali Residence أبحر G1"><i style="height:46%;background:#7fa7c4"></i><b>G1</b></div><div class="bt" title="Gazali Residence أبحر G2"><i style="height:38%;background:#7fa7c4"></i><b>G2</b></div><div class="bt" title="Gazali Residence أبحر G3"><i style="height:96%;background:#7fa7c4"></i><b>G3</b></div><div class="bt" title="Gazali Residence أبحر G4"><i style="height:100%;background:#7fa7c4"></i><b>G4</b></div></div><div class="wl"><b>أبحر</b><span>67 متاحة من 96</span></div></div><div class="wg"><div class="wt"><div class="bt" title="مشروع الغزالي 178"><i style="height:0%;background:#4a6a66"></i><b>178</b></div><div class="bt" title="مشروع الغزالي 193"><i style="height:0%;background:#4a6a66"></i><b>193</b></div><div class="bt" title="مشروع الغزالي 194"><i style="height:0%;background:#4a6a66"></i><b>194</b></div><div class="bt" title="مشروع الغزالي 196"><i style="height:0%;background:#4a6a66"></i><b>196</b></div><div class="bt" title="مشروع الغزالي 197"><i style="height:0%;background:#4a6a66"></i><b>197</b></div><div class="bt" title="مشروع الغزالي 201"><i style="height:0%;background:#4a6a66"></i><b>201</b></div><div class="bt" title="مشروع الغزالي 202"><i style="height:0%;background:#4a6a66"></i><b>202</b></div><div class="bt" title="مشروع الغزالي 207"><i style="height:0%;background:#4a6a66"></i><b>207</b></div></div><div class="wl"><b>المكتمل</b><span>0 متاحة من 160</span></div></div></div>
+<div class="eye"><small>ما يغير الصورة</small><b>تسع عمائر متطابقة في الريان<br>وأربع عمائر جديدة ما انباع منها إلا <bdi>11</bdi> من <bdi>72</bdi></b></div>
+<p class="src">المصدر: مخزون موقع الغزالي المحدث 20 ديسمبر 2026</p></div></section><section class="slide " id="see"><div class="in"><p class="lab"><bdi>03</bdi><span>ما رأيناه</span></p>
+<h2 class="mono">ست حقائق<br>تغير طريقة البيع</h2>
+<div class="facts">
+<div class="fx rv"><b>الأسرة اللي تدفع إيجار ثلاثة آلاف تشوف قسط 12 ألف<br>فتقفل الصفحة وهي تحسب إن الغزالي مو لها</b><span>الحاسبة تفتح على مليون ونص وقسطكم الحقيقي قريب من <bdi>3,070</bdi></span></div>
+<div class="fx rv"><b>شقة النهضة بـ <bdi>950</bdi> ألف تحت المليون<br>يعني الدولة تتحمل ضريبتها لأول بيت للمواطن</b><span>توفير قريب من <bdi>47,500</bdi> ريال للمشتري لو عرف</span></div>
+<div class="fx rv"><b>تسع عمائر بنفس المساحة ونفس السعر<br>تخلي الانتظار يبان أذكى قرار</b><span>كثرة الخيارات المتشابهة تأجل القرار</span></div>
+<div class="fx rv"><b>المتر في محفظتكم أقل من متوسط جدة<br>وتسوقونه بكلمة «فاخر»</b><span>متر الريان عندكم <bdi>3,670</bdi> ومتوسط شقق جدة <bdi>4,360</bdi></span></div>
+<div class="fx rv"><b>160 أسرة اشترت منكم<br>وما في طريق يخليهم يجيبون غيرهم</b><span>أرخص قناة عندكم ما تشتغل</span></div>
+<div class="fx rv"><b>أبحر منتج استثماري<br>ينعرض كأنه سكن</b><span>والسلم غريب: <bdi>33</bdi> متر بـ <bdi>269</bdi> ألف و<bdi>46</bdi> متر بـ <bdi>169</bdi> ألف</span></div>
+</div>
+<p class="src">المصادر: موقع الغزالي وحاسبته 31 ديسمبر 2026 · Cavendish Maxwell الربع الثالث 2026 · هيئة الزكاة والضريبة والجمارك عن ضريبة التصرفات العقارية لأول مسكن</p></div></section><section class="slide " id="why"><div class="in"><p class="lab"><bdi>04</bdi><span>ليش المشتري يتردد</span></p>
+<h2 class="mono">المشتري ما يرفض<br><em>يأجل</em></h2>
+<div class="psy">
+<div><b>المرساة</b><p>أول رقم يشوفه يصير المقياس لكل شي بعده<br>لو كان كبير راح وما رجع</p></div>
+<div><b>كثرة الخيار</b><p>قدام خيارات متطابقة العقل يأجل<br>لأن التأجيل يبان آمن</p></div>
+<div><b>المرآة</b><p>الناس تشتري اللي تشوف نفسها فيه<br>وكلمة «فاخر» تقول للأسرة الشابة هذا مو لك</p></div>
+<div><b>كلفة الانتظار</b><p>المشتري يحسب كلفة الشراء<br>وما أحد يوريه كلفة إنه يظل يستأجر</p></div>
+</div>
+<div class="eye"><small>ما يغير الصورة</small><b>نغير السؤال في راسه<br>من «كم السعر» إلى «كم أخسر لو انتظرت»</b></div></div></section><section class="slide " id="engine"><div class="in"><p class="lab"><bdi>05</bdi><span>سر كُن</span></p>
+<h2 class="mono">محرك التموضع<br><em>يشتغل على أي عمارة</em></h2>
+<div class="eg"><svg viewBox="0 0 520 520" class="eng" aria-hidden="true"><circle cx="260" cy="260" r="210" class="er"/><text x="260" y="250" text-anchor="middle" class="ec">محرك</text><text x="260" y="292" text-anchor="middle" class="ec">التموضع</text><g><circle cx="260" cy="50" r="46" class="en"/><text x="260" y="57" text-anchor="middle" class="et">اقرأ</text></g><g><circle cx="424" cy="129" r="46" class="en"/><text x="424" y="136" text-anchor="middle" class="et">صنّف</text></g><g><circle cx="465" cy="307" r="46" class="en"/><text x="465" y="314" text-anchor="middle" class="et">اعرف صاحبها</text></g><g><circle cx="351" cy="449" r="46" class="en"/><text x="351" y="456" text-anchor="middle" class="et">أعد التأطير</text></g><g><circle cx="169" cy="449" r="46" class="en"/><text x="169" y="456" text-anchor="middle" class="et">غلّف</text></g><g><circle cx="55" cy="307" r="46" class="en"/><text x="55" y="314" text-anchor="middle" class="et">طابق</text></g><g><circle cx="96" cy="129" r="46" class="en"/><text x="96" y="136" text-anchor="middle" class="et">أطلق وتعلم</text></g></svg><ol class="el"><li><b><bdi>1</bdi> اقرأ</b><span>كل عمارة بأرقامها: كم انباع وبأي سرعة وكم بقي</span></li><li><b><bdi>2</bdi> صنّف</b><span>نعطي كل عمارة شخصيتها: متشابهة أو متأخرة أو أخيرة أو نادرة أو استثمارية</span></li><li><b><bdi>3</bdi> اعرف صاحبها</b><span>مين المشتري اللي يناسبها فعلا مو اللي نتمناه</span></li><li><b><bdi>4</bdi> أعد التأطير</b><span>نغيّر السؤال في راس المشتري من «كم السعر» إلى «كم يوفر لي»</span></li><li><b><bdi>5</bdi> غلّف</b><span>اسم وعرض وصور وباقة تتكلم بلغة هذا المشتري</span></li><li><b><bdi>6</bdi> طابق</b><span>نروح للطلب الموجود اليوم بدل ما نصنع طلب من الصفر</span></li><li><b><bdi>7</bdi> أطلق وتعلم</b><span>تجربة صغيرة وقياس ثم نكبّر اللي نجح ونوقف اللي ما نجح</span></li></ol></div>
+<div class="eye"><small>ما يغير الصورة</small><b>نفس المحرك يشتغل على مشاريعكم الجاية في الربوة والسلامة<br>من قبل لا ينحط أول حجر</b></div></div></section><section class="slide " id="arch"><div class="in"><p class="lab"><bdi>06</bdi><span>شخصيات العمائر</span></p>
+<h2 class="mono">كل عمارة لها شخصية<br>ولها طريقة بيع</h2>
+<div class="tw"><table class="at"><thead><tr><th>الشخصية</th><th>كيف نعرفها</th><th>وش يصير لها اليوم</th><th>وش نسوي</th></tr></thead><tbody><tr><th><span class="dot" style="background:#c6a769"></span>المتشابه</th><td>عمارة شبه جيرانها بالضبط</td><td>المشتري يحتار ويأجل</td><td>نبيعها كحي واحد وعرض واحد</td></tr><tr><th><span class="dot" style="background:#d98a5f"></span>المتأخر</th><td>عمارة جديدة ما تحركت</td><td>ما لها قصة تميزها</td><td>نعطيها جمهور وقصة خاصة فيها</td></tr><tr><th><span class="dot" style="background:#8fb3a3"></span>الأخير</th><td>آخر وحدة أو وحدتين</td><td>تنسى بين الإعلانات</td><td>نعرضها على السكان قبل السوق</td></tr><tr><th><span class="dot" style="background:#8fb3a3"></span>النادر</th><td>مساحة كبيرة أو موقع مختلف</td><td>تنعرض بنفس لغة الباقي</td><td>نلقى لها صاحبها بالاسم</td></tr><tr><th><span class="dot" style="background:#e3cf9f"></span>المختلف</th><td>سعرها فوق باقي المحفظة</td><td>المشتري ما يشوف السبب</td><td>نوريه السبب أو نراجع السعر</td></tr><tr><th><span class="dot" style="background:#7fa7c4"></span>الاستثماري</th><td>تنشرى عشان دخلها</td><td>تنباع كأنها سكن</td><td>نبيعها كدخل مع مشغّل</td></tr><tr><th><span class="dot" style="background:#4a6a66"></span>المكتمل</th><td>انباعت كلها</td><td>ملفها يتقفل</td><td>نحولها لقناة إحالة</td></tr></tbody></table></div>
+<p class="note">نقيس الشخصية بست إشارات: نسبة البيع وسرعته والتشابه مع الجيران والمساحة والسعر مقابل الحي والحالة والموقع</p></div></section><section class="slide " id="cards1"><div class="in"><p class="lab"><bdi>07</bdi><span>إعادة التموضع عمارة عمارة</span></p>
+<h2 class="mono">نبدأ بالريان</h2>
+<div class="cards"><article class="cc rv" id="c-wall">
+ <header><span class="tag" style="--a:#c6a769">المتشابه</span><h3>جدار الريان</h3><p class="cm"><bdi>69</bdi> متاحة من <bdi>198</bdi> · متوسط المتر <bdi>3,670</bdi></p></header>
+ <div class="reframe"><s>شقة 107 متر في مشروع رقم 222</s><b>مفتاحك بنفس قسط إيجارك</b></div>
+ <dl>
+  <dt>المشتري المثالي</dt><dd>أسرة سعودية شابة تسكن بالإيجار في شرق جدة<br>راتب ثابت ومؤهلة للدعم السكني</dd>
+  <dt>الباقة</dt><dd>تسع عمائر تنباع كحي واحد اسمه واحد<br>اختر دورك وواجهتك من صفحة وحدة<br>والضريبة على الدولة لأول بيت</dd>
+  <dt>وين الطلب موجود اليوم</dt><dd>عقود إيجار تقرب تخلص<br>مستفيدين سكني المؤهلين<br>اللي يدوّرون «شقق للبيع الريان»</dd>
+  <dt>أرخص طريق للمفتاح</dt><dd>الملاك الحاليين في نفس العمائر يحيلون أهلهم<br>ومكاتب التمويل في البنوك تدفع لها عند المفتاح</dd>
+  <dt>أول تجربة في 14 يوم</dt><dd>صفحة وحدة للتسع عمائر وحاسبة «إيجارك مقابل قسطك» ورسالة للملاك</dd>
+ </dl></article><article class="cc rv" id="c-rnew">
+ <header><span class="tag" style="--a:#d98a5f">المتأخر</span><h3>الريان الجديد</h3><p class="cm"><bdi>61</bdi> متاحة من <bdi>72</bdi> · متوسط المتر <bdi>3,570</bdi></p></header>
+ <div class="reframe"><s>نسخة ثانية من نفس الشقة بسعر أعلى</s><b>الغرفة الزيادة اللي تحتاجونها</b></div>
+ <dl>
+  <dt>المشتري المثالي</dt><dd>أسرة تكبر وصار عندها طفل ثالث<br>أو مالك في جدار الريان ضاقت عليه شقته</dd>
+  <dt>الباقة</dt><dd>237 و238 مساحة 120 متر تتسوق كترقية<br>بدّل شقتك القديمة وخذ الأكبر<br>وعمارة 238 كاملة تنعرض على جهة عمل أو مستثمر</dd>
+  <dt>وين الطلب موجود اليوم</dt><dd>ملاك جدار الريان<br>أسر الحي اللي تستأجر أكبر من حاجتها<br>شركات تسكّن موظفينها</dd>
+  <dt>أرخص طريق للمفتاح</dt><dd>الترقية من داخل عملائكم بدون إعلان<br>وصفقة عمارة كاملة بعقد واحد</dd>
+  <dt>أول تجربة في 14 يوم</dt><dd>عرض ترقية لملاك العمائر 210 إلى 225 ولقاء مع جهتين عمل</dd>
+ </dl></article></div></div></section><section class="slide " id="cards2"><div class="in"><p class="lab"><bdi>08</bdi><span>إعادة التموضع عمارة عمارة</span></p>
+<h2 class="mono">الصفا وآخر الوحدات</h2>
+<div class="cards"><article class="cc rv" id="c-safa">
+ <header><span class="tag" style="--a:#d98a5f">المتأخر</span><h3>الصفا الجديد</h3><p class="cm"><bdi>67</bdi> متاحة من <bdi>80</bdi> · متوسط المتر <bdi>4,330</bdi></p></header>
+ <div class="reframe"><s>مشروع جديد في حي قديم</s><b>ارجع لحيّك</b></div>
+ <dl>
+  <dt>المشتري المثالي</dt><dd>أبناء الصفا اللي تزوجوا وطلعوا<br>ويبون يرجعون جنب أهلهم</dd>
+  <dt>الباقة</dt><dd>قصة الحي قبل قصة الشقة<br>مدارس ومساجد وأهل على بعد دقائق<br>وأولوية لأقارب ملاك الصفا الحاليين</dd>
+  <dt>وين الطلب موجود اليوم</dt><dd>أهل الحي وأقاربهم<br>بحث جغرافي داخل 3 كيلو<br>موظفين في جهات قريبة</dd>
+  <dt>أرخص طريق للمفتاح</dt><dd>استهداف جغرافي ضيق ودعوة الملاك السابقين<br>ما في جمهور أرخص من اللي يعرف الحي</dd>
+  <dt>أول تجربة في 14 يوم</dt><dd>بيت مفتوح يوم الجمعة لأهل الحي ورسالة لملاك الصفا السابقين</dd>
+ </dl></article><article class="cc rv" id="c-last">
+ <header><span class="tag" style="--a:#8fb3a3">الأخير والنادر</span><h3>آخر الوحدات</h3><p class="cm"><bdi>14</bdi> متاحة من <bdi>142</bdi> · متوسط المتر <bdi>4,120</bdi></p></header>
+ <div class="reframe"><s>وحدة متبقية</s><b>آخر باب في عمارة مكتملة</b></div>
+ <dl>
+  <dt>المشتري المثالي</dt><dd>جيران العمارة نفسها وأقاربهم<br>وبيت العيلة الممتدة للوحدات الكبيرة</dd>
+  <dt>الباقة</dt><dd>العرض يروح للسكان قبل السوق<br>الوحدات 324 و261 متر تنعرض كبيت عيلة أو بيت ومكتب</dd>
+  <dt>وين الطلب موجود اليوم</dt><dd>سكان العمارة<br>أسر ممتدة تدوّر على مساحة<br>مهنيين يشتغلون من البيت</dd>
+  <dt>أرخص طريق للمفتاح</dt><dd>رسالة لسكان العمارة تكفي غالبا<br>بدون أي إعلان مدفوع</dd>
+  <dt>أول تجربة في 14 يوم</dt><dd>رسالة شخصية لكل عمارة فيها آخر وحدة</dd>
+ </dl></article></div></div></section><section class="slide " id="cards3"><div class="in"><p class="lab"><bdi>09</bdi><span>إعادة التموضع عمارة عمارة</span></p>
+<h2 class="mono">النهضة وأبحر والمكتمل</h2>
+<div class="cards c3"><article class="cc rv" id="c-nahda">
+ <header><span class="tag" style="--a:#e3cf9f">المختلف</span><h3>النهضة 229</h3><p class="cm"><bdi>14</bdi> متاحة من <bdi>14</bdi> · متوسط المتر <bdi>6,600</bdi></p></header>
+ <div class="reframe"><s>مشروع برقم مثل الباقي بسعر ضعفهم</s><b>أقل من مليون وبدون ضريبة لأول بيت</b></div>
+ <dl>
+  <dt>المشتري المثالي</dt><dd>أسرة تترقى أو زوجين مهنيين<br>دخلهم أعلى ويقارنون بفلة إيجار</dd>
+  <dt>الباقة</dt><dd>اسم خاص وشقة نموذجية مفروشة<br>ومعاينات خاصة بموعد<br>وتوضيح إن الدولة تتحمل ضريبة التصرفات حتى مليون ريال</dd>
+  <dt>وين الطلب موجود اليوم</dt><dd>بحث «شقق فاخرة شمال جدة»<br>مكاتب كبار العملاء في البنوك<br>اللي يستأجرون فلل</dd>
+  <dt>أرخص طريق للمفتاح</dt><dd>معاينات خاصة قليلة بدل إعلان واسع<br>وشريك تصميم داخلي يجيب عملاءه</dd>
+  <dt>أول تجربة في 14 يوم</dt><dd>تجهيز شقة نموذجية وعشر معاينات خاصة</dd>
+ </dl></article><article class="cc rv" id="c-abhur">
+ <header><span class="tag" style="--a:#7fa7c4">الاستثماري</span><h3>أبحر</h3><p class="cm"><bdi>67</bdi> متاحة من <bdi>96</bdi> · متوسط المتر <bdi>5,170</bdi></p></header>
+ <div class="reframe"><s>استوديو 46 متر تحت الإنشاء</s><b>دخل شهري قرب البحر</b></div>
+ <dl>
+  <dt>المشتري المثالي</dt><dd>مستثمر صغير يبغى دخل شهري<br>أو سعودي من مدينة ثانية يبي موطئ قدم قرب البحر</dd>
+  <dt>الباقة</dt><dd>وحدة تنباع مع مشغّل ضيافة مرخص يديرها<br>تقرير دخل شهري للمالك<br>وسلّم أسعار منطقي بين النماذج</dd>
+  <dt>وين الطلب موجود اليوم</dt><dd>مجتمعات المستثمرين<br>منصات التملك الجزئي المرخصة<br>مستثمرين الرياض</dd>
+  <dt>أرخص طريق للمفتاح</dt><dd>لقاء مستثمرين واحد أونلاين<br>وشراكة منصة تجيب جمهورها</dd>
+  <dt>أول تجربة في 14 يوم</dt><dd>صفحة عائد تقديري واضح ولقاء مستثمرين</dd>
+ </dl></article><article class="cc rv" id="c-done">
+ <header><span class="tag" style="--a:#4a6a66">المكتمل</span><h3>المكتمل</h3><p class="cm"><bdi>0</bdi> متاحة من <bdi>160</bdi> · متوسط المتر <bdi>4,250</bdi></p></header>
+ <div class="reframe"><s>مشروع انتهى ملفه</s><b>كل مالك سفير</b></div>
+ <dl>
+  <dt>المشتري المثالي</dt><dd>الملاك اللي اشتروا منكم<br>أقوى دليل عندكم وأرخص قناة</dd>
+  <dt>الباقة</dt><dd>مجتمع ملاك وخدمات بعد البيع<br>تأجير وإعادة بيع وصيانة<br>ومكافأة لكل إحالة تتحول مفتاح</dd>
+  <dt>وين الطلب موجود اليوم</dt><dd>160 أسرة تعرفكم<br>وأقاربهم وجيرانهم</dd>
+  <dt>أرخص طريق للمفتاح</dt><dd>الإحالة أرخص قناة في العقار<br>وتبني الثقة قبل أول اتصال</dd>
+  <dt>أول تجربة في 14 يوم</dt><dd>رسالة شكر لكل مالك مع رابط إحالة باسمه</dd>
+ </dl></article></div></div></section><section class="slide paper" id="seg"><div class="in"><p class="lab"><bdi>10</bdi><span>التقسيم اللي ما يخطئ</span></p>
+<h2 class="mono">13 شريحة<br>كل وحدة لها <em>إشارة</em> نعرفها فيها</h2>
+<p class="lead">ما نستهدف «الناس» نستهدف لحظة<br>عقد يقرب يخلص أو طفل جديد أو راتب انتحول</p>
+<div class="mx"><table><thead><tr><th></th><th>جدار الريان</th><th>الريان الجديد</th><th>الصفا الجديد</th><th>آخر الوحدات</th><th>النهضة 229</th><th>أبحر</th><th>المكتمل</th></tr></thead><tbody><tr><th>أسرة تستأجر وعقدها يقرب يخلص<small>موعد التجديد</small></th><td><i></i></td><td><i></i></td><td><i></i></td><td></td><td></td><td></td><td></td></tr><tr><th>مستفيد سكني مؤهل<small>أهلية الدعم</small></th><td><i></i></td><td><i></i></td><td><i></i></td><td></td><td></td><td></td><td></td></tr><tr><th>موظف براتب ثابت<small>تحويل الراتب</small></th><td><i></i></td><td></td><td><i></i></td><td></td><td></td><td></td><td></td></tr><tr><th>أسرة تكبر<small>طفل جديد</small></th><td></td><td><i></i></td><td></td><td><i></i></td><td></td><td></td><td></td></tr><tr><th>مالك حالي يبي أكبر<small>عمر الشقة</small></th><td></td><td><i></i></td><td></td><td></td><td><i></i></td><td></td><td></td></tr><tr><th>أبناء الحي<small>القرب من الأهل</small></th><td></td><td></td><td><i></i></td><td><i></i></td><td></td><td></td><td></td></tr><tr><th>بيت العيلة الممتدة<small>المساحة</small></th><td></td><td></td><td></td><td><i></i></td><td></td><td></td><td></td></tr><tr><th>المهني اللي يترقى<small>دخل أعلى</small></th><td></td><td></td><td></td><td></td><td><i></i></td><td></td><td></td></tr><tr><th>مستثمر صغير يبي دخل<small>العائد</small></th><td></td><td></td><td></td><td></td><td></td><td><i></i></td><td></td></tr><tr><th>سعودي من مدينة ثانية<small>بيت في جدة</small></th><td></td><td></td><td></td><td></td><td><i></i></td><td><i></i></td><td></td></tr><tr><th>جهة عمل تسكّن موظفينها<small>سكن الموظفين</small></th><td></td><td><i></i></td><td><i></i></td><td></td><td></td><td></td><td></td></tr><tr><th>صندوق أو مستثمر مؤسسي<small>عمارة كاملة</small></th><td></td><td><i></i></td><td></td><td></td><td></td><td><i></i></td><td></td></tr><tr><th>ملاك الغزالي<small>الثقة</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td><i></i></td></tr></tbody></table></div>
+<div class="eye"><small>ما يغير الصورة</small><b>لما نعرف اللحظة ما نحتاج نقنع<br>نوصل في الوقت اللي هو أصلا يدوّر فيه</b></div></div></section><section class="slide " id="cac"><div class="in"><p class="lab"><bdi>11</bdi><span>كلفة العميل</span></p>
+<h2 class="mono">ادفع على المفتاح<br><em>مو على النقرة</em></h2>
+<ol class="lad"><li style="--w:40%"><b>الملاك الحاليين</b><span>إحالة باسمهم</span><em>الأرخص</em></li><li style="--w:52%"><b>سكان العمارة والحي</b><span>رسالة وبيت مفتوح</span></li><li style="--w:64%"><b>شركاء يدفع لهم عند المفتاح</b><span>بنوك وجهات عمل ووسطاء</span></li><li style="--w:76%"><b>الطلب النشط</b><span>اللي يدوّرون الحين</span></li><li style="--w:88%"><b>إعادة الاستهداف</b><span>اللي زاروا وما قرروا</span></li><li style="--w:100%"><b>الإعلان البارد</b><span>آخر شي مو أول شي</span><em>الأغلى</em></li></ol>
+<div class="eye"><small>ما يغير الصورة</small><b>أغلب المطورين يبدون من تحت السلم بالإعلان البارد<br>إحنا نبدأ من فوق وننزل بس إذا احتجنا</b></div></div></section><section class="slide " id="channels"><div class="in"><p class="lab"><bdi>12</bdi><span>القنوات</span></p>
+<h2 class="mono">خمس طرق توصل<br>للمفتاح</h2>
+<div class="chs"><div class="chn rv"><b dir="ltr">B2C</b><strong>للمشتري مباشرة</strong><p>صفحة وحاسبة وواتساب ومعاينة</p></div><div class="chn rv"><b dir="ltr">D2C</b><strong>بدون وسيط</strong><p>بيع مباشر من الغزالي بحجز أونلاين</p></div><div class="chn rv"><b dir="ltr">B2B</b><strong>للشركات</strong><p>سكن موظفين وبيع عمائر كاملة ومشغلين</p></div><div class="chn rv"><b dir="ltr">B2B2C</b><strong>عبر شريك</strong><p>بنوك وجهات عمل ومنصات وشركاء أثاث</p></div><div class="chn rv"><b dir="ltr">C2C</b><strong>من مالك لمالك</strong><p>إحالات الملاك وجيرانهم</p></div></div>
+<div class="eye"><small>ما يغير الصورة</small><b>كل قناة لها شريحتها<br>وما في قناة وحدة تبيع 37 عمارة</b></div></div></section><section class="slide " id="models"><div class="in"><p class="lab"><bdi>13</bdi><span>نماذج أعمال جديدة</span></p>
+<h2 class="mono">ثمانية أبواب دخل<br>من نفس المخزون</h2>
+<div class="mds"><div class="md rv"><b>قسطك بدل إيجارك</b><p>جسر مع بنك يخلي المستأجر يدخل بقسط قريب من إيجاره</p><ul><li>للأسرة: بيت باسمها</li><li>للغزالي: أكبر شريحة في جدة</li></ul></div><div class="md rv"><b>بدّل بيتك</b><p>نقبل شقة المشتري القديمة كجزء من الثمن ونعيد بيعها</p><ul><li>للأسرة: ترقية بدون انتظار</li><li>للغزالي: مشتري ما كان بيتحرك</li></ul></div><div class="md rv"><b>سكن الشركات</b><p>عقود سكن أو تملك لموظفين جهة عمل</p><ul><li>للموظف: سكن قريب وميسر</li><li>للغزالي: عشرات الوحدات بعقد واحد</li></ul></div><div class="md rv"><b>عمارة كاملة لمستثمر</b><p>بيع عمارة متأخرة بالجملة مع إدارة تأجير</p><ul><li>للمستثمر: دخل جاهز</li><li>للغزالي: سيولة في صفقة وحدة</li></ul></div><div class="md rv"><b>وحدات دخل مُدارة</b><p>وحدات أبحر تنباع مع مشغّل ضيافة مرخص</p><ul><li>للمستثمر: دخل بدون تعب</li><li>للغزالي: جمهور جديد كليا</li></ul></div><div class="md rv"><b>خدمات الملاك</b><p>تأجير وإعادة بيع وصيانة بعد البيع</p><ul><li>للمالك: راحة وقيمة لبيته</li><li>للغزالي: دخل متكرر وثقة</li></ul></div><div class="md rv"><b>بيت جاهز</b><p>باقات أثاث وتجهيز مع شركاء</p><ul><li>للأسرة: تسكن من أول يوم</li><li>للغزالي: سبب يقرر اليوم</li></ul></div><div class="md rv"><b>قائمة انتظار قبل الإطلاق</b><p>الربوة والسلامة تنعرض قبل البناء لقياس الطلب</p><ul><li>للمشتري: أولوية وسعر أول</li><li>للغزالي: تبني اللي ينطلب</li></ul></div></div></div></section><section class="slide " id="agents"><div class="in"><p class="lab"><bdi>14</bdi><span>غرفة التشغيل</span></p>
+<h2 class="mono">نظام يتعلم كل يوم<br><em>ويشتغل وأنتم نايمين</em></h2>
+<div class="ag"><ul class="agl"><li><b>قارئ المخزون</b><span>يقرأ كل عمارة كل يوم ويحدد شخصيتها وسرعتها</span></li><li><b>رادار الطلب</b><span>يلتقط إشارات الطلب: بحث وتجديد إيجار وأهلية دعم</span></li><li><b>صانع العرض</b><span>يكتب العرض لكل شريحة ويجرب نسختين</span></li><li><b>موزع القنوات</b><span>يحط الميزانية في أرخص قناة تجيب مفتاح</span></li><li><b>مرافق المشتري</b><span>يرد على واتساب على مدار الساعة ويحجز المعاينة</span></li><li><b>محاسب المفتاح</b><span>يحسب كلفة كل مفتاح لكل عمارة ولكل قناة</span></li><li><b>حارس الثقة</b><span>ما ينشر رقم أو وعد قبل ما يتأكد منه</span></li></ul>
+<div class="cfg" aria-label="لوحة الإعدادات">
+<p class="cfgh">جرّب الإعدادات</p>
+<label>العمارة<select id="cb"><option value="wall">جدار الريان</option><option value="rnew">الريان الجديد</option><option value="safa">الصفا الجديد</option><option value="last">آخر الوحدات</option><option value="nahda">النهضة 229</option><option value="abhur">أبحر</option><option value="done">المكتمل</option></select></label>
+<label>التشغيل<select id="co"><option value="k">بتشغيل كُن</option><option value="y">بفريقكم مع نظام كُن</option></select></label>
+<label>الهدف<select id="cg"><option value="s">أسرع بيع</option><option value="c">أقل كلفة مفتاح</option></select></label>
+<div class="out" id="cout"></div>
+</div></div></div></section><section class="slide " id="kpi"><div class="in"><p class="lab"><bdi>15</bdi><span>كيف نقيس</span></p>
+<h2 class="mono">خمسة أرقام بس<br>تقول الحقيقة</h2>
+<div class="kp">
+<div><b>كلفة المفتاح</b><p>كم صرفنا لكل وحدة انسلمت مو لكل اتصال</p></div>
+<div><b>أيام البيع لكل عمارة</b><p>من أول عرض لآخر وحدة</p></div>
+<div><b>نسبة الإحالة</b><p>كم مفتاح جاء من مالك سابق</p></div>
+<div><b>من معاينة إلى حجز</b><p>هل العرض يقنع لما يشوف بعينه</p></div>
+<div><b>من حجز إلى إفراغ</b><p>كم واحد ضاع في الطريق ووين</p></div>
+</div>
+<div class="eye"><small>ما يغير الصورة</small><b>كلفة العميل المحتمل رقم مريح<br>كلفة المفتاح هي الرقم اللي يقول الحقيقة</b></div></div></section><section class="slide " id="plan"><div class="in"><p class="lab"><bdi>16</bdi><span>أول 90 يوم</span></p>
+<h2 class="mono">نبدأ صغير<br>ونكبر اللي ينجح</h2>
+<div class="tl">
+<div><bdi>1–2</bdi><b>الأسبوع الأول والثاني</b><p>قراءة كل عمارة وتجهيز الصفحات والحاسبة ورسائل الملاك</p></div>
+<div><bdi>3–6</bdi><b>ثلاث تجارب</b><p>جدار الريان والصفا الجديد والنهضة بقنوات مختلفة</p></div>
+<div><bdi>7–12</bdi><b>نكبّر</b><p>اللي نزّل كلفة المفتاح ياخذ الميزانية واللي ما نجح يوقف</p></div>
+</div>
+<div class="eye"><small>ما يغير الصورة</small><b>بعد 90 يوم تعرفون بالرقم<br>أي عمارة تبيع بأي قناة وبكم</b></div></div></section><section class="slide " id="plug"><div class="in"><p class="lab"><bdi>17</bdi><span>يشتغل معكم بأي شكل</span></p>
+<h2 class="mono">اللي عندنا<br>واللي عندكم</h2>
+<div class="pl">
+<div><b>من كُن</b><ul><li>محرك التموضع وشخصيات العمائر</li><li>غرفة التشغيل والوكلاء</li><li>مكتبة العروض والرسائل المجربة</li><li>شبكة الشركاء: بنوك وجهات عمل ومشغلين</li></ul></div>
+<div><b>من الغزالي</b><ul><li>المخزون والمنتج الجاهز</li><li>فريق المبيعات والمعرفة بالسوق</li><li>اسم معروف وملاك راضين</li><li>القرار</li></ul></div>
+</div>
+<div class="eye"><small>ما يغير الصورة</small><b>بتشغيل كُن كامل أو بفريقكم مع نظامنا<br>الطريقة تتغير والمحرك نفسه</b></div></div></section><section class="slide " id="deal"><div class="in"><p class="lab"><bdi>18</bdi><span>الشراكة</span></p>
+<h2 class="mono">شراكة سنة<br><em>نربح لما تربحون</em></h2>
+<div class="three">
+<div><b>قيمة تحددونها</b><p>بعد ما تشوفون القراءة الكاملة<br>والتنفيذ بنسبة من النتيجة</p></div>
+<div><b>كل شي باسمكم</b><p>الصفحات والبيانات والعملاء<br>ملككم من أول يوم</p></div>
+<div><b>نقيس كل شهر</b><p>كلفة المفتاح وأيام البيع<br>قدامكم بدون تجميل</p></div>
+</div></div></section><section class="slide " id="ask"><div class="in"><p class="lab"><bdi>19</bdi><span>أسئلة نكمل فيها الصورة</span></p>
+<h2 class="mono">قبل لا نبدأ</h2>
+<ol class="qs">
+<li>وش العمارة اللي لو انباعت بكرة ترتاحون؟</li>
+<li>كم تدفعون اليوم لكل وحدة تنسلم من كل القنوات مع بعض؟</li>
+<li>كم مالك جاب لكم مشتري ثاني بدون ما تطلبون؟</li>
+<li>لو اختفت كلمة «فاخر» من كل موادكم بكرة وش بيتغير؟</li>
+<li>مين أقرب جهة عمل كبيرة لعمائر الريان؟</li>
+<li>الربوة والسلامة لمين بالضبط؟</li>
+</ol></div></section><section class="slide cover" id="close"><div class="in"><p class="kick">كُن · قسم تطوير الأعمال الخارجي</p>
+<h2 class="mono">المخزون موجود<br>والطلب موجود<br><em>نوصل بينهم</em></h2>
+<p class="lead">ساعتين مع الإدارة والمبيعات<br>تتحول فيها هذي القراءة لخطة تشتغل</p>
+<p class="fine">كل الأرقام من مصادر عامة ومذكورة · ما فتحنا أي نظام داخلي · التقديرات موضحة إنها تقديرات</p></div></section></main>
+<script>const CL={"wall": {"n": "جدار الريان", "new": "مفتاحك بنفس قسط إيجارك", "who": "أسرة سعودية شابة تسكن بالإيجار في شرق جدة وراتب ثابت ومؤهلة للدعم السكني", "cac": "الملاك الحاليين في نفس العمائر يحيلون أهلهم وومكاتب التمويل في البنوك تدفع لها عند المفتاح", "test": "صفحة وحدة للتسع عمائر وحاسبة «إيجارك مقابل قسطك» ورسالة للملاك", "av": 69}, "rnew": {"n": "الريان الجديد", "new": "الغرفة الزيادة اللي تحتاجونها", "who": "أسرة تكبر وصار عندها طفل ثالث وأو مالك في جدار الريان ضاقت عليه شقته", "cac": "الترقية من داخل عملائكم بدون إعلان ووصفقة عمارة كاملة بعقد واحد", "test": "عرض ترقية لملاك العمائر 210 إلى 225 ولقاء مع جهتين عمل", "av": 61}, "safa": {"n": "الصفا الجديد", "new": "ارجع لحيّك", "who": "أبناء الصفا اللي تزوجوا وطلعوا وويبون يرجعون جنب أهلهم", "cac": "استهداف جغرافي ضيق ودعوة الملاك السابقين وما في جمهور أرخص من اللي يعرف الحي", "test": "بيت مفتوح يوم الجمعة لأهل الحي ورسالة لملاك الصفا السابقين", "av": 67}, "last": {"n": "آخر الوحدات", "new": "آخر باب في عمارة مكتملة", "who": "جيران العمارة نفسها وأقاربهم ووبيت العيلة الممتدة للوحدات الكبيرة", "cac": "رسالة لسكان العمارة تكفي غالبا وبدون أي إعلان مدفوع", "test": "رسالة شخصية لكل عمارة فيها آخر وحدة", "av": 14}, "nahda": {"n": "النهضة 229", "new": "أقل من مليون وبدون ضريبة لأول بيت", "who": "أسرة تترقى أو زوجين مهنيين ودخلهم أعلى ويقارنون بفلة إيجار", "cac": "معاينات خاصة قليلة بدل إعلان واسع ووشريك تصميم داخلي يجيب عملاءه", "test": "تجهيز شقة نموذجية وعشر معاينات خاصة", "av": 14}, "abhur": {"n": "أبحر", "new": "دخل شهري قرب البحر", "who": "مستثمر صغير يبغى دخل شهري وأو سعودي من مدينة ثانية يبي موطئ قدم قرب البحر", "cac": "لقاء مستثمرين واحد أونلاين ووشراكة منصة تجيب جمهورها", "test": "صفحة عائد تقديري واضح ولقاء مستثمرين", "av": 67}, "done": {"n": "المكتمل", "new": "كل مالك سفير", "who": "الملاك اللي اشتروا منكم وأقوى دليل عندكم وأرخص قناة", "cac": "الإحالة أرخص قناة في العقار ووتبني الثقة قبل أول اتصال", "test": "رسالة شكر لكل مالك مع رابط إحالة باسمه", "av": 0}};(()=>{const s=[...document.querySelectorAll('.slide')],p=document.querySelector('.prog i'),c=document.querySelector('.count');
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const upd=()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let i=0;s.forEach((el,k)=>{if(el.getBoundingClientRect().top<innerHeight*.5)i=k});c.textContent=(i+1)+' / '+s.length};
+const cur=()=>{let i=0;s.forEach((el,k)=>{if(el.getBoundingClientRect().top<innerHeight*.5)i=k});return i};
+const upd=()=>{const h=document.documentElement;p.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';c.textContent=(cur()+1)+' / '+s.length};
 addEventListener('scroll',upd,{passive:true});upd();
-addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;let i=0;s.forEach((el,k)=>{if(el.getBoundingClientRect().top<innerHeight*.5)i=k});
+addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;const i=cur();
 if(['ArrowDown','PageDown',' ','ArrowLeft'].includes(e.key)){e.preventDefault();s[Math.min(i+1,s.length-1)].scrollIntoView({behavior:'smooth'})}
 if(['ArrowUp','PageUp','ArrowRight'].includes(e.key)){e.preventDefault();s[Math.max(i-1,0)].scrollIntoView({behavior:'smooth'})}});
-})();
-
-(()=>{const V=122058000,r=document.getElementById('r'),m=document.getElementById('m');if(!r)return;
-const f=n=>Math.round(n).toLocaleString('en-US');
-const u=()=>{const rv=+r.value,mv=+m.value,c=V*rv/100*mv/12;
-document.getElementById('ro').textContent=rv+'%';document.getElementById('mo').textContent=mv;
-document.getElementById('tot').textContent=(c/1e6).toFixed(1);
-document.getElementById('day').textContent=f(Math.round(V*rv/100/365/100)*100);
-document.getElementById('disc').textContent=(c/V*100).toFixed(1).replace('.0','')+'%';};
-r.addEventListener('input',u);m.addEventListener('input',u);u();})();
-</script>
-</body></html>
+const b=document.getElementById('cb'),o=document.getElementById('co'),g=document.getElementById('cg'),out=document.getElementById('cout');
+if(!b)return;const T=t=>{const d=document.createElement('span');d.textContent=t;return d.innerHTML};
+const u=()=>{const x=CL[b.value];const ops=o.value==='k'?'فريق كُن يشغّل القنوات والرد والمعاينات':'فريقكم يبيع ونظام كُن يوزع ويقيس ويقترح';
+const goal=g.value==='s'?'الميزانية تروح للقناة الأسرع حتى لو أغلى شوي':'الميزانية تروح للقناة اللي تجيب المفتاح بأقل كلفة';
+out.innerHTML='<b>'+T(x.new)+'</b><p>الهدف: <em>'+T(x.av?x.av+' وحدة متاحة':'قناة إحالة')+'</em></p><p>نخاطب: <em>'+T(x.who)+'</em></p><p>أول قناة: <em>'+T(x.cac)+'</em></p><p>التشغيل: <em>'+T(ops)+'</em></p><p>القرار: <em>'+T(goal)+'</em></p><p>أول تجربة: <em>'+T(x.test)+'</em></p>'};
+[b,o,g].forEach(el=>el.addEventListener('change',u));u();})();
+</script></body></html>
