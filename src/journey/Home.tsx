@@ -12,22 +12,69 @@ import { W } from './Who'
  */
 const hs = {
   ar: breathe({
-    kick: 'كُن · خبراء النمو',
-    title: ['النمو الذي يدوم', 'لا يأتي صدفة'],
-    sub: 'ثماني سنوات نقرأ الأسواق والناس والتشغيل\nنجد أين يختبئ نموك ونبنيه معك حتى يظهر في أرقامك',
-    go: 'ابدأ قراءة نموك', how: 'كيف نصنع النمو',
+    kick: 'كُن · قسم البحث والتطوير الخارجي لشركتك',
+    title: ['أغلب الشركات تعرف ما تريد', 'وقليل منها يعرف ما يمنعها'],
+    sub: 'نقرأ عملاءك وفريقك وسوقك بعين نفسية وتشغيلية\nونبني معك ما يحول النية إلى نتيجة تقاس كل أسبوع',
+    go: 'اطلب قراءة شركتك', how: 'كيف نقيس النتيجة',
     stone: 'ليست كل قيمة تظهر من أول نظرة',
     proofK: 'الأرقام قبل الكلام',
     proof: ['ريال إيرادات', 'نمو في 30 يوما', 'ريال إيراد يومي'],
-    leverK: 'أين يختبئ النمو',
-    leverT: ['أغلب الشركات لا ينقصها جهد', 'ينقصها من يرى أين يضيع'],
-    levers: [
-      ['الطلب', 'من يشتري منك ولماذا يتردد من لم يشتر بعد'],
-      ['التشغيل', 'الوقت والجهد الذي يدفع ولا يعود بشيء'],
-      ['الانطباع', 'كيف يراك السوق قبل أن يسمع منك'],
-      ['الشراكات', 'ما ينقصك موجود عند غيرك وما ينقصه عندك'],
+    nutK: 'كُن باختصار',
+    nutT: ['قسم البحث والتطوير الخارجي', 'الذي لم تضطر إلى بنائه'],
+    nut: [
+      ['نقرأ', 'نفهم عملاءك وفريقك وسوقك بعين نفسية قبل أن نقترح أي شيء'],
+      ['نربط', 'نصل ما ينقصك بمن يملكه من فرص ومال وناس وشركاء'],
+      ['نبني ونقيس', 'ننفذ معك ونقيس كل أسبوع ولا نربح إلا إذا ربحت'],
     ],
-    whatK: 'ما نصنعه',
+    leverK: 'ما يمنع النمو',
+    leverT: ['المشكلة نادرا ما تكون حيث تبحث', 'غالبا تسكن في لحظة لا يراها أحد'],
+    levers: [
+      ['لحظة القرار', 'العميل الذي أعجبه كل شيء ثم قال سأفكر'],
+      ['الجهد الصامت', 'ساعات تدفع كل شهر ولا تعود بريال واحد'],
+      ['الانطباع الأول', 'ما يقوله السوق عنك في غيابك'],
+      ['القيمة النائمة', 'وقت ومساحة وعلاقات وبيانات تملكها ولا تعمل'],
+    ],
+    kpiK: 'مؤشرات كُن',
+    kpiT: ['ثمانية أرقام', 'لا يقيسها أحد غيرنا'],
+    kpiL: 'كل مؤشر يجيب عن سؤال يتجنبه أغلب الناس ويرتبط بالمال أو بالإنسان أو بالسوق ويبدأ من خط أساس نحدده معك',
+    kpis: [
+      ['CoH', 'كلفة التردد', 'كم يضيع بين الإعجاب والقرار', 'قيمة الفرص التي توقفت عند لحظة القرار كل شهر'],
+      ['DTY', 'المسافة إلى نعم', 'كم يوما يحتاج عميلك ليقتنع', 'الأيام من أول تواصل حتى أول دفعة وأين تطول'],
+      ['TQ', 'حاصل الثقة', 'من يشتري دون خصم أو إلحاح', 'نسبة الصفقات التي تمت بالسعر المعلن ومن أول متابعة'],
+      ['EtR', 'الجهد إلى العائد', 'أي ساعة تصنع مالا', 'نسبة الساعات المدفوعة التي تنتهي بإيراد يمكن تتبعه'],
+      ['OI', 'استقلال المالك', 'هل تعمل الشركة في غيابك', 'نسبة القرارات اليومية التي تتم دون الرجوع إلى المالك'],
+      ['PG', 'فجوة الانطباع', 'هل يراك السوق كما ترى نفسك', 'المسافة بين كلماتك عن نفسك وكلمات عملائك عنك'],
+      ['WoM', 'حصة الكلمة', 'كم عميلا جاء لأن أحدا تكلم', 'نسبة العملاء الجدد القادمين من توصية عميل أو شريك'],
+      ['DV', 'القيمة النائمة', 'ما تملكه ولا يعمل', 'قيمة الأصول غير المستغلة التي يمكن تحويلها إلى دخل أو شراكة'],
+    ],
+    okrK: 'أهداف العام',
+    okrT: ['عام واحد', 'وأربعة أهداف لا تكتمل إلا معا'],
+    okrL: 'كل هدف عندنا له ثلاث نتائج مال وإنسان وسوق ولا نعده تحقق حتى تتحقق الثلاث',
+    okrM: ['مال', 'إنسان', 'سوق'],
+    okrs: [
+      ['الربع الأول', 'أن ترى شركتك كما يراها السوق', [
+        'خط أساس لكلفة التردد والمسافة إلى نعم خلال 14 يوما',
+        'كل فرد في الفريق يعرف رقمه الأسبوعي ولماذا يهم',
+        'قراءة فجوة الانطباع من كلمات مئة عميل حقيقي',
+      ]],
+      ['الربع الثاني', 'فرق واحد يظهر في الأرقام', [
+        'تقصير المسافة إلى نعم الثلث في مسار بيع واحد',
+        'رد أول على كل طلب في أقل من عشر دقائق ليلا ونهارا',
+        'رفع حاصل الثقة دون أي خصم جديد',
+      ]],
+      ['الربع الثالث', 'ما نجح في مكان يعمل في كل مكان', [
+        'رفع الجهد إلى العائد بعد إغلاق أكبر تسرب',
+        'استقلال المالك في أغلب القرارات اليومية',
+        'حصة الكلمة تصبح مصدرا ثابتا للعملاء الجدد',
+      ]],
+      ['الربع الرابع', 'نظام يستمر دون أن نكون فيه', [
+        'تحويل قيمة نائمة واحدة على الأقل إلى دخل جديد',
+        'نقل المعرفة كاملة إلى فريقك مع أدوات القياس',
+        'خطة العام التالي مبنية على أرقام السوق لا على الحدس',
+      ]],
+    ],
+    okrNote: 'الأرقام تعاير بخط الأساس في أول أسبوعين لأن كل شركة تبدأ من مكان مختلف',
+    whatK: 'أكبر من خدمة واحدة',
     whatT: ['ثلاث طرق', 'نصنع بها نموك'],
     whoGo: 'من نحن ومن معك',
     howK: 'كيف نتفق',
@@ -37,7 +84,7 @@ const hs = {
     forL: 'اختر قطاعك وادخل',
     ownGo: 'وأنظمة جاهزة بنيناها',
     pickK: 'معيارنا',
-    pick: ['نعمل مع عدد محدود من الشركات كل ربع', 'لأن النمو الحقيقي يحتاج انتباها كاملا'],
+    pick: ['نعمل مع عدد محدود من الشركات كل ربع', 'لأن من يقيس كل أسبوع يحتاج انتباها كاملا'],
     pickGo: 'هل يناسبك العمل معنا',
     netT: ['نكمل بعضنا'], netGo: 'قدم طلب الشراكة',
     all: 'كل كُن',
@@ -47,22 +94,69 @@ const hs = {
     voiceBy: 'خالد · مؤسس كُن', voiceGo: 'القصة كاملة',
   }),
   en: {
-    kick: 'KON · Growth experts',
-    title: ['Growth that lasts', 'is never an accident'],
-    sub: 'Eight years reading markets, people and operations\nWe find where your growth is hiding and build it with you until it shows in your numbers',
-    go: 'Start your growth reading', how: 'How we build growth',
+    kick: 'KON · your outside R&D department',
+    title: ['Most companies know what they want', 'few know what stops them'],
+    sub: 'We read your customers, your team and your market through a psychological and operational lens\nand build with you what turns intent into a result measured every week',
+    go: 'Request a reading of your company', how: 'How we measure the result',
     stone: 'Not every value shows at first sight',
     proofK: 'Numbers before words',
     proof: ['SAR revenue', 'growth in 30 days', 'SAR daily revenue'],
-    leverK: 'Where growth hides',
-    leverT: ['Most companies do not lack effort', 'they lack someone who sees where it is lost'],
-    levers: [
-      ['Demand', 'Who buys from you and why the rest still hesitate'],
-      ['Operations', 'The time and effort you pay for that returns nothing'],
-      ['Perception', 'How the market sees you before it hears you'],
-      ['Partnerships', 'What you lack sits with someone else and what they lack sits with you'],
+    nutK: 'KON in a nutshell',
+    nutT: ['The outside R&D department', 'you never had to build'],
+    nut: [
+      ['We read', 'We understand your customers, team and market through a psychological lens before we suggest anything'],
+      ['We connect', 'We link what you lack with whoever holds it: opportunities, capital, people and partners'],
+      ['We build and measure', 'We execute with you, measure every week, and only win when you win'],
     ],
-    whatK: 'What we build',
+    leverK: 'What stops growth',
+    leverT: ['The problem is rarely where you look', 'it usually lives in a moment nobody sees'],
+    levers: [
+      ['The moment of decision', 'The customer who liked everything and then said let me think'],
+      ['Silent effort', 'Hours you pay for every month that return nothing'],
+      ['First impression', 'What the market says about you when you are not in the room'],
+      ['Sleeping value', 'Time, space, relationships and data you own that do not work'],
+    ],
+    kpiK: 'KON indicators',
+    kpiT: ['Eight numbers', 'nobody else measures'],
+    kpiL: 'Each indicator answers a question most people avoid, ties to money, people or the market, and starts from a baseline we set with you',
+    kpis: [
+      ['CoH', 'Cost of hesitation', 'What is lost between interest and decision', 'Value of the opportunities that stopped at the moment of decision each month'],
+      ['DTY', 'Distance to yes', 'How many days your customer needs to be convinced', 'Days from first contact to first payment, and where they stretch'],
+      ['TQ', 'Trust quotient', 'Who buys without a discount or a push', 'Share of deals closed at the listed price on the first follow-up'],
+      ['EtR', 'Effort to return', 'Which hour makes money', 'Share of paid hours that end in traceable revenue'],
+      ['OI', 'Owner independence', 'Does the company run without you', 'Share of daily decisions made without going back to the owner'],
+      ['PG', 'Perception gap', 'Does the market see you as you see yourself', 'Distance between your words about yourself and your customers\u2019 words about you'],
+      ['WoM', 'Share of word', 'How many customers came because someone spoke', 'Share of new customers from a customer or partner recommendation'],
+      ['DV', 'Dormant value', 'What you own that does not work', 'Value of unused assets that can become income or a partnership'],
+    ],
+    okrK: 'Objectives for the year',
+    okrT: ['One year', 'four objectives that only count together'],
+    okrL: 'Every objective has three results, money, people and market, and we do not call it achieved until all three are',
+    okrM: ['Money', 'People', 'Market'],
+    okrs: [
+      ['Quarter one', 'See your company the way the market sees it', [
+        'A baseline for cost of hesitation and distance to yes within 14 days',
+        'Every team member knows their weekly number and why it matters',
+        'A perception gap reading from the words of a hundred real customers',
+      ]],
+      ['Quarter two', 'One difference that shows in the numbers', [
+        'Cut distance to yes by a third in one sales path',
+        'A first reply to every request in under ten minutes, day and night',
+        'Raise the trust quotient without a single new discount',
+      ]],
+      ['Quarter three', 'What worked in one place works everywhere', [
+        'Raise effort to return after closing the biggest leak',
+        'Owner independence in most daily decisions',
+        'Share of word becomes a steady source of new customers',
+      ]],
+      ['Quarter four', 'A system that keeps running without us', [
+        'Turn at least one dormant value into new income',
+        'Full knowledge transfer to your team with the measuring tools',
+        'Next year\u2019s plan built on market numbers, not on instinct',
+      ]],
+    ],
+    okrNote: 'Targets are calibrated to the baseline in the first two weeks, because every company starts somewhere different',
+    whatK: 'More than one service',
     whatT: ['Three ways', 'we build your growth'],
     whoGo: 'Who we are and who is with you',
     howK: 'How we agree',
@@ -72,7 +166,7 @@ const hs = {
     forL: 'Choose your sector and enter',
     ownGo: 'And ready systems we built',
     pickK: 'Our standard',
-    pick: ['We work with a limited number of companies each quarter', 'because real growth needs full attention'],
+    pick: ['We work with a limited number of companies each quarter', 'because measuring every week needs full attention'],
     pickGo: 'Is working with us right for you',
     netT: ['We complete each other'], netGo: 'Apply for partnership',
     all: 'All of KON',
@@ -104,7 +198,7 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
             <p className="h-sub" data-r><Lines t={x.sub} /></p>
             <p className="h-cta" data-r>
               <a className="btn is-solid" href="#start">{x.go}</a>
-              <a className="go" href="#how">{x.how}<i aria-hidden="true" /></a>
+              <a className="go" href="#measure">{x.how}<i aria-hidden="true" /></a>
             </p>
           </div>
           <figure className="h-stone" data-r>
@@ -139,6 +233,15 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
         </div>
       </section>
 
+      <section className="h-sec h-nut" id="kon" aria-labelledby="nut-t">
+        <div className="wrap">
+          <Head k={x.nutK} t={x.nutT} id="nut-t" />
+          <ol className="h-nuts" data-r>
+            {x.nut.map(([t, b]) => <li key={t}><h3>{t}</h3><p>{b}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
       <section className="h-sec h-lever" id="levers" aria-labelledby="lever-t">
         <div className="wrap">
           <Head k={x.leverK} t={x.leverT} id="lever-t" />
@@ -147,6 +250,44 @@ export function Home({ c, lang, nodes, stone }: { c: Copy; lang: Lang; nodes: No
               <li key={i}><h3>{t}</h3><p>{b}</p></li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="h-sec h-kpi" id="measure" aria-labelledby="kpi-t">
+        <div className="wrap">
+          <Head k={x.kpiK} t={x.kpiT} id="kpi-t" />
+          <p className="h-lead" data-r>{x.kpiL}</p>
+          <ol className="h-kpis" data-r>
+            {x.kpis.map(([code, name, q, how]) => (
+              <li key={code}>
+                <b dir="ltr">{code}</b>
+                <h3>{name}</h3>
+                <p className="q">{q}</p>
+                <p>{how}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="h-sec h-okr" id="year" aria-labelledby="okr-t">
+        <div className="wrap">
+          <Head k={x.okrK} t={x.okrT} id="okr-t" />
+          <p className="h-lead" data-r>{x.okrL}</p>
+          <ol className="h-okrs" data-r>
+            {x.okrs.map(([qt, obj, krs]) => (
+              <li key={qt as string}>
+                <p className="h-k">{qt as string}</p>
+                <h3>{obj as string}</h3>
+                <dl>
+                  {(krs as string[]).map((kr, j) => (
+                    <div key={j}><dt>{x.okrM[j]}</dt><dd>{kr}</dd></div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ol>
+          <p className="h-note" data-r>{x.okrNote}</p>
         </div>
       </section>
 

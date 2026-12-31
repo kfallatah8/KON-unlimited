@@ -1797,3 +1797,33 @@ body { font-size: var(--t-sm); }
 :root[lang] body .dx a:hover, :root[lang] body .dx a:focus-visible, :root[lang] body .stx a.stx-a:hover { color: var(--gold-hi, var(--gold)); }
 :root[lang] body .stx a.stx-a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 50%, transparent); text-underline-offset: 0.3em; }
 :root[lang] body .dx .wx-three a.dx-a { padding-block: var(--s2); }
+
+/* ===== Measure home (2026-12-31): nutshell, KON indicators, yearly objectives ===== */
+:root[lang] body :is(.h-nut, .h-kpi, .h-okr) .h-head { max-width: 46rem; margin-inline: auto; text-align: center; }
+:root[lang] body :is(.h-nut, .h-kpi, .h-okr) .h-head .h-k { justify-content: center; }
+:root[lang] body .h-lead { max-width: 40rem; margin: var(--s3) auto 0; text-align: center; font-size: var(--fs-lead); line-height: 1.85; color: var(--dim); text-wrap: balance; }
+:root[lang] body .h-note { max-width: 40rem; margin: var(--s4) auto 0; text-align: center; font-size: var(--fs-meta); line-height: 1.8; color: var(--dim); }
+:root[lang] body .h-nuts { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); border-block: 1px solid var(--line); }
+:root[lang] body .h-nuts li { padding: var(--s4) var(--s3); text-align: center; }
+:root[lang] body .h-nuts h3 { font-family: var(--f-d); font-weight: 400; font-size: var(--fs-3d); color: var(--gold-hi, var(--gold)); margin: 0; }
+:root[lang] body .h-nuts p { margin: var(--s2) auto 0; font-size: var(--fs-body); line-height: 1.8; color: var(--ink); max-width: 28ch; }
+:root[lang] body .h-kpis { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); border-block-start: 1px solid var(--line); }
+:root[lang] body .h-kpis li { padding: var(--s4) var(--s3); border-block-end: 1px solid var(--line); display: grid; align-content: start; gap: 0.35rem; }
+:root[lang] body .h-kpis b { font-family: var(--f-n); font-style: italic; font-weight: 400; font-size: var(--fs-meta); color: var(--gold); letter-spacing: 0.04em; justify-self: start; }
+:root[lang] body .h-kpis h3 { font-family: var(--f-d); font-weight: 400; font-size: var(--fs-3d); line-height: 1.35; color: var(--ink); margin: 0; }
+:root[lang] body .h-kpis p { margin: 0; font-size: var(--fs-body); line-height: 1.75; color: var(--dim); }
+:root[lang] body .h-kpis p.q { color: var(--ink); }
+:root[lang] body .h-okrs { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0; border-block-start: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+:root[lang] body .h-okrs > li { padding: var(--s4) var(--s3); border-block-end: 1px solid var(--line); }
+:root[lang] body .h-okrs .h-k { margin-block-end: 0.5rem; }
+:root[lang] body .h-okrs h3 { font-family: var(--f-d); font-weight: 400; font-size: var(--fs-3d); line-height: 1.4; color: var(--ink); margin: 0 0 var(--s3); }
+:root[lang] body .h-okrs dl { margin: 0; display: grid; gap: 0.9rem; }
+:root[lang] body .h-okrs dl > div { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0.8rem; align-items: baseline; }
+:root[lang] body .h-okrs dt { font-size: var(--fs-meta); color: var(--gold); font-weight: 500; }
+:root[lang] body .h-okrs dd { margin: 0; font-size: var(--fs-body); line-height: 1.7; color: var(--dim); }
+@media (min-width: 1080px) {
+  :root[lang] body .h-nuts li + li, :root[lang] body .h-okrs > li + li { border-inline-start: 1px solid var(--line); }
+  :root[lang] body .h-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :root[lang] body .h-kpis li:not(:nth-child(4n + 1)) { border-inline-start: 1px solid var(--line); }
+  :root[lang] body .h-okrs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
