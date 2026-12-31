@@ -215,7 +215,7 @@ footer .kon{font-family:var(--serif);font-weight:800;font-size:clamp(5rem,18vw,1
   .power b{font-size:1.3rem}
 }
 </style>
-<meta name="kon-royal" content="v1"><style id="kon-royal">/* KON Royal layer v1 (2026-12-31): one look for every KON page.
+<meta name="kon-royal" content="v2"><style id="kon-royal">/* KON Royal layer v1 (2026-12-31): one look for every KON page.
    Fonts and palette from the live kon-unlimited.com royal teal theme. */
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
 :root{color-scheme:dark;--kr-bg:#03191c;--kr-deep:#021417;--kr-ink:#f2ecdd;--kr-dim:#b9c6bc;--kr-faint:#7d968e;--kr-teal:#74baad;--kr-gold:#c6a769;--kr-gold-hi:#e6d09c;--kr-line:rgba(242,236,221,.12)}
@@ -245,6 +245,37 @@ html body a:focus-visible,html body button:focus-visible,html body input:focus-v
 ::selection{background:rgba(198,167,105,.85);color:#03191c}
 html{scrollbar-color:rgba(198,167,105,.35) transparent}
 @media (max-width:560px){html body{font-size:max(1em,16.5px)}}
+</style><link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet"><style id="ed-v2">/* ed-over v2: turns a boxed KON landing page into the editorial royal layout (hairlines, no cards, monument type, readable sizes). Append last. */
+:root{--abyss:#03191c;--gold:#c6a769;--gold2:#e6d09c;--text:#f2ecdd;--text2:#c9d2c8;--muted:#8fa59d;--hair:rgb(242 236 221 / .12);--hair2:rgb(242 236 221 / .22);--ghair:rgb(198 167 105 / .45);--r:0px;--naskh:"Noto Naskh Arabic",serif}
+body{font-size:clamp(17px,1.05vw + 12px,19px)!important;line-height:1.9!important}
+h1,h2,h3,.big{font-family:var(--naskh)!important;font-weight:600!important;letter-spacing:0!important;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,104px)!important;line-height:1.28!important}
+h2{font-size:clamp(34px,4.6vw,64px)!important;line-height:1.35!important}
+h3{font-size:clamp(23px,2vw,30px)!important;line-height:1.5!important}
+h1 em,h2 em,h1 .grad,h2 .grad,.big em{font-style:normal!important;color:var(--gold2)!important;background:none!important;-webkit-text-fill-color:currentColor!important;display:block}
+.big{font-size:clamp(30px,3.6vw,52px)!important;line-height:1.45!important}
+.lede,.lead{font-size:clamp(18px,1.5vw,22px)!important;color:var(--text2)!important}
+.ch,.kick,.k{font:400 16px/1.5 "IBM Plex Sans Arabic",sans-serif!important;letter-spacing:0!important;color:var(--gold)!important}
+.ch:before,.ch:after{display:none!important}
+.src,.lab,.chip,.micro span,.badge,.opt em,.legend,.fine,.note,.role{font-size:15px!important}
+p small,li small,.v small,.yrs small,.num small{font-size:16px!important;font-weight:400!important;font-family:"IBM Plex Sans Arabic",sans-serif!important}
+.glass,.ocell,.kpi,.offer,.opt div,.sum,.stream,.parties div,.cal,.ob,.pillar,.diff,.tc,.svc,.card,.box,.m,.st,.sh{background:none!important;border:0!important;border-top:1px solid var(--hair2)!important;border-radius:0!important;box-shadow:none!important;padding-inline:0!important}
+.offer.main{border-top:2px solid var(--gold)!important}
+.tl,.pillars,.diffs,.ogrid{gap:0 clamp(28px,4vw,64px)!important}
+.pillars{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:760px){.pillars{grid-template-columns:1fr!important}}
+.tc .v{font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:300!important;font-size:clamp(56px,6vw,96px)!important;color:var(--gold2)!important;line-height:1.05!important}
+.btn,.btn.p,.btn.gd,.cta{border-radius:2px!important;background:var(--gold)!important;color:#071a1c!important;font-weight:600!important;font-size:17px!important;box-shadow:none!important;border:0!important}
+.btn.g,.btn.ghost,.cta.ghost,.ghost{background:none!important;color:var(--text)!important;border:0!important;border-bottom:1px solid var(--hair2)!important;border-radius:0!important;padding-inline:0!important;min-height:0!important;font-weight:400!important}
+.chip,.pill span,.lab,.badge,.for{border-radius:0!important;background:none!important;border:0!important;border-bottom:1px solid var(--hair2)!important;padding-inline:0 !important;margin-inline-end:18px}
+.window .ic,.diff i,.free .gi{display:none!important}
+.diff,.window{grid-template-columns:minmax(0,1fr)!important}
+@media (max-width:760px){.proof{position:static!important}.hero{min-height:0!important;padding-bottom:40px!important}}
+.respect{border-inline-start:2px solid var(--gold)!important;font-family:var(--naskh);font-size:clamp(20px,1.8vw,26px)!important;line-height:1.7!important;color:var(--text)!important}
+.otab{border:0!important;border-bottom:1px solid var(--hair)!important;border-radius:0!important}
+.otab[aria-selected=true]{border-bottom-color:var(--gold)!important;background:none!important}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{border-radius:0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--hair2)!important;font-size:19px!important}
+.atmo,.room{opacity:.8}
 </style></head>
 <body>
 
