@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03191c">
+<title>مدار العقار · ادخل المعرض</title>
+<link rel="stylesheet" href="../k.css">
+<style>
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.app{max-width:560px;margin-inline:auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:rgb(3 25 28 / .86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line);max-width:560px;margin-inline:auto}
+.top .ev{font-weight:600;font-size:16.5px}
+.top .ev small{display:block;font-weight:400;color:var(--color-text-muted);font-size:14px;line-height:1.4}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--color-line);background:transparent;display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:20px;height:20px}
+.view{display:none;padding-top:22px;animation:in var(--dur-m) var(--ease-out)}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec{margin-top:34px}
+.sec>h2{font-size:25px;margin-bottom:6px}
+.sec>p.muted{font-size:16px;margin-bottom:14px}
+
+/* enter */
+.enter{min-height:calc(100vh - 160px);display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:24px}
+.enter h1{font-size:clamp(34px,9vw,52px)}
+.enter .lead{font-size:18.5px;color:var(--color-text-secondary)}
+.choices{display:grid;gap:12px}
+.choice{display:block;text-align:start;width:100%;padding:18px 20px;border-radius:var(--radius-m);border:1px solid var(--color-line);background:var(--chip-bg);cursor:pointer;transition:all var(--dur-s)}
+.choice b{display:block;font-size:18px}
+.choice span{font-size:15.5px;color:var(--color-text-muted)}
+.choice[aria-pressed="true"]{border-color:var(--color-accent);background:rgb(198 167 105 / .12)}
+.row-chips{display:flex;flex-wrap:wrap;gap:10px}
+.steps-dots{display:flex;gap:8px}
+.steps-dots i{width:28px;height:4px;border-radius:4px;background:var(--color-line-strong)}
+.steps-dots i.on{background:var(--color-accent)}
+
+/* lobby */
+.now{position:relative;border-radius:var(--radius-l);overflow:hidden;border:1px solid var(--color-line);cursor:pointer;background:var(--color-bg-raised)}
+.now canvas{width:100%;height:190px}
+.now .cap{padding:16px 18px 18px}
+.now .cap b{display:block;font-size:19px;line-height:1.5;margin-top:6px}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.counters div{padding:12px;border-radius:var(--radius-m);border:1px solid var(--color-line);text-align:center}
+.counters b{display:block;font-size:22px;color:var(--color-accent-strong)}
+.counters span{font-size:14px;color:var(--color-text-muted)}
+.match{display:grid;gap:12px}
+.ex{display:block;width:100%;text-align:start;padding:18px;border-radius:var(--radius-m);border:1px solid var(--color-line);background:var(--panel-bg);cursor:pointer;text-decoration:none}
+.ex .h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ex b{font-size:18.5px}
+.ex .why{margin-top:8px;font-size:15.5px;color:var(--color-text-secondary)}
+.ex .why em{font-style:normal;color:var(--color-accent-strong)}
+.ex .meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:14px;font-size:14.5px;color:var(--color-text-muted)}
+.progress{padding:18px;border-radius:var(--radius-m);border:1px solid var(--color-line)}
+.progress .meter{margin:10px 0 12px}
+.progress ol{list-style:none;display:grid;gap:8px;font-size:16px}
+.progress li{display:flex;gap:10px;align-items:center;color:var(--color-text-muted)}
+.progress li.done{color:var(--color-text-primary)}
+.progress li i{width:22px;height:22px;border-radius:50%;border:1px solid var(--color-line-strong);display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.progress li.done i{background:var(--color-accent);border-color:transparent;color:var(--teal-950)}
+
+/* stage */
+.screen{position:relative;border-radius:var(--radius-l);overflow:hidden;border:1px solid var(--color-line);background:#011012}
+.screen canvas{width:100%;height:230px}
+.lower{position:absolute;inset-inline:0;bottom:0;padding:14px 16px;background:linear-gradient(0deg,rgb(1 12 14 / .92),transparent)}
+.lower small{color:var(--color-text-muted);font-size:14px}
+.lower b{display:block;font-size:17px;line-height:1.5}
+.badge-live{position:absolute;top:12px;inset-inline-start:12px;background:rgb(1 12 14 / .7);padding:4px 12px;border-radius:var(--radius-pill)}
+.captions{margin-top:12px;min-height:62px;padding:14px 16px;border-radius:var(--radius-m);background:rgb(242 236 221 / .05);font-size:18px;line-height:1.7}
+.react{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.float{position:absolute;bottom:40px;font-size:26px;animation:up 2.2s var(--ease-out) forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-170px);opacity:0}}
+.qa{display:grid;gap:10px}
+.q{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:var(--radius-m);border:1px solid var(--color-line)}
+.q p{flex:1;font-size:16.5px;line-height:1.6}
+.vote{min-width:58px;min-height:44px;border-radius:var(--radius-s);border:1px solid var(--color-line-strong);background:transparent;cursor:pointer;font-weight:600}
+.vote.on{background:var(--color-accent);color:var(--teal-950);border-color:transparent}
+.ask{display:flex;gap:10px;margin-top:12px}
+.field{width:100%;min-height:52px;padding:0 16px;border-radius:var(--radius-s);border:1px solid var(--color-line-strong);background:rgb(242 236 221 / .04);font-size:17px}
+.field:focus{outline:none;border-color:var(--color-accent)}
+.poll .opt{position:relative;display:block;width:100%;text-align:start;padding:14px 16px;margin-top:10px;border-radius:var(--radius-s);border:1px solid var(--color-line);background:transparent;cursor:pointer;overflow:hidden}
+.poll .opt s{position:absolute;inset-block:0;inset-inline-start:0;background:rgb(198 167 105 / .16);text-decoration:none;transition:width var(--dur-l) var(--ease-out)}
+.poll .opt span{position:relative;display:flex;justify-content:space-between}
+.agenda{display:grid;gap:2px}
+.slotrow{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--color-line);font-size:16.5px}
+.slotrow time{min-width:56px;color:var(--color-accent-strong)}
+
+/* halls */
+.hall{margin-top:28px}
+.hall h3{font-size:20px}
+.hall p{font-size:15.5px;color:var(--color-text-muted);margin-bottom:12px}
+.filters{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+
+/* booth */
+.bhero{padding:22px;border-radius:var(--radius-l);border:1px solid var(--color-line);background:radial-gradient(30rem 16rem at 100% 0,rgb(198 167 105 / .14),transparent 70%),var(--color-bg-raised)}
+.bhero h1{font-size:34px}
+.bhero p{color:var(--color-text-secondary);margin-top:4px}
+.units{display:grid;gap:10px}
+.unit{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:var(--radius-m);border:1px solid var(--color-line)}
+.unit div{flex:1}
+.unit b{display:block;font-size:17px}
+.unit span{font-size:15px;color:var(--color-text-muted)}
+.save{min-height:42px;padding:0 14px;border-radius:var(--radius-s);border:1px solid var(--color-line-strong);background:transparent;cursor:pointer;font-size:15px}
+.save.on{border-color:var(--color-accent);color:var(--color-accent-strong)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{min-height:48px;border-radius:var(--radius-s);border:1px solid var(--color-line-strong);background:transparent;cursor:pointer;font-weight:600;font-size:16px}
+.slot[disabled]{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.slot[aria-pressed="true"]{background:var(--color-accent);color:var(--teal-950);border-color:transparent}
+.form{display:grid;gap:10px;margin-top:14px}
+.err{color:var(--color-warning);font-size:15px;min-height:1.6em}
+.ticket{margin-top:18px;padding:22px;border-radius:var(--radius-l);border:1px solid var(--color-accent);background:rgb(198 167 105 / .08);position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--color-bg-page);transform:translateY(-50%)}
+.ticket::before{inset-inline-start:-12px}.ticket::after{inset-inline-end:-12px}
+.ticket h3{font-family:var(--font-display);font-size:24px}
+.ticket .tr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--color-line-strong);font-size:16px}
+.ticket .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.chat{display:grid;gap:10px;margin-top:12px}
+.msg{max-width:86%;padding:12px 16px;border-radius:16px;font-size:16.5px;line-height:1.7}
+.msg.them{background:rgb(242 236 221 / .07);border-end-start-radius:4px}
+.msg.me{background:rgb(198 167 105 / .18);margin-inline-start:auto;border-end-end-radius:4px}
+
+/* me */
+.recap{padding:24px;border-radius:var(--radius-l);border:1px solid var(--color-line);background:radial-gradient(26rem 18rem at 0 0,rgb(116 186 173 / .16),transparent 70%),var(--color-bg-raised)}
+.recap h2{font-size:30px}
+.recap li{margin-inline-start:20px;margin-top:6px}
+
+/* tabbar + concierge */
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgb(2 19 22 / .94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--color-line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar nav{max-width:560px;margin-inline:auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 12px;background:none;border:0;cursor:pointer;color:var(--color-text-muted);font-size:13.5px}
+.tab svg{width:22px;height:22px}
+.tab[aria-current="page"]{color:var(--color-accent-strong)}
+.tab.guide{position:relative;top:-14px}
+.tab.guide span.o{width:58px;height:58px;border-radius:50%;background:var(--color-accent);color:var(--teal-950);display:grid;place-items:center;box-shadow:0 10px 26px rgb(0 0 0 / .45)}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgb(0 0 0 / .5);opacity:0;pointer-events:none;transition:opacity var(--dur-m)}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:70;max-width:560px;margin-inline:auto;max-height:86vh;overflow:auto;background:var(--color-bg-raised);border-radius:22px 22px 0 0;border:1px solid var(--color-line-strong);padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform var(--dur-m) var(--ease-out),visibility 0s var(--dur-m)}
+.sheet.on{transform:none;visibility:visible;transition:transform var(--dur-m) var(--ease-out)}
+.grab{width:44px;height:5px;border-radius:4px;background:var(--color-line-strong);margin:4px auto 16px}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.side{display:none}
+@media (min-width:1100px){
+  .side{display:block;position:fixed;top:110px;inset-inline-start:max(24px,calc(50vw - 640px));width:300px;font-size:16px}
+  .side a{display:block;margin-top:10px}
+}
+.lowdata .screen canvas,.lowdata .now canvas{display:none}
+.lowdata .screen{min-height:120px}
+</style>
+</head>
+<body>
+<div class="room"></div>
+<header class="top">
+  <div class="ev"><span id="evName">مدار العقار</span><small><span class="live"><i></i><span id="liveNow">—</span></span></small></div>
+  <div style="display:flex;gap:8px">
+    <button class="icon-btn" id="lowBtn" aria-pressed="false" title="شبكة ضعيفة" aria-label="وضع الشبكة الضعيفة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.3a10 10 0 0 1 13 0M9 15.8a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg></button>
+  </div>
+</header>
+
+<aside class="side panel">
+  <span class="demo-tag">عرض تجريبي ببيانات مثال</span>
+  <p style="margin-top:12px">أنت ترى المعرض بعين الزائر على هاتفه</p>
+  <a class="btn small" href="../booth/">لوحة العارض</a>
+  <a class="btn small" href="../control/">غرفة النتائج للمنظم</a>
+  <a class="btn small" href="../">عن مدار</a>
+</aside>
+
+<main class="app">
+
+<!-- ENTER -->
+<section class="view" id="v-enter" aria-label="الدخول">
+  <div class="enter" id="enter1">
+    <span class="demo-tag" style="align-self:flex-start">عرض تجريبي ببيانات مثال</span>
+    <h1>المعرض مفتوح الآن</h1>
+    <p class="lead">بدون تطبيق ولا كلمة مرور ولا تسجيل طويل<br>سؤال واحد ونرتب لك زيارتك</p>
+    <div class="steps-dots" aria-hidden="true"><i class="on"></i><i></i></div>
+    <h3>ما الذي جاء بك اليوم</h3>
+    <div class="choices" id="intentChoices"></div>
+    <button class="btn primary block" id="toBudget" disabled>التالي</button>
+  </div>
+  <div class="enter" id="enter2" hidden>
+    <div class="steps-dots" aria-hidden="true"><i class="on"></i><i class="on"></i></div>
+    <h3>كم الميزانية التقريبية</h3>
+    <p class="muted" style="font-size:16px">تبقى على جهازك وتستخدم فقط لترتيب الأجنحة لك</p>
+    <div class="row-chips" id="budgetChips"></div>
+    <button class="btn primary block" id="goIn">ادخل المعرض</button>
+    <button class="btn block" id="skipBudget">أفضل ألا أحدد</button>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section class="view" id="v-lobby" aria-label="الردهة">
+  <p class="muted" id="hello" style="font-size:16px">مساء الخير</p>
+  <div class="now" id="nowCard" role="link" tabindex="0" aria-label="افتح المسرح">
+    <canvas id="lobbyCanvas" width="560" height="190"></canvas>
+    <div class="cap"><span class="live"><i></i>على المسرح الآن</span><b id="nowTitle">—</b><span class="muted" style="font-size:15px" id="nowNext"></span></div>
+  </div>
+  <div class="counters">
+    <div><b class="num" id="cIn">—</b><span>داخل المعرض</span></div>
+    <div><b class="num" id="cMeet">—</b><span>لقاء محجوز اليوم</span></div>
+    <div><b class="num" id="cStaff">—</b><span>ممثل متصل</span></div>
+  </div>
+  <div class="sec">
+    <h2>مختار لك</h2>
+    <p class="muted" id="matchWhy">ثلاثة أجنحة من أصل ثمانية تناسب هدفك</p>
+    <div class="match" id="matchList"></div>
+  </div>
+  <div class="sec progress" id="progressBox"></div>
+</section>
+
+<!-- STAGE -->
+<section class="view" id="v-stage" aria-label="المسرح">
+  <div class="screen" id="screen">
+    <canvas id="stageCanvas" width="560" height="230"></canvas>
+    <span class="badge-live live"><i></i><span id="viewers">—</span> يشاهد</span>
+    <div class="lower"><small id="stWho"></small><b id="stTitle"></b></div>
+  </div>
+  <div class="captions" aria-live="polite" id="captions">…</div>
+  <div class="react" id="reacts"></div>
+  <div class="sec">
+    <h2>الأسئلة</h2>
+    <p class="muted">صوّت على السؤال الذي تريد جوابه أولا</p>
+    <div class="qa" id="qa"></div>
+    <form class="ask" id="askForm"><input class="field" id="askIn" placeholder="اكتب سؤالك" maxlength="140" aria-label="سؤالك"><button class="btn primary">أرسل</button></form>
+  </div>
+  <div class="sec poll" id="poll">
+    <h2>سؤال سريع</h2>
+    <p class="muted">متى تنوي اتخاذ قرار الشراء</p>
+  </div>
+  <div class="sec">
+    <h2>البرنامج</h2>
+    <div class="agenda" id="agenda"></div>
+  </div>
+</section>
+
+<!-- HALLS -->
+<section class="view" id="v-halls" aria-label="القاعات">
+  <h1 style="font-size:34px">القاعات</h1>
+  <div class="filters" id="filters" style="margin-top:14px"></div>
+  <div id="hallList"></div>
+</section>
+
+<!-- BOOTH -->
+<section class="view" id="v-booth" aria-label="الجناح"></section>
+
+<!-- ME -->
+<section class="view" id="v-me" aria-label="زيارتي"></section>
+
+</main>
+
+<div class="tabbar"><nav aria-label="التنقل">
+  <button class="tab" data-go="lobby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>الردهة</button>
+  <button class="tab" data-go="stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>المسرح</button>
+  <button class="tab guide" id="guideBtn" aria-label="مرشد المعرض"><span class="o"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9"/><path d="m21 3-6.5 6.5M15 3h6v6"/></svg></span>المرشد</button>
+  <button class="tab" data-go="halls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>القاعات</button>
+  <button class="tab" data-go="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>زيارتي</button>
+</nav></div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="مرشد المعرض">
+  <div class="grab"></div>
+  <h3>مرشد المعرض</h3>
+  <p class="muted" style="font-size:15px">قل له ما تبحث عنه بكلماتك وسيختار لك الأجنحة الأقرب<br><span class="demo-tag" style="margin-top:6px">في هذا العرض يعمل بقواعد ثابتة</span></p>
+  <div class="chat" id="gChat"></div>
+  <div class="sugs" id="gSugs"></div>
+  <form class="ask" id="gForm"><input class="field" id="gIn" placeholder="مثلا شقة قريبة من المدارس بأقل من مليون" aria-label="اكتب للمرشد"><button class="btn primary">اسأل</button></form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../data.js"></script>
+<script src="live.js"></script>
+</body>
+</html>

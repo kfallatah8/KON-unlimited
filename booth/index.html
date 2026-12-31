@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03191c">
+<title>مدار · لوحة العارض</title>
+<link rel="stylesheet" href="../k.css">
+<style>
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--page-pad);background:rgb(3 25 28 / .86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line)}
+.bar nav{display:flex;gap:18px;font-size:15.5px;overflow-x:auto}
+.bar nav a{text-decoration:none;color:var(--color-text-secondary);white-space:nowrap}
+.bar nav a[aria-current]{color:var(--color-accent-strong)}
+main{padding-block:28px 80px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.head h1{font-size:clamp(30px,3.6vw,44px)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--color-line);border:1px solid var(--color-line);border-radius:var(--radius-m);overflow:hidden;margin-top:24px}
+.kpis>div{background:var(--color-bg-page);padding:18px 20px}
+.kpis small{display:block;font-size:14.5px;color:var(--color-text-muted);margin-top:4px;line-height:1.5}
+.promise{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:18px 20px;border-radius:var(--radius-m);border:1px solid var(--color-accent)}
+.promise .meter{grid-column:1/-1}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:34px}
+h2.t{font-size:26px;margin-bottom:4px}
+.lead{font-size:16px;color:var(--color-text-muted);margin-bottom:14px}
+.hot{display:grid;gap:12px}
+.v{padding:16px 18px;border-radius:var(--radius-m);border:1px solid var(--color-line);background:var(--panel-bg);animation:in .5s var(--ease-out)}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.v .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.v .h b{font-size:17.5px}
+.score{font-weight:700;color:var(--color-accent-strong)}
+.sig{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px;color:var(--color-text-secondary)}
+.sig span::before{content:"· ";color:var(--color-accent)}
+.open{margin-top:10px;font-size:15.5px;padding:10px 14px;border-radius:var(--radius-s);background:rgb(242 236 221 / .05)}
+.open em{font-style:normal;color:var(--color-text-muted);font-size:14px;display:block}
+.v .acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.mt{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--color-line)}
+.mt time{color:var(--color-accent-strong);font-weight:600}
+.mt .o{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.out{font-size:15px;color:var(--color-positive)}
+.sugg{margin-top:28px;padding:20px;border-radius:var(--radius-m);border:1px solid var(--color-line);background:radial-gradient(24rem 14rem at 0 0,rgb(198 167 105 / .12),transparent 70%)}
+.sugg li{margin-top:10px;margin-inline-start:20px;font-size:16.5px}
+.units{margin-top:28px}
+.ur{display:grid;grid-template-columns:1fr 70px 70px;gap:10px;padding:12px 0;border-bottom:1px solid var(--color-line);font-size:16px}
+.ur.h{color:var(--color-text-muted);font-size:14.5px}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.kpis>div:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="room"></div>
+<header class="bar">
+  <a class="lock" href="../"><b>مدار</b><span>من كُن</span></a>
+  <nav><a href="../live/">الزائر</a><a href="../booth/" aria-current="page">العارض</a><a href="../control/">المنظم</a></nav>
+</header>
+<main class="wrap">
+  <div class="head">
+    <div><span class="demo-tag">عرض تجريبي ببيانات مثال</span><h1 style="margin-top:10px">جناح دار الساحل</h1><p class="soft">مدار العقار · قاعة البيع على الخارطة</p></div>
+    <span class="live"><i></i><span id="online">3 ممثلين متصلين</span></span>
+  </div>
+
+  <div class="kpis">
+    <div class="stat"><b class="num" id="kV">0</b><span>زاروا الجناح</span><small>منذ الافتتاح</small></div>
+    <div class="stat"><b class="num" id="kI">0</b><span>نية واضحة</span><small>حفظ أو سأل أو شاهد الإطلاق</small></div>
+    <div class="stat"><b class="num" id="kB">0</b><span>لقاء محجوز</span><small>15 دقيقة فيديو</small></div>
+    <div class="stat"><b class="num" id="kH">0</b><span>لقاء تم</span><small>حضر الطرفان</small></div>
+    <div class="stat"><b class="num" id="kP">0</b><span>قيمة الفرص الجادة</span><small>مليون ريال من لقاءات وسمتها جادة</small></div>
+  </div>
+
+  <div class="promise">
+    <div><b>التزام مدار لجناحك</b><div class="muted" style="font-size:15.5px">25 لقاء مؤكدا مع زوار حددوا نية الشراء خلال أيام المعرض</div></div>
+    <b class="gold num" id="pTxt" style="font-size:24px">0 من 25</b>
+    <div class="meter"><b id="pBar" style="width:0"></b></div>
+  </div>
+
+  <div class="grid">
+    <section>
+      <h2 class="t">ساخن الآن</h2>
+      <p class="lead">زوار في جناحك الآن مرتبون حسب قوة النية · الاسم يظهر فقط بعد أن يحجز الزائر بنفسه</p>
+      <div class="hot" id="hot"></div>
+    </section>
+    <section>
+      <h2 class="t">لقاءات اليوم</h2>
+      <p class="lead">بعد كل لقاء اختر نتيجته بضغطة واحدة · هذه النتائج هي ما يقاس به المعرض</p>
+      <div id="meetings"></div>
+      <div class="sugg"><h3>ماذا نقترح الآن</h3><ul id="sugg"></ul></div>
+      <div class="units"><h3>أي وحدة تجذب</h3>
+        <div class="ur h"><span>الوحدة</span><span>حفظ</span><span>لقاء</span></div>
+        <div id="units"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),2600)};
+const fmt=d=>d.toLocaleTimeString("ar-SA-u-nu-latn",{hour:"numeric",minute:"2-digit"});
+const K={v:318,i:96,b:14,h:9,p:4.9};
+const places=["شمال جدة","أبحر","الصفا","الروضة","مكة","الرياض","المروة","السلامة"];
+const sigs=["شاهد إطلاق دار الساحل كاملا","حفظ شقة أربع غرف","حفظ دوبلكس","سأل عن موعد التسليم","فتح المخطط ثلاثي الأبعاد","زار جناح تمويل ميسر","عاد للجناح مرتين","حدد ميزانية 1.2 إلى 2 مليون","حدد هدف السكن العائلي"];
+const openers={"سأل عن موعد التسليم":"ابدأ بالتسليم وضمان وافي قبل السعر","زار جناح تمويل ميسر":"اسأله هل حصل على موافقة مبدئية واعرض جدول الدفعات","حفظ دوبلكس":"اعرض الدوبلكس بالمخطط ثلاثي الأبعاد واسأل عن عدد أفراد الأسرة","حفظ شقة أربع غرف":"اسأله عن المدارس التي يريد القرب منها","عاد للجناح مرتين":"هذا زائر متردد أعطه سببا واحدا واضحا ولا تعطه قائمة","شاهد إطلاق دار الساحل كاملا":"اذكر سعر ليلة الإطلاق ومتى ينتهي"};
+let hot=[], seq=0;
+function mk(){const n=2+Math.floor(Math.random()*3), s=[...sigs].sort(()=>Math.random()-.5).slice(0,n); const sc=Math.min(97,48+n*11+Math.floor(Math.random()*12)); const op=s.map(x=>openers[x]).find(Boolean)||"ابدأ بسؤال عن هدفه قبل أي عرض"; return {id:++seq,place:places[Math.floor(Math.random()*places.length)],s,sc,op,st:"new",mins:Math.floor(Math.random()*6)+1};}
+for(let i=0;i<4;i++) hot.push(mk());
+function drawHot(){
+  hot.sort((a,b)=>b.sc-a.sc);
+  $("#hot").innerHTML=hot.slice(0,6).map(v=>`<div class="v"><div class="h"><b>زائر من ${esc(v.place)}</b><span class="score num">${v.sc}</span></div>
+  <div class="sig">${v.s.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+  <div class="open"><em>أول جملة مقترحة</em>${esc(v.op)}</div>
+  <div class="acts">${v.st==="new"?`<button class="btn small primary" data-inv="${v.id}">ادعه للقاء الآن</button><button class="btn small" data-chat="${v.id}">رحب به في المحادثة</button>`:`<span class="out">${v.st==="inv"?"أرسلت الدعوة بانتظار ضغطة الزائر":"رحبت به في المحادثة"}</span>`}</div></div>`).join("");
+  document.querySelectorAll("[data-inv]").forEach(b=>b.onclick=()=>{const v=hot.find(x=>x.id==b.dataset.inv);v.st="inv";drawHot();toast("أرسلنا للزائر دعوة بموعدين قريبين");setTimeout(()=>{if(Math.random()<.6){K.b++;addMeeting("زائر من "+v.place);hot=hot.filter(x=>x!==v);drawHot();draw();toast("الزائر قبل الدعوة وحجز لقاء");}},4500);});
+  document.querySelectorAll("[data-chat]").forEach(b=>b.onclick=()=>{hot.find(x=>x.id==b.dataset.chat).st="chat";drawHot();});
+}
+const names=["أبو فيصل","م. ريم","سعود","نوف","أبو عبدالله","هالة","تركي","د. منى","ماجد"];
+let mts=[]; const base=new Date(); base.setMinutes(Math.floor(base.getMinutes()/15)*15,0,0);
+for(let i=-3;i<6;i++){mts.push({t:new Date(base.getTime()+i*15*60000),n:names[(i+9)%names.length],out:i<-1?(i===-3?"serious":"follow"):null,past:i<0});}
+function addMeeting(n){const last=mts[mts.length-1].t;mts.push({t:new Date(last.getTime()+15*60000),n,out:null,past:false});drawM();}
+const OUT={serious:["فرصة جادة",.35],follow:["متابعة لاحقا",0],no:["غير مناسب",0]};
+function drawM(){
+  $("#meetings").innerHTML=mts.slice(-7).map((m,i)=>{const k=mts.indexOf(m);return `<div class="mt"><time class="num">${fmt(m.t)}</time><div><b>${esc(m.n)}</b>${m.out?`<div class="out">${OUT[m.out][0]}</div>`:m.past?`<div class="o">${Object.keys(OUT).map(o=>`<button class="chip" data-m="${k}" data-o="${o}">${OUT[o][0]}</button>`).join("")}</div>`:`<div class="o"><button class="btn small" data-join="${k}">${Math.abs(m.t-new Date())<15*60000?"ادخل اللقاء":"بانتظار الموعد"}</button></div>`}</div></div>`}).join("");
+  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const m=mts[b.dataset.m];m.out=b.dataset.o;K.h++;K.p+=OUT[m.out][1]*3.2;drawM();draw();toast("سجلنا النتيجة وانعكست على غرفة النتائج");});
+  document.querySelectorAll("[data-join]").forEach(b=>b.onclick=()=>{const m=mts[b.dataset.join];m.past=true;drawM();toast("في المنتج الحقيقي تفتح مكالمة الفيديو هنا");});
+}
+function draw(){
+  $("#kV").textContent=K.v;$("#kI").textContent=K.i;$("#kB").textContent=K.b;$("#kH").textContent=K.h;$("#kP").textContent=K.p.toFixed(1);
+  const c=K.h; $("#pTxt").textContent=c+" من 25"; $("#pBar").style.width=Math.min(100,c/25*100)+"%";
+  const s=[];
+  s.push(`${Math.max(12,Math.round(K.i*.3))} زائرا حفظوا وحدة ولم يحجزوا افتح أربعة مواعيد إضافية في الساعة القادمة`);
+  if(K.v/Math.max(1,K.i)>3) s.push("ثلثا الزوار يغادرون بعد أقل من دقيقة ضع سعر البداية في أول سطر من الجناح");
+  s.push("زوار جناح تمويل ميسر يحجزون عندك أكثر بمرتين اطلب منهم إحالة متبادلة");
+  $("#sugg").innerHTML=s.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#units").innerHTML=[["شقة ثلاث غرف",61,5],["شقة أربع غرف",88,7],["دوبلكس",34,2]].map(u=>`<div class="ur"><span>${u[0]}</span><b class="num">${u[1]+Math.floor(K.v/60)}</b><b class="num">${u[2]}</b></div>`).join("");
+}
+setInterval(()=>{K.v+=Math.floor(Math.random()*4);if(Math.random()<.5){K.i++;hot.unshift(mk());if(hot.length>8)hot.pop();drawHot();}draw();},7000);
+drawHot();drawM();draw();
+})();
+</script>
+</body>
+</html>
