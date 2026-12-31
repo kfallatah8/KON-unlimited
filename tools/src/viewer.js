@@ -55,8 +55,8 @@ async function load() {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'تعذر التحميل');
     X = await r.json();
   } catch (e) { return fail('التجربة غير متاحة', e.message); }
-  if (!X.brand) X.brand = { name: '', color: '#12A596' };
-  document.documentElement.style.setProperty('--accent', X.brand.color || '#12A596');
+  if (!X.brand) X.brand = { name: '', color: '#74baad' };
+  document.documentElement.style.setProperty('--accent', X.brand.color || '#74baad');
   document.title = X.title + (X.brand.name ? ' · ' + X.brand.name : '');
   T.mark('open'); T.send();
   if (X.type === 'place') return place();
@@ -151,7 +151,7 @@ function intro() {
   if (!MOBILE && X.type === 'image') {
     // desktop: offer phone handoff but still allow webcam
     const q = h(`<div class="qrBox"><img alt=""><p><b>أفضل تجربة على الجوال</b>امسح الرمز بكاميرا جوالك ثم وجهه نحو الصورة</p></div>`);
-    import('./qr.js').then(m => { q.querySelector('img').src = m.qrDataUrl(location.href.split('?')[0] + '?s=desk'); });
+    import('./qr.js').then(m => { q.querySelector('img').src = m.qrDataUrl(location.href.split('?')[0] + '?s=desk', { fg: '#03191c', bg: '#f2ecdd' }); });
     el.querySelector('.sheet').insertBefore(q, el.querySelector('#go'));
   }
   boot(true);

@@ -262,7 +262,7 @@ async function addLayer(kind) {
   const e = S.exp; const id = Math.random().toString(36).slice(2, 8);
   const face = e.type === 'face';
   const L = { id, kind, name: '', p: [0, 0, 0.001], r: [0, 0, 0], s: 1, anim: 'rise', loop: true, sound: kind === 'video' };
-  if (kind === 'text') { L.text = 'اكتب رسالتك هنا'; L.color = '#ffffff'; L.bg = '#04262a'; L.s = 0.8; L.p = [0, -0.5, 0.02]; }
+  if (kind === 'text') { L.text = 'اكتب رسالتك هنا'; L.color = '#ffffff'; L.bg = '#03191c'; L.s = 0.8; L.p = [0, -0.5, 0.02]; }
   else {
     const f = await pick({ video: 'video/mp4,video/quicktime,video/webm', model: '.glb,model/gltf-binary', image: 'image/png,image/jpeg,image/webp' }[kind]);
     if (!f) return;
@@ -280,7 +280,7 @@ function layerProps(L) {
   const r2 = v => Math.round(v * 100) / 100;
   return `<div class="props"><div class="row" style="justify-content:space-between"><b style="font-weight:500">${KIND_NAME[L.kind]}</b><button class="btn sm danger" id="del">${icon('trash', 15)}<span>حذف</span></button></div>
    <label class="f">الاسم<input id="pn" value="${esc(L.name)}" maxlength="40"></label>
-   ${L.kind === 'text' ? `<label class="f">النص<textarea id="ptx" maxlength="300">${esc(L.text)}</textarea></label><div class="two"><label class="f">لون الخط<input type="color" id="pc" value="${L.color || '#ffffff'}"></label><label class="f">الخلفية<input type="color" id="pbg" value="${L.bg || '#04262a'}"></label></div><label class="tog">بدون خلفية<input type="checkbox" id="pnobg" ${L.bg ? '' : 'checked'}></label>` : ''}
+   ${L.kind === 'text' ? `<label class="f">النص<textarea id="ptx" maxlength="300">${esc(L.text)}</textarea></label><div class="two"><label class="f">لون الخط<input type="color" id="pc" value="${L.color || '#ffffff'}"></label><label class="f">الخلفية<input type="color" id="pbg" value="${L.bg || '#03191c'}"></label></div><label class="tog">بدون خلفية<input type="checkbox" id="pnobg" ${L.bg ? '' : 'checked'}></label>` : ''}
    ${L.kind === 'video' ? `<label class="tog">تشغيل بالصوت<input type="checkbox" id="psnd" ${L.sound ? 'checked' : ''}></label><label class="tog">تكرار<input type="checkbox" id="ploop" ${L.loop !== false ? 'checked' : ''}></label>
      <label class="tog">إزالة الخلفية الخضراء<input type="checkbox" id="pchk" ${L.chroma ? 'checked' : ''}></label>${L.chroma ? `<label class="f">لون الخلفية المراد إزالتها<input type="color" id="pchc" value="${L.chroma}"></label>` : ''}` : ''}
    <label class="f">طريقة الظهور<select id="pan">${[['rise', 'صعود هادئ'], ['pop', 'ظهور مرن'], ['float', 'طفو'], ['spin', 'دوران'], ['none', 'بدون حركة']].map(([k, v]) => `<option value="${k}" ${L.anim === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
@@ -296,7 +296,7 @@ function bindProps(p, L) {
   $('#ptx', p) && ($('#ptx', p).onchange = upd(ev => { L.text = ev.target.value; }, true));
   $('#pc', p) && ($('#pc', p).onchange = upd(ev => { L.color = ev.target.value; }, true));
   $('#pbg', p) && ($('#pbg', p).onchange = upd(ev => { L.bg = ev.target.value; $('#pnobg', p).checked = false; }, true));
-  $('#pnobg', p) && ($('#pnobg', p).onchange = upd(ev => { L.bg = ev.target.checked ? '' : ($('#pbg', p).value || '#04262a'); }, true));
+  $('#pnobg', p) && ($('#pnobg', p).onchange = upd(ev => { L.bg = ev.target.checked ? '' : ($('#pbg', p).value || '#03191c'); }, true));
   $('#psnd', p) && ($('#psnd', p).onchange = ev => { L.sound = ev.target.checked; markDirty(); });
   $('#ploop', p) && ($('#ploop', p).onchange = ev => { L.loop = ev.target.checked; markDirty(); });
   $('#pchk', p) && ($('#pchk', p).onchange = upd(ev => { L.chroma = ev.target.checked ? '#00ff00' : ''; renderPane(); }, true));
@@ -378,7 +378,7 @@ function paneText(p) {
     ${e.type !== 'place' ? `<label class="f">إرشاد أثناء البحث<input id="th" maxlength="80" value="${esc(e.hint)}" placeholder="${e.type === 'face' ? 'انظر إلى الكاميرا' : 'وجه الكاميرا نحو الصورة'}"></label>` : ''}
     <label class="f">رسالة نموذج اترك رقمك<input id="tl" maxlength="120" value="${esc(s.lead)}" placeholder="نتواصل معك في أقرب وقت"></label></div>
    <div class="sec"><h4>الإعدادات</h4>
-    <label class="f">لون التجربة<input type="color" id="tc" value="${s.color || S.me.ws.brand?.color || '#12A596'}"></label>
+    <label class="f">لون التجربة<input type="color" id="tc" value="${s.color || S.me.ws.brand?.color || '#74baad'}"></label>
     ${e.type !== 'place' ? `<label class="tog">زر التصوير والمشاركة<input type="checkbox" id="tcap" ${s.capture !== false ? 'checked' : ''}></label>` : ''}
     ${e.type === 'image' ? `<label class="tog">يكمل الفيديو على الشاشة إذا ابتعد الجوال<input type="checkbox" id="tst" ${s.stick !== false ? 'checked' : ''}></label>` : ''}</div>`;
   $('#ti', p).oninput = ev => { e.intro = ev.target.value; markDirty(); };
@@ -394,11 +394,11 @@ function paneShare(p) {
   const e = S.exp; const live = e.status === 'live';
   const url = `${ORIGIN}/x/${e.slug}`; const qrUrl = url + '?s=qr';
   if (!live) { p.innerHTML = `<div class="sec"><h4>الرابط والرمز</h4><p style="margin:0;color:var(--mute);line-height:1.8">انشر التجربة أولا ليعمل الرابط والرمز</p><button class="btn pri" id="pb2">نشر الآن</button></div>`; $('#pb2', p).onclick = () => $('#pub').click(); return; }
-  let fg = '#04262a';
+  let fg = '#03191c';
   const draw = () => { $('#qri', p).src = qrDataUrl(qrUrl, { fg, size: 720, ecl: 'Q' }); };
   p.innerHTML = `<div class="sec"><h4>رابط التجربة</h4><div class="link">${esc(url)}</div><div class="row"><button class="btn sm" id="cp">${icon('copy', 15)}<span>نسخ</span></button><a class="btn sm" href="${esc(url)}" target="_blank">${icon('eye', 15)}<span>فتح</span></a><button class="btn sm" id="sh">${icon('share', 15)}<span>مشاركة</span></button></div></div>
    <div class="sec"><h4>رمز QR للطباعة</h4><div class="qrWrap"><img id="qri" alt=""><div class="sec" style="gap:8px">
-     <div class="row"><button class="btn sm" data-fg="#04262a">داكن</button><button class="btn sm" data-fg="${esc(e.settings.color || S.me.ws.brand?.color || '#12A596')}">بلون الهوية</button></div>
+     <div class="row"><button class="btn sm" data-fg="#03191c">داكن</button><button class="btn sm" data-fg="${esc(e.settings.color || S.me.ws.brand?.color || '#74baad')}">بلون الهوية</button></div>
      <div class="row"><button class="btn sm" id="png">PNG</button><button class="btn sm" id="svg">SVG للطباعة</button></div>
      <button class="btn sm" id="poster">${icon('image', 15)}<span>ملصق جاهز للطباعة</span></button></div></div>
      <small style="color:var(--faint);line-height:1.6">الرمز يحمل علامة تفرق بين من مسح الرمز ومن فتح الرابط في صفحة الأرقام</small></div>
@@ -419,7 +419,7 @@ function paneShare(p) {
 function poster(e, qrUrl, fg) {
   const w = window.open('', '_blank'); if (!w) return toast('اسمح بالنوافذ المنبثقة', true);
   const verb = e.type === 'face' ? 'امسح الرمز وجربها على وجهك' : e.type === 'place' ? 'امسح الرمز وشاهدها في مكانك' : 'امسح الرمز ثم وجه الجوال نحو الصورة';
-  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(e.title)}</title><link rel="stylesheet" href="${ORIGIN}/base.css"><style>@page{size:A5;margin:0}body{margin:0;background:#04262a;color:#eef7f3;font-family:var(--h);-webkit-print-color-adjust:exact;print-color-adjust:exact}.p{width:148mm;height:210mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9mm;padding:16mm;box-sizing:border-box;text-align:center}h1{font-weight:500;font-size:26pt;margin:0;line-height:1.3}p{margin:0;font-size:13pt;color:#c6ddd8}.qt{background:#efe7d6;border-radius:6mm;padding:5mm;box-shadow:0 0 0 .3mm #dcc694}img.q{display:block;width:66mm;height:66mm}img.t{max-width:60mm;max-height:40mm;border-radius:3mm;box-shadow:0 2mm 6mm rgba(0,0,0,.15)}small{font-size:9pt;color:#8fb3ac}.p{background:radial-gradient(120mm 90mm at 85% 0,rgba(18,165,150,.28),transparent 70%)}</style></head><body><div class="p">${e.type === 'image' && e.target?.img ? `<img class="t" src="${esc(e.target.img)}">` : ''}<h1>${esc(e.title)}</h1><div class="qt"><img class="q" src="${qrDataUrl(qrUrl, { fg, size: 1400, ecl: 'Q' })}"></div><p>${verb}</p><small>${esc(qrUrl.replace(/\?.*/, '').replace(/^https?:\/\//, ''))}</small></div><script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))<\/script></body></html>`);
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(e.title)}</title><link rel="stylesheet" href="${ORIGIN}/base.css"><style>@page{size:A5;margin:0}body{margin:0;background:#03191c;color:#f2ecdd;font-family:var(--h);-webkit-print-color-adjust:exact;print-color-adjust:exact}.p{width:148mm;height:210mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9mm;padding:16mm;box-sizing:border-box;text-align:center}h1{font-weight:500;font-size:26pt;margin:0;line-height:1.3}p{margin:0;font-size:13pt;color:#c6ddd8}.qt{background:#f2ecdd;border-radius:6mm;padding:5mm;box-shadow:0 0 0 .3mm #c6a769}img.q{display:block;width:66mm;height:66mm}img.t{max-width:60mm;max-height:40mm;border-radius:3mm;box-shadow:0 2mm 6mm rgba(0,0,0,.15)}small{font-size:9pt;color:#8fb3ac}.p{background:radial-gradient(120mm 90mm at 85% 0,rgba(14,122,112,.28),transparent 70%)}</style></head><body><div class="p">${e.type === 'image' && e.target?.img ? `<img class="t" src="${esc(e.target.img)}">` : ''}<h1>${esc(e.title)}</h1><div class="qt"><img class="q" src="${qrDataUrl(qrUrl, { fg, size: 1400, ecl: 'Q' })}"></div><p>${verb}</p><small>${esc(qrUrl.replace(/\?.*/, '').replace(/^https?:\/\//, ''))}</small></div><script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))<\/script></body></html>`);
   w.document.close();
 }
 
@@ -561,7 +561,7 @@ async function viewBrand(m) {
   m.innerHTML = `<div class="head"><div><h1>الهوية</h1><p>تظهر في كل تجاربك</p></div></div>
    <div class="box" style="max-width:560px;display:flex;flex-direction:column;gap:14px">
     <label class="f">الاسم الظاهر<input id="bn" value="${esc(b.name || ws.name)}" maxlength="60"></label>
-    <label class="f">اللون الرئيسي<input type="color" id="bc" value="${b.color || '#12A596'}"></label>
+    <label class="f">اللون الرئيسي<input type="color" id="bc" value="${b.color || '#74baad'}"></label>
     <div class="drop" id="bl">${b.logo ? `<img src="${esc(b.logo)}" style="object-fit:contain;background:#0B1E21">` : icon('upload', 26)}<div><b>${b.logo ? 'استبدل الشعار' : 'ارفع الشعار'}</b>PNG بخلفية شفافة يفضل</div></div>
     ${S.me.super ? `<label class="tog">إخفاء عبارة صنعت على منصة كُن<input type="checkbox" id="bw" ${b.whiteLabel ? 'checked' : ''}></label>` : ''}
     <button class="btn pri" id="bs">حفظ</button><small style="color:var(--faint)">التغيير يظهر في التجارب بعد نشرها مرة أخرى</small></div>`;
@@ -577,7 +577,7 @@ async function viewClients(m) {
   $('#cl').innerHTML = list.length ? `<div class="box"><table><thead><tr><th>العميل</th><th>المعرف</th><th>أنشئ</th></tr></thead><tbody>${list.map(w => `<tr><td>${esc(w.name)}</td><td dir="ltr" style="text-align:right">${esc(w.id)}</td><td>${new Date(w.created).toLocaleDateString('ar-SA-u-nu-latn')}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">لا يوجد عملاء بعد</div>`;
   $('#nc').onclick = () => {
     const md = document.createElement('div'); md.className = 'modal';
-    md.innerHTML = `<div style="width:min(480px,100%)"><h2>عميل جديد</h2><label class="f">اسم العميل<input id="cn" maxlength="60"></label><label class="f">لونه<input type="color" id="cc" value="#12A596"></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>إلغاء</button><button class="btn pri" id="cm">إنشاء</button></div></div>`;
+    md.innerHTML = `<div style="width:min(480px,100%)"><h2>عميل جديد</h2><label class="f">اسم العميل<input id="cn" maxlength="60"></label><label class="f">لونه<input type="color" id="cc" value="#74baad"></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>إلغاء</button><button class="btn pri" id="cm">إنشاء</button></div></div>`;
     document.body.append(md); md.querySelector('[data-x]').onclick = () => md.remove();
     $('#cm', md).onclick = guard(async () => {
       const r = await api('ws', { name: $('#cn', md).value, color: $('#cc', md).value });

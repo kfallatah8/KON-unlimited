@@ -108,7 +108,7 @@ function bindDemos(root) {
       if (touch) return;
       e.preventDefault();
       const k = a.dataset.demo, url = new URL(a.getAttribute('href'), location.href).href;
-      $('#mq').src = qrDataUrl(url, { size: 600, ecl: 'M' });
+      $('#mq').src = qrDataUrl(url, { size: 600, ecl: 'M', fg: '#03191c', bg: '#f2ecdd' });
       $('#mp').textContent = VERB[k] || VERB.place; $('#mt').textContent = a.dataset.title || 'افتحها من جوالك';
       $('#mi').style.display = k === 'kon-card' ? 'block' : 'none';
       $('#mo').href = url; md.classList.add('on'); $('#mx').focus();
@@ -153,3 +153,19 @@ const fv = $('.flat video');
 new IntersectionObserver(([e]) => {
   if (e.isIntersecting) { fv.preload = 'auto'; fv.play().then(() => setTimeout(() => fv.classList.add('on'), 900)).catch(() => {}); } else fv.pause();
 }, { threshold: .3 }).observe(ws);
+
+// ---------- close: a live code for the card demo + plan carried into the WhatsApp message ----------
+const endq = $('#endq');
+if (endq) endq.src = qrDataUrl(location.origin + '/x/kon-card?s=end', { size: 520, ecl: 'M', fg: '#03191c', bg: '#f2ecdd' });
+const waBtn = $('#start .btn'), waBase = 'أريد تجربة واقع معزز على منتجي';
+$$('[data-plan]').forEach(a => a.addEventListener('click', () => {
+  waBtn.href = 'https://wa.me/966562399592?text=' + encodeURIComponent(`${waBase} · ${a.dataset.plan}`);
+  waBtn.textContent = `تحدث معنا عن ${a.dataset.plan}`;
+}));
+
+// ---------- phone: a quiet call to action once the opening has passed, hidden again at the close ----------
+const dock = $('#dock'), heroEl = $('.hero'), endEl = $('#start');
+let pastHero = false, atEnd = false;
+const syncDock = () => dock.classList.toggle('on', pastHero && !atEnd);
+new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; syncDock(); }).observe(heroEl);
+new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; syncDock(); }, { threshold: .15 }).observe(endEl);
