@@ -43,3 +43,9 @@
     els.forEach(function(el,i){if(el.getBoundingClientRect().top>innerHeight*0.9){el.classList.add("rv");el.style.transitionDelay=(el.matches("li,article,details")?((i%3)*90):0)+"ms";io.observe(el)}else{el.classList.add("in")}});}
   else document.querySelectorAll(".rep").forEach(function(r){r.classList.add("in")});
 })();
+
+/* sk-solve */
+document.querySelectorAll('.sv-t button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.sv-t button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.pr').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));
+ if(innerWidth<860)document.getElementById('p-'+b.dataset.p).scrollIntoView({block:'nearest',behavior:'smooth'})}));
