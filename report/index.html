@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manara Label · A reading of the brand, the ads and the store</title>
+<meta name="description" content="A brand, advertising and e-commerce reading of Manara Label, with a concept for the next chapter. Prepared by KON.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b2130">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b2130; --ink-2:#3a2e3f; --paper:#f4efe9; --panel:#ebe4dc; --ivory:#f6f1ea;
+  --muted:#675c6a; --line:rgba(43,33,48,.16); --wine:#5e1a22;
+  --serif:"Bodoni Moda", Georgia, serif; --sans:"Hanken Grotesk", system-ui, sans-serif;
+  --space:clamp(1.25rem,5vw,4rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:clamp(1.125rem,1.05rem + .25vw,1.25rem);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+p+p{margin-top:1.1em}
+.wrap{max-width:46rem;margin-inline:auto;padding-inline:var(--space)}
+.wide{max-width:72rem;margin-inline:auto;padding-inline:var(--space)}
+.concept{background:#1f1823;color:#d9cfd9;font-size:.875rem;text-align:center;padding:.5rem 1rem;line-height:1.45}
+.concept b{color:#fff;font-weight:600}
+
+/* cover */
+.cover{background:var(--ink);color:var(--ivory);padding-block:clamp(4rem,12vw,9rem) clamp(3.5rem,9vw,7rem)}
+.mark{display:block;width:9rem;aspect-ratio:1200/217;background:currentColor;-webkit-mask:url(../p/wordmark.png) center/contain no-repeat;mask:url(../p/wordmark.png) center/contain no-repeat;margin-bottom:clamp(3rem,8vw,6rem)}
+.eyebrow{font-size:.9375rem;letter-spacing:.12em;text-transform:uppercase;color:#c9bcc7}
+.cover h1{font-size:clamp(2.4rem,1.5rem + 3.4vw,4.4rem);margin-top:1rem;max-width:15em}
+.cover .sub{margin-top:1.6rem;font-size:clamp(1.2rem,1.05rem + .5vw,1.5rem);color:#ddd2db;max-width:34rem;line-height:1.55}
+.cover .by{margin-top:clamp(2.5rem,6vw,4rem);display:flex;flex-wrap:wrap;gap:.6rem 2.5rem;color:#c9bcc7;font-size:1rem}
+
+/* contents */
+.toc{padding-block:clamp(3rem,7vw,5rem);border-bottom:1px solid var(--line)}
+.toc ol{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.2rem;counter-reset:t}
+.toc li{counter-increment:t;display:flex;gap:1.1rem;align-items:baseline;padding:.65rem 0;border-top:1px solid var(--line)}
+.toc li::before{content:counter(t,decimal-leading-zero);font-family:var(--serif);color:var(--muted);min-width:2rem}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+/* chapters */
+.ch{padding-block:clamp(4rem,9vw,7rem);border-bottom:1px solid var(--line)}
+.ch.dark{background:var(--ink);color:var(--ivory);border:0}
+.ch.dark .num,.ch.dark .muted{color:#c9bcc7}
+.num{font-family:var(--serif);font-size:1.0625rem;color:var(--muted);display:block;margin-bottom:1rem}
+.ch h2{font-size:clamp(2.1rem,1.5rem + 2.4vw,3.4rem);margin-bottom:1.6rem}
+.ch h3{font-size:clamp(1.5rem,1.25rem + .9vw,1.95rem);margin:3rem 0 1rem}
+.lead{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);line-height:1.55;color:var(--ink-2)}
+.dark .lead{color:#e4dae2}
+.muted{color:var(--muted)}
+.small{font-size:1rem;color:var(--muted)}
+ul.clean{list-style:none;padding:0;margin:1.2rem 0 0}
+ul.clean li{padding:.9rem 0;border-top:1px solid var(--line)}
+.dark ul.clean li{border-color:rgba(255,255,255,.14)}
+ul.clean li strong{font-weight:600}
+
+/* key points */
+.points{counter-reset:p;display:grid;gap:0;margin-top:2rem}
+.point{counter-increment:p;display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.4rem 0;border-top:1px solid rgba(255,255,255,.16)}
+.point::before{content:counter(p);font-family:var(--serif);font-size:2rem;line-height:1;color:#d9c9d5}
+.point h3{margin:0 0 .5rem;font-size:1.45rem}
+
+/* numbers */
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:2.2rem 0}
+.fig{background:var(--paper);padding:1.4rem 1.2rem}
+.fig b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,1.6rem + 1.4vw,2.8rem);line-height:1.05}
+.fig span{display:block;margin-top:.5rem;font-size:1rem;color:var(--muted);line-height:1.45}
+@media (max-width:760px){.figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:1.6rem 0;font-size:1.0625rem}
+.tbl th,.tbl td{text-align:start;padding:.85rem .6rem;border-top:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;font-size:.9375rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tbl td.n{font-family:var(--serif);font-size:1.3rem;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* gap cards */
+.gap{padding:1.6rem 0;border-top:1px solid var(--line)}
+.gap h3{margin:0 0 .7rem;font-size:1.45rem}
+.gap .why{margin-top:.8rem;padding-inline-start:1rem;border-inline-start:2px solid var(--wine);color:var(--ink-2)}
+.gap .why b{font-weight:600}
+.tag{display:inline-block;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:.4rem;font-weight:600}
+
+/* images */
+.plate{margin:2.2rem 0}
+.plate img{background:var(--panel);border:1px solid var(--line)}
+.plate figcaption{margin-top:.7rem;font-size:1rem;color:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2.2rem 0}
+.trio figure{margin:0}
+.trio img{width:100%;aspect-ratio:9/14;object-fit:cover;border:1px solid var(--line)}
+.trio figcaption{font-size:.9375rem;color:var(--muted);margin-top:.55rem;line-height:1.45}
+.pair{display:grid;grid-template-columns:2.4fr 1fr;gap:1rem;align-items:start;margin:2.2rem 0}
+.pair img{border:1px solid var(--line)}
+@media (max-width:700px){.trio{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}}
+
+/* quote */
+blockquote{margin:2rem 0;padding:0;font-family:var(--serif);font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);line-height:1.35}
+blockquote cite{display:block;margin-top:.8rem;font-family:var(--sans);font-style:normal;font-size:1rem;color:var(--muted)}
+.dark blockquote cite{color:#c9bcc7}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:1.5rem}
+.ba>div{padding:1rem 1rem 1rem 0;border-bottom:1px solid var(--line)}
+.ba>div:nth-child(even){padding-inline-start:1rem;border-inline-start:1px solid var(--line)}
+.dark .ba>div{border-color:rgba(255,255,255,.16)}
+.dark .ba .h{color:#c9bcc7}
+.ba .h{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+@media (max-width:620px){.ba{grid-template-columns:1fr}.ba>div:nth-child(even){border-inline-start:0;padding-inline-start:0}.ba .h:nth-child(2){display:none}.ba>div:nth-child(odd):not(.h){color:var(--muted)}.ba>div:nth-child(odd):not(.h)::before{content:"Today: ";font-weight:600}.ba>div:nth-child(even):not(.h)::before{content:"Proposed: ";font-weight:600}}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.5rem);margin-top:2rem}
+.road h3{margin:0 0 .8rem;font-size:1.5rem}
+.road ul{margin:0;padding-inline-start:1.1rem}
+.road li{margin:.5rem 0}
+@media (max-width:820px){.road{grid-template-columns:1fr}}
+
+.cta{display:inline-flex;align-items:center;min-height:3.3rem;padding:.8rem 1.6rem;border-radius:.3rem;background:var(--ivory);color:var(--ink);text-decoration:none;font-weight:500;margin-top:2rem}
+.cta.ink{background:var(--ink);color:var(--ivory)}
+
+/* arabic */
+.ar{direction:rtl;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.95}
+.ar h2,.ar h3{font-family:"Noto Naskh Arabic",serif;font-weight:500;letter-spacing:0;line-height:1.4}
+.ar .num{font-family:"Noto Naskh Arabic",serif}
+.ar ul.clean li{padding:.8rem 0}
+
+footer{padding-block:3rem 4rem;font-size:1rem;color:var(--muted)}
+footer p+p{margin-top:.6rem}
+
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  body{font-size:11.5pt;line-height:1.6;background:#fff}
+  .concept,.toc{display:none}
+  .cover{min-height:auto;padding:30mm 0 18mm;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ch{padding-block:10mm;break-before:page;border:0}
+  .cover{min-height:265mm;display:flex;align-items:center}
+  .ch.dark{background:#fff;color:var(--ink)}
+  .ch.dark .lead{color:var(--ink-2)}
+  .ch.dark .num,.ch.dark .muted,.dark blockquote cite,.dark .ba .h{color:var(--muted)}
+  .point{border-color:var(--line)}
+  .point::before{color:var(--wine)}
+  .dark ul.clean li,.dark .ba>div{border-color:var(--line)}
+  .trio img{aspect-ratio:auto;max-height:80mm;object-fit:contain}
+  footer{break-before:avoid}
+  .gap,.point,.fig,figure,tr,.road>div{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .wrap,.wide{max-width:none;padding-inline:0}
+  .cta{display:none}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="concept"><b>Prepared by KON for Manara Label.</b> An independent reading made from public sources, shared as a gift. Not affiliated with Manara.</div>
+
+<header class="cover">
+  <div class="wrap">
+    <span class="mark" role="img" aria-label="Manara"></span>
+    <p class="eyebrow">Brand reading · December 2026</p>
+    <h1>A beautiful bag deserves a brand that tells the whole truth about it</h1>
+    <p class="sub">A reading of Manara Label's advertising, store and story, what each one says to a woman deciding to buy, and a concept for the next chapter.</p>
+    <div class="by"><span>Prepared by KON</span><span>31 December 2026</span><span>With a working concept store</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--muted)">Contents</p>
+    <ol>
+      <li><a href="#short">The short version</a></li>
+      <li><a href="#have">What Manara already owns</a></li>
+      <li><a href="#ads">The advertising, ad by ad</a></li>
+      <li><a href="#store">The store, as a buyer meets it</a></li>
+      <li><a href="#story">Positioning and story</a></li>
+      <li><a href="#mind">The buyer's mind</a></li>
+      <li><a href="#chances">Eleven missing opportunities</a></li>
+      <li><a href="#concept">The concept store</a></li>
+      <li><a href="#road">The first 90 days</a></li>
+      <li><a href="#value">What it is worth, and to whom</a></li>
+      <li><a href="#ar">الملخص بالعربية</a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- 1 -->
+<section class="ch dark" id="short">
+  <div class="wrap">
+    <span class="num">01</span>
+    <h2>The short version</h2>
+    <p class="lead">Manara has done the hardest part already. It made a bag women love, at a price they can reach, and it sells it every day across the Gulf. 1,707 reviews average 4.65 stars. 88,000 people follow it on Instagram. 246 ads are live right now.</p>
+    <p class="lead" style="margin-top:1.1em">What lags behind is everything around the bag: the words, the store and the story. Today they describe a good-value bag. The product, the founder and the customers describe something more valuable.</p>
+    <div class="points">
+      <div class="point"><div><h3>The store sells against luxury, and so it sits below it</h3><p class="muted">The footer calls Manara "a smarter investment than overpriced luxury bags", and the About page promises "affordable prices". A brand that measures itself against luxury on price teaches its buyer to judge it on price.</p></div></div>
+      <div class="point"><div><h3>The ads ask for the sale before they earn it</h3><p class="muted">236 of 246 live ads say "Shop now". Only 10 are written in Arabic. More than half of the ads where Meta shows reach data are marked as reaching very few people, and 21 of those have stayed live for over 90 days.</p></div></div>
+      <div class="point"><div><h3>The story that would justify a higher price is missing</h3><p class="muted">Nowhere on the store does it say who makes the bags, where or how. Founder Naoual, the meaning of the name and the four metal feet that keep a bag off the floor are all real, and all buried.</p></div></div>
+      <div class="point"><div><h3>The shape needs a signature of its own</h3><p class="muted">The Aura family's flap and lock belong to a silhouette people already link to a heritage house. Manara's growth depends on details a stranger will recognise as Manara.</p></div></div>
+      <div class="point"><div><h3>There is a store waiting that fits the bag</h3><p class="muted">We built a working concept from Manara's own photos, prices and reviews to show what a calmer, more confident store feels like. It is linked at the end of this reading.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="have">
+  <div class="wrap">
+    <span class="num">02</span>
+    <h2>What Manara already owns</h2>
+    <p class="lead">Most brands that ask for a reading are looking for demand. Manara has demand. It is looking for the next level of worth.</p>
+    <div class="figures">
+      <div class="fig"><b>4.65</b><span>average from 1,707 reviews</span></div>
+      <div class="fig"><b>88K</b><span>Instagram followers, 108 posts</span></div>
+      <div class="fig"><b>56</b><span>pieces in the store, ten shapes and accessories</span></div>
+      <div class="fig"><b>2 days</b><span>free UAE delivery; 3 to 5 days across the GCC</span></div>
+    </div>
+    <ul class="clean">
+      <li><strong>A founder who shows up.</strong> Naoual appears in the ads herself, explaining sizes. Customers trust a face more than a logo.</li>
+      <li><strong>Real customers who film the bag for free.</strong> 26 live ads are creator partnerships, including Gulf women unboxing, travelling and recommending it in their own dialect.</li>
+      <li><strong>Product details that solve real problems.</strong> Full-grain leather, a weight under 600 g for the Aura, three ways to wear, and four metal feet so the bag never touches the floor. That last detail speaks straight to Gulf manners.</li>
+      <li><strong>Drops that sell out.</strong> An ad recalls stock running out on the third day of a launch. The chocolate croco Mini Aura and the camel Aura are sold out today, and the navy croco is on pre-order.</li>
+      <li><strong>A name with meaning.</strong> منارة is a lighthouse, the light that guides people home. Very few brands are given a story that good.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="ads">
+  <div class="wrap">
+    <span class="num">03</span>
+    <h2>The advertising, ad by ad</h2>
+    <p class="lead">We read all 246 ads running on Meta in Saudi Arabia on 31 December 2026, one by one, including their text, format, landing page, call to action and how long each has run.</p>
+  </div>
+  <div class="wrap">
+    <div class="figures">
+      <div class="fig"><b>246</b><span>live ads in the Saudi library</span></div>
+      <div class="fig"><b>236</b><span>say "Shop now"</span></div>
+      <div class="fig"><b>10</b><span>written in Arabic</span></div>
+      <div class="fig"><b>49</b><span>carry no text at all</span></div>
+    </div>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>What we counted</th><th>Ads</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Dynamic creative (Meta mixes the parts)</td><td class="n">128</td><td>Good for testing, but every ad ends up looking alike</td></tr>
+        <tr><td>Video</td><td class="n">91</td><td>Almost all filmed on a phone, user-generated in style</td></tr>
+        <tr><td>Single image</td><td class="n">27</td><td>Mostly white cards with a discount code</td></tr>
+        <tr><td>Started in December 2026</td><td class="n">76</td><td>A heavy month, around the croco launches</td></tr>
+        <tr><td>Live for 180 days or more</td><td class="n">68</td><td>The oldest started on 20 January 2026</td></tr>
+        <tr><td>Marked by Meta as low reach (of 216 that show it)</td><td class="n">115</td><td>80 reached 100 to 999 people, 35 fewer than 100</td></tr>
+        <tr><td>Low reach and still live after 90 days</td><td class="n">21</td><td>Ads the system has stopped showing, left in place</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Meta shows its low-reach label only on ads loaded after the first 30, so the share is measured on 216 ads. The library publishes no spend for commercial ads in Saudi Arabia, so no spend figure appears in this reading.</p>
+
+    <h3>The six hooks Manara repeats</h3>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Hook</th><th>Ads</th><th>Our reading</th></tr></thead>
+      <tbody>
+        <tr><td>"Meet the new Nara bag. A quiet sense of occasion…"</td><td class="n">23</td><td>The best line in the account. It sells a feeling, not a feature</td></tr>
+        <tr><td>"Elegant, perfectly sized, and surprisingly spacious — this is the Mini Aura."</td><td class="n">14</td><td>Clear, but the same three adjectives any bag brand uses</td></tr>
+        <tr><td>"The stylish everyday bag that fits your entire life… Only 500g… 3 ways to wear"</td><td class="n">11+</td><td>Strong practical proof, with one weight problem (see below)</td></tr>
+        <tr><td>"A proudly Emirati brand 🇦🇪 Crafted with love"</td><td class="n">9</td><td>Pride is a real asset, but it is said and never shown</td></tr>
+        <tr><td>"Enjoy 10% off your first order", code NWGLT461</td><td class="n">8+</td><td>Brings first orders, and teaches buyers to wait for a code</td></tr>
+        <tr><td>Creator partnerships: unboxing, travel, a mother's everyday bag</td><td class="n">26</td><td>The most believable content in the account. It should lead, not follow</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="trio">
+      <figure><img src="i/unboxed.webp" alt="A creator unboxing a Manara bag" loading="lazy"><figcaption>Creator content: believable and warm. Hardly any of it is in Arabic.</figcaption></figure>
+      <figure><img src="i/hesitate.webp" alt="An ad about hesitating between colours" loading="lazy"><figcaption>The ad itself admits buyers cannot choose a colour. The store does nothing to help.</figcaption></figure>
+      <figure><img src="i/discount10.webp" alt="A white card with a 10 percent code" loading="lazy"><figcaption>The discount card. It brings first orders and quietly lowers the bag's value.</figcaption></figure>
+    </div>
+
+    <h3>Where the advertising loses value</h3>
+    <div class="gap"><span class="tag">Language</span><h3>A Gulf brand speaking English to Saudi women</h3><p>Only 10 of 246 ads are in Arabic, while the account promotes "KSA delivery in 3 to 5 days 🇸🇦" and its warmest content comes from Gulf creators speaking dialect.</p><p class="why"><b>Consequence:</b> the buyer reads the brand as imported and distant at the exact moment it wants to feel like hers. Ads in her own language usually win cheaper attention, because they feel written for her.</p></div>
+    <div class="gap"><span class="tag">One ask</span><h3>"Shop now" to everyone, at every stage</h3><p>236 ads ask for the sale. Only 7 say "Learn more" and 3 "See details". There is no film, guide or story for a woman who is curious but not ready.</p><p class="why"><b>Consequence:</b> warm buyers are pushed before they trust, so the brand pays again later to bring them back, usually with a discount.</p></div>
+    <div class="gap"><span class="tag">Clutter</span><h3>Ads that no longer reach anyone are still live</h3><p>115 of the 216 ads that show reach data carry Meta's low-reach label, and 21 of them have been live for more than 90 days.</p><p class="why"><b>Consequence:</b> the account looks busy but splits Meta's learning across too many weak variants. Fewer, stronger ads, each with a single job, tend to learn faster and cost less per sale.</p></div>
+    <div class="gap"><span class="tag">Price signal</span><h3>Discount as the main reason to buy</h3><p>The first-order code appears again and again. Seen from the United States, the store also shows the whole Mini Aura line marked down, from $195 to $156, with a red "Save $39" on every card.</p><p class="why"><b>Consequence:</b> a permanent discount tells the buyer what the bag is really "worth", and it is never the full price. It also trains customers to wait.</p></div>
+    <div class="gap"><span class="tag">Consistency</span><h3>Two different weights for the same bag</h3><p>The ads say the Aura weighs "Only 500g". The product page says 570 g.</p><p class="why"><b>Consequence:</b> small, but trust in a premium brand rests on details. A careful buyer who notices will doubt the rest.</p></div>
+    <div class="gap"><span class="tag">Craft</span><h3>No footage of how the bag is made</h3><p>The library holds phone videos, size comparisons and discount cards. It has no hands, leather, stitching, workshop or brand film.</p><p class="why"><b>Consequence:</b> the ads can prove the bag is pretty and practical, but not why it deserves more than its price. Craft footage is what lets a brand raise its price without losing trust.</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="store">
+  <div class="wrap">
+    <span class="num">04</span>
+    <h2>The store, as a buyer meets it</h2>
+    <p class="lead">Every ad sends a woman to manaralabel.com. Within a few seconds the store either confirms that she found something special, or tells her she found a good deal. Today it tells her the second.</p>
+  </div>
+  <div class="wide">
+    <div class="pair">
+      <figure class="plate" style="margin:0"><img src="i/live-desktop.webp" alt="The current Manara homepage on desktop" loading="lazy"><figcaption>Today's homepage on desktop, visiting from the United States on 31 December 2026.</figcaption></figure>
+      <figure class="plate" style="margin:0"><img src="i/live-phone.webp" alt="The current Manara homepage on a phone" loading="lazy"><figcaption>The same page on a phone.</figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gap"><span class="tag">Template</span><h3>The store looks like thousands of others</h3><p>The store runs Shopify's free default theme, Dawn 16.1, with very few changes. Its live theme is even named "PREVIEW – Précommande au-dessus du bouton", a working copy that was published.</p><p class="why"><b>Consequence:</b> the bag looks unique and the store looks generic. The buyer's eye goes to the price, because nothing else on the page holds it.</p></div>
+    <div class="gap"><span class="tag">Words</span><h3>The copy positions Manara as the cheaper choice</h3><p>Footer: "a smarter investment than overpriced luxury bags". About: "high-quality products at affordable prices". Hero: emoji, "premium genuine leather pieces".</p><p class="why"><b>Consequence:</b> the store names luxury as the standard and Manara as the alternative. Confident brands describe themselves, never their competitors.</p></div>
+    <div class="gap"><span class="tag">Story</span><h3>No maker, no place, no method</h3><p>The store never says who makes the bags, where they are made or how. "Handmade", "artisan" and the place of making do not appear anywhere. The founder's note is moving but hidden on the About page.</p><p class="why"><b>Consequence:</b> without a maker story, the buyer has to guess, and in leather goods an unanswered question about origin is read as a bad answer.</p></div>
+    <div class="gap"><span class="tag">Choice</span><h3>Fifteen colours and no help choosing</h3><p>The Mini Aura comes in ten colours with silver hardware and five with gold. The ads admit that "you're probably hesitating between several colors". The store shows a grid of white photos and nothing more.</p><p class="why"><b>Consequence:</b> too much choice without guidance makes people put off deciding. Every buyer who leaves to "think about the colour" has to be bought back with an ad.</p></div>
+    <div class="gap"><span class="tag">Care</span><h3>Small errors a premium buyer notices</h3><ul class="clean" style="margin-top:.4rem">
+      <li>"Dubaï" with a French accent in the footer and on the About page.</li>
+      <li>"Lenght" on the product pages.</li>
+      <li>The "Ambassador Program" link in the footer opens a page that does not exist.</li>
+      <li>Some pieces are listed twice under a second "-us" address.</li>
+      <li>The Aura weighs 570 g on its page and "500g" in the ads.</li>
+      <li>Product photos are white e-commerce packshots, with very few shots of the bag being worn.</li>
+    </ul><p class="why"><b>Consequence:</b> each one is small. Together they tell a careful buyer that nobody is watching closely, the opposite of what a premium price promises.</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="story">
+  <div class="wrap">
+    <span class="num">05</span>
+    <h2>Positioning and story</h2>
+    <p class="lead">A brand's price ceiling is set by its story, not its leather. Two brands can buy the same hide and one can ask twice as much, because buyers know who made the bag, where and why.</p>
+
+    <h3>The benchmark</h3>
+    <p>Polène, founded in Paris in 2016, sells its Numéro Un for €420, about twice the price of Manara's Aura. It tells, on its own site, that its bags are made in Ubrique, Spain, a town of leather workshops where it works with around 2,200 artisans. Its shapes are its own and its photos are calm. The story does the selling, so the price never has to apologise.</p>
+    <p class="small">Source: polene-paris.com, product and savoir-faire pages, read 31 December 2026.</p>
+
+    <h3>The silhouette question</h3>
+    <p>The Aura family's flap, strap and turn-lock sit close to a shape many people already link to a famous heritage house, and the Nara's bucket and lock recall another. That got people looking. It also caps the price, because the first comparison a friend makes is to the original, and any "is that a…?" moment is a conversation Manara cannot win.</p>
+    <p>The answer is not to start again. It is to own two or three details that only Manara has and repeat them until strangers recognise them: the lock reworked into a Manara form, the four metal feet, the colour names, a lining colour, a charm.</p>
+
+    <h3>The proposed position</h3>
+    <blockquote>"The everyday leather bag, founded in Dubai, made to be lived in."<cite>Proposed line, written for this reading</cite></blockquote>
+    <ul class="clean">
+      <li><strong>Who she is:</strong> a Gulf woman who carries her bag to work, to the majlis, on a flight and on the school run, and wants it to look composed in all four.</li>
+      <li><strong>What Manara promises:</strong> quiet, lasting quality for everyday life, not for the shelf.</li>
+      <li><strong>The proof:</strong> full-grain leather, a published weight and size, metal feet, three ways to wear, 1,707 reviews and a named maker. The maker is the one proof still missing.</li>
+      <li><strong>The story:</strong> منارة, the light that guides you home, founded by Naoual in Dubai in December 2024. A bag that brings a woman's whole day home with her.</li>
+      <li><strong>What it never says:</strong> "affordable", "dupe", "better than luxury", emoji in the brand voice, or permanent discounts.</li>
+    </ul>
+    <p class="small" style="margin-top:1.4rem">Craft and origin claims must be true. We found none published, so the concept leaves them as blanks for Manara to fill with facts, not adjectives.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch dark" id="mind">
+  <div class="wrap">
+    <span class="num">06</span>
+    <h2>The buyer's mind</h2>
+    <p class="lead">Every gap above is, underneath, a question of psychology: what the buyer feels at each step, and what makes her trust, choose and come back.</p>
+    <ul class="clean">
+      <li><strong>Anchoring.</strong> The first price a buyer sees sets what feels fair. "Cheaper than luxury" and "Save $39" anchor Manara at a discount. A calm full price next to a craft story anchors it at worth.</li>
+      <li><strong>Choice overload.</strong> Fifteen colours without guidance delays the decision. A simple flow (shape, hardware, colour) with the bag changing in front of her turns hesitation into ownership.</li>
+      <li><strong>Endowment.</strong> People value what they have already started to make theirs. A "make it yours" step, such as a charm or initials, makes the bag hers before she pays.</li>
+      <li><strong>Social proof, said precisely.</strong> "4.65 from 1,707 reviews" is more believable than five stars. A named reviewer in her own words is better still.</li>
+      <li><strong>Identity.</strong> She is not buying a bag. She is buying how she looks walking into a meeting, a wedding or the airport. The store should show her those moments.</li>
+      <li><strong>The question that sells the bag.</strong> "Where did you get your bag?" is Manara's best salesperson. A signature detail that people recognise is what makes that question happen.</li>
+      <li><strong>Honest scarcity.</strong> "Sold out on the third day" is true and powerful. A drop calendar and a waiting list turn it into anticipation, without inventing urgency.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="chances">
+  <div class="wrap">
+    <span class="num">07</span>
+    <h2>Eleven missing opportunities</h2>
+    <p class="lead">Ranked by how much worth each adds for the effort it takes.</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>Opportunity</th><th>What it changes</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td><strong>Rewrite the brand's words</strong></td><td>Remove "affordable" and "smarter than luxury", fix the errors, add a short, confident voice in Arabic and English</td></tr>
+        <tr><td class="n">2</td><td><strong>Tell the maker story</strong></td><td>Who makes the bags, where and how, filmed with hands and leather. This is the single biggest lever on price</td></tr>
+        <tr><td class="n">3</td><td><strong>Own a signature</strong></td><td>Two or three details repeated everywhere until Manara is recognised without a logo</td></tr>
+        <tr><td class="n">4</td><td><strong>Arabic-first Gulf creative</strong></td><td>Saudi and Emirati women in their own dialect, at work, at gatherings, travelling</td></tr>
+        <tr><td class="n">5</td><td><strong>A colour decision tool</strong></td><td>Shape, hardware and colour in one view, with real stock states. It answers the hesitation the ads already admit</td></tr>
+        <tr><td class="n">6</td><td><strong>Fewer, stronger ads</strong></td><td>Retire low-reach ads older than 90 days and give each new ad one job: discover, consider or buy</td></tr>
+        <tr><td class="n">7</td><td><strong>Drops instead of discounts</strong></td><td>A colour calendar and a waiting list in place of permanent codes</td></tr>
+        <tr><td class="n">8</td><td><strong>Gifting</strong></td><td>A gift flow and wrapping. One published review describes a Manara bag given as a 70th-birthday gift in Japan</td></tr>
+        <tr><td class="n">9</td><td><strong>The ambassador programme</strong></td><td>The link already exists and is broken. The creators already exist. Give them a real home</td></tr>
+        <tr><td class="n">10</td><td><strong>Personalisation</strong></td><td>Charms, initials, a lining colour: small touches that justify a higher price and make gifts personal</td></tr>
+        <tr><td class="n">11</td><td><strong>Aftercare</strong></td><td>Care for the Gulf summer, repairs and a WhatsApp concierge. This turns buyers into a returning circle</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="ch dark" id="concept">
+  <div class="wrap">
+    <span class="num">08</span>
+    <h2>The concept store</h2>
+    <p class="lead">To show rather than describe, we built a working store concept using only Manara's own photographs, prices, sizes, stock and reviews. It works on a phone and on a computer, in English and Arabic.</p>
+    <a class="cta" href="../">Open the concept store</a>
+    <h3>What changes</h3>
+    <div class="ba">
+      <div class="h">Today</div><div class="h">In the concept</div>
+      <div>Default theme, discount badges, white grid</div><div>Manara's own aubergine and Didone wordmark, calm stone panels, one bag at a time</div>
+      <div>"Premium genuine leather pieces ✨"</div><div>"The everyday leather bag", with founder, leather and delivery in one line</div>
+      <div>Sizes in a text table</div><div>All four shapes shown at true relative size, and a side-by-side size check with what fits inside</div>
+      <div>Fifteen colour links</div><div>A colour sampler: shape, hardware and colour, with sold-out and pre-order shown honestly</div>
+      <div>Story hidden on the About page</div><div>منارة, the lighthouse, with Naoual's own words</div>
+      <div>Stars only</div><div>4.65 from 1,707 reviews, with three real reviews quoted, one in Arabic</div>
+      <div>Nothing on the Gulf climate</div><div>Care in the Gulf summer, in three short steps</div>
+      <div>Product page, then cart</div><div>"Make it yours": choose the bag, see the delivery fee and arrival date for her country, then add to bag</div>
+    </div>
+    <p class="muted" style="margin-top:1.5rem">The concept is a direction, not a finished store. Nothing in it is charged or sent, and the craft and origin lines are left for Manara to fill with facts.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ch" id="road">
+  <div class="wrap">
+    <span class="num">09</span>
+    <h2>The first 90 days</h2>
+    <p class="lead">An order of work that protects today's sales while raising what each sale is worth.</p>
+  </div>
+  <div class="wide">
+    <div class="road">
+      <div><h3>Days 1 to 30</h3><ul>
+        <li>Rewrite the store's words in English and Arabic and fix every error listed here</li>
+        <li>Retire low-reach ads older than 90 days</li>
+        <li>Align weights and sizes everywhere</li>
+        <li>End the permanent Mini Aura markdown on the US store</li>
+        <li>Film the maker: hands, leather, lock and feet</li>
+      </ul></div>
+      <div><h3>Days 31 to 60</h3><ul>
+        <li>Launch the new store design and the colour sampler</li>
+        <li>Arabic-first creator series for Saudi Arabia and the UAE</li>
+        <li>Brand film, 60 seconds, built on the lighthouse story</li>
+        <li>Open the ambassador programme</li>
+      </ul></div>
+      <div><h3>Days 61 to 90</h3><ul>
+        <li>First colour drop with a waiting list instead of a code</li>
+        <li>Gifting and personalisation</li>
+        <li>Aftercare and WhatsApp concierge</li>
+        <li>Measure full-price share, return buyers and cost per sale against day one</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="ch" id="value">
+  <div class="wrap">
+    <span class="num">10</span>
+    <h2>What it is worth, and to whom</h2>
+    <h3 style="margin-top:0">For Manara</h3>
+    <ul class="clean">
+      <li>More sales at full price, and less margin given away to codes.</li>
+      <li>Room to raise prices on new drops without losing the loyal base.</li>
+      <li>Ad money that learns faster, because there are fewer, clearer ads.</li>
+      <li>A brand that can grow beyond the Gulf on its own identity, safe from shape comparisons.</li>
+    </ul>
+    <h3>For the women who carry Manara</h3>
+    <ul class="clean">
+      <li>A bag whose worth is visible, so she is proud to be asked where she got it.</li>
+      <li>Clear help choosing her colour and size, and fewer wrong orders.</li>
+      <li>A brand that speaks her language and knows her day.</li>
+      <li>A bag that holds its value, because it is never seen on permanent sale.</li>
+    </ul>
+    <h3>About KON</h3>
+    <p>KON is a research, development and business-development house. We study markets and human behaviour, find the value a company has not yet claimed, and build the systems that claim it, from brand and story to sales, operations and partnerships. A reading like this one is how we begin.</p>
+    <p>We do not set a price for our work. A partner decides what it is worth after seeing what it delivers.</p>
+  </div>
+</section>
+
+<!-- 11 Arabic -->
+<section class="ch ar" id="ar" lang="ar">
+  <div class="wrap">
+    <span class="num">١١</span>
+    <h2>الملخص بالعربية</h2>
+    <p class="lead">منارة صنعت الجزء الأصعب: حقيبة تحبها النساء ويشترينها كل يوم في الخليج، بتقييم 4.65 من 1,707 مراجعة و88 ألف متابعة و246 إعلانا نشطا. ما يتأخر هو كل ما يحيط بالحقيبة: الكلمات والمتجر والقصة.</p>
+    <ul class="clean">
+      <li><strong>المتجر يبيع على أنه بديل أرخص من الفخامة</strong> «استثمار أذكى من حقائب الفخامة المبالغ في سعرها» و«أسعار في المتناول». العلامة التي تقيس نفسها بالسعر تعلّم عميلتها أن تحكم عليها بالسعر</li>
+      <li><strong>الإعلانات تطلب الشراء قبل أن تكسب الثقة</strong> 236 من 246 إعلانا تقول «تسوّق الآن»، و10 فقط بالعربية، وأكثر من نصف الإعلانات التي تظهر لها بيانات الوصول مصنفة من ميتا بوصول ضعيف، و21 منها ما زالت تعمل بعد 90 يوما</li>
+      <li><strong>القصة التي تبرر سعرا أعلى غائبة</strong> لا يذكر المتجر من يصنع الحقيبة ولا أين ولا كيف. نوال المؤسسة ومعنى الاسم والأرجل المعدنية الأربع التي تحفظ الحقيبة عن الأرض كلها حقيقية ومخفية</li>
+      <li><strong>الشكل يحتاج بصمة خاصة</strong> قفل وغطاء عائلة «أورا» قريبان من شكل تعرفه الناس لدار عريقة، ونمو منارة يحتاج تفاصيل يعرفها الغريب على أنها منارة</li>
+      <li><strong>فرص ناقصة</strong> إعادة كتابة صوت العلامة، قصة الصنعة، إعلانات خليجية بالعربية أولا، أداة لاختيار اللون، إعلانات أقل وأقوى، إصدارات محدودة بدل الخصومات، الإهداء، برنامج السفيرات، التخصيص، وخدمة ما بعد البيع</li>
+      <li><strong>متجر مقترح جاهز للتجربة</strong> بنيناه من صور منارة وأسعارها ومقاساتها ومراجعاتها الحقيقية، بالعربية والإنجليزية</li>
+    </ul>
+    <a class="cta ink" href="../?lang=ar">افتح المتجر المقترح</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Method.</b> Meta Ad Library, Saudi Arabia, all 246 active ads read individually on 31 December 2026. Store, product data and pages from manaralabel.com on the same day. Instagram profile @manara.label. Benchmark from polene-paris.com. Customer quotes are from Manara's published reviews.</p>
+    <p>Manara, its name, photographs and products belong to Manara Label. KON is not affiliated with Manara. This reading was prepared independently from public information.</p>
+  </div>
+</footer>
+</body>
+</html>
