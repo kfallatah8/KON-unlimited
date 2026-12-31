@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   } catch (e) { out.storage = 'error: ' + e.message }
   try {
     const b = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'bundle.enc'), 'utf8'))
-    const d = crypto.createDecipheriv('aes-256-gcm', Buffer.from(process.env.PLAYBOOK_KEY, 'hex'), Buffer.from(b.iv, 'base64'))
+    const d = crypto.createDecipheriv('aes-256-gcm', Buffer.from((process.env.PLAYBOOK_KEY_V2 || process.env.PLAYBOOK_KEY), 'hex'), Buffer.from(b.iv, 'base64'))
     d.setAuthTag(Buffer.from(b.tag, 'base64'))
     out.files = Object.keys(JSON.parse(Buffer.concat([d.update(Buffer.from(b.data, 'base64')), d.final()]).toString('utf8')))
   } catch (e) { out.files = 'error: ' + e.message }
