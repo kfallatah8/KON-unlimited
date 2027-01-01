@@ -18,6 +18,7 @@ h1{font-size:clamp(30px,6vw,46px);margin:8px 0 14px}
 .drop:hover,.drop.over{border-color:var(--gold);background:#c6a7690a}
 .drop b{display:block;font-family:var(--serif);font-size:24px;margin-bottom:6px}
 .drop span{color:var(--faint);font-size:16px}
+.drop-note{margin-top:14px;padding:13px 18px;border:1px solid #c6a76966;border-radius:14px;background:#c6a76914;color:var(--ink);font-size:17px;max-width:none}
 .grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:40px}
 @media(min-width:900px){.grid{grid-template-columns:1.1fr 1fr}}
 .view{border-radius:20px;border:1px solid var(--line);min-height:320px;display:grid;place-items:center;position:relative;overflow:hidden;
@@ -69,6 +70,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
     <b>اسحبوا صورة القطعة هنا أو اضغطوا للاختيار</b>
     <span>يمكن رفع عدة صور دفعة واحدة وأفضل نتيجة لقطعة كاملة على خلفية سادة</span>
   </label>
+  <p class="drop-note" id="drop-note" role="alert" hidden></p>
 
   <section class="grid hidden" id="work">
     <div class="stage">

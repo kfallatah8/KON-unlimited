@@ -230,16 +230,22 @@ async function record() {
 }
 async function shelf() {
   const list = (await all()).sort((a, b) => b.at - a.at);
-  $('#items').innerHTML = list.length ? list.map((p) => `<div class="it"><img src="${p.thumb}" alt=""><b>${p.name}</b><a href="try.html?custom=${p.id}">جربوها</a> · <a href="#" data-del="${p.id}">حذف</a></div>`).join('') : '<p class="faint">لا توجد قطع بعد</p>';
+  $('#items').innerHTML = list.length ? list.map((p) => `<div class="it"><img src="${p.thumb}" alt=""><b>${p.name}</b><a href="try.html?custom=${p.id}">جربوها</a> · <a href="#" data-del="${p.id}">حذف</a></div>`).join('') : '<p class="faint">لا توجد قطع بعد ارفعوا أول صورة واحفظوها لتظهر هنا</p>';
 }
 async function take(files) {
-  const list = [...files].filter((f) => f.type.startsWith('image/')); if (!list.length) return;
+  const all = [...files], list = all.filter((f) => f.type.startsWith('image/')), say = (t) => { const n = $('#drop-note'); n.textContent = t; n.hidden = !t; };
+  say(''); if (!all.length) return;
+  if (!list.length) { say('هذا الملف ليس صورة ارفعوا صورة القطعة بصيغة JPG أو PNG أو WebP'); return; }
+  let bad = 0;
   for (let i = 0; i < list.length; i++) {
-    state.file = list[i].name; src = await loadFile(list[i]); srcData = toData(src); edits = []; if (tool) setTool(tool);
+    let im; try { im = await loadFile(list[i]); } catch (e) { bad++; continue; }
+    state.file = list[i].name; src = im; srcData = toData(src); edits = []; if (tool) setTool(tool);
     $('#work').classList.remove('hidden'); $('#nm').value = '';
     process(true);
     if (list.length > 1) await record();     // a batch goes straight onto the shelf
   }
+  if (bad) say(bad === list.length ? 'تعذر فتح هذه الصورة جربوا ملفا آخر' : 'تعذر فتح ' + bad + ' من الصور والباقي جاهز');
+  if (bad === list.length) return;
   $('#work').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 $('#file').addEventListener('change', (e) => take(e.target.files));

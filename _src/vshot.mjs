@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const [,, url, out, w = '1500', h = '780', wait = '5000', dsf = '1'] = process.argv;
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle', '--use-angle=swiftshader'] });
+const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +dsf });
+p.on('pageerror', (e) => console.log('pageerror:', e.message));
+p.on('console', (m) => { if (m.type() === 'error' && !/GL Driver/.test(m.text())) console.log('console:', m.text().slice(0, 300)); });
+await p.goto(url, { waitUntil: 'load' });
+await p.waitForTimeout(+wait);
+await p.screenshot({ path: out, fullPage: process.argv[8] === 'full' });
+await b.close();

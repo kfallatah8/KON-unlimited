@@ -1,0 +1,16 @@
+import { chromium } from 'playwright-core';
+const [,, cat, face, out] = process.argv;
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle', '--use-angle=swiftshader'] });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+p.on('pageerror', (e) => console.log('pageerror:', e.message));
+p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/GL Driver|xnnpack|gl_context|landmark_projection|inference_feedback/.test(m.text())) console.log('console:', m.text().slice(0, 400)); });
+await p.goto('http://localhost:8765/studio.html');
+await p.setInputFiles('#file', cat); await p.waitForTimeout(2500);
+await p.click('#b-try'); await p.waitForFunction(() => !!window.__mirah, null, { timeout: 30000, polling: 200 }); await p.waitForTimeout(1000);
+const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('#b-start-photo')]);
+await fc.setFiles(face); await p.waitForFunction(() => !window.__mirah.busy, null, { timeout: 90000, polling: 200 }).catch(() => {}); await p.waitForTimeout(7000);
+console.log(await p.evaluate(() => { const m = window.__mirah, o = m.worn.neck; if (!o) return 'no worn.neck ' + JSON.stringify(Object.keys(m.worn)); const n = o.pend;
+  let par = []; for (let q = n; q; q = q.parent) par.push((q.name || q.type) + ':' + q.visible);
+  return JSON.stringify({ card: o.card, ready: o.ready, vis: n.visible, par, mat: Array.from(n.matrix.elements).map((x) => +x.toFixed(1)), ar: n.userData.ar, img: [n.material.uniforms.map.value.image.naturalWidth, n.material.uniforms.map.value.image.naturalHeight], clip: n.material.uniforms.uClip.value.toArray(), fade: n.material.uniforms.uFade.value, gain: n.material.uniforms.uGain.value.toArray(), src: [m.stage.W, m.stage.H], ro: n.renderOrder, p: { type: o.p.type, keys: Object.keys(o.p) } }); }));
+await p.screenshot({ path: out });
+await b.close();
