@@ -17,9 +17,11 @@
   const plan = () => A.data.plan;
   const ar = v => v == null ? '—' : Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }); // areas exactly as the plan publishes them
   const name = p => p.no ? `قطعة ${N(p.no)}` : 'القطعة التجارية';
-  const sub = p => p.block ? `بلوك ${N(p.block)} · ${p.usage}` : `${p.usage} · بدون رقم في بيانات المخطط`;
-  const TOUCH = { park: 'حديقة', walk: 'ممر مشاة', parking: 'مواقف سيارات' };
-  const st = f => f.outer ? 'طريق خارجي' : `${N(f.w)} م`;
+  const sub = p => p.block ? `بلوك ${N(p.block)} · ${p.usage}` : p.no ? p.usage : `${p.usage} · بدون رقم في بيانات المخطط`;
+  const priced = p => p.total != null && !plan().noPrice; // only prices the owner published
+  const sar = v => `${N(fmt(v))} ر.س`;
+  const TOUCH = { park: 'حديقة', walk: 'ممر مشاة', parking: 'مواقف سيارات', green: 'مساحة خضراء' };
+  const st = f => f.outer ? 'طريق خارجي' : f.w ? `${N(f.w)} م` : 'شارع داخلي';
   const walkMin = m => Math.max(1, Math.round(m * 1.3 / 80)); // straight line × 1.3 for the street grid, 80 m a minute
   const near = p => [['مسجد', p.dMosque], ['مدرسة', p.dSchool], ['حديقة', p.dPark]].filter(x => x[1] != null);
 
@@ -44,7 +46,7 @@
     return `<button type="button" class="x-card s-${p.status}" data-plot="${p.id}" aria-label="${p.no ? 'قطعة ' + p.no : 'القطعة التجارية'}، ${ar(p.area)} متر مربع، ${STATUS[p.status]}">
       <span class="xc-top"><i class="xc-no">${p.no ? N(p.no) : 'تجاري'}</i><span class="xc-st"><em></em>${STATUS[p.status]}</span>${fav ? `<span class="xc-fv">${sv(IC.heart, 15)}</span>` : ''}</span>
       <b class="xc-pr">${N(ar(p.area))} <small>م²</small></b>
-      <span class="xc-meta">${p.block ? 'بلوك ' + N(p.block) + ' · ' : ''}${p.usage} · ${p.facing}</span>
+      <span class="xc-meta">${priced(p) ? sar(p.total) + ' · ' : ''}${p.block ? 'بلوك ' + N(p.block) + ' · ' : ''}${priced(p) ? p.facing : p.usage + ' · ' + p.facing}</span>
       <span class="xc-why">${w.length ? w.map(t => `<i>${t}</i>`).join('') : `<i class="n">شارع ${p.fronts.map(st).join(' و ')}</i>`}</span></button>`;
   }
   function home() {
@@ -55,8 +57,8 @@
     const shown = list.slice(0, A.shown), pl = plan();
     b.innerHTML = `<div class="x-home xr-home">
       <div class="x-chips" role="toolbar" aria-label="تصفية القطع">
-        ${chip('data-xr="avail"', 'المتاح فقط', f.status === 'available')}${chip('data-xr="com"', 'تجاري', f.usage === 'تجاري')}${chip('data-xr="res"', 'سكني', f.usage === 'سكني')}${chip('data-tg="corner"', 'زاوية', f.corner)}
-        ${chip('data-xr="big"', 'من ٢٠٠٠ م²', f.minArea >= 1900)}${chip('data-xr="sort-area"', 'الأكبر مساحة', R.sort === 'area')}
+        ${chip('data-xr="avail"', 'المتاح فقط', f.status === 'available')}${A.plots.some(p => p.usage === 'تجاري') ? chip('data-xr="com"', 'تجاري', f.usage === 'تجاري') + chip('data-xr="res"', 'سكني', f.usage === 'سكني') : ''}${chip('data-tg="corner"', 'زاوية', f.corner)}
+        ${A.plots.some(p => p.area >= 1900) ? chip('data-xr="big"', 'من ٢٠٠٠ م²', f.minArea >= 1900) : ''}${chip('data-xr="sort-area"', 'الأكبر مساحة', R.sort === 'area')}
       </div>
       <div class="x-count" id="xCount"><div><b>${favTab ? (list.length ? `مفضلتي · ${N(list.length)} قطعة` : 'مفضلتي') : act ? `${N(list.length)} قطعة تطابق` : `${N(avAll.length)} قطعة متاحة من ${N(all.length)}`}</b>
         <span>${favTab ? 'القطع اللي تعجبك تنحفظ هنا' : act ? `${N(av.length)} منها متاحة` : 'المتاح أولا ثم الباقي بالترتيب'}</span></div>
@@ -69,8 +71,8 @@
           <div class="xr-kpi"><div><b>${N(all.length)}</b><span>قطعة</span></div><div><b>${N(avAll.length)}</b><span>متاحة الآن</span></div><div><b>${N(fmt(pl.plotsArea))}</b><span>م² مساحة القطع</span></div><div><b>${N(A.data.services.features.filter(x => ['mosque', 'school', 'park'].includes(x.properties.type)).length)}</b><span>مسجد ومدارس وحدائق</span></div></div>
         </section>
         <div class="x-t">شوف المخطط قبل ما ينبني</div>
-        <div class="x-tours"><button type="button" class="pk-c img" data-x="scene" style="--im:url(ui/c-scene.webp)"><em>3D</em><span><b>الحي كما سيكون</b><small>كل القطع والشوارع والمسجد والمدارس بمواقعها الحقيقية</small></span></button></div>
-        <p class="note">حدود القطع وأرقامها ومساحاتها وحالتها من بيانات المخطط المنشورة. الأبعاد تقريبية والشوارع مقاسة من الرسم. ${esc(pl.statusNote || '')}</p>
+        <div class="x-tours"><button type="button" class="pk-c img" data-x="scene" style="--im:url(ui/c-scene.webp)"><em>3D</em><span><b>الحي كما سيكون</b><small>${pl.approx ? 'كل القطع والشوارع والخدمات على الأرض الحقيقية' : 'كل القطع والشوارع والمسجد والمدارس بمواقعها الحقيقية'}</small></span></button></div>
+        <p class="note">${esc(pl.note || 'حدود القطع وأرقامها ومساحاتها وحالتها من بيانات المخطط المنشورة. الأبعاد تقريبية والشوارع مقاسة من الرسم')} · ${esc(pl.statusNote || '')}</p>
       </div></div>`;
     const ch = b.querySelector('.x-chips'); if (ch) ch.scrollLeft = keep;
     const row = b.querySelector('.x-cards'); if (row && window.X25 && X25.watch) X25.watch(row);
@@ -93,15 +95,15 @@
         ${n > 1 && i >= 0 ? `<div class="x-step"><button type="button" class="x-ib" id="xrPrev" aria-label="القطعة السابقة" ${i <= 0 ? 'disabled' : ''}>${sv(IC.prev, 18)}</button><span>${N(i + 1)} من ${N(n)}</span><button type="button" class="x-ib" id="xrNext" aria-label="القطعة التالية" ${i >= n - 1 ? 'disabled' : ''}>${sv(IC.next, 18)}</button></div>` : ''}
       </header>
       <section class="x-price s-${p.status}">
-        <div class="x-pl"><span class="xc-st"><em></em>${STATUS[p.status]}</span><b class="xr-pt">${av ? 'السعر عند الطلب' : 'مباعة'}</b>
-          <span>${av ? 'يرسله لك المالك مع موعد المعاينة' : 'حسب آخر تحديث من المالك'}</span></div>
+        <div class="x-pl"><span class="xc-st"><em></em>${STATUS[p.status]}</span><b class="xr-pt">${av ? (priced(p) ? sar(p.total) : 'السعر عند الطلب') : 'مباعة'}</b>
+          <span>${av ? (priced(p) ? `${N(fmt(p.price))} ر.س للمتر · السعر المعلن من المالك` : 'يرسله لك المالك مع موعد المعاينة') : 'حسب آخر تحديث من المالك'}</span></div>
         <div class="x-pa"><button type="button" class="x-ib fav ${fav ? 'on' : ''}" id="favBtn" aria-label="أضف للمفضلة">${sv(IC.heart)}</button><button type="button" class="x-ib" id="shareBtn" aria-label="مشاركة رابط القطعة">${sv(IC.share)}</button></div>
       </section>
       <section class="x-facts">
         ${fact(IC.area, 'المساحة', `${N(ar(p.area))} م²`, p.w && p.d ? `${N(p.w)} × ${N(p.d)} م تقريبا` : '')}
         ${fact(IC.compass, 'الواجهة', p.facing, p.corner ? 'زاوية' : p.through ? 'واجهتان متقابلتان' : 'واجهة واحدة')}
         ${fact(IC.road, 'الشارع', p.fronts.map(st).join(' و '), p.fronts.map(f => f.dir).join(' و '))}
-        ${fact(IC.block, 'البلوك', p.block ? N(p.block) : '—', p.usage)}
+        ${p.block || !priced(p) ? fact(IC.block, 'البلوك', p.block ? N(p.block) : '—', p.usage) : fact(IC.block, 'سعر المتر', `${N(fmt(p.price))} ر.س`, 'السعر نفسه لكل القطع')}
       </section>
       ${fs.length ? `<section class="x-why"><h4>ما يميز موقعها</h4><ul>${fs.slice(0, 5).map(t => `<li>${sv(IC.ok, 16)}<span>${t}</span></li>`).join('')}</ul></section>` : ''}
       <section class="x-see">
@@ -109,18 +111,18 @@
         <button type="button" class="x-seeb" id="v3SceneBtn">${sv(IC.city, 22)}<span><b>شوف الحي حولها</b><small>الجيران والشوارع والخدمات</small></span></button>
       </section>
       <details class="x-acc" open><summary>حدود القطعة من كل جهة</summary><div class="xr-sides">
-        ${p.fronts.map(f => `<div><span>${f.dir}</span><b>${f.outer ? 'طريق خارجي' : `شارع ${N(f.w)} م`}</b><small>طول الضلع ${N(f.len)} م</small></div>`).join('')}
-        ${(p.opens || []).map(o => `<div><span>تجاور</span><b>${TOUCH[o]}</b><small>من بيانات المخطط</small></div>`).join('')}
-      </div><p class="note">الاتجاه محسوب من الرسم. عرض الشارع هو المسافة بين حد القطعة وحد القطعة المقابلة. ${p.fronts.some(f => f.outer) ? 'الطريق الخارجي خارج حدود المخطط وعرضه غير مذكور في البيانات.' : ''}</p></details>
+        ${p.fronts.map(f => `<div><span>${f.dir}</span><b>${f.outer ? 'طريق خارجي' : f.w ? `شارع ${N(f.w)} م` : 'شارع داخلي'}</b><small>طول الضلع ${N(f.len)} م</small></div>`).join('')}
+        ${(p.opens || []).map(o => `<div><span>تجاور</span><b>${TOUCH[o]}</b><small>${plan().approx ? 'من الكروكي' : 'من بيانات المخطط'}</small></div>`).join('')}
+      </div><p class="note">${plan().approx ? 'الاتجاه وأطوال الأضلاع من الرسم على صورة القمر الصناعي وهي تقريبية. عرض الشارع ٢٠ م من الكروكي وبقية الشوارع عرضها غير مذكور فيه. ' : 'الاتجاه محسوب من الرسم. عرض الشارع هو المسافة بين حد القطعة وحد القطعة المقابلة. '}${p.fronts.some(f => f.outer) ? 'الطريق الخارجي خارج حدود المخطط وعرضه غير مذكور في البيانات.' : ''}</p></details>
       <details class="x-acc"><summary>القرب من الخدمات</summary><div class="grid2">
         ${near(p).map(x => row(x[0], `${N(x[1])} م · ${N(walkMin(x[1]))} د مشي`)).join('')}</div>
         <p class="note">مسافة مستقيمة من وسط القطعة إلى أقرب حد للخدمة داخل المخطط. وقت المشي تقديري.</p></details>
       <details class="x-acc"><summary>كل التفاصيل</summary><div class="grid2">
         ${row('رقم القطعة', p.no ? N(p.no) : 'غير مرقمة')}${row('البلوك', p.block ? N(p.block) : '—')}${row('الاستخدام', p.usage)}${row('المساحة', `${N(ar(p.area))} م²`)}
-        ${row('مصدر المساحة', p.areaSrc)}${row('الطول × العمق', p.w && p.d ? `${N(p.w)} × ${N(p.d)} م (تقريبي)` : '—')}${row('المخطط', `${esc(plan().name)} · ${N(esc(plan().number))}`)}${row('الموقع', `<a target="_blank" rel="noopener" href="${gm}">افتح في خرائط قوقل</a>`)}</div>
+        ${row('مصدر المساحة', p.areaSrc)}${row('الطول × العمق', p.w && p.d ? `${N(p.w)} × ${N(p.d)} م (تقريبي)` : '—')}${row('المخطط', plan().number ? `${esc(plan().name)} · ${N(esc(plan().number))}` : esc(plan().name))}${priced(p) ? row('السعر', `${sar(p.total)} · ${N(fmt(p.price))} للمتر`) : ''}${row('الموقع', `<a target="_blank" rel="noopener" href="${gm}">افتح في خرائط قوقل</a>`)}</div>
         <div class="xr-ll"><span>إحداثيات الأركان</span><code dir="ltr">${p.corners.map(c => c[1].toFixed(6) + ', ' + c[0].toFixed(6)).join('<br>')}</code><button type="button" class="btn o s" id="xrCopy">نسخ الإحداثيات</button></div></details>
       <div class="x-tools"><button type="button" id="timeBtn">الموقع عبر السنين</button><button type="button" id="filmBtn">فيديو للقطعة</button></div>
-      <footer class="x-cta"><button type="button" class="btn g" id="leadBtn">${av ? 'اطلب السعر والمعاينة' : 'نبهني بقطع مشابهة'}</button><a class="x-wa" id="waBtn" target="_blank" rel="noopener" aria-label="أرسلها بالواتساب" href="https://wa.me/?text=${encodeURIComponent(share)}">أرسلها لأحد</a></footer>
+      <footer class="x-cta"><button type="button" class="btn g" id="leadBtn">${av ? (priced(p) ? 'اطلب المعاينة' : 'اطلب السعر والمعاينة') : 'نبهني بقطع مشابهة'}</button><a class="x-wa" id="waBtn" target="_blank" rel="noopener" aria-label="أرسلها بالواتساب" href="https://wa.me/?text=${encodeURIComponent(share)}">أرسلها لأحد</a></footer>
     </article>`;
     b.scrollTop = 0; nav();
     const cp = $('#xrCopy'); if (cp) cp.onclick = () => copy(p.corners.map(c => c[1].toFixed(7) + ',' + c[0].toFixed(7)).join('\n'), 'نسخنا إحداثيات الأركان');
@@ -132,7 +134,7 @@
     const wa = A.client && A.client.wa;
     openModal(`<div class="x-lead"><div class="x-lh"><b>${p ? (p.no ? `قطعة ${N(p.no)}` : 'القطعة التجارية') : 'اطلب قطعة'}</b><button type="button" class="x-ib" data-close aria-label="إغلاق">✕</button></div>
       ${p ? `<div class="x-lp"><span>${p.block ? 'بلوك ' + N(p.block) + ' · ' : ''}${p.usage} · ${p.facing}</span><b>${N(ar(p.area))} م²</b></div>` : ''}
-      <p class="sub">${p && p.status === 'available' ? 'اكتب اسمك ونرسل طلبك لمالك المخطط ليرد عليك بالسعر وموعد المعاينة' : 'اكتب اسمك ونبلغ المالك بطلبك'}</p>
+      <p class="sub">${p && p.status === 'available' ? (priced(p) ? 'اكتب رقمك ونرسل طلبك لمالك المخطط ليرد عليك بموعد المعاينة' : 'اكتب اسمك ونرسل طلبك لمالك المخطط ليرد عليك بالسعر وموعد المعاينة') : 'اكتب اسمك ونبلغ المالك بطلبك'}</p>
       <label class="fld" for="lPhone">رقم الجوال</label><input class="inp" id="lPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr">
       <label class="fld" for="lName">الاسم</label><input class="inp" id="lName" autocomplete="name"><input id="lHp" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="fld">الهدف</label><div class="x-seg" id="lGoalSeg">${['سكن', 'استثمار', 'تجاري'].map((g, i) => `<button type="button" class="${(p && p.kind === 'com' ? i === 2 : !i) ? 'on' : ''}" data-goal="${g}">${g}</button>`).join('')}</div>
@@ -141,7 +143,7 @@
     let goal = p && p.kind === 'com' ? 'تجاري' : 'سكن'; $('#lGoalSeg').onclick = e => { const g = e.target.closest('[data-goal]'); if (!g) return; goal = g.dataset.goal; $$('#lGoalSeg button').forEach(x => x.classList.toggle('on', x === g)); };
     $('#lSend').onclick = () => {
       const nm = $('#lName').value.trim();
-      const msg = `السلام عليكم${nm ? ' معك ' + nm : ''}\nأرغب في ${p ? `السعر ومعاينة ${p.no ? 'القطعة ' + p.no : 'القطعة التجارية'}${p.block ? ' بلوك ' + p.block : ''} في ${plan().name} (${ar(p.area)} م²)` : `قطعة في ${plan().name}`}\nالهدف: ${goal}${p ? '\n' + linkFor(p.id) : ''}`;
+      const msg = `السلام عليكم${nm ? ' معك ' + nm : ''}\nأرغب في ${p ? `${priced(p) ? 'معاينة' : 'السعر ومعاينة'} ${p.no ? 'القطعة ' + p.no : 'القطعة التجارية'}${p.block ? ' بلوك ' + p.block : ''} في ${plan().name} (${ar(p.area)} م²)` : `قطعة في ${plan().name}`}\nالهدف: ${goal}${p ? '\n' + linkFor(p.id) : ''}`;
       const ph = $('#lPhone').value.replace(/[\s-]/g, '');
       if (!/^(?:\+?966|0)?5\d{8}$/.test(ph)) { const i = $('#lPhone'); i.classList.add('bad'); i.focus(); toast('اكتب رقم جوال سعودي صحيح يبدأ بـ 05'); return; }
       const sb = $('#lSend'); sb.disabled = true; sb.textContent = 'جار الإرسال';
@@ -178,11 +180,11 @@
     const map = A.map; if (!map) return;
     const go = () => {
       if (map.getLayer('plot-no')) map.setLayoutProperty('plot-no', 'text-field', ['coalesce', ['get', 'lbl'], ['get', 'id']]);
-      if (map.getLayer('svc')) map.setPaintProperty('svc', 'fill-extrusion-color', ['match', ['get', 'type'], 'park', '#2f8a57', 'mosque', '#bfae80', 'school', '#4f7fb8', 'parking', '#5b7a99', 'walk', '#a89f94', 'power', '#b0007a', '#888']);
+      if (map.getLayer('svc')) map.setPaintProperty('svc', 'fill-extrusion-color', ['match', ['get', 'type'], 'park', '#2f8a57', 'mosque', '#bfae80', 'school', '#4f7fb8', 'parking', '#5b7a99', 'walk', '#a89f94', 'power', '#8c7a55', '#888']);
       if (map.getLayer('svc')) map.setPaintProperty('svc', 'fill-extrusion-height', ['match', ['get', 'type'], 'park', 0.5, 'walk', 0.15, 'parking', 0.15, 'power', 2.4, 1.2]);
       // tooltip on desktop without a price
       map.on('mousemove', 'plots', e => { if (M()) return; const f = e.features[0]; if (!f) return; const p = A.byId[f.properties.id], t = $('#tip'); if (!p || !t) return;
-        t.innerHTML = `<b>${name(p)}</b> · ${STATUS[p.status]}<br>${N(ar(p.area))} م² · ${p.usage}${p.block ? ' · بلوك ' + N(p.block) : ''}<br><span style="color:#9AB3B0">${p.facing}${p.corner ? ' · زاوية' : ''}</span>`; });
+        t.innerHTML = `<b>${name(p)}</b> · ${STATUS[p.status]}<br>${N(ar(p.area))} م² · ${p.usage}${p.block ? ' · بلوك ' + N(p.block) : ''}${priced(p) ? '<br>' + sar(p.total) : ''}<br><span style="color:#9AB3B0">${p.facing}${p.corner ? ' · زاوية' : ''}</span>`; });
       // legend: price and demand colourings have no data here
       const cb = $('#colorBy'); if (cb) [...cb.querySelectorAll('[data-c=price],[data-c=demand],option[value=price],option[value=demand]')].forEach(o => o.remove());
     };
@@ -192,7 +194,7 @@
   function start() {
     if (start.done) return; start.done = true;
     document.body.classList.add('xr');
-    const pn = $('#planName'); if (pn) pn.textContent = plan().tag + ' · ' + plan().number;
+    const pn = $('#planName'); if (pn) pn.textContent = plan().tag + (plan().number ? ' · ' + plan().number : '');
     A.data.fc.features.forEach(f => { const p = A.byId[f.properties.id]; if (p && !p.no) f.properties.lbl = 'تجاري'; });
     if (A.map && A.map.getSource('plots')) A.map.getSource('plots').setData(A.data.fc);
     window.renderExplore = home; window.renderDetail = detail; window.leadForm = lead;
