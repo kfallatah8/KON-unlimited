@@ -111,6 +111,14 @@ html body :is(a,button,input,select,textarea):focus-visible{outline:2px solid #c
 html body :where(a){color:#e6d09c}
 ::selection{background:rgba(198,167,105,.85);color:#03191c}
 @media (max-width:640px){html body{font-size:max(1em,17px)}html body :is(p,li,dd,td,th,blockquote,summary){font-size:max(1em,17px)}}
+/* أثر: the shared 3D layer makes every child of the opening section position:relative, so the decorative ring
+   (absolute in the page's own css) joins the flow and pushes the headline 420px down. Put it back. */
+header.hero.kx-bphero>.ring{position:absolute;z-index:0}
+@media (min-width:960px){
+/* the 3D shape ends above the four numbers, and the opening paragraph stops before the shape's column */
+header.hero.kx-bphero .kx-bp3d{inset-block:0 244px}
+header.hero.kx-bphero p.lead{max-width:min(640px,calc(58vw - 60px),calc(48vw + 10px))}
+}
 </style></head>
 <body>
 
