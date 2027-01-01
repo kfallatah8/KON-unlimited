@@ -73,7 +73,7 @@
 
   function start() { if (start.done || !window.A || !A.data) return; start.done = true; document.body.classList.add('v24'); try { rail(); polish(); } catch (e) { console.error('v24', e); } }
   // run after the v14 shell has arranged its parts (it wraps UI.init)
-  const wait = () => { if (document.body.classList.contains('v14')) start(); else if ((wait.n = (wait.n || 0) + 1) < 200) setTimeout(wait, 60); };
+  const wait = () => { if (document.body.classList.contains('v14')) start(); else if ((wait.n = (wait.n || 0) + 1) < 2000) setTimeout(wait, 60); };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', wait); else wait();
   window.V24 = { openScene, openPlaza };
 })();

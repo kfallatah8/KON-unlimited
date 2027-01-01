@@ -208,7 +208,7 @@
     if (ok && !A.data.plan.real) return;
     if (ok && !early) { early = true; window.renderExplore = home; window.renderDetail = detail; window.leadForm = lead; } // before the map routes a #p= link
     if (ok && document.body.classList.contains('x25')) { start(); return; }
-    if ((wait.n = (wait.n || 0) + 1) < 1500) setTimeout(wait, 20);
+    if ((wait.n = (wait.n || 0) + 1) < 6000) setTimeout(wait, 20);
   };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', wait); else wait();
   window.XR = R;
