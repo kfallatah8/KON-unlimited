@@ -62,7 +62,7 @@
   const ico = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n] || P.gift}"/></svg>`;
   const knot = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M16 15c-3-6-10-7-10-2s7 3 10 2c3 1 10 3 10-2s-7-4-10 2zM16 15l-5 12M16 15l5 12"/></svg>`;
   const pairIcons = { coffee: 'coffee', tea: 'tea', home: 'home', adventurous: 'compass', oud: 'smoke', fresh: 'leaf', maker: 'hand', ready: 'bag', classic: 'column', tech: 'chip', desert: 'tent', city: 'city', cook: 'pot', dining: 'fork', social: 'people', calm: 'moon' };
-  const img = (id, sizes = '(max-width:860px) 92vw, 560px') => `<img src="/img/${id}.webp" srcset="/img/${id}-s.webp 380w, /img/${id}.webp 760w" sizes="${sizes}" alt="" loading="lazy" decoding="async" width="760" height="760">`;
+  const img = (id, sizes = '(max-width:860px) 92vw, 560px') => `<img src="/imgr/${id}.webp" srcset="/imgr/${id}-s.webp 380w, /imgr/${id}.webp 760w" sizes="${sizes}" alt="" loading="lazy" decoding="async" width="760" height="760">`;
 
   /* ---------- toast + confetti ---------- */
   function toast(t) { let el = $('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
@@ -71,7 +71,7 @@
     const c = document.createElement('canvas'); c.className = 'confetti'; document.body.appendChild(c);
     const x = c.getContext('2d'); const dpr = Math.min(2, devicePixelRatio || 1);
     c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.scale(dpr, dpr);
-    const cols = ['#7A1F2B', '#B08A4E', '#E9C9A0', '#1C1916', '#7E8B6E'];
+    const cols = ['#c6a769', '#e6d09c', '#f2ecdd', '#74baad', '#0e6a5c'];
     const ps = Array.from({ length: 70 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .45, vx: (Math.random() - .5) * 9, vy: -Math.random() * 11 - 4, w: 4 + Math.random() * 5, h: 10 + Math.random() * 12, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[(Math.random() * cols.length) | 0] }));
     let f = 0; (function tick() { x.clearRect(0, 0, innerWidth, innerHeight); ps.forEach(p => { p.vy += .32; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.vx *= .99; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }); if (++f < 140) requestAnimationFrame(tick); else c.remove(); })();
   }
@@ -248,12 +248,12 @@
         <div class="b me">حاضر</div>
         <div class="b" style="width:100%"><b>صباحك يبدأ بـ</b><div class="mini-pair"><span class="on">قهوة</span><span>شاي</span></div></div>
         <div class="b me">طلعت «الذوّاق الهادئ»</div>
-        <div class="b" style="background:#F1E4D3">وصلت إجابات نورة<br>اقتراحاتها جاهزة في لفتة</div>
+        <div class="b" style="background:#03171a">وصلت إجابات نورة<br>اقتراحاتها جاهزة في لفتة</div>
       </div></div></div>
     </div></section>
 
     <section class="sec dark"><div class="wrap split">
-      <div><span class="eyebrow" style="color:#E9C9A0">لماذا تنجح</span><h2 class="disp">علم النفس قبل الرفوف</h2>
+      <div><span class="eyebrow" style="color:#e6d09c">لماذا تنجح</span><h2 class="disp">علم النفس قبل الرفوف</h2>
       <p class="lead">كثرة الخيارات تتعب من يهدي وتنتهي بهدية عامة لذلك صممنا لفتة على ثلاث قواعد</p></div>
       <ul class="ticks" style="margin:0">
         <li>${ico('check')}<span><b>ثلاث هدايا فقط</b><br><span class="mute">الاختيار من ثلاثة أسرع وأريح وأكثر رضا من الاختيار من مئة</span></span></li>
@@ -411,16 +411,16 @@
       <article class="hero-pick" data-id="${top.g.id}">
         <div class="im">${img(top.g.id)}<div class="wrapper ${shown ? 'gone' : ''}" id="wrp"><div class="p1"></div><div class="p2"></div><span class="hint">افتح اللفتة</span></div></div>
         <div style="padding:clamp(4px,1.6vw,14px)">
-          <div class="pt mute" style="font-size:13.5px">${esc(pt.name)} ${pt.kon ? '<span class="kon">من منظومة كُن</span>' : ''}</div>
+          <div class="pt mute" style="font-size:15px">${esc(pt.name)} ${pt.kon ? '<span class="kon">من منظومة كُن</span>' : ''}</div>
           <h2>${esc(top.g.name)}</h2>
-          <div class="fit"><div class="ring" style="--v:${top.fit}" id="fitr"><span id="fitn">${ar(top.fit)}٪</span></div><div class="mute" style="font-size:14px;line-height:1.6">نسبة التوافق مع<br>شخصية ${esc(n)}</div></div>
+          <div class="fit"><div class="ring" style="--v:${top.fit}" id="fitr"><span id="fitn">${ar(top.fit)}٪</span></div><div class="mute" style="font-size:15px;line-height:1.6">نسبة التوافق مع<br>شخصية ${esc(n)}</div></div>
           <ul class="reasons" id="rs">${reasonsFor(Q, top).map(r => `<li>${ico('check')}<span>${esc(r)}</span></li>`).join('')}</ul>
-          <div class="prow"><span class="price">${ar(top.g.price)}<span class="sar">ريال</span></span><span class="mute" style="font-size:14px">${esc(pt.city)}</span></div>
+          <div class="prow"><span class="price">${ar(top.g.price)}<span class="sar">ريال</span></span><span class="mute" style="font-size:15px">${esc(pt.city)}</span></div>
           <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><a class="btn ox" href="#/gift/${top.g.id}" style="flex:1;min-width:180px">أهدها الآن</a><button class="btn soft" data-more>${ico('shuffle')}غيرها</button></div>
         </div>
       </article>
       <h3 style="margin:34px 0 0;font-size:18px">أو واحدة من هذين</h3>
-      <div class="alts">${picks.slice(1).map(o => `<a class="altc" href="#/gift/${o.g.id}" data-id="${o.g.id}"><div class="im">${img(o.g.id, '120px')}</div><div><div class="mute" style="font-size:12.5px">${esc(L.partners[o.g.p].name)} · ${ar(o.fit)}٪</div><h3>${esc(o.g.name)}</h3><p class="r1">${esc(reasonsFor(Q, o)[0])}</p><b style="font-size:15px">${ar(o.g.price)}<span class="sar">ريال</span></b></div></a>`).join('')}</div>
+      <div class="alts">${picks.slice(1).map(o => `<a class="altc" href="#/gift/${o.g.id}" data-id="${o.g.id}"><div class="im">${img(o.g.id, '120px')}</div><div><div class="mute" style="font-size:15px">${esc(L.partners[o.g.p].name)} · ${ar(o.fit)}٪</div><h3>${esc(o.g.name)}</h3><p class="r1">${esc(reasonsFor(Q, o)[0])}</p><b style="font-size:15px">${ar(o.g.price)}<span class="sar">ريال</span></b></div></a>`).join('')}</div>
       <div class="msgcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="font-size:16px">رسالة البطاقة</h3><div class="tabs" role="tablist"><button class="on" data-tone="warm">دافئة</button><button data-tone="light">مرحة</button><button data-tone="formal">راقية</button></div></div>
         <textarea id="msg" rows="3" aria-label="رسالة البطاقة">${esc(cf.warm)}</textarea><p class="note">عدلها كما تحب وستطبع بخط يدوي على بطاقة قطنية</p></div>
       <div class="tip" id="tip" style="display:none">${ico('bulb')}<span></span></div>
@@ -460,13 +460,13 @@
     const gf = byId(id); if (!gf) return go('#/gifts');
     const pt = L.partners[gf.p];
     const st = { wrap: 'ox', card: true, ar: false, addr: 'link', date: '' };
-    const papers = { ox: ['#7A1F2B', 'عنابي'], ivory: ['#EFE6D6', 'عاجي'], ink: ['#1C1916', 'فحمي'], sage: ['#7E8B6E', 'مريمي'] };
+    const papers = { ox: ['#c6a769', 'ذهبي'], ivory: ['#EFE6D6', 'عاجي'], ink: ['#1C1916', 'فحمي'], sage: ['#7E8B6E', 'مريمي'] };
     const msg = store.get('cardmsg', '') || cardFallback(Q).warm;
     const tot = () => gf.price + (st.card ? 0 : 0) + (st.ar ? 45 : 0) + 25;
     page(`<div class="wrap pd">
       <div class="im">${img(gf.id)}</div>
       <div>
-        <div class="mute" style="font-size:14px">${esc(pt.name)} · ${esc(pt.field)} ${pt.kon ? '<span class="kon">من منظومة كُن</span>' : ''}</div>
+        <div class="mute" style="font-size:15px">${esc(pt.name)} · ${esc(pt.field)} ${pt.kon ? '<span class="kon">من منظومة كُن</span>' : ''}</div>
         <h1>${esc(gf.name)}</h1>
         <p class="lead" style="font-size:17px">${esc(gf.d)}</p>
         <div class="price" style="margin:10px 0 4px">${ar(gf.price)}<span class="sar">ريال شامل الضريبة</span></div>
@@ -476,10 +476,10 @@
           <textarea class="field" id="pm" style="margin-top:10px;height:96px;font-size:16px">${esc(msg)}</textarea></div>
         <div class="box"><h3>التوصيل</h3>
           <div class="opts list" style="gap:8px">
-            <button class="opt on" data-addr="link"><span class="ck">${ico('check')}</span><span style="margin-inline-start:34px">نرسل له رابطا ليكتب عنوانه بنفسه<br><span class="mute" style="font-size:13px;font-weight:400">لا يرى الهدية ولا السعر وتبقى المفاجأة</span></span></button>
+            <button class="opt on" data-addr="link"><span class="ck">${ico('check')}</span><span style="margin-inline-start:34px">نرسل له رابطا ليكتب عنوانه بنفسه<br><span class="mute" style="font-size:15px;font-weight:400">لا يرى الهدية ولا السعر وتبقى المفاجأة</span></span></button>
             <button class="opt" data-addr="known"><span class="ck">${ico('check')}</span><span style="margin-inline-start:34px">أعرف العنوان</span></button>
           </div>
-          <label class="form" style="margin-top:12px"><span style="font-size:14px;font-weight:600">موعد الوصول</span><input type="date" class="field" id="dt" style="height:52px"></label>
+          <label class="form" style="margin-top:12px"><span style="font-size:15px;font-weight:600">موعد الوصول</span><input type="date" class="field" id="dt" style="height:52px"></label>
         </div>
         <div class="box"><div class="addon"><div class="t">الهدية</div><b>${ar(gf.price)}</b></div><div class="addon"><div class="t">التوصيل والتغليف</div><b>٢٥</b></div><div class="addon" id="arrow" style="display:none"><div class="t">رسالة الواقع المعزز</div><b>٤٥</b></div>
           <div class="total"><span>الإجمالي</span><span id="tot">${ar(tot())} <span class="sar">ريال</span></span></div>
@@ -503,10 +503,10 @@
       <span class="eyebrow">طلب ${esc(o.id)} · نسخة تجريبية</span><h1 class="disp" style="font-size:clamp(34px,5vw,52px);margin:10px 0">لفتتك في الطريق إلى ${esc(o.to)}</h1>
       <p class="lead" style="margin-inline:auto">${esc(gf.name)}</p>
       <ul class="timeline" style="text-align:right;max-width:420px;margin:30px auto 0">
-        <li class="on"><i></i><div><b>استلمنا الطلب</b><div class="mute" style="font-size:14px">أبلغنا ${esc(L.partners[gf.p].name)} ليجهزها</div></div></li>
-        ${o.addr === 'link' ? `<li><i></i><div><b>رابط العنوان</b><div class="mute" style="font-size:14px">نرسل له رسالة لطيفة ليختار العنوان والوقت دون أن يعرف الهدية</div></div></li>` : ''}
-        <li><i></i><div><b>التغليف والبطاقة</b><div class="mute" style="font-size:14px">تكتب البطاقة بخط يدوي وتصورها لك قبل الإغلاق</div></div></li>
-        <li><i></i><div><b>التوصيل ${o.date ? new Date(o.date).toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long' }) : ''}</b><div class="mute" style="font-size:14px">نخبرك لحظة وصولها ولحظة فتحها إن أحب أن يشاركك</div></div></li>
+        <li class="on"><i></i><div><b>استلمنا الطلب</b><div class="mute" style="font-size:15px">أبلغنا ${esc(L.partners[gf.p].name)} ليجهزها</div></div></li>
+        ${o.addr === 'link' ? `<li><i></i><div><b>رابط العنوان</b><div class="mute" style="font-size:15px">نرسل له رسالة لطيفة ليختار العنوان والوقت دون أن يعرف الهدية</div></div></li>` : ''}
+        <li><i></i><div><b>التغليف والبطاقة</b><div class="mute" style="font-size:15px">تكتب البطاقة بخط يدوي وتصورها لك قبل الإغلاق</div></div></li>
+        <li><i></i><div><b>التوصيل ${o.date ? new Date(o.date).toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long' }) : ''}</b><div class="mute" style="font-size:15px">نخبرك لحظة وصولها ولحظة فتحها إن أحب أن يشاركك</div></div></li>
       </ul>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap"><a class="btn" href="#/people">أحبتي</a><a class="btn soft" href="#/quiz" data-new>لفتة لشخص آخر</a></div></div>`);
     confetti();
@@ -544,7 +544,7 @@
       const link = base() + '#/play/' + code;
       store.set('asked', (store.get('asked', [])).concat({ gv, rl, code, at: Date.now() }));
       const text = `لعبة دقيقة تكشف طابعك جربها وقل لي ماذا طلعت ${link}`;
-      $('#out').innerHTML = `<div class="ok-box" style="margin-top:6px">${ico('check')}<div>الرابط جاهز<br><span style="font-size:13px">حين يلعب سيرسل لك نتيجته برابط افتحه هنا</span></div></div>
+      $('#out').innerHTML = `<div class="ok-box" style="margin-top:6px">${ico('check')}<div>الرابط جاهز<br><span style="font-size:15px">حين يلعب سيرسل لك نتيجته برابط افتحه هنا</span></div></div>
         <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><a class="btn" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">${ico('wa')}أرسل عبر واتساب</a><button class="btn soft" data-cp>${ico('copy')}انسخ</button></div>`;
       $('[data-cp]').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(text).then(() => toast('نسخنا الرابط')); };
     };
@@ -645,7 +645,7 @@
       <label>المدينة<input class="field" name="c" maxlength="40"></label><label>رابط المتجر أو الحساب<input class="field" name="u" maxlength="120" dir="ltr"></label>
       <label>جوال التواصل<input class="field" name="m" inputmode="tel" maxlength="16" dir="ltr"></label>
       <button class="btn ox" type="submit">أرسل الطلب</button><div id="jo"></div></form></div></section>`);
-    $('#jf').onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); store.set('partnerApps', store.get('partnerApps', []).concat(Object.assign(f, { at: Date.now() }))); $('#jo').innerHTML = `<div class="ok-box">${ico('check')}<div>وصلنا طلب ${esc(f.b)}<br><span style="font-size:13px">نسخة تجريبية حفظت الطلب في جهازك فقط وعند الإطلاق يصل فريق الشراكات</span></div></div>`; };
+    $('#jf').onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); store.set('partnerApps', store.get('partnerApps', []).concat(Object.assign(f, { at: Date.now() }))); $('#jo').innerHTML = `<div class="ok-box">${ico('check')}<div>وصلنا طلب ${esc(f.b)}<br><span style="font-size:15px">نسخة تجريبية حفظت الطلب في جهازك فقط وعند الإطلاق يصل فريق الشراكات</span></div></div>`; };
   }
   function partnerDemo() {
     page(`<section class="sec" style="padding-top:36px"><div class="wrap"><span class="eyebrow">لوحة الشريك · بيانات توضيحية</span><h2 class="disp">دار العود · هذا الأسبوع</h2>
@@ -656,7 +656,7 @@
         <div class="signal"><span class="lv hot">طلب مرتفع</span><div>هدايا الآباء فوق ٥٠ عاما ارتفعت قبل يوم التأسيس والعود الأكثر توافقا</div></div>
         <div class="signal"><span class="lv gap">فجوة</span><div>٢٢٪ ممن يحبون العود اختاروا «يستمتع بالجاهز» ولا يوجد طقم بخور جاهز للاستخدام اليومي</div></div>
         <div class="signal"><span class="lv tip">اقتراح</span><div>قارورة صغيرة بسعر أقل من ٣٠٠ ستدخل منتجك في ميزانية أكثر من ثلث اللاعبين</div></div></div></div>
-      <div class="box"><h3>آخر الطلبات</h3>${[['LF2041', 'عود معتق', 'لأب · عيد', 'تم التوصيل'], ['LF2038', 'معطر منزل', 'لأم · بيت جديد', 'قيد التغليف'], ['LF2031', 'عود معتق', 'لزميل · ترقية', 'بانتظار العنوان']].map(r => `<div class="addon"><div class="t"><b>${r[1]}</b><span>${r[0]} · ${r[2]}</span></div><span class="kon" style="color:var(--ok);background:#E6EFE8">${r[3]}</span></div>`).join('')}</div>
+      <div class="box"><h3>آخر الطلبات</h3>${[['LF2041', 'عود معتق', 'لأب · عيد', 'تم التوصيل'], ['LF2038', 'معطر منزل', 'لأم · بيت جديد', 'قيد التغليف'], ['LF2031', 'عود معتق', 'لزميل · ترقية', 'بانتظار العنوان']].map(r => `<div class="addon"><div class="t"><b>${r[1]}</b><span>${r[0]} · ${r[2]}</span></div><span class="kon" style="color:#f2ecdd;background:#03171a">${r[3]}</span></div>`).join('')}</div>
       <p class="note">كل الأرقام هنا للتوضيح وتصبح حقيقية مع أول شريك</p></div></section>`);
   }
 
@@ -675,7 +675,7 @@
         <li>${ico('check')}<span>ترفع القائمة أو ترسل رابطا واحدا للفريق</span></li><li>${ico('check')}<span>كل شخص يلعب دقيقة ويختار عنوانه</span></li><li>${ico('check')}<span>تعتمد الاختيارات أو تتركها لنا</span></li><li>${ico('check')}<span>تقرير رضا بعد الاستلام</span></li></ul></div>
       <div class="box" style="margin:0" id="bf"><h3>اطلب عرضا</h3><form class="form" id="bfm"><input class="field" name="c" placeholder="اسم الشركة" required maxlength="60"><input class="field" name="n" placeholder="عدد الأشخاص تقريبا" inputmode="numeric" maxlength="6"><input class="field" name="m" placeholder="جوال أو بريد" maxlength="60" dir="ltr"><button class="btn ox">أرسل</button><div id="bo"></div></form></div></div>
       </div></section>`);
-    $('#bfm').onsubmit = e => { e.preventDefault(); $('#bo').innerHTML = `<div class="ok-box">${ico('check')}<div>شكرا لك<br><span style="font-size:13px">نسخة تجريبية لم يرسل الطلب لأي جهة</span></div></div>`; };
+    $('#bfm').onsubmit = e => { e.preventDefault(); $('#bo').innerHTML = `<div class="ok-box">${ico('check')}<div>شكرا لك<br><span style="font-size:15px">نسخة تجريبية لم يرسل الطلب لأي جهة</span></div></div>`; };
   }
 
   /* ---------- router ---------- */
