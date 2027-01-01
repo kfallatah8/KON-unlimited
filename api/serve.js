@@ -23,6 +23,8 @@ export default function handler(req, res) {
   const f = files()[p]
   if (f == null) { res.statusCode = 404; return res.end('Not found') }
   res.setHeader('Content-Type', TYPES[p.split('.').pop()] || 'text/plain; charset=utf-8')
+  // scripts carry the build id in ?v=, so the phone can keep them; the page itself is always fetched fresh
+  if (p !== 'index.html' && u.searchParams.get('v')) res.setHeader('Cache-Control', 'private, max-age=31536000, immutable')
   // Entry to the code-locked contracts section (served from «توقيع كُن» through /contracts)
   if (p === 'index.html') return res.end(f)
   res.end(f)
