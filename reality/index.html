@@ -3,139 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#021a1d">
-<title>شاهدها واقعية · أطلس كُن</title>
+<meta name="theme-color" content="#021416">
+<title>شوفها واقعية · أطلس كُن</title>
 <meta name="description" content="من المجسم إلى الواقع قبل أن تبني">
 <meta property="og:title" content="بيتك قبل أن يبنى · أطلس كُن">
 <meta property="og:description" content="شاهد الفيلا على أرضك واقعية قبل أي قرار">
-<meta property="og:image" content="media/og.jpg">
+<meta property="og:image" content="https://kon-atlas.vercel.app/reality/media/og.jpg">
 <link rel="preload" href="../fonts/naskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/ibm-plex-sans-arabic-arabic-00b30d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hero-dusk.webp" as="image">
 <style>
 @font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-00b30d.woff2) format('woff2')}
 @font-face{font-family:'Plex';font-weight:500 700;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-32d758.woff2) format('woff2')}
 @font-face{font-family:'KNaskh';font-weight:400 700;font-display:swap;src:url(../fonts/naskh-arabic.woff2) format('woff2')}
-:root{--abyss:#021a1d;--ink:#04262a;--ink2:#063238;--line:rgba(236,227,204,.12);--line2:rgba(220,198,148,.3);--gold:#dcc694;--gold-hi:#f1e3bb;--txt:#f2faf7;--mut:#c9e0db;--mut2:#93b8b0}
+@font-face{font-family:'ISerif';font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
+:root{--abyss:#021416;--hair:rgba(220,198,148,.22);--hair2:rgba(236,227,204,.09);--gold:#dcc694;--cream:#f1e3bb;--txt:#f2ecdd;--mut:#c4d6d1;--mut2:#8fb0a9;--pad:clamp(22px,6vw,72px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--abyss);color:var(--txt);font:400 17px/1.75 'Plex',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(120% 60% at 50% 0%,#0a3a3d 0%,var(--abyss) 60%) fixed}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;max-width:1080px;margin:0 auto}
-.brand{font:600 20px/1 'KNaskh',serif;color:var(--gold-hi);text-decoration:none;display:flex;gap:10px;align-items:center}
-.brand small{font:400 14px 'Plex';color:var(--mut2)}
-.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(3,30,33,.7);color:var(--gold-hi);font-size:22px;cursor:pointer;display:none}
-body.inframe .x{display:grid;place-items:center}
-.hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:8px 0 40px}
-@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;gap:56px;padding:30px 0 70px}}
-.eyebrow{color:var(--gold);font-size:15px;letter-spacing:.3px}
-h1{font:600 clamp(40px,8vw,64px)/1.25 'KNaskh',serif;color:var(--gold-hi);margin:10px 0 14px}
-.lead{color:var(--mut);font-size:18.5px;max-width:30em}
-.plotline{margin-top:18px;display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:8px 16px;color:var(--gold-hi);font-size:15.5px}
-.plotline[hidden]{display:none}
-.film{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 90px -40px #000;aspect-ratio:9/16;max-height:78vh;margin:0 auto;width:min(100%,440px);background:#031c1f}
-.film video{width:100%;height:100%;object-fit:cover;display:block}
-.film button{position:absolute;inset-inline-start:14px;bottom:14px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(2,26,29,.75);color:var(--gold-hi);font:500 14px 'Plex';cursor:pointer;backdrop-filter:blur(6px)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{height:54px;padding:0 26px;border-radius:999px;border:0;font:600 17px 'Plex';cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-.btn.p{background:var(--gold-hi);color:#04262a;box-shadow:0 14px 32px -16px rgba(241,227,187,.6)}
-.btn.o{background:transparent;color:var(--gold-hi);border:1px solid var(--line2)}
-section.block{padding:54px 0;border-top:1px solid var(--line)}
-h2{font:600 clamp(30px,5vw,42px)/1.35 'KNaskh',serif;color:var(--gold-hi);margin-bottom:10px}
-.sub{color:var(--mut2);font-size:17px;margin-bottom:28px;max-width:36em}
-.grid{display:grid;grid-template-columns:1fr;gap:26px}
-@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
-@media(min-width:1040px){.grid{grid-template-columns:1fr 1fr 1fr}}
-figure.cmp{margin:0}
-.cmpbox{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#031c1f}
-.cmpbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.cmpbox .after{clip-path:inset(0 0 0 var(--cut,50%))}
-.cmpbox .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:var(--gold);transform:translateX(-1px)}
-.cmpbox .knob{position:absolute;top:50%;left:var(--cut,50%);width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);background:var(--gold-hi);color:#04262a;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.tag{position:absolute;top:14px;padding:5px 12px;border-radius:999px;background:rgba(2,26,29,.72);font-size:14px;color:var(--gold-hi);backdrop-filter:blur(4px)}
-.tag.l{left:14px}.tag.r{right:14px}
-figcaption{padding:14px 4px 0}
-figcaption b{font:600 22px 'KNaskh',serif;color:var(--gold-hi);display:block}
-figcaption span{color:var(--mut2);font-size:16px}
-.steps{display:grid;gap:18px;grid-template-columns:1fr}
-@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{padding:24px 0;border-top:1px solid var(--line2)}
-.step i{font:400 34px 'KNaskh',serif;color:var(--gold);font-style:normal}
-.step b{display:block;font:600 21px 'KNaskh',serif;color:var(--gold-hi);margin:6px 0}
-.step p{color:var(--mut);font-size:16.5px}
-.note{color:var(--mut2);font-size:15px;margin-top:22px}
-footer{padding:40px 22px 60px;text-align:center;color:var(--mut2);font-size:15px}
-@media(prefers-reduced-motion:reduce){.film video{display:none}}
+html{background:var(--abyss);scroll-behavior:smooth}
+body{color:var(--txt);font:400 18px/1.85 'Plex',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:var(--abyss);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.num{font-family:'ISerif',serif;font-style:normal}
+.bar{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 14px;background:linear-gradient(#021416cc,#02141600);pointer-events:none}
+.bar>*{pointer-events:auto}
+.mark{font:600 21px/1 'KNaskh',serif;color:var(--cream);display:flex;align-items:baseline;gap:12px}
+.mark small{font:400 15px 'Plex';color:var(--mut2)}
+.close{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair);background:#02141699;color:var(--cream);font:300 26px/1 'Plex';display:none;place-items:center;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.inframe .close{display:grid}
+.open{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#010d0e}
+.open video,.open .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open .poster{z-index:1;transition:opacity 1.2s}
+.open::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#02141600 40%,#021416d9 80%,#021416 100%)}
+@media(min-width:900px){.open video,.open .poster{inset:0 auto 0 0;width:min(56vw,calc(100svh*.78));-webkit-mask:linear-gradient(90deg,#000 62%,transparent);mask:linear-gradient(90deg,#000 62%,transparent)}.open::after{background:linear-gradient(90deg,#02141600 30%,#021416 62%),linear-gradient(180deg,#02141600 70%,#021416 100%)}.open .cap{bottom:auto;top:50%;transform:translateY(-42%);inset-inline:var(--pad) auto;max-width:42vw}.ctl{inset-inline-end:auto;inset-inline-start:auto;left:var(--pad)}}
+.open .cap{position:absolute;z-index:2;inset-inline:var(--pad);bottom:calc(40px + env(safe-area-inset-bottom))}
+.eyebrow{font-size:15px;color:var(--gold);letter-spacing:.4px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+h1{font:600 clamp(46px,12vw,104px)/1.18 'KNaskh',serif;color:var(--cream);margin:14px 0}
+.open p{max-width:30em;color:var(--mut);font-size:18px}
+.plot{margin-top:18px;font-size:16px;color:var(--cream)}
+.plot[hidden]{display:none}
+.plot b{font-family:'ISerif',serif;font-weight:400;font-size:21px}
+.ctl{position:absolute;z-index:3;top:calc(84px + env(safe-area-inset-top));inset-inline-end:var(--pad);height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--hair);background:#02141680;color:var(--cream);font:500 15px 'Plex';cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.scroll{display:block;margin-top:26px;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:s 2.4s ease-in-out infinite}
+@keyframes s{0%,100%{opacity:.3;transform:scaleY(.6);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
+h1,h2,h3,.q{text-wrap:balance}
+section{padding:clamp(72px,11vw,140px) var(--pad);position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:15px;color:var(--gold);letter-spacing:.4px;margin-bottom:16px;display:flex;gap:12px;align-items:center}
+.kick .num{font-size:20px;color:var(--cream)}
+h2{font:600 clamp(34px,6.4vw,62px)/1.3 'KNaskh',serif;color:var(--cream);max-width:15em}
+.lede{color:var(--mut);font-size:clamp(18px,2.1vw,21px);max-width:32em;margin-top:18px}
+.rule{height:1px;background:var(--hair2);max-width:1180px;margin:0 auto}
+.states{display:grid;gap:40px;align-items:center;margin-top:48px}
+@media(min-width:960px){.states{grid-template-columns:1fr 1fr;gap:80px}}
+.stage{position:relative;aspect-ratio:9/16;max-height:82vh;width:min(100%,480px);margin:0 auto;overflow:hidden;background:#010d0e;box-shadow:0 50px 120px -50px #000}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.stage img.on{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(241,227,187,.14);pointer-events:none}
+.seg{display:flex;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-top:28px;max-width:440px}
+.seg button{flex:1;background:none;border:0;color:var(--mut2);font:500 17px 'Plex';padding:16px 6px;cursor:pointer;position:relative}
+.seg button+button{border-inline-start:1px solid var(--hair2)}
+.seg button.on{color:var(--cream)}
+.seg button.on::after{content:"";position:absolute;inset-inline:22%;bottom:-1px;height:2px;background:var(--gold)}
+.statecap{margin-top:22px;color:var(--mut);font-size:17px;min-height:3.8em;max-width:28em}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px var(--pad) 10px;margin:0 calc(var(--pad) * -1);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(80vw,420px);scroll-snap-align:center}
+.cmp{position:relative;aspect-ratio:9/16;overflow:hidden;background:#010d0e;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .real{clip-path:inset(0 0 0 var(--c,50%))}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--c,50%);width:1px;background:var(--cream);box-shadow:0 0 18px rgba(241,227,187,.6)}
+.cmp .kn{position:absolute;top:50%;left:var(--c,50%);transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;border:1px solid var(--cream);background:#02141699;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;color:var(--cream)}
+.cmp .kn svg{width:22px;height:22px}
+.cmp .t{position:absolute;bottom:16px;font-size:15px;color:var(--cream);text-shadow:0 1px 8px #000}
+.cmp .t.l{left:16px}.cmp .t.r{right:16px}
+.slide h3{font:600 26px/1.4 'KNaskh',serif;color:var(--cream);margin-top:20px}
+.slide p{color:var(--mut2);font-size:16.5px;margin-top:4px}
+.dots{display:flex;gap:10px;margin-top:26px}
+.dots i{width:22px;height:2px;background:var(--hair);transition:background .3s,width .3s}
+.dots i.on{background:var(--gold);width:40px}
+.steps,.facts{margin-top:56px;display:grid}
+@media(min-width:900px){.steps,.facts{grid-template-columns:repeat(3,1fr);gap:56px}}
+.step,.fact{padding:30px 0;border-top:1px solid var(--hair)}
+.step .num{font-size:46px;color:var(--gold);line-height:1}
+.step h3{font:600 24px/1.45 'KNaskh',serif;color:var(--cream);margin:14px 0 8px}
+.step p,.fact span{color:var(--mut);font-size:17px}
+.fact b{display:block;font:600 22px 'KNaskh',serif;color:var(--cream);margin-bottom:6px}
+.quote{font:500 clamp(28px,4.6vw,46px)/1.6 'KNaskh',serif;color:var(--cream);max-width:20em}
+.quote em{font-style:normal;color:var(--gold)}
+.end{text-align:center}
+.end h2{margin:0 auto}
+.end .lede{margin:18px auto 0}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.btn{height:58px;padding:0 34px;border-radius:999px;font:600 17px 'Plex';display:inline-flex;align-items:center;cursor:pointer;border:0}
+.btn.p{background:var(--cream);color:#04262a;box-shadow:0 18px 40px -20px rgba(241,227,187,.7)}
+.btn.o{background:none;color:var(--cream);border:1px solid var(--hair)}
+.note{color:var(--mut2);font-size:15px;margin-top:34px}
+footer{padding:40px var(--pad) calc(110px + env(safe-area-inset-bottom));text-align:center;color:var(--mut2);font-size:15px;border-top:1px solid var(--hair2)}
+footer b{font:600 20px 'KNaskh',serif;color:var(--cream);display:block;margin-bottom:4px}
+.dock{position:fixed;z-index:30;inset-inline:16px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dock.on{transform:none}
+.dock .btn{flex:1;justify-content:center;height:56px}
+@media(min-width:900px){.dock{inset-inline:auto;left:32px;width:340px}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.scroll{animation:none}.open video{display:none}}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="/" id="home">أطلس كُن <small>شاهدها واقعية</small></a>
-  <button class="x" id="closeBtn" aria-label="رجوع للقطعة">×</button>
+<header class="bar">
+  <a class="mark" href="/" id="home">أطلس كُن <small>شوفها واقعية</small></a>
+  <button class="close" id="closeBtn" type="button" aria-label="رجوع للقطعة">×</button>
 </header>
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <div class="eyebrow">من المجسم إلى الواقع</div>
-      <h1>بيتك قبل أن يبنى</h1>
-      <p class="lead">أغلب القرارات العقارية تتعثر عند سؤال واحد لا يقوله أحد بصوت عال<br>كيف سيبدو فعلا<br>هنا تراه حجرا وخشبا وضوء غروب قبل أي التزام</p>
-      <div class="plotline" id="plotline" hidden></div>
-      <div class="cta">
-        <button class="btn p" id="askBtn" type="button">اطلب تصورك الواقعي</button>
-        <a class="btn o" href="#compare">قارن بنفسك</a>
+
+<div class="open">
+  <video id="film" src="media/loop-720.mp4" muted loop playsinline preload="metadata" aria-label="فيلم يتحول فيه المجسم إلى فيلا حقيقية ثم تضيء في المساء"></video>
+  <img class="poster" id="poster" src="media/hero-dusk.webp" alt="">
+  <button class="ctl" id="playBtn" type="button">إيقاف</button>
+  <div class="cap">
+    <div class="eyebrow">من المجسم إلى الواقع</div>
+    <h1>بيتك قبل<br>أن يبنى</h1>
+    <p>قبل أي توقيع تراه كما سيكون<br>حجرا وخشبا وضوءا في ساعته</p>
+    <div class="plot" id="plot" hidden></div>
+    <span class="scroll" aria-hidden="true"></span>
+  </div>
+</div>
+
+<section id="states">
+  <div class="wrap">
+    <div class="kick rv"><span class="num">01</span>ثلاث لحظات لبيت واحد</div>
+    <h2 class="rv">المجسم يقنع العقل<br>والواقع يقنع القلب</h2>
+    <div class="states">
+      <div class="stage rv" id="stage">
+        <img src="media/hero-clay.webp" alt="الواجهة مجسم" data-k="clay">
+        <img src="media/hero-day.webp" alt="الواجهة نهارا" data-k="day" loading="lazy">
+        <img class="on" src="media/hero-dusk.webp" alt="الواجهة مساء" data-k="dusk">
+      </div>
+      <div class="rv">
+        <p class="lede">المشتري يقرر بالصورة التي يحملها في رأسه قبل الأرقام<br>نعطيه الصورة الصحيحة في الوقت الصحيح</p>
+        <div class="seg" role="tablist" aria-label="حالة الواجهة">
+          <button type="button" data-k="clay" role="tab">المجسم</button>
+          <button type="button" data-k="day" role="tab">النهار</button>
+          <button type="button" data-k="dusk" role="tab" class="on">المساء</button>
+        </div>
+        <p class="statecap" id="statecap"></p>
       </div>
     </div>
-    <div class="film">
-      <video id="film" src="media/film-720.mp4" poster="media/poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="فيلم يتحول فيه المجسم إلى فيلا واقعية"></video>
-      <button type="button" id="playBtn">إيقاف</button>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="kick rv"><span class="num">02</span>اسحب الخط</div>
+    <h2 class="rv">نفس اللقطة<br>قبل وبعد</h2>
+    <p class="lede rv">كل صورة نصفها مجسم ونصفها كما ستراها على أرضك بنفس الأبعاد</p>
+    <div class="rail" id="rail"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section>
+  <div class="wrap">
+    <div class="kick rv"><span class="num">03</span>لماذا يهم</div>
+    <p class="quote rv">أصعب سؤال في أي صفقة عقارية لا يقوله أحد بصوت عال<br><em>كيف سيبدو فعلا</em></p>
+    <div class="facts">
+      <div class="fact rv"><b>للمشتري</b><span>يرى بيته قبل أن يلتزم فيطمئن ويقرر أسرع</span></div>
+      <div class="fact rv"><b>للمالك والمطور</b><span>صور وفيلم جاهزة للإعلان من أول يوم بدل انتظار البناء</span></div>
+      <div class="fact rv"><b>للمسوق</b><span>قصة تبيع نفسها تبدأ بالمجسم وتنتهي بالمساء</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="block" id="compare">
-    <h2>اسحب وشاهد الفرق</h2>
-    <p class="sub">كل صورة نصفها مجسم ونصفها كما ستراها على أرضك<br>نفس الأبعاد ونفس زاوية الشمس</p>
-    <div class="grid" id="grid"></div>
-  </section>
+<div class="rule"></div>
 
-  <section class="block">
-    <h2>كيف نصنعها</h2>
+<section>
+  <div class="wrap">
+    <div class="kick rv"><span class="num">04</span>كيف نصنعها</div>
+    <h2 class="rv">من أرضك<br>إلى مشهد حي</h2>
     <div class="steps">
-      <div class="step"><i>١</i><b>أبعاد أرضك الحقيقية</b><p>نبدأ من القطعة نفسها في أطلس بمساحتها وواجهتها وارتداداتها المسموحة</p></div>
-      <div class="step"><i>٢</i><b>مجسم دقيق</b><p>كتلة الفيلا كما يسمح بها النظام لترى الحجم قبل التفاصيل</p></div>
-      <div class="step"><i>٣</i><b>الواقع بالمواد والضوء</b><p>حجر وخشب وزجاج وشمس جدة الحقيقية في وقتها مع صور وفيلم جاهزة للعرض والتسويق</p></div>
+      <div class="step rv"><span class="num">1</span><h3>أبعاد حقيقية</h3><p>نبدأ من القطعة نفسها في أطلس بمساحتها وواجهتها وارتداداتها المسموحة</p></div>
+      <div class="step rv"><span class="num">2</span><h3>مجسم دقيق</h3><p>كتلة الفيلا كما يسمح بها النظام لترى الحجم قبل التفاصيل</p></div>
+      <div class="step rv"><span class="num">3</span><h3>المواد والضوء</h3><p>حجر وخشب ومشربية وزجاج وشمس جدة الحقيقية نهارا ومساء</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="rv">شاهد أرضك<br>كما ستكون</h2>
+    <p class="lede rv">نصنع لقطعتك مشهدها الخاص بالصور والفيلم</p>
+    <div class="btns rv">
+      <button class="btn p" id="askBtn" type="button">اطلب تصورك الواقعي</button>
+      <a class="btn o" href="#compare">قارن مرة أخرى</a>
     </div>
     <p class="note">الصور تصور توضيحي لفيلا نموذجية<br>التصميم النهائي يعتمد على مخططك واشتراطات البلدية</p>
-  </section>
-</main>
-<footer>أطلس كُن<br>منظومة كُن للعقار</footer>
+  </div>
+</section>
+
+<footer><b>أطلس كُن</b>منظومة كُن للعقار</footer>
+
+<div class="dock" id="dock"><button class="btn p" id="askBtn2" type="button">اطلب تصورك الواقعي</button></div>
+
 <script>
 (function(){
-  var q=new URLSearchParams(location.search), pid=q.get('p'), area=q.get('a'), inframe=window.parent!==window;
-  if(inframe) document.body.classList.add('inframe');
-  var ar=function(s){return String(s)};
-  if(pid){var pl=document.getElementById('plotline');pl.hidden=false;pl.textContent='تصور لفيلا على قطعة '+ar(pid)+(area?' بمساحة '+Math.round(+area)+' م²':'');}
-  var shots=[['hero','الواجهة','أول ما يراه ضيفك وأول ما يحكم عليه المشتري'],['mash','المشربية','خصوصية بلغة جدة القديمة وضوء ناعم في الداخل'],['door','المدخل','باب يقول من يسكن هنا قبل أن يفتح'],['pool','المسبح','انعكاس الواجهة على الماء وقت الغروب'],['fins','الكاسرات','ظل طبيعي يخفف حرارة الواجهة الغربية']];
-  var g=document.getElementById('grid');
+  var q=new URLSearchParams(location.search),pid=q.get('p'),area=q.get('a'),inframe=window.parent!==window;
+  if(inframe)document.body.classList.add('inframe');
+  if(pid){var pl=document.getElementById('plot');pl.hidden=false;pl.innerHTML='تصور لفيلا على قطعة <b>'+String(pid).replace(/[<>&"']/g,'')+'</b>'+(area&&isFinite(area)?' بمساحة <b>'+Math.round(+area)+'</b> م²':'');}
+  var v=document.getElementById('film'),po=document.getElementById('poster'),pb=document.getElementById('playBtn');
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){pb.textContent='تشغيل'});}else pb.hidden=true;
+  v.addEventListener('playing',function(){po.style.opacity=0;pb.textContent='إيقاف'});
+  v.addEventListener('pause',function(){pb.textContent='تشغيل'});
+  pb.onclick=function(){v.paused?v.play():v.pause()};
+  var caps={clay:'الكتلة كما يسمح بها النظام<br>تعرف الحجم والارتدادات قبل أي تفصيل',day:'الحجر الجيري والخشب تحت شمس العصر<br>كما يراها الجار والضيف',dusk:'حين تضيء المشربية من الداخل<br>هذه الصورة التي يحملها المشتري معه'};
+  var seg=document.querySelectorAll('.seg button'),imgs=document.querySelectorAll('#stage img'),sc=document.getElementById('statecap');
+  function st(k){seg.forEach(function(b){var on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});imgs.forEach(function(i){i.classList.toggle('on',i.dataset.k===k)});sc.innerHTML=caps[k];}
+  var auto=true;seg.forEach(function(b){b.onclick=function(){auto=false;st(b.dataset.k)}});st('dusk');
+  var stIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&auto&&!rm){auto=false;st('clay');setTimeout(function(){st('day')},1800);setTimeout(function(){st('dusk')},3800);}})},{threshold:.55});
+  stIO.observe(document.getElementById('stage'));
+  var shots=[['mash','المشربية','خصوصية بلغة جدة القديمة وضوء ناعم يتسرب منها'],['door','المدخل','باب يقول من يسكن هنا قبل أن يفتح'],['pool','المسبح','انعكاس الواجهة على الماء بعد الغروب'],['fins','الكاسرات','ظل طبيعي يحمي الواجهة الغربية من حر العصر'],['hero','الواجهة','أول ما يراه الضيف وأول ما يحكم عليه المشتري']];
+  var rail=document.getElementById('rail'),dots=document.getElementById('dots');
+  var arr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>';
   shots.forEach(function(s){
-    var f=document.createElement('figure');f.className='cmp';
-    f.innerHTML='<div class="cmpbox" style="--cut:50%"><img src="media/'+s[0]+'-clay.webp" alt="'+s[1]+' مجسم" loading="lazy" decoding="async"><img class="after" src="media/'+s[0]+'-real.webp" alt="'+s[1]+' واقعية" loading="lazy" decoding="async"><span class="tag l">مجسم</span><span class="tag r">واقعية</span><div class="bar"></div><div class="knob" aria-hidden="true">⇆</div></div><figcaption><b>'+s[1]+'</b><span>'+s[2]+'</span></figcaption>';
-    g.appendChild(f);
-    var box=f.firstChild, drag=false;
-    function set(x){var r=box.getBoundingClientRect();var c=Math.min(100,Math.max(0,(x-r.left)/r.width*100));box.style.setProperty('--cut',c+'%');}
-    box.addEventListener('pointerdown',function(e){drag=true;box.setPointerCapture(e.pointerId);set(e.clientX)});
-    box.addEventListener('pointermove',function(e){if(drag)set(e.clientX)});
-    box.addEventListener('pointerup',function(){drag=false});box.addEventListener('pointercancel',function(){drag=false});
+    var d=document.createElement('div');d.className='slide';
+    d.innerHTML='<div class="cmp" style="--c:50%"><img src="media/'+s[0]+'-clay.webp" alt="'+s[1]+' مجسم" loading="lazy" decoding="async"><img class="real" src="media/'+s[0]+'-dusk.webp" alt="'+s[1]+' واقعية" loading="lazy" decoding="async"><span class="t l">المجسم</span><span class="t r">الواقع</span><div class="ln"></div><div class="kn" aria-hidden="true">'+arr+'</div></div><h3>'+s[1]+'</h3><p>'+s[2]+'</p>';
+    rail.appendChild(d);dots.appendChild(document.createElement('i'));
+    var box=d.firstChild,drag=false,sx=0,sy=0,dec=false;
+    function set(x){var r=box.getBoundingClientRect();box.style.setProperty('--c',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%')}
+    box.addEventListener('pointerdown',function(e){drag=true;dec=false;sx=e.clientX;sy=e.clientY;if(e.pointerType==='mouse'){dec=true;set(e.clientX)}});
+    box.addEventListener('pointermove',function(e){if(!drag)return;if(!dec){var dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx<6&&dy<6)return;dec=true;if(dy>dx){drag=false;return}try{box.setPointerCapture(e.pointerId)}catch(_){}rail.style.overflowX='hidden'}set(e.clientX)});
+    function up(){drag=false;rail.style.overflowX=''}
+    box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
   });
-  var v=document.getElementById('film'),pb=document.getElementById('playBtn');
-  pb.onclick=function(){if(v.paused){v.play();pb.textContent='إيقاف'}else{v.pause();pb.textContent='تشغيل'}};
-  v.addEventListener('pause',function(){pb.textContent='تشغيل'});v.addEventListener('play',function(){pb.textContent='إيقاف'});
-  document.getElementById('askBtn').onclick=function(){
-    try{window.posthog&&posthog.capture('reality_request',{plot:pid})}catch(e){}
+  var ds=dots.children;
+  function dot(){var r=rail.getBoundingClientRect(),c=r.left+r.width/2,b=0,bd=1e9;Array.prototype.forEach.call(rail.children,function(s,i){var sr=s.getBoundingClientRect(),d=Math.abs(sr.left+sr.width/2-c);if(d<bd){bd=d;b=i}});Array.prototype.forEach.call(ds,function(x,i){x.classList.toggle('on',i===b)})}
+  rail.addEventListener('scroll',function(){requestAnimationFrame(dot)},{passive:true});dot();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  var dock=document.getElementById('dock'),endEl=document.querySelector('.end');
+  function dk(){var h=innerHeight,eb=endEl.getBoundingClientRect().top;dock.classList.toggle('on',scrollY>h*.7&&eb>h*.7)}
+  addEventListener('scroll',dk,{passive:true});dk();
+  function ask(){try{window.posthog&&posthog.capture('reality_request',{plot:pid})}catch(e){}
     if(inframe){parent.postMessage({kon:'reality-lead',p:pid},'*');return}
-    location.href=pid?('/p/'+encodeURIComponent(pid)):'/?ask=reality';
-  };
+    location.href=pid?('/p/'+encodeURIComponent(pid)):'/';}
+  document.getElementById('askBtn').onclick=ask;document.getElementById('askBtn2').onclick=ask;
   document.getElementById('closeBtn').onclick=function(){parent.postMessage({kon:'reality-close'},'*')};
-  if(inframe) document.getElementById('home').addEventListener('click',function(e){e.preventDefault();parent.postMessage({kon:'reality-close'},'*')});
+  if(inframe)document.getElementById('home').addEventListener('click',function(e){e.preventDefault();parent.postMessage({kon:'reality-close'},'*')});
 })();
 </script>
 </body>
