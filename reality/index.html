@@ -59,6 +59,12 @@ h2{font:600 clamp(34px,6.4vw,62px)/1.3 'KNaskh',serif;color:var(--cream);max-wid
 .stage{position:relative;aspect-ratio:9/16;max-height:82vh;width:min(100%,480px);margin:0 auto;overflow:hidden;background:#010d0e;box-shadow:0 50px 120px -50px #000}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
 .stage img.on{opacity:1}
+.stage.wide{aspect-ratio:4/5;width:min(100%,560px)}
+.band{margin-top:56px}
+.feat{position:relative;margin:48px auto 0;width:min(100%,560px);aspect-ratio:9/16;overflow:hidden;background:#010d0e;box-shadow:0 50px 120px -50px #000}
+.feat img{width:100%;height:100%;object-fit:cover}
+.feat figcaption{position:absolute;inset:auto 0 0 0;padding:60px 22px 20px;background:linear-gradient(transparent,#010d0ee6);color:var(--cream);font-size:16.5px}
+.open3d{display:inline-flex;margin-top:28px}
 .stage::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(241,227,187,.14);pointer-events:none}
 .seg{display:flex;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-top:28px;max-width:440px}
 .seg button{flex:1;background:none;border:0;color:var(--mut2);font:500 17px 'Plex';padding:16px 6px;cursor:pointer;position:relative}
@@ -159,8 +165,52 @@ footer b{font:600 20px 'KNaskh',serif;color:var(--cream);display:block;margin-bo
     <div class="kick rv"><span class="num">02</span>اسحب الخط</div>
     <h2 class="rv">نفس اللقطة<br>قبل وبعد</h2>
     <p class="lede rv">كل صورة نصفها مجسم ونصفها كما ستراها على أرضك بنفس الأبعاد</p>
-    <div class="rail" id="rail"></div>
+    <div class="rail" id="rail" data-set="out"></div>
     <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="land">
+  <div class="wrap">
+    <div class="kick rv"><span class="num">03</span>الأرض كلها</div>
+    <h2 class="rv">من خطوط على الخريطة<br>إلى حي تسكنه</h2>
+    <div class="states">
+      <div class="stage wide rv" id="stage2">
+        <img class="on" src="media/plan-model.webp" alt="المخطط في أطلس" data-k="model">
+        <img src="media/plan-raw.webp" alt="الأرض اليوم" data-k="raw" loading="lazy">
+        <img src="media/plan-built.webp" alt="الحي بعد البناء" data-k="built" loading="lazy">
+      </div>
+      <div class="rv">
+        <p class="lede">المستثمر يشتري المستقبل لا التراب<br>فنريه المستقبل من نفس الزاوية</p>
+        <div class="seg" id="seg2" role="tablist" aria-label="مراحل المخطط">
+          <button type="button" data-k="model" role="tab" class="on">المخطط</button>
+          <button type="button" data-k="raw" role="tab">الأرض اليوم</button>
+          <button type="button" data-k="built" role="tab">بعد البناء</button>
+        </div>
+        <p class="statecap" id="statecap2"></p>
+      </div>
+    </div>
+    <div class="band">
+      <p class="lede rv">وعلى مستوى القطعة الواحدة</p>
+      <div class="rail" id="rail2"></div>
+      <div class="dots" id="dots2"></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="kick rv"><span class="num">04</span>من الداخل</div>
+    <h2 class="rv">تمشي في البيت<br>قبل أن يصب أساسه</h2>
+    <p class="lede rv">نفس الغرف في المجسم الثلاثي وكيف ستبدو بعد التشطيب والأثاث والضوء</p>
+    <div class="rail" id="rail3"></div>
+    <div class="dots" id="dots3"></div>
+    <figure class="feat rv"><img src="media/in-living.webp" alt="الصالة بعد التشطيب" loading="lazy" decoding="async"><figcaption>الصالة وقت العصر</figcaption></figure>
+    <div style="text-align:center"><a class="btn o open3d" id="open3d" href="https://kon-3d.vercel.app/#d=bVXLbts6EP0Vg2vC4FuSl3d1P-ACdxFk4ca6N2plq7CVPlB0kTZOg_xFV-kjbRqkbdAs-xXU3_QMSUnuow0scmbOmQeHw2fsEZtpztqqrUs2Y91pt-3O_Cd_Oflr8v120h13592Jv5j4i-6kO_cX_gYG590p4-ygrspVC5D_7K-7l_5tNNr69_SdYHni3_nb7gy4a9g_nsO2cM6K9A-yf9lMSiE4-5vNcis5-wdfUG_YTEyFEllhzfgfmk37NAS6bBblegWGmiJYzJ9iuXkCNoCPIJJTRx7rGsTI778jGM_a9VFJcTcbUBgAHgC7mS8fghI7OGVj-Ft_jWTPuu3Ev0HOL2L2JP-GdM-642nIqa4B29sT3BX0Z7KcPlLt8z3JdS6nNuyFloNccWcc7TIRMEGok7HMC_wSTVwV0Bmy0lqTmojikjSW5zrH2goVVbTIoQj81grotCCeuCZMxl0m0j6hB12eJAiwdxaXpCx4oc2gLNywolxDATKjIygsQg1AAG-0j8yjRo3liYsxLan7QtInyikriUrE0tFnRx5Y4t_owI1l_zkmVKCvZ3CO2gU5XIVaRVVcEyqEBHIkklB9SnSaImWWwhmyJJSSuycWT0gjrtAG6IPhIGjlcBECI7C7hQ7ryLjPWfOwXFWr_8euU1ahERmACA8V0nmW9pIrnBldhLiTcK2QPVskrXXc5rgeQa-5wrZIWsMNdZC2aY8uMYEr7HAGaFC0b9zmAdoTo4kyLh1udRP8hChljgsX4xAIi5oT1L3ACc2zHIgoQMFQLRQr7XFABVAIP4WOkwS_0nAZfRg4QEKjBd0hrsSQvEW2kOk-WwgsDt4phBUR7hcEagWELjB1eoHB0Vg9CNJV70uEvcrRlmqoMPoXgQGYosRhCWoyBBEE6B3QS4PEAwDtAjaJ2pIHHHY9v1fGAaOUnRrAJX5pSl1iut6EiYs5dUlfjKPl_H5dbRgXdICqmIIbv2gPf4Wpfo0RTdMbxq8i8itGOSYZkPfm7eEuTjm6kSxN9Lsw-MnDaGed6sNJVlf-Y7A5aNbratGso128EH8KvDv1NyB-_UvgNPdw_41EGIHa32LkXnRb2C0q6v1dO7ojlGAM4da_8R9h96BqDw5LvA8hIxhSK_d0X8LvW3o8qkcDXWYNItx1e0WVhVXTHpYpmWjU-7zDQ3Cc3r3dWpaLddMsI4Jub8aNzAbaO5QSjyq5nx-tFms8XaOhzaiePxGH3FPAy3m1SGXNHZ44VxjUgPkPyB1WvwPG8ypyhRASAOY3_h164sp_o6evbdZ4AsX-_vMf" target="_blank" rel="noopener">ادخل المجسم الثلاثي</a></div>
   </div>
 </section>
 
@@ -168,7 +218,7 @@ footer b{font:600 20px 'KNaskh',serif;color:var(--cream);display:block;margin-bo
 
 <section>
   <div class="wrap">
-    <div class="kick rv"><span class="num">03</span>لماذا يهم</div>
+    <div class="kick rv"><span class="num">05</span>لماذا يهم</div>
     <p class="quote rv">أصعب سؤال في أي صفقة عقارية لا يقوله أحد بصوت عال<br><em>كيف سيبدو فعلا</em></p>
     <div class="facts">
       <div class="fact rv"><b>للمشتري</b><span>يرى بيته قبل أن يلتزم فيطمئن ويقرر أسرع</span></div>
@@ -182,7 +232,7 @@ footer b{font:600 20px 'KNaskh',serif;color:var(--cream);display:block;margin-bo
 
 <section>
   <div class="wrap">
-    <div class="kick rv"><span class="num">04</span>كيف نصنعها</div>
+    <div class="kick rv"><span class="num">06</span>كيف نصنعها</div>
     <h2 class="rv">من أرضك<br>إلى مشهد حي</h2>
     <div class="steps">
       <div class="step rv"><span class="num">1</span><h3>أبعاد حقيقية</h3><p>نبدأ من القطعة نفسها في أطلس بمساحتها وواجهتها وارتداداتها المسموحة</p></div>
@@ -220,28 +270,39 @@ footer b{font:600 20px 'KNaskh',serif;color:var(--cream);display:block;margin-bo
   v.addEventListener('pause',function(){pb.textContent='تشغيل'});
   pb.onclick=function(){v.paused?v.play():v.pause()};
   var caps={clay:'الكتلة كما يسمح بها النظام<br>تعرف الحجم والارتدادات قبل أي تفصيل',day:'الحجر الجيري والخشب تحت شمس العصر<br>كما يراها الجار والضيف',dusk:'حين تضيء المشربية من الداخل<br>هذه الصورة التي يحملها المشتري معه'};
-  var seg=document.querySelectorAll('.seg button'),imgs=document.querySelectorAll('#stage img'),sc=document.getElementById('statecap');
+  var seg=document.querySelectorAll('#states .seg button'),imgs=document.querySelectorAll('#stage img'),sc=document.getElementById('statecap');
   function st(k){seg.forEach(function(b){var on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});imgs.forEach(function(i){i.classList.toggle('on',i.dataset.k===k)});sc.innerHTML=caps[k];}
   var auto=true;seg.forEach(function(b){b.onclick=function(){auto=false;st(b.dataset.k)}});st('dusk');
   var stIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&auto&&!rm){auto=false;st('clay');setTimeout(function(){st('day')},1800);setTimeout(function(){st('dusk')},3800);}})},{threshold:.55});
   stIO.observe(document.getElementById('stage'));
-  var shots=[['mash','المشربية','خصوصية بلغة جدة القديمة وضوء ناعم يتسرب منها'],['door','المدخل','باب يقول من يسكن هنا قبل أن يفتح'],['pool','المسبح','انعكاس الواجهة على الماء بعد الغروب'],['hero','الواجهة','أول ما يراه الضيف وأول ما يحكم عليه المشتري']];
-  var rail=document.getElementById('rail'),dots=document.getElementById('dots');
   var arr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>';
-  shots.forEach(function(s){
-    var d=document.createElement('div');d.className='slide';
-    d.innerHTML='<div class="cmp" style="--c:50%"><img src="media/'+s[0]+'-clay.webp" alt="'+s[1]+' مجسم" loading="lazy" decoding="async"><img class="real" src="media/'+s[0]+'-dusk.webp" alt="'+s[1]+' واقعية" loading="lazy" decoding="async"><span class="t l">المجسم</span><span class="t r">الواقع</span><div class="ln"></div><div class="kn" aria-hidden="true">'+arr+'</div></div><h3>'+s[1]+'</h3><p>'+s[2]+'</p>';
-    rail.appendChild(d);dots.appendChild(document.createElement('i'));
-    var box=d.firstChild,drag=false,sx=0,sy=0,dec=false;
-    function set(x){var r=box.getBoundingClientRect();box.style.setProperty('--c',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%')}
-    box.addEventListener('pointerdown',function(e){drag=true;dec=false;sx=e.clientX;sy=e.clientY;if(e.pointerType==='mouse'){dec=true;set(e.clientX)}});
-    box.addEventListener('pointermove',function(e){if(!drag)return;if(!dec){var dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx<6&&dy<6)return;dec=true;if(dy>dx){drag=false;return}try{box.setPointerCapture(e.pointerId)}catch(_){}rail.style.overflowX='hidden'}set(e.clientX)});
-    function up(){drag=false;rail.style.overflowX=''}
-    box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
-  });
-  var ds=dots.children;
-  function dot(){var r=rail.getBoundingClientRect(),c=r.left+r.width/2,b=0,bd=1e9;Array.prototype.forEach.call(rail.children,function(s,i){var sr=s.getBoundingClientRect(),d=Math.abs(sr.left+sr.width/2-c);if(d<bd){bd=d;b=i}});Array.prototype.forEach.call(ds,function(x,i){x.classList.toggle('on',i===b)})}
-  rail.addEventListener('scroll',function(){requestAnimationFrame(dot)},{passive:true});dot();
+  function build(rid,did,list){
+    var rail=document.getElementById(rid),dots=document.getElementById(did);
+    list.forEach(function(s){
+      var d=document.createElement('div');d.className='slide';
+      d.innerHTML='<div class="cmp" style="--c:50%"><img src="media/'+s[0]+'.webp" alt="'+s[2]+' '+s[4]+'" loading="lazy" decoding="async"><img class="real" src="media/'+s[1]+'.webp" alt="'+s[2]+' '+s[5]+'" loading="lazy" decoding="async"><span class="t l">'+s[4]+'</span><span class="t r">'+s[5]+'</span><div class="ln"></div><div class="kn" aria-hidden="true">'+arr+'</div></div><h3>'+s[2]+'</h3><p>'+s[3]+'</p>';
+      rail.appendChild(d);if(list.length>1)dots.appendChild(document.createElement('i'));
+      var box=d.firstChild,drag=false,sx=0,sy=0,dec=false;
+      function set(x){var r=box.getBoundingClientRect();box.style.setProperty('--c',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%')}
+      box.addEventListener('pointerdown',function(e){drag=true;dec=false;sx=e.clientX;sy=e.clientY;if(e.pointerType==='mouse'){dec=true;set(e.clientX)}});
+      box.addEventListener('pointermove',function(e){if(!drag)return;if(!dec){var dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx<6&&dy<6)return;dec=true;if(dy>dx){drag=false;return}try{box.setPointerCapture(e.pointerId)}catch(_){}rail.style.overflowX='hidden'}set(e.clientX)});
+      function up(){drag=false;rail.style.overflowX=''}
+      box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+    });
+    var ds=dots.children;
+    function dot(){if(!ds.length)return;var r=rail.getBoundingClientRect(),c=r.left+r.width/2,b=0,bd=1e9;Array.prototype.forEach.call(rail.children,function(s,i){var sr=s.getBoundingClientRect(),d=Math.abs(sr.left+sr.width/2-c);if(d<bd){bd=d;b=i}});Array.prototype.forEach.call(ds,function(x,i){x.classList.toggle('on',i===b)})}
+    rail.addEventListener('scroll',function(){requestAnimationFrame(dot)},{passive:true});dot();
+  }
+  var M='المجسم',R='الواقع';
+  build('rail','dots',[['mash-clay','mash-dusk','المشربية','خصوصية بلغة جدة القديمة وضوء ناعم يتسرب منها',M,R],['fins-clay','fins-dusk','الشرائح الخشبية','ظل في النهار ودفء يظهر من الداخل في المساء',M,R],['door-clay','door-dusk','المدخل','باب يقول من يسكن هنا قبل أن يفتح',M,R],['pool-clay','pool-dusk','المسبح','انعكاس الواجهة على الماء بعد الغروب',M,R],['hero-clay','hero-dusk','الواجهة','أول ما يراه الضيف وأول ما يحكم عليه المشتري',M,R]]);
+  build('rail2','dots2',[['land-model','land-raw','القطعة اليوم','الأوتاد والحبال على حدود أرضك الحقيقية',M,'اليوم'],['land-raw','land-built','بعد البناء','نفس الزاوية ونفس الشارع ونفس الجيران وبيتك قائم',"اليوم",'بعد البناء']]);
+  build('rail3','dots3',[['in-hall-clay','in-hall-real','الصالة','ستون مترا من الضوء المفتوح على الحديقة',M,R],['in-corr-clay','in-corr-real','الممر','ممر هادئ يربط الصالة بالمجالس والضيوف',M,R],['in-plan-clay','in-plan-real','البيت كاملا','كل غرفة بمساحتها وأثاثها في لمحة واحدة',M,R]]);
+  var caps2={model:'المخطط كما هو في أطلس<br>كل قطعة بمساحتها وشوارعها ومرافقها',raw:'الأرض كما هي اليوم<br>شوارع مخططة على رمل ينتظر',built:'الحي بعد اكتماله<br>بيوت ونخيل وحدائق ومسجد في مكانه'};
+  var seg2=document.querySelectorAll('#seg2 button'),imgs2=document.querySelectorAll('#stage2 img'),sc2=document.getElementById('statecap2');
+  function st2(k){seg2.forEach(function(b){var on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});imgs2.forEach(function(i){i.classList.toggle('on',i.dataset.k===k)});sc2.innerHTML=caps2[k];}
+  var auto2=true;seg2.forEach(function(b){b.onclick=function(){auto2=false;st2(b.dataset.k)}});st2('model');
+  var st2IO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&auto2&&!rm){auto2=false;setTimeout(function(){st2('raw')},1400);setTimeout(function(){st2('built')},3600);}})},{threshold:.55});
+  st2IO.observe(document.getElementById('stage2'));
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
   var dock=document.getElementById('dock'),endEl=document.querySelector('.end');
