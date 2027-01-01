@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 560, height: 700 }, deviceScaleFactor: 2 });
+await p.goto('http://localhost:8765/try.html?p=hoop');
+const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('#b-start-photo')]);
+await fc.setFiles('/tmp/mw/face.jpg'); await p.waitForTimeout(8000);
+await p.click('.pc[data-id="drop"]'); await p.waitForTimeout(3000);
+await p.addStyleTag({ content: '.tray,.top,.tune,.hint{display:none!important}' });
+await p.evaluate(() => { window.dispatchEvent(new Event('resize')); });
+await p.waitForTimeout(1500);
+await p.screenshot({ path: '/tmp/mw/hero.png' });
+await b.close();

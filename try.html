@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#021214">
+<title>جرّبيها على نفسك · مِرآة كُن</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="m.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#000}
+body{background:#000}
+#stage{position:fixed;inset:0;background:#021214}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+.top{position:fixed;top:0;inset-inline:0;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(#021214cc,transparent);z-index:5}
+.top a{font-size:16px;text-decoration:none;color:var(--ink);display:flex;gap:8px;align-items:center}
+.chip-now{font-size:15px;color:var(--gold-hi);background:#021c1c99;padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
+.tray{position:fixed;bottom:0;inset-inline:0;z-index:5;padding:14px 0 calc(env(safe-area-inset-bottom) + 14px);
+  background:linear-gradient(transparent,#021214f2 30%)}
+.cats{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
+.cat{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line2);font-size:16px;color:var(--dim)}
+.cat[aria-pressed=true]{background:var(--ink);color:#021214;border-color:var(--ink);font-weight:600}
+.rail{display:flex;gap:12px;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pc{flex:none;width:96px;scroll-snap-align:start;text-align:center}
+.pc .im{width:96px;height:96px;border-radius:16px;background:#0a2b2e;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;transition:border-color .2s}
+.pc .im img{max-width:78%;max-height:78%;object-fit:contain}
+.pc[aria-pressed=true] .im{border:2px solid var(--gold)}
+.pc span{display:block;font-size:15px;margin-top:6px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc[aria-pressed=true] span{color:var(--ink)}
+.acts{display:flex;justify-content:center;align-items:center;gap:26px;padding-top:14px}
+.ic{width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;background:#02121488}
+.ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.shot{width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center}
+.shot i{width:56px;height:56px;border-radius:50%;background:var(--ink)}
+.hint{position:fixed;top:calc(env(safe-area-inset-top) + 70px);inset-inline:0;text-align:center;z-index:4;pointer-events:none}
+.hint b{display:inline-block;font-weight:500;font-size:16px;background:#021214cc;border:1px solid var(--line);padding:8px 18px;border-radius:99px;transition:opacity .4s}
+.hint b:empty{opacity:0}
+#gate{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:28px;text-align:center;
+  background:radial-gradient(40rem 30rem at 50% 20%,rgba(14,122,112,.25),transparent 70%),#021214}
+#gate h1{font-size:34px;margin-bottom:14px}
+#gate p{color:var(--dim);max-width:30ch;margin:0 auto 28px}
+#gate .row{display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:320px;margin:auto}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:22px auto 0;max-width:260px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.small{font-size:15px;color:var(--faint);margin-top:14px}
+#sheet{position:fixed;inset:0;z-index:10;background:#000d;display:none;place-items:center;padding:20px}
+#sheet.on{display:grid}
+#sheet .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:420px;width:100%}
+#sheet img{border-radius:12px;width:100%}
+#sheet .row{display:flex;gap:10px;margin-top:14px}
+#sheet .row .btn{flex:1}
+.tune{position:fixed;z-index:6;inset-inline-start:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.tune .ic{width:44px;height:44px}
+#err{position:fixed;bottom:40%;inset-inline:20px;z-index:11;text-align:center;font-size:16px;color:var(--ink);display:none}
+#err.on{display:block}
+#err span{background:#5a2a1c;padding:10px 16px;border-radius:12px;display:inline-block}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+<video id="vid" playsinline muted autoplay></video>
+<input id="file" type="file" accept="image/*" hidden>
+
+<header class="top">
+  <a href="./"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>مِرآة كُن</a>
+  <span class="chip-now" id="now">اختاري قطعة</span>
+</header>
+<div class="hint"><b id="hint"></b></div>
+
+<div class="tune" id="tune" hidden>
+  <button class="ic" data-t="up" aria-label="أعلى"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></button>
+  <button class="ic" data-t="down" aria-label="أسفل"><svg viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></svg></button>
+  <button class="ic" data-t="big" aria-label="أكبر"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+  <button class="ic" data-t="small" aria-label="أصغر"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+</div>
+
+<nav class="tray">
+  <div class="cats" id="cats"></div>
+  <div class="rail" id="rail"></div>
+  <div class="acts">
+    <button class="ic" id="b-photo" aria-label="جرّبي على صورة"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></button>
+    <button class="shot" id="b-shot" aria-label="التقطي صورة"><i></i></button>
+    <button class="ic" id="b-flip" aria-label="بدّلي الكاميرا"><svg viewBox="0 0 24 24"><path d="M4 9h11a4 4 0 014 4v0M20 15H9a4 4 0 01-4-4v0"/><path d="M8 6L5 9l3 3M16 18l3-3-3-3"/></svg></button>
+  </div>
+</nav>
+
+<div id="gate">
+  <div>
+    <p class="eyebrow">مِرآة كُن</p>
+    <h1>القطعة على يدك قبل أن تصل</h1>
+    <p>الكاميرا تعمل على جهازك فقط ولا تُرسل أي صورة إلى أي مكان</p>
+    <div class="row">
+      <button class="btn btn-gold" id="b-start">ابدئي بالكاميرا</button>
+      <button class="btn btn-line" id="b-start-photo">جرّبي على صورة من جهازك</button>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <p class="small" id="st">نجهّز المرآة في الخلفية</p>
+  </div>
+</div>
+
+<div id="sheet"><div class="card">
+  <img id="shot-img" alt="صورتك مع القطعة">
+  <div class="row"><button class="btn btn-gold" id="b-share">أرسليها</button><button class="btn btn-line" id="b-close">رجوع</button></div>
+</div></div>
+<div id="err"><span id="err-t"></span></div>
+
+<script src="pieces.js"></script>
+<script type="module" src="engine.js"></script>
+</body>
+</html>
