@@ -6,7 +6,7 @@ const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args
 const p = await b.newPage({ viewport: { width: 1200, height: 1000 }, deviceScaleFactor: 1 });
 p.on('pageerror', (e) => console.log('pageerror:', e.message));
 p.on('console', (m) => { if (m.type() === 'error') console.log('console:', m.text().slice(0, 200)); });
-await p.goto('http://localhost:8765/studio.html');
+await p.goto((process.env.BASE || 'http://localhost:8765') + '/studio.html');
 await p.setInputFiles('#file', photo); await p.waitForTimeout(2500);
 console.log('guess:', await p.evaluate(() => document.querySelector('#guess').textContent), '| edge note hidden:', await p.evaluate(() => document.querySelector('#edge-note').classList.contains('hidden')));
 const png = async (sel, name) => { const d = await p.evaluate((s) => document.querySelector(s).toDataURL('image/png'), sel); fs.writeFileSync(name, Buffer.from(d.split(',')[1], 'base64')); };
