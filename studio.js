@@ -103,7 +103,7 @@ function cropTo(im, b, pad = 6) {
 function process(first) {
   const t0 = performance.now();
   cut = cutout(srcData, +$('#tol').value);
-  const b = bbox(cut); if (!b) { $('#guess').textContent = 'لم نجد القطعة جرّبوا تقليل دقة القص'; return; }
+  const b = bbox(cut); if (!b) { $('#guess').textContent = 'لم نجد القطعة جربوا تقليل دقة القص'; return; }
   const pair = findPair(cut, b);
   parts = pair ? pair.map((x) => cropTo(cut, x)) : [cropTo(cut, b)];
   if (first) { const g = guess(cut, b, pair, state.file || ''); setType(g.type); $('#guess').textContent = g.why; }
@@ -132,7 +132,7 @@ async function record() {
 }
 async function shelf() {
   const list = (await all()).sort((a, b) => b.at - a.at);
-  $('#items').innerHTML = list.length ? list.map((p) => `<div class="it"><img src="${p.thumb}" alt=""><b>${p.name}</b><a href="try.html?custom=${p.id}">جرّبوها</a> · <a href="#" data-del="${p.id}">حذف</a></div>`).join('') : '<p class="faint">لا توجد قطع بعد</p>';
+  $('#items').innerHTML = list.length ? list.map((p) => `<div class="it"><img src="${p.thumb}" alt=""><b>${p.name}</b><a href="try.html?custom=${p.id}">جربوها</a> · <a href="#" data-del="${p.id}">حذف</a></div>`).join('') : '<p class="faint">لا توجد قطع بعد</p>';
 }
 async function take(files) {
   const list = [...files].filter((f) => f.type.startsWith('image/')); if (!list.length) return;
@@ -152,7 +152,7 @@ drop.addEventListener('drop', (e) => take(e.dataTransfer.files));
 $('#tol').addEventListener('input', () => srcData && process(false));
 $('#types').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setType(b.dataset.t); });
 $('#modes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.mode = b.dataset.m; document.querySelectorAll('#modes button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
-$('#b-save').addEventListener('click', async () => { if (parts) { await record(); $('#b-save').textContent = 'حُفظت في الرف'; setTimeout(() => ($('#b-save').textContent = 'احفظوها في الرف'), 1600); } });
+$('#b-save').addEventListener('click', async () => { if (parts) { await record(); $('#b-save').textContent = 'حفظت في الرف'; setTimeout(() => ($('#b-save').textContent = 'احفظوها في الرف'), 1600); } });
 $('#b-try').addEventListener('click', async () => { if (!parts) return; const r = await record(); location.href = 'try.html?custom=' + r.id; });
 $('#items').addEventListener('click', async (e) => { const a = e.target.closest('[data-del]'); if (a) { e.preventDefault(); await del(a.dataset.del); shelf(); } });
 shelf(); setType('earrings');
