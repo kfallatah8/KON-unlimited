@@ -11,7 +11,11 @@
     heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', area: '<path d="M4 4h16v16H4z"/><path d="M4 9h3M4 14h3M10 20v-3M15 20v-3"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', road: '<path d="M7 21L9 3M17 21L15 3M12 5v3M12 11v3M12 17v3"/>', block: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
     cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>', city: '<path d="M3 20h18M5 20V9l5-3v14M10 20V5l5 2v13M15 20v-8l4 2v6"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/>', pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/>',
+    air: '<path d="M3 14l7-2 4-7 2 .5-2 6.5 5-1.5 1 1.5-6 3-3 5h-2l1-4-7 1z"/>', rail: '<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M9 13h.1M15 13h.1"/>',
+    sea: '<path d="M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2-1.5 4.5-1.5S19 15 21 15M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2-1.5 4.5-1.5S19 19 21 19M12 11V3l5 4-5 1"/>', tower: '<path d="M12 2l2 8v12h-4V10z"/><path d="M8 22h8"/>',
+    mall: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>', sport: '<ellipse cx="12" cy="12" rx="9" ry="6"/><path d="M12 6v12M3 12h18"/>', uni: '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
+    health: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>', heritage: '<path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/>', pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   };
   const R = { list: [], sort: 'num' };
   const plan = () => A.data.plan;
@@ -70,6 +74,7 @@
           <div class="xr-ph"><b>${esc(pl.name)}</b><span>${esc(pl.tag || '')}</span></div>
           <div class="xr-kpi"><div><b>${N(all.length)}</b><span>قطعة</span></div><div><b>${N(avAll.length)}</b><span>متاحة الآن</span></div><div><b>${N(fmt(pl.plotsArea))}</b><span>م² مساحة القطع</span></div><div><b>${N(A.data.services.features.filter(x => ['mosque', 'school', 'park'].includes(x.properties.type)).length)}</b><span>مسجد ومدارس وحدائق</span></div></div>
         </section>
+        ${lmSection(pl)}
         <div class="x-t">شوف المخطط قبل ما ينبني</div>
         <div class="x-tours"><button type="button" class="pk-c img" data-x="scene" style="--im:url(ui/c-scene.webp)"><em>3D</em><span><b>الحي كما سيكون</b><small>${pl.approx ? 'كل القطع والشوارع والخدمات على الأرض الحقيقية' : 'كل القطع والشوارع والمسجد والمدارس بمواقعها الحقيقية'}</small></span></button></div>
         <p class="note">${esc(pl.note || 'حدود القطع وأرقامها ومساحاتها وحالتها من بيانات المخطط المنشورة. الأبعاد تقريبية والشوارع مقاسة من الرسم')} · ${esc(pl.statusNote || '')}</p>
@@ -114,6 +119,7 @@
         ${p.fronts.map(f => `<div><span>${f.dir}</span><b>${f.outer ? 'طريق خارجي' : f.w ? `شارع ${N(f.w)} م` : 'شارع داخلي'}</b><small>طول الضلع ${N(f.len)} م</small></div>`).join('')}
         ${(p.opens || []).map(o => `<div><span>تجاور</span><b>${TOUCH[o]}</b><small>${plan().approx ? 'من الكروكي' : 'من بيانات المخطط'}</small></div>`).join('')}
       </div><p class="note">${plan().approx ? 'الاتجاه وأطوال الأضلاع من الرسم على صورة القمر الصناعي وهي تقريبية. عرض الشارع ٢٠ م من الكروكي وبقية الشوارع عرضها غير مذكور فيه. ' : 'الاتجاه محسوب من الرسم. عرض الشارع هو المسافة بين حد القطعة وحد القطعة المقابلة. '}${p.fronts.some(f => f.outer) ? 'الطريق الخارجي خارج حدود المخطط وعرضه غير مذكور في البيانات.' : ''}</p></details>
+      ${(p.landmarks || []).length ? `<details class="x-acc"><summary>المعالم الرئيسية</summary><div class="grid2">${p.landmarks.map(l => row(esc(l.n), `${N(l.km)} كم · ${N(l.min)} د بالسيارة`)).join('')}</div><p class="note">${esc(plan().lmNote || '')}</p></details>` : ''}
       <details class="x-acc"><summary>القرب من الخدمات</summary><div class="grid2">
         ${near(p).map(x => row(x[0], `${N(x[1])} م · ${N(walkMin(x[1]))} د مشي`)).join('')}</div>
         <p class="note">مسافة مستقيمة من وسط القطعة إلى أقرب حد للخدمة داخل المخطط. وقت المشي تقديري.</p></details>
@@ -169,6 +175,7 @@
         else if (k === 'big') f.minArea = f.minArea >= 1900 ? 0 : 1990;
         else if (k === 'sort-area') { R.sort = R.sort === 'area' ? 'num' : 'area'; home(); return; }
         applyFilters(); if (A.visible && A.visible.length && A.visible.length < A.plots.length) fitTo(A.visible); return; }
+      if ((x = t.closest('[data-lm]'))) { e.stopPropagation(); showLm(+x.dataset.lm); return; }
       if (t.closest('#xrPrev')) { stepTo(-1); return; } if (t.closest('#xrNext')) { stepTo(1); return; }
     }, true);
     // plot numbers typed in the search box open the plot
@@ -191,6 +198,42 @@
     if (map.getLayer('plots')) go(); else map.once('idle', go);
   }
 
+
+  /* ================= main landmarks around the plan: list, pins on the map, tap to see the way ================= */
+  function lmSection(pl) {
+    const L = pl.landmarks || [], NB = pl.nearby || []; if (!L.length) return '';
+    return `<section class="xr-lm"><div class="x-t">المعالم الرئيسية حول المخطط</div>
+      <div class="xr-lml">${L.slice(0, 8).map((l, i) => `<button type="button" class="xr-lmi" data-lm="${i}" aria-label="${esc(l.n)} على بعد ${l.km} كيلو">
+        <span class="xr-lmic">${sv(IC[l.k] || IC.pin, 19)}</span><span class="xr-lmt"><b>${esc(l.n)}</b><small>${esc(l.why)}</small></span>
+        <span class="xr-lmd"><b>${N(l.km)} كم</b><small>${N(l.min)} د بالسيارة</small></span></button>`).join('')}</div>
+      ${NB.length ? `<div class="x-t">أماكن يومية قريبة</div><div class="xr-nb">${NB.map(x => `<span><b>${esc(x.n)}</b><small>${esc(x.c)} · ${N(fmt(x.m))} م</small></span>`).join('')}</div>` : ''}
+      <p class="note">${esc(pl.lmNote || '')}</p></section>`;
+  }
+  function lmLayers() {
+    const map = A.map, L = plan().landmarks || []; if (!map || !L.length) return;
+    const go = () => {
+      if (map.getSource('xr-lm')) return;
+      map.addSource('xr-lm', { type: 'geojson', data: { type: 'FeatureCollection', features: L.map((l, i) => ({ type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [l.lon, l.lat] }, properties: { n: l.n, t: l.n + '  ' + l.km + ' كم' } })).concat([{ type: 'Feature', id: 999, geometry: { type: 'Point', coordinates: plan().center }, properties: { n: plan().name, t: plan().name, me: 1 } }]) } });
+      map.addSource('xr-lm-way', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({ id: 'xr-lm-way-c', type: 'line', source: 'xr-lm-way', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#04262a', 'line-width': 7, 'line-opacity': 0.75 } });
+      map.addLayer({ id: 'xr-lm-way', type: 'line', source: 'xr-lm-way', paint: { 'line-color': '#dcc694', 'line-width': 3.5, 'line-dasharray': [2, 1.4], 'line-opacity': 0.95 } });
+      map.addLayer({ id: 'xr-lm-dot', type: 'circle', source: 'xr-lm', paint: { 'circle-radius': ['case', ['has', 'me'], 9, 6], 'circle-color': ['case', ['has', 'me'], '#7fe0d2', '#dcc694'], 'circle-stroke-color': '#04262a', 'circle-stroke-width': 2 } });
+      map.addLayer({ id: 'xr-lm-lbl', type: 'symbol', source: 'xr-lm', maxzoom: 15.5, layout: { 'text-field': ['get', 't'], 'text-font': ['Noto Sans Bold'], 'text-size': 12.5, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#f2ecdd', 'text-halo-color': '#04262a', 'text-halo-width': 1.6 } });
+      map.on('click', 'xr-lm-dot', e => { const f = e.features[0]; if (f && f.id !== 999) showLm(f.id); });
+    };
+    try { go(); } catch (e) { map.once('idle', () => { try { go(); } catch (_) { } }); }
+  }
+  function showLm(i) {
+    const l = (plan().landmarks || [])[i], map = A.map; if (!l || !map) return;
+    const c = plan().center, src = map.getSource('xr-lm-way');
+    if (src) src.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: [c, [l.lon, l.lat]] }, properties: {} }] });
+    if (typeof setSheet === 'function' && M()) setSheet('peek');
+    A.userMoved = true; if (typeof stopSpin === "function") stopSpin(); map.stop();
+    setTimeout(() => map.fitBounds([[Math.min(c[0], l.lon), Math.min(c[1], l.lat)], [Math.max(c[0], l.lon), Math.max(c[1], l.lat)]], { padding: padding(), pitch: 0, bearing: 0, duration: 1400, maxZoom: 15 }), 80);
+    toast(`${l.n} · ${l.km} كم بخط مستقيم · قرابة ${l.min} دقيقة بالسيارة`);
+    track('landmark', { n: l.n });
+  }
+
   function start() {
     if (start.done) return; start.done = true;
     document.body.classList.add('xr');
@@ -199,7 +242,7 @@
     if (A.map && A.map.getSource('plots')) A.map.getSource('plots').setData(A.data.fc);
     window.renderExplore = home; window.renderDetail = detail; window.leadForm = lead;
     if (A.sort === 'best') A.sort = 'num';
-    clicks(); mapTweaks();
+    clicks(); mapTweaks(); lmLayers();
     R.list = sorted().map(p => p.id); if (A.tab === 'explore') { if (A.selected) detail(A.byId[A.selected]); else home(); }
   }
   let early = false;
