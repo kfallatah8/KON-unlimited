@@ -146,7 +146,11 @@ function initMap() {
     ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.on(ev, () => stopSpin()));
     applyFilters(); refreshColors();
     setTimeout(() => $('#loader').classList.add('done'), 300);
-    Eye.init(); if (window.Real) Real.init(); if (window.UI) UI.init(); route(true);
+    // the map can be ready before the later deferred scripts (eye, real, ui) have run: wait for them, then start each on its own
+    const has = () => typeof Eye !== 'undefined' && typeof UI !== 'undefined';
+    const boot = () => { for (const [k, f] of [['eye', () => Eye.init()], ['real', () => window.Real && Real.init()], ['ui', () => UI.init()], ['route', () => route(true)]]) { try { f(); } catch (e) { console.error('atlas init ' + k, e); } } };
+    const wait = n => has() || n > 600 ? boot() : setTimeout(() => wait(n + 1), 25);
+    wait(0);
   };
   map.on('style.load', setup); map.on('load', setup); if (map.isStyleLoaded()) setup();
   map.on('error', e => { const m = e && e.error && String(e.error.message || e.error); if (m && !/glyph|font|Failed to fetch|AJAXError|tile/i.test(m)) console.error('map:', m); });
