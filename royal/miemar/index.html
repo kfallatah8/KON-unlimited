@@ -1,0 +1,207 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#03191c"><title>مِعمار كُن · نظام تشغيل المكاتب الهندسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f2ecdd;--ink2:#f2ecdd;--acc:#c6a769;--paper:#03191c;--text:#f2ecdd;--mute:#b9c6bc;--line:rgba(242,236,221,0.14);--mono:'IBM Plex Mono','IBM Plex Sans Arabic',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#03191c;color:#f2ecdd;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16px;line-height:1.8;background-image:linear-gradient(rgba(1,12,14,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(1,12,14,0.035) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.cover{background:#052328;color:#f2ecdd;padding:70px 0 54px;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(242,236,221,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(242,236,221,0.025) 1px,transparent 1px);background-size:26px 26px}
+.cover .wrap{position:relative;z-index:1}
+.eb{color:#c6a769;font-size:15px;font-weight:600;letter-spacing:.02em}
+h1{font-family:Amiri,serif;font-size:54px;margin:8px 0 10px;line-height:1.2}
+.cover p{opacity:.85;max-width:680px;font-size:18px;margin:0}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;text-decoration:none;font-size:15px;border:1px solid rgba(242,236,221,0.21);color:#f2ecdd}
+.btn.acc{background:#c3a465;border-color:#c6a769;color:#07211f}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,#03191c 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(242,236,221,0.14)}
+nav.toc .wrap{display:flex;gap:16px;overflow-x:auto;padding:10px 22px;font-size:15px;white-space:nowrap}
+nav.toc a{color:#b9c6bc;text-decoration:none}
+section{padding:54px 0 10px}
+h2{font-family:Amiri,serif;font-size:34px;color:#f2ecdd;margin:0 0 6px;line-height:1.35}
+h2 small{font-family:var(--mono);font-size:15px;color:#c6a769;display:block}
+.sub{color:#b9c6bc;margin:0 0 22px;max-width:760px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#052226;border:1px solid rgba(242,236,221,0.14);border-radius:3px;padding:16px 18px;min-width:0}
+.card b{color:#f2ecdd}
+.card h3{margin:0 0 6px;font-size:17px;color:#f2ecdd}
+.card p{margin:0;color:#b9c6bc;font-size:15px}
+.big{font-family:var(--mono);font-size:30px;color:#f2ecdd;font-weight:600;line-height:1.2}
+.tag{display:inline-block;font-size:15px;padding:1px 9px;border-radius:3px;background:#03171a;color:#b9c6bc;margin:2px 0}
+.tag.g{background:#03171a;color:#74baad}.tag.a{background:#03171a;color:#c6a769}.tag.r{background:#03181b;color:#c6a769}
+table{width:100%;border-collapse:collapse;background:#052226;border-radius:3px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid rgba(242,236,221,0.14);text-align:right;vertical-align:top}
+th{background:#052328;color:#f2ecdd;font-weight:600;font-size:15px}
+.tw{overflow-x:auto;border:1px solid rgba(242,236,221,0.14);border-radius:3px}
+.hl{background:#052328;color:#f2ecdd;border-radius:3px;padding:26px;position:relative;overflow:hidden}
+.hl b{color:#c6a769;font-family:Amiri,serif;font-size:26px;display:block}
+.hl p{margin:6px 0 0;opacity:.85}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ol.steps li{counter-increment:s;background:#052226;border:1px solid rgba(242,236,221,0.14);border-radius:3px;padding:12px 16px 12px 16px;display:flex;gap:12px}
+ol.steps li:before{content:counter(s);font-family:var(--mono);color:#c6a769;font-weight:600;min-width:18px}
+.price{border:1px solid rgba(242,236,221,0.14);background:#052226;border-radius:3px;padding:20px}
+.price.on{border:2px solid #c6a769}
+.price .big{font-size:28px}
+.note{font-size:15px;color:#b9c6bc}
+footer{padding:40px 0;color:#b9c6bc;font-size:15px}
+@media(max-width:820px){h1{font-size:38px}.g2,.g3,.g4{grid-template-columns:1fr}.cover{padding:44px 0 36px}h2{font-size:27px}}
+@media print{nav.toc{display:none}.cover{padding:30px 0}section{break-inside:avoid}}
+</style><style id="kx-css">:root{--kx-acc:#c3a465}
+:root{--kx-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,#c3a465 38%,transparent)}
+:focus-visible{outline:2px solid #c6a769;outline-offset:2px;border-radius:8px}
+.kx-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;transform-origin:100% 50%;transform:scaleX(0);background:linear-gradient(90deg,#c3a465,color-mix(in srgb,#c3a465 60%,#052226));pointer-events:none}
+[dir=ltr] .kx-prog{transform-origin:0 50%}
+.kx-bphero{position:relative;overflow:hidden}
+.kx-bp3d{height:250px;margin:-18px 0 4px;opacity:0;transition:opacity 1.1s ease;position:relative;z-index:1}
+.kx-bp3d.k3d-on{opacity:1}
+.kx-bp3d canvas{cursor:grab}.kx-bp3d.k3d-grab canvas{cursor:grabbing}
+@media(min-width:960px){
+.kx-bp3d{position:absolute;inset-block:0;inset-inline-end:max(2vw,calc((100vw - 1180px)/2 - 40px));width:min(40vw,480px);height:auto;margin:0}
+.kx-bphero>*:not(.kx-bp3d){position:relative;z-index:2}
+.kx-bphero h1,.kx-bphero p{max-width:min(640px,54vw)}
+}
+.kx-rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--kx-ease),transform .8s var(--kx-ease);transition-delay:calc(var(--i,0)*55ms)}
+.kx-rv.kx-vis{opacity:1;transform:none}
+.kx-load .kx-bphero h1,.kx-load .kx-bphero p,.kx-load .kx-bphero .cta,.kx-load .kx-bphero .btns{animation:kx-rise .9s var(--kx-ease) both}
+.kx-load .kx-bphero p{animation-delay:.12s}.kx-load .kx-bphero .cta,.kx-load .kx-bphero .btns{animation-delay:.24s}
+@keyframes kx-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+a.btn,button.btn,.btn{transition:transform .16s var(--kx-ease),filter .2s,box-shadow .25s,background .2s,border-color .2s}
+a.btn:active,button.btn:active{transform:scale(.965)}
+@media(hover:hover){.card,.c,.mod{transition:transform .35s var(--kx-ease),box-shadow .35s var(--kx-ease),border-color .3s}.card:hover,.c:hover,.mod:hover{transform:translateY(-3px);box-shadow:0 22px 44px -24px rgba(1,10,12,0.3)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.kx-rv{opacity:1;transform:none}}
+@media print{.kx-prog,.kx-bp3d{display:none!important}.kx-rv{opacity:1!important;transform:none!important}}</style><meta name="kon-royal" content="v1"><style id="kon-royal">/* KON royal landing layer (2027-01-01): type, ground and rhythm from the live kon-unlimited.com look.
+   Colours are already mapped by royalize.py; this file sets fonts, the room and readable sizes. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+:root{color-scheme:dark}
+html{background:#03191c;-webkit-text-size-adjust:100%;scrollbar-color:rgba(198,167,105,.35) transparent}
+html body{background-color:#03191c;background-image:radial-gradient(82rem 56rem at 86% -18%,rgba(14,122,112,.26),transparent 64%),radial-gradient(60rem 50rem at -14% 38%,rgba(8,78,76,.28),transparent 62%),radial-gradient(50rem 40rem at 50% 118%,rgba(198,167,105,.06),transparent 60%);background-attachment:fixed;color:#f2ecdd;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html body,html body :is(p,li,dd,dt,td,th,a,span,div,label,input,select,textarea,button,small,strong,em,b,blockquote,figcaption,summary):not([class*="icon"]):not(code):not(pre):not(kbd){font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif}
+html body :is(h1,h2){font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;text-wrap:balance}
+html body :is(h3,h4,h5){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.6!important}
+html body :is(p,li,dd,blockquote){line-height:1.9}
+html body :is(p,li,dd,td,th,blockquote,summary){font-size:max(1em,16px)}
+html body :is(small,figcaption){font-size:max(.9em,14.5px)}
+html body hr{border:0;border-top:1px solid rgba(242,236,221,.14)}
+html body :is(a,button,input,select,textarea):focus-visible{outline:2px solid #c6a769;outline-offset:2px}
+html body :where(a){color:#e6d09c}
+::selection{background:rgba(198,167,105,.85);color:#03191c}
+@media (max-width:640px){html body{font-size:max(1em,17px)}html body :is(p,li,dd,td,th,blockquote,summary){font-size:max(1em,17px)}}
+</style></head><body>
+<div class="cover"><div class="wrap"><div class="eb">KON · نظام قطاع · مسودة للقرار · 20 ديسمبر 2026</div><h1>مِعمار كُن</h1><p>نظام تشغيل كامل للمكاتب الهندسية والاستشارية في المملكة · يربط موقع المكتب بعملائه ومكتب التصميم والموقع والبلدية والمحاسبة في نظام واحد · كل ساعة هندسية تتحول إلى نقد · وكل مالك يرى ما يفعله المكتب لأجله</p>
+<div class="links"><a class="btn acc" href="https://kon-miemar.vercel.app/app/?t=nasaq">نظام المكتب (عرض حي)</a><a class="btn" href="https://kon-miemar.vercel.app/site/?t=nasaq">موقع المكتب للعملاء</a><a class="btn" href="https://kon-miemar.vercel.app/app/?t=rakeeza">مكتب ثان بنفس النظام</a><a class="btn" href="https://kon-miemar.vercel.app/site/?t=rakeeza">موقعه</a></div></div></div>
+<nav class="toc"><div class="wrap"><a href="#res">النتيجة</a><a href="#how">كيف تعمل المكاتب</a><a href="#leaks">أين يتسرب المال</a><a href="#rules">الأنظمة</a><a href="#sys">النظام</a><a href="#site">موقع العميل</a><a href="#gaps">سد الثغرات</a><a href="#contract">عقد النتيجة</a><a href="#plugs">كُن تشبك</a><a href="#price">التسعير</a><a href="#road">الطريق للإنتاج</a><a href="#try">جرّبه في 3 دقائق</a><a href="#src">المصادر</a></div></nav>
+
+<section id="res"><div class="wrap"><h2><small>01</small>النتيجة التي يدفع لها صاحب المكتب</h2><p class="sub">صاحب المكتب لا يشتري برنامجًا · يشتري نقدًا يدخل في وقته وعملاء يعودون ويوصون · لذلك المؤشر الرئيسي في النظام هو النقد المحصّل من العمل المنجز ومعه ثقة المالك</p>
+<div class="grid g3"><div class="hl"><b>نقد أسرع</b><p>كل دفعة مربوطة بحدث هندسي · اعتماد مرحلة تصميم أو فحص مرحلة إشراف · فلا تبقى مرحلة منجزة بلا فاتورة</p></div><div class="hl"><b>رد خلال ساعة</b><p>الطلبات تأتي من حاسبات الموقع ومعها المساحة والميزانية · فيبدأ الرد بمعلومة ويكسب المكتب العميل قبل غيره</p></div><div class="hl"><b>مالك يرى العمل</b><p>لا صب قبل فحص وتقرير مصور خلال 24 ساعة في بوابة المالك · وهذا ما يجلب التجديد والتوصية</p></div></div></div></section>
+
+<section id="how"><div class="wrap"><h2><small>02</small>كيف تعمل المكاتب الهندسية فعلًا</h2><p class="sub">من البحث ومن 777 مكتبًا سحبها فريق العملاء من الخرائط · المكاتب ليست نوعًا واحدًا · لذلك كل ما يخص المكتب في ملف إعدادات</p>
+<div class="grid g4"><div class="card"><h3>خطوط العمل</h3><p>تصميم معماري وإنشائي وكهروميكانيكي · إشراف على التنفيذ · رخص بلدي · قرار مساحي وفرز وحدات وتحديث صكوك · فحص مبان قائمة · مخططات السلامة والدفاع المدني · استشاري مشاريع وافي</p></div><div class="card"><h3>الأدوار</h3><p>الشريك المدير · مدير المشاريع · المصممون · مهندسو الإشراف في المواقع · المالية والاستقبال · لكل دور يوم مختلف تمامًا</p></div><div class="card"><h3>دورة المشروع</h3><p>طلب ← لقاء ← عرض ← عقد ← تصميم بجولات تعديل ← رفع على بلدي ← ملاحظات البلدية ← رخصة ← إشراف بمراحل ← تسليم وشهادة إتمام البناء</p></div><div class="card"><h3>إشارات السوق</h3><p>قرابة 40% من المكاتب المزدحمة (60 تقييمًا فأكثر) بلا موقع أو بروابط تواصل فقط · كثير منها بعدة فروع تحت اسم واحد · ونسبة كبيرة مساحية أو سلامة</p></div></div></div></section>
+
+<section id="leaks"><div class="wrap"><h2><small>03</small>أين يتسرب المال والثقة</h2><p class="sub">هذه هي الثغرات التي يفحصها النظام آليًا كل صباح على بيانات المكتب نفسه</p>
+<div class="tw"><table><tr><th>الثغرة</th><th>ماذا يحدث اليوم</th><th>ماذا يفعل النظام</th></tr>
+<tr><td><b>عمل منجز بلا فاتورة</b></td><td>المرحلة تنتهي في الموقع أو على طاولة المصمم ولا يعلم المحاسب</td><td>الدفعة تفتح تلقائيًا عند الحدث وتبقى ثغرة حتى تصدر</td></tr>
+<tr><td><b>فواتير متأخرة</b></td><td>إحراج من المطالبة فتتأخر أسابيع</td><td>تذكير مهذب جاهز يربط الدفعة بالعمل المستمر</td></tr>
+<tr><td><b>تعديلات بلا حد</b></td><td>جولة خامسة وسادسة مجانًا تأكل الهامش</td><td>عداد تعديلات · بعد المشمول أمر تغيير بلمسة يضاف لدفعات المشروع</td></tr>
+<tr><td><b>ساعات فوق الميزانية</b></td><td>المكتب يعرف بعد انتهاء المشروع أنه خسر</td><td>تنبيه عند 90% من الساعات قبل فوات الأوان</td></tr>
+<tr><td><b>ملاحظات البلدية</b></td><td>تنتظر أيامًا والرخصة متوقفة ودفعتها معها</td><td>رد رسمي جاهز يربط كل ملاحظة باللوحة المعدلة · وقائمة ملاحظات متكررة قبل الرفع</td></tr>
+<tr><td><b>صب بلا فحص</b></td><td>المقاول يتصل والمهندس مشغول فيصب</td><td>طلب الفحص يصل للمهندس بقائمة فحص لكل مرحلة وصور</td></tr>
+<tr><td><b>مالك لا يرى شيئًا</b></td><td>تقرير الزيارة في جوال المهندس فقط</td><td>تقرير مصور للمالك خلال 24 ساعة في بوابته</td></tr>
+<tr><td><b>طلبات بلا رد</b></td><td>العميل يتصل بثلاثة مكاتب ويختار من رد أولًا</td><td>تنبيه بعد ساعة ورد أول مكتوب من بيانات حاسبته</td></tr>
+<tr><td><b>عروض صامتة</b></td><td>أغلب العروض تضيع بالصمت لا بالرفض</td><td>متابعة بقيمة جديدة بعد 72 ساعة</td></tr>
+<tr><td><b>اعتمادات العميل المتأخرة</b></td><td>الجدول يزحف ويحسب على المكتب</td><td>تذكير من البوابة وتوثيق أن مدة الانتظار لا تحسب على المكتب</td></tr>
+<tr><td><b>اعتماد المهندس المهني</b></td><td>ينتهي دون انتباه</td><td>تنبيه قبل 60 يومًا لأن العمل دون اعتماد مخالفة</td></tr>
+<tr><td><b>نسبة التوطين</b></td><td>تكتشف عند التفتيش</td><td>عداد مستمر مقابل 30%</td></tr>
+<tr><td><b>رخصة تقترب من الانتهاء</b></td><td>البناء لم يكتمل والرخصة تنتهي</td><td>تنبيه للمالك قبل 90 يومًا مع عرض التجديد</td></tr>
+<tr><td><b>شهادة إتمام البناء</b></td><td>الملف يجهز في آخر لحظة فيتأخر التسليم</td><td>يبدأ الملف عند العزل من صور كل الزيارات</td></tr>
+<tr><td><b>عمل بلا عقد موقع</b></td><td>لا نطاق ولا جدول دفعات يمكن المطالبة به</td><td>ثغرة عاجلة حتى يوقع العقد</td></tr></table></div></div></section>
+
+<section id="rules"><div class="wrap"><h2><small>04</small>الأنظمة التي بني عليها</h2><p class="sub">موثق = وجدنا مصدرًا رسميًا أو صحفيًا موثوقًا · يُتحقق منه = يحتاج تأكيدًا من المنصة أو محامٍ قبل أي عرض رسمي</p>
+<div class="grid g2">
+<div class="card"><span class="tag g">موثق</span><h3>نظام مزاولة المهن الهندسية</h3><p>المرسوم م/36 لعام 1438هـ · لا مزاولة دون اعتماد مهني من الهيئة السعودية للمهندسين · ترخيص المكاتب من الوزارة · والهيئة نفذت جولات بإنذارات وغرامات على أكثر من 270 منشأة في شهر</p></div>
+<div class="card"><span class="tag g">موثق</span><h3>تأهيل المكاتب في بلدي أعمال</h3><p>الدليل الإجرائي لتأهيل المكاتب والشركات الاستشارية الهندسية 1446هـ · المنشأة غير المؤهلة توقف عن تقديم خدمات جديدة عبر المنصة بعد الفترة التصحيحية (نهاية ديسمبر 2025 حسب الإعلان · نتحقق من أي تمديد) · وشهادة التصنيف شرط لإصدار الرخص</p></div>
+<div class="card"><span class="tag g">موثق</span><h3>توطين المهن الهندسية 30%</h3><p>بدأ 30 يونيو 2026 على 46 مهنة هندسية للمنشآت التي لديها 5 عاملين أو أكثر فيها مع اشتراط الاعتماد المهني · وقبله 30% للمهن الفنية الهندسية منذ يوليو 2025 بحد أدنى للأجر 5,000 ريال</p></div>
+<div class="card"><span class="tag g">موثق</span><h3>رخصة البناء عبر بلدي</h3><p>المالك يختار مكتبًا مصممًا ومكتبًا مشرفًا ومقاولًا مصنفين · المكتب يرفع المخططات ويرد على الملاحظات · سريان الرخصة والقرار المساحي 3 سنوات</p></div>
+<div class="card"><span class="tag g">موثق</span><h3>التأمين على العيوب الخفية</h3><p>إلزامي على مراحل ومنها المباني السكنية منذ يوليو 2021 · يغطي 10 سنوات بعد الإشغال · والمسؤولية مشتركة بين المقاول والمصمم المشرف · لذلك الإشراف الموثق يحمي المكتب نفسه</p></div>
+<div class="card"><span class="tag g">موثق</span><h3>مشاريع البيع على الخارطة</h3><p>لا إشراف إلا لاستشاري حاصل على شهادة التأهيل وحسب درجة تصنيفه · والاستشاري يعتمد الكميات والأوزان التي تصرف بها الدفعات من حساب الضمان</p></div>
+<div class="card"><span class="tag a">يُتحقق منه</span><h3>شهادة إتمام البناء</h3><p>تصدر عبر بلدي بعد المطابقة للرخصة · المصادر المتاحة مدونات تقول بمطابقة شبه تامة وملف موقع من مكتب مرخص · نتحقق من النص الرسمي</p></div>
+<div class="card"><span class="tag a">يُتحقق منه</span><h3>مراحل الزيارات الإلزامية</h3><p>لم نجد نصًا رسميًا بعدد زيارات الإشراف ومراحلها · النظام يأتي بسبع نقاط توقف مهنية قابلة للتعديل حسب اشتراطات كل أمانة</p></div>
+<div class="card"><span class="tag g">موثق</span><h3>الفوترة الإلكترونية وحماية البيانات</h3><p>رمز QR للفاتورة المبسطة الآن والربط بمنصة فاتورة عبر مزود معتمد · بيانات العملاء ومخططات بيوتهم بيانات خاصة تستضاف داخل المملكة والإبلاغ عن أي تسرب خلال 72 ساعة</p></div>
+<div class="card"><span class="tag a">يُتحقق منه</span><h3>الأسعار المرجعية</h3><p>تكلفة البناء في الحاسبات متوسطات من مقاولين في جدة (1,400 إلى 3,200 للمتر حسب التشطيب) · أتعاب المكاتب لم نجد لها جدولًا رسميًا · كل مكتب يضع أسعاره في الإعدادات</p></div></div></div></section>
+
+<section id="sys"><div class="wrap"><h2><small>05</small>النظام · ما في العرض الحي الآن</h2><p class="sub">محرك واحد ومكاتب كثيرة · المكتب الثاني في العرض (ركيزة · الرياض) يعمل بنفس الكود بإعدادات مختلفة</p>
+<div class="grid g3">
+<div class="card"><h3>بيت لكل دور</h3><p>الشريك يرى صحة المكتب والمال المعلق والنقد القادم · مدير المشاريع يرى ما يوقف مشاريعه · المصمم طاولته وساعاته وعداد تعديلاته · مهندس الإشراف زيارته القادمة والطريق وقائمة الفحص · الاستقبال الطلبات الجديدة والفواتير الجاهزة</p></div>
+<div class="card"><h3>المشاريع</h3><p>مراحل التصميم والتعديلات والساعات مقابل الميزانية والدفعات المربوطة بالمراحل والمخططات المرسلة للاعتماد وسجل كامل وبوابة للعميل</p></div>
+<div class="card"><h3>الإشراف الميداني</h3><p>سبع نقاط توقف من الحفر حتى التسليم · قائمة فحص لكل مرحلة · تصوير من الجوال · اعتماد أو رفض · تقرير للمالك · فتح دفعة الإشراف تلقائيًا</p></div>
+<div class="card"><h3>الرخص والبلدية</h3><p>كل رخصة من المستندات حتى الإصدار · جولات الملاحظات ورد رسمي جاهز · قائمة الملاحظات المتكررة قبل الرفع · تنبيه انتهاء الرخصة</p></div>
+<div class="card"><h3>العملاء والعروض</h3><p>لوحة مراحل من الطلب حتى العقد · مصدر كل عميل · بناء عرض سعر بالمخرجات والدفعات والمستثنيات · سبب الخسارة · استخراج طلب من رسالة واتساب</p></div>
+<div class="card"><h3>الفواتير والتحصيل</h3><p>فاتورة ضريبية مبسطة مع QR بصيغة الهيئة · جاهز للفوترة · متأخر · محصّل · متوسط عمر الفاتورة</p></div>
+<div class="card"><h3>الفريق والامتثال</h3><p>الاعتماد المهني لكل مهندس · عداد التوطين · ساعات قابلة للفوترة · قيمة كل مهندس للمكتب للحوافز العادلة</p></div>
+<div class="card"><h3>مكتب الذكاء</h3><p>تحديث حالة للمالك · رد على البلدية · أمر تغيير · رد أول · متابعة عرض · شرح مصطلح · استخراج من رسالة · كلها مسودات تنتظر الاعتماد</p></div>
+<div class="card"><h3>المعرفة والحاسبات</h3><p>دليل لكل نوع مشروع (المدة والمستندات وأسئلة اللقاء الأول والأخطاء الشائعة) · قوائم الإشراف · حاسبات الخرسانة والحديد والتكييف والخزان وربحية المشروع</p></div>
+<div class="card"><h3>المواعيد</h3><p>تقويم واحد للحجوزات والزيارات والاستحقاقات · أوقات الحجز يحددها المكتب · تصدير لتقويم الجوال مع تنبيهات</p></div>
+<div class="card"><h3>النتائج والأهداف</h3><p>قبل وبعد لتسعة مؤشرات · سجل النتيجة لكل ريال استعاده النظام · أهداف تتحدث وحدها · تقرير شهري للطباعة</p></div>
+<div class="card"><h3>تطبيق على الجوال</h3><p>يضاف للشاشة الرئيسية بأيقونة المكتب · جولة تعريفية لكل دور · تصميم ودجت (الحقيقية تحتاج تطبيق متجر في المرحلة الثانية)</p></div></div></div></section>
+
+<section id="site"><div class="wrap"><h2><small>06</small>موقع المكتب · ليس موقعًا عاديًا</h2><p class="sub">موقع كل مكتب بهويته وأسعاره · يعمل كأداة للمالك قبل أن يتصل · وكل استخدام لأداة يصل للمكتب طلبًا مع أرقامه</p>
+<div class="grid g4">
+<div class="card"><h3>تكلفة البناء</h3><p>المسطح ومستوى التشطيب ← التكلفة ونطاقها والعظم والتشطيب وتوزيع الدفعات وأتعاب التصميم والإشراف كنسبة من التكلفة</p></div>
+<div class="card"><h3>كم أبني على أرضي</h3><p>مساحة الأرض ← الدور الأرضي والأدوار والملحق وأقصى مسطح مع رسم للأرض · النسب استرشادية يضعها المكتب لمدينته</p></div>
+<div class="card"><h3>جاهزية الرخصة</h3><p>ثمانية بنود ← نسبة الجاهزية وما ينقص · والمكتب يكمل الناقص</p></div>
+<div class="card"><h3>فحص سلامة المبنى</h3><p>خمسة أسئلة عن الشقوق والرطوبة ← أولوية عالية أو متوسطة أو منخفضة وطلب فحص</p></div>
+<div class="card"><h3>المدة المتوقعة</h3><p>نوع المشروع والمسطح ← تصميم ورخصة وتنفيذ على خط زمني</p></div>
+<div class="card"><h3>التكييف والعزل</h3><p>طن التبريد مع العزل حسب الكود ودونه والتوفير الشهري</p></div>
+<div class="card"><h3>أتعاب المكتب فورًا</h3><p>أسعار المكتب المعلنة لكل خدمة ونطاقها ومخرجاتها</p></div>
+<div class="card"><h3>حجز ذاتي وبوابة المالك</h3><p>الأوقات الفارغة فقط · الحجز يدخل تقويم المكتب ويصبح طلبًا · والبوابة تعرض المراحل والتقارير المصورة والدفعات والاعتماد بلمسة</p></div></div>
+<p class="note" style="margin-top:12px">عقد البيانات بين الموقع والنظام موثق: في العرض نفس المتصفح (localStorage kon-miemar-db:&lt;office&gt;) وفي الإنتاج /api/v1/&lt;office&gt;/leads · bookings · availability · portal/&lt;code&gt; · approvals</p></div></section>
+
+<section id="gaps"><div class="wrap"><h2><small>07</small>الفرص المخفية · دخل دون إعلانات</h2><div class="grid g4">
+<div class="card"><h3>إشراف لمن صممنا له</h3><p>رخصة سارية والمالك بلا مشرف · نحن أعرف بالمبنى</p></div><div class="card"><h3>إصلاح بعد الفحص</h3><p>مواصفات وجدول كميات وإشراف على الإصلاح</p></div><div class="card"><h3>تصميم داخلي عند التشطيب</h3><p>توقيت قرار المالك الحقيقي</p></div><div class="card"><h3>ملف إتمام البناء</h3><p>لدينا صور كل المراحل أصلًا</p></div><div class="card"><h3>استعادة من خسرناه بالسعر</h3><p>بدء بالتصميم المبدئي وحده</p></div><div class="card"><h3>جولة ثلاثية الأبعاد</h3><p>تقلل التعديلات وتبيع الوحدات</p></div><div class="card"><h3>فحص سنوي</h3><p>دخل متكرر من مبان سلمناها</p></div><div class="card"><h3>توصية بعد التسليم</h3><p>مقابل مراجعة مجانية بعد سنة</p></div></div></div></section>
+
+<section id="contract"><div class="wrap"><h2><small>08</small>عقد النتيجة (مقترح)</h2><p class="sub">أسبوعان لقياس خط الأساس من بيانات المكتب نفسه · ثم ستة مؤشرات نلتزم بتحريكها خلال 90 يومًا</p>
+<div class="tw"><table><tr><th>المؤشر</th><th>مثال خط أساس</th><th>هدف 90 يومًا</th></tr><tr><td>زمن الرد على طلب جديد</td><td>19 ساعة</td><td>ساعتان</td></tr><tr><td>أيام إعداد عرض السعر</td><td>6.5 أيام</td><td>يومان</td></tr><tr><td>نسبة التحصيل</td><td>68%</td><td>90%</td></tr><tr><td>عمل منجز بلا فاتورة أكثر من 7 أيام</td><td>موجود دائمًا</td><td>صفر</td></tr><tr><td>تقارير الإشراف خلال 24 ساعة</td><td>52%</td><td>95%</td></tr><tr><td>جولات ملاحظات البلدية لكل رخصة</td><td>3.1</td><td>1.5</td></tr></table></div>
+<p class="note">الوعد المقترح بنفس منطق وعود كُن المعتمدة: إن لم يتحرك 3 من 6 مؤشرات خلال 90 يومًا فالشهر التالي مجاني · وسجل النتيجة لا ينسب للنظام إلا ما له حدث موثق</p></div></section>
+
+<section id="plugs"><div class="wrap"><h2><small>09</small>كُن تشبك · ما يربطه هذا النظام</h2><div class="grid g3">
+<div class="card"><h3>حاضنة كُن للمواهب ← التوطين</h3><p>المكتب تحت 30% يحتاج مهندسين سعوديين معتمدين · كُن توفرهم · فيتحول تهديد التفتيش إلى خدمة نبيعها</p></div>
+<div class="card"><h3>مُجسِّم كُن ← الجولة ثلاثية الأبعاد</h3><p>من المخطط إلى جولة على الجوال · خدمة إضافية للمكتب وأداة بيع لعملائه المطورين</p></div>
+<div class="card"><h3>أطلس كُن ← قطع الأراضي</h3><p>زائر الموقع يختار قطعته من الخريطة فتعبأ حاسبة كم أبني على أرضي تلقائيًا</p></div>
+<div class="card"><h3>مرسم كُن ← تسويق المكتب</h3><p>صور مشاريع المكتب تتحول لإعلانات ومحتوى دون تصوير</p></div>
+<div class="card"><h3>المطورون وحصانة كُن</h3><p>مكاتب إشراف وافي تعرف المطورين قبل غيرها · قناة فرص لمحفظة كُن</p></div>
+<div class="card"><h3>المنافسات الحكومية</h3><p>ربط فئة تأهيل المكتب بمنافسات اعتماد المناسبة له · دخل لا يعتمد على الأفراد</p></div></div></div></section>
+
+<section id="price"><div class="wrap"><h2><small>10</small>التسعير المقترح (ينتظر اعتمادك)</h2><p class="sub">نبيع نتيجة لا برنامجًا · تأسيس وموقع مرة واحدة ثم اشتراك شهري ثابت حسب الحجم · وتقرير النتيجة الشهري هو حجة التجديد</p>
+<div class="grid g3"><div class="price"><span class="tag">مكتب منفرد · حتى 5 أشخاص</span><div class="big">1,490 <small style="font-size:15px">ر.س/شهر</small></div><p class="note">تأسيس وموقع شخصي 9,800</p></div><div class="price on"><span class="tag a">مكتب بفريق · حتى 20</span><div class="big">3,400 <small style="font-size:15px">ر.س/شهر</small></div><p class="note">تأسيس وموقع 16,500 · الأكثر ملاءمة</p></div><div class="price"><span class="tag">فروع متعددة</span><div class="big">6,900+ <small style="font-size:15px">ر.س/شهر</small></div><p class="note">تأسيس 28,000 · فرع إضافي 1,200</p></div></div>
+<div class="grid g2" style="margin-top:12px"><div class="card"><h3>خيار شراكة النتيجة</h3><p>نصف الاشتراك + 10% من قيمة سجل النتيجة (عمل منجز فوتر · متأخرات حصلت · أوامر تغيير · بيع إضافي) لمدة 12 شهرًا · لا يوجد منع لمشاركة الأتعاب في هذا القطاع كما في المحاماة لكن نراجعه مع محامٍ</p></div><div class="card"><h3>عرض المؤسس</h3><p>أول مكتب في كل مدينة بسعر المؤسس مقابل دراسة حالة بموافقة مكتوبة · والوعود المعتمدة لكُن تسري: الشهر الثاني مجانًا إن لم تظهر نتيجة واضحة في 30 يومًا</p></div></div>
+<p class="note">للمقارنة: الأنظمة العامة لإدارة المكاتب الهندسية عالميًا تباع غالبًا بالمستخدم شهريًا دون موقع ولا حاسبات ولا امتثال سعودي · هذا تقدير عام غير مستند لعروض محلية محددة</p></div></section>
+
+<section id="road"><div class="wrap"><h2><small>11</small>الطريق للإنتاج</h2><ol class="steps">
+<li><div><b>المرحلة 1 · 6 إلى 8 أسابيع</b><br>قاعدة بيانات واستضافة داخل المملكة (المزود لم يحدد) · دخول بالأدوار · رفع الصور الحقيقي مع الموقع والوقت · موقع المكتب بنطاقه · واتساب للأعمال للإرسال المعتمد · فاتورة QR</div></li>
+<li><div><b>المرحلة 2 · 6 أسابيع</b><br>رابط المقاول لطلب الفحص · دخول المالك بنفاذ · الربط بمنصة فاتورة عبر مزود معتمد · مزامنة التقويم · تطبيق متجر للودجت والتنبيهات · نموذج ذكاء يحذف الأسماء قبل أي معالجة</div></li>
+<li><div><b>المرحلة 3</b><br>توقع ملاحظات البلدية من تاريخ المكتب قبل الرفع · أطلس كُن داخل الموقع · تقارير وافي الشهرية · حالة الرخص من بلدي إن أتاحت المنصة ذلك (غير متحقق)</div></li></ol>
+<p class="note">ما في العرض الحي الآن: كل الشاشات تعمل ببيانات وهمية في المتصفح · لا رسائل حقيقية · لا رفع صور للخادم · لا ربط حكومي</p></div></section>
+
+<section id="try"><div class="wrap"><h2><small>12</small>جرّبه في 3 دقائق</h2><ol class="steps">
+<li><div>افتح <a href="https://kon-miemar.vercel.app/site/?t=nasaq">موقع نسق</a> واستخدم حاسبة تكلفة البناء ثم «أرسل النتيجة للمكتب»</div></li>
+<li><div>احجز موعدًا من الأوقات المتاحة</div></li>
+<li><div>افتح <a href="https://kon-miemar.vercel.app/app/?t=nasaq">نظام المكتب</a> واختر «المالية والاستقبال» · ستجد طلبك وحجزك وفي يده رد أول مكتوب من أرقام حاسبتك</div></li>
+<li><div>بدّل الدور إلى «مهندس الإشراف» وافتح قائمة فحص السقف وصوّر واعتمد · سترى دفعة الإشراف تفتح للفوترة والتقرير يذهب للمالك</div></li>
+<li><div>ارجع للموقع وادخل «مشروعي» بالرمز التجريبي الظاهر واعتمد المخطط · سترى الاعتماد في النظام</div></li>
+<li><div>بدّل إلى «الشريك المدير» وافتح «سد الثغرات» وعالج الثغرات · راقب صحة المكتب وسجل النتيجة</div></li></ol></div></section>
+
+<section id="src"><div class="wrap"><h2><small>13</small>المصادر</h2><div class="card"><p style="font-size:15px;line-height:2">
+<a href="https://www.hrsd.gov.sa/media-center/media/رفع-نسبة-التوطين-في-المهن-الهندسية">وزارة الموارد البشرية · رفع نسبة التوطين في المهن الهندسية</a> ·
+<a href="https://sabq.org/article/EM3HBMO">سبق · تطبيق توطين المهن الهندسية 30%</a> ·
+<a href="https://www.saudieng.sa:443/Admin/Documents/PracticeSystemNEW.pdf">الهيئة السعودية للمهندسين · نظام مزاولة المهن الهندسية</a> ·
+<a href="https://www.okaz.com.sa/news/local/2139460">عكاظ · جولات الهيئة والغرامات</a> ·
+<a href="https://momah.gov.sa/ar/node/14985">الوزارة · الدليل الإجرائي لتأهيل المكاتب الاستشارية الهندسية</a> ·
+<a href="https://www.alwatan.com.sa/ampArticle/1172424">الوطن · مهلة تأهيل المنشآت في بلدي أعمال</a> ·
+<a href="https://qanoniah.com/File/w5EWdAN8a3LJ4QvnJMD9pz2mP-شروط-ومتطلبات-تأهيل-الجهات-الاستشارية-الهندسية-لمشاريع-بيع-أو-تأجير-الوحدات-العقارية-على-الخارطة">قانونية · تأهيل الاستشاريين لمشاريع الخارطة</a> ·
+<a href="https://sabq.org/article/HtBTijR">سبق · التأمين ضد العيوب الخفية</a> ·
+<a href="https://www.al-madina.com/article/739190">المدينة · خطوات رخصة البناء</a> ·
+<a href="https://holool2030.com/?p=7037">مقاول جدة · تكلفة بناء الفلل 2026 (مصدر تجاري)</a></p></div></div></section>
+<footer><div class="wrap">مِعمار كُن · اسم مقترح · كل الأسعار مقترحات حتى يعتمدها خالد · البيانات في العرض وهمية · KON Unlimited</div></footer>
+<script>window.KX={"kind": "tower", "hero": ".cover", "accent": "#c6a769", "primary": "#e9e2d2", "tint": "#74baad", "k3d": "https://kon-miemar.vercel.app/kon3d.js"}</script><script id="kx-js">!function(){"use strict";var e=Object.assign({hero:"header.hero,.hero,header,.top",kind:"gyro",k3d:"kon3d.js",reveal:".card,.c,.mod,.phase,.gap,.rule,.tbl,.tw,.price,.layer,.auto,.stat,.note,section h2,.sec-h"},window.KX||{}),t=matchMedia("(prefers-reduced-motion: reduce)").matches,n=function(e,t){return(t||document).querySelector(e)}(e.hero);if(n){n.classList.add("kx-bphero");var r=document.createElement("div");r.className="kx-bp3d",r.dataset.kon3d=e.kind,r.dataset.shadow="0",e.zoom&&(r.dataset.zoom=e.zoom),r.dataset.accent=e.accent||"#C09956",r.dataset.primary=e.primary||"#efe7d8",r.dataset.tint=e.tint||"#5E8C7A";var a=n.firstElementChild&&/wrap|^w$/.test(n.firstElementChild.className)&&matchMedia("(max-width:959px)").matches?n.firstElementChild:n;a.insertBefore(r,a.firstChild);var o=document.createElement("script");o.src=e.k3d,o.async=!0,document.head.appendChild(o)}var s=document.createElement("div");s.className="kx-prog",document.body.appendChild(s);var c=!1;function i(){c=!1;var e=document.documentElement.scrollHeight-innerHeight;s.style.transform="scaleX("+(e>0?Math.min(scrollY/e,1):0)+")"}if(addEventListener("scroll",function(){c||(c=!0,requestAnimationFrame(i))},{passive:!0}),"IntersectionObserver"in window&&!t){var d=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("kx-vis"),d.unobserve(e.target))})},{rootMargin:"0px 0px -6% 0px",threshold:.05}),l=innerHeight,m=0,u=null;(function(e,t){return[].slice.call((t||document).querySelectorAll(e))})(e.reveal).forEach(function(e){e.closest(".kx-bphero")||e.closest(".kx-rv")||e.getBoundingClientRect().top<.95*l||(e.parentNode!==u&&(u=e.parentNode,m=0),e.style.setProperty("--i",Math.min(m++,5)),e.classList.add("kx-rv"),d.observe(e))})}document.documentElement.classList.add("kx-load"),setTimeout(function(){document.documentElement.classList.remove("kx-load")},1800)}();
+</script></body></html>

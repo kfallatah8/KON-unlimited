@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="أثر"><link rel="manifest" href="https://kon-athar.vercel.app/manifest.webmanifest"><link rel="apple-touch-icon" href="https://kon-athar.vercel.app/icon-180.png"><link rel="icon" href="https://kon-athar.vercel.app/icon-180.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#03191c">
+<title>أثر كُن · نظام تشغيل الجمعيات الأهلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f2ecdd;--ink2:#f2ecdd;--ivory:#f2ecdd;--paper:#041f23;--brass:#c3a465;--brass2:#e6d09c;--sage:#74baad;--mute:#b9c6bc;--line:rgba(242,236,221,0.14);--red:#c6a769;--ok:#74baad;--amber:#c6a769;--f:'IBM Plex Sans Arabic',-apple-system,system-ui,sans-serif;--fs:'Amiri',serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#03181b;color:#f2ecdd;font-family:var(--f);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.hero{background:radial-gradient(1200px 600px at 80% -10%,#06262b 0,transparent 60%),#052125;color:#f2ecdd;padding:64px 0 72px;position:relative;overflow:hidden}
+.hero .kicker{color:#e6d09c;font-size:15px;letter-spacing:.4px}
+.hero h1{font-family:var(--fs);font-weight:700;font-size:clamp(44px,8vw,84px);line-height:1.15;margin:10px 0 6px}
+.hero h1 span{color:#e6d09c}
+.hero p.lead{font-size:clamp(17px,2.3vw,21px);max-width:760px;color:#f2ecdd;margin:14px 0 0}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:3px;text-decoration:none;font-weight:600;font-size:16px}
+.btn.gold{background:#c3a465;color:#07211f}
+.btn.ghost{border:1px solid rgba(242,236,221,0.132);color:#f2ecdd}
+.ring{position:absolute;inset-inline-start:-140px;top:40px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(198,167,105,0.18);box-shadow:0 0 0 40px rgba(198,167,105,0.04),0 0 0 90px rgba(198,167,105,0.03)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.stat{background:rgba(242,236,221,0.025);border:1px solid rgba(242,236,221,0.08);border-radius:3px;padding:16px}
+.stat b{display:block;font-size:26px;color:#f2ecdd;font-weight:600}
+.stat small{color:#b9c6bc;font-size:15px;line-height:1.5;display:block}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(3,24,27,0.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,236,221,0.14)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 22px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:15px;padding:7px 13px;border-radius:3px;color:#f2ecdd}
+nav.toc a:hover{background:#03171a}
+section{padding:64px 0 10px}
+h2{font-family:var(--fs);font-size:clamp(30px,4.4vw,42px);margin:0 0 6px;line-height:1.3}
+h2 + .sub{color:#b9c6bc;margin:0 0 28px;font-size:17px;max-width:780px}
+h3{font-size:18px;margin:0 0 6px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#041f23;border:1px solid rgba(242,236,221,0.14);border-radius:3px;padding:20px 20px 18px}
+.card p{margin:4px 0 0;color:#b9c6bc;font-size:15px;line-height:1.8}
+.tag{display:inline-block;font-size:15px;padding:2px 10px;border-radius:3px;background:#03171a;color:#f2ecdd;margin-inline-end:6px;margin-bottom:6px}
+.tag.draft{background:#03171a;color:#c6a769}.tag.law{background:#03171a;color:#f2ecdd}.tag.red{background:#03171a;color:#c6a769}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#041f23;border:1px solid rgba(242,236,221,0.14);border-radius:3px;overflow:hidden;font-size:15px}
+th,td{text-align:start;padding:14px 16px;border-bottom:1px solid rgba(242,236,221,0.14);vertical-align:top;line-height:1.7}
+th{background:#03171a;font-weight:600;font-size:15px}
+tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto;border-radius:3px}
+.mod{display:flex;gap:14px}
+.mod .ic{flex:none;width:46px;height:46px;border-radius:3px;background:#052125;color:#e6d09c;display:grid;place-items:center;font-family:var(--fs);font-size:22px;font-weight:700}
+.mod ul{margin:8px 0 0;padding-inline-start:18px;color:#b9c6bc;font-size:15px;line-height:1.85}
+.closes{margin-top:10px;font-size:15px;color:#74baad}
+.big{font-size:30px;font-weight:600;color:#f2ecdd}
+.note{background:#03191d;border:1px solid #c6a769;border-radius:3px;padding:14px 18px;font-size:15px;color:#f2ecdd;margin-top:16px}
+.dark{background:#052125;color:#f2ecdd;border-radius:3px;padding:34px 28px;margin-top:10px}
+.dark .card{background:rgba(242,236,221,0.02);border-color:rgba(242,236,221,0.08);color:#f2ecdd}
+.dark .card p{color:#f2ecdd}
+.dark h3{color:#f2ecdd}
+.price b{font-size:28px;display:block;margin:6px 0 2px}
+.price small{color:#b9c6bc}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s}
+.flow div{background:#041f23;border:1px solid rgba(242,236,221,0.14);border-radius:3px;padding:14px;font-size:15px;position:relative}
+.flow div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#c3a465;color:#07211f;font-weight:700;font-size:15px;margin-bottom:8px}
+.party{border-top:3px solid #c6a769}
+footer{padding:60px 0 80px;color:#b9c6bc;font-size:15px}
+.pill{display:inline-flex;gap:6px;align-items:center;background:#03181b;color:#f2ecdd;border-radius:3px;padding:4px 12px;font-size:15px}
+@media (max-width:860px){.g3,.g4,.stats{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){table,tbody,tr,td{display:block;width:100%}tr:first-child{display:none}tr{border-bottom:1px solid rgba(242,236,221,0.14);padding:8px 0}td{border:0;padding:6px 16px}td[data-l]::before{content:attr(data-l);display:block;font-size:15px;color:#c6a769;font-weight:600}tr:last-child{border-bottom:0}.g2,.g3,.g4{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}section{padding-top:48px}.card{padding:18px}th,td{padding:12px}}
+</style>
+<style id="kx-css">:root{--kx-acc:#c3a465}
+:root{--kx-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,#c3a465 38%,transparent)}
+:focus-visible{outline:2px solid #c6a769;outline-offset:2px;border-radius:8px}
+.kx-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;transform-origin:100% 50%;transform:scaleX(0);background:linear-gradient(90deg,#c3a465,color-mix(in srgb,#c3a465 60%,#052226));pointer-events:none}
+[dir=ltr] .kx-prog{transform-origin:0 50%}
+.kx-bphero{position:relative;overflow:hidden}
+.kx-bp3d{height:250px;margin:-18px 0 4px;opacity:0;transition:opacity 1.1s ease;position:relative;z-index:1}
+.kx-bp3d.k3d-on{opacity:1}
+.kx-bp3d canvas{cursor:grab}.kx-bp3d.k3d-grab canvas{cursor:grabbing}
+@media(min-width:960px){
+.kx-bp3d{position:absolute;inset-block:0;inset-inline-end:max(2vw,calc((100vw - 1180px)/2 - 40px));width:min(40vw,480px);height:auto;margin:0}
+.kx-bphero>*:not(.kx-bp3d){position:relative;z-index:2}
+.kx-bphero h1,.kx-bphero p{max-width:min(640px,54vw)}
+}
+.kx-rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--kx-ease),transform .8s var(--kx-ease);transition-delay:calc(var(--i,0)*55ms)}
+.kx-rv.kx-vis{opacity:1;transform:none}
+.kx-load .kx-bphero h1,.kx-load .kx-bphero p,.kx-load .kx-bphero .cta,.kx-load .kx-bphero .btns{animation:kx-rise .9s var(--kx-ease) both}
+.kx-load .kx-bphero p{animation-delay:.12s}.kx-load .kx-bphero .cta,.kx-load .kx-bphero .btns{animation-delay:.24s}
+@keyframes kx-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+a.btn,button.btn,.btn{transition:transform .16s var(--kx-ease),filter .2s,box-shadow .25s,background .2s,border-color .2s}
+a.btn:active,button.btn:active{transform:scale(.965)}
+@media(hover:hover){.card,.c,.mod{transition:transform .35s var(--kx-ease),box-shadow .35s var(--kx-ease),border-color .3s}.card:hover,.c:hover,.mod:hover{transform:translateY(-3px);box-shadow:0 22px 44px -24px rgba(1,10,12,0.3)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.kx-rv{opacity:1;transform:none}}
+@media print{.kx-prog,.kx-bp3d{display:none!important}.kx-rv{opacity:1!important;transform:none!important}}</style><meta name="kon-royal" content="v1"><style id="kon-royal">/* KON royal landing layer (2027-01-01): type, ground and rhythm from the live kon-unlimited.com look.
+   Colours are already mapped by royalize.py; this file sets fonts, the room and readable sizes. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+:root{color-scheme:dark}
+html{background:#03191c;-webkit-text-size-adjust:100%;scrollbar-color:rgba(198,167,105,.35) transparent}
+html body{background-color:#03191c;background-image:radial-gradient(82rem 56rem at 86% -18%,rgba(14,122,112,.26),transparent 64%),radial-gradient(60rem 50rem at -14% 38%,rgba(8,78,76,.28),transparent 62%),radial-gradient(50rem 40rem at 50% 118%,rgba(198,167,105,.06),transparent 60%);background-attachment:fixed;color:#f2ecdd;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html body,html body :is(p,li,dd,dt,td,th,a,span,div,label,input,select,textarea,button,small,strong,em,b,blockquote,figcaption,summary):not([class*="icon"]):not(code):not(pre):not(kbd){font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif}
+html body :is(h1,h2){font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;text-wrap:balance}
+html body :is(h3,h4,h5){font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.6!important}
+html body :is(p,li,dd,blockquote){line-height:1.9}
+html body :is(p,li,dd,td,th,blockquote,summary){font-size:max(1em,16px)}
+html body :is(small,figcaption){font-size:max(.9em,14.5px)}
+html body hr{border:0;border-top:1px solid rgba(242,236,221,.14)}
+html body :is(a,button,input,select,textarea):focus-visible{outline:2px solid #c6a769;outline-offset:2px}
+html body :where(a){color:#e6d09c}
+::selection{background:rgba(198,167,105,.85);color:#03191c}
+@media (max-width:640px){html body{font-size:max(1em,17px)}html body :is(p,li,dd,td,th,blockquote,summary){font-size:max(1em,17px)}}
+</style></head>
+<body>
+
+<header class="hero">
+ <div class="ring"></div>
+ <div class="wrap">
+  <div class="kicker">كُن · نظام تشغيل للجمعيات والمؤسسات الأهلية في المملكة</div>
+  <h1>أثر <span>كُن</span></h1>
+  <p class="lead">نظام واحد يشغل الجمعية من أول ريال يدخل إلى آخر أثر يوصل · يقفل ثغرات الامتثال قبل ما تصير مخالفة · يرجع الفرص اللي تضيع كل سنة · ويريح الفريق من الشغل المكرر</p>
+  <div class="cta">
+   <a class="btn gold" href="https://kon-athar.vercel.app/app/">افتح النظام التجريبي</a>
+   <a class="btn ghost" href="#rules">ليش الحين</a>
+  </div>
+  <div class="stats">
+   <div class="stat"><b>70%</b><small>أقل درجة حوكمة مقترحة للحصول على ترخيص جمع تبرعات · 90% للمؤسسات والتبرع العيني</small></div>
+   <div class="stat"><b>15 يوم</b><small>مهلة رفع التقرير المالي والتفصيلي بعد انتهاء الترخيص</small></div>
+   <div class="stat"><b>500 ألف</b><small>حد الغرامة للجهة التي تجمع دون ترخيص وتتضاعف عند التكرار</small></div>
+   <div class="stat"><b>18</b><small>شاشة مترابطة في نظام واحد · بيانات واحدة · نتيجة مثبتة</small></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+ <a href="#rules">الواقع النظامي الجديد</a><a href="#gaps">الثغرات</a><a href="#modules">الوحدات</a><a href="#results">عقد النتيجة</a><a href="#opps">الفرص الضائعة</a><a href="#site">الموقع الإلكتروني</a><a href="#offer">العرض والأسعار</a><a href="#value">معيار القيمة</a><a href="#sell">خطة البيع</a><a href="#tech">التقنية</a><a href="#open">قرارات مطلوبة</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="rules">
+ <h2>الواقع النظامي الجديد</h2>
+ <p class="sub">جمع التبرعات في المملكة صار له نظام خاص ولائحة تنفيذية وقواعد حوكمة قادمة · الجمعية اللي ما تجهز من الحين تخسر ترخيصها أو تتأخر حملاتها · وهذا بالضبط مدخلنا</p>
+ <div class="tbl"><table>
+  <tr><th style="width:30%">القاعدة</th><th style="width:34%">وش تعني للجمعية</th><th>كيف يقفلها أثر كُن</th></tr>
+  <tr><td><span class="tag law">نظام 1446</span>جمع التبرعات مقصور على الجهة المرخص لها · غرامة حتى 500 ألف للجهة وسجن حتى سنتين للفرد</td><td>أي حملة أو دعوة تبرع بدون ترخيص ساري خطر مباشر على الجمعية ومجلسها</td><td>سجل تراخيص بعدّاد انتهاء · النظام يوقف نشر أي حملة ما لها ترخيص ساري</td></tr>
+  <tr><td><span class="tag law">لائحة مايو 2026</span>تنظيم الدعوة للتبرع والحملات والقنوات الإلكترونية للتحويل والتبرعات الخارجية</td><td>القنوات لازم تكون معتمدة · الحسابات داخل المملكة فقط · التبرع الخارجي يحتاج موافقة مسبقة</td><td>كل قناة تبرع مسجلة ومربوطة بحساب معتمد · تنبيه فوري عند أي تبرع من خارج المملكة قبل قبوله</td></tr>
+  <tr><td><span class="tag draft">مسودة أغسطس 2026</span>درجة حوكمة 70% كحد أدنى للترخيص و90% للمؤسسات الأهلية والتبرع العيني</td><td>درجة الحوكمة صارت مفتاح الإيراد مو مجرد تقييم سنوي</td><td>وحدة «ناظر» تحسب الدرجة المتوقعة يوميا وتعطي خطة سد الفجوة قبل التقييم</td></tr>
+  <tr><td><span class="tag draft">مسودة</span>الترخيص سنة ميلادية كحد أقصى أو حتى اكتمال المبلغ المستهدف · وخطة مالية لكل حملة</td><td>تجديد مستمر وخطط مكتوبة لكل حملة</td><td>قالب خطة مالية جاهز لكل حملة · تذكير التجديد قبل 60 و30 و7 أيام</td></tr>
+  <tr><td><span class="tag draft">مسودة</span>إفصاح مستمر عن المستهدف والمتبقي والتكاليف وأي استقطاع من التبرعات</td><td>المتبرع لازم يشوف الأرقام طوال الحملة</td><td>صفحة شفافية حية في موقع الجمعية تتحدث من النظام تلقائيا</td></tr>
+  <tr><td><span class="tag draft">مسودة</span>تقرير مالي وتفصيلي للمركز خلال 15 يوم من انتهاء الترخيص</td><td>تأخير التقرير يعني مخالفة ويأثر على الترخيص القادم</td><td>التقرير يتجهز تلقائيا من القيود والصرف · الجمعية تراجع وترفع</td></tr>
+  <tr><td><span class="tag red">ضوابط الإعلان</span>رمز «تبرع بأمان» في كل إعلان · منع الأطفال في الإعلانات · منع الجزم بالثواب · منع الاستغلال العاطفي · منع النسبة من التبرعات أجرا للإعلان أو المؤثر</td><td>كل منشور ورسالة وإعلان مؤثر صار محل مساءلة</td><td>«مدقق الإعلان» يفحص النص قبل النشر ويرفض ما يخالف · وعقود المؤثرين بأجر ثابت فقط</td></tr>
+  <tr><td><span class="tag law">التبرع العيني</span>إيصالات رسمية ومستودعات مؤهلة وبيع التالف بعد موافقة المركز</td><td>مخزون بدون سجل = ثغرة رقابية</td><td>وحدة «عيني» للاستلام والإيصال والصلاحية والتوزيع وطلب الموافقة</td></tr>
+  <tr><td><span class="tag law">حماية البيانات</span>نظام حماية البيانات الشخصية · بيانات المستفيدين حساسة</td><td>ملفات المستفيدين على واتساب وإكسل مخاطرة نظامية</td><td>صلاحيات حسب الدور · إخفاء الأسماء افتراضيا · سجل وصول · استضافة داخل المملكة</td></tr>
+ </table></div>
+ <div class="note">ما عليه وسم «مسودة» مصدره تغطية صحفية لمشروع قواعد طرحه المركز الوطني لتنمية القطاع غير الربحي للاستطلاع في أغسطس 2026 · نراجع النص المعتمد قبل أي عرض رسمي · النظام مبني بحيث تتغير الحدود (70% · 15 يوم · مدة الترخيص) من الإعدادات بدون برمجة</div>
+</section>
+
+<section id="gaps">
+ <h2>الثغرات اللي نقفلها</h2>
+ <p class="sub">هذي المشاكل اللي تعيشها أغلب الجمعيات اليوم · كل وحدة في النظام مصممة لتقفل وحدة منها على الأقل</p>
+ <div class="grid g3">
+  <div class="card"><span class="tag red">امتثال</span><h3>ترخيص ينتهي بدون ما أحد ينتبه</h3><p>حملة شغالة وإعلانات منشورة والترخيص منتهي من أسبوع</p></div>
+  <div class="card"><span class="tag red">امتثال</span><h3>أموال مقيدة تنصرف في غير غرضها</h3><p>تبرع لكفالة يتيم يدخل نفس الصندوق مع الزكاة والتشغيل · أخطر مخالفة وأكثرها شيوعا</p></div>
+  <div class="card"><span class="tag red">امتثال</span><h3>درجة حوكمة تنعرف متأخر</h3><p>الجمعية تعرف درجتها بعد التقييم · والحين الدرجة نفسها شرط للترخيص</p></div>
+  <div class="card"><span class="tag">مالية</span><h3>زكاة وصدقة ووقف في وعاء واحد</h3><p>مصارف الزكاة محددة شرعا · والخلط يضرب ثقة المتبرع والجهة المشرفة</p></div>
+  <div class="card"><span class="tag">مالية</span><h3>تقارير تتجهز يدوي آخر لحظة</h3><p>محاسب يقضي أسبوعين يطابق كشوف البنك مع منصات التبرع</p></div>
+  <div class="card"><span class="tag">مالية</span><h3>فائض حملة بدون خطة</h3><p>حملة تتجاوز هدفها والفائض ما له سياسة معلنة</p></div>
+  <div class="card"><span class="tag">متبرعين</span><h3>متبرع يتبرع مرة ويختفي</h3><p>ما فيه شكر ولا أثر يوصله ولا دعوة ثانية في الوقت الصح</p></div>
+  <div class="card"><span class="tag">متبرعين</span><h3>بيانات المتبرعين مبعثرة</h3><p>إحسان والتحويل البنكي والموقع والمتجر الإلكتروني كل واحد في مكان</p></div>
+  <div class="card"><span class="tag">متبرعين</span><h3>ما فيه استقطاع شهري</h3><p>الدخل موسمي ورمضاني والمصاريف ثابتة طول السنة</p></div>
+  <div class="card"><span class="tag">مستفيدين</span><h3>تكرار المساعدة لنفس الأسرة</h3><p>أسرة تاخذ من جهتين والثانية تنتظر · بدون فحص تكرار ولا أولوية واضحة</p></div>
+  <div class="card"><span class="tag">مستفيدين</span><h3>كرامة المستفيد</h3><p>صور ووثائق تنتقل على الجوالات · ومستفيد يعيد قصته لكل موظف</p></div>
+  <div class="card"><span class="tag">مستفيدين</span><h3>طلب مساعدة يضيع</h3><p>اتصال أو رسالة ما تتسجل · ولا أحد يعرف وين وصل الطلب</p></div>
+  <div class="card"><span class="tag">تشغيل</span><h3>متطوعين بدون مسار</h3><p>يسجلون ويختفون · وساعاتهم ما تتوثق ولا تتحول لعلاقة طويلة</p></div>
+  <div class="card"><span class="tag">تشغيل</span><h3>مخزون عيني بدون سجل</h3><p>مواد تنتهي صلاحيتها في المستودع ومواد تنصرف بدون إيصال</p></div>
+  <div class="card"><span class="tag">تشغيل</span><h3>منح ومسؤولية اجتماعية تفوت</h3><p>مواعيد مانحين ومبادرات شركات تمر بدون تقديم</p></div>
+  <div class="card"><span class="tag">سمعة</span><h3>أثر ما ينقاس</h3><p>أرقام صرف بدون نتيجة · والمانح الكبير يبي مؤشرات أثر</p></div>
+  <div class="card"><span class="tag">سمعة</span><h3>موقع قديم ما يبيع الثقة</h3><p>ما فيه ترخيص ظاهر ولا شفافية ولا تبرع سهل من الجوال</p></div>
+  <div class="card"><span class="tag">سمعة</span><h3>إعلان يخالف بدون قصد</h3><p>صورة طفل أو عبارة جزم بالأجر أو مؤثر بنسبة · كلها صارت مخالفات</p></div>
+ </div>
+</section>
+
+<section id="modules">
+ <h2>الوحدات الاثنا عشر</h2>
+ <p class="sub">كل وحدة تشتغل لحالها · لكن قوتها إنها تتكلم مع بعض · التبرع اللي يدخل من الموقع يروح للمتبرع وللصندوق المقيد وللحملة ولتقرير الأثر في نفس اللحظة</p>
+ <div class="grid g2">
+  <div class="card mod"><div class="ic">١</div><div><h3>«ترخيص» مركز الامتثال</h3><ul><li>سجل التراخيص والحملات بعدّاد انتهاء</li><li>خطة مالية جاهزة لكل حملة</li><li>إيقاف تلقائي لأي حملة بلا ترخيص</li><li>تقرير الإغلاق خلال المهلة بضغطة</li></ul><div class="closes">يقفل: ترخيص منتهي · تقرير متأخر · فائض بلا خطة</div></div></div>
+  <div class="card mod"><div class="ic">٢</div><div><h3>«ناظر» الحوكمة</h3><ul><li>درجة متوقعة في المحاور الثلاثة: الامتثال والالتزام · الشفافية والإفصاح · السلامة المالية</li><li>خزنة أدلة لكل بند · ومحاضر مجلس وجمعية عمومية</li><li>إقرارات تعارض المصالح والسياسات المعتمدة</li><li>خطة سد الفجوة للوصول لـ 70% أو 90%</li></ul><div class="closes">يقفل: درجة تنعرف متأخر · ملفات ناقصة وقت التقييم</div></div></div>
+  <div class="card mod"><div class="ic">٣</div><div><h3>«مانح» علاقات المتبرعين</h3><ul><li>ملف واحد لكل متبرع من كل القنوات</li><li>شرائح: جديد · متكرر · كبير · خامل · شركات</li><li>رحلة شكر وأثر بعد كل تبرع</li><li>إحياء الخاملين بالتوقيت الصح · برسائل تمر على المدقق</li></ul><div class="closes">يقفل: متبرع يختفي · بيانات مبعثرة</div></div></div>
+  <div class="card mod"><div class="ic">٤</div><div><h3>«الأموال المقيدة»</h3><ul><li>كل ريال موسوم بغرضه: زكاة · صدقة · كفالة · وقف · مشروع</li><li>الصرف ما يتم إلا من الوعاء الصحيح</li><li>مصارف الزكاة الثمانية مدمجة في التصنيف</li><li>رصيد حي لكل غرض</li></ul><div class="closes">يقفل: صرف في غير الغرض · خلط الزكاة</div></div></div>
+  <div class="card mod"><div class="ic">٥</div><div><h3>«رحلة المستفيد»</h3><ul><li>استقبال الطلب من الموقع والهاتف والزيارة</li><li>درجة احتياج وأولوية واضحة · وفحص تكرار داخلي</li><li>زيارات وقرارات ومساعدات بسجل كامل</li><li>أسماء مخفية افتراضيا وصلاحيات حسب الدور</li></ul><div class="closes">يقفل: تكرار المساعدة · طلب يضيع · كرامة المستفيد</div></div></div>
+  <div class="card mod"><div class="ic">٦</div><div><h3>«مدقق الإعلان»</h3><ul><li>يفحص أي نص قبل النشر: أطفال · جزم بالثواب · ضغط عاطفي · نسبة للمؤثر</li><li>يتحقق من وجود رمز «تبرع بأمان» ورقم الترخيص</li><li>يقترح صياغة بديلة هادئة وصادقة</li></ul><div class="closes">يقفل: إعلان يخالف بدون قصد</div></div></div>
+  <div class="card mod"><div class="ic">٧</div><div><h3>«عيني» التبرعات العينية</h3><ul><li>استلام بإيصال رسمي وتقييم</li><li>مستودع بصلاحيات وتنبيهات انتهاء</li><li>توزيع موثق للمستفيد · وطلب موافقة لبيع التالف</li></ul><div class="closes">يقفل: مخزون بلا سجل · مواد تنتهي</div></div></div>
+  <div class="card mod"><div class="ic">٨</div><div><h3>«منح» المانحين والشركات</h3><ul><li>مسار فرص المنح والمسؤولية الاجتماعية بمواعيدها</li><li>مقترح جاهز من بيانات الأثر الحقيقية</li><li>تقارير للمانح بنفس المؤشرات اللي وعدنا فيها</li></ul><div class="closes">يقفل: منح تفوت · مقترحات ضعيفة</div></div></div>
+  <div class="card mod"><div class="ic">٩</div><div><h3>«تطوع»</h3><ul><li>فرص تطوع وتسجيل وحضور وساعات</li><li>شهادات تلقائية · وربط مع المنصة الوطنية للعمل التطوعي</li><li>مسار من متطوع إلى سفير إلى متبرع</li></ul><div class="closes">يقفل: متطوع يختفي · ساعات غير موثقة</div></div></div>
+  <div class="card mod"><div class="ic">١٠</div><div><h3>«أثر» القياس والتقارير</h3><ul><li>مؤشرات مخرجات ونتائج لكل برنامج</li><li>العائد الاجتماعي على الاستثمار بشكل مبسط</li><li>التقرير السنوي وتقارير المانحين بضغطة</li></ul><div class="closes">يقفل: أثر ما ينقاس · مانح كبير ما يقتنع</div></div></div>
+  <div class="card mod"><div class="ic">١١</div><div><h3>«المجلس»</h3><ul><li>بوابة لأعضاء مجلس الإدارة: لوحة شهرية · قرارات · تصويت · محاضر</li><li>كل قرار مربوط بدليله في «ناظر»</li></ul><div class="closes">يقفل: مجلس بعيد عن الأرقام</div></div></div>
+  <div class="card mod"><div class="ic">١٢</div><div><h3>«الموقع» واجهة الثقة</h3><ul><li>موقع الجمعية مربوط بالنظام · صفحة شفافية حية</li><li>تبرع سريع من الجوال للقنوات المعتمدة · واستقطاع شهري</li><li>حاسبة زكاة · طلب مساعدة · تطوع · شراكات</li></ul><div class="closes">يقفل: موقع ما يبيع الثقة</div></div></div>
+ </div>
+ <div class="note">مساعد ذكي داخل كل وحدة: يكتب رسالة الشكر · يلخص زيارة المستفيد · يجهز مسودة المقترح · ويقرأ إعلان قبل نشره · كل مخرجاته مسودة يعتمدها الموظف · ولا تخرج بيانات مستفيد للمساعد إلا مخفية الهوية</div>
+</section>
+
+<section id="results">
+ <h2>عقد النتيجة</h2>
+ <p class="sub">الجمعية ما تشتري برنامج · تشتري نتيجة مقاسة · نقيس خط الأساس في قراءة الجمعية ونتفق على الأهداف ونثبتها كل شهر</p>
+ <div class="tbl"><table>
+  <tr><th>المؤشر</th><th>خط الأساس في المثال</th><th>هدف 90 يوم</th><th>كيف يقاس</th></tr>
+  <tr><td>نسبة الاحتفاظ بالمتبرعين</td><td class="num">28%</td><td class="num">40%</td><td>تلقائيا من ملفات المتبرعين</td></tr>
+  <tr><td>متبرعون باستقطاع شهري</td><td class="num">2</td><td class="num">8</td><td>من قنوات التبرع المربوطة</td></tr>
+  <tr><td>درجة الحوكمة المتوقعة</td><td class="num">61.2%</td><td class="num">85%</td><td>من أدلة ناظر</td></tr>
+  <tr><td>تقارير الإغلاق في موعدها</td><td class="num">60%</td><td class="num">100%</td><td>من سجل التراخيص</td></tr>
+  <tr><td>أيام انتظار قرار المستفيد</td><td class="num">9</td><td class="num">3</td><td>من رحلة المستفيد</td></tr>
+  <tr><td>أسر وصلت مرحلة الاستقلال</td><td class="num">0</td><td class="num">5 في السنة</td><td>إغاثة ثم استقرار ثم تمكين ثم استقلال</td></tr>
+ </table></div>
+ <div class="grid g3" style="margin-top:14px">
+  <div class="card"><h3>سجل النتيجة</h3><p>كل ريال رجع وكل مخالفة منعت وكل ساعة وفرت تنسجل بدليلها · المتوقع منفصل عن المحقق حتى يصل المال</p></div>
+  <div class="card"><h3>تقرير المجلس الشهري</h3><p>صفحة واحدة تطبع أو تحفظ PDF · نفس الأرقام اللي يشوفها الراعي · وهي حجة التجديد</p></div>
+  <div class="card"><h3>الضمان</h3><p>إذا ما تحرك مؤشران من الستة نحو الهدف خلال 90 يوم · الشهر التالي مجانا · بدون أي نسبة من التبرعات</p></div>
+ </div>
+ <h3 style="margin-top:30px;font-size:22px;font-family:var(--fs)">ما أضفناه في النسخة الثانية</h3>
+ <div class="grid g3" style="margin-top:12px">
+  <div class="card"><h3>رئيسية لكل دور</h3><p>المديرة التنفيذية · تنمية الموارد · الباحثة الاجتماعية · المالية · رئيس المجلس · كل واحد يشوف أهم شيء له الآن</p></div>
+  <div class="card"><h3>سد الثغرات</h3><p>فحص يومي تلقائي · كل ثغرة بمسؤول وسبب ومال في خطر وزر إصلاح وتأجيل · ودرجة صحة للجمعية</p></div>
+  <div class="card"><h3>الفرص</h3><p>ثماني فرص دخل من علاقات قائمة برسائل جاهزة تمر على مدقق الإعلان</p></div>
+  <div class="card"><h3>تقويم المواسم</h3><p>رمضان والفطر والأضاحي والمدارس والشتاء · نافذة تجهيز 60 يوم · ويكشف الترخيص اللي ما يغطي الموسم كاملا · ويضاف لتقويم الجوال</p></div>
+  <div class="card"><h3>مكتب الذكاء</h3><p>ملخص زيارة من ملاحظات الباحثة إلى ملف مستفيد · رسائل شكر من بيانات المتبرع · ملخص المجلس في 5 أسطر</p></div>
+  <div class="card"><h3>دليل الجمعية</h3><p>قائمة ما قبل الحملة · الأنظمة باختصار · أدلة رمضان والأضاحي والكفالة والترميم · 16 سياسة مطلوبة</p></div>
+  <div class="card"><h3>حاسبة القيمة</h3><p>تدخل الجمعية دخلها ومتبرعيها ونسبة احتفاظها وساعات التقارير · وتشوف القيمة السنوية مقابل التكلفة</p></div>
+  <div class="card"><h3>حجز المقابلات من الموقع</h3><p>طالب المساعدة يحجز موعد مع الباحثة بدون واتساب · والموعد يدخل تقويمها مباشرة</p></div>
+  <div class="card"><h3>مسار الخروج من الاحتياج</h3><p>النتيجة الأهم مو عدد السلال · عدد الأسر اللي ما عادت تحتاج</p></div>
+ </div>
+</section>
+
+<section id="opps">
+ <h2>الفرص الضائعة اللي نرجعها</h2>
+ <p class="sub">مثال تقديري لجمعية متوسطة دخلها السنوي 6 مليون ريال · الأرقام فرضيات للنقاش ونقيسها فعليا في قراءة الجمعية</p>
+ <div class="tbl"><table>
+  <tr><th>الفرصة</th><th>كيف</th><th>أثر سنوي تقديري</th></tr>
+  <tr><td>إحياء المتبرعين الخاملين</td><td>شريحة من تبرع قبل 12 شهر وما رجع · رسالة أثر شخصية ثم دعوة محددة</td><td class="num">250 – 400 ألف</td></tr>
+  <tr><td>تحويل المتبرع لاستقطاع شهري</td><td>عرض الاستقطاع بعد أول تبرع وبعد رسالة الأثر · 100 ريال × 300 متبرع</td><td class="num">360 ألف دخل ثابت</td></tr>
+  <tr><td>تخطيط موسم الزكاة ورمضان</td><td>تقويم حملات قبلها بـ 60 يوم وترخيص جاهز وصفحات جاهزة</td><td class="num">+10 – 20% من الموسم</td></tr>
+  <tr><td>ميزانيات المسؤولية الاجتماعية للشركات</td><td>حزم رعاية بمؤشرات أثر وتقرير للشركة · تبرع موظفين مع مضاعفة الشركة</td><td class="num">300 ألف – 1 مليون</td></tr>
+  <tr><td>المنح من المؤسسات المانحة</td><td>مسار منح بمواعيد ومقترحات مبنية على بيانات الأثر</td><td class="num">200 – 800 ألف</td></tr>
+  <tr><td>وقف الجمعية الخاص</td><td>صندوق وقفي يبني دخل دائم · بالتنسيق مع الهيئة العامة للأوقاف ومسار أوقاف كُن</td><td class="num">دخل مستدام طويل</td></tr>
+  <tr><td>الوصايا والهبات</td><td>صفحة وصية هادئة ومحامي شريك · بدون أي ضغط</td><td class="num">فرصة كبيرة نادرة</td></tr>
+  <tr><td>التبرع العيني من الفنادق والمطاعم والشركات</td><td>اتفاقيات فائض مع عملاء كُن في الضيافة والتجزئة</td><td class="num">يخفض تكلفة البرامج</td></tr>
+  <tr><td>إهداء التبرع في المناسبات</td><td>بطاقة إهداء أنيقة باسم شخص · زواج · مولود · نجاح</td><td class="num">شريحة شباب جديدة</td></tr>
+  <tr><td>دخل ذاتي من مشاريع اجتماعية</td><td>متجر الأسر المنتجة · أكشاك · خدمات مدفوعة ضمن غرض الجمعية</td><td class="num">يغطي جزء من التشغيل</td></tr>
+  <tr><td>توفير وقت الفريق</td><td>تقارير وتسويات ورسائل تلقائية</td><td class="num">≈ 25 ساعة أسبوعيا</td></tr>
+  <tr><td>رفع درجة الحوكمة</td><td>«ناظر» وخطة الفجوة</td><td class="num">يحمي الترخيص نفسه</td></tr>
+ </table></div>
+</section>
+
+<section id="site">
+ <h2>الموقع الإلكتروني للجمعية</h2>
+ <p class="sub">الموقع مو بروشور · هو واجهة الثقة اللي يشوفها المتبرع والمانح والمركز · ومربوط بالنظام فكل رقم فيه حقيقي ومحدث</p>
+ <div class="grid g3">
+  <div class="card"><h3>صفحة الشفافية الحية</h3><p>رقم الترخيص ورمز «تبرع بأمان» · درجة الحوكمة · لكل حملة المستهدف والمحصل والمتبقي والتكاليف والاستقطاعات</p></div>
+  <div class="card"><h3>تبرع في 3 لمسات</h3><p>اختيار الغرض ثم المبلغ ثم الدفع عبر بوابة مرخصة مربوطة بحساب الجمعية المعتمد · مع روابط إحسان للمشاريع المدرجة فيها</p></div>
+  <div class="card"><h3>استقطاع شهري وإهداء</h3><p>تبرع شهري بإلغاء سهل · وبطاقة إهداء باسم شخص</p></div>
+  <div class="card"><h3>حاسبة الزكاة</h3><p>تحسب وتوجه المبلغ لوعاء الزكاة مباشرة · فلا يختلط</p></div>
+  <div class="card"><h3>طلب مساعدة آمن</h3><p>نموذج يدخل «رحلة المستفيد» مباشرة · بدون واتساب وبدون صور على جوالات</p></div>
+  <div class="card"><h3>قصص أثر بكرامة</h3><p>أرقام ونتائج بدون وجوه أطفال ولا عبارات ضغط · حسب الضوابط</p></div>
+  <div class="card"><h3>بوابة الشركاء</h3><p>حزم رعاية للشركات ببيانات أثر · ونموذج طلب شراكة</p></div>
+  <div class="card"><h3>تطوع</h3><p>فرص مفتوحة وتسجيل وتأكيد</p></div>
+  <div class="card"><h3>التقرير السنوي التفاعلي</h3><p>يتولد من «أثر» بدل ملف PDF ثقيل</p></div>
+ </div>
+
+ <h3 style="margin-top:34px;font-size:22px;font-family:var(--fs)">كيف نقدم الموقع · أربع طرق</h3>
+ <div class="grid g2" style="margin-top:12px">
+  <div class="card"><span class="tag law">موصى به</span><h3>١ · موقع برعاية شركة</h3><p>شركة تتكفل بموقع الجمعية ونظامها لسنة ضمن مسؤوليتها الاجتماعية · الشركة تاخذ تقرير أثر باسمها وظهور كشريك · الجمعية تاخذ كل شيء مجانا · وكُن تاخذ أجرها من الشركة · هذا هو «كُن تشبك» بالضبط</p></div>
+  <div class="card"><h3>٢ · منحة كُن السنوية</h3><p>عدد محدود من الجمعيات الصغيرة كل سنة تاخذ الموقع والباقة الأساسية مجانا · تبني اسم كُن في القطاع وتصير قصص نجاح</p></div>
+  <div class="card"><h3>٣ · اشتراك شهري شامل</h3><p>الموقع داخل الاشتراك بدون رسوم تأسيس كبيرة · مدة سنة · يناسب ميزانيات الجمعيات المتوسطة</p></div>
+  <div class="card"><h3>٤ · ضمان النتيجة</h3><p>أجر ثابت · وإذا ما تحققت مؤشرات متفق عليها خلال 90 يوم مثل رفع درجة الحوكمة المتوقعة أو تقرير الإغلاق في وقته أو نسبة الاحتفاظ بالمتبرعين · الشهر التالي مجانا</p></div>
+ </div>
+ <div class="note"><b>ليش ما نشتغل بنسبة من التبرعات:</b> مشروع قواعد الحوكمة يمنع احتساب نسبة من التبرعات أجرا للإعلان ويمنع المكافآت مقابل جمع التبرعات · والنسبة تضرب ثقة المتبرع حتى لو كانت نظامية · فـ «النتيجة كخدمة» عندنا للجمعيات تعني أجر ثابت مع ضمان مؤشرات تشغيل وحوكمة · مو حصة من مال المتبرع</div>
+</section>
+
+<section id="offer">
+ <h2>العرض والأسعار</h2>
+ <p class="sub">أسعار مقترحة للنقاش · ما اعتمدت بعد</p>
+ <div class="grid g4">
+  <div class="card price"><span class="tag">مدخل</span><h3>قراءة الجمعية</h3><b class="num">9,500</b><small>ريال مرة واحدة</small><p>تشخيص الامتثال والحوكمة والمتبرعين والفرص الضائعة بالأرقام · تخصم من التأسيس إذا اشتركت خلال 30 يوم</p></div>
+  <div class="card price"><span class="tag">صغيرة</span><h3>أثر أساس</h3><b class="num">1,500</b><small>ريال شهريا</small><p>ترخيص · ناظر · مانح · الأموال المقيدة · مدقق الإعلان · الموقع الأساسي</p></div>
+  <div class="card price"><span class="tag law">الأكثر قيمة</span><h3>أثر شامل</h3><b class="num">3,900</b><small>ريال شهريا</small><p>كل الوحدات · سد الثغرات · الفرص · سجل النتيجة وتقرير المجلس · المساعد الذكي · بوابة المجلس · تقارير المانحين · موقع كامل</p></div>
+  <div class="card price"><span class="tag">مؤسسات</span><h3>أثر مؤسسي</h3><b class="num">حسب الحجم</b><small>للمؤسسات الأهلية والجمعيات الكبيرة</small><p>عدة فروع · ربط بنكي · استضافة مخصصة · مدير حساب</p></div>
+ </div>
+ <div class="grid g3" style="margin-top:14px">
+  <div class="card"><h3>التأسيس ونقل البيانات</h3><p class="num">9,800 – 24,000 ريال حسب الحجم · يشمل الموقع ونقل المتبرعين والمستفيدين وتدريب الفريق</p></div>
+  <div class="card"><h3>خدمات فوق النظام</h3><p>سباق حوكمة 30 يوم 24,000 · كتابة منح 5,000 للمقترح · تصميم حملة رمضان 12,000 · كلها أجر ثابت</p></div>
+  <div class="card"><h3>للشركات الراعية</h3><p class="num">رعاية جمعية واحدة سنة كاملة 45,000 – 60,000 ريال · تشمل تقرير أثر ربع سنوي باسم الشركة</p></div>
+ </div>
+</section>
+
+<section id="value">
+ <h2>معيار القيمة · كل الأطراف تكسب</h2>
+ <p class="sub">مر العرض على معيار كُن للأطراف الستة والبوابات الخمس قبل ما نقدمه</p>
+ <div class="grid g3">
+  <div class="card party"><h3>الجمعية</h3><p>ترخيص محمي · درجة حوكمة أعلى · دخل أكثر وأثبت · وقت فريق أقل</p></div>
+  <div class="card party"><h3>المتبرع</h3><p>ثقة وأرقام حية · تبرع سهل · ويشوف أثر ماله فعلا</p></div>
+  <div class="card party"><h3>المستفيد</h3><p>كرامة وخصوصية · قرار أسرع · ومساعدة عادلة بدون تكرار</p></div>
+  <div class="card party"><h3>الشركة الراعية</h3><p>أثر اجتماعي مقاس باسمها · تقرير جاهز لتقريرها السنوي</p></div>
+  <div class="card party"><h3>المجتمع والجهة المشرفة</h3><p>امتثال أعلى في القطاع · بيانات أدق · وتوافق مع مستهدفات رؤية 2030 للقطاع غير الربحي</p></div>
+  <div class="card party"><h3>كُن</h3><p>دخل متكرر · قصص نجاح في قطاع غير مخدوم · وباب لمسار الأوقاف والشركات</p></div>
+ </div>
+ <div class="grid g4" style="margin-top:14px">
+  <div class="card"><h3>نظامي</h3><p>أجر ثابت بلا نسبة من التبرعات · كُن ما تجمع تبرعات ولا تلمس أموال · بيانات داخل المملكة</p></div>
+  <div class="card"><h3>يتحمل الضغط</h3><p>لو قل الطلب 15 نقطة أو زادت التكاليف 15% يبقى الاشتراك أرخص من موظف امتثال واحد</p></div>
+  <div class="card"><h3>له مخرج</h3><p>الجمعية تقدر تصدر كل بياناتها في أي وقت · بدون احتجاز</p></div>
+  <div class="card"><h3>مربوط بالصورة الكبيرة</h3><p>نظام جمع التبرعات الجديد ولائحته وقواعد الحوكمة القادمة تصنع الطلب الآن</p></div>
+ </div>
+</section>
+
+<section id="sell">
+ <h2>خطة البيع · 90 يوم</h2>
+ <p class="sub">الجملة اللي تفتح الباب: <b>«درجة حوكمتكم صارت رخصة تبرعاتكم · خلونا نوريكم وين أنتم اليوم»</b></p>
+ <div class="flow">
+  <div><b>من نستهدف</b><br>جمعيات بدخل 2 – 30 مليون · درجة حوكمة منشورة بين 60% و85% · أو مؤسسة أهلية تحتاج 90%</div>
+  <div><b>من وين نجيبهم</b><br>سجل الجمعيات لدى المركز · الجمعيات المدرجة في إحسان · تقارير الحوكمة المنشورة في مواقعها</div>
+  <div><b>كيف ندخل</b><br>قراءة حوكمة مختصرة مجانية من بياناتهم المنشورة · ثم قراءة الجمعية المدفوعة</div>
+  <div><b>الفريق النسائي</b><br>الجمعيات النسائية وجمعيات الأسرة والطفل والتنمية الأسرية · مع تجهيز ميداني خاص</div>
+  <div><b>الشركات</b><br>نبيع رعاية الجمعية لقسم المسؤولية الاجتماعية في نفس الوقت · فالجمعية تدخل مجانا</div>
+ </div>
+ <div class="grid g3" style="margin-top:14px">
+  <div class="card"><h3>هدف أول 90 يوم</h3><p>8 قراءات مدفوعة · 4 اشتراكات · شركتين راعيتين · جمعيتين في منحة كُن</p></div>
+  <div class="card"><h3>المؤشرات</h3><p>تحويل القراءة لاشتراك فوق 40% · ارتفاع درجة الحوكمة المتوقعة 10 نقاط خلال 90 يوم · صفر حملة بلا ترخيص</p></div>
+  <div class="card"><h3>الربط بباقي كُن</h3><p>مسار الأوقاف واستثماراتها · عملاء الضيافة للتبرع العيني · حاضنة المواهب للتوظيف · مدار كُن لمعارض رمضان الخيرية</p></div>
+ </div>
+</section>
+
+<section id="tech">
+ <h2>التقنية</h2>
+ <p class="sub">نبني على أدوات مفتوحة المصدر حيث تختصر الوقت · ونبتكر ما يخص السوق السعودي بأنفسنا</p>
+ <div class="grid g2">
+  <div class="card"><h3>البنية</h3><p>قاعدة بيانات واحدة بفصل كامل لكل جمعية وصلاحيات على مستوى الصف · سجل تدقيق لكل عملية · نسخ احتياطي يومي · استضافة داخل المملكة لبيانات المستفيدين والمتبرعين حسب نظام حماية البيانات</p></div>
+  <div class="card"><h3>التكاملات</h3><p>بوابة دفع مرخصة من البنك المركزي على حساب الجمعية · كشوف البنك · واتساب للأعمال · بريد ورسائل · المنصة الوطنية للعمل التطوعي · منصة إحسان كروابط حتى نتأكد من إتاحة الربط التقني</p></div>
+  <div class="card"><h3>ما نبتكره نحن</h3><p>مدقق الإعلان حسب الضوابط السعودية · محرك الأموال المقيدة ومصارف الزكاة · حاسبة درجة الحوكمة · مولد تقرير الإغلاق</p></div>
+  <div class="card"><h3>ما نستفيد منه من المصدر المفتوح</h3><p>محرك المحاسبة والمخزون والنماذج من منظومة Frappe و ERPNext التي قيمناها سابقا · نخصصها ولا نعتمد عليها كليا</p></div>
+ </div>
+ <div class="grid g3" style="margin-top:14px">
+  <div class="card"><h3>المرحلة 1 · 8 أسابيع</h3><p>ترخيص · ناظر · مانح · الأموال المقيدة · مدقق الإعلان · الموقع</p></div>
+  <div class="card"><h3>المرحلة 2 · 6 أسابيع</h3><p>رحلة المستفيد · عيني · تطوع · المجلس</p></div>
+  <div class="card"><h3>المرحلة 3 · 4 أسابيع</h3><p>منح · أثر · المساعد الذكي الكامل · تطبيق جوال</p></div>
+ </div>
+</section>
+
+<section id="open">
+ <h2>قرارات مطلوبة من خالد</h2>
+ <div class="grid g2">
+  <div class="card"><p>١ · الاسم «أثر كُن» أو بديل</p><p>٢ · الأسعار المقترحة والطريقة الافتراضية لتقديم الموقع</p><p>٣ · عدد جمعيات منحة كُن في السنة</p><p>٤ · هل نبدأ بمدينة واحدة · جدة أو المدينة المنورة</p></div>
+  <div class="card"><p>٥ · محامي يراجع نموذج الرعاية والعقد مع النص المعتمد لقواعد الحوكمة</p><p>٦ · مزود الاستضافة داخل المملكة</p><p>٧ · أول ثلاث جمعيات نعرض عليها · وأول شركتين راعيتين</p><p>٨ · من يبني المرحلة الأولى</p></div>
+ </div>
+ <div class="note">نتحقق قبل أي عرض رسمي من: النص المعتمد لقواعد حوكمة جمع التبرعات · إتاحة الربط التقني مع منصة إحسان ومنصة التطوع · متطلبات بوابات الدفع للجمعيات · وضع ضريبة القيمة المضافة على الاشتراك للجهات غير الربحية</div>
+</section>
+
+</main>
+<footer><div class="wrap">أثر كُن · مسودة عمل داخلية من كُن أنليميتيد · ديسمبر 2026 · <a href="https://kon-athar.vercel.app/app/">افتح النظام التجريبي</a></div></footer>
+<script>document.querySelectorAll('table').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&h[i])c.dataset.l=h[i]}))})</script>
+<script>window.KX={"kind": "ripple", "accent": "#c6a769", "primary": "#efe7d8", "tint": "#74baad", "k3d": "https://kon-athar.vercel.app/kon3d.js"}</script><script id="kx-js">!function(){"use strict";var e=Object.assign({hero:"header.hero,.hero,header,.top",kind:"gyro",k3d:"kon3d.js",reveal:".card,.c,.mod,.phase,.gap,.rule,.tbl,.tw,.price,.layer,.auto,.stat,.note,section h2,.sec-h"},window.KX||{}),t=matchMedia("(prefers-reduced-motion: reduce)").matches,n=function(e,t){return(t||document).querySelector(e)}(e.hero);if(n){n.classList.add("kx-bphero");var r=document.createElement("div");r.className="kx-bp3d",r.dataset.kon3d=e.kind,r.dataset.shadow="0",e.zoom&&(r.dataset.zoom=e.zoom),r.dataset.accent=e.accent||"#C09956",r.dataset.primary=e.primary||"#efe7d8",r.dataset.tint=e.tint||"#5E8C7A";var a=n.firstElementChild&&/wrap|^w$/.test(n.firstElementChild.className)&&matchMedia("(max-width:959px)").matches?n.firstElementChild:n;a.insertBefore(r,a.firstChild);var o=document.createElement("script");o.src=e.k3d,o.async=!0,document.head.appendChild(o)}var s=document.createElement("div");s.className="kx-prog",document.body.appendChild(s);var c=!1;function i(){c=!1;var e=document.documentElement.scrollHeight-innerHeight;s.style.transform="scaleX("+(e>0?Math.min(scrollY/e,1):0)+")"}if(addEventListener("scroll",function(){c||(c=!0,requestAnimationFrame(i))},{passive:!0}),"IntersectionObserver"in window&&!t){var d=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("kx-vis"),d.unobserve(e.target))})},{rootMargin:"0px 0px -6% 0px",threshold:.05}),l=innerHeight,m=0,u=null;(function(e,t){return[].slice.call((t||document).querySelectorAll(e))})(e.reveal).forEach(function(e){e.closest(".kx-bphero")||e.closest(".kx-rv")||e.getBoundingClientRect().top<.95*l||(e.parentNode!==u&&(u=e.parentNode,m=0),e.style.setProperty("--i",Math.min(m++,5)),e.classList.add("kx-rv"),d.observe(e))})}document.documentElement.classList.add("kx-load"),setTimeout(function(){document.documentElement.classList.remove("kx-load")},1800)}();
+</script></body>
+</html>
