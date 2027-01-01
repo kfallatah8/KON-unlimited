@@ -5,98 +5,304 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#03191c">
-<title>مِرآة كُن · تجربة المجوهرات على نفسك قبل الشراء</title>
-<meta name="description" content="مرآة كُن تحول صورة أي قطعة مجوهرات إلى تجربة حية على الوجه واليد خلال ثوان">
+<title>مِرآة كُن · تجربة المجوهرات على العميلة من جوالها</title>
+<meta name="description" content="مرآة كُن تضع الحلق والعقد والخاتم والسوار على العميلة بمقاسها الحقيقي من كاميرا جوالها ومن غير تطبيق">
 <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="m.css">
+<link rel="preload" as="image" href="l/hero.webp" media="(min-width:900px)"><link rel="preload" as="image" href="l/hero-s.webp" media="(max-width:899px)">
 <style>
-header{padding:calc(env(safe-area-inset-top) + 18px) 0 18px}
+body{font-size:19px}
+header{position:absolute;inset:0 0 auto 0;z-index:5;padding:calc(env(safe-area-inset-top) + 16px) 0 16px}
 header .wrap{display:flex;justify-content:space-between;align-items:center}
-header nav a{font-size:16px;color:var(--dim);text-decoration:none;margin-inline-start:22px}
-.hero{padding:56px 0 80px;display:grid;gap:44px;align-items:center}
-@media(min-width:920px){.hero{grid-template-columns:1.05fr .95fr;padding:90px 0 110px}}
-.hero h1{font-size:clamp(36px,7.4vw,64px);margin:12px 0 22px}
-.hero p.lead{font-size:20px;color:var(--dim);max-width:34ch;margin-bottom:34px}
+header nav{display:flex;gap:22px}
+header nav a{font-size:17px;color:var(--ink);text-decoration:none;opacity:.86}
+header nav a:hover{opacity:1;color:var(--gold-hi)}
+.wrap{width:min(1180px,100% - 44px)}
+h2{font-size:clamp(30px,4.6vw,54px);line-height:1.28}
+p{max-width:34em}
+.dim{color:var(--dim)}
+section{padding:84px 0}
+@media(min-width:900px){section{padding:128px 0}}
+
+/* hero */
+.hero{padding:0;min-height:100svh;display:grid}
+.hero .pic{position:relative;height:46svh;min-height:300px;overflow:hidden}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;background:linear-gradient(to top,#03191c,rgba(3,25,28,0))}
+.hero .pic::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:130px;background:linear-gradient(to bottom,rgba(2,18,20,.82),rgba(2,18,20,0))}
+.hero .say{padding:6px 22px 40px}
+.hero h1{font-size:clamp(40px,10.6vw,84px);line-height:1.2;margin-bottom:16px}
+.hero .lead{font-size:19px;color:var(--dim);margin-bottom:26px;max-width:28em}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.cta .btn{min-width:200px}
-.stage{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#0a2b2e}
-.stage img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
-.stage .tag{position:absolute;bottom:18px;inset-inline:18px;display:flex;justify-content:space-between;align-items:center;background:#021214d9;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:16px}
-.stage .tag b{font-family:var(--serif);font-weight:600;font-size:19px}
-.stage .tag span{color:var(--gold-hi)}
-section{padding:80px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(28px,5vw,42px);margin-bottom:18px;max-width:22ch}
-.sub{color:var(--dim);max-width:56ch;margin-bottom:40px}
-.big{font-family:var(--serif);font-size:clamp(24px,4.2vw,36px);line-height:1.6;max-width:30ch}
-.big em{font-style:normal;color:var(--gold-hi)}
-.cols{display:grid;gap:36px}
-@media(min-width:860px){.cols{grid-template-columns:repeat(3,1fr)}}
-.cols h3{font-size:22px;margin-bottom:8px}
-.cols p{color:var(--dim);font-size:17px}
-.cols .n{font-family:var(--serif);color:var(--gold);font-size:18px;display:block;margin-bottom:8px}
-.two{display:grid;gap:22px}
-@media(min-width:860px){.two{grid-template-columns:1fr 1fr}}
-.door{border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:border-color .25s}
-.door:hover{border-color:var(--gold)}
-.door b{font-family:var(--serif);font-size:26px}
-.door p{color:var(--dim)}
-.door span{color:var(--gold);margin-top:auto}
-.list{display:grid;gap:0}
-.list div{display:grid;grid-template-columns:1fr;gap:4px;padding:22px 0;border-bottom:1px solid var(--line)}
-@media(min-width:860px){.list div{grid-template-columns:260px 1fr;gap:30px}}
-.list b{font-family:var(--serif);font-size:20px;font-weight:600}
-.list p{color:var(--dim)}
-footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--faint);font-size:15px}
+.cta .btn{flex:1 1 180px;min-height:56px;font-size:18px}
+.hero .cap{font-size:15px;color:var(--faint);margin-top:22px}
+@media(min-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:stretch;min-height:min(100svh,900px)}
+  .hero .pic{order:2;height:auto;min-height:min(100svh,900px)}
+  .hero .pic img{object-position:50% 50%}
+  .hero .pic::after{inset:0 0 0 auto;width:24%;height:auto;background:linear-gradient(to left,#03191c,rgba(3,25,28,0))}
+  .hero .say{order:1;align-self:center;padding:120px max(22px,calc((100vw - 1180px)/2)) 60px 56px}
+  .hero .lead{font-size:22px}
+  .cta .btn{flex:0 0 auto;min-width:210px}
+}
+
+/* before / after */
+.cmp-sec .wrap{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.cmp-sec .wrap{grid-template-columns:.9fr 1fr;gap:80px}}
+.cmp{position:relative;aspect-ratio:11/15;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--p:50%;max-height:84svh;margin-inline:auto;width:100%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .b{clip-path:inset(0 0 0 var(--p))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--gold-hi)}
+.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:2px solid var(--gold-hi);background:#03191ccc}
+.cmp .bar::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:18px;height:10px;margin:-5px -9px;border-inline:2px solid var(--gold-hi)}
+.cmp span{position:absolute;bottom:14px;font-size:16px;color:#fff;text-shadow:0 1px 10px #000,0 0 2px #000}
+.cmp .la{left:16px}.cmp .lb{right:16px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp-sec h2{margin-bottom:20px}
+.cmp-sec p+p{margin-top:12px}
+
+/* the insight */
+.say-big{text-align:center}
+.say-big .q{max-width:none;font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.4vw,72px);line-height:1.38}
+.say-big .q b{display:block;color:var(--gold-hi);font-weight:700}
+.say-big .q+.q{margin-top:.55em}
+.say-big p{margin:36px auto 0;color:var(--dim);font-size:20px;max-width:26em}
+
+/* pieces that turn */
+.turn-sec{background:linear-gradient(#021214,#021214);border-block:1px solid var(--line)}
+.turn-sec .wrap{display:grid;gap:30px}
+@media(min-width:900px){.turn-sec .wrap{grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}}
+.turn-sec h2{margin-bottom:20px}
+.spins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spin{position:relative;height:300px}
+@media(min-width:900px){.spin{height:390px}}
+.spin img{position:absolute;max-width:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.spin figcaption{position:absolute;inset:auto 0 0 0;text-align:center;font-size:16px;color:var(--faint)}
+.dial{margin-top:18px;display:grid;gap:8px}
+.dial input{width:100%;accent-color:var(--gold);height:34px}
+.dial label{font-size:16px;color:var(--faint);text-align:center}
+
+/* details */
+.det h2{margin-bottom:46px;max-width:15em}
+.det .grid{display:grid;gap:44px}
+.det figure img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.det figure.n img{aspect-ratio:1000/972}
+.det h3{font-size:25px;margin:16px 0 6px}
+.det .t{border-top:1px solid var(--line);padding-top:18px}
+.det .t h3{margin-top:0}
+.det p{color:var(--dim)}
+@media(min-width:900px){
+  .det .grid{grid-template-columns:1.15fr .85fr;gap:70px 80px;align-items:start}
+  .det figure.n{margin-top:150px}
+  .det .ts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+}
+@media(max-width:899px){.det .ts{display:grid;gap:28px}}
+
+/* for the brands */
+.br h2{margin-bottom:18px}
+.br .intro{color:var(--dim);margin-bottom:46px}
+.flow{display:grid;gap:14px;align-items:center}
+.flow figure{position:relative}
+.flow img{width:100%;display:block}
+.flow .cut{background-color:#072427;background-image:linear-gradient(45deg,#0b3034 25%,transparent 25%),linear-gradient(-45deg,#0b3034 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#0b3034 75%),linear-gradient(-45deg,transparent 75%,#0b3034 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;padding:34px 18px}
+.flow figcaption{font-size:16px;color:var(--faint);margin-top:10px}
+.flow .arr{height:34px;width:1px;background:var(--gold);margin:4px auto;position:relative}
+.flow .arr::after{content:"";position:absolute;bottom:0;left:-4px;width:9px;height:9px;border:solid var(--gold);border-width:0 1px 1px 0;transform:rotate(45deg)}
+@media(min-width:900px){
+  .flow{grid-template-columns:1fr 44px 1fr 44px .78fr;gap:18px}
+  .flow .arr{width:100%;height:1px;margin:0}
+  .flow .arr::after{bottom:-4px;left:0;transform:rotate(135deg)}
+}
+.pearl{margin-top:64px;padding-top:40px;border-top:1px solid var(--line);display:grid;gap:26px;align-items:center}
+.pearl .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pearl .pair div{background:#072427;padding:18px 12px;display:grid;place-items:center;min-height:120px}
+.pearl .pair img{max-height:110px;width:auto;max-width:100%}
+.pearl .pair small{display:block;font-size:15px;color:var(--faint);margin-top:8px;text-align:center}
+.pearl h3{font-size:26px;margin-bottom:8px}
+.pearl p{color:var(--dim)}
+@media(min-width:900px){.pearl{grid-template-columns:1fr 1fr;gap:80px}}
+.br .go{margin-top:44px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.br .go small{font-size:16px;color:var(--faint)}
+
+/* where it opens */
+.where .wrap{display:grid;gap:26px}
+@media(min-width:900px){.where .wrap{grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start}}
+.where .run{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.8;max-width:none}
+.where .run b{color:var(--gold-hi);font-weight:700}
+
+/* privacy */
+.priv{background:#021214;border-block:1px solid var(--line);text-align:center}
+.priv h2{font-size:clamp(36px,7.6vw,88px)}
+.priv p{margin:22px auto 0;color:var(--dim);font-size:21px}
+
+/* how we work with a house */
+.deal h2{margin-bottom:56px}
+.line{display:grid;gap:0;position:relative}
+.line div{position:relative;padding:0 26px 38px 0;border-right:1px solid var(--line2)}
+.line div::before{content:"";position:absolute;right:-6px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.line div:last-child{padding-bottom:0}
+.line b{display:block;font-family:var(--serif);font-size:24px;color:var(--gold-hi);margin-bottom:4px}
+.line p{color:var(--ink)}
+@media(min-width:900px){
+  .line{grid-template-columns:repeat(3,1fr)}
+  .line div{padding:34px 0 0 40px;border-right:0;border-top:1px solid var(--line2)}
+  .line div::before{right:0;top:-6px}
+}
+.deal .more{margin-top:60px;font-size:21px;color:var(--dim);max-width:32em}
+
+/* last word */
+.end{text-align:center;padding-bottom:110px}
+.end h2{font-size:clamp(34px,6.4vw,70px);margin-bottom:30px}
+.end .btn{min-width:240px;min-height:60px;font-size:19px}
+.end p{margin:26px auto 0;font-size:18px;color:var(--dim)}
+.end p a{color:var(--gold-hi);text-underline-offset:5px}
+footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--faint);font-size:15px}
+footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--faint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><i>م</i>مِرآة كُن</a><nav><a href="try.html">المرآة</a><a href="studio.html">للبراندات</a><a href="plan/">الخطة</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="./"><i>م</i>مِرآة كُن</a><nav><a href="try.html">المرآة</a><a href="#brands">للعلامات</a></nav></div></header>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <p class="eyebrow">مِرآة كُن</p>
-      <h1>القطعة على أذنها قبل أن تصل إلى بيتها</h1>
-      <p class="lead">صورة واحدة من كتالوجكم تصبح تجربة حية على الوجه واليد خلال ثوان في المتجر وعلى الجوال وفي واتساب</p>
-      <div class="cta"><a class="btn btn-gold" href="try.html">جربي الآن</a><a class="btn btn-line" href="studio.html">حولوا صورة قطعتكم</a></div>
-    </div>
-    <a class="stage" href="try.html?p=drop">
-      <img class="ph" src="p/hero.webp" alt="عقد وحلق ذهب على عميلة داخل المرآة">
-      <div class="tag"><b>قطرة مع مدار</b><span>جربي الطقم</span></div>
-    </a>
+<section class="hero">
+  <div class="pic"><picture><source media="(min-width:900px)" srcset="l/hero.webp"><img src="l/hero-s.webp" alt="شابة تجرب حلق ذهب دائري في مرآة كُن" fetchpriority="high"></picture></div>
+  <div class="say">
+    <h1>تلبس القطعة قبل أن تزور المحل</h1>
+    <p class="lead">مِرآة كُن تضع الحلق والعقد والخاتم والسوار على عميلتكم بمقاسها الحقيقي من كاميرا جوالها ومن غير تطبيق</p>
+    <div class="cta"><a class="btn btn-gold" href="try.html">جربي المرآة الآن</a><a class="btn btn-line" href="#brands">لأصحاب العلامات</a></div>
+    <p class="cap">الصورة لقطة من المرآة كما خرجت والحلق قطعة مدار</p>
   </div>
+</section>
 
-  <section><div class="wrap">
-    <p class="big">المرأة في المعرض تجرب ثلاث قطع وتشتري واحدة <em>وعلى الجوال لا تجرب شيئا فلا تشتري شيئا</em> والفرق بين الحالتين ليس السعر بل المرآة</p>
-  </div></section>
+<section class="cmp-sec"><div class="wrap">
+  <div class="cmp" id="cmp">
+    <img src="l/cmp-a.webp" alt="الصورة بعد المرآة وعلى العنق عقد ذهب" loading="lazy">
+    <img class="b" src="l/cmp-b.webp" alt="الصورة نفسها قبل المرآة" loading="lazy">
+    <i class="bar"></i><span class="la">بعد</span><span class="lb">قبل</span>
+    <input type="range" min="0" max="100" value="50" aria-label="حركوا الخط بين الصورة قبل المرآة وبعدها">
+  </div>
+  <div>
+    <h2>الصورة نفسها قبل المرآة وبعدها</h2>
+    <p class="dim">اسحبوا الخط يمينا ويسارا</p>
+    <p class="dim">العقد يستقر على العنق بمقاسه والسلسلة تغيب تحت الشعر كما تغيب السلسلة الحقيقية</p>
+  </div>
+</div></section>
 
-  <section><div class="wrap">
-    <h2>ثلاث خطوات ولا شيء غيرها</h2>
-    <div class="cols">
-      <div><span class="n">١</span><h3>صورة القطعة</h3><p>صورة الكتالوج الحالية تكفي والمرآة تقص الخلفية وتفصل الزوج وتعرف النوع بنفسها</p></div>
-      <div><span class="n">٢</span><h3>المقاس الحقيقي</h3><p>القطعة تظهر بحجمها الفعلي على الأذن أو الرقبة أو الإصبع أو المعصم وتأخذ إضاءة المكان وتتحرك مع الحركة</p></div>
-      <div><span class="n">٣</span><h3>صورة تنتشر</h3><p>العميلة تلتقط صورتها مع القطعة وترسلها لأختها وصديقتها ومن يهدي فتأتي الزيارة التالية دون إعلان</p></div>
+<section class="say-big"><div class="wrap">
+  <p class="q">صورة الكتالوج تجيب عن سؤال واحد <b>هل القطعة جميلة</b></p>
+  <p class="q">والعميلة تسأل سؤالا آخر <b>كيف أبدو بها</b></p>
+  <p>المرآة تجيب السؤال الثاني وهو السؤال الذي يسبق قرار الشراء</p>
+</div></section>
+
+<section class="turn-sec"><div class="wrap">
+  <div>
+    <h2>تدير رأسها فتدور القطعة معها</h2>
+    <p class="dim">كل قطعة في المرآة مصورة من زوايا كثيرة بمقاسها الفعلي فيظهر جانب الحلق حين تلتفت ويظهر وجهه حين تواجه المرآة</p>
+  </div>
+  <div>
+    <div class="spins">
+      <figure class="spin" data-id="hoop" data-h="236"><img alt="حلق مدار من زاوية تتغير"><figcaption>حلق مدار</figcaption></figure>
+      <figure class="spin" data-id="emerald" data-h="214"><img alt="حلق زمرد من زاوية تتغير"><figcaption>حلق زمرد</figcaption></figure>
     </div>
-  </div></section>
+    <div class="dial"><input id="dial" type="range" min="-30" max="80" value="30" aria-label="زاوية القطعة"><label for="dial">حركوا المؤشر لتديروا القطعتين</label></div>
+  </div>
+</div></section>
 
-  <section><div class="wrap">
-    <h2>بابان إلى المرآة</h2>
-    <div class="two">
-      <a class="door" href="try.html"><b>للعميلة</b><p>تختار القطعة وتراها عليها فورا بالكاميرا أو على صورة من جهازها ولا تغادر أي صورة جهازها</p><span>افتحي المرآة</span></a>
-      <a class="door" href="studio.html"><b>للبراند ومحل الذهب</b><p>ارفعوا صور القطع دفعة واحدة وتصبح قابلة للتجربة خلال ثوان على موقعكم وفي المحل عبر رمز على الفاترينة</p><span>افتحوا الاستوديو</span></a>
+<section class="det"><div class="wrap">
+  <h2>تفاصيل صغيرة تجعل العين تصدق</h2>
+  <div class="grid">
+    <figure><img src="l/ear.webp" alt="حلق دائري يتدلى من شحمة الأذن" loading="lazy"><h3>المقاس</h3><p>الحلق يتدلى من شحمة الأذن بحجمه الفعلي بالمليمتر ويميل مع ميل الرأس</p></figure>
+    <figure class="n"><img src="l/neck.webp" alt="عقد ذهب على العنق وخصلات الشعر أمام السلسلة" loading="lazy"><h3>الشعر</h3><p>خصلات الشعر تبقى أمام السلسلة والحلق كما في الواقع</p></figure>
+    <div class="ts">
+      <div class="t"><h3>الضوء</h3><p>المعدن يأخذ لونه ولمعته من ضوء المكان الذي تقف فيه</p></div>
+      <div class="t"><h3>اللقطة</h3><p>تحفظها بدقة عالية وترسلها لمن تستشيره قبل الشراء</p></div>
     </div>
-  </div></section>
+  </div>
+</div></section>
 
-  <section><div class="wrap">
-    <h2>ما الذي يجعلها مختلفة</h2>
-    <div class="list">
-      <div><b>عربية من أصلها</b><p>مصممة لعميلة الخليج من اختيار الطقم إلى الشبكة والهدية ومع مراعاة الحجاب تبدأ التجربة باليد إذا كانت الأذن مغطاة</p></div>
-      <div><b>تعمل على الجهاز</b><p>لا رفع لصور الوجه ولا تخزين لها وهذا ما يطمئن العميلة ويختصر طريق الموافقات</p></div>
-      <div><b>من الصورة إلى التجربة في ثوان</b><p>لا نماذج ثلاثية مكلفة لكل قطعة والمجسم يضاف فقط للقطع التي تستحقه</p></div>
-      <div><b>تعرف ما يحدث أمام المرآة</b><p>أي قطعة جربت أكثر وأيها جربت ولم تشتر ولماذا وهذه قراءة لا يملكها اليوم أي محل ذهب</p></div>
+<section class="br" id="brands"><div class="wrap">
+  <h2>صورة من كتالوجكم تكفي</h2>
+  <p class="intro">ارفعوا صورة القطعة كما هي فيقصها الاستوديو على جهازكم في ثوان ويعرف نوعها ويضعها على العميلة بمقاسها</p>
+  <div class="flow">
+    <figure><img src="l/cat.webp" alt="صورة كتالوج لعقد ذهب بحجر واحد" loading="lazy"><figcaption>صورة الكتالوج</figcaption></figure>
+    <i class="arr"></i>
+    <figure><div class="cut"><img src="l/cut.webp" alt="العقد بعد قص الخلفية" loading="lazy"></div><figcaption>القطعة بعد القص</figcaption></figure>
+    <i class="arr"></i>
+    <figure><img src="l/on.webp" alt="العقد نفسه على عنق شابة داخل المرآة" loading="lazy"><figcaption>على العميلة</figcaption></figure>
+  </div>
+  <div class="pearl">
+    <div class="pair">
+      <div><span><img src="l/pearl-0.webp" alt="حلق لؤلؤ اختفت لؤلؤته بعد القص" loading="lazy"><small>القص الأول</small></span></div>
+      <div><span><img src="l/pearl-1.webp" alt="حلق اللؤلؤ كاملا بعد اللمس" loading="lazy"><small>بعد اللمس</small></span></div>
     </div>
-  </div></section>
+    <div><h3>واللؤلؤ الأبيض على خلفية فاتحة</h3><p>أصعب ما يقص لأن لونه من لون خلفيته فيختفي مع القص ثم يعود كاملا حين تلمسونه في الصورة</p></div>
+  </div>
+  <div class="go"><a class="btn btn-gold" href="studio.html">افتحوا الاستوديو</a><small>أفضل نتيجة لقطعة كاملة داخل الإطار على خلفية سادة</small></div>
+</div></section>
+
+<section class="where"><div class="wrap">
+  <h2>تفتح حيث تكون عميلتكم</h2>
+  <p class="run"><b>في المحل</b> رمز على الفاترينة يفتح المرآة على القطعة التي أمامها <b>وعلى موقعكم</b> زر بجانب كل قطعة <b>وفي واتساب</b> رابط ترسله البائعة فتجرب العميلة من بيتها</p>
+</div></section>
+
+<section class="priv"><div class="wrap">
+  <h2>صورتها لا تغادر جوالها</h2>
+  <p>المرآة تعمل كلها على الجهاز فلا ترفع صورة ولا تحفظ وجها</p>
+</div></section>
+
+<section class="deal"><div class="wrap">
+  <h2>كيف نعمل مع بيت المجوهرات</h2>
+  <div class="line">
+    <div><b>من اليوم الأول</b><p>رسوم تشغيل أساسية ونجهز قطعكم في المرآة</p></div>
+    <div><b>في اليوم الثلاثين</b><p>نتفق معكم على أهداف مشتركة تقاس بالأرقام</p></div>
+    <div><b>بعد تحقيق الأهداف</b><p>حصة من الربح الذي أضفناه</p></div>
+  </div>
+  <p class="more">وكُن تعمل معكم قسما خارجيا للتطوير والمرآة أول ما نضعه بين أيديكم وبعدها التصوير والمتجر والتسويق</p>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>جربيها على نفسك الآن</h2>
+  <a class="btn btn-gold" href="try.html">افتحي المرآة</a>
+  <p>ولأصحاب العلامات <a href="https://kon-unlimited.com">تحدثوا مع كُن</a></p>
+</div></section>
 </main>
 
-<footer><div class="wrap">مِرآة كُن من كُن · الصور الحالية لقطع توضيحية من استوديو كُن</div></footer>
+<footer><div class="wrap"><span>مِرآة كُن من كُن · الوجوه من مصورين على Unsplash والقطع من تصميم استوديو كُن</span><span>للفريق <a href="plan/">الخطة</a> · <a href="numbers/">الأرقام</a></span></div></footer>
+
+<script src="pieces.js"></script>
+<script>
+(() => {
+  // before / after
+  const cmp = document.getElementById('cmp'), rng = cmp.querySelector('input');
+  const set = (v) => { v = Math.max(3, Math.min(97, v)); cmp.style.setProperty('--p', v + '%'); rng.value = v; };
+  rng.addEventListener('input', () => set(+rng.value));
+  let touched = false; cmp.addEventListener('pointerdown', () => { touched = true; }, { once: true });
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) new IntersectionObserver((es, ob) => {
+    if (!es[0].isIntersecting) return; ob.disconnect();
+    const t0 = performance.now(); (function go(t) { if (touched) return; const u = Math.min(1, (t - t0) / 2600); set(50 + 26 * Math.sin(u * Math.PI * 2) * (1 - u * .35)); if (u < 1) requestAnimationFrame(go); else set(50); })(t0);
+  }, { threshold: .5 }).observe(cmp);
+
+  // pieces that turn: the same views the mirror uses
+  const P = window.MIRAH_PIECES || [], dial = document.getElementById('dial'), spins = [...document.querySelectorAll('.spin')].map((el) => {
+    const p = P.find((x) => x.id === el.dataset.id); if (!p) return null;
+    p.views.forEach((v) => { new Image().src = v.src; });
+    return { el, img: el.querySelector('img'), views: p.views, h: +el.dataset.h * (innerWidth >= 900 ? 1.32 : 1), hmm: Math.max(...p.views.map((v) => v.mm * v.r)) };
+  }).filter(Boolean);
+  const turn = (a) => spins.forEach((s) => {
+    let v = s.views[0]; for (const x of s.views) if (Math.abs(x.a - a) < Math.abs(v.a - a)) v = x;
+    const k = s.h / s.hmm, w = v.mm * k, h = w * v.r;
+    if (s.img.getAttribute('src') !== v.src) s.img.src = v.src;
+    s.img.style.cssText = `width:${w}px;height:${h}px;left:calc(50% - ${v.ax * w}px);top:${22 - v.ay * h}px`;
+  });
+  let used = false; dial.addEventListener('input', () => { used = true; turn(+dial.value); });
+  turn(+dial.value);
+  if (!still && 'IntersectionObserver' in window) new IntersectionObserver((es, ob) => {
+    if (!es[0].isIntersecting) return; ob.disconnect();
+    const t0 = performance.now(); (function go(t) { if (used) return; const u = (t - t0) / 5200, a = 25 + 55 * Math.sin(u * Math.PI * 2); dial.value = a; turn(a); if (u < 2) requestAnimationFrame(go); })(t0);
+  }, { threshold: .4 }).observe(dial);
+})();
+</script>
 </body>
 </html>

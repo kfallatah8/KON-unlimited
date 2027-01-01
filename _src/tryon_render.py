@@ -154,11 +154,11 @@ def build_drop():
     g1 = S.parent([g]); g1.location = (0, -0.1, -1.42)  # top of the hook at the lobe
     return g1, 3.4
 
-def render_ear(pid, builder, views=EAR_VIEWS):
+def render_ear(pid, builder, views=EAR_VIEWS, centre=0.36):
     stage(); ear_lights()
     g, span = builder()
     rot = S.parent([g])
-    cam, cx, cy = ortho((0, 1, 0), (0, 0, 1), span, PX, PX, target=(0, 0, -span * 0.36))
+    cam, cx, cy = ortho((0, 1, 0), (0, 0, 1), span, PX, PX, target=(0, 0, -span * centre))
     for a in views:
         rot.rotation_euler = (0, 0, math.radians(a)); bpy.context.view_layer.update()
         shot(pid, f'y{a:+d}'.replace('+', 'p').replace('-', 'm'), a, cam, cx, cy, span)
@@ -302,7 +302,7 @@ def render_namedisc(pid):
 
 JOBS = {
     'hoop': lambda: render_ear('hoop', build_hoop),
-    'pearl': lambda: render_ear('pearl', build_pearl, [-30, -10, 10, 30, 50, 70]),
+    'pearl': lambda: render_ear('pearl', build_pearl, [-30, -10, 10, 30, 50, 70], centre=0.0),   # a stud sits on the anchor, so centre the frame on it
     'emerald': lambda: render_ear('emerald', build_drop),
     'solitaire': lambda: render_ring('solitaire', build_solitaire),
     'rawda': lambda: render_ring('rawda', build_rawda),
@@ -318,6 +318,6 @@ if __name__ == '__main__':
     if only:
         v = [int(x) for x in only.split(',')]
         EAR_VIEWS[:] = v; RING_VIEWS[:] = v; WRIST_VIEWS[:] = v
-        JOBS['pearl'] = lambda: render_ear('pearl', build_pearl, v)
+        JOBS['pearl'] = lambda: render_ear('pearl', build_pearl, v, centre=0.0)
     for j in (list(JOBS) if WANT == 'all' else WANT.split(',')):
         JOBS[j]()

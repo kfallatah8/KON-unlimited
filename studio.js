@@ -3,7 +3,7 @@
 const $ = (s) => document.querySelector(s);
 const DEF = { earrings: 22, necklace: 420, ring: 21, bracelet: 64 };
 const NOTE = { earrings: 'عرض قطعة واحدة من الزوج', necklace: 'طول السلسلة كاملة والمرآة تضبط مكانها على الرقبة', ring: 'القطر الخارجي للخاتم تقريبا', bracelet: 'القطر الداخلي للسوار' };
-let src = null, srcData = null, cut = null, parts = null, state = { type: 'earrings', mode: 'drop', mm: 22, name: '' };
+let src = null, srcData = null, srcCv = null, cut = null, parts = null, edits = [], tool = null, state = { type: 'earrings', mode: 'drop', mm: 22, name: '' };
 
 // ---------- storage ----------
 const dbp = new Promise((ok, no) => { const r = indexedDB.open('mirah', 1); r.onupgradeneeded = () => r.result.createObjectStore('pieces', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = no; });
@@ -17,7 +17,7 @@ function toData(img, max = 1100) {
   const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
   const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
-  return x.getImageData(0, 0, c.width, c.height);
+  srcCv = c; return x.getImageData(0, 0, c.width, c.height);
 }
 function hasAlpha(d) { let n = 0; for (let i = 3; i < d.data.length; i += 16) if (d.data[i] < 250) n++; return n > d.data.length / 16 * .05; }
 function bgField(d) {
@@ -49,7 +49,15 @@ function cutout(d, tol) {
     if (a > 0 && a < 1) { o[i] = Math.max(0, Math.min(255, (r - (1 - a) * br) / a)); o[i + 1] = Math.max(0, Math.min(255, (g - (1 - a) * bg) / a)); o[i + 2] = Math.max(0, Math.min(255, (b - (1 - a) * bb) / a)); }
     o[i + 3] = Math.round(a * 255);
   }
-  despeckle(out); return out;
+  dehaze(out); despeckle(out); return out;
+}
+function dehaze(im) {      // faint leftovers that touch nothing solid would show as a veil on the skin
+  const { width: w, height: h, data } = im, solid = new Uint8Array(w * h), nearS = new Uint8Array(w * h), R = 3;
+  for (let p = 0; p < w * h; p++) if (data[p * 4 + 3] > 150) solid[p] = 1;
+  const tmp = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let v = 0; for (let d = -R; d <= R && !v; d++) { const q = x + d; if (q >= 0 && q < w && solid[y * w + q]) v = 1; } tmp[y * w + x] = v; }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let v = 0; for (let d = -R; d <= R && !v; d++) { const q = y + d; if (q >= 0 && q < h && tmp[q * w + x]) v = 1; } nearS[y * w + x] = v; }
+  for (let p = 0; p < w * h; p++) if (!nearS[p] && data[p * 4 + 3] < 110) data[p * 4 + 3] = 0;
 }
 function despeckle(im) {   // drop tiny islands (dust, noise) keep real parts
   const { width: w, height: h, data } = im, seen = new Uint8Array(w * h), st = [], comps = [];
@@ -99,16 +107,106 @@ function cropTo(im, b, pad = 6) {
   c.getContext('2d').drawImage(t, b.x, b.y, b.w, b.h, pad, pad, b.w, b.h); return c;
 }
 
+// ---------- touch tools: wipe what is left of the background, bring back a pale part ----------
+function wipe(im, x0, y0) {           // remove the touching area whose colour is close to the touched spot
+  const { width: w, height: h, data } = im; let sr = 0, sg = 0, sb = 0, n = 0;
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const x = x0 + dx, y = y0 + dy; if (x < 0 || y < 0 || x >= w || y >= h) continue; const i = (y * w + x) * 4; if (data[i + 3] < 40) continue; sr += data[i]; sg += data[i + 1]; sb += data[i + 2]; n++; }
+  if (!n) return 0; sr /= n; sg /= n; sb /= n; const ss = Math.max(sr, sg, sb) - Math.min(sr, sg, sb);
+  // close in brightness and in how colourful it is: a grey shadow must not spread into the gold beside it
+  const near = (i) => { if (data[i + 3] < 24 || (guard && guard[i >> 2])) return false; const r = data[i], g = data[i + 1], b = data[i + 2];
+    return Math.sqrt(.3 * (r - sr) ** 2 + .59 * (g - sg) ** 2 + .11 * (b - sb) ** 2) + 1.3 * Math.abs(Math.max(r, g, b) - Math.min(r, g, b) - ss) < 38; };
+  const seen = new Uint8Array(w * h), st = []; let cnt = 0;
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const x = x0 + dx, y = y0 + dy; if (x < 0 || y < 0 || x >= w || y >= h) continue; const p = y * w + x; if (near(p * 4)) { seen[p] = 1; st.push(p); } }
+  while (st.length) { const p = st.pop(), x = p % w; data[p * 4 + 3] = 0; cnt++;
+    for (const q of [p - 1, p + 1, p - w, p + w]) { if (q < 0 || q >= w * h || seen[q]) continue; if ((q === p - 1 && x === 0) || (q === p + 1 && x === w - 1)) continue; if (!near(q * 4)) continue; seen[q] = 1; st.push(q); } }
+  return cnt;
+}
+let guard = null;                     // what a touch brought back is never wiped by a later touch beside it
+function keep(im, mask) {             // bring the original pixels back where the mask says the piece is
+  const { data } = im, s = srcData.data; let cnt = 0;
+  if (!guard || guard.length !== mask.length) guard = new Uint8Array(mask.length);
+  for (let p = 0; p < mask.length; p++) if (mask[p] > 128) guard[p] = 1;
+  for (let p = 0; p < mask.length; p++) { const a = mask[p]; if (a <= data[p * 4 + 3]) continue; const i = p * 4; data[i] = s[i]; data[i + 1] = s[i + 1]; data[i + 2] = s[i + 2]; data[i + 3] = a; cnt++; }
+  return cnt;
+}
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let touchSeg = null, touchP = null;
+function ensureTouch() {
+  return touchP || (touchP = (async () => {
+    const vision = await import('./vendor/vision_bundle.mjs');
+    const files = await vision.FilesetResolver.forVisionTasks(new URL('./vendor/wasm', location.href).href);
+    const mk = (delegate) => vision.InteractiveSegmenter.createFromOptions(files, { baseOptions: { modelAssetPath: './vendor/magic_touch.tflite', delegate }, outputCategoryMask: false, outputConfidenceMasks: true });
+    if (IS_IOS) touchSeg = await mk('CPU'); else { try { touchSeg = await mk('GPU'); } catch (e) { touchSeg = await mk('CPU'); } }
+  })().catch((e) => { touchP = null; throw e; }));
+}
+async function touchMask(x0, y0) {    // the object under the finger, as an alpha mask the size of the photo
+  await ensureTouch();
+  const w = srcData.width, h = srcData.height; let out = null;
+  touchSeg.segment(srcCv, { keypoint: { x: x0 / w, y: y0 / h } }, (r) => {
+    let best = null, bv = -1;
+    for (const m of r.confidenceMasks || []) { const a = m.getAsFloat32Array(), mx = Math.min(m.width - 1, Math.round(x0 / w * m.width)), my = Math.min(m.height - 1, Math.round(y0 / h * m.height)), v = a[my * m.width + mx]; if (v > bv) { bv = v; best = { a, w: m.width, h: m.height }; } }
+    if (!best || bv < .5) return;
+    out = new Uint8Array(w * h); let n = 0;
+    const A = best.a, mw = best.w, mh = best.h;
+    for (let y = 0; y < h; y++) { const fy = Math.min(mh - 1.001, Math.max(0, (y + .5) * mh / h - .5)), y0 = fy | 0, ty = fy - y0;
+      for (let x = 0; x < w; x++) { const fx = Math.min(mw - 1.001, Math.max(0, (x + .5) * mw / w - .5)), x0 = fx | 0, tx = fx - x0, i = y0 * mw + x0;
+        const v = (A[i] * (1 - tx) + A[i + 1] * tx) * (1 - ty) + (A[i + mw] * (1 - tx) + A[i + mw + 1] * tx) * ty;
+        const t = Math.max(0, Math.min(1, (v - .35) / .3)); if (t > 0) { out[y * w + x] = Math.round(t * t * (3 - 2 * t) * 255); n++; } } }
+    touchMask.size = mw + 'x' + mh;
+    if (n > w * h * .6) out = null;        // it chose the whole photo: not a piece
+  });
+  return out;
+}
+function applyEdits() { guard = null; for (const e of edits) e.kind === 'wipe' ? wipe(cut, e.x, e.y) : keep(cut, e.mask); }
+function setTool(k) {
+  tool = tool === k ? null : k;
+  document.querySelectorAll('#touch [data-k]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === tool));
+  $('#out').classList.toggle('hidden', !!tool); $('#edit').classList.toggle('hidden', !tool);
+  $('#touch-note').textContent = tool === 'wipe' ? 'المسوا الظل أو البقعة الزائدة في الصورة لتزول' : tool === 'keep' ? 'المسوا الجزء الذي اختفى من القطعة ليعود كما في الصورة الأصلية' : 'إن بقي ظل أو اختفى جزء فاتح من القطعة اختاروا الأداة ثم المسوا المكان في الصورة';
+  drawEdit();
+}
+function drawEdit() {
+  if (!tool || !cut) return;
+  const e = $('#edit'); e.width = cut.width; e.height = cut.height; const x = e.getContext('2d');
+  const t = document.createElement('canvas'); t.width = cut.width; t.height = cut.height; t.getContext('2d').putImageData(cut, 0, 0);
+  x.clearRect(0, 0, e.width, e.height); x.globalAlpha = tool === 'keep' ? .5 : .16; x.drawImage(srcCv, 0, 0); x.globalAlpha = 1; x.drawImage(t, 0, 0);
+}
+let busy = false;
+async function onTouch(ev) {
+  if (!tool || !cut || busy) return;
+  const e = $('#edit'), r = e.getBoundingClientRect();
+  const x = Math.max(0, Math.min(cut.width - 1, Math.round((ev.clientX - r.left) / r.width * cut.width))), y = Math.max(0, Math.min(cut.height - 1, Math.round((ev.clientY - r.top) / r.height * cut.height)));
+  busy = true;
+  try {
+    if (tool === 'wipe') { if (wipe(cut, x, y)) edits.push({ kind: 'wipe', x, y }); else $('#touch-note').textContent = guard && guard[y * cut.width + x] ? 'هذا جزء أعدتموه بلمسة استخدموا تراجع إن أردتم إزالته' : 'لا يوجد شيء هنا ليمسح المسوا البقعة نفسها'; }
+    else {
+      $('#touch-note').textContent = 'نقرأ شكل القطعة عند لمستكم';
+      const mask = await touchMask(x, y);
+      if (mask && keep(cut, mask)) { edits.push({ kind: 'keep', mask }); $('#touch-note').textContent = 'عاد الجزء المسوا مكانا آخر إن بقي شيء ناقص'; }
+      else $('#touch-note').textContent = 'لم نتعرف على جزء واضح هنا جربوا اللمس في وسط الجزء الناقص';
+    }
+  } catch (err) { $('#touch-note').textContent = 'تعذر تشغيل أداة اللمس على هذا الجهاز'; }
+  busy = false; derive(false);
+}
+function undo() { if (!edits.length) return; edits.pop(); process(false); }
+
 // ---------- flow ----------
 function process(first) {
   const t0 = performance.now();
-  cut = cutout(srcData, +$('#tol').value);
-  const b = bbox(cut); if (!b) { $('#guess').textContent = 'لم نجد القطعة جربوا تقليل دقة القص'; return; }
+  cut = cutout(srcData, +$('#tol').value); applyEdits();
+  derive(first, t0);
+}
+function derive(first, t0) {
+  const b = bbox(cut); $('#b-undo').disabled = !edits.length;
+  if (!b) { $('#guess').textContent = 'لم نجد القطعة جربوا تقليل دقة القص'; return; }
   const pair = findPair(cut, b);
   parts = pair ? pair.map((x) => cropTo(cut, x)) : [cropTo(cut, b)];
   if (first) { const g = guess(cut, b, pair, state.file || ''); setType(g.type); $('#guess').textContent = g.why; }
-  draw(); { const ms = performance.now() - t0; $('#time').textContent = ms < 1000 ? 'جاهزة خلال أقل من ثانية' : 'جاهزة خلال ' + (ms / 1000).toFixed(1) + ' ثانية'; }
+  state.edge = !hasAlpha(srcData) && (b.x <= 1 || b.y <= 1 || b.x + b.w >= cut.width - 1 || b.y + b.h >= cut.height - 1);
+  edgeNote(); draw(); drawEdit();
+  if (t0) { const ms = performance.now() - t0; $('#time').textContent = ms < 1000 ? 'جاهزة خلال أقل من ثانية' : 'جاهزة خلال ' + (ms / 1000).toFixed(1) + ' ثانية'; }
 }
+function edgeNote() { $('#edge-note').classList.toggle('hidden', !(state.edge && state.type !== 'necklace')); }
 function draw() {
   const o = $('#out'), gap = 24, w = parts.reduce((s, p) => s + p.width, 0) + gap * (parts.length - 1), h = Math.max(...parts.map((p) => p.height));
   o.width = w; o.height = h; const x = o.getContext('2d'); x.clearRect(0, 0, w, h); let cx = 0;
@@ -120,7 +218,7 @@ function setType(t) {
   if (t === 'earrings' && !['drop', 'stud'].includes(state.mode)) state.mode = 'drop';
   document.querySelectorAll('#types button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t));
   document.querySelectorAll('#modes button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === state.mode));
-  $('#f-mode').classList.toggle('hidden', t !== 'earrings');
+  $('#f-mode').classList.toggle('hidden', t !== 'earrings'); edgeNote();
 }
 async function record() {
   const id = 'c' + Date.now().toString(36);
@@ -137,7 +235,7 @@ async function shelf() {
 async function take(files) {
   const list = [...files].filter((f) => f.type.startsWith('image/')); if (!list.length) return;
   for (let i = 0; i < list.length; i++) {
-    state.file = list[i].name; src = await loadFile(list[i]); srcData = toData(src);
+    state.file = list[i].name; src = await loadFile(list[i]); srcData = toData(src); edits = []; if (tool) setTool(tool);
     $('#work').classList.remove('hidden'); $('#nm').value = '';
     process(true);
     if (list.length > 1) await record();     // a batch goes straight onto the shelf
@@ -155,6 +253,9 @@ $('#modes').addEventListener('click', (e) => { const b = e.target.closest('butto
 $('#b-save').addEventListener('click', async () => { if (parts) { await record(); $('#b-save').textContent = 'حفظت في الرف'; setTimeout(() => ($('#b-save').textContent = 'احفظوها في الرف'), 1600); } });
 $('#b-try').addEventListener('click', async () => { if (!parts) return; const r = await record(); location.href = 'try.html?custom=' + r.id; });
 $('#items').addEventListener('click', async (e) => { const a = e.target.closest('[data-del]'); if (a) { e.preventDefault(); await del(a.dataset.del); shelf(); } });
+$('#touch').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) setTool(b.dataset.k); });
+$('#b-undo').addEventListener('click', undo);
+$('#edit').addEventListener('click', onTouch);
 shelf(); setType('earrings');
-window.__studio = { take };
+window.__studio = { take, setTool, edits: () => edits.length };
 })();

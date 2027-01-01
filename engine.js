@@ -263,6 +263,19 @@ function drawSprite(c, k, o, flipX) {
   }
   c.restore();
 }
+// a necklace cut from one photo ends where the photo ends: let both ends fade so they read as going round the neck
+const faded = {};
+function endsFaded(im, key) {
+  let c = faded[key];
+  if (!c) {
+    c = faded[key] = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    const g = x.createLinearGradient(0, 0, c.width, 0);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.17, '#000'); g.addColorStop(.83, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.globalCompositeOperation = 'destination-in'; x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+  }
+  return c;
+}
 // nearest rendered view, with a little hysteresis so it does not flicker between two
 const held = {};
 function pickView(views, a, key) {
@@ -387,9 +400,9 @@ function solveFace(f, t, dt) {
         }
       });
     } else {
-      const im = pic(neck.img[0]);
+      const raw = pic(neck.img[0]), im = raw && endsFaded(raw, neck.img[0]);
       const w = hw * 2 * 1.14 * mm, topP = at(ys - 8);
-      put((c, kk, flipX) => { if (im) drawSprite(c, kk, { img: im, x: topP.x, y: topP.y, w, h: w * im.naturalHeight / im.naturalWidth, rot: Math.atan2(-dn.x, dn.y), ax: .5, ay: .04, glint, clipFace: true, soft: 2 * mm }, flipX); });
+      put((c, kk, flipX) => { if (im) drawSprite(c, kk, { img: im, x: topP.x, y: topP.y, w, h: w * im.height / im.width, rot: Math.atan2(-dn.x, dn.y), ax: .5, ay: .04, glint, clipFace: true, soft: 2 * mm }, flipX); });
     }
   }
 
@@ -620,12 +633,13 @@ $('#tune').addEventListener('click', (e) => {
 
 // ---------- the photo: the same scene painted again at full resolution ----------
 let lastBlob = null;
-function capture() {
+function capture(o = {}) {
   const live = mode === 'live';
   const s = live ? Math.min(2, 3840 / Math.max(srcW, srcH)) : Math.min(1, 4096 / Math.max(srcW, srcH));
   const c = document.createElement('canvas'); c.width = Math.round(srcW * s); c.height = Math.round(srcH * s);
   const x = c.getContext('2d');
-  paint(x, mirror() ? [-s, 0, 0, s, c.width, 0] : [s, 0, 0, s, 0, 0], s, false);
+  paint(x, mirror() ? [-s, 0, 0, s, c.width, 0] : [s, 0, 0, s, 0, 0], s, !!o.bare);
+  if (o.plain) return new Promise((ok) => c.toBlob((b) => ok({ b, w: c.width, h: c.height }), 'image/jpeg', .94));
   // a quiet signature: the pieces and the mirror
   const names = Object.values(chosen).map((p) => p.name).join(' · ');
   const u = Math.max(c.width, c.height) / 100;

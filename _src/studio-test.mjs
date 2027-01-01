@@ -11,7 +11,7 @@ await p.locator('#work').screenshot({ path: out });
 if (tryOut) {
   await p.click('#b-try'); await p.waitForTimeout(1500);
   const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('#b-start-photo')]);
-  await fc.setFiles('/tmp/mw/hh.jpg'); await p.waitForTimeout(8000);
+  await fc.setFiles(process.argv[5] || '/tmp/mw/hh.jpg'); await p.waitForTimeout(8000);
   await p.screenshot({ path: tryOut });
 }
 await b.close();
