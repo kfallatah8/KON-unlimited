@@ -62,10 +62,10 @@
     b.innerHTML = `<div class="x-home xr-home">
       <div class="x-chips" role="toolbar" aria-label="تصفية القطع">
         ${chip('data-xr="avail"', 'المتاح فقط', f.status === 'available')}${A.plots.some(p => p.usage === 'تجاري') ? chip('data-xr="com"', 'تجاري', f.usage === 'تجاري') + chip('data-xr="res"', 'سكني', f.usage === 'سكني') : ''}${chip('data-tg="corner"', 'زاوية', f.corner)}
-        ${A.plots.some(p => p.area >= 1900) ? chip('data-xr="big"', 'من ٢٠٠٠ م²', f.minArea >= 1900) : ''}${chip('data-xr="sort-area"', 'الأكبر مساحة', R.sort === 'area')}
+        ${A.plots.some(p => p.area >= 1900) ? chip('data-xr="big"', 'من 2,000 م²', f.minArea >= 1900) : ''}${chip('data-xr="sort-area"', 'الأكبر مساحة', R.sort === 'area')}
       </div>
       <div class="x-count" id="xCount"><div><b>${favTab ? (list.length ? `مفضلتي · ${N(list.length)} قطعة` : 'مفضلتي') : act ? `${N(list.length)} قطعة تطابق` : `${N(avAll.length)} قطعة متاحة من ${N(all.length)}`}</b>
-        <span>${favTab ? 'القطع اللي تعجبك تنحفظ هنا' : act ? `${N(av.length)} منها متاحة` : 'المتاح أولا ثم الباقي بالترتيب'}</span></div>
+        <span>${favTab ? 'القطع اللي تعجبك تنحفظ هنا' : act ? `${N(av.length)} منها متاحة` : lmLine(pl) || 'المتاح أولا ثم الباقي بالترتيب'}</span></div>
         ${favTab ? '' : act ? `<button type="button" class="x-clear" id="clearF">مسح</button>` : ''}</div>
       ${list.length ? `<div class="x-cards" id="plotList">${shown.map(card).join('')}${list.length > A.shown ? `<button type="button" class="x-card x-morec" id="moreBtn">عرض ${N(Math.min(40, list.length - A.shown))} قطعة أخرى</button>` : ''}</div>`
         : `<div class="x-empty">${favTab ? `${sv(IC.heart, 26)}<b>ما حفظت قطعة بعد</b><span>افتح أي قطعة واضغط القلب وتلقاها هنا</span><button type="button" class="btn o s" data-xnav="explore">تصفح القطع</button>` : `<b>ما فيه قطعة بهذه الشروط</b><span>خفف شرطا أو امسح التصفية</span><button type="button" class="btn o s" id="clearF">مسح التصفية</button>`}</div>`}
@@ -118,7 +118,7 @@
       <details class="x-acc" open><summary>حدود القطعة من كل جهة</summary><div class="xr-sides">
         ${p.fronts.map(f => `<div><span>${f.dir}</span><b>${f.outer ? 'طريق خارجي' : f.w ? `شارع ${N(f.w)} م` : 'شارع داخلي'}</b><small>طول الضلع ${N(f.len)} م</small></div>`).join('')}
         ${(p.opens || []).map(o => `<div><span>تجاور</span><b>${TOUCH[o]}</b><small>${plan().approx ? 'من الكروكي' : 'من بيانات المخطط'}</small></div>`).join('')}
-      </div><p class="note">${plan().approx ? 'الاتجاه وأطوال الأضلاع من الرسم على صورة القمر الصناعي وهي تقريبية. عرض الشارع ٢٠ م من الكروكي وبقية الشوارع عرضها غير مذكور فيه. ' : 'الاتجاه محسوب من الرسم. عرض الشارع هو المسافة بين حد القطعة وحد القطعة المقابلة. '}${p.fronts.some(f => f.outer) ? 'الطريق الخارجي خارج حدود المخطط وعرضه غير مذكور في البيانات.' : ''}</p></details>
+      </div><p class="note">${plan().approx ? 'الاتجاه وأطوال الأضلاع من الرسم على صورة القمر الصناعي وهي تقريبية · عرض الشارع 20 م من الكروكي وبقية الشوارع عرضها غير مذكور فيه · ' : 'الاتجاه محسوب من الرسم · عرض الشارع هو المسافة بين حد القطعة وحد القطعة المقابلة · '}${p.fronts.some(f => f.outer) ? 'الطريق الخارجي خارج حدود المخطط وعرضه غير مذكور في البيانات' : ''}</p></details>
       ${(p.landmarks || []).length ? `<details class="x-acc"><summary>المعالم الرئيسية</summary><div class="grid2">${p.landmarks.map(l => row(esc(l.n), `${N(l.km)} كم · ${N(l.min)} د بالسيارة`)).join('')}</div><p class="note">${esc(plan().lmNote || '')}</p></details>` : ''}
       <details class="x-acc"><summary>القرب من الخدمات</summary><div class="grid2">
         ${near(p).map(x => row(x[0], `${N(x[1])} م · ${N(walkMin(x[1]))} د مشي`)).join('')}</div>
@@ -200,14 +200,34 @@
 
 
   /* ================= main landmarks around the plan: list, pins on the map, tap to see the way ================= */
+  function lmLine(pl) {
+    const L = (pl.landmarks || []).slice().sort((a, b) => a.min - b.min).slice(0, 2); if (!L.length) return '';
+    const dq = m => m >= 3 && m <= 10 ? 'دقائق' : 'دقيقة';
+    return `${N(L[0].min)} ${dq(L[0].min)} من ${esc(L[0].n)}${L[1] ? ` و${N(L[1].min)} من ${esc(L[1].n)}` : ''}`;
+  }
   function lmSection(pl) {
     const L = pl.landmarks || [], NB = pl.nearby || []; if (!L.length) return '';
-    return `<section class="xr-lm"><div class="x-t">المعالم الرئيسية حول المخطط</div>
-      <div class="xr-lml">${L.slice(0, 8).map((l, i) => `<button type="button" class="xr-lmi" data-lm="${i}" aria-label="${esc(l.n)} على بعد ${l.km} كيلو">
+    const S = L.map((l, i) => [l, i]).sort((a, b) => a[0].min - b[0].min), near = S.filter(([l]) => l.min <= 15).length, mx = 60;
+    const words = ['', 'معلم واحد', 'معلمان', 'ثلاثة معالم', 'أربعة معالم', 'خمسة معالم', 'ستة معالم'];
+    const head = near ? `${words[near] || N(near) + ' معالم'} كبرى في أقل من ربع ساعة` : `أقرب معلم على ${N(S[0][0].min)} دقيقة`;
+    return `<section class="xr-lm" id="xrLm"><div class="x-t">المعالم الرئيسية حول المخطط</div>
+      <figure class="xr-lmf" data-picture aria-label="دقائق السيارة التقديرية من المخطط إلى كل معلم"><b class="xr-lmh">${head}</b>
+      <div class="xr-lmx" aria-hidden="true"><span>0</span><span>15 د</span><span>30 د</span><span>45 د</span><span>60 د</span></div>
+      <div class="xr-lml">${S.map(([l, i]) => `<button type="button" class="xr-lmi${l.min <= 15 ? ' near' : ''}" data-lm="${i}" aria-label="${esc(l.n)} على بعد ${l.km} كيلو و${l.min} دقيقة بالسيارة">
         <span class="xr-lmic">${sv(IC[l.k] || IC.pin, 19)}</span><span class="xr-lmt"><b>${esc(l.n)}</b><small>${esc(l.why)}</small></span>
-        <span class="xr-lmd"><b>${N(l.km)} كم</b><small>${N(l.min)} د بالسيارة</small></span></button>`).join('')}</div>
+        <span class="xr-lmd"><b>${N(l.min)} د</b><small>${N(l.km)} كم</small></span>
+        <span class="xr-lmb"><i style="width:${Math.min(100, l.min / mx * 100).toFixed(1)}%"></i></span></button>`).join('')}</div>
+      <figcaption class="note">${esc(pl.lmNote || '')} · اضغط أي معلم لترى الطريق على الخريطة</figcaption></figure>
       ${NB.length ? `<div class="x-t">أماكن يومية قريبة</div><div class="xr-nb">${NB.map(x => `<span><b>${esc(x.n)}</b><small>${esc(x.c)} · ${N(fmt(x.m))} م</small></span>`).join('')}</div>` : ''}
-      <p class="note">${esc(pl.lmNote || '')}</p></section>`;
+      </section>`;
+  }
+  /* reading size floor: nothing in the sheet under 15px */
+  function floorType() {
+    const root = document.getElementById('panelBody'); if (!root || root._xrFloor) return; root._xrFloor = 1;
+    let q = 0;
+    const run = () => { q = 0; for (const e of root.querySelectorAll('*')) { if (e.closest('svg')) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f && f < 15) e.style.fontSize = '15px'; } };
+    new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(root, { childList: true, subtree: true });
+    run();
   }
   function lmLayers() {
     const map = A.map, L = plan().landmarks || []; if (!map || !L.length) return;
@@ -217,8 +237,8 @@
       map.addSource('xr-lm-way', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({ id: 'xr-lm-way-c', type: 'line', source: 'xr-lm-way', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#04262a', 'line-width': 7, 'line-opacity': 0.75 } });
       map.addLayer({ id: 'xr-lm-way', type: 'line', source: 'xr-lm-way', paint: { 'line-color': '#dcc694', 'line-width': 3.5, 'line-dasharray': [2, 1.4], 'line-opacity': 0.95 } });
-      map.addLayer({ id: 'xr-lm-dot', type: 'circle', source: 'xr-lm', paint: { 'circle-radius': ['case', ['has', 'me'], 9, 6], 'circle-color': ['case', ['has', 'me'], '#7fe0d2', '#dcc694'], 'circle-stroke-color': '#04262a', 'circle-stroke-width': 2 } });
-      map.addLayer({ id: 'xr-lm-lbl', type: 'symbol', source: 'xr-lm', maxzoom: 15.5, layout: { 'text-field': ['get', 't'], 'text-font': ['Noto Sans Bold'], 'text-size': 12.5, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#f2ecdd', 'text-halo-color': '#04262a', 'text-halo-width': 1.6 } });
+      map.addLayer({ id: 'xr-lm-dot', type: 'circle', source: 'xr-lm', paint: { 'circle-radius': ['case', ['has', 'me'], 9, 6], 'circle-color': ['case', ['has', 'me'], '#7fe0d2', '#dcc694'], 'circle-stroke-color': '#04262a', 'circle-stroke-width': 2, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 1, 15.5, ['case', ['has', 'me'], 0, 1]], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 1, 15.5, ['case', ['has', 'me'], 0, 1]] } });
+      map.addLayer({ id: 'xr-lm-lbl', type: 'symbol', source: 'xr-lm', maxzoom: 15.5, layout: { 'text-field': ['get', 't'], 'text-font': ['Noto Sans Bold'], 'text-size': 15, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#f2ecdd', 'text-halo-color': '#04262a', 'text-halo-width': 1.6 } });
       map.on('click', 'xr-lm-dot', e => { const f = e.features[0]; if (f && f.id !== 999) showLm(f.id); });
     };
     try { go(); } catch (e) { map.once('idle', () => { try { go(); } catch (_) { } }); }
@@ -242,7 +262,8 @@
     if (A.map && A.map.getSource('plots')) A.map.getSource('plots').setData(A.data.fc);
     window.renderExplore = home; window.renderDetail = detail; window.leadForm = lead;
     if (A.sort === 'best') A.sort = 'num';
-    clicks(); mapTweaks(); lmLayers();
+    clicks(); mapTweaks(); lmLayers(); floorType();
+    try { const m = A.map; const big = () => { if (m.getLayer('plot-no')) { m.setLayoutProperty('plot-no', 'text-size', ['interpolate', ['linear'], ['zoom'], 16.8, 13, 19, 18]); m.setLayoutProperty('plot-no', 'text-pitch-alignment', 'viewport'); } }; m.isStyleLoaded() ? big() : m.once('idle', big); } catch (e) { }
     R.list = sorted().map(p => p.id); if (A.tab === 'explore') { if (A.selected) detail(A.byId[A.selected]); else home(); }
   }
   let early = false;

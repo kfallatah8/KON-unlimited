@@ -163,10 +163,10 @@ function addHtmlLabels() {
   d.services.features.forEach(f => {
     if (f.properties.nolabel) return;
     const cs = f.geometry.coordinates[0]; const [lon, lat] = f.properties.lc || [(cs[0][0] + cs[2][0]) / 2, (cs[0][1] + cs[2][1]) / 2];
-    const el = document.createElement('div'); el.className = 'svc-lbl ' + f.properties.type; el.textContent = f.properties.name;
+    const el = document.createElement('div'); el.className = 'svc-lbl ' + f.properties.type; el.textContent = f.properties.label || f.properties.name;
     A.labelMarkers.push(new maplibregl.Marker({ element: el }).setLngLat([lon, lat]).addTo(map));
   });
-  const st = document.createElement('style'); st.textContent = 'body.far .street-lbl{display:none} body.far .svc-lbl{font-size:10px;padding:2px 6px} body.vfar .svc-lbl{display:none}'; document.head.appendChild(st);
+  const st = document.createElement('style'); st.textContent = 'body.far .street-lbl{display:none} body.far .svc-lbl{font-size:15px;padding:3px 9px} body.vfar .svc-lbl{display:none}'; document.head.appendChild(st);
 }
 
 function colorExpr() {

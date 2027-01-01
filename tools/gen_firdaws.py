@@ -225,6 +225,13 @@ out = {
     'services': {'type': 'FeatureCollection', 'features': services}, 'boundary': {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'geometry': {'type': 'Polygon', 'coordinates': [[ll(p) for p in hull] + [ll(hull[0])]]}, 'properties': {}}]},
     'raw': [],
 }
+# the two boys' schools sit side by side: one map label for both so the names do not overlap
+_sc = [f for f in services if f['properties']['type'] == 'school']
+if len(_sc) == 2:
+    _a, _b = _sc
+    _a['properties']['lc'] = [round((_a['properties']['lc'][0] + _b['properties']['lc'][0]) / 2, 7), round((_a['properties']['lc'][1] + _b['properties']['lc'][1]) / 2, 7)]
+    _a['properties']['label'] = 'مدرستا البنين ابتدائي ومتوسط'
+    _b['properties']['nolabel'] = True
 os.makedirs(os.path.join(HERE, '..', 'data', 'clients'), exist_ok=True)
 json.dump(out, open(os.path.join(HERE, '..', 'data', 'clients', 'firdaws-plan.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(check, open(os.path.join(HERE, 'firdaws-check.json'), 'w'), ensure_ascii=False, indent=1)
