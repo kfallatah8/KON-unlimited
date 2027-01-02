@@ -3,9 +3,11 @@ import { put, get } from '@vercel/blob'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { allowed } from './_gate.js'
 export default async function handler(req, res) {
   const out = { ok: false }
   res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store')
+  if (!allowed(req)) { res.statusCode = 401; return res.end(JSON.stringify({ error: 'code' })) }
   try {
     const stamp = String(Date.now())
     await put('team-db/health.json', JSON.stringify({ stamp }), { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true })
