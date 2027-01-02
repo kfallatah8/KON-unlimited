@@ -51,7 +51,8 @@ export default async function handler(req, res) {
       if (!OK.has(c) || !/^[\w؀-ۿ-]{1,100}$/.test(String(id || ''))) return send(res, 400, { error: 'bad' })
       if (op !== 'delete' && !(op === 'set' && data && typeof data === 'object')) return send(res, 400, { error: 'op' })
       let backed = false
-      for (let n = 0; n < 8; n++) {
+      /* up to 14 tries inside 9 seconds; after that the device is told "busy", keeps the save and sends it again by itself */
+      for (let n = 0, t0 = Date.now(); n < 14 && Date.now() - t0 < 9000; n++) {
         if (n) await nap(40 + Math.random() * 120 * n)
         let cur; try { cur = await read(c) } catch { continue }
         const all = cur.docs
