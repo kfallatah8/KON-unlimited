@@ -21,13 +21,16 @@ async function read(c) {
 async function body(req) { let s = ''; for await (const ch of req) { s += ch; if (s.length > 300000) throw new Error('big') } return JSON.parse(s || '{}') }
 const send = (res, code, o) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(o)) }
 const nap = ms => new Promise(r => setTimeout(r, ms))
-// Two people logging on the same client: the newest save sets the stage, and the history keeps both of their lines.
+const BACKED = new Set()   // daily copies this running instance has already seen to, so a save does not ask the store twice
+// Two people logging on the same client: the newest move sets the stage, and the history keeps both of their lines.
 function mergeLead(old, data) {
   if (!old || !Array.isArray(old.log) || !Array.isArray(data.log)) return data
   const seen = new Set(), log = []
   for (const m of [...data.log, ...old.log]) { if (!m || typeof m !== 'object') continue; const k = [m.at, m.st, m.byName, m.note].join('|'); if (seen.has(k)) continue; seen.add(k); log.push(m) }
   log.sort((a, b) => (+b.at || 0) - (+a.at || 0))
-  return { ...data, log: log.slice(0, 12) }
+  // the stage follows the newest move by its own time, so a save that waited on a phone with no network cannot push a client back a stage
+  const top = (+old.at || 0) > (+data.at || 0) ? old : data
+  return { ...top, n: data.n || old.n, log: log.slice(0, 12) }
 }
 const pulse = docs => Object.fromEntries(Object.entries(docs).map(([id, d], i) => {
   const o = d && typeof d === 'object' ? d : {}
@@ -51,12 +54,13 @@ export default async function handler(req, res) {
       if (!OK.has(c) || !/^[\w؀-ۿ-]{1,100}$/.test(String(id || ''))) return send(res, 400, { error: 'bad' })
       if (op !== 'delete' && !(op === 'set' && data && typeof data === 'object')) return send(res, 400, { error: 'op' })
       let backed = false
-      /* up to 14 tries inside 9 seconds; after that the device is told "busy", keeps the save and sends it again by itself */
-      for (let n = 0, t0 = Date.now(); n < 14 && Date.now() - t0 < 9000; n++) {
+      /* the app has already answered the person from the device, so this can take its time: up to 24 tries inside 20 seconds;
+         after that the device is told "busy", keeps the save and sends it again by itself */
+      for (let n = 0, t0 = Date.now(); n < 24 && Date.now() - t0 < 20000; n++) {
         if (n) await nap(40 + Math.random() * 120 * n)
         let cur; try { cur = await read(c) } catch { continue }
         const all = cur.docs
-        if (cur.etag && !backed) { backed = true; try { await put(B(c), JSON.stringify(all), { ...JSONB, allowOverwrite: false }) } catch {} }
+        if (cur.etag && !backed && !BACKED.has(B(c))) { backed = true; try { await put(B(c), JSON.stringify(all), { ...JSONB, allowOverwrite: false }) } catch {} BACKED.add(B(c)) }
         if (op === 'delete') delete all[id]
         else all[id] = c === 'leads' ? mergeLead(all[id], data) : data
         try {
